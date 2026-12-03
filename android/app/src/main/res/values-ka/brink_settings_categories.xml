@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">სიჩქარე, ხმა და გამოტოვება</string>
+    <string name="brink_settings_category_general_summary">მოსმენის ნაგულისხმევი სიჩქარე, აუდიო ეფექტები და გამოტოვების ღილაკები</string>
+    <string name="brink_settings_category_playback">დაკვრა და Bedtime</string>
+    <string name="brink_settings_category_playback_summary">ავტოდაკვრა, გაგრძელება, ტაიმერები და პლეერის ჩვენება</string>
+    <string name="brink_settings_category_up_next_summary">შეხების მოქმედება, შერევა და რიგის გადაფურცვლის მოქმედებები</string>
+    <string name="brink_settings_category_home_sections_summary">„მოსმენის გაგრძელების“ ზოლის ჩვენება ან დამალვა</string>
+    <string name="brink_settings_category_notifications_summary">მედიის მართვა, ჩაკეტილი ეკრანი და ახალი ეპიზოდები</string>
+    <string name="brink_settings_category_appearance">იერსახე და შეგრძნება</string>
+    <string name="brink_settings_category_appearance_summary">თემა, ყდები, ვიჯეტები და მალსახმობები</string>
+    <string name="brink_settings_category_inbox">ეპიზოდების სიები</string>
+    <string name="brink_settings_category_inbox_summary">ეპიზოდების ღილაკები, გამოშვების ფანჯრები, დაჯგუფება და ფილტრები</string>
+    <string name="brink_settings_category_storage">მეხსიერება და მონაცემები</string>
+    <string name="brink_settings_category_storage_summary">გამოყენება, გასუფთავება, მდებარეობა და მობილური ინტერნეტი</string>
+    <string name="brink_settings_category_auto_archive">ავტო არქივი</string>
+    <string name="brink_settings_category_auto_archive_summary">მოსმენილი და უმოქმედო ეპიზოდების დაარქივება</string>
+    <string name="brink_settings_category_auto_download_summary">შემდეგი, ახალი ეპიზოდები, პლეილისტები და ლიმიტები</string>
+    <string name="brink_settings_category_auto_add">ავტომატურად დამატება „შემდეგში“</string>
+    <string name="brink_settings_category_auto_add_summary">არჩეული პოდკასტების ახალი გამოშვებების დამატება</string>
+    <string name="brink_settings_category_headphones_summary">წინა და შემდეგი ღილაკები, სანიშნის ხმა</string>
+    <string name="brink_settings_category_import_export">იმპორტი და ექსპორტი</string>
+    <string name="brink_settings_category_import_export_summary">OPML, სხვა აპები და სარეზერვო ასლები</string>
+    <string name="brink_settings_category_privacy_summary">რას ინახავს Brink და სად</string>
+    <string name="brink_settings_category_advanced_summary">ძებნის სიზუსტე და ქეშირება</string>
+    <string name="brink_settings_category_help">დახმარება და გამოხმაურება</string>
+    <string name="brink_settings_category_help_summary">დაკვრის პრობლემები და დიაგნოსტიკა</string>
+    <string name="brink_settings_category_about_summary">Brink-ის შეფასება, ლიცენზიები და ვერსია</string>
+    <string name="brink_settings_group_general">ზოგადი</string>
+    <string name="brink_settings_group_queue">შენი რიგი</string>
+    <string name="brink_settings_group_storage">ჩამოტვირთვები და მეხსიერება</string>
+    <string name="brink_settings_group_privacy">კონფიდენციალურობა და გაფართოებული</string>
+    <string name="brink_settings_group_help">დახმარება და მხარდაჭერა</string>
+</resources>

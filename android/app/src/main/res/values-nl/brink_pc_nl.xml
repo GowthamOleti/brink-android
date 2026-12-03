@@ -67,7 +67,7 @@
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nieuwe afleveringen</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Nieuwe map</string>
     <string name="brink_ui_new_playlist_b5db70" formatted="false">Nieuwe playlist</string>
-    <string name="brink_ui_next_episode_a38c4e" formatted="false">Nieuwe aflevering</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Volgende aflevering</string>
     <string name="brink_ui_no_results_a43619" formatted="false">Geen resultaten</string>
     <string name="brink_ui_none_dc937b" formatted="false">Geen</string>
     <string name="brink_ui_not_now_a0e63d" formatted="false">Niet nu</string>
@@ -77,7 +77,7 @@
     <string name="brink_ui_play_episode_b717b4" formatted="false">Aflevering afspelen</string>
     <string name="brink_ui_play_last_2b8d5b" formatted="false">Als laatste afspelen</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Als eerstvolgende afspelen</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Over meldingen afspelen</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Blijven afspelen tijdens meldingen</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Afspelen</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Afspeelsnelheid</string>
     <string name="brink_ui_played_900b1e" formatted="false">Afgespeeld</string>

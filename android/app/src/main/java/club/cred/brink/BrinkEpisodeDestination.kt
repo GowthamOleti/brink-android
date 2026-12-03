@@ -10,20 +10,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.RemoveCircleOutline
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PlayCircleOutline
-import androidx.compose.material.icons.filled.QrCode2
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,7 +24,11 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -196,13 +189,13 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
         onShareSheet = { shareSheet = true }, onBookmarks = { bookmarks = true }) +
         // A queued episode offers Remove (it showed a greyed-out "Add to queue" with no way out); the playing one
         // cannot be queued behind itself.
-        if (episode.id in state.queueSet) BrinkIconAction(Icons.Default.RemoveCircleOutline, "Remove from Up Next", state.connected) {
+        if (episode.id in state.queueSet) BrinkIconAction(BrinkSymbols.RemoveCircleOutline, "Remove from Up Next", state.connected) {
             feedback(BrinkHaptic.Confirm); model.removeQueued(episode.id)
-        } else BrinkIconAction(Icons.Default.PlaylistAdd, "Add to Up Next",
+        } else BrinkIconAction(BrinkSymbols.PlaylistAdd, "Add to Up Next",
             state.connected && state.current?.id != episode.id) { feedback(BrinkHaptic.Confirm); model.enqueue(episode) }
     val controls = buildList {
         val playing = state.current?.id == episode.id && state.playing
-        add(BrinkIconAction(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+        add(BrinkIconAction(if (playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow,
             if (playing) brinkUiLabel("Pause") else stringResource(R.string.brink_ui_play_episode_b717b4), state.connected) {
             feedback(BrinkHaptic.Press)
             if (playing) model.togglePlayback() else { dismiss(); play(episode) }
@@ -214,15 +207,15 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
             // Playback keeps the copy of the playing or a waiting episode, so Remove was refused there.
             val keptForPlayback = downloaded && (state.current?.id == episode.id || episode.id in state.queueSet)
             val label = when {
-                keptForPlayback -> "Downloaded · kept while in Up Next"
+                keptForPlayback -> stringResource(R.string.brink_ui2_downloaded_kept_in_queue)
                 downloaded -> "Remove download"
                 canDownload -> stringResource(R.string.brink_ui_download_d6eafe)
                 else -> "Cancel download"
             }
             val icon = when {
-                downloaded -> Icons.Default.Check
-                canDownload -> Icons.Default.Download
-                else -> Icons.Default.Close
+                downloaded -> BrinkSymbols.Check
+                canDownload -> BrinkSymbols.Download
+                else -> BrinkSymbols.Close
             }
             add(BrinkIconAction(icon, label, !keptForPlayback) {
                 feedback(BrinkHaptic.Confirm)
@@ -252,7 +245,7 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
                         start?.let {
                             FilledTonalButton(onClick = { startAt(start) }, enabled = state.connected, shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.padding(top = BrinkSpacing.medium)) {
-                                Icon(Icons.Default.PlayArrow, null)
+                                Icon(BrinkSymbols.PlayArrow, null)
                                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                                 Text(stringResource(R.string.brink_episode_play_from, BrinkShareLinks.clock(start)))
                             }
@@ -282,14 +275,22 @@ private fun BrinkEpisodeIdentity(episode: Episode, openShow: () -> Unit) {
     ).joinToString(" · ")
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
         if (episode.showTitle.isNotBlank()) {
-            Row(Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button) {
-                feedback(BrinkHaptic.Press); openShow()
-            }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                Text(episode.showTitle, style = MaterialTheme.typography.labelLargeEmphasized,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            Text(
+                text = buildAnnotatedString {
+                    append(episode.showTitle.trimEnd())
+                    append('\u00A0')
+                    appendInlineContent("show-chevron", " ")
+                },
+                modifier = Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                    feedback(BrinkHaptic.Press); openShow()
+                },
+                style = MaterialTheme.typography.labelLargeEmphasized,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                inlineContent = mapOf("show-chevron" to InlineTextContent(Placeholder(16.sp, 16.sp, PlaceholderVerticalAlign.TextCenter)) {
+                    Icon(BrinkSymbols.KeyboardArrowRight, null, Modifier.fillMaxSize(),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }),
+            )
         }
         Text(episode.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized)
         if (metadata.isNotEmpty()) {
@@ -304,9 +305,9 @@ private fun brinkEpisodeShortcuts(episode: Episode, onShare: () -> Unit, onShare
     val feedback = LocalBrinkFeedback.current
     return buildList {
         if (episode.link.startsWith("https://") || episode.audio.startsWith("https://") || episode.feedUrl.startsWith("https://")) {
-            add(BrinkIconAction(Icons.Default.Share, "Share Brink link") { feedback(BrinkHaptic.Press); onShare() })
-            add(BrinkIconAction(Icons.Default.QrCode2, stringResource(R.string.brink_ui_card_qr_or_clip_b12b4f)) { feedback(BrinkHaptic.Press); onShareSheet() })
+            add(BrinkIconAction(BrinkSymbols.Share, "Share Brink link") { feedback(BrinkHaptic.Press); onShare() })
+            add(BrinkIconAction(BrinkSymbols.QrCode2, stringResource(R.string.brink_ui_card_qr_or_clip_b12b4f)) { feedback(BrinkHaptic.Press); onShareSheet() })
         }
-        add(BrinkIconAction(Icons.Default.BookmarkBorder, stringResource(R.string.brink_ui_bookmarks_96316f)) { feedback(BrinkHaptic.Press); onBookmarks() })
+        add(BrinkIconAction(BrinkSymbols.BookmarkBorder, stringResource(R.string.brink_ui_bookmarks_96316f)) { feedback(BrinkHaptic.Press); onBookmarks() })
     }
 }

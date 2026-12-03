@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Gibkość, dźwiynk i pomijanie</string>
+    <string name="brink_settings_category_general_summary">Domyślno gibkość słuchaniŏ, efekty dźwiynkowe i knefle pomijaniŏ</string>
+    <string name="brink_settings_category_playback">Ôdtworzynie i czas do spaniŏ</string>
+    <string name="brink_settings_category_playback_summary">Autoôdtworzynie, wznawianie, minutniki i wyświytlanie ôdtworzocza</string>
+    <string name="brink_settings_category_up_next_summary">Akcyjŏ tapniyńciŏ, losowo kolyjność i gesty przeciōngniyńciŏ we Dalij</string>
+    <string name="brink_settings_category_home_sections_summary">Pokazywanie abo skrywanie półki Dalij słuchej</string>
+    <string name="brink_settings_category_notifications_summary">Sterowanie mediami, ekran blokady i nowe epizody</string>
+    <string name="brink_settings_category_appearance">Wyglōnd i ôdczucie</string>
+    <string name="brink_settings_category_appearance_summary">Motyw, ôbłōnki, widżety i skrōty</string>
+    <string name="brink_settings_category_inbox">Listy epizodōw</string>
+    <string name="brink_settings_category_inbox_summary">Knefle epizodōw, ôkna wydŏwaniŏ, grupowanie i filtry</string>
+    <string name="brink_settings_category_storage">Pamiyńć i dane</string>
+    <string name="brink_settings_category_storage_summary">Użycie, czyszczyniy, miyjsce i dane mobilne</string>
+    <string name="brink_settings_category_auto_archive">Automatyczne archiwum</string>
+    <string name="brink_settings_category_auto_archive_summary">Archiwizowanie ôdsłuchanych i nieaktywnych epizodōw</string>
+    <string name="brink_settings_category_auto_download_summary">Dalij, nowe epizody, playlisty i limity</string>
+    <string name="brink_settings_category_auto_add">Automatyczne dodowanie do Dalij</string>
+    <string name="brink_settings_category_auto_add_summary">Dodowanie nowych epizodōw z wybranych podkastōw</string>
+    <string name="brink_settings_category_headphones_summary">Knefle poprzedni i nastympny, dźwiynk zakładki</string>
+    <string name="brink_settings_category_import_export">Importowanie i eksportowanie</string>
+    <string name="brink_settings_category_import_export_summary">OPML, inksze aplikacyje i kopije zapasowe</string>
+    <string name="brink_settings_category_privacy_summary">Co Brink trzimie i kaj</string>
+    <string name="brink_settings_category_advanced_summary">Dokłodnośzczka przewijaniŏ i cache</string>
+    <string name="brink_settings_category_help">Pōmoc i ôpinie</string>
+    <string name="brink_settings_category_help_summary">Problymy z ôdtworzyniym i diagnostyka</string>
+    <string name="brink_settings_category_about_summary">Ôceń Brink, licyncyje i wersyjŏ</string>
+    <string name="brink_settings_group_general">Ôgōlne</string>
+    <string name="brink_settings_group_queue">Twoje Dalij</string>
+    <string name="brink_settings_group_storage">Ściōngniyńcia i pamiyńć</string>
+    <string name="brink_settings_group_privacy">Prywatność i wysuniynty</string>
+    <string name="brink_settings_group_help">Pōmoc i wsparcie</string>
+</resources>

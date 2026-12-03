@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">خێرایی، دەنگ و تێپەڕاندن</string>
+    <string name="brink_settings_category_general_summary">خێرایی گوێگرتنی بنەڕەتی، کاریگەرییە دەنگییەکان و دوگمەکانی تێپەڕاندن</string>
+    <string name="brink_settings_category_playback">لێدان و کاتی خەوتن</string>
+    <string name="brink_settings_category_playback_summary">لێدانی خۆکار، بەردەوامبوون، کاتژمێرەکان و پیشاندانی لێدەر</string>
+    <string name="brink_settings_category_up_next_summary">کرداری پەنجەدان، تێکەڵکردن و کرداری هەڵکێشانی ڕیز</string>
+    <string name="brink_settings_category_home_sections_summary">پیشاندان یان شاردنەوەی ڕفی بەردەوامبوون لە گوێگرتن</string>
+    <string name="brink_settings_category_notifications_summary">کۆنتڕۆڵی میدیا، شاشەی داخراو و ئیپیسۆدە نوێیەکان</string>
+    <string name="brink_settings_category_appearance">ڕووخسار و هەست</string>
+    <string name="brink_settings_category_appearance_summary">تێم، وێنەی بەرگ، ویدجێتەکان و کورتەڕێکان</string>
+    <string name="brink_settings_category_inbox">لیستی ئیپیسۆدەکان</string>
+    <string name="brink_settings_category_inbox_summary">دوگمەی ئیپیسۆد، کاتی بڵاوکردنەوە، گروپکردن و فلتەرەکان</string>
+    <string name="brink_settings_category_storage">هەڵگرتن و داتا</string>
+    <string name="brink_settings_category_storage_summary">بەکارهێنان، پاککردنەوە، شوێن و داتای مۆبایل</string>
+    <string name="brink_settings_category_auto_archive">ئەرشیفی خۆکار</string>
+    <string name="brink_settings_category_auto_archive_summary">ئەرشیفکردنی ئیپیسۆدە گوێلێگیراو و ناچالاکەکان</string>
+    <string name="brink_settings_category_auto_download_summary">داهاتوو، ئیپیسۆدە نوێیەکان، لیستی لێدان و سنوورەکان</string>
+    <string name="brink_settings_category_auto_add">زیادکردنی خۆکار بۆ داهاتوو</string>
+    <string name="brink_settings_category_auto_add_summary">زیادکردنی بڵاوکراوە نوێیەکانی پۆدکاستە هەڵبژێردراوەکان</string>
+    <string name="brink_settings_category_headphones_summary">دوگمەی پێشوو و دواتر، دەنگی ئاماژە</string>
+    <string name="brink_settings_category_import_export">هاوردە و هەناردە</string>
+    <string name="brink_settings_category_import_export_summary">OPML، ئەپەکانی دیکە و باکئەپەکان</string>
+    <string name="brink_settings_category_privacy_summary">Brink چی و لە کوێ دەپارێزێت</string>
+    <string name="brink_settings_category_advanced_summary">وردی گەڕان و کاش</string>
+    <string name="brink_settings_category_help">یارمەتی و پێشنیار</string>
+    <string name="brink_settings_category_help_summary">کێشەکانی لێدان و دیاگنۆستیک</string>
+    <string name="brink_settings_category_about_summary">هەڵسەنگاندنی Brink، مۆڵەتەکان و وەشان</string>
+    <string name="brink_settings_group_general">گشتی</string>
+    <string name="brink_settings_group_queue">ڕیزەکەت</string>
+    <string name="brink_settings_group_storage">دابەزاندن و هەڵگرتن</string>
+    <string name="brink_settings_group_privacy">تایبەتمەندی و پێشکەوتوو</string>
+    <string name="brink_settings_group_help">یارمەتی و پشتگیری</string>
+</resources>

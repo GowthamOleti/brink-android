@@ -66,10 +66,11 @@ the installed package and signing SHA-1, and Brink reads the profile from Google
 userinfo endpoint. That identity only names the account on the phone and
 preselects it for Drive; it creates no sync session, so cross-device library sync
 stays off, while Drive backup, restore and fresh-install recovery work.
-Either way, sign-in does not request Drive access or enable backups. To use Drive-backed library
-sync or restore, connect Drive separately from Library Backup with the same Google
-account. A fresh install with the same account checks for an existing library
-before publishing anything. The build and Worker require a matching Web OAuth
+After sign-in, Brink checks the selected account for a saved library. Google may
+prompt for access to Brink’s private app folder in Drive. Brink restores an empty
+library automatically and shows a preview before replacing a populated library.
+Manage recurring backups and saved versions from Library Backup. The build and
+Worker require a matching Web OAuth
 client in the same Cloud project:
 
 1. Configure the existing Brink sync Worker with the Web client ID in

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">ຄວາມໄວ, ສຽງ ແລະ ການຂ້າມ</string>
+    <string name="brink_settings_category_general_summary">ຄວາມໄວການຟັງເລີ່ມຕົ້ນ, ເອັບເຟັກສຽງ ແລະ ປຸ່ມຂ້າມ</string>
+    <string name="brink_settings_category_playback">ການຫຼິ້ນ ແລະ ເວລານອນ</string>
+    <string name="brink_settings_category_playback_summary">ຫຼິ້ນອັດຕະໂນມັດ, ການຫຼິ້ນຕໍ່, ຕົວຈັບເວລາ ແລະ ການສະແດງຜົນເຄື່ອງຫຼິ້ນ</string>
+    <string name="brink_settings_category_up_next_summary">ການແຕະ, ການສຸ່ມ ແລະ ການປັດຄິວ</string>
+    <string name="brink_settings_category_home_sections_summary">ສະແດງ ຫຼື ເຊື່ອງຊັ້ນຟັງຕໍ່</string>
+    <string name="brink_settings_category_notifications_summary">ການຄວບຄຸມມີເດຍ, ໜ້າຈໍລັອກ ແລະ ຕອນໃໝ່</string>
+    <string name="brink_settings_category_appearance">ຮູບລັກສະນະ ແລະ ຄວາມຮູ້ສຶກ</string>
+    <string name="brink_settings_category_appearance_summary">ຮູບແບບ, ຮູບປົກ, ວິດເຈັດ ແລະ ທາງລັດ</string>
+    <string name="brink_settings_category_inbox">ລາຍການຕອນ</string>
+    <string name="brink_settings_category_inbox_summary">ປຸ່ມຕອນ, ໜ້າຕ່າງການອອກ, ການຈັດກຸ່ມ ແລະ ຕົວກອງ</string>
+    <string name="brink_settings_category_storage">ບ່ອນເກັບຂໍ້ມູນ ແລະ ຂໍ້ມູນ</string>
+    <string name="brink_settings_category_storage_summary">ການໃຊ້ງານ, ການລ້າງ, ສະຖານທີ່ ແລະ ຂໍ້ມູນມືຖື</string>
+    <string name="brink_settings_category_auto_archive">ຈັດເກັບອັດຕະໂນມັດ</string>
+    <string name="brink_settings_category_auto_archive_summary">ຈັດເກັບຕອນທີ່ຫຼິ້ນແລ້ວ ແລະ ທີ່ບໍ່ເຄື່ອນໄຫວ</string>
+    <string name="brink_settings_category_auto_download_summary">ຕໍ່ໄປ, ຕອນໃໝ່, ລາຍການຫຼິ້ນ ແລະ ຂີດຈຳກັດ</string>
+    <string name="brink_settings_category_auto_add">ເພີ່ມອັດຕະໂນມັດໃສ່ຕໍ່ໄປ</string>
+    <string name="brink_settings_category_auto_add_summary">ເພີ່ມຕອນໃໝ່ຈາກພອດແຄສທີ່ເລືອກ</string>
+    <string name="brink_settings_category_headphones_summary">ປຸ່ມກ່ອນໜ້າ ແລະ ຖັດໄປ, ສຽງບຸກມາກ</string>
+    <string name="brink_settings_category_import_export">ນຳເຂົ້າ ແລະ ສົ່ງອອກ</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ແອັບອື່ນ ແລະ ການສຳຮອງຂໍ້ມູນ</string>
+    <string name="brink_settings_category_privacy_summary">ສິ່ງທີ່ Brink ເກັບໄວ້ ແລະ ບ່ອນເກັບ</string>
+    <string name="brink_settings_category_advanced_summary">ຄວາມແມ່ນຍຳການຂ້າມ ແລະ ແຄດ</string>
+    <string name="brink_settings_category_help">ຄວາມຊ່ວຍເຫຼືອ ແລະ ຄຳຕິຊົມ</string>
+    <string name="brink_settings_category_help_summary">ບັນຫາການຫຼິ້ນ ແລະ ການວິນິໄສ</string>
+    <string name="brink_settings_category_about_summary">ໃຫ້ຄະແນນ Brink, ໃບອະນຸຍາດ ແລະ ເວີຊັນ</string>
+    <string name="brink_settings_group_general">ທົ່ວໄປ</string>
+    <string name="brink_settings_group_queue">ຄິວຂອງທ່ານ</string>
+    <string name="brink_settings_group_storage">ດາວໂຫຼດ ແລະ ບ່ອນເກັບຂໍ້ມູນ</string>
+    <string name="brink_settings_group_privacy">ຄວາມເປັນສ່ວນຕົວ ແລະ ຂັ້ນສູງ</string>
+    <string name="brink_settings_group_help">ຄວາມຊ່ວຍເຫຼືອ ແລະ ການຊ່ວຍເຫຼືອ</string>
+</resources>

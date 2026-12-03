@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Το εικονίδιο στο launcher μπορεί να χρειαστεί λίγο να εμφανιστεί</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Δεν άνοιξε ο επιλογέας αρχείων. Δοκίμασε ξανά την εξαγωγή.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Εμφάνισε μια εκπομπή πριν αποκρύψεις άλλη.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Σημειώθηκε ως ακουσμένο</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Το playlist άλλαξε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Δεν ήταν δυνατή η φόρτωση του πιο πρόσφατου επεισοδίου.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Δεν ολοκληρώθηκε αυτό το αίτημα αναπαραγωγής. Δοκίμασε την Αναζήτηση ή διάλεξε ένα επεισόδιο.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Η αναπαραγωγή δεν συνδέθηκε. Άνοιξε ξανά το Brink για να δοκιμάσεις ξανά.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Η αλλαγή σου δεν αποθηκεύτηκε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Η πρόοδος ακρόασης δεν αποθηκεύτηκε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Η αποθηκευμένη πρόοδος ακρόασης δεν διαβάστηκε. Διατηρήθηκε για ανάκτηση.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Κανένα επεισόδιο δεν αρχειοθετήθηκε.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Η αρχειοθέτηση στα Εισερχόμενα δεν ολοκληρώθηκε.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Οι αλλαγές στα Εισερχόμενα αποθηκεύτηκαν. Η λίστα θα ανανεωθεί σύντομα.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Η αρχειοθέτηση δεν ολοκληρώθηκε. Οι αλλαγές που έγιναν διατηρήθηκαν.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Η διαχείριση λήψεων δεν ολοκληρώθηκε. Οι αλλαγές που έγιναν διατηρήθηκαν.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Η μετακίνηση των λήψεων δεν ολοκληρώθηκε. Οι λήψεις που μετακινήθηκαν διατηρήθηκαν.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Καμία εφαρμογή δεν μπορεί να το μοιραστεί.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Δημιουργία του κλιπ σου…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Δημιουργία του βίντεο κλιπ σου…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Τα στατιστικά ακρόασης μηδενίστηκαν</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Το επεισόδιο δεν ξεκίνησε ξανά. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Η αναπαραγωγή δεν ξεκίνησε σε αυτή τη θέση. Πάτα ξανά Αναπαραγωγή.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Το Επόμενο άλλαξε. Πάτα ξανά Αναπαραγωγή.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Η αναπαραγωγή δεν ξεκίνησε διατηρώντας το Επόμενο. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Διάλεξε ένα επεισόδιο για να αρχίσεις να ακούς.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Η αλλαγή στη βιβλιοθήκη δεν αποθηκεύτηκε.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Τα εξώφυλλα θα ανανεωθούν καθώς εμφανίζονται</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Δεν ήταν δυνατή η ανανέωση των εξωφύλλων. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Η αναπαραγωγή άλλαξε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Το Επόμενο εκκαθαρίστηκε. Επαναφορά από το ιστορικό ουράς.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Η αναπαραγωγή δεν τερματίστηκε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Αυτό το κεφάλαιο διαφήμισης δεν μπόρεσε να παραλειφθεί με ασφάλεια.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Η αναπαραγωγή άλλαξε. Άνοιξε ξανά τις ενέργειες επεισοδίου.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Οι ενέργειες επεισοδίου δεν ολοκληρώθηκαν. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Η ουρά άλλαξε, αλλά το ιστορικό αναίρεσης δεν αποθηκεύτηκε.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Δεν ήταν δυνατή η ταξινόμηση του Επόμενου. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Αυτό το ιστορικό ουράς ανήκει σε παλαιότερη βιβλιοθήκη.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Το ιστορικό ουράς δεν επαναφέρθηκε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Αφαιρέθηκε από το Επόμενο</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Η αναπαραγωγή άλλαξε πριν από την επεξεργασία της ουράς. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Το απόσπασμα δεν προστέθηκε στους σελιδοδείκτες.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Ο φάκελος σελιδοδεικτών δεν διαγράφηκε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Το ιστορικό ακρόασης εκκαθαρίστηκε</string>
+    <string name="brink_msg_download_added_cb2f53">Η λήψη προστέθηκε</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Αυτή η λήψη χρησιμοποιείται ή βρίσκεται στο Επόμενο. Αφαίρεσέ την από το Επόμενο ή τερμάτισε πρώτα την αναπαραγωγή.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Κράτα επιλεγμένο τουλάχιστον ένα κεφάλαιο.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Η επιλογή κεφαλαίου δεν αποθηκεύτηκε.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Διάλεξε ένα έγκυρο όνομα και εκπομπές για αυτή τη συλλογή.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Επεξεργάσου τα έξυπνα playlist που χρησιμοποιούν αυτόν τον φάκελο πριν τον διαγράψεις.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Δεν ήταν δυνατή η φόρτωση των επιλεγμένων επεισοδίων.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Διάλεξε επεισόδια που υπάρχουν σε αυτή τη βιβλιοθήκη.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Η μαζική ενέργεια δεν ολοκληρώθηκε. Οι αλλαγές που έγιναν διατηρήθηκαν.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Το Επόμενο είναι άδειο.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Η σειρά του playlist δεν αποθηκεύτηκε. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Έγινε εξαγωγή αντιγράφου της βιβλιοθήκης. Τα εισαγμένα αρχεία ήχου μένουν σε αυτή τη συσκευή.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Η βιβλιοθήκη σου επαναφέρθηκε από το αντίγραφο ασφαλείας του Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">Το αρχείο μετονομάστηκε</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Το εξώφυλλο ενημερώθηκε</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Ο ήχος εισήχθη</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Δεν υπάρχει τίποτα για αλλαγή</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Κανένα από αυτά δεν αρχειοθετήθηκε</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Κανένα από αυτά δεν ήταν στο Επόμενο</string>
+    <string name="brink_msg_these_were_already_played_de8420">Αυτά έχουν ήδη ακουστεί</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Κανένα από αυτά δεν σημειώθηκε ως ακουσμένο</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Αυτά έχουν ήδη επισημανθεί ως αγαπημένα</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Κανένα από αυτά δεν επισημάνθηκε ως αγαπημένο</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Αυτά έχουν ήδη ληφθεί</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Κανένα από αυτά δεν είχε λήψη για αφαίρεση</string>
+    <string name="brink_msg_episode_archived_e0ad04">Το επεισόδιο αρχειοθετήθηκε</string>
+    <string name="brink_msg_episode_unarchived_62130a">Το επεισόδιο επανήλθε από το αρχείο</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Δεν υπάρχουν επεισόδια για αρχειοθέτηση</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Δεν υπάρχουν αρχειοθετημένα επεισόδια σε αυτή την εκπομπή</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">προστατευμένες ή μη διαθέσιμες λήψεις διατηρήθηκαν</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Όλες οι λήψεις υπάρχουν ήδη</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Οι νέες λήψεις θα αποθηκεύονται στην κάρτα SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Οι νέες λήψεις θα αποθηκεύονται στον αποθηκευτικό χώρο του τηλεφώνου</string>
+    <string name="brink_msg_playing_on_a1b4b9">Αναπαραγωγή σε %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Δεν ήταν δυνατή η αναπαραγωγή σε %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Το ηχείο δεν απάντησε</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Δεν ήταν δυνατή η δημιουργία της λίστας podcast.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Δεν ήταν δυνατή η δημιουργία της κάρτας.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Δεν ήταν δυνατή η δημιουργία του κωδικού QR.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Δεν ήταν δυνατή η δημιουργία του κλιπ.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Δεν ήταν δυνατή η δημιουργία του βίντεο κλιπ.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Δεν ήταν δυνατή η δημιουργία της σύνοψής σου.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Δεν ήταν δυνατή η δημιουργία των διαγνωστικών.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Η προσωρινή μνήμη streaming εκκαθαρίστηκε</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Κάποιος αποθηκευμένος ήχος χρησιμοποιείται και διατηρήθηκε</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Η λήψη προστέθηκε με χρήση δεδομένων κινητής, αν χρειαστεί</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Δεν ήταν δυνατή η έναρξη αυτής της λήψης τώρα. Έλεγξε το Wi-Fi και τις ρυθμίσεις Εξοικονόμησης δεδομένων του Android.</string>
+    <string name="brink_msg_playing_next_b23445">Αναπαράγεται στη συνέχεια</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Μετακινήθηκε στο τέλος του Επόμενου</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Προστέθηκε στο Επόμενο</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Το Επόμενο έχει ήδη αυτή τη σειρά</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Η ουρά ταξινομήθηκε. Η αποθήκευση θα επαναληφθεί.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Η ουρά ταξινομήθηκε. Το ιστορικό αναίρεσης δεν αποθηκεύτηκε.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Η ουρά ταξινομήθηκε · Αναίρεση στο ιστορικό ουράς</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Η ουρά άλλαξε. Άνοιξε ξανά το ιστορικό ουράς και δοκίμασε ξανά.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Το Επόμενο επαναφέρθηκε</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Δεν υπάρχουν επεισόδια για προσθήκη</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Το ιστορικό αναίρεσης δεν αποθηκεύτηκε</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Το απόσπασμα προστέθηκε στους σελιδοδείκτες</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Αυτή η στιγμή υπάρχει ήδη στους σελιδοδείκτες</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Όλα τα επεισόδια έχουν ήδη ακουστεί</string>
+    <string name="brink_msg_download_removed_9f4bbd">Η λήψη αφαιρέθηκε</string>
+    <string name="brink_msg_download_cancelled_ba5475">Η λήψη ακυρώθηκε</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Κάτι πήγε στραβά. Δοκίμασε ξανά.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Δεν υπάρχουν νέα επεισόδια</string>
+    <string name="brink_msg_following_772802">Ακολουθείς το %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Ήδη στο %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">το playlist</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Τυχαία σειρά ενεργή. Ένα τυχαίο επεισόδιο από το Επόμενο παίζει στη συνέχεια.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Τυχαία σειρά ανενεργή</string>
+    <string name="brink_msg_added_to_b5883c">Προστέθηκε στο %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Η βιβλιοθήκη Google επαναφέρθηκε</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Η βιβλιοθήκη iPhone εισήχθη: %1$s, %2$s και %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Η προηγούμενη βιβλιοθήκη ανακτήθηκε</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Το αντίγραφο επαναφέρθηκε. Μπορείς να ανακτήσεις την προηγούμενη βιβλιοθήκη από το Αντίγραφο βιβλιοθήκης.</string>
+    <string name="brink_msg_file_deleted_80bb63">Το αρχείο διαγράφηκε</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Ακολούθησε εκπομπές για να χτίσεις τη ροή σου</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Οι εκπομπές σου είναι ενημερωμένες</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Επανάληψη για μη διαθέσιμες εκπομπές</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Δεν ήταν δυνατή η εξαγωγή των συνδρομών. Δοκίμασε να αποθηκεύσεις ξανά το αρχείο.</string>
+    <string name="brink_msg_unfollowed_ca1081">Έγινε διακοπή ακολούθησης: %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">μια παλαιότερη έκδοση του Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Ανάκτηση προηγούμενης βιβλιοθήκης;</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Αντικατάσταση αυτής της βιβλιοθήκης;</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Θα επανέλθει η βιβλιοθήκη από πριν από την τελευταία επαναφορά. Η τρέχουσα βιβλιοθήκη σου θα κρατηθεί ως αντίγραφο ανάκτησης.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Το αντίγραφο από %1$s περιέχει %2$s, %3$s και %4$s, μαζί με την πρόοδο ακρόασής σου. Οι λίστες επεισοδίων φορτώνονται ξανά από το feed κάθε εκπομπής. Θα αντικαταστήσει τη βιβλιοθήκη, το προφίλ και τις προτιμήσεις σου. Η τρέχουσα βιβλιοθήκη σου θα κρατηθεί ως αντίγραφο ανάκτησης. Τα αρχεία ήχου μένουν σε αυτό το τηλέφωνο.</string>
+    <string name="brink_msg_recover_4addbf">Ανάκτηση</string>
+    <string name="brink_msg_replace_library_d569e7">Αντικατάσταση βιβλιοθήκης</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d επεισόδιο αρχειοθετήθηκε</item>
+        <item quantity="other">%1$d επεισόδια αρχειοθετήθηκαν</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d επεισόδιο επανήλθε από το αρχείο</item>
+        <item quantity="other">%1$d επεισόδια επανήλθαν από το αρχείο</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d επεισόδιο αναπαράγεται στη συνέχεια</item>
+        <item quantity="other">%1$d επεισόδια αναπαράγονται στη συνέχεια</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d επεισόδιο προστέθηκε στο Επόμενο</item>
+        <item quantity="other">%1$d επεισόδια προστέθηκαν στο Επόμενο</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d επεισόδιο αφαιρέθηκε από το Επόμενο</item>
+        <item quantity="other">%1$d επεισόδια αφαιρέθηκαν από το Επόμενο</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d επεισόδιο σημειώθηκε ως ακουσμένο</item>
+        <item quantity="other">%1$d επεισόδια σημειώθηκαν ως ακουσμένα</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d επεισόδιο σημειώθηκε ως μη ακουσμένο</item>
+        <item quantity="other">%1$d επεισόδια σημειώθηκαν ως μη ακουσμένα</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d επεισόδιο επισημάνθηκε ως αγαπημένο</item>
+        <item quantity="other">%1$d επεισόδια επισημάνθηκαν ως αγαπημένα</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d επεισόδιο δεν επισημαίνεται πλέον ως αγαπημένο</item>
+        <item quantity="other">%1$d επεισόδια δεν επισημαίνονται πλέον ως αγαπημένα</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d λήψη προστέθηκε</item>
+        <item quantity="other">%1$d λήψεις προστέθηκαν</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d λήψη αφαιρέθηκε</item>
+        <item quantity="other">%1$d λήψεις αφαιρέθηκαν</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d διατηρήθηκε για αναπαραγωγή</item>
+        <item quantity="other">%1$d διατηρήθηκαν για αναπαραγωγή</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d λήψη ενημερώθηκε</item>
+        <item quantity="other">%1$d λήψεις ενημερώθηκαν</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Μετακινήθηκε %1$d λήψη</item>
+        <item quantity="other">Μετακινήθηκαν %1$d λήψεις</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d έμεινε στην αρχική του θέση</item>
+        <item quantity="other">%1$d έμειναν στην αρχική τους θέση</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Προστέθηκε %1$d στο Επόμενο</item>
+        <item quantity="other">Προστέθηκαν %1$d στο Επόμενο</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d μη διαθέσιμο επεισόδιο παραλείφθηκε</item>
+        <item quantity="other">%1$d μη διαθέσιμα επεισόδια παραλείφθηκαν</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d νέο επεισόδιο</item>
+        <item quantity="other">%1$d νέα επεισόδια</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d παραλείφθηκε ή δεν είναι διαθέσιμο</item>
+        <item quantity="other">%1$d παραλείφθηκαν ή δεν είναι διαθέσιμα</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Προστέθηκε %1$d επεισόδιο στο %2$s</item>
+        <item quantity="other">Προστέθηκαν %1$d επεισόδια στο %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Αποθηκεύτηκε %1$d επεισόδιο στο «%2$s»</item>
+        <item quantity="other">Αποθηκεύτηκαν %1$d επεισόδια στο «%2$s»</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d εκπομπή</item>
+        <item quantity="other">%1$d εκπομπές</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d playlist</item>
+        <item quantity="other">%1$d playlist</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d σελιδοδείκτης</item>
+        <item quantity="other">%1$d σελιδοδείκτες</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Ακολουθείς %1$d podcast</item>
+        <item quantity="other">Ακολουθείς %1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d ήδη ακολουθείται</item>
+        <item quantity="other">%1$d ήδη ακολουθούνται</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d μη διαθέσιμο</item>
+        <item quantity="other">%1$d μη διαθέσιμα</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d αρχείο διαγράφηκε</item>
+        <item quantity="other">%1$d αρχεία διαγράφηκαν</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">Ενημερώθηκε %1$d από %2$d εκπομπή</item>
+        <item quantity="other">Ενημερώθηκαν %1$d από %2$d εκπομπές</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ήδη ανανεώνεται</item>
+        <item quantity="other">%1$d ήδη ανανεώνονται</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d δεν έχει feed εκδότη</item>
+        <item quantity="other">%1$d δεν έχουν feed εκδότη</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Έγινε εξαγωγή %1$d συνδρομής podcast.</item>
+        <item quantity="other">Έγινε εξαγωγή %1$d συνδρομών podcast.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcast που ακολουθείς</item>
+        <item quantity="other">%1$d podcast που ακολουθείς</item>
+    </plurals>
+</resources>

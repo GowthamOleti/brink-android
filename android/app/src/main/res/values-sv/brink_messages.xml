@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Din startskärm kan behöva en stund för att visa den nya ikonen</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Filväljaren kunde inte öppnas. Försök exportera igen.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Visa en podcast igen innan du döljer en annan.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Markerad som spelad</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Spellistan ändrades. Försök igen.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Det senaste avsnittet kunde inte läsas in.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Den här uppspelningsbegäran kunde inte slutföras. Prova Sök eller välj ett avsnitt.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Uppspelningen kunde inte ansluta. Öppna Brink igen för att försöka på nytt.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Din ändring kunde inte sparas. Försök igen.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Lyssningsframsteget kunde inte sparas. Försök igen.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Ditt sparade lyssningsframsteg kunde inte läsas. Det har behållits för återställning.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Inga avsnitt kunde arkiveras.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Arkiveringen i Inkorg kunde inte slutföras.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Ändringar i Inkorg sparades. Listan uppdateras snart.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Den här arkiveringen kunde inte slutföras. Slutförda ändringar har behållits.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Nedladdningshanteringen kunde inte slutföras. Slutförda ändringar har behållits.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Flytten av nedladdningar kunde inte slutföras. Nedladdningar som redan flyttats har behållits.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Ingen app kan dela detta.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Skapar ditt klipp…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Skapar ditt videoklipp…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Lyssningsstatistik återställd</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Det här avsnittet kunde inte startas om. Försök igen.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Uppspelningen kunde inte starta vid den positionen. Tryck på Spela upp igen.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Nästa har ändrats. Tryck på Spela upp igen.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Uppspelningen kunde inte starta medan Nästa bevarades. Försök igen.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Välj ett avsnitt för att börja lyssna.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Den ändringen i biblioteket kunde inte sparas.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Omslag uppdateras när de visas</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Omslaget kunde inte uppdateras. Försök igen.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Uppspelningen ändrades. Försök igen.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Nästa har rensats. Återställ den från köhistoriken.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Uppspelningen kunde inte avslutas. Försök igen.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Det här reklamkapitlet kunde inte hoppas över på ett säkert sätt.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Uppspelningen ändrades. Öppna avsnittsåtgärderna igen.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Avsnittsåtgärderna kunde inte slutföras. Försök igen.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Kön ändrades, men ångrahistoriken kunde inte sparas.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Nästa kunde inte sorteras. Försök igen.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Den här köhistoriken tillhör ett äldre bibliotek.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Köhistoriken kunde inte återställas. Försök igen.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Borttagen från Nästa</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Uppspelningen ändrades före köändringen. Försök igen.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Stycket kunde inte bokmärkas.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Bokmärkesmappen kunde inte tas bort. Försök igen.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Lyssningshistoriken rensad</string>
+    <string name="brink_msg_download_added_cb2f53">Nedladdning tillagd</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Den här nedladdningen används eller finns i Nästa. Ta bort den från Nästa eller avsluta uppspelningen först.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Behåll minst ett kapitel markerat.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Kapitelvalet kunde inte sparas.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Välj ett giltigt namn och podcaster för den här samlingen.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Redigera de smarta spellistorna som använder den här mappen innan du tar bort den.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">De valda avsnitten kunde inte läsas in.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Välj avsnitt som finns i det här biblioteket.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Massåtgärden kunde inte slutföras. Dina slutförda ändringar har behållits.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Nästa är tom.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Spellistans ordning kunde inte sparas. Försök igen.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Bibliotekssäkerhetskopia exporterad. Importerade ljudfiler finns kvar på den här enheten.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Ditt bibliotek återställdes från din Android-säkerhetskopia.</string>
+    <string name="brink_msg_file_renamed_1610cf">Filen har bytt namn</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Omslag uppdaterat</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Ljud importerat</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Inget att ändra</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Inget av dessa arkiverades</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Inget av dessa fanns i Nästa</string>
+    <string name="brink_msg_these_were_already_played_de8420">Dessa var redan spelade</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Inget av dessa markerades som spelat</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Dessa är redan gillade</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Inget av dessa gillades</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Dessa är redan nedladdade</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Inget av dessa hade en nedladdning att ta bort</string>
+    <string name="brink_msg_episode_archived_e0ad04">Avsnitt arkiverat</string>
+    <string name="brink_msg_episode_unarchived_62130a">Avsnitt hämtat från arkivet</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Inga avsnitt att arkivera</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Inga arkiverade avsnitt i den här podcasten</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">skyddade eller otillgängliga nedladdningar behölls</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Alla nedladdningar finns redan</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Nya nedladdningar sparas på SD-kortet</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Nya nedladdningar sparas i telefonens lagring</string>
+    <string name="brink_msg_playing_on_a1b4b9">Spelar på %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Kunde inte spela på %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Högtalaren svarade inte</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Podcastlistan kunde inte skapas.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kortet kunde inte skapas.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR-koden kunde inte skapas.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Klippet kunde inte skapas.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Videoklippet kunde inte skapas.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Din sammanfattning kunde inte skapas.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostiken kunde inte skapas.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Strömningscache rensad</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Viss cachad ljudfil används och behölls</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Nedladdning tillagd, med mobildata vid behov</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Kunde inte starta nedladdningen nu. Kontrollera Wi-Fi och Androids inställningar för Databesparing.</string>
+    <string name="brink_msg_playing_next_b23445">Spelas härnäst</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Flyttad till slutet av Nästa</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Tillagd i Nästa</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Nästa har redan den här ordningen</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Kön sorterad. Sparningen görs om.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Kön sorterad. Ångrahistoriken kunde inte sparas.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Kön sorterad · Ångra i köhistoriken</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Kön ändrades. Öppna köhistoriken igen och försök på nytt.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Nästa återställd</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Inga avsnitt att lägga till</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Ångrahistoriken kunde inte sparas</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Stycke bokmärkt</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Det här ögonblicket är redan bokmärkt</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Alla avsnitt är redan spelade</string>
+    <string name="brink_msg_download_removed_9f4bbd">Nedladdning borttagen</string>
+    <string name="brink_msg_download_cancelled_ba5475">Nedladdning avbruten</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Något gick fel. Försök igen.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Inga nya avsnitt</string>
+    <string name="brink_msg_following_772802">Följer nu %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Finns redan i %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">spellistan</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Blanda på. Ett slumpat avsnitt från Nästa spelas härnäst.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Blanda av</string>
+    <string name="brink_msg_added_to_b5883c">Tillagd i %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google-bibliotek återställt</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone-bibliotek importerat: %1$s, %2$s och %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Tidigare bibliotek återskapat</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Säkerhetskopia återställd. Ditt tidigare bibliotek kan återskapas från Bibliotekssäkerhetskopia.</string>
+    <string name="brink_msg_file_deleted_80bb63">Fil borttagen</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Följ podcaster för att bygga ditt flöde</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Dina podcaster är uppdaterade</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Försök igen med otillgängliga podcaster</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Prenumerationerna kunde inte exporteras. Försök spara filen igen.</string>
+    <string name="brink_msg_unfollowed_ca1081">Följer inte längre %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">en tidigare Brink-version</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Återskapa tidigare bibliotek?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Ersätta det här biblioteket?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Detta tar tillbaka biblioteket från före din senaste återställning. Ditt nuvarande bibliotek behålls som en återskapningskopia.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Säkerhetskopian från %1$s innehåller %2$s, %3$s och %4$s, med ditt lyssningsframsteg. Avsnittslistor läses in igen från varje podcasts flöde. Den ersätter ditt bibliotek, din profil och dina inställningar. Ditt nuvarande bibliotek behålls som en återskapningskopia. Ljudfiler finns kvar på den här telefonen.</string>
+    <string name="brink_msg_recover_4addbf">Återskapa</string>
+    <string name="brink_msg_replace_library_d569e7">Ersätt bibliotek</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d avsnitt arkiverat</item>
+        <item quantity="other">%1$d avsnitt arkiverade</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d avsnitt hämtat från arkivet</item>
+        <item quantity="other">%1$d avsnitt hämtade från arkivet</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d avsnitt spelas härnäst</item>
+        <item quantity="other">%1$d avsnitt spelas härnäst</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d avsnitt tillagt i Nästa</item>
+        <item quantity="other">%1$d avsnitt tillagda i Nästa</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d avsnitt borttaget från Nästa</item>
+        <item quantity="other">%1$d avsnitt borttagna från Nästa</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d avsnitt markerat som spelat</item>
+        <item quantity="other">%1$d avsnitt markerade som spelade</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d avsnitt markerat som ospelat</item>
+        <item quantity="other">%1$d avsnitt markerade som ospelade</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d avsnitt gillat</item>
+        <item quantity="other">%1$d avsnitt gillade</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d avsnitt inte längre gillat</item>
+        <item quantity="other">%1$d avsnitt inte längre gillade</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d nedladdning tillagd</item>
+        <item quantity="other">%1$d nedladdningar tillagda</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d nedladdning borttagen</item>
+        <item quantity="other">%1$d nedladdningar borttagna</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d behölls för uppspelning</item>
+        <item quantity="other">%1$d behölls för uppspelning</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d nedladdning uppdaterad</item>
+        <item quantity="other">%1$d nedladdningar uppdaterade</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d nedladdning flyttad</item>
+        <item quantity="other">%1$d nedladdningar flyttade</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d blev kvar på sin ursprungliga plats</item>
+        <item quantity="other">%1$d blev kvar på sin ursprungliga plats</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d tillagd i Nästa</item>
+        <item quantity="other">%1$d tillagda i Nästa</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d otillgängligt avsnitt hoppades över</item>
+        <item quantity="other">%1$d otillgängliga avsnitt hoppades över</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d nytt avsnitt</item>
+        <item quantity="other">%1$d nya avsnitt</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d överhoppad eller otillgänglig</item>
+        <item quantity="other">%1$d överhoppade eller otillgängliga</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d avsnitt tillagt i %2$s</item>
+        <item quantity="other">%1$d avsnitt tillagda i %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d avsnitt sparat i ”%2$s”</item>
+        <item quantity="other">%1$d avsnitt sparade i ”%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podcast</item>
+        <item quantity="other">%1$d podcaster</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d spellista</item>
+        <item quantity="other">%1$d spellistor</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d bokmärke</item>
+        <item quantity="other">%1$d bokmärken</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d podcast följd</item>
+        <item quantity="other">%1$d podcaster följda</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d följs redan</item>
+        <item quantity="other">%1$d följs redan</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d otillgänglig</item>
+        <item quantity="other">%1$d otillgängliga</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d fil borttagen</item>
+        <item quantity="other">%1$d filer borttagna</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d av %2$d podcast uppdaterad</item>
+        <item quantity="other">%1$d av %2$d podcaster uppdaterade</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d uppdateras redan</item>
+        <item quantity="other">%1$d uppdateras redan</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d har inget utgivarflöde</item>
+        <item quantity="other">%1$d har inget utgivarflöde</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d podcastprenumeration exporterad.</item>
+        <item quantity="other">%1$d podcastprenumerationer exporterade.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d följd podcast</item>
+        <item quantity="other">%1$d följda podcaster</item>
+    </plurals>
+</resources>

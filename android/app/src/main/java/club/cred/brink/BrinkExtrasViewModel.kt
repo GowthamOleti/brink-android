@@ -55,7 +55,7 @@ internal val brinkTopics = BrinkOnboardingPolicy.topics.map(BrinkOnboardingTopic
 internal data class BrinkExtrasState(
     val loaded: Boolean = false, val onboardingComplete: Boolean = false, val displayName: String = "", val topics: Set<String> = emptySet(),
     val articles: List<NewsArticle> = emptyList(), val savedArticles: List<NewsArticle> = emptyList(),
-    val followedPublishers: Set<String> = emptySet(), val loading: Boolean = false, val error: String? = null,
+    val followedPublishers: Set<String> = emptySet(), val loading: Boolean = false, @androidx.annotation.StringRes val error: Int? = null,
     val refreshedAt: Long = 0, val photo: String? = null,
 )
 
@@ -72,7 +72,7 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
     private var cleared = false
     private var mutationGeneration = 0L
     private val pendingWrites = mutableSetOf<Long>()
-    private var writeError: String? = null
+    private var writeError: Int? = null
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> requestReload() }
 
     init {
@@ -89,7 +89,7 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
     private fun profileLoadFailed() {
         // A failed read must not send an existing listener through onboarding and overwrite it.
         mutableState.update { it.copy(loaded = true, onboardingComplete = true,
-            error = "Your profile could not load. The saved data has been kept; try again.") }
+            error = R.string.brink_ui2_profile_load_failed) }
     }
 
     /** Multiple keys commit together. Read one coherent profile snapshot rather than once per key. */
@@ -134,7 +134,7 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
                 if (epoch == BrinkStorage.restoreEpoch()) {
-                    writeError = "Your profile change could not be saved. Please try again."
+                    writeError = R.string.brink_ui2_profile_save_failed
                     onFailure()
                 }
             } finally {

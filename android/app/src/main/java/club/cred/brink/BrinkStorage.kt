@@ -204,6 +204,24 @@ internal object BrinkStorage {
         }
     }
 
+    internal fun catalogLatestEligibleIds(context: Context, slot: String, expected: Int, until: Long,
+        eligible: (String) -> Boolean): List<String>? = transaction(context) {
+        val range = arrayOf("$CATALOG_PREVIEW_PREFIX$slot/", "$CATALOG_PREVIEW_PREFIX${slot}0")
+        val db = database(context)
+        val count = db.rawQuery("SELECT count(*) FROM episode_browse_keys WHERE name >= ? AND name < ?", range).use {
+            check(it.moveToFirst()); it.getInt(0)
+        }
+        if (count != expected) return@transaction null
+        db.rawQuery("SELECT id FROM episode_browse_keys WHERE name >= ? AND name < ? AND published > 0 AND published <= ? " +
+            "ORDER BY published DESC, id ASC", range + until.toString()).use { rows ->
+            while (rows.moveToNext()) {
+                val id = rows.getString(0)
+                if (eligible(id)) return@transaction listOf(id)
+            }
+        }
+        emptyList()
+    }
+
     /** Reads one small batch of previews. The optional body check uses only the name index. */
     internal fun readCatalogPreviews(context: Context, names: List<String>, requireBodies: Boolean,
         consume: (String, String) -> Unit) = synchronized(lock) {

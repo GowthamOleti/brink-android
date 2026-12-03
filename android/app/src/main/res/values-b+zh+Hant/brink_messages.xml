@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">啟動器可能需要片刻才會顯示新圖示</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">檔案選擇器無法開啟。請再試一次匯出。</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">請先取消隱藏一個節目，再隱藏其他節目。</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">已標示為已播放</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">播放清單已變更。請再試一次。</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">無法載入最新一集。</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">無法完成此播放要求。請試試搜尋或選擇一個單集。</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">播放無法連線。請重新開啟 Brink 再試一次。</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">無法儲存你的變更。請再試一次。</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">無法儲存收聽進度。請再試一次。</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">無法讀取已儲存的收聽進度。該進度已保留以便復原。</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">沒有單集可以封存。</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">收件匣封存動作未能完成。</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">收件匣變更已儲存。列表即將重新整理。</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">此封存動作未能完成。已完成的變更已保留。</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">下載管理未能完成。已完成的變更已保留。</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">移動下載未能完成。已移動的下載已保留。</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">沒有 App 可以分享此內容。</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">正在製作你的片段…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">正在製作你的影片片段…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">收聽統計已重設</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">此單集無法重新開始播放。請再試一次。</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">無法從該位置開始播放。請再次點按播放。</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">接下來播放已變更。請再次點按播放。</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">保留接下來播放時無法開始播放。請再試一次。</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">選擇一個單集開始收聽。</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">無法儲存該媒體庫變更。</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">封面圖片將在出現時重新整理</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">無法重新整理封面圖片。請再試一次。</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">播放狀態已變更。請再試一次。</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">接下來播放已清空。可從佇列記錄中復原。</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">無法結束播放。請再試一次。</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">無法安全跳過此廣告章節。</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">播放狀態已變更。請再次開啟單集動作。</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">單集動作未能完成。請再試一次。</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">佇列已變更，但無法儲存其還原記錄。</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">無法排序接下來播放。請再試一次。</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">此佇列記錄屬於較舊的媒體庫。</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">無法復原佇列記錄。請再試一次。</string>
+    <string name="brink_msg_removed_from_up_next_410e02">已從接下來播放中移除</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">佇列編輯前播放狀態已變更。請再試一次。</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">無法為該段內容加入書籤。</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">無法刪除該書籤資料夾。請再試一次。</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">收聽記錄已清除</string>
+    <string name="brink_msg_download_added_cb2f53">已加入下載</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">此下載正在使用或在接下來播放中。請先將其從接下來播放移除或結束播放。</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">請至少保留一個所選章節。</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">無法儲存章節選擇。</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">請為此合輯選擇有效的名稱和節目。</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">請先編輯使用此資料夾的智慧型播放清單，再將其刪除。</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">無法載入所選單集。</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">請選擇此媒體庫中可用的單集。</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">批次動作未能完成。你已完成的變更已保留。</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">接下來播放是空的。</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">無法儲存播放清單順序。請再試一次。</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">媒體庫備份已匯出。匯入的音訊檔案仍保留在此裝置上。</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">你的媒體庫已從 Android 備份還原。</string>
+    <string name="brink_msg_file_renamed_1610cf">檔案已重新命名</string>
+    <string name="brink_msg_artwork_updated_42b4cb">封面圖片已更新</string>
+    <string name="brink_msg_audio_imported_d1d5e5">音訊已匯入</string>
+    <string name="brink_msg_nothing_to_change_b0929a">無須變更</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">這些都沒有被封存</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">這些都不在接下來播放中</string>
+    <string name="brink_msg_these_were_already_played_de8420">這些已經播放過了</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">這些都沒有播放過</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">這些已經標示為喜歡</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">這些都沒有被標示為喜歡</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">這些已經下載過了</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">這些都沒有可移除的下載</string>
+    <string name="brink_msg_episode_archived_e0ad04">單集已封存</string>
+    <string name="brink_msg_episode_unarchived_62130a">單集已取消封存</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">沒有可封存的單集</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">此節目中沒有已封存的單集</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">受保護或無法使用的下載已保留</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">所有下載均已存在</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">新下載將儲存到 SD 卡</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">新下載將儲存到手機儲存空間</string>
+    <string name="brink_msg_playing_on_a1b4b9">正在 %1$s 上播放</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">無法在 %1$s 上播放</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">喇叭沒有回應</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">無法建立 Podcast 列表。</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">無法建立卡片。</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">無法建立 QR code。</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">無法建立片段。</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">無法建立影片片段。</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">無法建立你的回顧。</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">無法建立診斷資訊。</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">串流快取已清除</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">部分快取音訊正在使用，已保留</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">如有需要，將使用行動數據加入下載</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">現在無法開始此下載。請檢查 Wi-Fi 和 Android 數據節省模式設定。</string>
+    <string name="brink_msg_playing_next_b23445">下一個播放</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">已移到接下來播放的最後</string>
+    <string name="brink_msg_added_to_up_next_a2f639">已加入接下來播放</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">接下來播放已是此順序</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">佇列已排序。將重試儲存。</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">佇列已排序。無法儲存還原記錄。</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">佇列已排序 · 可在佇列記錄中還原</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">佇列已變更。請重新開啟佇列記錄再試一次。</string>
+    <string name="brink_msg_up_next_restored_4bc669">接下來播放已復原</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">沒有可加入的單集</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">無法儲存還原記錄</string>
+    <string name="brink_msg_passage_bookmarked_70066d">已為該段內容加入書籤</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">此時刻已加入書籤</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">所有單集均已播放</string>
+    <string name="brink_msg_download_removed_9f4bbd">已移除下載</string>
+    <string name="brink_msg_download_cancelled_ba5475">已取消下載</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">發生錯誤。請再試一次。</string>
+    <string name="brink_msg_no_new_episodes_8116fb">沒有新單集</string>
+    <string name="brink_msg_following_772802">正在追蹤 %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">已在 %1$s 中</string>
+    <string name="brink_msg_the_playlist_0bed1e">播放清單</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">已開啟隨機播放。接下來播放中的隨機一集將接著播放。</string>
+    <string name="brink_msg_shuffle_off_e59f97">已關閉隨機播放</string>
+    <string name="brink_msg_added_to_b5883c">已加入 %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">已還原 Google 媒體庫</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">已匯入 iPhone 媒體庫：%1$s、%2$s 和 %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">已找回先前的媒體庫</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">備份已還原。你可從「媒體庫備份」找回先前的媒體庫。</string>
+    <string name="brink_msg_file_deleted_80bb63">檔案已刪除</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">追蹤節目以建立你的動態</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">你的節目都是最新的</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">重試無法使用的節目</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">無法匯出訂閱。請試著重新儲存檔案。</string>
+    <string name="brink_msg_unfollowed_ca1081">已取消追蹤 %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">較早的 Brink 版本</string>
+    <string name="brink_msg_recover_previous_library_c1b200">復原先前的媒體庫？</string>
+    <string name="brink_msg_replace_this_library_cf0d81">取代此媒體庫？</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">這會帶回你上次還原前的媒體庫。你目前的媒體庫將保留為復原副本。</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s 的備份包含 %2$s、%3$s 和 %4$s，以及你的收聽進度。單集列表會從各節目的訂閱來源重新載入。此備份會取代你的媒體庫、個人檔案和偏好設定。你目前的媒體庫將保留為復原副本。音訊檔案仍保留在此手機上。</string>
+    <string name="brink_msg_recover_4addbf">復原</string>
+    <string name="brink_msg_replace_library_d569e7">取代媒體庫</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">已封存 %1$d 個單集</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">已取消封存 %1$d 個單集</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">%1$d 個單集將接著播放</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">已將 %1$d 個單集加入接下來播放</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">已從接下來播放中移除 %1$d 個單集</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">已將 %1$d 個單集標示為已播放</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">已將 %1$d 個單集標示為未播放</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">已將 %1$d 個單集標示為喜歡</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">已取消喜歡 %1$d 個單集</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">已加入 %1$d 個下載</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">已移除 %1$d 個下載</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d 個已保留用於播放</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">已更新 %1$d 個下載</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">已移動 %1$d 個下載</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d 個仍在原位置</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">已將 %1$d 個加入接下來播放</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">已跳過 %1$d 個無法使用的單集</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">%1$d 個新單集</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d 個已跳過或無法使用</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">已將 %1$d 個單集加入 %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">已將 %1$d 個單集儲存到「%2$s」</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">%1$d 個節目</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">%1$d 個播放清單</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">%1$d 個書籤</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">已追蹤 %1$d 個 Podcast</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d 個已追蹤</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d 個無法使用</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">已刪除 %1$d 個檔案</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">已更新 %1$d/%2$d 個節目</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d 個正在重新整理</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d 個沒有發布者訂閱來源</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">已匯出 %1$d 個 Podcast 訂閱。</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">%1$d 個已追蹤的 Podcast</item>
+    </plurals>
+</resources>

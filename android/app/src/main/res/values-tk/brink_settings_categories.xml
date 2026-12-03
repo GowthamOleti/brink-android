@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Tizlik, ses we geçirmek</string>
+    <string name="brink_settings_category_general_summary">Esasy diňlemek tizligi, ses effektleri we geçirmek düwmeleri</string>
+    <string name="brink_settings_category_playback">Oýnatmak we ýatmazdan öň</string>
+    <string name="brink_settings_category_playback_summary">Awtomatik oýnatmak, dowam etmek, taýmerler we pleýeriň görnüşi</string>
+    <string name="brink_settings_category_up_next_summary">Basyş hereketi, garmak we nobatdaky süýşürmek hereketleri</string>
+    <string name="brink_settings_category_home_sections_summary">“Diňlemegi dowam et” bölümini görkezmek ýa-da gizlemek</string>
+    <string name="brink_settings_category_notifications_summary">Media dolandyryşy, gulp ekrany we täze bölümler</string>
+    <string name="brink_settings_category_appearance">Daş görnüşi we duýgusy</string>
+    <string name="brink_settings_category_appearance_summary">Tema, suratlar, widgetler we gysga ýollar</string>
+    <string name="brink_settings_category_inbox">Bölüm sanawlary</string>
+    <string name="brink_settings_category_inbox_summary">Bölüm düwmeleri, çykarylyş möhletleri, toparlamak we süzgüçler</string>
+    <string name="brink_settings_category_storage">Saklaýyş we maglumatlar</string>
+    <string name="brink_settings_category_storage_summary">Ulanyş, arassalamak, ýerleşiş we mobil maglumatlar</string>
+    <string name="brink_settings_category_auto_archive">Awto arhiw</string>
+    <string name="brink_settings_category_auto_archive_summary">Diňlenen we işjeň däl bölümleri arhiwlemek</string>
+    <string name="brink_settings_category_auto_download_summary">Indiki, täze bölümler, pleýlistler we çäklendirmeler</string>
+    <string name="brink_settings_category_auto_add">Indikä awto goşmak</string>
+    <string name="brink_settings_category_auto_add_summary">Saýlanan podkastlaryň täze çykarylyşlaryny goşmak</string>
+    <string name="brink_settings_category_headphones_summary">Öňki we indiki düwmeler, bellik sesi</string>
+    <string name="brink_settings_category_import_export">Import we eksport</string>
+    <string name="brink_settings_category_import_export_summary">OPML, başga programmalar we ätiýaçlyk nusgalary</string>
+    <string name="brink_settings_category_privacy_summary">Brink nämäni we nirede saklaýar</string>
+    <string name="brink_settings_category_advanced_summary">Gözlemegiň takyklygy we keşlemek</string>
+    <string name="brink_settings_category_help">Kömek we pikir</string>
+    <string name="brink_settings_category_help_summary">Oýnatmak meseleleri we diagnostika</string>
+    <string name="brink_settings_category_about_summary">Brink-i baha ber, ygtyýarnamalar we wersiýa</string>
+    <string name="brink_settings_group_general">Umumy</string>
+    <string name="brink_settings_group_queue">Siziň nobatyňyz</string>
+    <string name="brink_settings_group_storage">Ýüklemeler we saklaýyş</string>
+    <string name="brink_settings_group_privacy">Gizlinlik we ösen</string>
+    <string name="brink_settings_group_help">Kömek we goldaw</string>
+</resources>

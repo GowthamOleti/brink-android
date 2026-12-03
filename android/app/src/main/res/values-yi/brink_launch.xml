@@ -62,9 +62,9 @@
     <string name="brink_apple_sign_in_expired">דיין Brink צייכן אין איז אויסגעגאנגען. קלאָץ אין מיט עפּל ווידער.</string>
     <string name="brink_apple_sign_in_retry">עפּל צייכן אין איז נישט פאַרטיק. ביטע פּרוּווט ווידער.</string>
     <string name="brink_apple_sign_in_unavailable">עפּל צייכן-אין איז אַנאַוויילאַבאַל רעכט איצט. ביטע פּרוּווט ווידער.</string>
-    <string name="brink_apple_sign_in_waiting">ענדיקן זיך מיט עפּל אין דיין בלעטערער, ​​​​און צוריקקומען צו Brink.</string>
+    <string name="brink_apple_sign_in_waiting">ענדיקן זיך מיט עפּל אין דיין בלעטערער, און צוריקקומען צו Brink.</string>
     <string name="brink_apple_signed_in">איינגעשריבן מיט עפּל</string>
-    <string name="brink_assistant_description">געפֿינען עפּיסאָודז אין Brink, פירן אַרויף ווייַטער, שפּאָרן דאַונלאָודז און בוקמאַרקס, קאָנטראָלירן פּלייבאַק און שטעלן אַ שלאָפן טייַמער.</string>
+    <string name="brink_assistant_description">געפֿינט עפּיזאָדן אין Brink, פאַרוואַלט די הער־ריי, שפּאָרט דאַונלאָודז און בוקמאַרקס, קאָנטראָלירט די אָפּשפּילונג און שטעלט אַ שלאָף־טייַמער.</string>
     <string name="brink_assistant_playback_channel">פּלייבאַק ריקוועס</string>
     <string name="brink_assistant_playback_message">צאַפּן אויף די Brink אָנזאָג צו עפֿענען דעם עפּיזאָד, און דריקן פּלייַ.</string>
     <string name="brink_assistant_playback_title">עפענען עפּיזאָד אין Brink</string>
@@ -72,7 +72,7 @@
     <string name="brink_backup_google_drive">Google Drive</string>
     <string name="brink_backup_include_audio">באַקקופּ ימפּאָרטיד אַודיאָ</string>
     <string name="brink_backup_include_audio_detail">צופֿעליקער טעקעס איר אַרייַנפיר צו דיין פּריוואַט Google Drive סטאָרידזש. יגזיסטינג באַקאַפּ ווערסיעס האַלטן זייער קאפיעס אויב איר קער דעם אַוועק.</string>
-    <string name="brink_backup_restore_section">ריסטאָר</string>
+    <string name="brink_backup_restore_section">אומקערן</string>
     <string name="brink_backup_save_section">צוריק אַרויף</string>
     <string name="brink_bedtime_auto_restart">ריסטאַרט ווען איך נעמענ זיכ ווידער</string>
     <string name="brink_bedtime_auto_restart_help">ריסטאַרט ווען איר נעמענ זיכ ווידער פּלייבאַק אין איין מינוט נאָך די סוף פון בעדטיים.</string>
@@ -102,13 +102,13 @@
     <string name="brink_bedtime_shake_unavailable">שייק ריסטאַרט איז ניט בנימצא אויף דעם מיטל.</string>
     <string name="brink_bedtime_start">אָנהייב טייַמער</string>
     <string name="brink_bedtime_timer_running">טיימער פליסנדיק</string>
-    <string name="brink_bedtime_turn_off">קער אַוועק</string>
+    <string name="brink_bedtime_turn_off">אויסלעשן</string>
     <string name="brink_bedtime_update">דערהייַנטיקן טייַמער</string>
     <string name="brink_bottom_player">דנאָ נאַוויגאַציע</string>
     <string name="brink_car_download_episode">אראפקאפיע עפּיזאָד</string>
-    <string name="brink_car_queue_last">לייג צו די סוף פון Up Next</string>
+    <string name="brink_car_queue_last">לייג צו צום סוף פון דער הער־ריי</string>
     <string name="brink_car_queue_next">שפּיל ווייַטער</string>
-    <string name="brink_card_cover">דעקן</string>
+    <string name="brink_card_cover">דעקל</string>
     <string name="brink_card_editorial">עדיטאָריאַל</string>
     <string name="brink_card_format">פֿאָרמאַט</string>
     <string name="brink_card_minimal">מינימאַל</string>
@@ -167,7 +167,7 @@
     <string name="brink_empty_inbox_yesterday">קיין ריליסיז נעכטן</string>
     <string name="brink_empty_internet_settings">אינטערנעט סעטטינגס</string>
     <string name="brink_empty_liked">קיין לייקט עפּאַסאָודז</string>
-    <string name="brink_empty_liked_support">ווי אַן עפּיזאָד צו געפֿינען עס דאָ.</string>
+    <string name="brink_empty_liked_support">צייכן אַן עפּיזאָד ווי באַליבט כּדי אים דאָ צו געפֿינען.</string>
     <string name="brink_empty_offline">קיין אינטערנעט פֿאַרבינדונג</string>
     <string name="brink_empty_offline_chapters">פאַרבינדן צו דער אינטערנעץ צו לאָדן קאַפּיטל מאַרקערס פֿאַר דעם עפּיזאָד.</string>
     <string name="brink_empty_offline_inbox">פאַרבינדן צו קאָנטראָלירן דיין נאכגעגאנגען פּאָדקאַסץ פֿאַר נייַע עפּיסאָודז.</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">די פּלייַליסט איז ליידיק</string>
     <string name="brink_empty_playlist_support">ניצן אַן עפּיזאָד ס מעניו צו לייגן עס צו דעם פּלייַליסט.</string>
     <string name="brink_empty_playlists">נאָך קיין פּלייַליסץ</string>
-    <string name="brink_empty_queue">Up Next איז ליידיק</string>
-    <string name="brink_empty_queue_search">קיין וואָס ריכטן עפּיסאָודז אין Up Next</string>
+    <string name="brink_empty_queue">די הער־ריי איז ליידיק</string>
+    <string name="brink_empty_queue_search">קיין פּאַסנדיקע עפּיזאָדן אין דער הער־ריי</string>
     <string name="brink_empty_recent_listening">קיין פריש צוגעהערט</string>
     <string name="brink_empty_recent_listening_support">הערן צו אַן עפּיזאָד צו זען אַקטיוויטעטן פון די לעצטע 30 טעג דאָ.</string>
     <string name="brink_empty_search_support">פּרוּווט אַ אַנדערש זוכן אָדער ויסמעקן די זוכן פעלד.</string>
@@ -207,11 +207,11 @@
     <string name="brink_history_undated">אומבאַקאַנט צוגעהערט טאָג</string>
     <string name="brink_history_yesterday">נעכטן</string>
     <string name="brink_home_filter_priority">בילכערקייַט</string>
-    <string name="brink_home_filter_releases">פילטער ריליסיז</string>
+    <string name="brink_home_filter_releases">פילטריר אַרויסגאַבעס</string>
     <string name="brink_home_filter_this_week">די וואָך</string>
     <string name="brink_home_filter_yesterday">נעכטן</string>
     <string name="brink_inbox_expected_empty">קיין ריליסיז זענען געריכט הייַנט אָדער מאָרגן.</string>
-    <string name="brink_inbox_expected_explanation">עסטאַמאַץ נוצן די לעצטע מעלדונג געשיכטע פון ​​ווייַזן איר נאָכפאָלגן.</string>
+    <string name="brink_inbox_expected_explanation">עסטאַמאַץ נוצן די לעצטע מעלדונג געשיכטע פון ווייַזן איר נאָכפאָלגן.</string>
     <string name="brink_inbox_expected_no_follows">נאָכגיין אַ פּאָדקאַסט צו זען די אַפּקאַמינג ריליסיז.</string>
     <string name="brink_inbox_expected_releases">דערוואַרט ריליסיז</string>
     <string name="brink_inbox_expected_today">ערווארטעט היינט</string>
@@ -232,16 +232,17 @@
     <string name="brink_label_archive_these_and_older">אַרכיוו די און עלטערע (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d בנימצא עפּיסאָודז</string>
     <string name="brink_label_brink_action">Brink קאַמף</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">געענדיקט סאַבסקריפּשאַנז זענען געהאלטן. אַרייַנפיר די טעקע ווידער צו פּרובירן ווידער; יגזיסטינג גייט זענען סקיפּט.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">פאַרטיקע אַבאָנעמענטן ווערן אָפּגעהיט. אימפּאָרטירט די טעקע ווידער כּדי צו פּרובירן נאָך אַ מאָל; פּראָגראַמען וואָס איר פאָלגט שוין נאָך ווערן איבערגעהיפּערט.</string>
     <string name="brink_label_customize_inbox">קאַסטאַמייז ינבאָקס</string>
     <string name="brink_label_delete">ויסמעקן %1$s?</string>
+    <string name="brink_bookmark_delete_title">אויסמעקן דעם בוקמאַרק?</string>
     <string name="brink_label_downloaded">%1$d דאַונלאָודיד</string>
     <string name="brink_label_episode_artwork">עפּיזאָד אַרטוואָרק: %1$s</string>
     <string name="brink_label_episodes">%1$d עפּיזאָדן</string>
     <string name="brink_label_episodes_2">%1$s עפּיזאָדן</string>
     <string name="brink_label_filters">פילטערס</string>
     <string name="brink_label_group">גרופע</string>
-    <string name="brink_label_hide_played">באַהאַלטן געשפילט</string>
+    <string name="brink_label_hide_played">באַהאַלט די געשפּילטע</string>
     <string name="brink_label_hide_show_from_inbox">באַהאַלטן ווייַזן פון ינבאָקס</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s איז נישט דאַונלאָודיד. סטרימינג ניצט רירעוודיק דאַטן.</string>
     <string name="brink_label_length_genre_filters">לענג און זשאַנראַ פילטערס</string>
@@ -264,7 +265,7 @@
     <string name="brink_label_releases_from">ריליסיז פון</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">אַראָפּנעמען %1$s און זיין אַודיאָ פון דעם מיטל. דאס קען מען נישט אומקערן.</string>
     <string name="brink_label_remove_from">אַראָפּנעמען פון %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">אַראָפּנעמען אָפפלינע קאפיעס פֿאַר אַרויף צו %1$d אויסגעקליבן עפּיסאָודז. קאפיעס איצט פּלייינג אָדער אין Up Next זענען געהאלטן. עפּיסאָודז און געראטעוועט מאָומאַנץ בלייבן אין דיין ביבליאָטעק.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">נעם אַראָפּ די אָפפלינע קאָפּיעס פון ביז %1$d אויסגעקליבענע עפּיזאָדן. קאָפּיעס וואָס שפּילן איצט אָדער זענען אין דער הער־ריי ווערן אָפּגעהיט. עפּיזאָדן און אָפּגעהיטע מאָמענטן בלייבן אין דיין ביבליאָטעק.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">אַראָפּנעמען %1$d ווארטן עפּיסאָודז. די פּלייינג עפּיזאָד האלט צו שפּילן, און איר קענען ומקערן די רשימה פֿון ריי געשיכטע.</string>
     <string name="brink_label_rows">ראָוז</string>
     <string name="brink_label_saved_at">געראטעוועט אין %1$s</string>
@@ -275,12 +276,12 @@
     <string name="brink_label_selected">%1$d אויסגעקליבן</string>
     <string name="brink_label_share_podcasts">ייַנטיילן %1$d פּאָדקאַסץ</string>
     <string name="brink_label_show">ווייַזן</string>
-    <string name="brink_label_shuffle_up_next">שאַרן אַרויף ווייַטער</string>
+    <string name="brink_label_shuffle_up_next">צעמיש די הער־ריי</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos סטרימז די אַודיאָ פון די אַרויסגעבער גלייַך. שטיל טרימינג און באַנד בוסט אַפּלייז בלויז אויף דעם טעלעפאָן.</string>
     <string name="brink_label_sort">סאָרט</string>
     <string name="brink_label_speaker_controls">רעדנער קאָנטראָלס</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ספּיקערז אויף דעם Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">האַלטן און פאָרזעצן אויף טעלעפאָן</string>
+    <string name="brink_label_speakers_on_this_wi_fi">הילכערס אויף דעם Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">שטעל אָפּ און הער ווייַטער אויפן טעלעפאָן</string>
     <string name="brink_label_stop_import">האַלטן אַרייַנפיר</string>
     <string name="brink_label_unhide">באַהאַלטן</string>
     <string name="brink_label_use_mobile_data">ניצן רירעוודיק דאַטן</string>
@@ -302,10 +303,10 @@
     <string name="brink_library_empty_folder">קיין ווייַזן אין דעם טעקע</string>
     <string name="brink_library_find_follows">געפֿינען פּאָדקאַסץ צו אָנהייבן בויען דיין ביבליאָטעק.</string>
     <string name="brink_library_folder_actions">טעקע אַקשאַנז</string>
-    <string name="brink_library_folder_selected_count">ווייזט · %1$d אויסגעקליבן</string>
+    <string name="brink_library_folder_selected_count">פּראָגראַמען · %1$d אויסגעקליבן</string>
     <string name="brink_library_hide_played">באַהאַלטן פּלייַעד שאָוז</string>
     <string name="brink_library_large_grid">גרויסע גריד</string>
-    <string name="brink_library_liked">לייקט</string>
+    <string name="brink_library_liked">באַליבטע</string>
     <string name="brink_library_move_down">מאַך %1$s אַראָפּ</string>
     <string name="brink_library_move_to_top">מאַך %1$s צו די שפּיץ</string>
     <string name="brink_library_move_up">מאַך %1$s אַרויף</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">ייַנטיילן שאָוז</string>
     <string name="brink_library_show_played">ווייַזן פּלייַעד שאָוז</string>
     <string name="brink_library_sort_by">סאָרט דורך</string>
-    <string name="brink_library_suggestions_empty">פֿירלייגן דערשייַנען ווען אַנפיילד שאָוז טיילן אַ קאַטעגאָריע.</string>
+    <string name="brink_library_suggestions_empty">פֿירלייגן דערשייַנען ווען פּראָגראַמען אָן טעקע טיילן אַ קאַטעגאָריע.</string>
     <string name="brink_library_your_podcasts">דיין פּאָדקאַסץ</string>
     <string name="brink_link_accounts">לינק עפּל און Google אַקאַונץ</string>
     <string name="brink_link_already_linked">איינער פון די אַקאַונץ האט שוין אַ ביבליאָטעק לינק. דיסקאַנעקט דעם לינק איידער איר קלייַבן אן אנדער חשבון.</string>
@@ -339,8 +340,8 @@
     <string name="brink_nav_inbox">ינבאָקס</string>
     <string name="brink_notification_refresh_channel">דערפרישן פּאָדקאַסט</string>
     <string name="brink_notification_refresh_progress">%1$d פון %2$d ווייזט</string>
-    <string name="brink_notification_refreshing">רעפרעשינג פּאָדקאַסץ</string>
-    <string name="brink_notification_reminder_body">דיין פּאָדקאַסץ און Up Next זענען גרייט ווען איר זענט.</string>
+    <string name="brink_notification_refreshing">פּאָדקאַסטן ווערן דערפרישט</string>
+    <string name="brink_notification_reminder_body">דיינע פּאָדקאַסטן און די הער־ריי זענען גרייט ווען איר זענט גרייט.</string>
     <string name="brink_notification_reminder_channel">צוגעהערט רימיינדערז</string>
     <string name="brink_notification_reminder_title">צייט פֿאַר אַ גוט הערן</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -354,13 +355,13 @@
     <string name="brink_onboarding_dismiss">אָפּזאָגן</string>
     <string name="brink_onboarding_done">געטאן</string>
     <string name="brink_onboarding_error">עפּעס איז פאַלש. פּרוּווט ווידער.</string>
-    <string name="brink_onboarding_following">ווייַטערדיק</string>
+    <string name="brink_onboarding_following">נאָכגעפאָלגט</string>
     <string name="brink_onboarding_google">פאָרזעצן מיט Google</string>
     <string name="brink_onboarding_guest">פאָרזעצן ווי גאַסט</string>
     <string name="brink_onboarding_import_action">אַרייַנפיר</string>
-    <string name="brink_onboarding_import_detail">ברענגען איבער די פּאָדקאַסץ איר שוין נאָכפאָלגן פֿון Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">ברענגט איבער די פּאָדקאַסץ וואָס איר פאָלגט שוין נאָך אין Pocket Casts און אַנדערע פּאָדקאַסט־אַפּס.</string>
     <string name="brink_onboarding_import_progress">%1$d פון %2$d אָפּגעשטעלט</string>
-    <string name="brink_onboarding_import_skip">האָפּקען פֿאַר איצט</string>
+    <string name="brink_onboarding_import_skip">איבערהיפּערן פֿאַר איצט</string>
     <string name="brink_onboarding_import_summary">%1$d נאכגעגאנגען · %2$d שוין נאכגעגאנגען · %3$d ניט בנימצא</string>
     <string name="brink_onboarding_import_title">ברענגען דיין שאָוז צו Brink</string>
     <string name="brink_onboarding_importing">ימפּאָרטינג פּאָדקאַסץ…</string>
@@ -369,7 +370,7 @@
     <string name="brink_onboarding_no_feeds_saved">עטלעכע פּאָדקאַסץ קען ניט זיין נאכגעגאנגען. פּרוּווט ווידער אָדער קלייַבן אנדערע שאָוז.</string>
     <string name="brink_onboarding_opml_card_detail">קלייַבן אַ סאַבסקריפּשאַנז טעקע יקספּאָרטאַד פֿון Pocket Casts.</string>
     <string name="brink_onboarding_opml_help">ווי קען איך באַקומען אַ OPML טעקע?</string>
-    <string name="brink_onboarding_opml_help_footnote">א OPML טעקע ברענגט איבער דיין נאכגעגאנגען שאָוז. פּלייַעד עפּיסאָודז און צוגעהערט שטעלעס טאָן ניט פירן.</string>
+    <string name="brink_onboarding_opml_help_footnote">אַ OPML־טעקע ברענגט איבער די פּראָגראַמען וואָס איר פאָלגט נאָך. געשפּילטע עפּיזאָדן און הער־פּאָזיציעס ווערן נישט איבערגעטראָגן.</string>
     <string name="brink_onboarding_opml_help_title">אַרויספירן אַן OPML טעקע</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">צאַפּן אויף ימפּאָרט &amp; עקספּאָרט OPML.</string>
@@ -392,13 +393,13 @@
     <string name="brink_onboarding_screenshot_no_matches">קיין שאָוז גלייך. פּרוּווט סקרעענשאָץ מיט די פול ווייַזן נעמען קענטיק.</string>
     <string name="brink_onboarding_screenshot_read_as">לייענען ווי %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink קען נישט לייענען די סקרעענשאָץ. קלייַבן פאַרשידענע בילדער און פּרובירן ווידער.</string>
-    <string name="brink_onboarding_screenshot_review">איבערבליק שוועבעלעך</string>
+    <string name="brink_onboarding_screenshot_review">קוק איבער די טרעפֿערס</string>
     <string name="brink_onboarding_screenshot_review_detail">אויסקלייַבן די ווייַזן איר ווילן צו נאָכפאָלגן.</string>
     <string name="brink_onboarding_screenshot_scanning">איר זוכט פֿאַר פּאָדקאַסט נעמען ...</string>
     <string name="brink_onboarding_screenshot_tip_library">אין Pocket Casts, עפֿענען פּאָדקאַסץ, צאַפּן אויף די דריי-פּונקט מעניו, און קלייַבן רשימה אונטער אויסלייג.</string>
     <string name="brink_onboarding_screenshot_tip_names">האַלטן ווייַזן נעמען גאָר קענטיק. איר קענען קלייַבן אַרויף צו 10 סקרעענשאָץ.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink לייענט די בילדער אויף דעם מיטל און ניצט מסתּמא ווייַזן נעמען פֿאַר דער Directory זוכן.</string>
-    <string name="brink_onboarding_screenshot_tip_review">איבערבליק די שוועבעלעך און קלייַבן וואָס ווייַזן צו נאָכפאָלגן.</string>
+    <string name="brink_onboarding_screenshot_tip_review">קוק איבער די טרעפֿערס און קלייַב אויס וועלכע פּראָגראַמען נאָכצופאָלגן.</string>
     <string name="brink_onboarding_screenshot_title">צופֿעליקער סקרעענשאָץ</string>
     <string name="brink_onboarding_screenshot_unavailable">פּאָדקאַסט זוכן איז ניט בנימצא. פאַרבינדן ווידער און פּרובירן ווידער.</string>
     <string name="brink_onboarding_search">זוכן פּאָדקאַסץ</string>
@@ -408,14 +409,16 @@
     <string name="brink_onboarding_signing_in">זיך איינשרייבן...</string>
     <string name="brink_onboarding_start">אָנהייב צוגעהערט</string>
     <string name="brink_onboarding_suggestions">קלייַבן פּאָדקאַסץ צו נאָכפאָלגן</string>
-    <string name="brink_onboarding_suggestions_detail">גיי אַ ביסל ווייזט צו אָנהייבן. דיין פיטער וואקסט אַרום זיי.</string>
+    <string name="brink_onboarding_suggestions_detail">פאָלג נאָך עטלעכע פּראָגראַמען כּדי אָנצוהייבן. דיין פיד וואַקסט אַרום זיי.</string>
+    <string name="brink_onboarding_follow_requirement">פֿאָלג נאָך כאָטש %1$d פּאָדקאַסטן כּדי צו פֿאַרענדיקן די אײַנשטעלונג פֿון Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d פֿון %2$d פּאָדקאַסטן</string>
     <string name="brink_onboarding_tap_to_continue">צאַפּן ערגעץ צו פאָרזעצן</string>
     <string name="brink_onboarding_top_chart">שפּיץ אין %1$s</string>
     <string name="brink_onboarding_topics">קלייַבן וואָס איר ליבע</string>
     <string name="brink_onboarding_topics_detail">צאַפּן אויף די טעמעס וואָס געזונט ווי איר. Brink האלט לערנען ווי איר הערן.</string>
     <string name="brink_open_show">עפענען ווייַזן</string>
     <string name="brink_playback_audio">גיכקייַט &amp; געזונט</string>
-    <string name="brink_playback_autoplay">האַלטן פּלייינג נאָך Up Next</string>
+    <string name="brink_playback_autoplay">שפּיל ווייַטער נאָך דער הער־ריי</string>
     <string name="brink_playback_custom_audio">קאַסטאַמייז גיכקייַט און געזונט</string>
     <string name="brink_playback_custom_skip">קאַסטאַמייז האָפּקען קנעפּלעך</string>
     <string name="brink_playback_defaults_summary">געוויינט דורך פּאָדקאַסץ וואָס נאָכפאָלגן די דיפאָלץ פון די אַפּ.</string>
@@ -437,12 +440,12 @@
     <string name="brink_player_episode_video">עפּיזאָד ווידעא</string>
     <string name="brink_player_move_earlier">מאַך %1$s פריער</string>
     <string name="brink_player_move_later">מאַך %1$s שפּעטער</string>
-    <string name="brink_player_move_to_top_of_more">מאַך %1$s צו די שפּיץ פון מער</string>
+    <string name="brink_player_move_to_top_of_more">מאַך %1$s צום שפּיץ פון „מער“</string>
     <string name="brink_player_position">פּלייבאַק שטעלע</string>
-    <string name="brink_player_prioritize_more_actions">פּרייאָראַטייז מער אַקשאַנז</string>
+    <string name="brink_player_prioritize_more_actions">גיב פּריאָריטעט צו „מער“־אַקציעס</string>
     <string name="brink_player_prioritize_more_actions_hint">קלייַבן וואָס שאָרטקאַץ דערשייַנען ערשטער אין מער.</string>
     <string name="brink_player_speed_description">פּלייבאַק גיכקייַט, %1$s מאל</string>
-    <string name="brink_player_strip">שפּילער סטריפּ</string>
+    <string name="brink_player_strip">שפּילער־פּאַס</string>
     <string name="brink_player_strip_description">דאָקט אונטער די נאַוויגאַציע באַר אין סאָליד פּאָרטרעט לייאַוץ.</string>
     <string name="brink_podcast_settings_alerts">נייַ עפּיזאָד אַלערץ</string>
     <string name="brink_podcast_settings_archive_rules">וואָס עפּיסאָודז צו אַרקייוו</string>
@@ -456,11 +459,11 @@
     <string name="brink_podcast_settings_pin_summary">עפֿענען דעם פּאָדקאַסט פֿון דיין היים פאַרשטעלן</string>
     <string name="brink_podcast_settings_playback_summary">גיכקייַט, געזונט און סקיפּינג</string>
     <string name="brink_podcast_settings_playlists_summary">אַרייַננעמען דעם פּאָדקאַסט אין קלוג פּלייַליסץ</string>
-    <string name="brink_podcast_settings_priority">פּרייאָראַטייז אויף היים</string>
+    <string name="brink_podcast_settings_priority">גיב פּריאָריטעט אויף היים</string>
     <string name="brink_podcast_settings_queue_summary">לייג נייַע עפּיסאָודז צו Up Next</string>
     <string name="brink_podcast_settings_sort_group">סאָרטינג &amp; גרופּינג</string>
     <string name="brink_podcast_settings_title">פּאָדקאַסט סעטטינגס</string>
-    <string name="brink_preview_show">פאָרויסיקע ווייַזונג ווייַזן</string>
+    <string name="brink_preview_show">פאָרויסקוק פון דער פּראָגראַם</string>
     <string name="brink_profile_choose_photo">קלייַבן פאָטאָ</string>
     <string name="brink_profile_edit_photo">רעדאַגירן פּראָפיל פאָטאָ</string>
     <string name="brink_profile_listened_for">איר האָט צוגעהערט</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">די פאָטאָ פּיקער קען נישט עפענען. פּרוּווט ווידער.</string>
     <string name="brink_profile_remove_photo">אַראָפּנעמען פאָטאָ</string>
     <string name="brink_profile_system_notifications">סיסטעם נאָוטאַפאַקיישאַנז</string>
+    <string name="brink_profile_backup_account_detail">פֿאַרוואַלט באַקאַפּס און בלעטער דורך געהיטע ווערסיעס.</string>
     <string name="brink_profile_theme">ליכט און פינצטער מאָדע</string>
     <string name="brink_profile_view_stats">קוק צוגעהערט סטאַטיסטיק</string>
     <string name="brink_publisher_ad_skip">האָפּקען אַרויסגעבער-געצייכנט אַד</string>
@@ -475,18 +479,18 @@
     <string name="brink_queue_hide_search">באַהאַלטן זוכן</string>
     <string name="brink_queue_history_add_missing">לייג פעלנדיק עפּיסאָודז</string>
     <string name="brink_queue_history_replace">פאַרבייַטן אַרויף ווייַטער</string>
-    <string name="brink_queue_history_replace_description">די געראטעוועט עפּיסאָודז וועט פאַרבייַטן די ווארטן עפּיסאָודז. דיין פּלייינג עפּיזאָד סטייז ווו עס איז.</string>
-    <string name="brink_queue_history_replace_title">פאַרבייַטן דיין Up Next ריי?</string>
+    <string name="brink_queue_history_replace_description">די אָפּגעהיטע עפּיזאָדן וועלן פאַרבייַטן די וואַרטנדיקע עפּיזאָדן. דער עפּיזאָד וואָס שפּילט איצט בלייַבט וווּ ער איז.</string>
+    <string name="brink_queue_history_replace_title">פאַרבייַטן דיין הער־ריי?</string>
     <string name="brink_queue_open_inbox">עפֿענען Inbox</string>
     <string name="brink_queue_play_time">שפּיל · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s לינקס</string>
+    <string name="brink_queue_row_time_left">%1$s געבליבן</string>
     <string name="brink_queue_search">זוכן אַרויף ווייַטער</string>
     <string name="brink_queue_search_count">%1$d פון %2$d עפּיסאָודז גלייַכן</string>
-    <string name="brink_queue_search_failed">אַרויף ווייַטער קען ניט זיין געזוכט</string>
+    <string name="brink_queue_search_failed">מען קען נישט זוכן אין דער הער־ריי</string>
     <string name="brink_queue_search_hint">ווייַזן, עפּיזאָד אָדער טאָן</string>
-    <string name="brink_queue_searching">זוכנדיק ווייטער...</string>
+    <string name="brink_queue_searching">זוכט אין דער הער־ריי…</string>
     <string name="brink_queue_time_known">%1$s · %2$s באקאנט</string>
-    <string name="brink_queue_time_left">%1$s · %2$s לינקס</string>
+    <string name="brink_queue_time_left">%1$s · %2$s געבליבן</string>
     <string name="brink_search_bookmarks">זוכן בוקמאַרקס</string>
     <string name="brink_search_collection">זוכן עפּיסאָודז</string>
     <string name="brink_search_downloads">זוכן דאַונלאָודז</string>
@@ -511,7 +515,12 @@
     <string name="brink_strip_timer_off">טיימער אַוועק</string>
     <string name="brink_strip_timer_on">טיימער אויף</string>
     <string name="brink_sync_checking">קאָנטראָליר Google Drive פֿאַר דיין ביבליאָטעק ...</string>
-    <string name="brink_sync_continue_offline">פאָרזעצן בשעת סינק איז פּענדינג</string>
+    <string name="brink_sync_continue_offline">פאָרזעצן בשעת Brink קאָנטראָלירט</string>
+    <string name="brink_sync_recovery_waiting">מע וואַרט ביז דיין ביבליאָטעק איז גרייט צום אומקערן</string>
+    <string name="brink_sync_recovery_review">אַ באַקאַפּ איז געפֿונען געוואָרן אין דעם Google חשבון</string>
+    <string name="brink_sync_recovery_permission">דערלויב צוטריט צו Google Drive כּדי צו זוכן דיין Brink באַקאַפּ</string>
+    <string name="brink_sync_recovery_failed">Brink האָט נישט געקענט זוכן אַ באַקאַפּ. דיין ביבליאָטעק איז זיכער אויף דעם טעלעפאָן.</string>
+    <string name="brink_sync_recovery_retry">זוך אַ באַקאַפּ</string>
     <string name="brink_sync_failed">Google סינק קען נישט ענדיקן. דיין היגע ביבליאָטעק איז געראטעוועט אויף דעם טעלעפאָן.</string>
     <string name="brink_sync_no_backup">עס איז נאָך קיין געראטעוועט ביבליאָטעק אין דעם Google חשבון</string>
     <string name="brink_sync_now">סינק איצט</string>
@@ -528,22 +537,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">א שטיל אָנזאָג בשעת Brink טשעק פּאָדקאַסץ. ריקווייערז נאָוטאַפאַקיישאַנז צו זיין ערלויבט.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">א ווייַזן קענען זיין אין איין טעקע.</string>
     <string name="brink_ui_about_4efca0" formatted="false">וועגן</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">חשבון פֿאַר די פּלייבאַק גיכקייַט אין די שפּילער \'ס צייט</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">רעכן אַרייַן די שפּיל־גיכקייַט אין דער רעשט־צייַט אין שפּילער</string>
     <string name="brink_ui_actions_ff8059" formatted="false">אַקשאַנז</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">לייג אַ לייענ - צייכן צו צוריקקומען צו זיין פּינטלעך צייט סטאַמפּ אָדער שפּאָרן אַ טאָן.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">לייג עפּיסאָודז צו Up Next פֿון זייער מעניוז.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">לייג צו עפּיזאָדן צו דער הער־ריי פון זייערע מעניוען.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">לייג צוקונפֿט ריליסיז פון אויסגעקליבן פּאָדקאַסץ. יגזיסטינג עפּיסאָודז זענען נישט צוגעגעבן ווען איר געבן אַ הערשן.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">לייג ימפּאָרטיד טעקעס צו Up Next</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">לייג צו אימפּאָרטירטע טעקעס צו דער הער־ריי</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">לייג נייַ עפּיסאָודז</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">לייג פּלייבאַק קאָנטראָלס און דירעקט רוץ צו דיין ביבליאָטעק.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">לייג ווייַזן צו היים פאַרשטעלן</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">לייג צו די סוף פון Up Next</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">לייג צו צום סוף פון דער הער־ריי</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">לייג צו פּלייַליסט</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">לייג צו ריי</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">סטרויערן די רוען צייט</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">אַוואַנסירטע</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">נאָך 24 שעה. האלט מאַנואַל קאפיעס, לייקס, בוקמאַרקס און אַרויף ווייַטער.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">נאָך 24 שעה. האלט מאַנואַל דאַונלאָודז, לייקס, בוקמאַרקס און עפּיסאָודז אין Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">נאָך 24 שעה. האַלט אָפּ מאַנועלע קאָפּיעס, באַליבטע, בוקמאַרקס און די הער־ריי.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">נאָך 24 שעה. האַלט אָפּ מאַנועלע דאַונלאָודז, באַליבטע, בוקמאַרקס און עפּיזאָדן אין דער הער־ריי.</string>
     <string name="brink_ui_all_a52ace" formatted="false">אַלע</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">אַלע נאכגעגאנגען ווייזט</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">אַלע פּאָדקאַסץ</string>
@@ -551,7 +560,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">לאָזן הינטערגרונט אראפקאפיע כּללים</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">שוין נוצן Brink? ומקערן דיין ביבליאָטעק</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">אויך באַשטעטיק די מנהג עפּיזאָד רשימה סעטטינגס ווען טשאַנגינג אַ פעליקייַט</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">שטענדיק ווייַזן אַרויף ווייַטער אין טונקל פארבן</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">ווייַז שטענדיק די הער־ריי אין טונקעלע פאַרבן</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">אַ ליידיק סעלעקציע כולל אַלע נאכגעגאנגען שאָוז.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">אַ אַפּשאַנאַל דערמאָנונג אויף דעם טעלעפאָן; עקספּרעס קען זיין דילייד דורך Android באַטאַרייע קאָנטראָלס.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">קיין טעקע</string>
@@ -567,8 +576,8 @@
     <string name="brink_ui_apply_31e392" formatted="false">צולייגן</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">צולייגן ענדערונגען צו</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">צולייגן צו יגזיסטינג פּאָדקאַסץ</string>
-    <string name="brink_ui_archive_534112" formatted="false">אַרכיוו...</string>
-    <string name="brink_ui_archive_66f480" formatted="false">אַרטשיווע</string>
+    <string name="brink_ui_archive_534112" formatted="false">אַרכיווירן…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">אַרכיווירן</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">אַרכיוו אַלע פּלייַעד עפּיסאָודז ...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">ארכיוו און ריטענשאַן</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">אַרכיוו עפּיזאָד?</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">ארכיוו געשפילט עפּיסאָודז</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">אַרטשיוועד עפּיסאָודז זענען פאַרבאָרגן פון דיין פיטער. אָפפלינע קאפיעס און פּענדינג ריי איינסן זענען אַוועקגענומען; צוגעהערט געשיכטע, לייקס און בוקמאַרקס בלייבן געראטעוועט.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">אַרטשיוועס די פּלייינג עפּיזאָד און פיעסעס די ווייַטער</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">צולייגן מנהג סדר ...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">שטעל צונויף אַן אייגענעם סדר…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">אַרטוואָרק און פּלייבאַק קאָנטראָלס</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">אַרטוואָרק אויף שלאָס פאַרשטעלן</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">פרעגן איידער פּלייינג אַן עפּיזאָד וואָס איז נישט דאַונלאָודיד</string>
@@ -587,7 +596,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">אַוטאָ-צוגעבן שיעור</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">אַוטאָ אַרקייוו</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">אַוטאָ אראפקאפיע</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">אָטאַמאַטיק אַרקייוו האלט דעם קראַנט עפּיזאָד, אַרויף ווייַטער און בוקמאַרקס. געזונט עפּיסאָודז זענען פּראָטעקטעד פון די עפּיזאָד שיעור.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">דער אויטאָמאַטישער אַרכיוו האַלט אָפּ דעם איצטיקן עפּיזאָד, די הער־ריי און בוקמאַרקס. צוריקגעשטעלטע עפּיזאָדן זענען באַשיצט פון דער עפּיזאָד־גרענעץ.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">אָטאַמאַטיק באַקאַפּס נוצן אַן אַנמעטערעד קשר</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">אָטאַמאַטיק באַקאַפּס וועט האַלטן. דיין יגזיסטינג וואָלקן באַקאַפּס און היגע ביבליאָטעק וועט זיין געהאלטן.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">אָטאַמאַטיק אראפקאפיע שיעור פּער ווייַזן</string>
@@ -596,9 +605,9 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">אָטאַמאַטיק דרייוו באַקאַפּס וועט האַלטן אויף דעם טעלעפאָן. דיין ביבליאָטעק דאָ און דיין באַקאַפּס אין Google Drive זענען געהאלטן.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">אָטאַמאַטיק דאַונלאָודז פון פּלייַליסט</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">אָטאַמאַטיק ריי סעטטינגס קען נישט לאָדן.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">אָטאַמאַטיק כּללים האַלטן די קראַנט עפּיזאָד, אַרויף ווייַטער און בוקמאַרקס. לייקט עפּאַסאָודז זענען געהאלטן סייַדן ענייבאַלד אויבן. ונאַרטשיווינג ריסטאָרז וויזאַביליטי אָן דאַונלאָודינג ווידער.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">אָטאַמאַטיק אַרויף ווייַטער</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">אָטאַמאַטיק אַרויף ווייַטער פּאָדקאַסץ</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">אויטאָמאַטישע כּללים האַלטן אָפּ דעם איצטיקן עפּיזאָד, די הער־ריי און בוקמאַרקס. באַליבטע עפּיזאָדן ווערן אָפּגעהיט סייַדן דאָס איז אויבן אָנגעצונדן. אַרויסנעמען פון אַרכיוו מאַכט זיי ווידער זעבאַר אָן ווידער אַראָפּצולאָדן.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">אויטאָמאַטישע הער־ריי</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">פּאָדקאַסטן פאַר דער אויטאָמאַטישער הער־ריי</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">אָטאַמאַטיק אַרבעט ווייץ פֿאַר טויגן באַטאַרייע און סטאָרידזש. Android קען פאַרהאַלטן עס. סטרימינג קאַש איז צייַטווייַליק; ניצן אראפקאפיע פֿאַר אַ געראטעוועט אָפפלינע קאָפּיע.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">אָטאַמאַטיק נאָכגיין אַ פּאָדקאַסט ווען איר שפּיל איינער פון די עפּיסאָודז</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">אַוטאָפּלייַ</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink דאַונלאָודז יעדער געראטעוועט עפּיזאָד ווידער אין די נייַע אָרט און רימוווז די אַלט קאָפּיע. עפּיזאָדס לויפן ביז זייער נייַע קאָפּיע ענדיקן.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink פֿאַר Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink האט קיין אַקאַונץ, אַדס, אַנאַליטיקס אָדער טראַקינג. דיין ביבליאָטעק, צוגעהערט געשיכטע און סטאַטיסטיק בלייבן אויף דעם טעלעפאָן;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink בלייבט שוואַרץ, ווייַס און גרוי; אַרטוואָרק סאַפּלייז די קאָליר.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink בלייבט שוואַרץ, ווייַס און גרוי; די דעקל־בילדער גיבן די קאָליר.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink וועבזייַטל</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">קאַש די גאנצע עפּיזאָד בשעת סטרימינג</string>
     <string name="brink_ui_cancel_19766e" formatted="false">באָטל מאַכן</string>
@@ -632,21 +641,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">טוישן טייַמער</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">ענדערונגען אַפּלייז צו דעם פּאָדקאַסט</string>
     <string name="brink_ui_chapters_983137" formatted="false">קאפיטלען</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">קוק פֿאַר נייַע עפּיסאָודז פֿאַר אַלערץ, אָטאַמאַטיק אַרויף ווייַטער און דאַונלאָודז. עפן אַ ווייַזן שטענדיק דערפרישן עס.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">קוק נאָך נייַע עפּיזאָדן פאַר מעלדונגען, די אויטאָמאַטישע הער־ריי און דאַונלאָודז. עפענען אַ פּראָגראַם דערפרישט זי שטענדיק.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">קלייַבן אַ Brink Android באַקאַפּ</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">קלייַבן אַ זאַמלונג פון ביבליאָטעק.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">קלייַבן אַ נייַע געדויער אָדער סאָף</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">קלייַבן אַ פּריסעט אָדער שטעלן אַ מנהג קאָונטדאָוון.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">קלייַבן טעקע</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">קלייַבן ווי בעדטיים סטאַרץ ווידער.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">קלייַבן ווי ווייַט די שפּילער דזשאַמפּס צוריק און פאָרויס.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">קלייַב אויס ווי ווייַט דער שפּילער שפּרינגט צוריק און פאָרויס.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">קלייַבן ינטערוואַלז פֿאַר דעם פּאָדקאַסט</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">קלייַבן OPML טעקע</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">קלייַבן פּאָדקאַסץ</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">קלייַבן שאָרטקאַץ און זייער סדר. אנדערע בלייבן אונטער מער.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">קלייַב אויס קורצוועגן און זייער סדר. די איבעריקע בלייבן אונטער „מער“.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">קלייַבן ווייזט</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">קלייַבן שאָוז פון זייער ווייַזן סעטטינגס. יגזיסטינג דאַונלאָודז זענען געהאלטן ווען די לימיט ענדערונגען.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">קלייַבן די הויפּט רודערן קנעפּל און לאַקכענען די ערשטער ריי. יקספּליסאַט שפּיל און ריי אַקשאַנז בלייבן אין מער.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">קלייַב אויס דעם הויפּט־קנעפּל אין דער שורה און דעם ערשטן סוויפּ אין דער ריי. אויסדריקלעכע שפּיל־ און ריי־אַקציעס בלייבן אין „מער“.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">קלייַבן די נייַע עפּיזאָד געזונט און ווייבריישאַן אין Android סעטטינגס</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">קלייַבן טעמעס צו פּערסאַנאַלייז ופדעקונג</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">קלייַבן אַרויף צו 100 פּאָדקאַסץ. ריסיפּיאַנץ קענען אַרייַנפיר דעם OPML טעקע; עס כּולל קאָרמען לינקס און קיין צוגעהערט געשיכטע.</string>
@@ -654,8 +663,8 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">קלייַבן ווו צוקונפֿט ריליסיז פון דעם פּאָדקאַסט דערשייַנען.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">קלייַבן וואָס קלוג פּלייַליסץ אַרייַננעמען עפּיסאָודז פון דעם ווייַזן.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">ריין אַרויף פּלייַעד אָטאַמאַטיק דאַונלאָודז</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">קלאָר</string>
-    <string name="brink_ui_clear_all_29a390" formatted="false">קלאָר אַלע</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">אויסרייניקן</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">אויסרייניקן אַלץ</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">ויסמעקן אַרטוואָרק קאַש</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">ויסמעקן לייענ - צייכן זוכן</string>
     <string name="brink_ui_clear_history_496121" formatted="false">קלאָר געשיכטע</string>
@@ -665,13 +674,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">קלאָר זוכן</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">ויסמעקן סטרימינג קאַש</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">קלאָר טראַנסקריפּט זוכן</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">קלאָר אַרויף ווייַטער</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">קלאָר אַרויף ווייַטער?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">אויסרייניקן די ריי</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">אויסרייניקן די ריי?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">נאָענט בוקמאַרקס</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">נאָענט שפּילער</string>
     <string name="brink_ui_close_search_55656b" formatted="false">נאָענט זוכן</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">נאָענט סעלעקציע</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">נאָענט ווייַזן בוקמאַרקס</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">פאַרמאַך די בוקמאַרקס פון דער פּראָגראַם</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">קאָליר</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">סאָליד שפּילער ווידזשיט</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">קאָננעקט Google Drive</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">איצטיקע עפּיזאָד</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">קראַנט טייַמער</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">מנהג מידיאַ אַקשאַנז</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">מנהג סדר</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">אייגענער סדר</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">מנהג פּלייבאַק</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">מנהג האָפּקען ינטערוואַלז</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">טעגלעך צוגעהערט דערמאָנונג</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">דיסקאַנעקט</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">דיסקאַנעקט Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">דיסקאַנעקט Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">אַנטדעקן און זוכן געגנט</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">געגנט פאַר אַנטדעקן און זוכן</string>
     <string name="brink_ui_display_34e108" formatted="false">ווייַז</string>
     <string name="brink_ui_done_11a676" formatted="false">געטאן</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">אראפקאפיע אַלע…</string>
@@ -716,18 +725,18 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">אראפקאפיע איצט · לאָזן רירעוודיק דאַטן</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">אראפקאפיע פּלייַליסץ אויטאָמאַטיש</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">דאַונלאָוד פּאָדקאַסט און עפּיזאָד אַרטוואָרק ווידער</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">אראפקאפיע Up Next אויטאָמאַטיש</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">אראפקאפיע אַרויף ווייַטער</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">לאָד אַראָפּ די הער־ריי אויטאָמאַטיש</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">לאָד אַראָפּ די הער־ריי</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">אראפקאפיע ווען ווייַטערדיק</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">דאַונלאָודז</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">דאַונלאָודז אויף רירעוודיק דאַטן</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">דאַונלאָודז דורכוועג</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">געדויער</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">געדויער אָרדערס חשבון פֿאַר צייַט שוין איינגעהערט.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">סאָרטירן לויטן געדויער רעכנט אַרייַן די צייַט וואָס איר האָט שוין צוגעהערט.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">רעדאַגירן נאָמען</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">סוף פּלייבאַק</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">עפּיזאָד אַקשאַנז</string>
-    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">ענדע פון ​​​​עפּיזאָד און קאַפּיטל</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">ענדע פון עפּיזאָד און קאַפּיטל</string>
     <string name="brink_ui_episode_details_8476bd" formatted="false">עפּיזאָד פרטים</string>
     <string name="brink_ui_episode_limit_a8e22c" formatted="false">עפּיזאָד שיעור</string>
     <string name="brink_ui_episode_link_e94fca" formatted="false">עפּיזאָד לינק</string>
@@ -751,24 +760,24 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">געפֿינען אין טראַנסקריפּט</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">געפֿינען פּאָדקאַסץ</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">געפינט געענדיקט פּאָדקאַסט טעקעס און ריסטאָרז זייער אָפפלינע פֿאַרבינדונגען. אַודיאָ איז געהאלטן אויף דעם מיטל; גאָרנישט איז דאַונלאָודיד אָדער אויסגעמעקט.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">ענדיקן דעם עפּיזאָד און שפּיל די ווייַטער אין Up Next</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">ענדיק דעם עפּיזאָד און שפּיל דעם נעקסטן אין דער הער־ריי</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">פאַרריכטן דאַונלאָודז</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">טעקע נאָמען</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">פאָלדערס</string>
-    <string name="brink_ui_follow_641d1e" formatted="false">גיי</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">נאָכפֿאָלגן</string>
     <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">גיי אַ פּאָדקאַסט צו זען די ריליסיז אין דיין ינבאָקס.</string>
     <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">גיי אַ ווייַזן צו לייגן עס צו דעם טעקע.</string>
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">גיי אַ RSS פיטער</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">נאָכגיין יעדער פּאָדקאַסט אין אַן יקספּאָרטאַד אַבאָנעמענט טעקע</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">גיי פּלייבאַק</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">גיי ווייזט איר שפּיל</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">נאכגעגאנגען ווייַזן, לייקס, אַרויף ווייַטער, פּלייַליסץ, בוקמאַרקס, צוגעהערט פּראָגרעס, פּראָפיל און פּרעפֿערענצן. אַודיאָ דאַונלאָודז און ימפּאָרטיד אַודיאָ טעקעס בלייבן אויף דיין טעלעפאָן. באַקאַפּס זענען פּריוואַט אַפּ דאַטן אין דיין Google Drive; זיי טאָן ניט סינק מיט iCloud אָדער צונויפגיסן ענדערונגען צווישן דעוויסעס.</string>
-    <string name="brink_ui_following_344b42" formatted="false">ווייַטערדיק</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">פאָלג נאָך פּראָגראַמען וואָס איר שפּילט</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">נאָכגעפאָלגטע פּראָגראַמען, באַליבטע, די הער־ריי, פּלייליסטן, בוקמאַרקס, הער־פּראָגרעס, פּראָפיל און פּרעפערענצן. אַודיאָ־דאַונלאָודז און אימפּאָרטירטע אַודיאָ־טעקעס בלייבן אויף דיין טעלעפאָן. באַקאַפּס זענען פּריוואַטע אַפּ־דאַטן אין דיין Google Drive; זיי סינכראָניזירן זיך נישט מיט iCloud און מישן נישט צונויף ענדערונגען צווישן מכשירים.</string>
+    <string name="brink_ui_following_344b42" formatted="false">נאָכגעפאָלגט</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">באַקומען אַ פלינק ווען די ווייַזן ריליסיז אַן עפּיזאָד</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">גיין צו ווייַזן</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">גיי צו דער פּראָגראַם</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive באַקאַפּס און פּאָרטאַטיוו אָפּזוך טעקעס</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">גרופּע עפּיסאָודז</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">גרופע אַנפיילד ווייַזן אַז טיילן אַ קאַטעגאָריע. גאָרנישט ענדערונגען ביז איר מאַכן אַ טעקע.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">גרופּיר עפּיזאָדן</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">גרופּיר פּראָגראַמען אָן טעקע וואָס טיילן אַ קאַטעגאָריע. גאָרנישט ענדערט זיך ביז איר שאַפט אַ טעקע.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">גוידעס און קאָנטאַקט דעטאַילס</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">העפטיק באַמערקונגען</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">האָבן קאָנפליקט?</string>
@@ -776,9 +785,9 @@
     <string name="brink_ui_help_b79cac" formatted="false">הילף</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">הילף אויף די וועב</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">באַהאַלטן אָנזאָג ווען פּאָוזד</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">באַהאַלטן אויסגעקליבן עפּיסאָודז, אַראָפּנעמען זייער אָפפלינע עקזעמפלארן און באַזייַטיקן זיי פֿון Up Next. די איצטיקע עפּיזאָד איז געהאלטן. לייקס, בוקמאַרקס און צוגעהערט געשיכטע בלייבן געראטעוועט. ונאַרטשיווינג קען נישט אראפקאפיע ווידער.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">באַהאַלטן דעם עפּיזאָד און אַראָפּנעמען זיין אראפקאפיע און פּענדינג אַרויף ווייַטער פּאָזיציע. צוגעהערט סטאַטוס, לייקס און בוקמאַרקס בלייבן געראטעוועט. די איצטיקע עפּיזאָד איז געהאלטן.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">באַהאַלטן דעם עפּיזאָד, אַראָפּנעמען זיין אָפפלינע קאָפּיע און באַזייַטיקן עס פון Up Next. די איצטיקע עפּיזאָד איז געהאלטן. לייקס, בוקמאַרקס און צוגעהערט געשיכטע בלייבן געראטעוועט.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">באַהאַלט אויסגעקליבענע עפּיזאָדן, נעם אַראָפּ זייערע אָפפלינע קאָפּיעס און נעם זיי אַרויס פון דער הער־ריי. דער איצטיקער עפּיזאָד ווערט אָפּגעהיט. באַליבטע, בוקמאַרקס און הער־געשיכטע בלייבן אָפּגעהיט. אַרויסנעמען פון אַרכיוו לאָדט נישט ווידער אַראָפּ.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">באַהאַלט דעם עפּיזאָד און נעם אַראָפּ זיין דאַונלאָוד און זיין וואַרטנדיקן אַרייַנטראָג אין דער הער־ריי. הער־סטאַטוס, באַליבטע און בוקמאַרקס בלייבן אָפּגעהיט. דער איצטיקער עפּיזאָד ווערט אָפּגעהיט.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">באַהאַלט דעם עפּיזאָד, נעם אַראָפּ זיין אָפפלינע קאָפּיע און נעם אים אַרויס פון דער הער־ריי. דער איצטיקער עפּיזאָד ווערט אָפּגעהיט. באַליבטע, בוקמאַרקס און הער־געשיכטע בלייבן אָפּגעהיט.</string>
     <string name="brink_ui_history_0e7696" formatted="false">געשיכטע</string>
     <string name="brink_ui_home_3a7869" formatted="false">היים</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">היים פאַרשטעלן</string>
@@ -799,12 +808,12 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">ירשענען די פעליקייַט סאָרט סדר און גרופּינג</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">ינטעליגענט פּלייבאַק ריזאַמשאַן</string>
     <string name="brink_ui_interests_756aae" formatted="false">אינטערעסן</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">ינטראָו, אָוטראָ און נעמענ זיכ ווידער</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">האַלטן אַ קאָפּיע פון ​​​​דעם קראַנט עפּיזאָד און אַרויף ווייַטער ווי אַ פּלייַליסט. Up Next זיך טוט נישט טוישן.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">אָנהייב, סוף און ווייַטערשפּילן</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">האַלט אָפּ אַ קאָפּיע פון דעם איצטיקן עפּיזאָד און פון דער הער־ריי ווי אַ פּלייליסט. די הער־ריי אַליין ענדערט זיך נישט.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">האַלטן אַ טעקע קאָפּיע</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">האַלטן די לעצטע עפּיסאָודז</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">האַלטן די פאַרשטעלן וואך</string>
-    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">האַלטן די צוגעהערט שטעלע פון ​​דעם עפּיזאָד</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">האַלטן די צוגעהערט שטעלע פון דעם עפּיזאָד</string>
     <string name="brink_ui_keep_this_moment_648c95" formatted="false">האַלטן דעם מאָמענט</string>
     <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">האַלטן דיין ביבליאָטעק מיט איר</string>
     <string name="brink_ui_last_30_days_f8f03f" formatted="false">לעצטע 30 טעג</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">ביבליאָטעק</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">ליסענסעס און נאָוטאַסאַז פֿאַר אָפֿן-מקור ווייכווארג אַרייַנגערעכנט אין Brink. אַרייַנגערעכנט מקור טעקעס זענען בנימצא אונטן.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">ליסענסעס און מקור אַקנאַלידזשמאַנץ</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">ווי אויסגעקליבן</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">צייכן אויסגעקליבענע ווי באַליבט</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">לייקט בלויז עפּיסאָודז</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">שיעור פּער ווייַזן</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">רשימה נאָמען</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">הערן צו עטלעכע עפּיסאָודז און דיין שפּיץ שאָוז וועט דערשייַנען דאָ.</string>
     <string name="brink_ui_listened_320591" formatted="false">צוגעהערט</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">צוגעהערט דערמאָנונג צייט</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">צוגעהערט צייט כולל דעם טעלעפאָן ס צוגעהערט געשיכטע. צייט געראטעוועט איז גערעכנט פון ווען סטאַץ סטאַרטעד. סטאַטיסטיק זענען נישט טייל פון באַקאַפּס.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">הער־צייַט נעמט אַרייַן די הער־געשיכטע פון דעם טעלעפאָן. געשפּאָרטע צייַט ווערט גערעכנט פון ווען די סטאַטיסטיק האָט זיך אָנגעהויבן. די סטאַטיסטיק איז אַרייַנגערעכנט אין באַקאַפּס; צוריקשטעלן אַ באַקאַפּ פאַרבייַט די סטאַטיסטיק פון דעם טעלעפאָן.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">צוגעהערט טאָוטאַלז, צייט געראטעוועט און דיין יערלעך רעקאַפּ אָנהייבן ווידער פֿון נול. צוגעהערט געשיכטע איז געהאלטן.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">לאָדן מער פּאָדקאַסץ</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">לאָדן קאפיטלען...</string>
@@ -834,12 +843,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">פירן דאַונלאָודז</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">מאַנואַל רייניקונג</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">מאַנואַל דאַונלאָודז נוצן די רירעוודיק דאַטן באַשטעטיקן אויבן</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">מאַנואַל דאַונלאָודז נוצן די רירעוודיק דאַטן באַשטעטיקן אין סטאָרידזש און דאַטן נוצן</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">מאַנואַל דאַונלאָודז נוצן די מאָביל־דאַטן באַשטעטיקונג אין סטאָרידזש און דאַטן</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">מארק ווי געשפילט</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">מארק געשפילט</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">מארק ניט פּלייַעד</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">צייכענען ווי געהערט</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">צייכענען ווי נישט געהערט</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">מאַקסימום מינוט</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">מעדיע קאַמף סדר</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">סדר פון מעדיע־אַקציעס</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">מינוט</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">מער אַקשאַנז</string>
     <string name="brink_ui_more_d47d7c" formatted="false">מער</string>
@@ -849,10 +858,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">מאַך פריער</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">מאַך יגזיסטינג דאַונלאָודז</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">מאַך שפּעטער</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">מאַך ווייזט אַרויף אָדער אַראָפּ. ניו ווייזט פאַרבינדן די סוף.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">רוק פּראָגראַמען אַרויף אָדער אַראָפּ. נייַע פּראָגראַמען קומען צום סוף.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">מאָווינג אַ ווייַזן דאָ רימוווז עס פון זיין פריערדיקן טעקע.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">נאָמען</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">געבוירן מאַטעריאַל 3 עקספּרעססיוו · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">נאַטיוו Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">ניו עפּיזאָד אַקשאַנז</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">נײַע עפּיזאָדן</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">נייַ טעקע</string>
@@ -876,9 +885,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">גאָרנישט דאָ נאָך</string>
     <string name="brink_ui_notifications_788011" formatted="false">נאָוטאַפאַקיישאַנז</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">נאָוטאַפאַקיישאַנז און מעדיע קאָנטראָלס</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">איצט פּלייינג</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">שפּילט איצט</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">פון צוגעהערט</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">אַוועק האלט דאַונלאָודז פון עפּיסאָודז איר לייקט</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">ווען אויסגעלאָשן, ווערן דאַונלאָודז פון באַליבטע עפּיזאָדן אָפּגעהיט</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">אָפפלינע צוגעהערט</string>
     <string name="brink_ui_older_03281c" formatted="false">עלטער</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">אָנליין רעזולטאַטן ניט בנימצא</string>
@@ -890,9 +899,9 @@
     <string name="brink_ui_open_player" formatted="false">עפענען שפּילער</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">עפענען שפּילער ווען פּלייבאַק סטאַרץ</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">עפֿענען מקור לייסאַנסיז</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">עפֿן אַרויף ווייַטער</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">עפֿענען עפּיזאָד...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">אָפּענס אין דעם מאָמענט אין Brink</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">עפֿן די הער־ריי</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">עפֿנט דעם עפּיזאָד…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">עפֿנט זיך בייַ דעם מאָמענט אין Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">אָפּטיאָנאַל. Brink האט קיין סערווערס: דיין חשבון סטייז אויף דעם טעלעפאָן, און באַקאַפּס גיין בלויז צו אַ פּריוואַט טעקע אין דיין דרייוו.</string>
     <string name="brink_ui_order_6be090" formatted="false">סדר</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">פּאַפּ אַ וועב אַדרעס וואָס סערוועס אַ OPML טעקע</string>
@@ -901,11 +910,11 @@
     <string name="brink_ui_play_436e61" formatted="false">שפּיל</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">שפּיל אַ קורץ טאָן ווען אַ כעדפאָון לייענ - צייכן איז געראטעוועט</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">שפּיל עפּיזאָד</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">שפּיל לעצטע</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">שפּיל לעצט</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">שפּיל ווייַטער</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">שפּיל איבער נאָוטאַפאַקיישאַנז</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">שפּיל אַרויף ווייַטער אויף צאַפּן</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">שפּיל צום סוף</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">שפּיל דעם נייַעסטן</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">שפּיל ווי נעקסטער</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">שפּיל איבער מעלדונגען</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">שפּיל די הער־ריי בייַם אָנרירן</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">שפּיל ווידעא ווי אַודיאָ</string>
     <string name="brink_ui_playback_2db1db" formatted="false">פּלייַבאַקק</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">פּלייַבאַקק געביטן. פּרוּווט עפן די אַקשאַנז ווידער.</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">פֿריִערדיקע און ווייַטער קנעפּלעך אויף כעדפאָונז, קאַרס און Bluetooth דעוויסעס</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">פֿריִערדיקע און ווייַטער קאַמאַנדז אַפּלייז צו יעדער פּאָדקאַסט, אַרייַנגערעכנט Bluetooth דעוויסעס.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">פֿריִערדיקע קנעפּל</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">פּרייאָראַטייז זוכן אַקיעראַסי</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">גיב פּריאָריטעט צו פּינקטלעכן שפּרינגען</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">בילכערקייַט ווייַזן</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">פּריוואַטקייט</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">פּריוואַטקייט פּאָליטיק</string>
@@ -948,14 +957,14 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">דערפרישן אַלע אַרטוואָרק</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">דערפרישן איצט</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">דערפרישן פּאָדקאַסץ אין דער הינטערגרונט</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">דערפרישן ווייַזן</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">דערפריש די פּראָגראַם</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">דערפרישן ווייזט</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">דערפרישן צו קאָנטראָלירן דעם חשבון פֿאַר געראטעוועט Brink לייברעריז.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">דערמאָנונג צייט</string>
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">אַראָפּנעמען דאַונלאָודז</string>
     <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">אַראָפּנעמען דאַונלאָודז...</string>
     <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">אַראָפּנעמען יעדער ווארטן עפּיזאָד. די פּלייינג עפּיזאָד סטייז, און ריי געשיכטע האלט אַ קאָפּיע.</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">אַראָפּנעמען פון אַרויף ווייַטער</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">אַראָפּנעמען פֿון דער ריי</string>
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">אַראָפּנעמען ימפּאָרטיד אַודיאָ אַמאָל עס איז פּלייַעד צו די סוף</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">אַראָפּנעמען אויסגעקליבן דאַונלאָודז?</string>
     <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">אַראָפּנעמען די מידיאַ אָנזאָג בשעת פּלייבאַק איז פּאָזד</string>
@@ -964,8 +973,8 @@
     <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">ריאָרדער ווארטן עפּיסאָודז בשעת בעכעסקעם די קראַנט עפּיזאָד און פּלייבאַק שטאַט. גלייַך אָדער אומבאַקאַנט וואַלועס האַלטן זייער ריי סדר.</string>
     <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">איבערחזרן די באַגריסונג און טעמע סעטאַפּ</string>
     <string name="brink_ui_replace_up_next_59007e" formatted="false">פאַרבייַטן ווייַטער?</string>
-    <string name="brink_ui_reset_daee76" formatted="false">באַשטעטיק</string>
-    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">באַשטעטיק צוגעהערט סטאַטיסטיק?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">צוריקשטעלן</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">צוריקשטעלן הער־סטאַטיסטיק?</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">באַשטעטיק צו פעליקייַט</string>
     <string name="brink_ui_restart_options_b11f88" formatted="false">ריסטאַרט אָפּציעס</string>
     <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">ריסטאַרט די פריערדיקע טייַמער</string>
@@ -977,8 +986,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">ומקערן דיין ביבליאָטעק</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">ריסטאָרינג דיין ביבליאָטעק...</string>
     <string name="brink_ui_resume_listening" formatted="false">נעמענ זיכ ווידער צוגעהערט</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">נעמענ זיכ ווידער צוגעהערט דורכוועג</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">נעמענ זיכ ווידער צוריק</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">קורצוועג צום ווייַטערהערן</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">שפּול צוריק בייַם ווייַטערשפּילן</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">ריטענשאַן</string>
     <string name="brink_ui_retry_942087" formatted="false">פרובירט ווידער</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">פּרוּווט עפּיזאָד פרטים</string>
@@ -1035,31 +1044,31 @@
     <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">ווייַזן דערפרישן פּראָגרעס</string>
     <string name="brink_ui_show_settings_1be61d" formatted="false">ווייַזן סעטטינגס</string>
     <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">ווייַזן האָפּקען צוריק און פאָרויס. קער אַוועק צו ווייַזן פריערדיקן און ווייַטער עפּיזאָד אַנשטאָט.</string>
-    <string name="brink_ui_sign_out_48f0d3" formatted="false">צייכן אויס</string>
-    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">זיך ארויס פון גוגל?</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">אַרויסלאָגירן</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">אַרויסלאָגירן פֿון Google?</string>
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">איינגעשריבן מיט Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">האָפּקען צוריק</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">האָפּקען קנעפּלעך</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">האָפּקען קאָנטראָלס</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">איבערהיפּ־קאָנטראָלן</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">האָפּקען דיקאָודינג ווידעא אין ווידעא פּאָדקאַסץ צו שפּאָרן דאַטן און באַטאַרייע</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">האָפּקען פאָרויס</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">האָפּקען די הקדמה</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">האָפּקען אַרויס</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">היפּ איבער דעם סוף</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">האָפּקען שטילקייט</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">סלאָוער אָבער פּינטלעך זוכן אין עטלעכע MP3 טעקעס. אַפּלייז צו דער ווייַטער עפּיזאָד לאָודיד.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">פּאַמעלעכער אָבער פּינקטלעך שפּרינגען אין עטלעכע MP3 טעקעס. גילט פאַרן נעקסטן געלאָדענעם עפּיזאָד.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">קלוג פּלייַליסץ</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">סנאַפּשאַץ געראטעוועט איידער ריי ענדערונגען. ריסטאָרינג ריפּלייסיז Up Next בשעת איר האַלטן דעם קראַנט עפּיזאָד און זיין פּלייבאַק שטאַט.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">סנאַפּשאָטס אָפּגעהיט איידער ענדערונגען אין דער ריי. צוריקשטעלן פאַרבייַט די הער־ריי און האַלט אָפּ דעם איצטיקן עפּיזאָד מיט זיין שפּיל־צושטאַנד.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">עטלעכע טעקעס קען נישט וועראַפייד ווי גאַנץ. מע ן הא ט ז ײ געהאלט ן אומפארענדערט .</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">סאָרט עפּיסאָודז</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">געזונט און ווייבריישאַן</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">גיכקייַט און אַודיאָ יפעקץ</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">גיכקייַט און אַודיאָ יפעקץ קענען זיין קאַסטאַמייזד פֿאַר יעדער פּאָדקאַסט.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">גיכקייַט און יפעקץ</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">קוואַדראַט, געשיכטע אָדער לאַנדשאַפט בילד</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">קוואַדראַטיש, סטאָרי אָדער ברייט בילד</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">אָנהייב אין קראַנט שטעלע</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">אָנהייב צוגעהערט</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">סטעפּס פֿאַר Apple Podcasts, Spotify, Pocket Casts און אנדערע</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">האַלטן און פאַרמאַכן דעם עפּיזאָד. אַרויף ווייַטער סטייז.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">שטעל אָפּ און פאַרמאַך דעם עפּיזאָד. די הער־ריי בלייבט.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">האַלטן אין אַ נאַטירלעך ברעכן אַנשטאָט פון אַ באַשטימט צייט.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">סטאָרידזש</string>
     <string name="brink_ui_stream_1eec30" formatted="false">סטרים</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">אַז ס עס פֿאַר איצט</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">דער עפּיזאָד קען נישט לאָדן. דיין ביבליאָטעק איז אַנטשיינדזשד.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">דער ערשטער צוויי אַקשאַנז דערשייַנען אין די אָנזאָג און שלאָס פאַרשטעלן. Android Auto קענען ווייַזן מער.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">די פּלייינג עפּיזאָד און Up Next זענען שטענדיק געהאלטן.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">דער עפּיזאָד וואָס שפּילט און די הער־ריי ווערן שטענדיק אָפּגעהיט.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">דער אַרויסגעבער האט נישט אַרייַנגערעכנט עפּיזאָד הערות.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">דער טראַנסקריפּט פון די אַרויסגעבער כּולל קיין ליינעוודיק טעקסט. עפּיזאָד הערות זענען נאָך בנימצא.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">טעמע</string>
@@ -1092,17 +1101,17 @@
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">קער אַוועק צו עפֿענען עפּיזאָד דעטאַילס. האַלטן אַ רודערן צו ריאָרדער אין יעדער מאָדע.</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">קער אַוועק צו ווייַזן די אַרטוואָרק פון די פּאָדקאַסט אַנשטאָט</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">אַנאַרקיוו אַלע עפּיסאָודז</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">ונאַרטשיווע</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">ונפילעד</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">ניט ענלעך אויסגעקליבן</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">אַרויסנעמען פֿון אַרכיוו</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">אָן טעקע</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">נעם אַראָפּ אויסגעקליבענע פון באַליבטע</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">ניט געשפילט</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">אַרויף ווייַטער</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">אַרויף ווייַטער</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">אַרויף ווייַטער סדר</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">אַרויף ווייַטער לאַקכענען</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">הער־ריי</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">סדר פון דער הער־ריי</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">סוויפּ אין דער הער־ריי</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">אַרויף צו פינף מינוט ווי אַודיאָ, ווידעא, אַ קאָרט אָדער אַ לינק</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">ניצן אַ לינק</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">ניצן אַ מאַקסימום בייַ מינדסטער ווי לאַנג ווי די מינימום.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">ניצט אַ מאַקסימום וואָס איז לכל־הפּחות אַזוי לאַנג ווי דער מינימום.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">ניצן אַפּ דיפאָלץ</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">ניצן אַפּ דיפאָלץ אָדער קלייַבן כּללים פֿאַר דעם ווייַזן.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">ניצן פאַרשידענע גיכקייַט און יפעקץ פֿאַר דעם פּאָדקאַסט</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">וואָס איז געראטעוועט</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">װאָס האָט זיך אױסגעװיזן?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">ווען דער שיעור איז ריטשט</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">ווען Up Next ענדס, פאָרזעצן פּלייינג די ווייַטער אַנפּליינד עפּיזאָד פון די ווייַזן, פּלייַליסט, דאַונלאָודז אָדער לייקט רשימה פון וואָס איר לעצטע פּלייַעד</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">ווען די הער־ריי ענדיקט זיך, שפּיל ווייַטער דעם נעקסטן נישט־געשפּילטן עפּיזאָד פון דער פּראָגראַם, פּלייליסט, דאַונלאָודז אָדער באַליבטע־רשימה פון וועלכער איר האָט לעצטנס געשפּילט</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">בשעת אַודיאָ איז פּלייינג און Brink איז אָפן</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi בלויז</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">ברייט שפּילער ווידזשיט</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">מיט הערות</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">ארבעטן מיט Google Drive ...</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">איר קענען פאַרמאַכן דעם בלאַט בשעת די טשעק האלט.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">דיין קראַנט פּלייבאַק, Up Next, דאַונלאָודז און צוגעהערט געשיכטע בלייבן אַנטשיינדזשד.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">דיין איצטיקע אָפּשפּילונג, די הער־ריי, דאַונלאָודז און הער־געשיכטע בלייבן אומגעענדערט.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">דיין עפּיסאָודז, דאַונלאָודז, בוקמאַרקס און צוגעהערט געשיכטע בלייבן אין דער ביבליאָטעק.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">דיין נאכגעגאנגען שאָוז, עפּיסאָודז און דאַונלאָודז בלייבן אין דיין ביבליאָטעק. סמאַרט פּלייַליסץ ניצן דעם טעקע מוזן זיין עדיטיד ערשטער.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">דיין ינבאָקס</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">דיין נאָמען</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">דיין ווייַטער גוט הערן סטאַרץ דאָ</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">דיין פריערדיקן ריי איז געוויזן דאָ נאָך רימוווינג, קלירינג, סאָרטינג אָדער ריפּלייסינג עפּיסאָודז.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">דיין ריי איז קלאָר</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">דיין ריי איז ליידיק</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">דיין געראטעוועט עפּיסאָודז וועט דערשייַנען דאָ.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">דיין זוך געשיכטע אויף דעם טעלעפאָן וועט ווערן אַוועקגענומען.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">דיין שפּיץ ווייזט</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">דיין טעמעס</string>
     <string name="brink_youtube_empty">קיין וועראַפייד ווידיאס זענען בארעכטיגט פֿאַר דעם מקור.</string>
     <string name="brink_youtube_link_label">YouTube קאַנאַל, פּלייַליסט אָדער ווידעא לינק</string>
-    <string name="brink_youtube_lookup">קוק אַרויף</string>
+    <string name="brink_youtube_lookup">קוק נאָך</string>
     <string name="brink_youtube_open">עפענען אין YouTube</string>
     <string name="brink_youtube_open_link">עפֿענען אַ YouTube לינק</string>
     <string name="brink_youtube_podcasts">פּאָדקאַסץ אויף YouTube</string>

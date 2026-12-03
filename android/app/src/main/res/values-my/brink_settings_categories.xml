@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">အမြန်နှုန်း၊ အသံနှင့် ကျော်ရန်</string>
+    <string name="brink_settings_category_general_summary">မူလနားထောင်နှုန်း၊ အသံအထူးပြုလုပ်ချက်များနှင့် ကျော်ခလုတ်များ</string>
+    <string name="brink_settings_category_playback">ပြန်ဖွင့်ခြင်းနှင့် အိပ်ချိန်</string>
+    <string name="brink_settings_category_playback_summary">အလိုအလျောက်ဖွင့်ခြင်း၊ ပြန်စခြင်း၊ တိုင်မာများနှင့် ပလေယာပြသမှု</string>
+    <string name="brink_settings_category_up_next_summary">နှိပ်ခြင်းလုပ်ဆောင်ချက်၊ ရောထွေးဖွင့်ခြင်းနှင့် တန်းစီဆွဲလုပ်ဆောင်ချက်များ</string>
+    <string name="brink_settings_category_home_sections_summary">ဆက်နားထောင်ရန် စင်ကို ပြပါ သို့မဟုတ် ဖျောက်ပါ</string>
+    <string name="brink_settings_category_notifications_summary">မီဒီယာထိန်းချုပ်မှုများ၊ လော့ခ်မျက်နှာပြင်နှင့် ဇာတ်လမ်းအသစ်များ</string>
+    <string name="brink_settings_category_appearance">အသွင်အပြင်နှင့် ခံစားမှု</string>
+    <string name="brink_settings_category_appearance_summary">အပြင်အဆင်၊ ပုံဖုံး၊ ဝစ်ဂျက်များနှင့် အတိုကောက်များ</string>
+    <string name="brink_settings_category_inbox">ဇာတ်လမ်းစာရင်းများ</string>
+    <string name="brink_settings_category_inbox_summary">ဇာတ်လမ်းခလုတ်များ၊ ထုတ်ဝေချိန်ပြတင်းပေါက်များ၊ အုပ်စုဖွဲ့ခြင်းနှင့် စစ်ထုတ်မှုများ</string>
+    <string name="brink_settings_category_storage">သိမ်းဆည်းမှုနှင့် ဒေတာ</string>
+    <string name="brink_settings_category_storage_summary">အသုံးပြုမှု၊ သန့်ရှင်းရေး၊ တည်နေရာနှင့် မိုဘိုင်းဒေတာ</string>
+    <string name="brink_settings_category_auto_archive">အလိုအလျောက် မော်ကွန်းတင်ခြင်း</string>
+    <string name="brink_settings_category_auto_archive_summary">ဖွင့်ပြီးသော နှင့် မလှုပ်ရှားသော ဇာတ်လမ်းများကို မော်ကွန်းတင်ပါ</string>
+    <string name="brink_settings_category_auto_download_summary">နောက်ဖွင့်ရန်၊ ဇာတ်လမ်းအသစ်များ၊ ဖွင့်ပြစာရင်းများနှင့် ကန့်သတ်ချက်များ</string>
+    <string name="brink_settings_category_auto_add">နောက်ဖွင့်ရန်သို့ အလိုအလျောက်ထည့်ခြင်း</string>
+    <string name="brink_settings_category_auto_add_summary">ရွေးချယ်ထားသော ပေါ့ဒ်ကတ်စ်များမှ ထုတ်ဝေမှုအသစ်များကို ထည့်ပါ</string>
+    <string name="brink_settings_category_headphones_summary">ယခင်နှင့် နောက်ခလုတ်များ၊ စာညှပ်အသံ</string>
+    <string name="brink_settings_category_import_export">ထည့်သွင်းခြင်းနှင့် ထုတ်ယူခြင်း</string>
+    <string name="brink_settings_category_import_export_summary">OPML၊ အခြားအက်ပ်များနှင့် အရန်သိမ်းဆည်းမှုများ</string>
+    <string name="brink_settings_category_privacy_summary">Brink သိမ်းထားသည့်အရာနှင့် တည်နေရာ</string>
+    <string name="brink_settings_category_advanced_summary">ရှာဖွေခုန်ကျော်မှု တိကျမှုနှင့် ကက်ရှ်</string>
+    <string name="brink_settings_category_help">အကူအညီနှင့် တုံ့ပြန်ချက်</string>
+    <string name="brink_settings_category_help_summary">ပြန်ဖွင့်ရာပြဿနာများနှင့် ရောဂါရှာဖွေမှု</string>
+    <string name="brink_settings_category_about_summary">Brink ကို အဆင့်သတ်မှတ်ရန်၊ လိုင်စင်များနှင့် ဗားရှင်း</string>
+    <string name="brink_settings_group_general">အထွေထွေ</string>
+    <string name="brink_settings_group_queue">သင့်တန်းစီစာရင်း</string>
+    <string name="brink_settings_group_storage">ဒေါင်းလုဒ်များနှင့် သိမ်းဆည်းမှု</string>
+    <string name="brink_settings_group_privacy">ကိုယ်ရေးကိုယ်တာနှင့် အဆင့်မြင့်</string>
+    <string name="brink_settings_group_help">အကူအညီနှင့် ပံ့ပိုးမှု</string>
+</resources>

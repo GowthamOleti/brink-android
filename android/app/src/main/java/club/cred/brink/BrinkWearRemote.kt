@@ -98,7 +98,7 @@ class BrinkWearRemoteService : WearableListenerService() {
                 BrinkWearProtocol.BROWSE_REQUEST_PATH -> {
                     val request = BrinkWearCodec.decodeBrowseRequest(event.data)
                     val page = try { BrinkWearBrowseReader.page(this, request) }
-                    catch (_: Exception) { club.cred.brink.wear.protocol.BrinkWearBrowsePage(request, emptyList(), error = "This phone library page is unavailable. Open Brink on your phone and try again.") }
+                    catch (_: Exception) { club.cred.brink.wear.protocol.BrinkWearBrowsePage(request, emptyList(), error = getString(R.string.brink_ui2_wear_page_unavailable)) }
                     Wearable.getMessageClient(this).sendMessage(event.sourceNodeId, BrinkWearProtocol.BROWSE_PAGE_PATH, BrinkWearCodec.encodeBrowsePage(page))
                 }
                 BrinkWearProtocol.STATE_REQUEST_PATH -> if (BrinkWearCodec.isStateRequest(event.data)) reply(event.sourceNodeId)

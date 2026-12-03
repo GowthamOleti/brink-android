@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Tốc độ, âm thanh và bỏ qua</string>
+    <string name="brink_settings_category_general_summary">Tốc độ nghe mặc định, hiệu ứng âm thanh và nút bỏ qua</string>
+    <string name="brink_settings_category_playback">Phát lại và Giờ đi ngủ</string>
+    <string name="brink_settings_category_playback_summary">Tự động phát, tiếp tục nghe, hẹn giờ và hiển thị trình phát</string>
+    <string name="brink_settings_category_up_next_summary">Thao tác chạm, xáo trộn và thao tác vuốt hàng đợi</string>
+    <string name="brink_settings_category_home_sections_summary">Hiện hoặc ẩn mục Tiếp tục nghe</string>
+    <string name="brink_settings_category_notifications_summary">Điều khiển phương tiện, màn hình khóa và tập mới</string>
+    <string name="brink_settings_category_appearance">Giao diện và cảm nhận</string>
+    <string name="brink_settings_category_appearance_summary">Chủ đề, ảnh bìa, tiện ích và lối tắt</string>
+    <string name="brink_settings_category_inbox">Danh sách tập</string>
+    <string name="brink_settings_category_inbox_summary">Nút tập, khoảng thời gian phát hành, nhóm và bộ lọc</string>
+    <string name="brink_settings_category_storage">Bộ nhớ và dữ liệu</string>
+    <string name="brink_settings_category_storage_summary">Dung lượng dùng, dọn dẹp, vị trí và dữ liệu di động</string>
+    <string name="brink_settings_category_auto_archive">Tự động lưu trữ</string>
+    <string name="brink_settings_category_auto_archive_summary">Lưu trữ các tập đã nghe và lâu không nghe</string>
+    <string name="brink_settings_category_auto_download_summary">Tiếp theo, tập mới, danh sách phát và giới hạn</string>
+    <string name="brink_settings_category_auto_add">Tự động thêm vào Tiếp theo</string>
+    <string name="brink_settings_category_auto_add_summary">Thêm bản phát hành mới từ các podcast đã chọn</string>
+    <string name="brink_settings_category_headphones_summary">Nút trước và sau, âm thanh dấu trang</string>
+    <string name="brink_settings_category_import_export">OPML, ứng dụng khác và bản sao lưu</string>
+    <string name="brink_settings_category_import_export_summary">Nhập và xuất</string>
+    <string name="brink_settings_category_privacy_summary">Những gì Brink lưu giữ và ở đâu</string>
+    <string name="brink_settings_category_advanced_summary">Độ chính xác khi tua và bộ nhớ đệm</string>
+    <string name="brink_settings_category_help">Trợ giúp và phản hồi</string>
+    <string name="brink_settings_category_help_summary">Sự cố phát lại và chẩn đoán</string>
+    <string name="brink_settings_category_about_summary">Đánh giá Brink, giấy phép và phiên bản</string>
+    <string name="brink_settings_group_general">Chung</string>
+    <string name="brink_settings_group_queue">Hàng đợi của bạn</string>
+    <string name="brink_settings_group_storage">Tải xuống và bộ nhớ</string>
+    <string name="brink_settings_group_privacy">Quyền riêng tư và nâng cao</string>
+    <string name="brink_settings_group_help">Trợ giúp và hỗ trợ</string>
+</resources>

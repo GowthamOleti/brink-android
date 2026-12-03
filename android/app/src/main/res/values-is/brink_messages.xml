@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Það getur tekið smástund fyrir ræsiforritið að sýna nýja táknið</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Ekki tókst að opna skráavalið. Reyndu að flytja út aftur.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Sýndu hlaðvarp aftur áður en þú felur annað.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Merkt sem spilað</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Spilunarlistanum var breytt. Reyndu aftur.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Ekki tókst að hlaða nýjasta þáttinn.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Ekki tókst að ljúka þessari spilunarbeiðni. Prófaðu leit eða veldu þátt.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Spilun gat ekki tengst. Opnaðu Brink aftur til að reyna á ný.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Ekki tókst að vista breytinguna. Reyndu aftur.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Ekki tókst að vista hlustunarframvindu. Reyndu aftur.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Ekki tókst að lesa vistaða hlustunarframvindu þína. Hún var geymd til endurheimtar.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Ekki tókst að setja neina þætti í geymslu.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Ekki tókst að ljúka geymsluaðgerðinni í Innhólfi.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Breytingar í Innhólfi voru vistaðar. Listinn uppfærist innan skamms.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Ekki tókst að ljúka þessari geymsluaðgerð. Breytingar sem þegar voru gerðar voru varðveittar.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Ekki tókst að ljúka niðurhalsstjórnun. Breytingar sem þegar voru gerðar voru varðveittar.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Ekki tókst að ljúka flutningi niðurhala. Niðurhöl sem þegar voru flutt voru geymd.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Ekkert forrit getur deilt þessu.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Bý til klippuna þína…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Bý til myndbandsklippuna þína…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Hlustunartölfræði endurstillt</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Ekki tókst að endurræsa þennan þátt. Reyndu aftur.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Ekki tókst að hefja spilun á þessum stað. Ýttu aftur á Spila.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Biðröðinni var breytt. Ýttu aftur á Spila.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Ekki tókst að hefja spilun með því að halda biðröðinni. Reyndu aftur.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Veldu þátt til að byrja að hlusta.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Ekki tókst að vista þessa breytingu á bókasafninu.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Myndir uppfærast eftir því sem þær birtast</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Ekki tókst að uppfæra myndina. Reyndu aftur.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Spilun breyttist. Reyndu aftur.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Biðröðin var tæmd. Endurheimtu hana úr biðraðarferlinum.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Ekki tókst að stöðva spilun. Reyndu aftur.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Ekki tókst að sleppa þessum auglýsingakafla á öruggan hátt.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Spilun breyttist. Opnaðu þáttaaðgerðir aftur.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Ekki tókst að ljúka þáttaaðgerðum. Reyndu aftur.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Biðröðinni var breytt en ekki tókst að vista afturköllunarferilinn.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Ekki tókst að raða biðröðinni. Reyndu aftur.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Þessi biðraðarferill tilheyrir eldra bókasafni.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Ekki tókst að endurheimta biðraðarferilinn. Reyndu aftur.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Fjarlægt úr biðröð</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Spilun breyttist áður en biðröðinni var breytt. Reyndu aftur.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Ekki tókst að setja bókamerki á kaflann.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Ekki tókst að eyða bókamerkjamöppunni. Reyndu aftur.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Hlustunarferli eytt</string>
+    <string name="brink_msg_download_added_cb2f53">Niðurhali bætt við</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Þetta niðurhal er í notkun eða í biðröð. Fjarlægðu það úr biðröðinni eða stöðvaðu spilun fyrst.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Hafðu að minnsta kosti einn kafla valinn.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Ekki tókst að vista kaflavalið.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Veldu gilt nafn og hlaðvörp fyrir þetta safn.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Breyttu snjöllu spilunarlistunum sem nota þessa möppu áður en þú eyðir henni.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Ekki tókst að hlaða völdu þættina.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Veldu þætti sem eru í boði á þessu bókasafni.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Ekki tókst að ljúka hópaðgerðinni. Breytingar sem þegar voru gerðar voru varðveittar.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Biðröðin er tóm.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Ekki tókst að vista röð spilunarlistans. Reyndu aftur.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Afrit af bókasafni flutt út. Innfluttar hljóðskrár verða áfram í þessu tæki.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Bókasafnið þitt var endurheimt úr Android-afritinu þínu.</string>
+    <string name="brink_msg_file_renamed_1610cf">Skrá endurnefnd</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Mynd uppfærð</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Hljóð flutt inn</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Engu að breyta</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Ekkert af þessu var sett í geymslu</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Ekkert af þessu var í biðröð</string>
+    <string name="brink_msg_these_were_already_played_de8420">Þetta var þegar spilað</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Ekkert af þessu var merkt sem spilað</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Þetta hefur þegar fengið líkað við</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Ekkert af þessu fékk líkað við</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Þetta hefur þegar verið sótt</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Ekkert af þessu var með niðurhal til að fjarlægja</string>
+    <string name="brink_msg_episode_archived_e0ad04">Þáttur settur í geymslu</string>
+    <string name="brink_msg_episode_unarchived_62130a">Þáttur tekinn úr geymslu</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Engir þættir til að setja í geymslu</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Engir þættir í geymslu í þessu hlaðvarpi</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">varin eða ótiltæk niðurhöl geymd</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Öll niðurhöl eru þegar til staðar</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Nýtt niðurhal vistast á SD-kortið</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Nýtt niðurhal vistast í geymslu símans</string>
+    <string name="brink_msg_playing_on_a1b4b9">Spilar á %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Ekki var hægt að spila á %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Hátalarinn svaraði ekki</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Ekki tókst að búa til hlaðvarpslistann.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Ekki tókst að búa til kortið.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Ekki tókst að búa til QR-kóðann.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Ekki tókst að búa til klippuna.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Ekki tókst að búa til myndbandsklippuna.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Ekki tókst að búa til samantektina þína.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Ekki tókst að búa til greiningargögn.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Straumskyndiminni hreinsað</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Eitthvað af skyndivistuðu hljóði er í notkun og var geymt</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Niðurhali bætt við, með farsímagögnum ef þarf</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Ekki tókst að hefja þetta niðurhal núna. Athugaðu Wi-Fi og stillingar Android fyrir gagnasparnað.</string>
+    <string name="brink_msg_playing_next_b23445">Spilast næst</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Fært aftast í biðröðina</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Bætt í biðröð</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Biðröðin er þegar í þessari röð</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Biðröð raðað. Vistun verður reynd aftur.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Biðröð raðað. Ekki tókst að vista afturköllunarferilinn.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Biðröð raðað · Afturkalla í biðraðarferli</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Biðröðinni var breytt. Opnaðu biðraðarferilinn aftur og reyndu á ný.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Biðröð endurheimt</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Engir þættir til að bæta við</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Ekki tókst að vista afturköllunarferilinn</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Bókamerki sett á kafla</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Þetta augnablik hefur þegar bókamerki</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Allir þættir hafa þegar verið spilaðir</string>
+    <string name="brink_msg_download_removed_9f4bbd">Niðurhal fjarlægt</string>
+    <string name="brink_msg_download_cancelled_ba5475">Hætt við niðurhal</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Eitthvað fór úrskeiðis. Reyndu aftur.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Engir nýir þættir</string>
+    <string name="brink_msg_following_772802">Fylgist nú með %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Þegar í %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">spilunarlistanum</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Stokkun á. Tilviljunarkenndur þáttur úr biðröðinni spilast næst.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Stokkun af</string>
+    <string name="brink_msg_added_to_b5883c">Bætt við %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google-bókasafn endurheimt</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone-bókasafn flutt inn: %1$s, %2$s og %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Fyrra bókasafn endurheimt</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Afrit endurheimt. Hægt er að endurheimta fyrra bókasafnið þitt úr Afriti bókasafns.</string>
+    <string name="brink_msg_file_deleted_80bb63">Skrá eytt</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Fylgstu með hlaðvörpum til að byggja upp strauminn þinn</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Hlaðvörpin þín eru uppfærð</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Reyna aftur með ótiltæk hlaðvörp</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Ekki tókst að flytja út áskriftir. Reyndu að vista skrána aftur.</string>
+    <string name="brink_msg_unfollowed_ca1081">Hætt að fylgjast með %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">eldri útgáfa af Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Endurheimta fyrra bókasafn?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Skipta þessu bókasafni út?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Þetta kallar fram bókasafnið eins og það var fyrir síðustu endurheimt. Núverandi bókasafn þitt verður geymt sem endurheimtarafrit.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Afritið frá %1$s inniheldur %2$s, %3$s og %4$s, ásamt hlustunarframvindu þinni. Þáttalistar hlaðast aftur úr streymi hvers hlaðvarps. Það kemur í stað bókasafns, prófíls og stillinga. Núverandi bókasafn þitt verður geymt sem endurheimtarafrit. Hljóðskrár verða áfram í þessum síma.</string>
+    <string name="brink_msg_recover_4addbf">Endurheimta</string>
+    <string name="brink_msg_replace_library_d569e7">Skipta bókasafni út</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d þáttur settur í geymslu</item>
+        <item quantity="other">%1$d þættir settir í geymslu</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d þáttur tekinn úr geymslu</item>
+        <item quantity="other">%1$d þættir teknir úr geymslu</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d þáttur spilast næst</item>
+        <item quantity="other">%1$d þættir spilast næst</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d þætti bætt í biðröð</item>
+        <item quantity="other">%1$d þáttum bætt í biðröð</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d þáttur fjarlægður úr biðröð</item>
+        <item quantity="other">%1$d þættir fjarlægðir úr biðröð</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d þáttur merktur sem spilaður</item>
+        <item quantity="other">%1$d þættir merktir sem spilaðir</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d þáttur merktur sem óspilaður</item>
+        <item quantity="other">%1$d þættir merktir sem óspilaðir</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d þáttur fékk líkað við</item>
+        <item quantity="other">%1$d þættir fengu líkað við</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d þáttur ekki lengur líkað við</item>
+        <item quantity="other">%1$d þættir ekki lengur líkað við</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d niðurhali bætt við</item>
+        <item quantity="other">%1$d niðurhölum bætt við</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d niðurhal fjarlægt</item>
+        <item quantity="other">%1$d niðurhöl fjarlægð</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d geymt fyrir spilun</item>
+        <item quantity="other">%1$d geymd fyrir spilun</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d niðurhal uppfært</item>
+        <item quantity="other">%1$d niðurhöl uppfærð</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d niðurhal fært</item>
+        <item quantity="other">%1$d niðurhöl færð</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d varð eftir á upprunalegum stað</item>
+        <item quantity="other">%1$d urðu eftir á upprunalegum stað</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d bætt í biðröð</item>
+        <item quantity="other">%1$d bætt í biðröð</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d ótiltækum þætti sleppt</item>
+        <item quantity="other">%1$d ótiltækum þáttum sleppt</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d nýr þáttur</item>
+        <item quantity="other">%1$d nýir þættir</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d sleppt eða ótiltækt</item>
+        <item quantity="other">%1$d sleppt eða ótiltæk</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d þætti bætt við %2$s</item>
+        <item quantity="other">%1$d þáttum bætt við %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d þáttur vistaður í „%2$s“</item>
+        <item quantity="other">%1$d þættir vistaðir í „%2$s“</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d hlaðvarp</item>
+        <item quantity="other">%1$d hlaðvörp</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d spilunarlisti</item>
+        <item quantity="other">%1$d spilunarlistar</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d bókamerki</item>
+        <item quantity="other">%1$d bókamerki</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d hlaðvarpi fylgt</item>
+        <item quantity="other">%1$d hlaðvörpum fylgt</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d þegar fylgt</item>
+        <item quantity="other">%1$d þegar fylgt</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d ótiltækt</item>
+        <item quantity="other">%1$d ótiltæk</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d skrá eytt</item>
+        <item quantity="other">%1$d skrám eytt</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d af %2$d hlaðvarpi uppfært</item>
+        <item quantity="other">%1$d af %2$d hlaðvörpum uppfærð</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d er þegar í uppfærslu</item>
+        <item quantity="other">%1$d eru þegar í uppfærslu</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d er ekki með útgefandastraum</item>
+        <item quantity="other">%1$d eru ekki með útgefandastraum</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d hlaðvarpsáskrift flutt út.</item>
+        <item quantity="other">%1$d hlaðvarpsáskriftir fluttar út.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d hlaðvarp sem fylgst er með</item>
+        <item quantity="other">%1$d hlaðvörp sem fylgst er með</item>
+    </plurals>
+</resources>

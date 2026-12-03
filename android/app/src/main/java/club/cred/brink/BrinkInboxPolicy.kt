@@ -157,30 +157,63 @@ internal object BrinkInboxPolicy {
     }
 
     private const val CAROUSEL_LIMIT = 12
+    private const val CAROUSEL_DIVERSITY_SLOTS = 3
 
-    /** The newest unstarted releases, with priority shows promoted after the latest episode. */
-    fun carousel(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
+    fun carouselEligible(id: String, completed: Set<String>, archived: Set<String>) =
+        id !in completed && id !in archived
+
+    fun carouselSelectionIndex(ids: List<String>, playerEpisodeId: String?, centeredId: String?, currentItem: Int): Int? {
+        if (ids.isEmpty()) return null
+        val playerIndex = ids.indexOf(playerEpisodeId)
+        if (playerIndex >= 0) return playerIndex
+        val centeredIndex = ids.indexOf(centeredId)
+        return if (centeredIndex >= 0) centeredIndex else currentItem.coerceIn(ids.indices)
+    }
+
+    /** Keep release order unless one feed accounts for three of the first four cards. */
+    fun carousel(episodes: List<Episode>, completed: Set<String>,
         nowMs: Long = System.currentTimeMillis(), archived: Set<String> = emptySet(),
-        hiddenShows: Set<String> = emptySet(), priorities: Set<String> = emptySet(), checkActive: () -> Unit = {}): List<Episode> {
+        hiddenShows: Set<String> = emptySet(), priorities: Set<String> = emptySet(),
+        olderAlternatives: (Set<String>) -> Sequence<Episode> = { emptySequence() }, checkActive: () -> Unit = {}): List<Episode> {
         val cutoff = (nowMs - NEW_RELEASE_WINDOW_MS).coerceAtLeast(1L)
         val order = compareByDescending<Episode> { it.publishedAt }.thenBy { it.showId !in priorities }.thenBy { it.id }
+        fun eligible(episode: Episode) = episode.publishedAt in 1..nowMs && episode.showId !in hiddenShows &&
+            carouselEligible(episode.id, completed, archived)
         val newest = ArrayList<Episode>(CAROUSEL_LIMIT)
         for (episode in episodes) {
             checkActive()
-            if (episode.publishedAt !in cutoff..nowMs || episode.showId in hiddenShows ||
-                episode.id in completed || episode.id in archived || (resumes[episode.id]?.positionMs ?: 0) != 0L) continue
+            if (episode.publishedAt < cutoff || !eligible(episode)) continue
             if (newest.size == CAROUSEL_LIMIT && order.compare(episode, newest.last()) >= 0) continue
             val insertion = newest.indexOfFirst { order.compare(episode, it) < 0 }
             if (newest.size == CAROUSEL_LIMIT) newest.removeAt(newest.lastIndex)
             newest.add(if (insertion == -1) newest.size else insertion, episode)
         }
-        if (priorities.isEmpty() || newest.size < 2) return newest
-        val remaining = newest.subList(1, newest.size)
-        return buildList(newest.size) {
-            add(newest.first())
-            remaining.filterTo(this) { it.showId in priorities }
-            remaining.filterTo(this) { it.showId !in priorities }
+        val front = newest.take(CAROUSEL_DIVERSITY_SLOTS + 1)
+        if (front.groupingBy(Episode::showId).eachCount().values.none { it >= CAROUSEL_DIVERSITY_SLOTS }) return newest
+
+        val lead = newest.first()
+        val alternatives = ArrayList<Episode>(CAROUSEL_DIVERSITY_SLOTS)
+        fun offer(episode: Episode) {
+            checkActive()
+            if (episode.showId == lead.showId || !eligible(episode)) return
+            val previous = alternatives.indexOfFirst { it.showId == episode.showId }
+            if (previous >= 0) {
+                if (order.compare(episode, alternatives[previous]) >= 0) return
+                alternatives.removeAt(previous)
+            }
+            val index = alternatives.indexOfFirst { order.compare(episode, it) < 0 }.takeUnless { it < 0 } ?: alternatives.size
+            if (index >= CAROUSEL_DIVERSITY_SLOTS) return
+            alternatives.add(index, episode)
+            if (alternatives.size > CAROUSEL_DIVERSITY_SLOTS) alternatives.removeAt(alternatives.lastIndex)
         }
+        episodes.forEach(::offer)
+        if (alternatives.size < CAROUSEL_DIVERSITY_SLOTS) {
+            val represented = alternatives.mapTo(mutableSetOf(lead.showId), Episode::showId)
+            olderAlternatives(represented).forEach(::offer)
+        }
+        val inserted = alternatives.mapTo(HashSet(), Episode::id)
+        return (sequenceOf(lead) + alternatives.asSequence() + newest.asSequence().drop(1).filterNot { it.id in inserted })
+            .take(CAROUSEL_LIMIT).toList()
     }
 
     internal const val NEW_RELEASE_WINDOW_MS = 7L * 24 * 60 * 60 * 1000

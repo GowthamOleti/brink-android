@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">この Google アカウントにはまだライブラリが保存されていません</string>
     <string name="brink_sync_reconnect">再度ログインして Google との同期を再開してください</string>
     <string name="brink_sync_failed">Google との同期を完了できませんでした。この端末にはライブラリが保存されています。</string>
-    <string name="brink_sync_continue_offline">同期を待たずに続行</string>
+    <string name="brink_sync_continue_offline">Brink の確認を待たずに続行</string>
+    <string name="brink_sync_recovery_waiting">ライブラリの復元準備ができるまで待機しています</string>
+    <string name="brink_sync_recovery_review">この Google アカウントにバックアップが見つかりました</string>
+    <string name="brink_sync_recovery_permission">Brink のバックアップを確認するため、Google Drive へのアクセスを許可してください</string>
+    <string name="brink_sync_recovery_failed">Brink でバックアップを確認できませんでした。ライブラリはこの端末に安全に保存されています。</string>
+    <string name="brink_sync_recovery_retry">バックアップを確認</string>
     <string name="brink_backup_cloud_included">Google ドライブには、フォロー中のポッドキャスト、高評価、再生キュー、プレイリスト、ブックマーク、再生位置とリスニング統計、プロフィール、設定のコピーが非公開で保存されます。復元後、エピソードの説明は各ポッドキャストのフィードから取得され、エピソードは再ダウンロードできます。自分のファイルを保存するには、インポートした音声のバックアップをオンにしてください。</string>
     <string name="brink_link_title">iPhone と同期</string>
     <string name="brink_link_accounts">Apple アカウントと Google アカウントを連携</string>

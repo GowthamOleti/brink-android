@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Lazimata, glaso thaj skip</string>
+    <string name="brink_settings_category_general_summary">Lazimata save ašunes, efekti e glasosqe thaj butuna e skip-osqe</string>
+    <string name="brink_settings_category_playback">Playback thaj Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Auto-bašav, ćhuvdipen pale, taimeri thaj dikhipen e bašavnosqo</string>
+    <string name="brink_settings_category_up_next_summary">Aktiviteto pe pipe, shuffle thaj swipe aktivitetura e kuejosqe</string>
+    <string name="brink_settings_category_home_sections_summary">Sikav vaj garav o raftos Ćhuv ašunes</string>
+    <string name="brink_settings_category_notifications_summary">Mediako kontrolo, lock screen thaj neve epizodi</string>
+    <string name="brink_settings_category_appearance">Inklipen thaj sikavipen</string>
+    <string name="brink_settings_category_appearance_summary">Tema, artwork, widgets thaj shortcuts</string>
+    <string name="brink_settings_category_inbox">Epizodengo listi</string>
+    <string name="brink_settings_category_inbox_summary">Butuna e epizodengere, vrema e iśtarimasqe, grupipen thaj filtri</string>
+    <string name="brink_settings_category_storage">Ćhuvipen thaj dată</string>
+    <string name="brink_settings_category_storage_summary">Ćerdipen, curăćipen, than thaj mobilno internet</string>
+    <string name="brink_settings_category_auto_archive">Auto Arhìva</string>
+    <string name="brink_settings_category_auto_archive_summary">Arhivin e ašundé thaj bi-aktivne epizodi</string>
+    <string name="brink_settings_category_auto_download_summary">Avutne, neve epizodi, playlists thaj limiti</string>
+    <string name="brink_settings_category_auto_add">Auto ćhuv ando Avutne</string>
+    <string name="brink_settings_category_auto_add_summary">Ćhuv neve epizodi andar e alosarde podcastura</string>
+    <string name="brink_settings_category_headphones_summary">Butuna anglune thaj avutne, glaso e semnurasqo</string>
+    <string name="brink_settings_category_import_export">Import thaj Export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aver apps thaj backups</string>
+    <string name="brink_settings_category_privacy_summary">So ćhivel o Brink thaj kaj</string>
+    <string name="brink_settings_category_advanced_summary">Točnipen e rodipnasqo thaj caching</string>
+    <string name="brink_settings_category_help">Zuralipen thaj feedback</string>
+    <string name="brink_settings_category_help_summary">Problemi e playback-osqe thaj diagnostika</string>
+    <string name="brink_settings_category_about_summary">Ćerdo o Brink, licenci thaj versia</string>
+    <string name="brink_settings_group_general">Generalo</string>
+    <string name="brink_settings_group_queue">Ćiro kuejo</string>
+    <string name="brink_settings_group_storage">Teleśarimata thaj ćhuvipen</string>
+    <string name="brink_settings_group_privacy">Intimitèto thaj modèrno</string>
+    <string name="brink_settings_group_help">Zuralipen thaj podrška</string>
+</resources>

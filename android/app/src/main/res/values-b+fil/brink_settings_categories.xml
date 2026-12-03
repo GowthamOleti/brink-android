@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Bilis, tunog at laktaw</string>
+    <string name="brink_settings_category_general_summary">Default na bilis ng pakikinig, mga audio effect at mga button sa laktaw</string>
+    <string name="brink_settings_category_playback">Pag-playback at Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Autoplay, pagpapatuloy, mga timer at display ng player</string>
+    <string name="brink_settings_category_up_next_summary">Tap action, shuffle at mga swipe action sa queue</string>
+    <string name="brink_settings_category_home_sections_summary">Ipakita o itago ang shelf na Ituloy ang Pakikinig</string>
+    <string name="brink_settings_category_notifications_summary">Mga kontrol sa media, lock screen at mga bagong episode</string>
+    <string name="brink_settings_category_appearance">Hitsura at Pakiramdam</string>
+    <string name="brink_settings_category_appearance_summary">Tema, artwork, mga widget at mga shortcut</string>
+    <string name="brink_settings_category_inbox">Mga Listahan ng Episode</string>
+    <string name="brink_settings_category_inbox_summary">Mga button ng episode, release window, pag-group at mga filter</string>
+    <string name="brink_settings_category_storage">Storage at Data</string>
+    <string name="brink_settings_category_storage_summary">Paggamit, paglilinis, lokasyon at mobile data</string>
+    <string name="brink_settings_category_auto_archive">Auto Archive</string>
+    <string name="brink_settings_category_auto_archive_summary">I-archive ang mga napakinggan at hindi aktibong episode</string>
+    <string name="brink_settings_category_auto_download_summary">Susunod, mga bagong episode, mga playlist at mga limitasyon</string>
+    <string name="brink_settings_category_auto_add">Awtomatikong Idagdag sa Susunod</string>
+    <string name="brink_settings_category_auto_add_summary">Idagdag ang mga bagong labas mula sa mga napiling podcast</string>
+    <string name="brink_settings_category_headphones_summary">Mga button na nauna at susunod, tunog ng bookmark</string>
+    <string name="brink_settings_category_import_export">Import at Export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, iba pang app at mga backup</string>
+    <string name="brink_settings_category_privacy_summary">Ano ang iniingatan ng Brink at kung saan</string>
+    <string name="brink_settings_category_advanced_summary">Katumpakan ng seek at caching</string>
+    <string name="brink_settings_category_help">Tulong at feedback</string>
+    <string name="brink_settings_category_help_summary">Mga problema sa playback at diagnostics</string>
+    <string name="brink_settings_category_about_summary">I-rate ang Brink, mga lisensya at bersyon</string>
+    <string name="brink_settings_group_general">Pangkalahatan</string>
+    <string name="brink_settings_group_queue">Iyong Queue</string>
+    <string name="brink_settings_group_storage">Mga Download at Storage</string>
+    <string name="brink_settings_group_privacy">Pagkapribado at Advanced</string>
+    <string name="brink_settings_group_help">Tulong at Suporta</string>
+</resources>

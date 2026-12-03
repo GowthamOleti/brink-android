@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -42,7 +43,6 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
@@ -212,7 +212,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                 }
                 state.transcriptError != null -> item {
                     if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_transcript), compact = true)
-                    else EmptyCollection(stringResource(R.string.brink_ui_transcript_could_not_load_6e4dc2), state.transcriptError,
+                    else EmptyCollection(stringResource(R.string.brink_ui_transcript_could_not_load_6e4dc2), stringResource(state.transcriptError),
                         Icons.Default.Subtitles, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
                     }
@@ -225,7 +225,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                 }
                 cues.isEmpty() -> item {
                     val hasPublisherLink = episode.transcriptUrls.any(String::isNotBlank)
-                    val failure = (deviceJob?.phase as? BrinkDeviceTranscriptPhase.Failed)?.message
+                    val failure = (deviceJob?.phase as? BrinkDeviceTranscriptPhase.Failed)?.message?.let { stringResource(it) }
                     EmptyCollection(
                         stringResource(if (hasPublisherLink) R.string.brink_ui_no_readable_transcript_7a8815 else R.string.brink_ui_no_publisher_transcript_652bd2),
                         failure ?: if (hasPublisherLink) stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8)
@@ -276,7 +276,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                     if (!searchOpen) searchQuery = ""
                                 }, shapes = IconButtonDefaults.shapes()) {
                                     Icon(if (searchOpen) Icons.Default.Close else Icons.Default.Search,
-                                        if (searchOpen) "Close transcript search" else "Search transcript")
+                                        stringResource(if (searchOpen) R.string.brink_ui2_transcript_search_close else R.string.brink_ui2_transcript_search))
                                 }
                             }
                             if (searchOpen) {
@@ -284,14 +284,14 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                     onValueChange = { searchQuery = it.take(BrinkTranscriptSearch.MAX_QUERY_LENGTH) },
                                     label = { Text(stringResource(R.string.brink_ui_find_in_transcript_8e56ce)) }, singleLine = true,
                                     modifier = Modifier.fillMaxWidth(), leadingIcon = { Icon(Icons.Default.Search, null) },
-                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { searchQuery = "" }) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_transcript_search_7e52f8)) } })
+                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { searchQuery = "" }, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_transcript_search_7e52f8)) } })
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     val count = found?.matches?.size ?: 0
                                     Text(when {
-                                        normalizedQuery.isEmpty() -> if (onDevice) "Search this transcript" else "Search this publisher transcript"
-                                        found == null -> "Searching…"
-                                        count == 0 -> "No matches"
-                                        else -> "${matchIndex + 1} of $count${if (found.hasMore) "+" else ""}"
+                                        normalizedQuery.isEmpty() -> stringResource(if (onDevice) R.string.brink_ui2_transcript_search_this else R.string.brink_ui2_transcript_search_publisher)
+                                        found == null -> stringResource(R.string.brink_ui2_searching)
+                                        count == 0 -> stringResource(R.string.brink_library_no_matches)
+                                        else -> stringResource(if (found.hasMore) R.string.brink_ui2_match_position_more else R.string.brink_ui2_match_position, matchIndex + 1, count)
                                     }, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
                                     BrinkIconActionGroup(listOf(
                                         BrinkIconAction(Icons.Default.KeyboardArrowUp, "Previous transcript match", count > 0) {
@@ -305,17 +305,20 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                     ))
                                 }
                             }
-                            Text(when {
-                                    onDevice -> stringResource(R.string.brink_ui_on_device_transcript_label)
-                                    ready.timed -> "Publisher timing · Tap a passage to seek"
-                                    else -> "Publisher text · This transcript has no timing information"
-                                }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            // A timed publisher transcript needs no caption: the highlighted passage shows it follows playback.
+                            when {
+                                onDevice -> stringResource(R.string.brink_ui_on_device_transcript_label)
+                                ready.timed -> null
+                                else -> stringResource(R.string.brink_ui2_transcript_untimed)
+                            }?.let { caption ->
+                                Text(caption, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                             if (onDevice && deviceRunning) DeviceTranscriptProgress(deviceJob.phase, deviceStatus(deviceJob.phase)) {
                                 BrinkDeviceTranscriber.cancel(episode.id)
                             }
                             else if (onDevice && !deviceFinished && deviceAvailable) {
                                 // A stopped job left part of the episode; let the reader finish it.
-                                TextButton(onClick = { feedback(BrinkHaptic.Press); startDevice() }) {
+                                TextButton(onClick = { feedback(BrinkHaptic.Press); startDevice() }, shapes = ButtonDefaults.shapes()) {
                                     Text(stringResource(R.string.brink_ui_continue_transcribing))
                                 }
                             }
@@ -341,7 +344,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
             enter = slideInVertically(motion.fastSpatialSpec()) { it / 2 } + fadeIn(motion.fastEffectsSpec()),
             exit = slideOutVertically(motion.fastSpatialSpec()) { it / 2 } + fadeOut(motion.fastEffectsSpec()),
         ) {
-            FilledTonalButton(onClick = { feedback(BrinkHaptic.Selection); searchOpen = false; searchQuery = ""; following = true }) {
+            FilledTonalButton(onClick = { feedback(BrinkHaptic.Selection); searchOpen = false; searchQuery = ""; following = true }, shapes = ButtonDefaults.shapes()) {
                 Icon(Icons.Default.MyLocation, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_follow_playback_3c732b))
             }
         }
@@ -354,7 +357,7 @@ private fun deviceStatus(phase: BrinkDeviceTranscriptPhase): String = when (phas
     BrinkDeviceTranscriptPhase.DownloadingModel -> stringResource(R.string.brink_ui_device_transcript_downloading_model)
     is BrinkDeviceTranscriptPhase.Transcribing -> stringResource(R.string.brink_ui_device_transcript_progress, (phase.progress * 100).toInt())
     is BrinkDeviceTranscriptPhase.Paused -> stringResource(R.string.brink_ui_device_transcript_paused)
-    is BrinkDeviceTranscriptPhase.Failed -> phase.message
+    is BrinkDeviceTranscriptPhase.Failed -> stringResource(phase.message)
     BrinkDeviceTranscriptPhase.Done -> ""
 }
 
@@ -372,7 +375,7 @@ private fun DeviceTranscriptProgress(phase: BrinkDeviceTranscriptPhase, label: S
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(label ?: stringResource(R.string.brink_ui_device_transcript_keep_open), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-            TextButton(onClick = { feedback(BrinkHaptic.Press); stop() }) { Text(stringResource(R.string.brink_ui_stop_transcribing)) }
+            TextButton(onClick = { feedback(BrinkHaptic.Press); stop() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_stop_transcribing)) }
         }
     }
 }
@@ -383,15 +386,19 @@ private fun TranscriptParagraph(paragraph: BrinkTranscriptParagraph, activeCue: 
     onSearchBounds: (TranscriptSearchBounds) -> Unit, seek: (Long) -> Unit) {
     val seekNow by rememberUpdatedState(seek)
     val colors = MaterialTheme.colorScheme
-    val text = remember(paragraph, activeCue, colors, searchMatches, selectedMatch) {
+    // Phrases away from playback stay dimmed but readable on any artwork: at least 3:1 against the panel (a fixed
+    // 22% ink was about 1.7:1). Full 4.5:1 would make them match the active phrase on mid-tone covers, where ink
+    // itself is barely above that. Colour alone marks the active phrase; a bolder weight reflowed the paragraph
+    // on every new cue.
+    val inactive = remember(colors) {
+        BrinkArtworkTones.actionFill(colors.background, lerp(colors.background, colors.onSurface, .22f), 3f)
+    }
+    val text = remember(paragraph, activeCue, colors, inactive, searchMatches, selectedMatch) {
         buildAnnotatedString {
             paragraph.phrases.forEachIndexed { index, phrase ->
                 if (index > 0) append(' ')
                 val active = phrase.cueIndex == activeCue
-                val style = SpanStyle(
-                    color = colors.onSurface.copy(alpha = if (active) 1f else .22f),
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
-                )
+                val style = SpanStyle(color = if (active) colors.onSurface else inactive)
                 if (phrase.startMs != null) {
                     withLink(LinkAnnotation.Clickable("transcript:${phrase.cueIndex}",
                         styles = TextLinkStyles(style = style), linkInteractionListener = LinkInteractionListener { seekNow(phrase.startMs) })) {

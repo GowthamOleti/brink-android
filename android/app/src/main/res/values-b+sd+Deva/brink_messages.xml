@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">नओं आइकन ॾेखारण लाइ तव्हाँ जे लॉन्चर खे कुझ वक़्तु लगी सघे थो</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">फ़ाइल पिकर खुले न सघियो। मेहरबानी करे फिरि एक्सपोर्ट करण जी कोशिश करियो।</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">बियो शो लिकाइण खां पोइ अॻ में हिकु शो फिरि ॾेखारियो।</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">ॿुधल जे रूप में निशान कयो वयो</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">प्लेलिस्ट बदिलजी वई। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">ताज़ो एपिसोड लोड न थी सघियो।</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">हीउ प्ले बैक जो अनुरोध पूरो न थी सघियो। खोजु करे ॾिसो या को एपिसोड चुणो।</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">प्ले बैक जुड़ी न सघियो। फिरि कोशिश करण लाइ Brink फिरि खोलियो।</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">तव्हाँ जी तब्दीली सहेजी न सघी। मेहरबानी करे फिरि कोशिश करियो।</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">ॿुधण जी प्रगति सहेजी न सघी। मेहरबानी करे फिरि कोशिश करियो।</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">सहेजियल ॿुधण जी प्रगति पढ़ी न सघी। हुनखे रिकवरी लाइ रखियो वयो आहे।</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">को बि एपिसोड आर्काइव न थी सघियो।</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">इनबॉक्स आर्काइव कारवाई पूरी न थी सघी।</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">इनबॉक्स जूं तब्दीलियूं सहेजियूं वयूं। लिस्ट थोरे वक़्त में रिफ़्रेश थींदी।</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">हीअ आर्काइव कारवाई पूरी न थी सघी। पूरियूं थियल तब्दीलियूं रखियूं वयूं।</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">डाउनलोड इंतज़ाम पूरो न थी सघियो। पूरियूं थियल तब्दीलियूं रखियूं वयूं।</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">डाउनलोड सारणु पूरो न थी सघियो। पहिरियां सारियल डाउनलोड रखिया वया।</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">हीउ शेयर करण वारो को ऐप कोन्हे।</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">तव्हाँ जी क्लिप थी बणजे…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">तव्हाँ जी वीडियो क्लिप थी बणजे…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">ॿुधण जा आंकड़ा रीसेट थिया</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">हीउ एपिसोड फिरि शुरू न थी सघियो। मेहरबानी करे फिरि कोशिश करियो।</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">प्ले बैक उन जाइ खां शुरू न थी सघियो। फिरि हलायो ते टैप करियो।</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">ईंदड़ कतार बदिजी वई। फिरि हलायो ते टैप करियो।</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">ईंदड़ कतार खे सुरक्षित रखंदे प्ले बैक शुरू न थी सघियो। मेहरबानी करे फिरि कोशिश करियो।</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">ॿुधण शुरू करण लाइ को एपिसोड चुणो।</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">उहा लाइबरेरी तब्दीली सहेजी न सघी।</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">आर्टवर्क जिअं ॾिसंदो तिअं रिफ़्रेश थींदो</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">आर्टवर्क रिफ़्रेश न थी सघियो। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">प्ले बैक बदिजी वयो। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">ईंदड़ कतार ख़ाली कई वई। कतार जी तारीख़ खां बहाल करियो।</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">प्ले बैक ख़तम न थी सघियो। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">हीउ इश्तिहार बाब सुरक्षित तरीके सां स्किप न थी सघियो।</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">प्ले बैक बदिजी वयो। एपिसोड कारवाईयूं फिरि खोलियो।</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">एपिसोड कारवाईयूं पूरियूं न थी सघियूं। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">कतार बदिजी वई, पर हुन जी अनडू तारीख़ सहेजी न सघी।</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">ईंदड़ कतार तरतीब में न थी सघी। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">हीअ कतार जी तारीख़ हिक पुराणी लाइबरेरी जी आहे।</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">कतार जी तारीख़ बहाल न थी सघी। मेहरबानी करे फिरि कोशिश करियो।</string>
+    <string name="brink_msg_removed_from_up_next_410e02">ईंदड़ कतार खां हटाइयो वयो</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">कतार एडिट खां अगु प्ले बैक बदिजी वयो। मेहरबानी करे फिरि कोशिश करियो।</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">उहो हिस्सो बुक मार्क न थी सघियो।</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">बुक मार्क फ़ोल्डर मिटाए न सघियो। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">ॿुधण जी तारीख़ साफ़ कई वई</string>
+    <string name="brink_msg_download_added_cb2f53">डाउनलोड शामिल कयो वयो</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">हीउ डाउनलोड इस्तेमाल में आहे या ईंदड़ कतार में आहे। हुनखे ईंदड़ कतार खां हटाइयो या पहिरीं प्ले बैक रोकियो।</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">घटि में घटि हिकु बाब चुणे रखो।</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">बाब जो चयन सहेजी न सघियो।</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">हिन संग्रह लाइ सही नालो ऐं शो चुणो।</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">हिन फ़ोल्डर जो इस्तेमाल करण वारी स्मार्ट प्लेलिस्ट मिटाइण खां अगु एडिट करियो।</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">चुणियल एपिसोड लोड न थी सघिया।</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">हिन लाइबरेरी में मौजूद एपिसोड चुणो।</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">बल्क कारवाई पूरी न थी सघी। पूरियूं थियल तब्दीलियूं रखियूं वयूं।</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">ईंदड़ कतार ख़ाली आहे।</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">प्लेलिस्ट जी तरतीब सहेजी न सघी। फिरि कोशिश करियो।</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">लाइबरेरी बैकअप एक्सपोर्ट थी वयो। इम्पोर्ट कयल ऑडियो फ़ाइलूं हिन डिवाइस ते रहंदयूं।</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">तव्हाँ जी लाइबरेरी तव्हाँ जे Android बैकअप खां बहाल कई वई।</string>
+    <string name="brink_msg_file_renamed_1610cf">फ़ाइल जो नालो बदिलायो वयो</string>
+    <string name="brink_msg_artwork_updated_42b4cb">आर्टवर्क अपडेट थी वयो</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ऑडियो इम्पोर्ट थी वयो</string>
+    <string name="brink_msg_nothing_to_change_b0929a">बदिलाइण लाइ कुझ कोन्हे</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">इन्हनि मां कोई बि आर्काइव कोन थियो</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">इन्हनि मां कोई बि ईंदड़ कतार में कोन हो</string>
+    <string name="brink_msg_these_were_already_played_de8420">ही पहिरियां ई ॿुधा वया आहिन</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">इन्हनि मां कोई बि ॿुधो कोन वयो</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">ही पहिरियां ई पसंद कया वया आहिन</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">इन्हनि मां कोई बि पसंद कोन कयो वयो</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">ही पहिरियां ई डाउनलोड थी चुका आहिन</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">इन्हनि मां कंहिं में बि हटाइण लाइ डाउनलोड कोन हो</string>
+    <string name="brink_msg_episode_archived_e0ad04">एपिसोड आर्काइव कयो वयो</string>
+    <string name="brink_msg_episode_unarchived_62130a">एपिसोड आर्काइव खां कढ़ियो वयो</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">आर्काइव करण लाइ एपिसोड कोन्हन</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">हिन शो में को आर्काइव कयल एपिसोड कोन्हे</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">सुरक्षित या अनुपलब्ध डाउनलोड रखिया वया</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">सभ डाउनलोड पहिरियां ई मौजूद आहिन</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">नवा डाउनलोड SD कार्ड ते सहेजिबा</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">नवा डाउनलोड फ़ोन स्टोरेज ते सहेजिबा</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s ते हलंदो आहे</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s ते हलाए न सघियो</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">स्पीकर जवाब कोन ॾिनो</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">पॉडकास्ट लिस्ट बणाए न सघी।</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">कार्ड बणाए न सघियो।</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR कोड बणाए न सघियो।</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">क्लिप बणाए न सघी।</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">वीडियो क्लिप बणाए न सघी।</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">तव्हाँ जो रीकैप बणाए न सघियो।</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">डायग्नोस्टिक्स बणाए न सघिया।</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">स्ट्रीमिंग कैश साफ़ कयो वयो</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">कुझ कैश कयल ऑडियो इस्तेमाल में आहे तेतिरो रखियो वयो</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">डाउनलोड शामिल कयो वयो, लोड़ि हुजे त मोबाइल डेटा सां</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">हाणे हीउ डाउनलोड शुरू न थी सघियो। Wi-Fi ऐं Android डेटा सेवर सैटिन्ग चेक करियो।</string>
+    <string name="brink_msg_playing_next_b23445">ईंदड़ में हलंदो</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">ईंदड़ कतार जे आख़िर में सारियो वयो</string>
+    <string name="brink_msg_added_to_up_next_a2f639">ईंदड़ कतार में शामिल कयो वयो</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">ईंदड़ कतार पहिरियां ई इन तरतीब में आहे</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">कतार तरतीब में कई वई। सहेजणु फिरि कोशिश कंदो।</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">कतार तरतीब में कई वई। अनडू तारीख़ सहेजी न सघी।</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">कतार तरतीब में कई वई · कतार जी तारीख़ में अनडू करियो</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">कतार बदिजी वई। कतार जी तारीख़ फिरि खोले कोशिश करियो।</string>
+    <string name="brink_msg_up_next_restored_4bc669">ईंदड़ कतार बहाल कई वई</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">शामिल करण लाइ एपिसोड कोन्हन</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">अनडू तारीख़ सहेजी न सघी</string>
+    <string name="brink_msg_passage_bookmarked_70066d">हिस्सो बुक मार्क कयो वयो</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">हीउ पलु पहिरियां ई बुक मार्क कयल आहे</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">हर एपिसोड पहिरियां ई ॿुधो वयो आहे</string>
+    <string name="brink_msg_download_removed_9f4bbd">डाउनलोड हटाइयो वयो</string>
+    <string name="brink_msg_download_cancelled_ba5475">डाउनलोड रद्द कयो वयो</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">कुझ ग़लती थी वई। मेहरबानी करे फिरि कोशिश करियो।</string>
+    <string name="brink_msg_no_new_episodes_8116fb">को नवो एपिसोड कोन्हे</string>
+    <string name="brink_msg_following_772802">%1$s खे फॉलो कयो पियो वञे</string>
+    <string name="brink_msg_already_in_2ba27c">पहिरियां ई %1$s में आहे</string>
+    <string name="brink_msg_the_playlist_0bed1e">प्लेलिस्ट</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">शफल चालू। ईंदड़ कतार मां को बेतरतीब एपिसोड ईंदड़ में हलंदो।</string>
+    <string name="brink_msg_shuffle_off_e59f97">शफल बंद</string>
+    <string name="brink_msg_added_to_b5883c">%1$s में शामिल कयो वयो</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google लाइबरेरी बहाल कई वई</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone लाइबरेरी इम्पोर्ट कई वई: %1$s, %2$s ऐं %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">अगुणी लाइबरेरी बहाल कई वई</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">बैकअप बहाल कयो वयो। तव्हाँ जी अगुणी लाइबरेरी लाइबरेरी बैकअप खां बहाल कई वञी थी सघे।</string>
+    <string name="brink_msg_file_deleted_80bb63">फ़ाइल मिटाई वई</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">पंहिंजो फ़ीड बणाइण लाइ शो फॉलो करियो</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">तव्हाँ जा शो अपडेट आहिन</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">अनुपलब्ध शो फिरि आज़माइयो</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">सब्सक्रिप्शन एक्सपोर्ट न थी सघिया। फ़ाइल फिरि सहेजण जी कोशिश करियो।</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s खे अनफॉलो कयो वयो</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">हिक पुरातो Brink वर्ज़न</string>
+    <string name="brink_msg_recover_previous_library_c1b200">अगुणी लाइबरेरी बहाल कयां?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">हीअ लाइबरेरी बदिलायां?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">हीउ तव्हाँ जी आख़िरी बहाली खां अगु वारी लाइबरेरी वापस आणींदो। तव्हाँ जी मौजूदा लाइबरेरी रिकवरी कॉपी जे रूप में रखी वेंदी।</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s जे बैकअप में %2$s, %3$s ऐं %4$s, तव्हाँ जी ॿुधण जी प्रगति सां गदु आहिन। एपिसोड लिस्ट हर शो जे फ़ीड खां फिरि लोड थींदियूं। हीउ तव्हाँ जी लाइबरेरी, प्रोफ़ाइल ऐं तरजीहूं बदिलाईंदो। तव्हाँ जी मौजूदा लाइबरेरी रिकवरी कॉपी जे रूप में रखी वेंदी। ऑडियो फ़ाइलूं हिन फ़ोन ते रहंदयूं।</string>
+    <string name="brink_msg_recover_4addbf">बहाल करियो</string>
+    <string name="brink_msg_replace_library_d569e7">लाइबरेरी बदिलायो</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d एपिसोड आर्काइव कयो वयो</item>
+        <item quantity="other">%1$d एपिसोड आर्काइव कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d एपिसोड आर्काइव खां कढ़ियो वयो</item>
+        <item quantity="other">%1$d एपिसोड आर्काइव खां कढ़िया वया</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d एपिसोड ईंदड़ में हलंदो</item>
+        <item quantity="other">%1$d एपिसोड ईंदड़ में हलंदा</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d एपिसोड ईंदड़ कतार में शामिल कयो वयो</item>
+        <item quantity="other">%1$d एपिसोड ईंदड़ कतार में शामिल कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d एपिसोड ईंदड़ कतार खां हटाइयो वयो</item>
+        <item quantity="other">%1$d एपिसोड ईंदड़ कतार खां हटाइया वया</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d एपिसोड ॿुधल जे रूप में निशान कयो वयो</item>
+        <item quantity="other">%1$d एपिसोड ॿुधल जे रूप में निशान कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d एपिसोड न ॿुधल जे रूप में निशान कयो वयो</item>
+        <item quantity="other">%1$d एपिसोड न ॿुधल जे रूप में निशान कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d एपिसोड पसंद कयो वयो</item>
+        <item quantity="other">%1$d एपिसोड पसंद कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d एपिसोड जो पसंद हटाइयो वयो</item>
+        <item quantity="other">%1$d एपिसोड जो पसंद हटाइयो वयो</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d डाउनलोड शामिल कयो वयो</item>
+        <item quantity="other">%1$d डाउनलोड शामिल कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d डाउनलोड हटाइयो वयो</item>
+        <item quantity="other">%1$d डाउनलोड हटाइया वया</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d प्ले बैक लाइ रखियो वयो</item>
+        <item quantity="other">%1$d प्ले बैक लाइ रखिया वया</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d डाउनलोड अपडेट थियो</item>
+        <item quantity="other">%1$d डाउनलोड अपडेट थिया</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d डाउनलोड सारियो वयो</item>
+        <item quantity="other">%1$d डाउनलोड सारिया वया</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d पंहिंजी असली जाइ ते रहिजी वयो</item>
+        <item quantity="other">%1$d पंहिंजी असली जाइ ते रहिजी वया</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">ईंदड़ कतार में %1$d शामिल कयो वयो</item>
+        <item quantity="other">ईंदड़ कतार में %1$d शामिल कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d अनुपलब्ध एपिसोड छॾियो वयो</item>
+        <item quantity="other">%1$d अनुपलब्ध एपिसोड छॾिया वया</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d नवो एपिसोड</item>
+        <item quantity="other">%1$d नवा एपिसोड</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d छॾियो वयो या अनुपलब्ध</item>
+        <item quantity="other">%1$d छॾिया वया या अनुपलब्ध</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$s में %1$d एपिसोड शामिल कयो वयो</item>
+        <item quantity="other">%2$s में %1$d एपिसोड शामिल कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">“%2$s” में %1$d एपिसोड सहेजियो वयो</item>
+        <item quantity="other">“%2$s” में %1$d एपिसोड सहेजिया वया</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d शो</item>
+        <item quantity="other">%1$d शो</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d प्लेलिस्ट</item>
+        <item quantity="other">%1$d प्लेलिस्ट</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d बुक मार्क</item>
+        <item quantity="other">%1$d बुक मार्क</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d पॉडकास्ट फॉलो कयो वयो</item>
+        <item quantity="other">%1$d पॉडकास्ट फॉलो कया वया</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d पहिरियां ई फॉलो कयल आहे</item>
+        <item quantity="other">%1$d पहिरियां ई फॉलो कयल आहिन</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d अनुपलब्ध</item>
+        <item quantity="other">%1$d अनुपलब्ध</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d फ़ाइल मिटाई वई</item>
+        <item quantity="other">%1$d फ़ाइलूं मिटाइयूं वयूं</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%2$d शो मां %1$d अपडेट थियो</item>
+        <item quantity="other">%2$d शो मां %1$d अपडेट थिया</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d पहिरियां ई रिफ़्रेश थी रहियो आहे</item>
+        <item quantity="other">%1$d पहिरियां ई रिफ़्रेश थी रहिया आहिन</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d जो को पब्लिशर फ़ीड कोन्हे</item>
+        <item quantity="other">%1$d जो को पब्लिशर फ़ीड कोन्हे</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d पॉडकास्ट सब्सक्रिप्शन एक्सपोर्ट कई वई।</item>
+        <item quantity="other">%1$d पॉडकास्ट सब्सक्रिप्शन एक्सपोर्ट कयूं वयूं।</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d फॉलो कयल पॉडकास्ट</item>
+        <item quantity="other">%1$d फॉलो कयल पॉडकास्ट</item>
+    </plurals>
+</resources>

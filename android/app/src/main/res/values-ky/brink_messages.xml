@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Жаңы сөлөкөттү көрсөтүү үчүн иштеткич бир аз убакыт алышы мүмкүн</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Файл тандагыч ачылган жок. Экспорттоону кайра байкап көрүңүз.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Башкасын жашырардан мурун бир подкастты көрсөтүңүз.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Уктуу деп белгиленди</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Плейлист өзгөрдү. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Акыркы эпизод жүктөлгөн жок.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Бул ойнотуу сурамын аткаруу мүмкүн болгон жок. Издөөнү колдонуңуз же эпизодду тандаңыз.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Ойнотуу туташа алган жок. Кайра аракет кылуу үчүн Brink колдонмосун кайра ачыңыз.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Өзгөртүү сакталган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Угуу прогресси сакталган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Сакталган угуу прогресси окулган жок. Ал калыбына келтирүү үчүн сакталды.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Бир дагы эпизод архивделген жок.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Кирүүчү куту архивдөө аракети аяктаган жок.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Кирүүчү куттагы өзгөртүүлөр сакталды. Тизме жакында жаңырат.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Бул архивдөө аракети аяктаган жок. Аткарылган өзгөртүүлөр сакталды.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Жүктөөлөрдү башкаруу аяктаган жок. Аткарылган өзгөртүүлөр сакталды.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Жүктөөлөрдү жылдыруу аяктаган жок. Жылдырылган жүктөөлөр сакталды.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Муну бөлүшө турган колдонмо жок.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Клип жасалууда…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Видео клип жасалууда…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Угуу статистикасы тазаланды</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Бул эпизодду кайра баштоо мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Ойнотуу ал жерден башталган жок. «Ойнотуу» баскычын кайра басыңыз.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Кийинки өзгөрдү. «Ойнотуу» баскычын кайра басыңыз.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Кийинкини сактап ойнотууну баштоо мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Угууну баштоо үчүн эпизодду тандаңыз.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Китепкана өзгөртүүсү сакталган жок.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Мукабалар пайда болгон сайын жаңырат</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Мукаба жаңыртылган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Ойнотуу өзгөрдү. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Кийинки тазаланды. Аны кезек таржымалынан калыбына келтириңиз.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Ойнотуу токтотулган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Бул жарнама главасын коопсуз өткөрүп жиберүү мүмкүн болгон жок.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Ойнотуу өзгөрдү. Эпизод аракеттерин кайра ачыңыз.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Эпизод аракеттери аяктаган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Кезек өзгөрдү, бирок аны артка кайтаруу таржымалы сакталган жок.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Кийинкини иреттөө мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Бул кезек таржымалы китепкананын эски версиясына таандык.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Кезек таржымалы калыбына келтирилген жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Кийинкиден алынып салынды</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Кезекти түзөтүүдөн мурун ойнотуу өзгөрдү. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Үзүндү кыстармага кошулган жок.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Кыстарма папкасы өчүрүлгөн жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Угуу таржымалы тазаланды</string>
+    <string name="brink_msg_download_added_cb2f53">Жүктөө кошулду</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Бул жүктөө колдонулууда же Кийинкиде турат. Аны Кийинкиден алып салыңыз же адегенде ойнотууну токтотуңуз.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Жок дегенде бир главаны тандалган калтырыңыз.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Глава тандоосу сакталган жок.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Бул жыйнак үчүн жарактуу ат жана подкасттарды тандаңыз.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Бул папканы өчүрүүдөн мурун аны колдонгон акылдуу плейлисттерди түзөтүңүз.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Тандалган эпизоддор жүктөлгөн жок.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Бул китепканада бар эпизоддорду тандаңыз.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Жапырт аракет аяктаган жок. Аткарылган өзгөртүүлөр сакталды.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Кийинки бош.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Плейлисттин иреттелиши сакталган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Китепкананын камдык көчүрмөсү экспорттолду. Импорттолгон аудио файлдар ушул түзмөктө калат.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Китепканаңыз Android камдык көчүрмөсүнөн калыбына келтирилди.</string>
+    <string name="brink_msg_file_renamed_1610cf">Файлдын аты өзгөртүлдү</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Мукаба жаңыртылды</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Аудио импорттолду</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Өзгөртүүгө эч нерсе жок</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Бири дагы архивделген жок</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Бири дагы Кийинкиде болгон жок</string>
+    <string name="brink_msg_these_were_already_played_de8420">Булар мурунтан эле угулган</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Бири дагы уктуу деп белгиленген жок</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Булар мурунтан эле жактырылган</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Бири дагы жактырылган жок</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Булар мурунтан эле жүктөлгөн</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Бирөөндө да өчүрүлө турган жүктөө болгон жок</string>
+    <string name="brink_msg_episode_archived_e0ad04">Эпизод архивделди</string>
+    <string name="brink_msg_episode_unarchived_62130a">Эпизод архивден чыгарылды</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Архивдей турган эпизод жок</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Бул подкастта архивделген эпизоддор жок</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">корголгон же жеткиликсиз жүктөөлөр сакталды</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Бардык жүктөөлөр ушул жерде</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Жаңы жүктөөлөр SD картага сакталат</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Жаңы жүктөөлөр телефондун эстутумуна сакталат</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s түзмөгүндө ойноп жатат</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s түзмөгүндө ойнотуу мүмкүн болгон жок</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Динамик жооп берген жок</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Подкаст тизмеси түзүлгөн жок.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Карточка түзүлгөн жок.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR код түзүлгөн жок.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Клип түзүлгөн жок.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Видео клип түзүлгөн жок.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Жыйынтык түзүлгөн жок.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Диагностика түзүлгөн жок.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Агымдык кэш тазаланды</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Кээ бир кэштелген аудио колдонулуп жаткандыктан сакталды</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Керек болсо, мобилдик дайындар аркылуу жүктөө кошулду</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Бул жүктөөнү азыр баштоо мүмкүн болгон жок. Wi-Fi жана Android дайындарды үнөмдөө жөндөөлөрүн текшериңиз.</string>
+    <string name="brink_msg_playing_next_b23445">Кийинки ойнотулат</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Кийинкинин аягына жылдырылды</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Кийинкиге кошулду</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Кийинки мурунтан эле ушул иретте турат</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Кезек иреттелди. Сактоо кайталанат.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Кезек иреттелди. Артка кайтаруу таржымалы сакталган жок.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Кезек иреттелди · Кезек таржымалынан артка кайтарса болот</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Кезек өзгөрдү. Кезек таржымалын кайра ачып, кайра аракет кылыңыз.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Кийинки калыбына келтирилди</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Кошула турган эпизод жок</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Артка кайтаруу таржымалы сакталган жок</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Үзүндү кыстармага кошулду</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Бул учур мурунтан эле кыстармада бар</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Бардык эпизоддор уккан</string>
+    <string name="brink_msg_download_removed_9f4bbd">Жүктөө өчүрүлдү</string>
+    <string name="brink_msg_download_cancelled_ba5475">Жүктөө токтотулду</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Бир нерсе ката кетти. Кайра аракет кылыңыз.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Жаңы эпизоддор жок</string>
+    <string name="brink_msg_following_772802">%1$s көз салынууда</string>
+    <string name="brink_msg_already_in_2ba27c">Мурунтан эле %1$s ичинде</string>
+    <string name="brink_msg_the_playlist_0bed1e">плейлист</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Аралаштыруу күйгүзүлдү. Кийинкиден кокус эпизод ойнотулат.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Аралаштыруу өчүрүлдү</string>
+    <string name="brink_msg_added_to_b5883c">%1$s ичине кошулду</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google китепканасы калыбына келтирилди</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone китепканасы импорттолду: %1$s, %2$s жана %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Мурунку китепкана калыбына келтирилди</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Камдык көчүрмө калыбына келтирилди. Мурунку китепканаңызды «Китепкана камдык көчүрмөсүнөн» калыбына келтирсеңиз болот.</string>
+    <string name="brink_msg_file_deleted_80bb63">Файл өчүрүлдү</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Лентаңызды түзүү үчүн подкасттарга көз салыңыз</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Подкасттарыңыз жаңыртылган</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Жеткиликсиз подкасттарды кайра байкоо</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Жазылуулар экспорттолгон жок. Файлды кайра сактап көрүңүз.</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s көз салуудан чыгарылды</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">Brink\'тин мурунку версиясы</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Мурунку китепкана калыбына келтирилсинби?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Бул китепкана алмаштырылсынбы?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Бул акыркы калыбына келтирүүгө чейинки китепкананы кайтарат. Учурдагы китепканаңыз калыбына келтирүү көчүрмөсү катары сакталат.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s камдык көчүрмөсүндө %2$s, %3$s жана %4$s бар, угуу прогресси менен кошо. Эпизоддор тизмеси ар бир подкасттын лентасынан кайра жүктөлөт. Ал китепканаңызды, профилиңизди жана жөндөөлөрүңүздү алмаштырат. Учурдагы китепканаңыз калыбына келтирүү көчүрмөсү катары сакталат. Аудио файлдар ушул телефондо калат.</string>
+    <string name="brink_msg_recover_4addbf">Калыбына келтирүү</string>
+    <string name="brink_msg_replace_library_d569e7">Китепкананы алмаштыруу</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d эпизод архивделди</item>
+        <item quantity="other">%1$d эпизод архивделди</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d эпизод архивден чыгарылды</item>
+        <item quantity="other">%1$d эпизод архивден чыгарылды</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d эпизод кийинки болуп ойнотулат</item>
+        <item quantity="other">%1$d эпизод кийинки болуп ойнотулат</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d эпизод Кийинкиге кошулду</item>
+        <item quantity="other">%1$d эпизод Кийинкиге кошулду</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d эпизод Кийинкиден алынып салынды</item>
+        <item quantity="other">%1$d эпизод Кийинкиден алынып салынды</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d эпизод уктуу деп белгиленди</item>
+        <item quantity="other">%1$d эпизод уктуу деп белгиленди</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d эпизод укпады деп белгиленди</item>
+        <item quantity="other">%1$d эпизод укпады деп белгиленди</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d эпизод жактырылды</item>
+        <item quantity="other">%1$d эпизод жактырылды</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d эпизоддун жактырылышы алынып салынды</item>
+        <item quantity="other">%1$d эпизоддун жактырылышы алынып салынды</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d жүктөө кошулду</item>
+        <item quantity="other">%1$d жүктөө кошулду</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d жүктөө өчүрүлдү</item>
+        <item quantity="other">%1$d жүктөө өчүрүлдү</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d ойнотуу үчүн сакталды</item>
+        <item quantity="other">%1$d ойнотуу үчүн сакталды</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d жүктөө жаңыртылды</item>
+        <item quantity="other">%1$d жүктөө жаңыртылды</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d жүктөө жылдырылды</item>
+        <item quantity="other">%1$d жүктөө жылдырылды</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d баштапкы жеринде калды</item>
+        <item quantity="other">%1$d баштапкы жеринде калды</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Кийинкиге %1$d кошулду</item>
+        <item quantity="other">Кийинкиге %1$d кошулду</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d жеткиликсиз эпизод өткөрүлүп жиберилди</item>
+        <item quantity="other">%1$d жеткиликсиз эпизод өткөрүлүп жиберилди</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d жаңы эпизод</item>
+        <item quantity="other">%1$d жаңы эпизод</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d өткөрүлүп жиберилди же жеткиликсиз</item>
+        <item quantity="other">%1$d өткөрүлүп жиберилди же жеткиликсиз</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$s ичине %1$d эпизод кошулду</item>
+        <item quantity="other">%2$s ичине %1$d эпизод кошулду</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d эпизод «%2$s» ичине сакталды</item>
+        <item quantity="other">%1$d эпизод «%2$s» ичине сакталды</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d подкаст</item>
+        <item quantity="other">%1$d подкаст</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d плейлист</item>
+        <item quantity="other">%1$d плейлист</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d кыстарма</item>
+        <item quantity="other">%1$d кыстарма</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d подкастка көз салынды</item>
+        <item quantity="other">%1$d подкастка көз салынды</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d мурунтан эле көз салынууда</item>
+        <item quantity="other">%1$d мурунтан эле көз салынууда</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d жеткиликсиз</item>
+        <item quantity="other">%1$d жеткиликсиз</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d файл өчүрүлдү</item>
+        <item quantity="other">%1$d файл өчүрүлдү</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%2$d подкасттын %1$d жаңыртылды</item>
+        <item quantity="other">%2$d подкасттын %1$d жаңыртылды</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d мурунтан эле жаңыртылууда</item>
+        <item quantity="other">%1$d мурунтан эле жаңыртылууда</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d үчүн басмаканалык лента жок</item>
+        <item quantity="other">%1$d үчүн басмаканалык лента жок</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d подкасттын жазылуусу экспорттолду.</item>
+        <item quantity="other">%1$d подкасттын жазылуусу экспорттолду.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">көз салынган %1$d подкаст</item>
+        <item quantity="other">көз салынган %1$d подкаст</item>
+    </plurals>
+</resources>

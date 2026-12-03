@@ -75,15 +75,16 @@ internal fun rememberEpisodePlayTint(resource: Int, artworkUrl: String, surface:
 }
 
 @Composable
-internal fun rememberCarouselColors(resource: Int, artworkUrl: String, fallbackUrl: String = ""): ColorScheme {
+internal fun rememberArtworkCardColors(resource: Int, artworkUrl: String, fallbackUrl: String = "", useCoverColor: Boolean = false): ColorScheme {
     val sample = key(resource, artworkUrl, fallbackUrl) {
         rememberArtworkSample(resource, artworkUrl, fallbackUrl, cacheOnly = true, cardArtwork = true)
     }
     // Before its cover is sampled a card stays a quiet neutral for the theme: the light grey flashed on a
     // dark Inbox and then jumped to the artwork colour.
     val dark = LocalBrinkDarkTheme.current
-    return remember(sample, dark) {
-        artworkColorScheme(sample ?: if (dark) BrinkArtworkTones.neutralDark else BrinkArtworkTones.neutral, ArtworkSurface.Carousel)
+    return remember(sample, dark, useCoverColor) {
+        val swatch = sample ?: if (dark) BrinkArtworkTones.neutralDark else BrinkArtworkTones.neutral
+        artworkColorScheme(swatch, if (useCoverColor) ArtworkSurface.Carousel else ArtworkSurface.Pastel)
     }
 }
 

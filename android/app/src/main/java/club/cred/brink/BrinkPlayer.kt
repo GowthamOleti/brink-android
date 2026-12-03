@@ -137,16 +137,17 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         BrinkShelfItem.MarkPlayed -> state.current?.id == episode.id && state.connected
         else -> true
     }
+    val upNextLabel = stringResource(R.string.brink_ui_up_next_f9730e)
     fun downloadLabel() = when (download?.status) {
         android.app.DownloadManager.STATUS_SUCCESSFUL -> if (keptForPlayback) "Downloaded" else "Remove download"
         android.app.DownloadManager.STATUS_RUNNING, android.app.DownloadManager.STATUS_PENDING, android.app.DownloadManager.STATUS_PAUSED -> "Cancel download"
         else -> "Download"
     }
     fun shelfLabel(shortcut: BrinkShelfItem): String = when (shortcut) {
-        BrinkShelfItem.Like -> if (episode.id in state.liked) "Liked" else "Like"
-        BrinkShelfItem.UpNext -> "Up Next · ${state.queue.size}"
-        BrinkShelfItem.Download -> downloadLabel()
-        else -> shortcut.label
+        BrinkShelfItem.Like -> brinkUiLabel(context, if (episode.id in state.liked) "Liked" else "Like")
+        BrinkShelfItem.UpNext -> "$upNextLabel · ${state.queue.size}"
+        BrinkShelfItem.Download -> brinkUiLabel(context, downloadLabel())
+        else -> brinkUiLabel(context, shortcut.label)
     }
     fun shelfIcon(shortcut: BrinkShelfItem): androidx.compose.ui.graphics.vector.ImageVector? = when (shortcut) {
         BrinkShelfItem.Like -> if (episode.id in state.liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder
@@ -178,7 +179,10 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             BrinkShelfItem.MarkPlayed -> model.markCurrentPlayed()
         }
     }
-    if (shelfSheet) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_more_d47d7c), {
+    // Monochrome like Episode info below: the artwork scheme flattened the groups into the sheet and gave the
+    // switches and Reset the saturated accent, which belongs to play/pause and progress.
+    if (shelfSheet) MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_more_d47d7c), {
         shelfSheet = false
         if (queuedEpisodeActions) {
             queuedEpisodeActions = false
@@ -197,7 +201,8 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             BrinkSettingsAction(stringResource(R.string.brink_ui_episode_actions_5fdaa4), "", Icons.Default.MoreHoriz, enabled = canOpenEpisodeActions) {
                 queuedEpisodeActions = true; dismiss()
             }
-            if (castAvailable) BrinkSettingsAction(if (sonosActive != null) "Playing on ${sonosActive?.speaker?.name}" else "Play on Sonos", "", Icons.Default.Speaker) {
+            if (castAvailable) BrinkSettingsAction(if (sonosActive != null) stringResource(R.string.brink_msg_playing_on_a1b4b9, sonosActive?.speaker?.name.orEmpty())
+                else stringResource(R.string.brink_ui_play_on_sonos_ee7407), "", Icons.Default.Speaker) {
                 feedback(BrinkHaptic.Press); dismiss(); sonosVisible = true
             }
             extra.forEach { shortcut -> BrinkSettingsAction(shelfLabel(shortcut), "", shelfIcon(shortcut) ?: Icons.Default.MoreHoriz) {
@@ -214,9 +219,11 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     trailingContent = { Row(verticalAlignment = Alignment.CenterVertically) {
                         if (visible) {
                             IconButton(onClick = { model.updatePlaybackSettings { it.copy(shelf = BrinkOrderedChoices.move(it.shelf, shortcut, -1)) } },
-                                enabled = shown.indexOf(shortcut) > 0) { Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.brink_player_move_earlier, label)) }
+                                enabled = shown.indexOf(shortcut) > 0,
+                                shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.brink_player_move_earlier, label)) }
                             IconButton(onClick = { model.updatePlaybackSettings { it.copy(shelf = BrinkOrderedChoices.move(it.shelf, shortcut, 1)) } },
-                                enabled = shown.indexOf(shortcut) < shown.lastIndex) { Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.brink_player_move_later, label)) }
+                                enabled = shown.indexOf(shortcut) < shown.lastIndex,
+                                shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.brink_player_move_later, label)) }
                         }
                         Switch(checked = visible, onCheckedChange = { on -> feedback(BrinkHaptic.Selection)
                             model.updatePlaybackSettings { it.copy(shelf = if (on) (it.shelf - shortcut) + shortcut else it.shelf - shortcut) } },
@@ -225,7 +232,8 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
             }
         } }
-        item { TextButton(onClick = { model.updatePlaybackSettings { it.copy(shelf = BrinkShelfItem.defaultOrder) } }) { Text(stringResource(R.string.brink_ui_reset_to_default_bc5b45)) } }
+        item { TextButton(onClick = { model.updatePlaybackSettings { it.copy(shelf = BrinkShelfItem.defaultOrder) } }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_reset_to_default_bc5b45)) } }
+    }
     }
     val hasChapters = hasPlayerChapters(episode, state)
     if (!hasChapters) BrinkPlayerChapterLoader(episode, state, model)
@@ -283,7 +291,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     BoxWithConstraints(Modifier.widthIn(max = 640.dp).fillMaxWidth()
                         .padding(start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.medium)) {
                         val errorActions: @Composable () -> Unit = {
-                            TextButton(onClick = { feedback(BrinkHaptic.Press); playbackHelp = true }) {
+                            TextButton(onClick = { feedback(BrinkHaptic.Press); playbackHelp = true }, shapes = ButtonDefaults.shapes()) {
                                 Text(stringResource(R.string.brink_ui_help_b79cac))
                             }
                             FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); model.retryPlayback() },
@@ -369,9 +377,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 BrinkPlayerButton.Like -> shelfLabel(BrinkShelfItem.Like)
                                 BrinkPlayerButton.Speed -> brinkPlaybackSpeedLabel(state.speed)
                                 BrinkPlayerButton.Bookmark -> stringResource(R.string.brink_ui_bookmarks_96316f)
-                                BrinkPlayerButton.Sleep -> if (state.sleepTimer.active) "Sleep timer active" else "Sleep timer"
-                                BrinkPlayerButton.Share -> BrinkShelfItem.Share.label
-                                else -> if (transcriptVisible) "Hide transcript" else BrinkShelfItem.Transcript.label
+                                BrinkPlayerButton.Sleep -> stringResource(if (state.sleepTimer.active) R.string.brink_ui_sleep_timer_active_0540e4 else R.string.brink_ui_sleep_timer_e90613)
+                                BrinkPlayerButton.Share -> brinkUiLabel(BrinkShelfItem.Share.label)
+                                else -> if (transcriptVisible) stringResource(R.string.brink_ui_hide_transcript_53025e) else brinkUiLabel(BrinkShelfItem.Transcript.label)
                             }
                             val icon = when (button) {
                                 BrinkPlayerButton.Like -> shelfIcon(BrinkShelfItem.Like)
@@ -384,7 +392,20 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                             val speedDescription = if (button == BrinkPlayerButton.Speed) {
                                 stringResource(R.string.brink_player_speed_description, state.speed)
                             } else null
-                            BrinkActionPill(
+                            // Shortcuts with an on state are toggle buttons; the rest are plain actions.
+                            val checked = when (button) {
+                                BrinkPlayerButton.Like -> episode.id in state.liked
+                                BrinkPlayerButton.Sleep -> state.sleepTimer.active
+                                BrinkPlayerButton.Transcript -> transcriptVisible
+                                else -> null
+                            }
+                            BrinkPlayerShortcutPill(
+                                label = brinkUiLabel(label),
+                                icon = icon,
+                                tones = controlColors.secondary,
+                                checked = checked,
+                                // The sleep shortcut opens its sheet rather than switching anything itself.
+                                toggleHaptics = button != BrinkPlayerButton.Sleep,
                                 onClick = {
                                     when (button) {
                                         BrinkPlayerButton.Like -> runShelf(BrinkShelfItem.Like)
@@ -398,9 +419,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 modifier = if (speedDescription != null) Modifier.semantics {
                                     contentDescription = speedDescription
                                 } else Modifier,
-                                label = { Text(brinkUiLabel(label), maxLines = 1) },
-                                containerColor = controlColors.secondary.fill,
-                                leadingIcon = { icon?.let { Icon(it, null, Modifier.size(18.dp)) } },
                             )
                         }
                     }
@@ -498,7 +516,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     if (transcriptVisible) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                            PlayerDockIcon(Icons.AutoMirrored.Filled.ArrowBack, "Hide transcript", topPalette) {
+                            PlayerDockIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_hide_transcript_53025e), topPalette) {
                                 haptic(false); transcriptVisible = false
                             }
                             Row(Modifier.weight(1f, fill = false).clickable(role = Role.Button) { haptic(false); onShow(episode.showId) },
@@ -616,8 +634,8 @@ private fun BrinkPlayerTopGroup(width: androidx.compose.ui.unit.Dp, tones: Brink
     close: () -> Unit, notesVisible: Boolean, notes: () -> Unit, queue: () -> Unit, sonos: () -> Unit, more: () -> Unit) {
     val group = BrinkPlayerButtonLayout.top
     val sources = remember { List(group.size) { MutableInteractionSource() } }
-    val labels = listOf(stringResource(R.string.brink_ui_close_player_df6a15), if (notesVisible) "Close show notes" else "Show notes",
-        stringResource(R.string.brink_ui_up_next_f9730e), if (castAvailable) "Cast" else "Play on Sonos",
+    val labels = listOf(stringResource(R.string.brink_ui_close_player_df6a15), stringResource(if (notesVisible) R.string.brink_ui_close_show_notes_127683 else R.string.brink_ui_show_notes_448a56),
+        stringResource(R.string.brink_ui_up_next_f9730e), stringResource(if (castAvailable) R.string.brink_ui_cast_60745a else R.string.brink_ui_play_on_sonos_ee7407),
         stringResource(R.string.brink_ui_more_d47d7c))
     val actions = listOf(close, notes, queue, sonos, more)
     val iconColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tones.fill, contentColor = tones.ink)
@@ -648,7 +666,7 @@ private fun BrinkPlayerTopGroup(width: androidx.compose.ui.unit.Dp, tones: Brink
             }
         }, menuContent = { menu ->
             // The top row scrolls on unusually narrow windows, so the native Cast control stays mounted.
-            DropdownMenuItem(text = { Text(if (button == BrinkPlayerButton.Output) "Play on Sonos" else labels[index]) },
+            DropdownMenuItem(text = { Text(if (button == BrinkPlayerButton.Output) stringResource(R.string.brink_ui_play_on_sonos_ee7407) else labels[index]) },
                 onClick = { menu.dismiss(); actions[index]() })
         }) }
     }
@@ -676,7 +694,7 @@ private fun PlayerArtwork(episode: Episode, maximum: androidx.compose.ui.unit.Dp
         key(episode.id) { Cover(episode.artwork, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player), modifier = Modifier.fillMaxSize(), size = 300.dp,
             cornerRadius = if (edgeToEdge) 0.dp else 18.dp,
             contentScale = if (edgeToEdge) androidx.compose.ui.layout.ContentScale.Crop else androidx.compose.ui.layout.ContentScale.Fit,
-            fallbackArtworkUrl = fallbackArtworkUrl, onClick = onShow, label = "Open ${episode.showTitle}", holdPreviousArtwork = true) }
+            fallbackArtworkUrl = fallbackArtworkUrl, onClick = onShow, label = stringResource(R.string.brink_ui_open_416b51, episode.showTitle), holdPreviousArtwork = true) }
         if (edgeToEdge) {
             val page = MaterialTheme.colorScheme.background
             val top = LocalBrinkCoverTop.current ?: page
@@ -718,4 +736,43 @@ private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Flo
         Text(labels.first, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall)
         Text(labels.second, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.End)
     }
+}
+
+/**
+ * A player shortcut on the M3 Expressive small (40 dp) button tokens. One with an on state is a toggle button: it
+ * morphs from a pill to a rounded square and deepens a step while on. Both stay on the soft artwork tones; the
+ * saturated accent is kept for play/pause and progress.
+ */
+@Composable
+private fun BrinkPlayerShortcutPill(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector?,
+    tones: BrinkPlayerButtonPalette, checked: Boolean?, onClick: () -> Unit, modifier: Modifier = Modifier,
+    toggleHaptics: Boolean = true) {
+    val feedback = LocalBrinkFeedback.current
+    val height = ButtonDefaults.MinHeight
+    val padding = ButtonDefaults.contentPaddingFor(height, icon != null)
+    val content: @Composable RowScope.() -> Unit = {
+        if (icon != null) {
+            Icon(icon, null, Modifier.size(ButtonDefaults.iconSizeFor(height)))
+            Spacer(Modifier.width(ButtonDefaults.iconSpacingFor(height)))
+        }
+        Text(label, style = ButtonDefaults.textStyleFor(height), maxLines = 1)
+    }
+    val sized = modifier.heightIn(min = height)
+    if (checked == null) FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); onClick() }, modifier = sized,
+        shapes = ButtonDefaults.shapesFor(height),
+        colors = ButtonDefaults.filledTonalButtonColors(containerColor = tones.fill, contentColor = tones.ink),
+        contentPadding = padding, content = content)
+    else FilledTonalToggleButton(checked = checked,
+        onCheckedChange = {
+            feedback(when {
+                !toggleHaptics -> BrinkHaptic.Press
+                checked -> BrinkHaptic.ToggleOff
+                else -> BrinkHaptic.ToggleOn
+            })
+            onClick()
+        },
+        modifier = sized, shapes = ToggleButtonDefaults.shapesFor(height),
+        colors = FilledTonalToggleButtonDefaults.colors(containerColor = tones.fill, contentColor = tones.ink,
+            checkedContainerColor = lerp(tones.fill, tones.ink, .16f), checkedContentColor = tones.ink),
+        contentPadding = padding, content = content)
 }

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">ល្បឿន សំឡេង និងការរំលង</string>
+    <string name="brink_settings_category_general_summary">ល្បឿនស្តាប់លំនាំដើម បែបផែនសំឡេង និងប៊ូតុងរំលង</string>
+    <string name="brink_settings_category_playback">ការចាក់ និងម៉ោងចូលគេង</string>
+    <string name="brink_settings_category_playback_summary">ចាក់ស្វ័យប្រវត្តិ ការបន្ត កម្មវិធីកំណត់ម៉ោង និងការបង្ហាញផ្ទាំងចាក់</string>
+    <string name="brink_settings_category_up_next_summary">សកម្មភាពនៅពេលចុច ការលាយ និងសកម្មភាពអូសជួរ</string>
+    <string name="brink_settings_category_home_sections_summary">បង្ហាញ ឬលាក់ធ្នើបន្តស្តាប់</string>
+    <string name="brink_settings_category_notifications_summary">ការគ្រប់គ្រងមេឌៀ អេក្រង់ចាក់សោ និងវគ្គថ្មីៗ</string>
+    <string name="brink_settings_category_appearance">រូបរាង និងអារម្មណ៍</string>
+    <string name="brink_settings_category_appearance_summary">រចនាប័ទ្ម រូបភាពគម្រប វិដ្ជេត និងផ្លូវកាត់</string>
+    <string name="brink_settings_category_inbox">បញ្ជីវគ្គ</string>
+    <string name="brink_settings_category_inbox_summary">ប៊ូតុងវគ្គ ការចេញផ្សាយ ការដាក់ជាក្រុម និងតម្រង</string>
+    <string name="brink_settings_category_storage">ទំហំផ្ទុក និងទិន្នន័យ</string>
+    <string name="brink_settings_category_storage_summary">ការប្រើប្រាស់ ការសម្អាត ទីតាំង និងទិន្នន័យទូរសព្ទ</string>
+    <string name="brink_settings_category_auto_archive">បណ្ណសារស្វ័យប្រវត្តិ</string>
+    <string name="brink_settings_category_auto_archive_summary">ដាក់វគ្គដែលបានចាក់ និងវគ្គមិនសកម្មចូលបណ្ណសារ</string>
+    <string name="brink_settings_category_auto_download_summary">បន្ទាប់ វគ្គថ្មីៗ បញ្ជីចាក់ និងដែនកំណត់</string>
+    <string name="brink_settings_category_auto_add">បន្ថែមស្វ័យប្រវត្តិទៅបន្ទាប់</string>
+    <string name="brink_settings_category_auto_add_summary">បន្ថែមវគ្គថ្មីៗពីផតខាស្តដែលបានជ្រើស</string>
+    <string name="brink_settings_category_headphones_summary">ប៊ូតុងមុន និងបន្ទាប់ សំឡេងចំណាំ</string>
+    <string name="brink_settings_category_import_export">នាំចូល និងនាំចេញ</string>
+    <string name="brink_settings_category_import_export_summary">OPML កម្មវិធីផ្សេងទៀត និងការបម្រុងទុក</string>
+    <string name="brink_settings_category_privacy_summary">អ្វីដែល Brink រក្សាទុក និងទីតាំង</string>
+    <string name="brink_settings_category_advanced_summary">ភាពត្រឹមត្រូវនៃការរំលង និងការផ្ទុកឃ្លាំង</string>
+    <string name="brink_settings_category_help">ជំនួយ និងមតិកែលម្អ</string>
+    <string name="brink_settings_category_help_summary">បញ្ហាការចាក់ និងរោគវិនិច្ឆ័យ</string>
+    <string name="brink_settings_category_about_summary">វាយតម្លៃ Brink អាជ្ញាប័ណ្ណ និងកំណែ</string>
+    <string name="brink_settings_group_general">ទូទៅ</string>
+    <string name="brink_settings_group_queue">ជួរនៃអ្នក</string>
+    <string name="brink_settings_group_storage">ការទាញយក និងទំហំផ្ទុក</string>
+    <string name="brink_settings_group_privacy">ឯកជនភាព និងកម្រិតខ្ពស់</string>
+    <string name="brink_settings_group_help">ជំនួយ និងការគាំទ្រ</string>
+</resources>

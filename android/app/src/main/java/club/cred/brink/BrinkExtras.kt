@@ -23,11 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -59,7 +54,7 @@ internal typealias BrinkPaywallContent = @Composable (onClose: () -> Unit, openA
 
 @Composable
 internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit, onSettings: (BrinkSettingsCategory?) -> Unit,
-    onCollection: (String) -> Unit, opening: Int = 0) {
+    onBackup: () -> Unit, onCollection: (String) -> Unit, opening: Int = 0) {
     var statsOpen by rememberSaveable { mutableStateOf(false) }
     var accountOpen by rememberSaveable { mutableStateOf(false) }
     var paywallOpen by rememberSaveable { mutableStateOf(false) }
@@ -100,8 +95,15 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
         val appleState by apple.state.collectAsStateWithLifecycle()
         val applePending = appleState.busy || appleState.waitingForBrowser
         var signOut by rememberSaveable { mutableStateOf(false) }
-        val signIn = rememberBrinkGoogleSignIn("profile") { google ->
-            if (profile.displayName.isBlank() && google.firstName.isNotBlank()) extras.updateName(google.firstName)
+        val recovery by BrinkGoogleSync.signInRecovery.collectAsStateWithLifecycle()
+        var saveGoogleName by rememberSaveable { mutableStateOf(false) }
+        val signIn = rememberBrinkGoogleSignIn("profile") { saveGoogleName = true }
+        LaunchedEffect(saveGoogleName, recovery) {
+            if (!saveGoogleName || recovery.pending) return@LaunchedEffect
+            saveGoogleName = false
+            if (recovery == BrinkSignInRecovery.NoBackup && profile.displayName.isBlank()) {
+                account.account?.firstName?.takeIf { it.isNotBlank() }?.let(extras::updateName)
+            }
         }
         val google = account.account
         val shownName = profile.displayName.ifBlank { google?.name.orEmpty() }
@@ -133,14 +135,14 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     ) {
                         if (!showingAccount) FilledTonalIconButton(onClick = { haptic(false); onSettings(null) }, enabled = enabled,
                             shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
-                            Icon(Icons.Default.Settings, stringResource(R.string.brink_ui_settings_74a883))
+                            Icon(BrinkSymbols.Settings, stringResource(R.string.brink_ui_settings_74a883))
                         }
                     }
                 }
                 if (showingAccount) {
                     item(key = "profile-identity") {
                         BrinkSettingsSection(brinkUiLabel("Account"), bottomSpacing = 0.dp) {
-                            BrinkSettingsAction(stringResource(R.string.brink_ui_your_name_2c6b2e), shownName, Icons.Default.Edit, enabled) {
+                            BrinkSettingsAction(stringResource(R.string.brink_ui_your_name_2c6b2e), shownName, BrinkSymbols.Edit, enabled, literal = true) {
                                 name = shownName; editing = true
                             }
                             if (google == null) {
@@ -149,13 +151,26 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                                 }
                             } else {
                                 BrinkSettingsAction(stringResource(R.string.brink_ui_sign_out_48f0d3), google.email,
-                                    Icons.AutoMirrored.Filled.Logout, enabled && !account.busy && !applePending) { signOut = true }
+                                    BrinkSymbols.Logout, enabled && !account.busy && !applePending, literal = true) { signOut = true }
+                                if (recovery != BrinkSignInRecovery.Off) {
+                                    Text(stringResource(recovery.label), Modifier.padding(16.dp),
+                                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                if (recovery.canRetry || recovery == BrinkSignInRecovery.Off) {
+                                    BrinkSettingsAction(stringResource(R.string.brink_sync_recovery_retry), "", BrinkSymbols.Restore,
+                                        enabled && !account.busy && !applePending) { accounts.retryBackupCheck("profile") }
+                                }
                             }
                             account.message?.let {
                                 Text(it, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
+                    }
+                    if (google != null) item(key = "profile-restore") {
+                        ProfileLink(stringResource(R.string.brink_ui_library_backup_3bc589), BrinkSymbols.CloudDone, 2,
+                            subtitle = stringResource(R.string.brink_profile_backup_account_detail),
+                            enabled = enabled && !account.busy, onClick = onBackup)
                     }
                     if (playPaywall != null) item(key = "account-play-billing") {
                         BrinkPlusProfileEntry(enabled) { paywallOpen = true }
@@ -168,17 +183,17 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     item(key = "profile-interests") {
                         BrinkSettingsSection(stringResource(R.string.brink_ui_interests_756aae), bottomSpacing = 0.dp) {
                             BrinkSettingsAction(stringResource(R.string.brink_ui_your_topics_04f8da),
-                                profile.topics.sorted().joinToString(), Icons.Default.Interests, enabled) { topicsOpen = !topicsOpen }
+                                profile.topics.sorted().map { brinkTopicLabel(it) }.joinToString(), BrinkSymbols.Interests, enabled) { topicsOpen = !topicsOpen }
                             if (topicsOpen) FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 brinkTopics.forEach { topic ->
                                     BrinkSelectionChip(selected = topic in profile.topics, enabled = enabled,
-                                        onClick = { haptic(false); extras.setTopics(toggle(profile.topics, topic)) }, label = { Text(topic) })
+                                        onClick = { haptic(false); extras.setTopics(toggle(profile.topics, topic)) }, label = { Text(brinkTopicLabel(topic)) })
                                 }
                             }
                             BrinkSettingsAction(stringResource(R.string.brink_ui_personalize_again_a06941),
                                 stringResource(R.string.brink_onboarding_replay_detail),
-                                Icons.Default.AutoAwesome, enabled) { personalizing = true }
+                                BrinkSymbols.AutoAwesome, enabled) { personalizing = true }
                         }
                     }
                     return@LazyColumn
@@ -215,7 +230,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                             BrinkListeningValue(brinkDuration(listened), MaterialTheme.typography.displaySmallEmphasized,
                                 order = listened)
                             Spacer(Modifier.width(BrinkSpacing.medium))
-                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.brink_profile_view_stats))
+                            Icon(BrinkSymbols.KeyboardArrowRight, stringResource(R.string.brink_profile_view_stats))
                         }
                     }
                 }
@@ -223,10 +238,13 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     BrinkPlusProfileEntry(enabled) { paywallOpen = true }
                 }
                 item(key = "profile-settings") {
-                    BrinkSettingsSection(stringResource(R.string.brink_ui_settings_74a883), bottomSpacing = 0.dp) {
-                        ProfileLink(brinkUiLabel("App Settings"), Icons.Default.Settings, 0, enabled = enabled) { onSettings(null) }
-                        ProfileLink(brinkUiLabel("Account"), Icons.Default.Person, 2, enabled = enabled) { accountOpen = true }
-                        ProfileLink(stringResource(R.string.brink_profile_system_notifications), Icons.Default.Notifications, 3, enabled = enabled) {
+                    BrinkSettingsSection(stringResource(R.string.brink_ui_settings_74a883), bottomSpacing = 0.dp, nativeSegments = true) {
+                        ProfileLink(brinkUiLabel("App Settings"), BrinkSymbols.Settings, 0, enabled = enabled,
+                            shapes = ListItemDefaults.segmentedShapes(0, 3)) { onSettings(null) }
+                        ProfileLink(brinkUiLabel("Account"), BrinkSymbols.Person, 2, enabled = enabled,
+                            shapes = ListItemDefaults.segmentedShapes(1, 3)) { accountOpen = true }
+                        ProfileLink(stringResource(R.string.brink_profile_system_notifications), BrinkSymbols.Notifications, 3, enabled = enabled,
+                            shapes = ListItemDefaults.segmentedShapes(2, 3)) {
                             val intent = Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                                 .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
                             if (runCatching { context.startActivity(intent) }.isFailure) onSettings(BrinkSettingsCategory.Notifications)
@@ -234,28 +252,31 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     }
                 }
                 item(key = "profile-appearance") {
-                    BrinkSettingsSection(brinkUiLabel("Look and feel"), bottomSpacing = 0.dp) {
-                        ProfileLink(stringResource(R.string.brink_profile_theme), Icons.Default.Palette, 1,
+                    BrinkSettingsSection(brinkUiLabel("Look and feel"), bottomSpacing = 0.dp, nativeSegments = true) {
+                        ProfileLink(stringResource(R.string.brink_profile_theme), BrinkSymbols.Palette, 1,
                             subtitle = brinkUiLabel(state.librarySettings.theme.label), enabled = enabled) {
                             onSettings(BrinkSettingsCategory.Appearance)
                         }
                     }
                 }
                 item(key = "profile-library") {
-                    BrinkSettingsSection(brinkUiLabel("Your Library"), bottomSpacing = 0.dp) {
-                        BrinkProfileSection.entries.forEach { section ->
-                            ProfileLink(brinkUiLabel(section.title), section.icon, section.ordinal + 1, shape = section.shape) {
+                    BrinkSettingsSection(brinkUiLabel("Your Library"), bottomSpacing = 0.dp, nativeSegments = true) {
+                        BrinkProfileSection.entries.forEachIndexed { index, section ->
+                            ProfileLink(brinkUiLabel(section.title), section.icon, section.ordinal + 1, shape = section.shape,
+                                shapes = ListItemDefaults.segmentedShapes(index, BrinkProfileSection.entries.size)) {
                                 if (section == BrinkProfileSection.Stats) statsOpen = true else onCollection(section.collection)
                             }
                         }
                     }
                 }
                 item(key = "profile-help") {
-                    BrinkSettingsSection(brinkUiLabel("Help & support"), bottomSpacing = 0.dp) {
-                        ProfileLink(brinkUiLabel("Help & feedback"), Icons.Default.HelpOutline, 2, enabled = enabled) {
+                    BrinkSettingsSection(brinkUiLabel("Help & support"), bottomSpacing = 0.dp, nativeSegments = true) {
+                        ProfileLink(brinkUiLabel("Help & feedback"), BrinkSymbols.HelpOutline, 2, enabled = enabled,
+                            shapes = ListItemDefaults.segmentedShapes(0, 2)) {
                             onSettings(BrinkSettingsCategory.Help)
                         }
-                        ProfileLink(brinkUiLabel("About"), Icons.Default.Info, 4, enabled = enabled) {
+                        ProfileLink(brinkUiLabel("About"), BrinkSymbols.Info, 4, enabled = enabled,
+                            shapes = ListItemDefaults.segmentedShapes(1, 2)) {
                             onSettings(BrinkSettingsCategory.About)
                         }
                     }
@@ -297,7 +318,7 @@ private fun BrinkProfileAvatar(name: String, photo: String?, googlePhoto: String
         }.clip(shape).background(container).clickable(role = Role.Button, onClick = openAccount)
             .semantics { contentDescription = accountLabel }, contentAlignment = Alignment.Center) {
             val monogram = name.trim().firstOrNull()?.uppercaseChar()
-            if (monogram == null) Icon(Icons.Default.Person, null, Modifier.size(42.dp), tint = ink)
+            if (monogram == null) Icon(BrinkSymbols.Person, null, Modifier.size(42.dp), tint = ink)
             else Text(monogram.toString(), style = MaterialTheme.typography.headlineLargeEmphasized, color = ink)
             if (photo != null) key(photo) {
                 // The decoded photo is kept for the next visit: decoding it each time showed the monogram first.
@@ -315,18 +336,16 @@ private fun BrinkProfileAvatar(name: String, photo: String?, googlePhoto: String
         FilledIconButton(edit, enabled = enabled, shapes = IconButtonDefaults.shapes(),
             modifier = Modifier.align(Alignment.BottomEnd).size(48.dp)) {
             if (importing) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.onSurface, size = 24.dp)
-            else Icon(Icons.Default.Edit, stringResource(R.string.brink_profile_edit_photo))
+            else Icon(BrinkSymbols.Edit, stringResource(R.string.brink_profile_edit_photo))
         }
     }
 }
 
 @Composable
 private fun BrinkPlusProfileEntry(enabled: Boolean, onClick: () -> Unit) {
-    BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
-        ProfileLink(stringResource(R.string.brink_plus), Icons.Default.GraphicEq, 1,
-            subtitle = stringResource(R.string.brink_plus_profile_detail), enabled = enabled,
-            shape = MaterialShapes.Cookie9Sided, onClick = onClick)
-    }
+    ProfileLink(stringResource(R.string.brink_plus), BrinkSymbols.GraphicEq, 1,
+        subtitle = stringResource(R.string.brink_plus_profile_detail), enabled = enabled,
+        shape = MaterialShapes.Cookie9Sided, onClick = onClick)
 }
 
 @Composable
@@ -337,16 +356,18 @@ private fun ProfileLink(
     subtitle: String? = null,
     enabled: Boolean = true,
     shape: androidx.graphics.shapes.RoundedPolygon = MaterialShapes.Circle,
+    shapes: ListItemShapes = ListItemDefaults.segmentedShapes(0, 1),
     onClick: () -> Unit,
 ) {
     val (container, content) = brinkPastelPair(accent)
     val feedback = LocalBrinkFeedback.current
-    ListItem(
+    SegmentedListItem(
         onClick = { feedback(BrinkHaptic.Press); onClick() },
+        shapes = shapes,
         content = { Text(title) },
         supportingContent = subtitle?.let { { Text(it) } },
         leadingContent = { BrinkShapedIcon(icon, shape, container, content, size = 36.dp) },
-        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+        trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) },
         enabled = enabled,
         modifier = Modifier.heightIn(min = 56.dp),
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -373,24 +394,25 @@ internal fun BrinkOpmlExportAction(model: BrinkViewModel, enabled: Boolean) {
             try {
                 check(canExport) { "Wait for your library to finish loading or restoring, then try exporting again." }
                 val count = BrinkOpmlExport.export(context.applicationContext, uri)
-                model.message("Exported $count podcast ${if (count == 1) "subscription" else "subscriptions"}.")
+                model.message(BrinkNotice.plural(R.plurals.brink_msg_exported_podcast_subscriptions_551e71, count))
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (failure: Exception) { model.message(failure.message?.take(180) ?: "Subscriptions could not be exported. Try saving the file again.") }
+            catch (failure: Exception) { model.messageFor(failure, R.string.brink_msg_subscriptions_could_not_be_exported_try_34ff38) }
             finally { exporting = false }
         }
     }
-    BrinkSettingsAction(if (exporting) "Exporting podcasts…" else "Export podcasts (OPML)", "Save followed podcast subscriptions as an OPML file",
-        Icons.Default.FileUpload, enabled && !exporting) {
+    BrinkSettingsAction(stringResource(if (exporting) R.string.brink_ui_exporting_podcasts_690276 else R.string.brink_ui_export_podcasts_opml_e33072),
+        stringResource(R.string.brink_ui_save_followed_podcast_subscriptions_as_a_d7152e),
+        BrinkSymbols.FileUpload, enabled && !exporting) {
         exporting = true
-        try { launcher.launch("Brink-subscriptions.opml") } catch (_: Exception) { exporting = false; model.message("The file picker could not open. Please try exporting again.") }
+        try { launcher.launch("Brink-subscriptions.opml") } catch (_: Exception) { exporting = false; model.message(R.string.brink_msg_the_file_picker_could_not_open_please_tr_317e9b) }
     }
 }
 
 internal enum class BrinkProfileSection(val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val collection: String) {
-    Stats("Listening stats", Icons.Default.BarChart, ""), Downloads("Downloads", Icons.Default.Download, "Downloads"),
-    Files("Files", Icons.Default.AudioFile, "Files"), Liked("Liked", BrinkLibraryCollection.Liked.icon, "Liked"),
-    Bookmarks("Bookmarks", Icons.Default.BookmarkBorder, "Bookmarks"), History("Listening history", Icons.Default.History, "History"),
-    Archive("Archive", Icons.Default.Archive, "Archive");
+    Stats("Listening stats", BrinkSymbols.BarChart, ""), Downloads("Downloads", BrinkSymbols.Download, "Downloads"),
+    Files("Files", BrinkSymbols.AudioFile, "Files"), Liked("Liked", BrinkLibraryCollection.Liked.icon, "Liked"),
+    Bookmarks("Bookmarks", BrinkSymbols.BookmarkBorder, "Bookmarks"), History("Listening history", BrinkSymbols.History, "History"),
+    Archive("Archive", BrinkSymbols.Archive, "Archive");
 
     /** Each shortcut keeps its own library shape, so the list reads at a glance. */
     val shape: androidx.graphics.shapes.RoundedPolygon get() = when (this) {
@@ -404,13 +426,14 @@ internal enum class BrinkProfileSection(val title: String, val icon: androidx.co
 private fun BrinkRefreshSection(state: BrinkState, model: BrinkViewModel) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
         Text(when {
-            state.refreshing -> "Refreshing…"
-            state.lastRefreshAt > 0 -> "Last refreshed " + android.text.format.DateUtils.getRelativeTimeSpanString(state.lastRefreshAt).toString().lowercase()
-            else -> "Not refreshed yet"
+            state.refreshing -> stringResource(R.string.brink_ui_refreshing_961411)
+            state.lastRefreshAt > 0 -> stringResource(R.string.brink_ui_last_refreshed_b8409f,
+                android.text.format.DateUtils.getRelativeTimeSpanString(state.lastRefreshAt).toString().lowercase())
+            else -> stringResource(R.string.brink_ui_not_refreshed_yet_57ca3b)
         }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FilledTonalButton(onClick = model::refreshLibrary, enabled = !state.refreshing && state.loaded && !state.restoring,
             shapes = ButtonDefaults.shapes()) {
-            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_refresh_now_148677))
+            Icon(BrinkSymbols.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_refresh_now_148677))
         }
     }
 }

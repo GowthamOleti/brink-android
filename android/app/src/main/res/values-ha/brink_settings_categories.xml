@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Gudu, sauti da tsallakewa</string>
+    <string name="brink_settings_category_general_summary">Saurin sauraro na asali, tasirin sauti da maɓallan tsallakewa</string>
+    <string name="brink_settings_category_playback">Sake kunnawa da Lokacin Barci</string>
+    <string name="brink_settings_category_playback_summary">Kunnawa kai tsaye, ci gaba, masu ƙidayar lokaci da nunin mai kunnawa</string>
+    <string name="brink_settings_category_up_next_summary">Aikin taɓawa, gauraya da ayyukan zare jerin</string>
+    <string name="brink_settings_category_home_sections_summary">Nuna ko ɓoye sashen Ci gaba da Sauraro</string>
+    <string name="brink_settings_category_notifications_summary">Sarrafa kafafen watsa labarai, allon kullewa da sababbin kashi</string>
+    <string name="brink_settings_category_appearance">Kamanni da Yanayi</string>
+    <string name="brink_settings_category_appearance_summary">Jigo, zane-zane, widget da gajerun hanyoyi</string>
+    <string name="brink_settings_category_inbox">Jerin Kashi</string>
+    <string name="brink_settings_category_inbox_summary">Maɓallan kashi, lokutan fitarwa, rukuni da matattara</string>
+    <string name="brink_settings_category_storage">Ajiya da Bayanai</string>
+    <string name="brink_settings_category_storage_summary">Amfani, tsaftacewa, wuri da bayanan wayar hannu</string>
+    <string name="brink_settings_category_auto_archive">Taskar Atomatik</string>
+    <string name="brink_settings_category_auto_archive_summary">Ajiye a taska kashi da aka kunna da waɗanda ba a amfani da su</string>
+    <string name="brink_settings_category_auto_download_summary">Jerin Na Gaba, sababbin kashi, jerin waƙoƙi da iyaka</string>
+    <string name="brink_settings_category_auto_add">Ƙara ta atomatik zuwa Jerin Na Gaba</string>
+    <string name="brink_settings_category_auto_add_summary">Ƙara sababbin fitowa daga podcast ɗin da aka zaɓa</string>
+    <string name="brink_settings_category_headphones_summary">Maɓallan na baya da na gaba, sautin alama</string>
+    <string name="brink_settings_category_import_export">Shigo da Fitarwa</string>
+    <string name="brink_settings_category_import_export_summary">OPML, wasu manhajoji da kwafin ajiya</string>
+    <string name="brink_settings_category_privacy_summary">Abin da Brink ke adanawa da inda yake</string>
+    <string name="brink_settings_category_advanced_summary">Daidaiton tsallakewa da ma\'ajiyar wucin gadi</string>
+    <string name="brink_settings_category_help">Taimako da ra\'ayi</string>
+    <string name="brink_settings_category_help_summary">Matsalolin sake kunnawa da bincike</string>
+    <string name="brink_settings_category_about_summary">Ƙididdige Brink, lasisi da sigar</string>
+    <string name="brink_settings_group_general">Gabaɗaya</string>
+    <string name="brink_settings_group_queue">Jerinka</string>
+    <string name="brink_settings_group_storage">Zazzagewa da Ajiya</string>
+    <string name="brink_settings_group_privacy">Keɓantawa da Na ci gaba</string>
+    <string name="brink_settings_group_help">Taimako da Tallafi</string>
+</resources>

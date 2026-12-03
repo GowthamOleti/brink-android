@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">Encara no hi ha cap biblioteca desada en aquest compte de Google</string>
     <string name="brink_sync_reconnect">Torna a iniciar la sessió per reprendre la sincronització amb Google</string>
     <string name="brink_sync_failed">No s’ha pogut completar la sincronització amb Google. La biblioteca local està desada en aquest telèfon.</string>
-    <string name="brink_sync_continue_offline">Continua mentre la sincronització està pendent</string>
+    <string name="brink_sync_continue_offline">Continua mentre Brink comprova</string>
+    <string name="brink_sync_recovery_waiting">S’està esperant que la biblioteca estigui a punt per restaurar-la</string>
+    <string name="brink_sync_recovery_review">S’ha trobat una còpia de seguretat en aquest compte de Google</string>
+    <string name="brink_sync_recovery_permission">Permet l’accés a Google Drive per cercar la còpia de seguretat de Brink</string>
+    <string name="brink_sync_recovery_failed">Brink no ha pogut comprovar si hi ha cap còpia de seguretat. La biblioteca està segura en aquest telèfon.</string>
+    <string name="brink_sync_recovery_retry">Cerca una còpia de seguretat</string>
     <string name="brink_backup_cloud_included">Google Drive conserva còpies privades dels pòdcasts que segueixes, els teus M’agrada, la cua, les llistes de reproducció, les adreces d’interès, el progrés i les estadístiques d’escolta, el perfil i les preferències. Després d’una restauració, les notes dels episodis es recuperen del canal de cada pòdcast i pots tornar a baixar els episodis. Activa la còpia de seguretat de l’àudio importat per desar els teus fitxers.</string>
     <string name="brink_link_title">Sincronitza amb l’iPhone</string>
     <string name="brink_link_accounts">Enllaça els comptes d’Apple i Google</string>

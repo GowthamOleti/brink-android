@@ -24,6 +24,7 @@ import org.robolectric.Shadows.shadowOf
 
 @RunWith(RobolectricTestRunner::class)
 class BrinkGoogleAccountTest {
+    private val app get() = RuntimeEnvironment.getApplication()
     @Test fun claimsAreCleanedAndBounded() {
         val account = BrinkGoogleAccounts.fromClaims(" ada@example.com ", "Ada\u0000 Lovelace" + "x".repeat(80), null,
             "https://lh3.googleusercontent.com/a/abc=s96-c")
@@ -99,10 +100,10 @@ class BrinkGoogleAccountTest {
     }
 
     @Test fun googleServiceErrorsDoNotLookLikeConnectivityErrors() {
-        assertTrue(BrinkGoogleAccounts.describe(BrinkGoogleSyncHttp(503)).contains("unavailable") ||
-            BrinkGoogleAccounts.describe(BrinkGoogleSyncHttp(503)).contains("available right now"))
-        assertTrue(BrinkGoogleAccounts.describe(BrinkGoogleSyncHttp(401)).contains("verify"))
-        assertTrue(BrinkGoogleAccounts.describe(BrinkGoogleSyncHttp(409)).contains("deletion"))
+        assertTrue(BrinkGoogleAccounts.describe(app, BrinkGoogleSyncHttp(503)).contains("unavailable") ||
+            BrinkGoogleAccounts.describe(app, BrinkGoogleSyncHttp(503)).contains("available right now"))
+        assertTrue(BrinkGoogleAccounts.describe(app, BrinkGoogleSyncHttp(401)).contains("verify"))
+        assertTrue(BrinkGoogleAccounts.describe(app, BrinkGoogleSyncHttp(409)).contains("deletion"))
     }
 
     private fun api(code: Int) = ApiException(Status(code))
@@ -119,42 +120,42 @@ class BrinkGoogleAccountTest {
 
     @Test fun preflightNamesMissingPlayServicesAndNetworkBeforeGoogleOpens() {
         assertNull(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SUCCESS, online = true))
-        assertEquals(BrinkGoogleAccounts.OFFLINE, BrinkGoogleAccounts.preflightProblem(ConnectionResult.SUCCESS, online = false))
-        assertEquals(BrinkGoogleAccounts.NO_PLAY_SERVICES, BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_MISSING, online = true))
-        assertEquals(BrinkGoogleAccounts.NO_PLAY_SERVICES, BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_INVALID, online = false))
-        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED, true)!!.startsWith("Update Google Play services"))
-        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_DISABLED, true)!!.startsWith("Turn on Google Play services"))
-        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_UPDATING, true)!!.contains("updating"))
-        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SIGN_IN_FAILED, true)!!.contains("code ${ConnectionResult.SIGN_IN_FAILED}"))
+        assertEquals(app.getString(BrinkGoogleAccounts.OFFLINE), BrinkGoogleAccounts.preflightProblem(ConnectionResult.SUCCESS, online = false)?.resolve(app))
+        assertEquals(app.getString(BrinkGoogleAccounts.NO_PLAY_SERVICES), BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_MISSING, online = true)?.resolve(app))
+        assertEquals(app.getString(BrinkGoogleAccounts.NO_PLAY_SERVICES), BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_INVALID, online = false)?.resolve(app))
+        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED, true)!!.resolve(app).startsWith("Update Google Play services"))
+        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_DISABLED, true)!!.resolve(app).startsWith("Turn on Google Play services"))
+        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SERVICE_UPDATING, true)!!.resolve(app).contains("updating"))
+        assertTrue(BrinkGoogleAccounts.preflightProblem(ConnectionResult.SIGN_IN_FAILED, true)!!.resolve(app).contains("code ${ConnectionResult.SIGN_IN_FAILED}"))
     }
 
     @Test fun signInErrorsGetSpecificMessages() {
         val sha1 = "30:FB:3E:44:91:4B:D4:C7:5E:BD:A0:6D:51:78:D2:16:AA:8B:99:F4"
-        assertEquals(BrinkGoogleAccounts.CANCELLED, BrinkGoogleAccounts.describe(GetCredentialCancellationException()))
-        assertEquals(BrinkGoogleAccounts.CANCELLED, BrinkGoogleAccounts.describe(api(CommonStatusCodes.CANCELED)))
-        assertTrue(BrinkGoogleAccounts.describe(NoCredentialException()).startsWith("No Google account"))
-        assertTrue(BrinkGoogleAccounts.describe(api(CommonStatusCodes.SIGN_IN_REQUIRED)).startsWith("Add a Google account"))
-        assertEquals(BrinkGoogleAccounts.NO_PLAY_SERVICES, BrinkGoogleAccounts.describe(api(CommonStatusCodes.API_NOT_CONNECTED)))
-        val unregistered = BrinkGoogleAccounts.describe(api(CommonStatusCodes.DEVELOPER_ERROR), sha1)
+        assertEquals(app.getString(BrinkGoogleAccounts.CANCELLED), BrinkGoogleAccounts.describe(app, GetCredentialCancellationException()))
+        assertEquals(app.getString(BrinkGoogleAccounts.CANCELLED), BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.CANCELED)))
+        assertTrue(BrinkGoogleAccounts.describe(app, NoCredentialException()).startsWith("No Google account"))
+        assertTrue(BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.SIGN_IN_REQUIRED)).startsWith("Add a Google account"))
+        assertEquals(app.getString(BrinkGoogleAccounts.NO_PLAY_SERVICES), BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.API_NOT_CONNECTED)))
+        val unregistered = BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.DEVELOPER_ERROR), sha1)
         assertTrue(unregistered.contains("club.cred.brink") && unregistered.contains(sha1))
-        assertTrue(BrinkGoogleAccounts.describe(api(CommonStatusCodes.DEVELOPER_ERROR)).contains("signing key"))
+        assertTrue(BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.DEVELOPER_ERROR)).contains("signing key"))
         for (offline in listOf(api(CommonStatusCodes.NETWORK_ERROR), UnknownHostException("www.googleapis.com"), IOException("reset")))
-            assertTrue(BrinkGoogleAccounts.describe(offline).startsWith("Brink couldn't reach Google"))
+            assertTrue(BrinkGoogleAccounts.describe(app, offline).startsWith("Brink couldn't reach Google"))
         // Worker statuses are HTTP answers, not connectivity problems; 404 means its Google routes aren't deployed.
-        assertTrue(BrinkGoogleAccounts.describe(BrinkGoogleSyncHttp(404)).contains("available right now"))
-        val server = BrinkGoogleAccounts.describe(BrinkGoogleSyncHttp(500))
+        assertTrue(BrinkGoogleAccounts.describe(app, BrinkGoogleSyncHttp(404)).contains("available right now"))
+        val server = BrinkGoogleAccounts.describe(app, BrinkGoogleSyncHttp(500))
         assertTrue(server.contains("HTTP 500") && !server.contains("reach Google"))
-        assertTrue(BrinkGoogleAccounts.describe(api(CommonStatusCodes.INTERNAL_ERROR)).contains("(${CommonStatusCodes.INTERNAL_ERROR})"))
+        assertTrue(BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.INTERNAL_ERROR)).contains("(${CommonStatusCodes.INTERNAL_ERROR})"))
     }
 
     @Test fun driveErrorsShareCausesWithSignInButKeepDriveMessages() {
-        assertEquals("Google Drive connection cancelled", BrinkGoogleAccounts.describeDrive(api(CommonStatusCodes.CANCELED)))
-        assertEquals(DriveFailure(401).message, BrinkGoogleAccounts.describeDrive(DriveFailure(401)))
-        assertTrue(BrinkGoogleAccounts.describeDrive(UnknownHostException("www.googleapis.com")).endsWith("try Google Drive again."))
-        assertTrue(BrinkGoogleAccounts.describeDrive(api(CommonStatusCodes.DEVELOPER_ERROR), "AA:BB").contains("SHA-1 AA:BB"))
-        assertTrue(BrinkGoogleAccounts.describeDrive(api(CommonStatusCodes.INTERNAL_ERROR)).contains("test user"))
+        assertEquals("Google Drive connection cancelled", BrinkGoogleAccounts.describeDrive(app, api(CommonStatusCodes.CANCELED)))
+        assertEquals(app.getString(R.string.brink_ui2_drive_access_expired), BrinkGoogleAccounts.describeDrive(app, DriveFailure(401)))
+        assertTrue(BrinkGoogleAccounts.describeDrive(app, UnknownHostException("www.googleapis.com")).endsWith("try Google Drive again."))
+        assertTrue(BrinkGoogleAccounts.describeDrive(app, api(CommonStatusCodes.DEVELOPER_ERROR), "AA:BB").contains("SHA-1 AA:BB"))
+        assertTrue(BrinkGoogleAccounts.describeDrive(app, api(CommonStatusCodes.INTERNAL_ERROR)).contains("test user"))
         assertEquals("Reconnect the selected Google account",
-            BrinkGoogleAccounts.describeDrive(IllegalStateException("Reconnect the selected Google account")))
+            BrinkGoogleAccounts.describeDrive(app, IllegalStateException("Reconnect the selected Google account")))
     }
 
     @Test fun signingFingerprintMatchesGoogleCloudFormat() {
@@ -166,7 +167,7 @@ class BrinkGoogleAccountTest {
         model.resolutionResult(Activity.RESULT_CANCELED, null)
         shadowOf(Looper.getMainLooper()).idle()
         assertFalse(model.state.value.busy)
-        assertEquals(BrinkGoogleAccounts.CANCELLED, model.state.value.message)
+        assertEquals(app.getString(BrinkGoogleAccounts.CANCELLED), model.state.value.message)
         assertNull(model.state.value.account)
     }
 
@@ -178,6 +179,6 @@ class BrinkGoogleAccountTest {
         val state = model.state.value
         assertFalse(state.busy)
         assertNull(state.resolution)
-        assertEquals(BrinkGoogleAccounts.NO_PLAY_SERVICES, state.message)
+        assertEquals(app.getString(BrinkGoogleAccounts.NO_PLAY_SERVICES), state.message)
     }
 }

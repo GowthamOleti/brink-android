@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">ਸਪੀਡ, ਆਵਾਜ਼ ਅਤੇ ਸਕਿੱਪ</string>
+    <string name="brink_settings_category_general_summary">ਸੁਣਨ ਦੀ ਡਿਫ਼ਾਲਟ ਰਫ਼ਤਾਰ, ਆਡੀਓ ਪ੍ਰਭਾਵ ਅਤੇ ਸਕਿੱਪ ਬਟਨ</string>
+    <string name="brink_settings_category_playback">ਪਲੇਬੈਕ ਅਤੇ ਬੈੱਡਟਾਈਮ</string>
+    <string name="brink_settings_category_playback_summary">ਆਟੋਪਲੇ, ਮੁੜ ਸ਼ੁਰੂ ਕਰਨਾ, ਟਾਈਮਰ ਅਤੇ ਪਲੇਅਰ ਡਿਸਪਲੇ</string>
+    <string name="brink_settings_category_up_next_summary">ਟੈਪ ਐਕਸ਼ਨ, ਸ਼ਫ਼ਲ ਅਤੇ ਕਤਾਰ ਦੇ ਸਵਾਈਪ ਐਕਸ਼ਨ</string>
+    <string name="brink_settings_category_home_sections_summary">ਸੁਣਨਾ ਜਾਰੀ ਰੱਖੋ ਸ਼ੈਲਫ਼ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ</string>
+    <string name="brink_settings_category_notifications_summary">ਮੀਡੀਆ ਕੰਟਰੋਲ, ਲੌਕ ਸਕ੍ਰੀਨ ਅਤੇ ਨਵੇਂ ਐਪੀਸੋਡ</string>
+    <string name="brink_settings_category_appearance">ਦਿੱਖ ਅਤੇ ਅਹਿਸਾਸ</string>
+    <string name="brink_settings_category_appearance_summary">ਥੀਮ, ਆਰਟਵਰਕ, ਵਿਜੇਟ ਅਤੇ ਸ਼ਾਰਟਕੱਟ</string>
+    <string name="brink_settings_category_inbox">ਐਪੀਸੋਡ ਸੂਚੀਆਂ</string>
+    <string name="brink_settings_category_inbox_summary">ਐਪੀਸੋਡ ਬਟਨ, ਰਿਲੀਜ਼ ਵਿੰਡੋ, ਸਮੂਹਬੱਧੀ ਅਤੇ ਫਿਲਟਰ</string>
+    <string name="brink_settings_category_storage">ਸਟੋਰੇਜ ਅਤੇ ਡਾਟਾ</string>
+    <string name="brink_settings_category_storage_summary">ਵਰਤੋਂ, ਸਫ਼ਾਈ, ਟਿਕਾਣਾ ਅਤੇ ਮੋਬਾਈਲ ਡਾਟਾ</string>
+    <string name="brink_settings_category_auto_archive">ਆਟੋ ਪੁਰਾਲੇਖ</string>
+    <string name="brink_settings_category_auto_archive_summary">ਸੁਣੇ ਹੋਏ ਅਤੇ ਅਕਿਰਿਆਸ਼ੀਲ ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਕਰੋ</string>
+    <string name="brink_settings_category_auto_download_summary">“ਅੱਗੇ”, ਨਵੇਂ ਐਪੀਸੋਡ, ਪਲੇਲਿਸਟਾਂ ਅਤੇ ਹੱਦਾਂ</string>
+    <string name="brink_settings_category_auto_add">“ਅੱਗੇ” ਵਿੱਚ ਆਪਣੇ-ਆਪ ਜੋੜੋ</string>
+    <string name="brink_settings_category_auto_add_summary">ਚੁਣੇ ਹੋਏ ਪੌਡਕਾਸਟਾਂ ਦੇ ਨਵੇਂ ਐਪੀਸੋਡ ਜੋੜੋ</string>
+    <string name="brink_settings_category_headphones_summary">ਪਿਛਲਾ ਅਤੇ ਅਗਲਾ ਬਟਨ, ਬੁੱਕਮਾਰਕ ਦੀ ਆਵਾਜ਼</string>
+    <string name="brink_settings_category_import_export">ਇੰਪੋਰਟ ਅਤੇ ਐਕਸਪੋਰਟ</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ਹੋਰ ਐਪਾਂ ਅਤੇ ਬੈਕਅੱਪ</string>
+    <string name="brink_settings_category_privacy_summary">Brink ਕੀ ਅਤੇ ਕਿੱਥੇ ਰੱਖਦਾ ਹੈ</string>
+    <string name="brink_settings_category_advanced_summary">ਸੀਕ ਦੀ ਸ਼ੁੱਧਤਾ ਅਤੇ ਕੈਸ਼ਿੰਗ</string>
+    <string name="brink_settings_category_help">ਮਦਦ ਅਤੇ ਫੀਡਬੈਕ</string>
+    <string name="brink_settings_category_help_summary">ਪਲੇਬੈਕ ਸਮੱਸਿਆਵਾਂ ਅਤੇ ਡਾਇਗਨੌਸਟਿਕਸ</string>
+    <string name="brink_settings_category_about_summary">Brink ਨੂੰ ਰੇਟ ਕਰੋ, ਲਾਇਸੰਸ ਅਤੇ ਵਰਜ਼ਨ</string>
+    <string name="brink_settings_group_general">ਆਮ</string>
+    <string name="brink_settings_group_queue">ਤੁਹਾਡੀ ਕਤਾਰ</string>
+    <string name="brink_settings_group_storage">ਡਾਊਨਲੋਡ ਅਤੇ ਸਟੋਰੇਜ</string>
+    <string name="brink_settings_group_privacy">ਗੋਪਨੀਯਤਾ ਅਤੇ ਉੱਨਤ</string>
+    <string name="brink_settings_group_help">ਮਦਦ ਅਤੇ ਸਹਾਇਤਾ</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Velocitat, so i salt</string>
+    <string name="brink_settings_category_general_summary">Velocitat d’escolta predeterminada, efectes d’àudio i botons de salt</string>
+    <string name="brink_settings_category_playback">Reproducció i Hora de dormir</string>
+    <string name="brink_settings_category_playback_summary">Reproducció automàtica, represa, temporitzadors i pantalla del reproductor</string>
+    <string name="brink_settings_category_up_next_summary">Acció en tocar, aleatori i accions de lliscament de la cua</string>
+    <string name="brink_settings_category_home_sections_summary">Mostra o amaga la secció Continua escoltant</string>
+    <string name="brink_settings_category_notifications_summary">Controls multimèdia, pantalla de bloqueig i episodis nous</string>
+    <string name="brink_settings_category_appearance">Aspecte</string>
+    <string name="brink_settings_category_appearance_summary">Tema, caràtules, ginys i dreceres</string>
+    <string name="brink_settings_category_inbox">Llistes d’episodis</string>
+    <string name="brink_settings_category_inbox_summary">Botons d’episodi, finestres de publicació, agrupació i filtres</string>
+    <string name="brink_settings_category_storage">Emmagatzematge i dades</string>
+    <string name="brink_settings_category_storage_summary">Ús, neteja, ubicació i dades mòbils</string>
+    <string name="brink_settings_category_auto_archive">Arxivament automàtic</string>
+    <string name="brink_settings_category_auto_archive_summary">Arxiva els episodis reproduïts i inactius</string>
+    <string name="brink_settings_category_auto_download_summary">Tot seguit, episodis nous, llistes i límits</string>
+    <string name="brink_settings_category_auto_add">Afegeix automàticament a Tot seguit</string>
+    <string name="brink_settings_category_auto_add_summary">Afegeix les novetats dels podcasts triats</string>
+    <string name="brink_settings_category_headphones_summary">Botons d’anterior i següent, so dels marcadors</string>
+    <string name="brink_settings_category_import_export">Importa i exporta</string>
+    <string name="brink_settings_category_import_export_summary">OPML, altres aplicacions i còpies de seguretat</string>
+    <string name="brink_settings_category_privacy_summary">Què conserva Brink i on</string>
+    <string name="brink_settings_category_advanced_summary">Precisió de cerca i memòria cau</string>
+    <string name="brink_settings_category_help">Ajuda i comentaris</string>
+    <string name="brink_settings_category_help_summary">Problemes de reproducció i diagnòstics</string>
+    <string name="brink_settings_category_about_summary">Valora Brink, llicències i versió</string>
+    <string name="brink_settings_group_general">General</string>
+    <string name="brink_settings_group_queue">La teva cua</string>
+    <string name="brink_settings_group_storage">Descàrregues i emmagatzematge</string>
+    <string name="brink_settings_group_privacy">Privacitat i avançat</string>
+    <string name="brink_settings_group_help">Ajuda i assistència</string>
+</resources>

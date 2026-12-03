@@ -12,10 +12,13 @@ import androidx.compose.foundation.gestures.animateTo
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -40,12 +43,15 @@ internal data class BrinkSwipeAction(val label: String, val icon: ImageVector, v
 internal enum class BrinkSwipeTray { EndCommit, EndOpen, Closed, StartOpen, StartCommit }
 
 internal object BrinkSwipeTrayPolicy {
+    /** Share of the row width a drag must pass before releasing commits the first action. */
+    const val FULL = .6f
+
     /** Anchors in drag pixels: trays open to their button width; a full swipe commits the primary action. */
     fun anchors(width: Float, buttonWidth: Float, leading: Int, trailing: Int): Map<BrinkSwipeTray, Float> = buildMap {
         put(BrinkSwipeTray.Closed, 0f)
         if (width <= 0f) return@buildMap
-        if (leading > 0) { put(BrinkSwipeTray.StartOpen, (buttonWidth * leading).coerceAtMost(width * .6f)); put(BrinkSwipeTray.StartCommit, width) }
-        if (trailing > 0) { put(BrinkSwipeTray.EndOpen, -(buttonWidth * trailing).coerceAtMost(width * .6f)); put(BrinkSwipeTray.EndCommit, -width) }
+        if (leading > 0) { put(BrinkSwipeTray.StartOpen, (buttonWidth * leading).coerceAtMost(width * FULL)); put(BrinkSwipeTray.StartCommit, width) }
+        if (trailing > 0) { put(BrinkSwipeTray.EndOpen, -(buttonWidth * trailing).coerceAtMost(width * FULL)); put(BrinkSwipeTray.EndCommit, -width) }
     }
 }
 
@@ -100,8 +106,31 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
             val out = if (action in latestLeading) BrinkSwipeTray.StartCommit else BrinkSwipeTray.EndCommit
             if (state.currentValue != out) scope.launch { state.animateTo(out, settle) }
         }
+        // A quick flick past the open tray settled on the commit anchor and ran the first action, though the row never
+        // reached the full-swipe point where the tray shows it will (a 400 px flick moved an Up Next episode to the
+        // end). Only a drag past that point commits; a flick opens the tray.
+        var draggedFull by remember { mutableStateOf(false) }
+        val drags = remember { MutableInteractionSource() }
+        LaunchedEffect(drags) {
+            drags.interactions.collect { interaction ->
+                when (interaction) {
+                    is DragInteraction.Start -> draggedFull = false
+                    // Where the finger lifted, before any fling: the fling's own travel doesn't count.
+                    is DragInteraction.Stop -> draggedFull = width > 0f && !state.offset.isNaN() &&
+                        kotlin.math.abs(state.offset) > width * BrinkSwipeTrayPolicy.FULL
+                    is DragInteraction.Cancel -> draggedFull = false
+                }
+            }
+        }
         LaunchedEffect(state.settledValue) {
             if (dismissing) return@LaunchedEffect
+            val commit = state.settledValue == BrinkSwipeTray.StartCommit || state.settledValue == BrinkSwipeTray.EndCommit
+            if (commit && !draggedFull) {
+                val open = if (state.settledValue == BrinkSwipeTray.StartCommit) BrinkSwipeTray.StartOpen else BrinkSwipeTray.EndOpen
+                state.animateTo(open, settle)
+                return@LaunchedEffect
+            }
+            draggedFull = false
             when (state.settledValue) {
                 BrinkSwipeTray.StartCommit -> latestLeading.firstOrNull()?.let(::run) ?: close()
                 BrinkSwipeTray.EndCommit -> latestTrailing.firstOrNull()?.let(::run) ?: close()
@@ -114,13 +143,14 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                 when { offset > 0f -> 1; offset < 0f -> -1; else -> 0 }
             }
         }
-        val full by remember(state) { derivedStateOf { kotlin.math.abs(state.offset) > width * .6f } }
+        val full by remember(state) { derivedStateOf { kotlin.math.abs(state.offset) > width * BrinkSwipeTrayPolicy.FULL } }
+        val labelContext = androidx.compose.ui.platform.LocalContext.current
         Box(Modifier.fillMaxWidth().onSizeChanged {
             val next = it.width.toFloat()
             if (next != width) { width = next; applyAnchors() }
         }.semantics {
             if (active) customActions = (leading + trailing).map { action ->
-                CustomAccessibilityAction(action.label) { feedback(BrinkHaptic.Confirm); action.run(); true }
+                CustomAccessibilityAction(brinkUiLabel(labelContext, action.label)) { feedback(BrinkHaptic.Confirm); action.run(); true }
             }
         }) {
             // Tray buttons sit behind the row; leading actions on the start edge, trailing on the end.
@@ -128,15 +158,30 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
             val actions = if (showingLeading) leading else trailing
             // A dismissing row keeps its tray behind it while bulk work disables swiping, rather than leaving a gap.
             if ((active || dismissing) && side != 0 && actions.isNotEmpty()) Row(Modifier.matchParentSize().clip(shape)
-                .background(if (showingLeading) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh),
+                .background(MaterialTheme.colorScheme.surfaceContainerLow),
                 horizontalArrangement = if (showingLeading) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                (if (full) actions.take(1) else actions).forEach { action ->
-                    val ink = if (showingLeading) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
-                    TextButton(onClick = { run(action) }, modifier = Modifier.width(84.dp).fillMaxHeight(),
-                        colors = ButtonDefaults.textButtonColors(contentColor = ink)) {
+                val visible = if (full) actions.take(1) else actions
+                val colors = MaterialTheme.colorScheme
+                visible.forEachIndexed { index, action ->
+                    val primary = index == 0
+                    val shapes = when {
+                        visible.size == 1 -> ButtonDefaults.shapes()
+                        primary -> ButtonDefaults.shapes(ButtonGroupDefaults.connectedLeadingButtonShape,
+                            ButtonGroupDefaults.connectedLeadingButtonPressShape)
+                        else -> ButtonDefaults.shapes(ButtonGroupDefaults.connectedTrailingButtonShape,
+                            ButtonGroupDefaults.connectedTrailingButtonPressShape)
+                    }
+                    FilledTonalButton(onClick = { run(action) }, shapes = shapes,
+                        modifier = Modifier.width(84.dp).fillMaxHeight().padding(horizontal = 1.dp, vertical = 4.dp),
+                        contentPadding = PaddingValues(horizontal = BrinkSpacing.small),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = if (primary) colors.inverseSurface else colors.surfaceContainerHighest,
+                            contentColor = if (primary) colors.inverseOnSurface else colors.onSurface,
+                        )) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Icon(action.icon, null)
-                            Text(brinkUiLabel(action.label), style = MaterialTheme.typography.labelSmall, maxLines = 2)
+                            Text(brinkUiLabel(action.label), style = MaterialTheme.typography.labelSmallEmphasized,
+                                maxLines = 2, textAlign = TextAlign.Center)
                         }
                     }
                 }
@@ -147,6 +192,7 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                     IntOffset((if (rtl) -offset else offset).roundToInt(), 0)
                 }
                 .anchoredDraggable(state = state, reverseDirection = rtl, orientation = Orientation.Horizontal, enabled = active,
+                    interactionSource = drags,
                     flingBehavior = AnchoredDraggableDefaults.flingBehavior(state,
                         positionalThreshold = { distance -> distance * .5f }, animationSpec = settle))
                 .then(if (active) Modifier.background(containerColor, shape) else Modifier)) { content() }

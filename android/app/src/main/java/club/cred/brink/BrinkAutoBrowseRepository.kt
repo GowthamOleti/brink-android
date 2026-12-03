@@ -162,18 +162,20 @@ internal class BrinkAutoBrowseRepository(context: Context) {
             if (size > 0 && size + bytes(item) > 96 * 1024) break
             result.add(item); size += bytes(item); consumed++
         }
-        if (offset + consumed < ids.size) result.add(folder(node(kind, source, offset + consumed), "More podcasts"))
+        if (offset + consumed < ids.size) result.add(folder(node(kind, source, offset + consumed), app.getString(R.string.brink_ui2_auto_more_podcasts)))
         return result
     }
     fun children(parentId: String, includePlayed: Boolean? = null): List<MediaItem> {
-        if (parentId == ROOT) return listOf("upnext" to "Up Next", "podcasts" to "Podcasts", "playlists" to "Playlists", "library" to "Library")
-            .map { folder(node(it.first), it.second) }
+        if (parentId == ROOT) return listOf("upnext" to R.string.brink_ui_up_next_f9730e, "podcasts" to R.string.brink_ui2_podcasts,
+            "playlists" to R.string.brink_ui_playlists_dcd0a4, "library" to R.string.brink_ui_library_dc20b3)
+            .map { folder(node(it.first), app.getString(it.second)) }
         val n = parse(parentId) ?: throw IllegalArgumentException("Unknown browse item")
         val followed = native.getStringSet("followed", emptySet()).orEmpty()
         val saved by lazy(LazyThreadSafetyMode.NONE) { collections.snapshot() }
         when (n.kind) {
             "library" -> return listOf("continue" to app.getString(R.string.brink_ui_continue_listening_7d9d58),
-                "downloads" to "Downloads", "liked" to "Liked", "history" to "History", "files" to "Files")
+                "downloads" to app.getString(R.string.brink_ui_downloads_d5fdc1), "liked" to app.getString(R.string.brink_library_liked),
+                "history" to app.getString(R.string.brink_ui_history_0e7696), "files" to app.getString(R.string.brink_ui_files_6ce6c5))
                 .map { folder(node(it.first), it.second) }
             "podcasts" -> {
                 val assigned = saved.folders.flatMap { it.showIds }.toHashSet()
@@ -192,14 +194,14 @@ internal class BrinkAutoBrowseRepository(context: Context) {
                     }
                     consumed++
                 }
-                if (n.offset.toLong() + consumed < total) result.add(folder(node(n.kind, n.id, n.offset + consumed), "More podcasts"))
+                if (n.offset.toLong() + consumed < total) result.add(folder(node(n.kind, n.id, n.offset + consumed), app.getString(R.string.brink_ui2_auto_more_podcasts)))
                 return result
             }
             "folder" -> return showItems(saved.folders.firstOrNull { it.id == n.id }?.showIds.orEmpty().filter { it in followed }, n.offset, n.kind, n.id)
             "playlists" -> {
                 val descriptors = manual().map { node("manual", it.id) to it.name } + saved.smartPlaylists.map { node("smart", it.id) to it.name }
                 val result = fits(descriptors.drop(n.offset).take(49).map { folder(it.first, it.second) }).toMutableList()
-                if (n.offset.toLong() + result.size < descriptors.size) result.add(folder(node(n.kind, n.id, n.offset + result.size), "More playlists"))
+                if (n.offset.toLong() + result.size < descriptors.size) result.add(folder(node(n.kind, n.id, n.offset + result.size), app.getString(R.string.brink_ui2_auto_more_playlists)))
                 return result
             }
         }
@@ -227,9 +229,9 @@ internal class BrinkAutoBrowseRepository(context: Context) {
                 }
                 offset = if (next == offset + page.episodes.size) page.nextOffset else next
                 if (offset >= page.total) return result
-                if (result.isNotEmpty()) return result + folder(node(n.kind, query, offset), "More results")
+                if (result.isNotEmpty()) return result + folder(node(n.kind, query, offset), app.getString(R.string.brink_ui2_auto_more_results))
             }
-            return listOf(folder(node(n.kind, query, offset), "Search more episodes"))
+            return listOf(folder(node(n.kind, query, offset), app.getString(R.string.brink_ui2_auto_search_more_episodes)))
         }
         var next: Int
         var total: Int
@@ -277,8 +279,8 @@ internal class BrinkAutoBrowseRepository(context: Context) {
                     native.getStringSet("liked", emptySet()).orEmpty(), System.currentTimeMillis(), archived)
                 val matches = BrinkSmartPlaylistEngine.evaluate(rows.asSequence(), smart.rules, ctx, 128).episodes
                 val result = fits(matches.drop(n.part).take(49).map { playable(it, progress) }).toMutableList()
-                if (n.part + result.size < matches.size) result.add(folder(node(n.kind, n.id, n.offset, n.part + result.size), "More episodes in this window"))
-                else if (next < total) result.add(folder(node(n.kind, n.id, next), "Next episode window"))
+                if (n.part + result.size < matches.size) result.add(folder(node(n.kind, n.id, n.offset, n.part + result.size), app.getString(R.string.brink_ui2_auto_more_episodes_in_window)))
+                else if (next < total) result.add(folder(node(n.kind, n.id, next), app.getString(R.string.brink_ui2_auto_next_episode_window)))
                 return result
             }
             else -> throw IllegalArgumentException("Unknown browse branch")
@@ -295,7 +297,7 @@ internal class BrinkAutoBrowseRepository(context: Context) {
             inspected++
         }
         if (inspected < rows.size) next = sourceOffsets?.get(rows[inspected - 1].id) ?: (n.offset + inspected)
-        if (next < total) result.add(folder(node(n.kind, n.id, next), "More episodes"))
+        if (next < total) result.add(folder(node(n.kind, n.id, next), app.getString(R.string.brink_ui2_auto_more_episodes)))
         return result
     }
     fun search(query: String): List<MediaItem> = Policy.validQuery(query)?.let { children(node("search", it)) }.orEmpty()

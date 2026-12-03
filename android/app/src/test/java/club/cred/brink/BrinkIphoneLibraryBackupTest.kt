@@ -95,7 +95,7 @@ class BrinkIphoneLibraryBackupTest {
         val truncated = runCatching {
             ByteArrayInputStream(frame.copyOf(frame.size - 48)).use { BrinkIphoneLibraryBackup.prepare(context, it) {}.close() }
         }.exceptionOrNull()
-        assertTrue(truncated?.message.orEmpty().contains("Export a new copy from Brink on iPhone"))
+        assertTrue(truncated?.userMessage(context).orEmpty().contains("Export a new copy from Brink on iPhone"))
         assertEquals("kept", BrinkStorage.read(context, "sentinel"))
         assertFalse(context.cacheDir.listFiles().orEmpty().any { it.name.startsWith("brink-iphone-backup-") })
     }

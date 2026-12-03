@@ -11,11 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.FileUpload
-import androidx.compose.material.icons.filled.PhoneIphone
-import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -116,16 +111,16 @@ internal fun BrinkAppleWelcomeControls(modifier: Modifier, state: BrinkAppleAcce
                 else MaterialTheme.colorScheme.error)
         }
         if (state.waitingForBrowser) {
-            Button(onClick = { apple.refresh() }, modifier = Modifier.fillMaxWidth(), enabled = enabled && !state.busy) {
+            Button(onClick = { apple.refresh() }, modifier = Modifier.fillMaxWidth(), enabled = enabled && !state.busy, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_apple_check_sign_in))
             }
-            TextButton(onClick = { apple.cancelSignIn() }, enabled = !state.cancellingSignIn) {
+            TextButton(onClick = { apple.cancelSignIn() }, enabled = !state.cancellingSignIn, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_ui_cancel_19766e))
             }
         } else if (!state.signedIn) {
             BrinkAppleSignInButton(enabled = enabled && !state.busy, welcome = true, shapes = shapes, onClick = signIn)
         } else {
-            TextButton(onClick = { apple.signOut() }, enabled = enabled && !state.busy) {
+            TextButton(onClick = { apple.signOut() }, enabled = enabled && !state.busy, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_apple_access_sign_out))
             }
         }
@@ -158,10 +153,10 @@ internal fun BrinkAppleIphoneControls(modifier: Modifier, state: BrinkAppleAcces
                 Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                     if (state.waitingForBrowser) {
                         Text(stringResource(R.string.brink_apple_sign_in_waiting), style = MaterialTheme.typography.bodyMedium)
-                        Button(onClick = { apple.refresh() }, modifier = Modifier.fillMaxWidth(), enabled = ready) {
+                        Button(onClick = { apple.refresh() }, modifier = Modifier.fillMaxWidth(), enabled = ready, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(R.string.brink_apple_check_sign_in))
                         }
-                        TextButton(onClick = { apple.cancelSignIn() }, enabled = !state.cancellingSignIn) {
+                        TextButton(onClick = { apple.cancelSignIn() }, enabled = !state.cancellingSignIn, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(R.string.brink_ui_cancel_19766e))
                         }
                     } else {
@@ -182,28 +177,28 @@ internal fun BrinkAppleIphoneControls(modifier: Modifier, state: BrinkAppleAcces
             }
             ListItem(headlineContent = { Text(stringResource(R.string.brink_plus)) },
                 supportingContent = { Text(stringResource(plusStatus)) },
-                leadingContent = { BrinkShapedIcon(Icons.Default.WorkspacePremium, MaterialShapes.Circle,
+                leadingContent = { BrinkShapedIcon(BrinkSymbols.WorkspacePremium, MaterialShapes.Circle,
                     MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer, size = 40.dp) },
-                trailingContent = if (state.active == true && state.message == null) ({ Icon(Icons.Default.Check, null) }) else null,
+                trailingContent = if (state.active == true && state.message == null) ({ Icon(BrinkSymbols.Check, null) }) else null,
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
             // A library waiting on the server is offered when there is one; the iPhone app saves a file today.
             if (state.iphoneTransferAvailable == true && importTransfer != null) {
                 Box(Modifier.fillMaxWidth().padding(BrinkSpacing.large)) {
-                    Button(onClick = importTransfer, modifier = Modifier.fillMaxWidth(), enabled = ready && transferEnabled) {
+                    Button(onClick = importTransfer, modifier = Modifier.fillMaxWidth(), enabled = ready && transferEnabled, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_iphone_transfer_import))
                     }
                 }
             }
             if (chooseFile != null) {
                 BrinkSettingsAction(stringResource(R.string.brink_iphone_backup_import),
-                    stringResource(R.string.brink_iphone_transfer_missing), Icons.Default.FileUpload,
+                    stringResource(R.string.brink_iphone_transfer_missing), BrinkSymbols.FileUpload,
                     ready && transferEnabled, chooseFile)
             }
             Column(Modifier.fillMaxWidth().padding(BrinkSpacing.small)) {
-                TextButton(onClick = { apple.refresh() }, enabled = ready) {
+                TextButton(onClick = { apple.refresh() }, enabled = ready, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.brink_apple_check_transfer_and_access))
                 }
-                TextButton(onClick = { apple.signOut() }, enabled = ready) {
+                TextButton(onClick = { apple.signOut() }, enabled = ready, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.brink_apple_access_sign_out))
                 }
             }
@@ -226,10 +221,10 @@ internal fun BrinkAppleLinkControls(modifier: Modifier, state: BrinkAppleAccessS
                 state.signedIn -> BrinkLinkStepText(stringResource(R.string.brink_link_apple_signed_in), done = true)
                 state.waitingForBrowser -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
                     BrinkLinkStepText(stringResource(R.string.brink_apple_sign_in_waiting), done = false)
-                    Button(onClick = { apple.refresh(showLibrary = true) }, modifier = Modifier.fillMaxWidth(), enabled = ready) {
+                    Button(onClick = { apple.refresh(showLibrary = true) }, modifier = Modifier.fillMaxWidth(), enabled = ready, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_link_verify_apple))
                     }
-                    TextButton(onClick = { apple.cancelSignIn() }, enabled = !state.cancellingSignIn) {
+                    TextButton(onClick = { apple.cancelSignIn() }, enabled = !state.cancellingSignIn, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_ui_cancel_19766e))
                     }
                 }
@@ -256,10 +251,10 @@ internal fun BrinkAppleLinkControls(modifier: Modifier, state: BrinkAppleAccessS
             Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
         if (linked || state.signedIn && !state.waitingForBrowser) Column {
-            if (linked) TextButton(onClick = { confirmUnlink = true }, enabled = ready) {
+            if (linked) TextButton(onClick = { confirmUnlink = true }, enabled = ready, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_link_disconnect))
             }
-            if (state.signedIn) TextButton(onClick = { apple.signOut() }, enabled = ready) {
+            if (state.signedIn) TextButton(onClick = { apple.signOut() }, enabled = ready, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_apple_access_sign_out))
             }
         }
@@ -269,11 +264,11 @@ internal fun BrinkAppleLinkControls(modifier: Modifier, state: BrinkAppleAccessS
         title = { Text(stringResource(R.string.brink_link_disconnect)) },
         text = { Text(stringResource(R.string.brink_link_disconnect_detail)) },
         confirmButton = {
-            TextButton(onClick = { confirmUnlink = false; state.libraryLinkId?.let(apple::unlinkLibrary) }) {
+            TextButton(onClick = { confirmUnlink = false; state.libraryLinkId?.let(apple::unlinkLibrary) }, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_link_disconnect))
             }
         },
-        dismissButton = { TextButton(onClick = { confirmUnlink = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
+        dismissButton = { TextButton(onClick = { confirmUnlink = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
     )
 }
 
@@ -287,7 +282,7 @@ private fun BrinkLinkStep(number: Int, done: Boolean, buttonFirst: Boolean = fal
         Box(Modifier.padding(top = top).size(28.dp)
             .then(if (done) Modifier.background(ink, CircleShape) else Modifier.border(1.5.dp, ink, CircleShape))
             .clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-            if (done) Icon(Icons.Default.Check, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.surface)
+            if (done) Icon(BrinkSymbols.Check, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.surface)
             else Text(number.toString(), style = MaterialTheme.typography.labelLarge, color = ink)
         }
         // Short text starts level with the marker's centre rather than its top edge.

@@ -204,7 +204,7 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
         val busy = if (showingSearch) state.searching else state.discovering
         when {
             busy && rows.isEmpty() -> CircularProgressIndicator()
-            error != null && rows.isEmpty() -> CarMessage(error)
+            error != null && rows.isEmpty() -> CarMessage(stringResource(error))
             rows.isEmpty() -> CarMessage(if (showingSearch) "No podcasts match \"${query.trim()}\"." else "Search for a podcast to follow.")
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {

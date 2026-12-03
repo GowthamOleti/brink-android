@@ -27,12 +27,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -128,9 +122,9 @@ private fun BrinkFolderTile(
         modifier = modifier,
         actions = if (!canShare && !folder.canEdit) null else ({ dismiss ->
             if (folder.canEdit) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
-                leadingIcon = { Icon(Icons.Default.Edit, null) }, onClick = { dismiss(); edit() })
+                leadingIcon = { Icon(BrinkSymbols.Edit, null) }, onClick = { dismiss(); edit() })
             if (canShare) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
-                enabled = !sharing, leadingIcon = { Icon(Icons.Default.Share, null) }, onClick = { dismiss(); share() })
+                enabled = !sharing, leadingIcon = { Icon(BrinkSymbols.Share, null) }, onClick = { dismiss(); share() })
         }),
     )
 }
@@ -197,7 +191,7 @@ internal fun BrinkFolderTile(
                     .background(bodyColor, bodyShape))
                 if (previews.isEmpty()) {
                     Box(Modifier.align(Alignment.TopCenter).padding(top = height * .27f)) {
-                        BrinkShapedIcon(Icons.Default.Folder, MaterialShapes.Cookie4Sided,
+                        BrinkShapedIcon(BrinkSymbols.Folder, MaterialShapes.Cookie4Sided,
                             colors.secondaryContainer, colors.onSecondaryContainer, size = 48.dp)
                     }
                 } else {
@@ -253,6 +247,7 @@ internal fun BrinkFolderColorPicker(selected: Int?, onSelect: (Int?) -> Unit) {
             selected = selected == null,
             onClick = { feedback(BrinkHaptic.Selection); onSelect(null) },
             label = { Text(stringResource(R.string.brink_ui_none_dc937b)) },
+            shapes = FilterChipDefaults.shapes(),
         )
         BrinkFolderColors.palette.forEachIndexed { index, value ->
             val swatch = Color(value)
@@ -266,7 +261,7 @@ internal fun BrinkFolderColorPicker(selected: Int?, onSelect: (Int?) -> Unit) {
                 contentAlignment = Alignment.Center,
             ) {
                 Box(Modifier.size(30.dp).background(swatch, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
-                    if (selected == index) Icon(Icons.Default.Check, null, Modifier.size(18.dp), tint = BrinkArtworkTones.ink(swatch))
+                    if (selected == index) Icon(BrinkSymbols.Check, null, Modifier.size(18.dp), tint = BrinkArtworkTones.ink(swatch))
                 }
             }
         }
@@ -328,10 +323,10 @@ internal fun BrinkFolderEditor(
                 }
                 if (candidates.isEmpty()) item {
                     EmptyCollection(stringResource(R.string.brink_library_no_follows),
-                        stringResource(R.string.brink_ui_follow_a_show_to_add_it_to_this_folder_9da620), Icons.Default.Folder, compact = true)
+                        stringResource(R.string.brink_ui_follow_a_show_to_add_it_to_this_folder_9da620), BrinkSymbols.Folder, compact = true)
                 } else if (matches.isEmpty()) item {
                     EmptyCollection(stringResource(R.string.brink_library_no_matches), stringResource(R.string.brink_empty_search_support),
-                        Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                        BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
                     }
                 }
@@ -354,7 +349,7 @@ internal fun BrinkFolderEditor(
                     }
                 }
                 if (onDelete != null) item {
-                    TextButton(onClick = onDelete) { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) }
+                    TextButton(onClick = onDelete, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) }
                 }
             }
             ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),

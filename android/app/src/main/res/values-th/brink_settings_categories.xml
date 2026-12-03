@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">ความเร็ว เสียง และการข้าม</string>
+    <string name="brink_settings_category_general_summary">ความเร็วในการฟังเริ่มต้น เอฟเฟกต์เสียง และปุ่มข้าม</string>
+    <string name="brink_settings_category_playback">การเล่นและโหมดก่อนนอน</string>
+    <string name="brink_settings_category_playback_summary">เล่นอัตโนมัติ การฟังต่อ ตัวตั้งเวลา และการแสดงผลเครื่องเล่น</string>
+    <string name="brink_settings_category_up_next_summary">การแตะ การสุ่มเล่น และการปัดในคิว</string>
+    <string name="brink_settings_category_home_sections_summary">แสดงหรือซ่อนแถว \"ฟังต่อ\"</string>
+    <string name="brink_settings_category_notifications_summary">ตัวควบคุมสื่อ หน้าจอล็อก และตอนใหม่</string>
+    <string name="brink_settings_category_appearance">รูปลักษณ์และสัมผัส</string>
+    <string name="brink_settings_category_appearance_summary">ธีม ภาพปก วิดเจ็ต และทางลัด</string>
+    <string name="brink_settings_category_inbox">รายการตอน</string>
+    <string name="brink_settings_category_inbox_summary">ปุ่มของตอน ช่วงเวลาที่เผยแพร่ การจัดกลุ่ม และตัวกรอง</string>
+    <string name="brink_settings_category_storage">พื้นที่เก็บข้อมูลและข้อมูล</string>
+    <string name="brink_settings_category_storage_summary">การใช้งาน การล้างข้อมูล ตำแหน่ง และข้อมูลมือถือ</string>
+    <string name="brink_settings_category_auto_archive">เก็บถาวรอัตโนมัติ</string>
+    <string name="brink_settings_category_auto_archive_summary">เก็บถาวรตอนที่เล่นแล้วและตอนที่ไม่ได้ฟังมานาน</string>
+    <string name="brink_settings_category_auto_download_summary">คิวถัดไป ตอนใหม่ เพลย์ลิสต์ และขีดจำกัด</string>
+    <string name="brink_settings_category_auto_add">เพิ่มลงในคิวถัดไปอัตโนมัติ</string>
+    <string name="brink_settings_category_auto_add_summary">เพิ่มตอนใหม่จากพอดแคสต์ที่เลือก</string>
+    <string name="brink_settings_category_headphones_summary">ปุ่มก่อนหน้าและถัดไป เสียงบุ๊กมาร์ก</string>
+    <string name="brink_settings_category_import_export">OPML แอปอื่น และการสำรองข้อมูล</string>
+    <string name="brink_settings_category_import_export_summary">นำเข้าและส่งออก</string>
+    <string name="brink_settings_category_privacy_summary">สิ่งที่ Brink เก็บไว้และเก็บไว้ที่ใด</string>
+    <string name="brink_settings_category_advanced_summary">ความแม่นยำในการเลื่อนและแคช</string>
+    <string name="brink_settings_category_help">ความช่วยเหลือและความคิดเห็น</string>
+    <string name="brink_settings_category_help_summary">ปัญหาการเล่นและข้อมูลวินิจฉัย</string>
+    <string name="brink_settings_category_about_summary">ให้คะแนน Brink ใบอนุญาต และเวอร์ชัน</string>
+    <string name="brink_settings_group_general">ทั่วไป</string>
+    <string name="brink_settings_group_queue">คิวของคุณ</string>
+    <string name="brink_settings_group_storage">ดาวน์โหลดและพื้นที่เก็บข้อมูล</string>
+    <string name="brink_settings_group_privacy">ความเป็นส่วนตัวและขั้นสูง</string>
+    <string name="brink_settings_group_help">ความช่วยเหลือและการสนับสนุน</string>
+</resources>

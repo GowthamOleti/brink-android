@@ -48,21 +48,35 @@ internal enum class BrinkGoogleSyncPhase(@androidx.annotation.StringRes val labe
     Failed(R.string.brink_sync_failed),
 }
 
+internal enum class BrinkSignInRecovery(@androidx.annotation.StringRes val label: Int) {
+    Off(0),
+    Checking(R.string.brink_sync_checking),
+    Waiting(R.string.brink_sync_recovery_waiting),
+    Restored(R.string.brink_sync_restored),
+    Current(R.string.brink_sync_saved),
+    NoBackup(R.string.brink_sync_no_backup),
+    Review(R.string.brink_sync_recovery_review),
+    PermissionNeeded(R.string.brink_sync_recovery_permission),
+    Failed(R.string.brink_sync_recovery_failed);
+
+    val pending: Boolean get() = this == Checking || this == Waiting
+    val canRetry: Boolean get() = this == PermissionNeeded || this == Failed
+}
+
 internal object BrinkGoogleSync {
     private const val PERIODIC = "brink-google-sync-periodic"
     private const val SOON = "brink-google-sync-soon"
     private val changed = MutableStateFlow(0L)
     private val mutable = MutableStateFlow(BrinkGoogleSyncPhase.Off)
     val status = mutable.asStateFlow()
+    private const val SIGN_IN_RECOVERY = "signInRecoveryAccount"
+    private val recovery = MutableStateFlow(BrinkSignInRecovery.Off)
+    val signInRecovery = recovery.asStateFlow()
 
     fun checkOwner(context: Context, email: String, userId: String? = null) {
         val local = BrinkStorage.googleSyncState(context)
-        check(local.email == null || local.email.equals(email, ignoreCase = true)) {
-            "This library belongs to ${local.email}. Sign in with that Google account to protect it."
-        }
-        check(userId == null || local.owner == null || local.owner == userId) {
-            "This Google identity does not own the local Brink library."
-        }
+        brinkCheck(local.email == null || local.email.equals(email, ignoreCase = true), R.string.brink_ui2_sync_library_owner, local.email.orEmpty())
+        brinkCheck(userId == null || local.owner == null || local.owner == userId, R.string.brink_ui2_sync_identity_not_owner)
     }
 
     private fun active(context: Context): Boolean {
@@ -122,12 +136,26 @@ internal object BrinkGoogleSync {
         BrinkDriveBackupTrigger.libraryChanged()
     }
 
-    fun checkOnSignIn(context: Context) {
-        // Signing in under Google library sync is a request to sync, so the first sync doesn't wait for Wi-Fi.
-        requested.set(true)
-        mutable.value = BrinkGoogleSyncPhase.Checking
-        schedule(context)
+    fun beginSignInRecovery() { recovery.value = BrinkSignInRecovery.Checking }
+
+    /** The caller holds the account lock. Persist the one check so a restart can resume it. */
+    suspend fun checkOnSignIn(context: Context, email: String) {
+        withContext(Dispatchers.IO) {
+            brinkCheck(BrinkGoogleAccounts.email(context).equals(email, ignoreCase = true), R.string.brink_ui2_sync_account_changed)
+            check(BrinkDriveBackup.prefs(context).edit().putString(SIGN_IN_RECOVERY, email).commit())
+        }
+        refresh()
     }
+
+    fun endSignInRecovery(phase: BrinkSignInRecovery) {
+        recovery.value = phase
+        refresh()
+    }
+
+    internal fun recoveryAccount(context: Context): String? = BrinkDriveBackup.prefs(context)
+        .getString(SIGN_IN_RECOVERY, null)?.takeIf { it.equals(BrinkGoogleAccounts.email(context), ignoreCase = true) }
+
+    internal fun recoveringOnSignIn(context: Context): Boolean = recovery.value.pending || recoveryAccount(context) != null
 
     fun schedule(context: Context) {
         val manager = WorkManager.getInstance(context)
@@ -156,6 +184,11 @@ internal object BrinkGoogleSync {
         combine(changed, ready) { _, canCheck -> canCheck }.collectLatest { canCheck ->
             if (!canCheck) return@collectLatest
             while (currentCoroutineContext().isActive) {
+                if (recoveringOnSignIn(context)) {
+                    attempt(context, model)
+                    delay(if (recovery.value.pending) 1_000 else 120_000)
+                    continue
+                }
                 val explicit = requested.get()
                 val metered = context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true
                 val wifiOnly = BrinkDriveBackup.prefs(context).getBoolean("wifiOnly", true)
@@ -171,6 +204,23 @@ internal object BrinkGoogleSync {
 
     /** Serializes account changes, sync, manual backups and transactional restores. */
     suspend fun attempt(context: Context, model: BrinkViewModel? = null): Boolean = BrinkDriveBackup.mutex.withLock {
+        val recoveryEmail = recoveryAccount(context)
+        if (recoveryEmail != null && model != null && model.canCheckCloud) {
+            if (!model.canApplyCloud) {
+                recovery.value = BrinkSignInRecovery.Waiting
+                return@withLock false
+            }
+            recovery.value = BrinkSignInRecovery.Checking
+            val result = try { restoreOnSignIn(context, model, recoveryEmail) }
+            catch (cancel: CancellationException) { throw cancel }
+            catch (_: Exception) { BrinkSignInRecovery.Failed }
+            withContext(Dispatchers.IO + NonCancellable) {
+                BrinkDriveBackup.prefs(context).edit().remove(SIGN_IN_RECOVERY).commit()
+            }
+            recovery.value = result
+            return@withLock false
+        }
+        if (recoveryEmail != null || recovery.value.pending) return@withLock false
         if (!active(context)) {
             mutable.value = if (BrinkGoogleSyncClient.available && BrinkGoogleAccounts.email(context) != null)
                 BrinkGoogleSyncPhase.Reconnect else BrinkGoogleSyncPhase.Off
@@ -210,9 +260,7 @@ internal object BrinkGoogleSync {
                 return@withLock false
             }
             val head = session?.let { BrinkGoogleSyncClient.head(it) }
-            check(session == null || head != null || local.baseline == null) {
-                "The previously synced library could not be found. Your local copy was kept."
-            }
+            brinkCheck(session == null || head != null || local.baseline == null, R.string.brink_ui2_sync_previous_missing_kept)
             if (head?.id == local.baseline && local.owner != null && local.synced == local.revision) {
                 mutable.value = BrinkGoogleSyncPhase.Saved
                 return@withLock false
@@ -230,7 +278,7 @@ internal object BrinkGoogleSync {
                 return@withLock false
             }
             val drive = BrinkDriveClient(token, BrinkDriveBackup.backupCohort(context))
-            check(drive.accountEmail().equals(account, ignoreCase = true)) { "Reconnect the selected Google account" }
+            brinkCheck(drive.accountEmail().equals(account, ignoreCase = true), R.string.brink_ui2_drive_reconnect_account)
             mutable.value = BrinkGoogleSyncPhase.Checking
             // With no account head yet, this phone's own newest Drive backup is an older copy of this same library:
             // merging with it would only bring back what was removed since and revert settings to that moment.
@@ -276,6 +324,54 @@ internal object BrinkGoogleSync {
         }
     }
 
+    private suspend fun restoreOnSignIn(context: Context, model: BrinkViewModel, account: String): BrinkSignInRecovery {
+        val authorization = Identity.getAuthorizationClient(context)
+            .authorize(BrinkDriveBackup.authorization(account)).await()
+        val token = authorization.accessToken
+        if (authorization.hasResolution() || token.isNullOrBlank()) return BrinkSignInRecovery.PermissionNeeded
+        val drive = BrinkDriveClient(token)
+        brinkCheck(drive.accountEmail().equals(account, ignoreCase = true), R.string.brink_ui2_drive_reconnect_account)
+        val session = if (BrinkGoogleSyncClient.available) withContext(Dispatchers.IO) {
+            BrinkGoogleSyncSessionStore.read(context)
+                ?.takeIf { it.email.equals(account, ignoreCase = true) && it.expiresAt > Instant.now() }
+        } else null
+        val local = withContext(Dispatchers.IO) {
+            checkOwner(context, account, session?.userId)
+            BrinkStorage.googleSyncState(context)
+        }
+        val head = session?.let { BrinkGoogleSyncClient.head(it) }
+        if (head != null && head.id == local.baseline) return BrinkSignInRecovery.Current
+        brinkCheck(session == null || head != null || local.baseline == null, R.string.brink_ui2_sync_previous_missing)
+        val latest = head ?: drive.latestRecovery() ?: return BrinkSignInRecovery.NoBackup
+        val clean = head != null && local.baseline != null && local.revision == local.synced
+        val automatically = clean || model.canAutomaticallyRecover(allowCompletedOnboarding = true)
+        val document = drive.downloadPrepared(context, latest)
+        var previewed = false
+        try {
+            BrinkCloudAudio.download(context, drive, document)
+            if (automatically) {
+                // The revision fence also protects edits made while Drive downloads the backup.
+                if (head != null) withContext(Dispatchers.IO) { saveBase(context, head, document) }
+                model.applyCloudVersion(document, local.revision, saveRecovery = !clean, refillFeeds = head == null) {
+                    checkOwner(context, account, session?.userId)
+                    BrinkStorage.saveGoogleSyncState(context, account, session?.userId, head?.id, -1,
+                        acknowledgeCurrent = head != null)
+                }
+                if (head != null) withContext(Dispatchers.IO) { keepBase(context, head.id) }
+                return BrinkSignInRecovery.Restored
+            }
+            brinkCheck(model.canApplyCloud, R.string.brink_ui2_sync_restore_in_progress)
+            model.previewBackup(document) {
+                brinkCheck(BrinkGoogleAccounts.email(context).equals(account, ignoreCase = true), R.string.brink_ui2_sync_account_changed)
+                checkOwner(context, account, session?.userId)
+            }
+            previewed = true
+            return BrinkSignInRecovery.Review
+        } finally {
+            if (!previewed) withContext(Dispatchers.IO + NonCancellable) { document.close() }
+        }
+    }
+
     private suspend fun restore(
         context: Context, model: BrinkViewModel, drive: BrinkDriveClient, session: BrinkGoogleSyncSession?,
         email: String, head: DriveBackup?, remote: DriveBackup, local: BrinkStorage.GoogleSyncState, includeAudio: Boolean,
@@ -295,7 +391,7 @@ internal object BrinkGoogleSync {
                 val prepared = merged ?: downloaded
                 BrinkCloudAudio.download(context, drive, prepared)
                 if (session != null && head != null) withContext(Dispatchers.IO) { saveBase(context, head, downloaded) }
-                model.applyCloudVersion(prepared, local.revision, saveRecovery = local.baseline == null) {
+                model.applyCloudVersion(prepared, local.revision, saveRecovery = local.baseline == null, refillFeeds = head == null) {
                     checkOwner(context, email, session?.userId)
                     BrinkStorage.saveGoogleSyncState(context, email, session?.userId, head?.id, -1,
                         acknowledgeCurrent = useRemote && head != null)
@@ -323,7 +419,7 @@ internal object BrinkGoogleSync {
                 val job = currentCoroutineContext()
                 val baseline = baselineId?.let { id ->
                     val file = baseFile(context, id).baseFile
-                    check(file.isFile) { "The local sync baseline is missing. Your library has been kept." }
+                    brinkCheck(file.isFile, R.string.brink_ui2_sync_local_baseline_missing)
                     file.inputStream().use { BrinkPreparedBackup.fromInput(context, it, cloudAudio = true) { job.ensureActive() } }
                 }
                 baseline.use { BrinkCloudLibraryMerge.prepare(context, it, local, remote, includeAudio, preserveLinked) { job.ensureActive() } }
@@ -394,7 +490,7 @@ internal object BrinkGoogleSync {
 
     private fun acknowledge(context: Context, session: BrinkGoogleSyncSession, id: String, revision: Long) {
         val file = baseFile(context, id)
-        check(file.baseFile.isFile) { "The synced library baseline is missing" }
+        brinkCheck(file.baseFile.isFile, R.string.brink_ui2_sync_baseline_missing)
         BrinkStorage.saveGoogleSyncState(context, session.email, session.userId, id, revision)
         pendingFile(context).delete()
         keepBase(context, id)
@@ -408,7 +504,7 @@ internal object BrinkGoogleSync {
     private fun baseFile(context: Context, driveId: String): AtomicFile {
         require(driveId.matches(Regex("[A-Za-z0-9_-]{1,256}")))
         val directory = File(context.noBackupFilesDir, "google-sync-baselines")
-        check(directory.isDirectory || directory.mkdirs()) { "There is no storage for a sync recovery point" }
+        brinkCheck(directory.isDirectory || directory.mkdirs(), R.string.brink_ui2_sync_no_storage)
         return AtomicFile(File(directory, driveId))
     }
 

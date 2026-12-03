@@ -16,9 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -105,21 +102,21 @@ private fun BrinkBookmarkNoteContent(
             navigationIcon = {
                 FilledTonalIconButton(onClick = { leave(dismiss) }, shapes = IconButtonDefaults.shapes(),
                     modifier = Modifier.padding(start = 12.dp).size(48.dp)) {
-                    Icon(Icons.Default.Close, stringResource(R.string.brink_bookmark_note_close))
+                    Icon(BrinkSymbols.Close, stringResource(R.string.brink_bookmark_note_close))
                 }
             },
             actions = {
                 Box {
                     IconButton(onClick = { menu = true }, shapes = IconButtonDefaults.shapes(), enabled = writable) {
-                        Icon(Icons.Default.MoreVert, stringResource(R.string.brink_bookmark_options))
+                        Icon(BrinkSymbols.MoreVert, stringResource(R.string.brink_bookmark_options))
                     }
                     DropdownMenu(menu, { menu = false }) {
                         if (onShare != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_share_29887a)) },
-                            leadingIcon = { Icon(Icons.Default.Share, null) }, onClick = { menu = false; onShare() })
+                            leadingIcon = { Icon(BrinkSymbols.Share, null) }, onClick = { menu = false; onShare() })
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_bookmark_move_to_folder)) },
-                            leadingIcon = { Icon(Icons.Default.Folder, null) }, onClick = { menu = false; onMove() })
+                            leadingIcon = { Icon(BrinkSymbols.Folder, null) }, onClick = { menu = false; onMove() })
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) },
-                            leadingIcon = { Icon(Icons.Default.DeleteOutline, null) }, onClick = { menu = false; onDelete() })
+                            leadingIcon = { Icon(BrinkSymbols.DeleteOutline, null) }, onClick = { menu = false; onDelete() })
                     }
                 }
                 Button(onClick = { if (changed) save(); dismiss() }, shapes = ButtonDefaults.shapes(),
@@ -152,12 +149,12 @@ private fun BrinkBookmarkNoteContent(
             onDismissRequest = { leaving = null },
             title = { Text(stringResource(R.string.brink_bookmark_note_unsaved)) },
             confirmButton = {
-                TextButton(onClick = { leaving = null; save(); then() }) { Text(stringResource(R.string.brink_ui_save_1509f5)) }
+                TextButton(onClick = { leaving = null; save(); then() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_save_1509f5)) }
             },
             dismissButton = {
                 Row {
-                    TextButton(onClick = { leaving = null }) { Text(stringResource(R.string.brink_bookmark_note_keep_editing)) }
-                    TextButton(onClick = { leaving = null; then() }) { Text(stringResource(R.string.brink_bookmark_note_discard)) }
+                    TextButton(onClick = { leaving = null }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_bookmark_note_keep_editing)) }
+                    TextButton(onClick = { leaving = null; then() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_bookmark_note_discard)) }
                 }
             },
         )
@@ -225,13 +222,13 @@ private fun BrinkBookmarkSource(excerpt: String, open: Boolean, writable: Boolea
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onToggle),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                BrinkShapedIcon(Icons.Default.FormatQuote, MaterialShapes.Cookie9Sided, badge, ink, size = 36.dp)
+                BrinkShapedIcon(BrinkSymbols.FormatQuote, MaterialShapes.Cookie9Sided, badge, ink, size = 36.dp)
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.brink_ui_transcript_excerpt_2eeff6), style = MaterialTheme.typography.titleSmallEmphasized)
                     if (!open && excerpt.isNotBlank()) Text(excerpt, style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Icon(Icons.Default.ExpandMore, null, Modifier.rotate(turn))
+                Icon(BrinkSymbols.ExpandMore, null, Modifier.rotate(turn))
             }
             AnimatedVisibility(open,
                 enter = expandVertically(motion.fastSpatialSpec(), expandFrom = Alignment.Top) + fadeIn(motion.fastEffectsSpec()),
@@ -260,7 +257,7 @@ private fun BrinkBookmarkNotePlayback(episode: Episode?, available: Boolean, onP
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight(),
                 shapes = ButtonDefaults.shapes(ButtonGroupDefaults.connectedLeadingButtonShape,
                     ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
-                Icon(Icons.Default.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
+                Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.brink_bookmark_note_play_clip), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -269,7 +266,7 @@ private fun BrinkBookmarkNotePlayback(episode: Episode?, available: Boolean, onP
                 colors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = BrinkArtworkTones.ink(fill)),
                 shapes = ButtonDefaults.shapes(ButtonGroupDefaults.connectedTrailingButtonShape,
                     ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
-                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(ButtonDefaults.IconSize))
+                Icon(BrinkSymbols.OpenInNew, null, Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.brink_bookmark_note_play_in_episode), maxLines = 1, overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center)

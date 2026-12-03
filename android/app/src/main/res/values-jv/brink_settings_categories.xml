@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Kacepetan, swara &amp; lompat</string>
+    <string name="brink_settings_category_general_summary">Kacepetan ngrungokake standar, efek audio, lan tombol lompat</string>
+    <string name="brink_settings_category_playback">Playback &amp; Wektu Turu</string>
+    <string name="brink_settings_category_playback_summary">Puter otomatis, nerusake, timer, lan tampilan pamuter</string>
+    <string name="brink_settings_category_up_next_summary">Aksi ketok, acak, lan aksi geser antrean</string>
+    <string name="brink_settings_category_home_sections_summary">Tuduhake utawa ndhelikake rak Terusake Ngrungokake</string>
+    <string name="brink_settings_category_notifications_summary">Kontrol media, layar kunci, lan episode anyar</string>
+    <string name="brink_settings_category_appearance">Tampilan &amp; Rasa</string>
+    <string name="brink_settings_category_appearance_summary">Tema, sampul, widget, lan dalan cekak</string>
+    <string name="brink_settings_category_inbox">Dhaptar Episode</string>
+    <string name="brink_settings_category_inbox_summary">Tombol episode, jendhela rilis, pengelompokan, lan filter</string>
+    <string name="brink_settings_category_storage">Panyimpenan &amp; Data</string>
+    <string name="brink_settings_category_storage_summary">Panggunaan, resik-resik, lokasi, lan data seluler</string>
+    <string name="brink_settings_category_auto_archive">Arsip Otomatis</string>
+    <string name="brink_settings_category_auto_archive_summary">Arsipake episode sing wis diputer lan ora aktif</string>
+    <string name="brink_settings_category_auto_download_summary">Sabanjure, episode anyar, playlist, lan watesan</string>
+    <string name="brink_settings_category_auto_add">Tambah Otomatis menyang Sabanjure</string>
+    <string name="brink_settings_category_auto_add_summary">Tambahake rilis anyar saka podcast pilihan</string>
+    <string name="brink_settings_category_headphones_summary">Tombol sadurunge lan sabanjure, swara tetenger</string>
+    <string name="brink_settings_category_import_export">Impor &amp; Ekspor</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aplikasi liyane, lan serep</string>
+    <string name="brink_settings_category_privacy_summary">Apa sing disimpen Brink lan ing ngendi</string>
+    <string name="brink_settings_category_advanced_summary">Akurasi seek lan cache</string>
+    <string name="brink_settings_category_help">Bantuan &amp; saran</string>
+    <string name="brink_settings_category_help_summary">Masalah playback lan diagnostik</string>
+    <string name="brink_settings_category_about_summary">Menehi rating Brink, lisensi, lan versi</string>
+    <string name="brink_settings_group_general">Umum</string>
+    <string name="brink_settings_group_queue">Antrean Panjenengan</string>
+    <string name="brink_settings_group_storage">Undhuhan &amp; Panyimpenan</string>
+    <string name="brink_settings_group_privacy">Privasi &amp; Majeng</string>
+    <string name="brink_settings_group_help">Bantuan &amp; Dhukungan</string>
+</resources>

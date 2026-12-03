@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">چټکتیا، غږ او پرېښودل</string>
+    <string name="brink_settings_category_general_summary">د اوریدلو اصلي چټکتیا، غږیز اغیزې او د پرېښودلو تڼۍ</string>
+    <string name="brink_settings_category_playback">غږول او د خوب وخت</string>
+    <string name="brink_settings_category_playback_summary">اتومات غږول، بیا پیلول، ټایمرونه او د پلیر ښودنه</string>
+    <string name="brink_settings_category_up_next_summary">د ټیپ عمل، ګډوډول او د کتار د سوایپ عملونه</string>
+    <string name="brink_settings_category_home_sections_summary">د اوریدلو دوام ټولګه ښودل یا پټول</string>
+    <string name="brink_settings_category_notifications_summary">د میډیا کنټرولونه، د لاک سکرین او نوي قسمتونه</string>
+    <string name="brink_settings_category_appearance">بڼه او احساس</string>
+    <string name="brink_settings_category_appearance_summary">تیم، پوښ انځورونه، ویجټونه او شارټکټونه</string>
+    <string name="brink_settings_category_inbox">د قسمتونو لیستونه</string>
+    <string name="brink_settings_category_inbox_summary">د قسمت تڼۍ، د خپریدو موده، ګروپ کول او فلټرونه</string>
+    <string name="brink_settings_category_storage">ذخیره او ډاټا</string>
+    <string name="brink_settings_category_storage_summary">کارول، پاکول، موقعیت او موبایل ډاټا</string>
+    <string name="brink_settings_category_auto_archive">اتومات آرشیف</string>
+    <string name="brink_settings_category_auto_archive_summary">اوریدل شوي او غیرفعال قسمتونه آرشیف کړئ</string>
+    <string name="brink_settings_category_auto_download_summary">راتلونکی، نوي قسمتونه، پلی لیستونه او محدودیتونه</string>
+    <string name="brink_settings_category_auto_add">اتومات راتلونکي ته زیاتول</string>
+    <string name="brink_settings_category_auto_add_summary">د ټاکل شویو پوډکاسټونو نوي خپرونې زیات کړئ</string>
+    <string name="brink_settings_category_headphones_summary">مخکینۍ او راتلونکې تڼۍ، د نښې غږ</string>
+    <string name="brink_settings_category_import_export">واردول او صادرول</string>
+    <string name="brink_settings_category_import_export_summary">OPML، نورې اپلیکیشنونه او بیک اپونه</string>
+    <string name="brink_settings_category_privacy_summary">Brink څه او چېرته ساتي</string>
+    <string name="brink_settings_category_advanced_summary">د لټون دقت او کیش</string>
+    <string name="brink_settings_category_help">مرسته او غبرګون</string>
+    <string name="brink_settings_category_help_summary">د غږولو ستونزې او تشخیص</string>
+    <string name="brink_settings_category_about_summary">Brink ته درجه ورکړئ، جوازونه او نسخه</string>
+    <string name="brink_settings_group_general">عمومي</string>
+    <string name="brink_settings_group_queue">ستاسو کتار</string>
+    <string name="brink_settings_group_storage">ډاونلوډونه او ذخیره</string>
+    <string name="brink_settings_group_privacy">محرمیت او پرمختللي</string>
+    <string name="brink_settings_group_help">مرسته او ملاتړ</string>
+</resources>

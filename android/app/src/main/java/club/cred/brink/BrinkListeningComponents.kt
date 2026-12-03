@@ -8,7 +8,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.currentCompositeKeyHashCode
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -19,9 +21,34 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 
+/**
+ * Entrances already shown during one visit to a page. Lazy rows leave composition when they scroll away, so without
+ * this every row replayed its entrance (and the hero rebuilt its morph) each time it scrolled back into view.
+ */
+internal class BrinkListeningEntrances {
+    private val shown = HashMap<Any, Any?>()
+
+    /** True the first time this call site shows [key]; new data at the same site plays again. */
+    fun first(site: Any, key: Any?): Boolean {
+        if (site in shown && shown[site] == key) return false
+        shown[site] = key
+        return true
+    }
+}
+
+/** Provided by a page for one visit; without it every entrance plays whenever its row is composed. */
+internal val LocalBrinkListeningEntrances = staticCompositionLocalOf<BrinkListeningEntrances?> { null }
+
+@Composable
+private fun rememberBrinkFirstEntrance(key: Any?): Boolean {
+    val entrances = LocalBrinkListeningEntrances.current
+    val site = currentCompositeKeyHashCode
+    return remember(key) { entrances?.first(site, key) ?: true }
+}
+
 @Composable
 internal fun rememberBrinkListeningEntrance(key: Any? = Unit): Animatable<Float, *> {
-    val animate = rememberBrinkDeviceProfile().decorativeEffects
+    val animate = rememberBrinkDeviceProfile().decorativeEffects && rememberBrinkFirstEntrance(key)
     val progress = remember(key, animate) { Animatable(if (animate) 0f else 1f) }
     val spec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
     LaunchedEffect(progress) { if (animate) progress.animateTo(1f, spec) }
@@ -45,15 +72,20 @@ internal fun BrinkListeningHero(
     valueOrder: Long? = null,
     recap: Boolean = false,
 ) {
-    val (panel, ink) = brinkPastelPair(accent)
+    val (panel, ink) = brinkPastelPanel(accent)
     val (badge, badgeInk) = brinkPastelPair(accent + 1)
+    // The badge morph plays once per visit; scrolling back to the top shows the settled shape.
+    val morph = rememberBrinkFirstEntrance(shape)
     Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = panel, contentColor = ink) {
         BoxWithConstraints(Modifier.padding(BrinkSpacing.large)) {
             val compact = maxWidth < 252.dp || LocalDensity.current.fontScale >= 1.35f
             val illustration: @Composable () -> Unit = {
-                BrinkMorphingBadge(MaterialShapes.Square, shape, badge, size = if (compact) 56.dp else 92.dp) {
+                val badgeSize = if (compact) 56.dp else 92.dp
+                val glyph: @Composable () -> Unit = {
                     Icon(icon, contentDescription = null, Modifier.size(if (compact) 26.dp else 42.dp), tint = badgeInk)
                 }
+                if (morph) BrinkMorphingBadge(MaterialShapes.Square, shape, badge, size = badgeSize, content = glyph)
+                else BrinkShapedBadge(shape, badge, size = badgeSize, content = glyph)
             }
             val metric: @Composable (Modifier) -> Unit = { metricModifier ->
                 Column(metricModifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {

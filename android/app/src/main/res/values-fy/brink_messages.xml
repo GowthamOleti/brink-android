@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Dyn launcher hat miskien efkes nedich om it nije ikoan te toanen</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">De bestânskiezer koe net iepene wurde. Probearje it eksportearjen opnij.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Meitsje in podcast wer sichtber foardat jo in oare ferstopje.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Markearre as spile</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">De ofspyllist is feroare. Probearje it opnij.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">De nijste ôflevering koe net laden wurde.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Dit ofspyljfersyk koe net foltôge wurde. Probearje Sykje of kies in ôflevering.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Ofspylje koe gjin ferbining meitsje. Iepenje Brink opnij om it nochris te probearjen.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Dyn wiziging koe net bewarre wurde. Probearje it opnij.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">De harkfoarútgong koe net bewarre wurde. Probearje it opnij.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Dyn bewarre harkfoarútgong koe net lêzen wurde. Dy is bewarre bleaun foar herstel.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Der koenen gjin ôfleveringen argivearre wurde.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">De argivearaksje foar Postfak koe net foltôge wurde.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Wizigingen yn Postfak binne bewarre. De list wurdt sa fernijd.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Dizze argivearaksje koe net foltôge wurde. Foltôge wizigingen binne bewarre bleaun.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Downloadbehear koe net foltôge wurde. Foltôge wizigingen binne bewarre bleaun.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">It ferpleatsen fan downloads koe net foltôge wurde. Downloads dy\'t al ferpleatst wiene, binne bewarre bleaun.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Gjin app kin dit diele.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Dyn klip wurdt makke…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Dyn fideoklip wurdt makke…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Harkstatistiken weromset</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Dizze ôflevering koe net opnij starte. Probearje it opnij.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Ofspylje koe net op dy posysje starte. Tik opnij op Ofspylje.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">De wachtrige is feroare. Tik opnij op Ofspylje.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Ofspylje koe net starte by it behâld fan de wachtrige. Probearje it opnij.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Kies in ôflevering om te begjinnen mei harkjen.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Dy wiziging yn de bibleteek koe net bewarre wurde.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Artwork wurdt fernijd as it ferskynt</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Artwork koe net fernijd wurde. Probearje it opnij.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">It ofspyljen is feroare. Probearje it opnij.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">De wachtrige is leegmakke. Werstel him út de wachtrigeskiednis.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Ofspylje koe net beëinige wurde. Probearje it opnij.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Dit reklamehoofdstik koe net feilich oerslein wurde.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">It ofspyljen is feroare. Iepenje de ôfleveringsaksjes opnij.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">De ôfleveringsaksjes koenen net foltôge wurde. Probearje it opnij.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">De wachtrige is feroare, mar de ûngedaanmakkingsskiednis koe net bewarre wurde.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">De wachtrige koe net sortearre wurde. Probearje it opnij.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Dizze wachtrigeskiednis heart by in âldere bibleteek.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">De wachtrigeskiednis koe net weromsetten wurde. Probearje it opnij.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Fuortsmiten út de wachtrige</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">It ofspyljen is feroare foar de wachtrigewiziging. Probearje it opnij.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">De passaazje koe net as blêdwizer bewarre wurde.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">De blêdwizermap koe net fuortsmiten wurde. Probearje it opnij.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Harkskiednis wiske</string>
+    <string name="brink_msg_download_added_cb2f53">Download tafoege</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Dizze download is yn gebrûk of yn de wachtrige. Smyt him út de wachtrige of beëinigje earst it ofspyljen.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Hâld teminsten ien haadstik selektearre.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">De haadstikkeuze koe net bewarre wurde.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Kies in jildige namme en podcasts foar dizze kolleksje.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Bewurkje de tûke ofspyllisten dy\'t dizze map brûke foardat jo him fuortsmite.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">De selektearre ôfleveringen koenen net laden wurde.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Kies ôfleveringen dy\'t yn dizze bibleteek beskikber binne.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">De bulkaksje koe net foltôge wurde. Jo foltôge wizigingen binne bewarre bleaun.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">De wachtrige is leech.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">De folchoarder fan de ofspyllist koe net bewarre wurde. Probearje it opnij.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Bibleteekreservekopy eksportearre. Ymportearre audiobestannen bliuwe op dit apparaat.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Dyn bibleteek is hersteld út dyn Android-reservekopy.</string>
+    <string name="brink_msg_file_renamed_1610cf">Bestân omneamd</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Artwork bywurke</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Audio ymportearre</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Neat te wizigjen</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Net ien fan dizze is argivearre</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Net ien fan dizze stie yn de wachtrige</string>
+    <string name="brink_msg_these_were_already_played_de8420">Dizze wiene al spile</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Net ien fan dizze is as spile markearre</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Dizze binne al leuk fûn</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Net ien fan dizze is leuk fûn</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Dizze binne al downloade</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Net ien fan dizze hie in download om te ferwiderjen</string>
+    <string name="brink_msg_episode_archived_e0ad04">Ôflevering argivearre</string>
+    <string name="brink_msg_episode_unarchived_62130a">Ôflevering út argyf helle</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Gjin ôfleveringen om te argivearjen</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Gjin argivearre ôfleveringen yn dizze podcast</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">beskerme of net beskikbere downloads bewarre</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Alle downloads binne der al</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Nije downloads wurde op de SD-kaart bewarre</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Nije downloads wurde yn de telefoanopslach bewarre</string>
+    <string name="brink_msg_playing_on_a1b4b9">Spilet op %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Koe net op %1$s ofspylje</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">De lûdsprekker reagearre net</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">De podcastlist koe net makke wurde.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">De kaart koe net makke wurde.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">De QR-koade koe net makke wurde.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">It klip koe net makke wurde.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">It fideoklip koe net makke wurde.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Dyn weromblik koe net makke wurde.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostyk koe net makke wurde.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Streamingcache leegmakke</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Guon yn de cache opslein audio is yn gebrûk en bewarre bleaun</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Download tafoege, nei need mei mobile gegevens</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Koe dizze download no net starte. Kontrolearje Wi-Fi en de Gegevensbesparring-ynstellings fan Android.</string>
+    <string name="brink_msg_playing_next_b23445">Spilet folgjende</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Ferpleatst nei it ein fan de wachtrige</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Tafoege oan de wachtrige</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">De wachtrige hat al dizze folchoarder</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Wachtrige sortearre. Bewarje wurdt opnij besocht.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Wachtrige sortearre. De ûngedaanmakkingsskiednis koe net bewarre wurde.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Wachtrige sortearre · Ungedien meitsje yn wachtrigeskiednis</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">De wachtrige is feroare. Iepenje de wachtrigeskiednis opnij en probearje it nochris.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Wachtrige hersteld</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Gjin ôfleveringen om ta te foegjen</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">De ûngedaanmakkingsskiednis koe net bewarre wurde</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Passaazje as blêdwizer bewarre</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Dit momint hat al in blêdwizer</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Elke ôflevering is al spile</string>
+    <string name="brink_msg_download_removed_9f4bbd">Download ferwidere</string>
+    <string name="brink_msg_download_cancelled_ba5475">Download annulearre</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Der gie wat mis. Probearje it opnij.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Gjin nije ôfleveringen</string>
+    <string name="brink_msg_following_772802">Folget no %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Al yn %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">de ofspyllist</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Willekeurige folchoarder oan. In willekeurige ôflevering út de wachtrige wurdt folgjende spile.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Willekeurige folchoarder út</string>
+    <string name="brink_msg_added_to_b5883c">Tafoege oan %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google-bibleteek hersteld</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone-bibleteek ymportearre: %1$s, %2$s en %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Foarige bibleteek weromhelle</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Reservekopy hersteld. Dyn foarige bibleteek kin weromhelle wurde fia Bibleteekreservekopy.</string>
+    <string name="brink_msg_file_deleted_80bb63">Bestân fuortsmiten</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Folgje podcasts om dyn feed op te bouwen</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Dyn podcasts binne bywurke</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Net beskikbere podcasts opnij besykje</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Abonneminten koenen net eksportearre wurde. Probearje it bestân opnij op te slaan.</string>
+    <string name="brink_msg_unfollowed_ca1081">Folget %1$s net mear</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">in eardere Brink-ferzje</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Foarige bibleteek weromhelje?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Dizze bibleteek ferfange?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Dit bringt de bibleteek werom fan foar dyn lêste herstel. Dyn hjoeddeistige bibleteek wurdt bewarre as weromhelkopy.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">De reservekopy fan %1$s befettet %2$s, %3$s en %4$s, mei dyn harkfoarútgong. Ôfleveringslisten wurde opnij laden út de feed fan elke podcast. Dy ferfangt dyn bibleteek, profyl en foarkarren. Dyn hjoeddeistige bibleteek wurdt bewarre as weromhelkopy. Audiobestannen bliuwe op dizze telefoan.</string>
+    <string name="brink_msg_recover_4addbf">Weromhelje</string>
+    <string name="brink_msg_replace_library_d569e7">Bibleteek ferfange</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d ôflevering argivearre</item>
+        <item quantity="other">%1$d ôfleveringen argivearre</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d ôflevering út argyf helle</item>
+        <item quantity="other">%1$d ôfleveringen út argyf helle</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d ôflevering spilet folgjende</item>
+        <item quantity="other">%1$d ôfleveringen spylje folgjende</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d ôflevering tafoege oan de wachtrige</item>
+        <item quantity="other">%1$d ôfleveringen tafoege oan de wachtrige</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d ôflevering ferwidere út de wachtrige</item>
+        <item quantity="other">%1$d ôfleveringen ferwidere út de wachtrige</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d ôflevering as spile markearre</item>
+        <item quantity="other">%1$d ôfleveringen as spile markearre</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d ôflevering as net spile markearre</item>
+        <item quantity="other">%1$d ôfleveringen as net spile markearre</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d ôflevering leuk fûn</item>
+        <item quantity="other">%1$d ôfleveringen leuk fûn</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d ôflevering net mear leuk fûn</item>
+        <item quantity="other">%1$d ôfleveringen net mear leuk fûn</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d download tafoege</item>
+        <item quantity="other">%1$d downloads tafoege</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d download ferwidere</item>
+        <item quantity="other">%1$d downloads ferwidere</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d bewarre foar ofspyljen</item>
+        <item quantity="other">%1$d bewarre foar ofspyljen</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d download bywurke</item>
+        <item quantity="other">%1$d downloads bywurke</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d download ferpleatst</item>
+        <item quantity="other">%1$d downloads ferpleatst</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d bleau op de oarspronklike lokaasje</item>
+        <item quantity="other">%1$d bleauwen op de oarspronklike lokaasje</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d tafoege oan de wachtrige</item>
+        <item quantity="other">%1$d tafoege oan de wachtrige</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d net beskikbere ôflevering oerslein</item>
+        <item quantity="other">%1$d net beskikbere ôfleveringen oerslein</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d nije ôflevering</item>
+        <item quantity="other">%1$d nije ôfleveringen</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d oerslein of net beskikber</item>
+        <item quantity="other">%1$d oerslein of net beskikber</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d ôflevering tafoege oan %2$s</item>
+        <item quantity="other">%1$d ôfleveringen tafoege oan %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d ôflevering bewarre yn “%2$s”</item>
+        <item quantity="other">%1$d ôfleveringen bewarre yn “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podcast</item>
+        <item quantity="other">%1$d podcasts</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d ofspyllist</item>
+        <item quantity="other">%1$d ofspyllisten</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d blêdwizer</item>
+        <item quantity="other">%1$d blêdwizers</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d podcast folge</item>
+        <item quantity="other">%1$d podcasts folge</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d al folge</item>
+        <item quantity="other">%1$d al folge</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d net beskikber</item>
+        <item quantity="other">%1$d net beskikber</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d bestân fuortsmiten</item>
+        <item quantity="other">%1$d bestannen fuortsmiten</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d fan %2$d podcast bywurke</item>
+        <item quantity="other">%1$d fan %2$d podcasts bywurke</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d wurdt al fernijd</item>
+        <item quantity="other">%1$d wurde al fernijd</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d hat gjin útjouwerfeed</item>
+        <item quantity="other">%1$d hawwe gjin útjouwerfeed</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d podcastabonnemint eksportearre.</item>
+        <item quantity="other">%1$d podcastabonneminten eksportearre.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d folge podcast</item>
+        <item quantity="other">%1$d folge podcasts</item>
+    </plurals>
+</resources>

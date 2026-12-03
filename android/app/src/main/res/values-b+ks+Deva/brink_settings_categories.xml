@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">रफ़्तार, आवाज़ ते स्किप</string>
+    <string name="brink_settings_category_general_summary">ज़ुन सुनुन हुंद डिफ़ॉल्ट रफ़्तार, ऑडियो इफ़ेक्ट ते स्किप बटन</string>
+    <string name="brink_settings_category_playback">प्लेबैक ते बेडटाइम</string>
+    <string name="brink_settings_category_playback_summary">ऑटोप्ले, दुबारा शुरू करुन, टाइमर ते प्लेयर डिस्प्ले</string>
+    <string name="brink_settings_category_up_next_summary">टैप कारवाई, शफ़ल ते क्यू स्वाइप कारवाईयन</string>
+    <string name="brink_settings_category_home_sections_summary">सुनुन जारी रछिव शेल्फ़ ज़ाहिर करिव या छुपाविव</string>
+    <string name="brink_settings_category_notifications_summary">मीडिया कंट्रोल, लॉक स्क्रीन ते नव एपिसोड</string>
+    <string name="brink_settings_category_appearance">रूप ते एहसास</string>
+    <string name="brink_settings_category_appearance_summary">थीम, आर्टवर्क, विजेट ते शॉर्टकट</string>
+    <string name="brink_settings_category_inbox">एपिसोड फ़हरिस्त</string>
+    <string name="brink_settings_category_inbox_summary">एपिसोड बटन, रिलीज़ मुद्दत, ग्रुप ते फ़िल्टर</string>
+    <string name="brink_settings_category_storage">स्टोरेज ते डेटा</string>
+    <string name="brink_settings_category_storage_summary">इस्तेमाल, सफ़ाई, जायि ते मोबाइल डेटा</string>
+    <string name="brink_settings_category_auto_archive">ऑटो आर्काइव</string>
+    <string name="brink_settings_category_auto_archive_summary">सुनमुत ते ग़ैर-फ़आल एपिसोड आर्काइव करिव</string>
+    <string name="brink_settings_category_auto_download_summary">अप नेक्स्ट, नव एपिसोड, प्लेलिस्ट ते हद</string>
+    <string name="brink_settings_category_auto_add">अप नेक्स्ट मंज़ ख़ुद ब ख़ुद ज़ोड़िव</string>
+    <string name="brink_settings_category_auto_add_summary">छुनमुत पॉडकास्टन हुंद नव रिलीज़ ज़ोड़िव</string>
+    <string name="brink_settings_category_headphones_summary">पयिमुत ते अगलुव बटन, बुकमार्क हुंद आवाज़</string>
+    <string name="brink_settings_category_import_export">इम्पोर्ट ते एक्सपोर्ट</string>
+    <string name="brink_settings_category_import_export_summary">OPML, दुयिम ऐप ते बैकअप</string>
+    <string name="brink_settings_category_privacy_summary">Brink कुस रछ़ ते कुतु</string>
+    <string name="brink_settings_category_advanced_summary">सीक दुरुस्ती ते कैशिंग</string>
+    <string name="brink_settings_category_help">मदद ते फ़ीडबैक</string>
+    <string name="brink_settings_category_help_summary">प्लेबैक मसला ते डायग्नोस्टिक्स</string>
+    <string name="brink_settings_category_about_summary">Brink गव रेटिंग दिव, लाइसेंस ते वर्ज़न</string>
+    <string name="brink_settings_group_general">आम</string>
+    <string name="brink_settings_group_queue">तुहुन्द क्यू</string>
+    <string name="brink_settings_group_storage">डाउनलोड ते स्टोरेज</string>
+    <string name="brink_settings_group_privacy">राज़दारी ते उन्नत</string>
+    <string name="brink_settings_group_help">मदद ते हिमायत</string>
+</resources>

@@ -56,7 +56,7 @@
     <string name="brink_apple_access_reason">Brink\'i iPhone\'da kullandınız mı? Brink+\'ı korumak ve kitaplığınızı getirmek için Apple ile giriş yapın.</string>
     <string name="brink_apple_access_unavailable">Brink satın alma işleminizi kontrol edemedi. Çevrimiçi olduğunuzda tekrar deneyin.</string>
     <string name="brink_apple_check_sign_in">Apple oturum açma işlemini kontrol edin</string>
-    <string name="brink_apple_check_transfer_and_access">Kitaplığı kontrol edin ve Brink+</string>
+    <string name="brink_apple_check_transfer_and_access">Kitaplığı ve Brink+\'ı kontrol edin</string>
     <string name="brink_apple_checking_sign_in">Apple oturum açma işlemi kontrol ediliyor…</string>
     <string name="brink_apple_sign_in">Apple ile oturum aç</string>
     <string name="brink_apple_sign_in_expired">Brink oturum açma işleminizin süresi doldu. Apple ile tekrar oturum açın.</string>
@@ -72,25 +72,25 @@
     <string name="brink_backup_google_drive">Google Drive</string>
     <string name="brink_backup_include_audio">İçe aktarılan sesi yedekle</string>
     <string name="brink_backup_include_audio_detail">İçe aktardığınız dosyaları özel Google Drive depolama alanınıza yükleyin. Bunu kapatırsanız mevcut yedekleme sürümleri kopyalarını korur.</string>
-    <string name="brink_backup_restore_section">Eski haline getirmek</string>
+    <string name="brink_backup_restore_section">Geri yükle</string>
     <string name="brink_backup_save_section">Yedekle</string>
     <string name="brink_bedtime_auto_restart">Devam ettiğimde yeniden başlat</string>
     <string name="brink_bedtime_auto_restart_help">Uyku Vakti sona erdikten sonra bir dakika içinde oynatmaya devam ettiğinizde yeniden başlatın.</string>
     <string name="brink_bedtime_change_timer">Zamanlayıcıyı değiştir</string>
     <string name="brink_bedtime_chapter">Kısımlar</string>
-    <string name="brink_bedtime_chapter_count">bölüm sayısı</string>
+    <string name="brink_bedtime_chapter_count">kısım sayısı</string>
     <string name="brink_bedtime_custom_duration">Özel zaman</string>
     <string name="brink_bedtime_decrease">Azalt %1$s</string>
     <string name="brink_bedtime_duration_range">1 ila 240 dakika</string>
-    <string name="brink_bedtime_enter_chapters">Bölüm sayısı (1–240)</string>
+    <string name="brink_bedtime_enter_chapters">Kısım sayısı (1–240)</string>
     <string name="brink_bedtime_enter_episodes">Bölüm sayısı (1–240)</string>
     <string name="brink_bedtime_enter_minutes">Dakika (1–240)</string>
     <string name="brink_bedtime_episode">Bölümler</string>
     <string name="brink_bedtime_episode_count">bölüm sayısı</string>
     <string name="brink_bedtime_extend">+%1$d dk</string>
-    <string name="brink_bedtime_increase">Artış %1$s</string>
+    <string name="brink_bedtime_increase">Artır %1$s</string>
     <string name="brink_bedtime_minutes">Dakika</string>
-    <string name="brink_bedtime_no_chapters">Bu bölümün bölümleri olduğunda bölüm zamanlayıcıları kullanılabilir.</string>
+    <string name="brink_bedtime_no_chapters">Bu bölümde kısımlar olduğunda kısım zamanlayıcıları kullanılabilir.</string>
     <string name="brink_bedtime_no_episode">Uyku Zamanı\'nı başlatmak için bir bölüm seçin.</string>
     <string name="brink_bedtime_options">Zamanlayıcı seçenekleri</string>
     <string name="brink_bedtime_pause_after">Oynatmayı şu süreden sonra duraklat:</string>
@@ -102,7 +102,7 @@
     <string name="brink_bedtime_shake_unavailable">Bu cihazda sallayarak yeniden başlatma özelliği kullanılamıyor.</string>
     <string name="brink_bedtime_start">Zamanlayıcıyı başlat</string>
     <string name="brink_bedtime_timer_running">Zamanlayıcı çalışıyor</string>
-    <string name="brink_bedtime_turn_off">Kapamak</string>
+    <string name="brink_bedtime_turn_off">Kapat</string>
     <string name="brink_bedtime_update">Zamanlayıcıyı güncelle</string>
     <string name="brink_bottom_player">Alt gezinme çubuğu</string>
     <string name="brink_car_download_episode">Bölümü indir</string>
@@ -111,11 +111,11 @@
     <string name="brink_card_cover">Kapak</string>
     <string name="brink_card_editorial">Editoryal</string>
     <string name="brink_card_format">Biçim</string>
-    <string name="brink_card_minimal">Asgari</string>
+    <string name="brink_card_minimal">Sade</string>
     <string name="brink_card_preparing">Önizleme hazırlanıyor…</string>
     <string name="brink_card_preview">Paylaşım kartı önizlemesi</string>
     <string name="brink_card_retry_preview">Önizlemeyi yeniden dene</string>
-    <string name="brink_card_split">Bölmek</string>
+    <string name="brink_card_split">Bölünmüş</string>
     <string name="brink_card_style">Stil</string>
     <string name="brink_continue_empty">Yarım kalan bir şey yok</string>
     <string name="brink_continue_empty_support">Başladığınız bölümler, başka bir şeye geçtiğinizde burada görünecektir.</string>
@@ -131,7 +131,7 @@
     <string name="brink_design_search_options">Arama seçenekleri</string>
     <string name="brink_design_search_placeholder">Podcast\'leri veya bölümleri arayın</string>
     <string name="brink_design_search_shows">Programlar</string>
-    <string name="brink_design_waiting">Beklemek</string>
+    <string name="brink_design_waiting">Bekliyor</string>
     <string name="brink_design_welcome">Brink\'e hoş geldin</string>
     <string name="brink_design_welcome_detail">Seveceğiniz podcast\'leri keşfedin, en sevdiğiniz programları takip edin ve her dinlemeyi kendinize ait hale getirin.</string>
     <string name="brink_empty_archived">Arşivlenmiş bölüm yok</string>
@@ -162,14 +162,14 @@
     <string name="brink_empty_inbox_priority_support">Yeni bölümlerini burada görmek için takip edilen bir programı öncelikli olarak işaretleyin.</string>
     <string name="brink_empty_inbox_today">Bugün yayın yok</string>
     <string name="brink_empty_inbox_week">Bu hafta yayın yok</string>
-    <string name="brink_empty_inbox_window">Yeni sürüm yok</string>
+    <string name="brink_empty_inbox_window">Yakın zamanda yayın yok</string>
     <string name="brink_empty_inbox_window_support">Takip ettiğiniz podcast\'lerin yeni bölümleri burada görünür.</string>
     <string name="brink_empty_inbox_yesterday">Dün yayın yok</string>
     <string name="brink_empty_internet_settings">İnternet ayarları</string>
     <string name="brink_empty_liked">Beğenilen bölüm yok</string>
     <string name="brink_empty_liked_support">Burada bulmak için bir bölümü beğenin.</string>
     <string name="brink_empty_offline">İnternet bağlantısı yok</string>
-    <string name="brink_empty_offline_chapters">Bu bölümün bölüm işaretlerini yüklemek için internete bağlanın.</string>
+    <string name="brink_empty_offline_chapters">Bu bölümün kısım işaretlerini yüklemek için internete bağlanın.</string>
     <string name="brink_empty_offline_inbox">Yeni bölümler için takip ettiğiniz podcast\'leri kontrol etmek için bağlanın.</string>
     <string name="brink_empty_offline_onboarding">Podcast aramak veya önerileri yüklemek için internete bağlanın.</string>
     <string name="brink_empty_offline_saved_results">Kaydedilen ve önceden yüklenen sonuçlar gösteriliyor. Daha fazlası için bağlanın.</string>
@@ -184,9 +184,9 @@
     <string name="brink_empty_playlist_support">Bir bölümü bu oynatma listesine eklemek için bölümün menüsünü kullanın.</string>
     <string name="brink_empty_playlists">Henüz çalma listesi yok</string>
     <string name="brink_empty_queue">Sıradaki boş</string>
-    <string name="brink_empty_queue_search">Sıradaki bölümünde eşleşen bölüm yok</string>
+    <string name="brink_empty_queue_search">Sıradaki listesinde eşleşen bölüm yok</string>
     <string name="brink_empty_recent_listening">Yakın zamanda dinleme yok</string>
-    <string name="brink_empty_recent_listening_support">Son 30 gündeki etkinlikleri görmek için bölümü buradan dinleyin.</string>
+    <string name="brink_empty_recent_listening_support">Son 30 günün etkinliğini burada görmek için bir bölüm dinleyin.</string>
     <string name="brink_empty_search_support">Farklı bir arama yapmayı deneyin veya arama alanını temizleyin.</string>
     <string name="brink_empty_settings">Eşleşen ayar yok</string>
     <string name="brink_empty_show_episodes">Bölüm mevcut değil</string>
@@ -199,7 +199,7 @@
     <string name="brink_episode_play_from">%1$s\'den itibaren oynat</string>
     <string name="brink_episode_season_number">Sezon %1$d</string>
     <string name="brink_history_empty_detail">Bölümler dinlemeye başladıktan sonra burada görünür.</string>
-    <string name="brink_history_episodes">Tarihteki bölümler</string>
+    <string name="brink_history_episodes">Geçmişteki bölümler</string>
     <string name="brink_history_more">Daha fazlasını yükle · %1$d / %2$d</string>
     <string name="brink_history_no_episodes">Henüz dinleme geçmişi yok</string>
     <string name="brink_history_search_empty">Bir bölüm başlığını veya podcast adını deneyin.</string>
@@ -207,18 +207,18 @@
     <string name="brink_history_undated">Bilinmeyen dinleme tarihi</string>
     <string name="brink_history_yesterday">Dün</string>
     <string name="brink_home_filter_priority">Öncelik</string>
-    <string name="brink_home_filter_releases">Sürümleri filtrele</string>
+    <string name="brink_home_filter_releases">Yayınları filtrele</string>
     <string name="brink_home_filter_this_week">Bu hafta</string>
     <string name="brink_home_filter_yesterday">Dün</string>
-    <string name="brink_inbox_expected_empty">Bugün ve yarın herhangi bir açıklama beklenmiyor.</string>
+    <string name="brink_inbox_expected_empty">Bugün veya yarın beklenen yayın yok.</string>
     <string name="brink_inbox_expected_explanation">Tahminler, takip ettiğiniz programların son yayın geçmişini kullanır.</string>
-    <string name="brink_inbox_expected_no_follows">Gelecek sürümlerini görmek için bir podcast\'i takip edin.</string>
-    <string name="brink_inbox_expected_releases">Beklenen sürümler</string>
+    <string name="brink_inbox_expected_no_follows">Yaklaşan yayınlarını görmek için bir podcast\'i takip edin.</string>
+    <string name="brink_inbox_expected_releases">Beklenen yayınlar</string>
     <string name="brink_inbox_expected_today">Bugün bekleniyor</string>
     <string name="brink_inbox_expected_tomorrow">Yarın bekleniyor</string>
     <string name="brink_inbox_released_today">Bugün yayınlandı</string>
     <string name="brink_iphone_backup_confirm">Bu iPhone kitaplığı içe aktarılsın mı?</string>
-    <string name="brink_iphone_backup_detail">Brink\'den iPhone\'ye aktarılan .brinkbackup dosyasını seçin.</string>
+    <string name="brink_iphone_backup_detail">iPhone\'daki Brink\'ten dışa aktarılan .brinkbackup dosyasını seçin.</string>
     <string name="brink_iphone_backup_import">iPhone yedeğini içe aktar</string>
     <string name="brink_iphone_backup_reading">iPhone yedeklemesi okunuyor…</string>
     <string name="brink_iphone_backup_summary">Bu yedekleme, %1$d şovları, %2$d bölümleri, %3$d çalma listelerini ve %4$d yer işaretlerini içerir. İçe aktarılan öğeler mevcut kitaplığınıza eklenecektir. Ses dosyaları tekrar indirilebilir.</string>
@@ -235,6 +235,7 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Tamamlanan abonelikler saklanır. Yeniden denemek için dosyayı tekrar içe aktarın; mevcut takipler atlanır.</string>
     <string name="brink_label_customize_inbox">Gelen kutusunu özelleştir</string>
     <string name="brink_label_delete">%1$s silinsin mi?</string>
+    <string name="brink_bookmark_delete_title">Bu yer imi silinsin mi?</string>
     <string name="brink_label_downloaded">%1$d indirildi</string>
     <string name="brink_label_episode_artwork">Bölüm resmi: %1$s</string>
     <string name="brink_label_episodes">%1$d bölüm</string>
@@ -250,13 +251,13 @@
     <string name="brink_label_load_more_episodes_of">Daha fazla bölüm yükle · %1$d / %2$d</string>
     <string name="brink_label_load_more_of">Daha fazlasını yükle · %1$d / %2$d</string>
     <string name="brink_label_load_more_of_shown">Daha fazlasını yükle · %1$d / %2$d gösteriliyor</string>
-    <string name="brink_label_load_more_releases_of">Daha fazla sürüm yükle · %1$d / %2$s</string>
+    <string name="brink_label_load_more_releases_of">Daha fazla yayın yükle · %1$d / %2$s</string>
     <string name="brink_label_min">%1$s dk</string>
     <string name="brink_label_move_to_bottom">En alta taşı</string>
     <string name="brink_label_move_to_top">Yukarıya taşı</string>
     <string name="brink_label_new">Yeni</string>
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos hoparlör bulunamadı. Bu telefonun aynı Wi-Fi üzerinde olduğundan emin olun.</string>
-    <string name="brink_label_of_checked_followed_unavailable">%1$d / %2$d işaretlendi · %3$d takip edildi · %4$d kullanılamıyor</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d / %2$d kontrol edildi · %3$d takip edildi · %4$d kullanılamıyor</string>
     <string name="brink_label_page">Sayfa %1$d</string>
     <string name="brink_label_played_inactive">Oynandı: %1$s · Aktif Değil: %2$s</string>
     <string name="brink_label_podcast_import">Podcast\'i içe aktarma</string>
@@ -274,13 +275,13 @@
     <string name="brink_label_select_episodes">Bölüm seç</string>
     <string name="brink_label_selected">%1$d seçildi</string>
     <string name="brink_label_share_podcasts">%1$d podcast\'lerini paylaş</string>
-    <string name="brink_label_show">Program</string>
-    <string name="brink_label_shuffle_up_next">Sonrakini Karıştır</string>
+    <string name="brink_label_show">Göster</string>
+    <string name="brink_label_shuffle_up_next">Sıradaki listesini karıştır</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos yayıncının sesini doğrudan yayınlar. Sessizliği azaltma ve ses seviyesini artırma yalnızca bu telefonda geçerlidir.</string>
     <string name="brink_label_sort">Sırala</string>
     <string name="brink_label_speaker_controls">Hoparlör kontrolleri</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Bu konuyla ilgili konuşmacılar Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Telefonda dur ve devam et</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Bu Wi-Fi ağındaki hoparlörler</string>
+    <string name="brink_label_stop_and_continue_on_phone">Durdur ve telefonda devam et</string>
     <string name="brink_label_stop_import">İçe aktarmayı durdur</string>
     <string name="brink_label_unhide">Göster</string>
     <string name="brink_label_use_mobile_data">Mobil verileri kullan</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Bu klasörde gösteri yok</string>
     <string name="brink_library_find_follows">Kitaplığınızı oluşturmaya başlamak için podcast\'leri bulun.</string>
     <string name="brink_library_folder_actions">Klasör eylemleri</string>
-    <string name="brink_library_folder_selected_count">Gösterir · %1$d seçildi</string>
+    <string name="brink_library_folder_selected_count">Programlar · %1$d seçildi</string>
     <string name="brink_library_hide_played">Oynatılan programları gizle</string>
     <string name="brink_library_large_grid">Büyük ızgara</string>
     <string name="brink_library_liked">Beğenilenler</string>
@@ -338,10 +339,10 @@
     <string name="brink_local_network_description">Wi-Fi cihazınızda barındırılan Sonos hoparlörlerine ve podcast\'lere bağlanın.</string>
     <string name="brink_nav_inbox">Gelen Kutusu</string>
     <string name="brink_notification_refresh_channel">Podcast yenileme</string>
-    <string name="brink_notification_refresh_progress">%2$d\'den %1$d\'i gösterir</string>
+    <string name="brink_notification_refresh_progress">%1$d / %2$d program</string>
     <string name="brink_notification_refreshing">Podcast\'ler yenileniyor</string>
     <string name="brink_notification_reminder_body">Podcast\'leriniz ve Sıradaki, siz hazır olduğunuzda hazır olur.</string>
-    <string name="brink_notification_reminder_channel">Hatırlatıcıları dinleme</string>
+    <string name="brink_notification_reminder_channel">Dinleme hatırlatıcıları</string>
     <string name="brink_notification_reminder_title">İyi bir dinleme zamanı</string>
     <string name="brink_onboarding_brand">Brink</string>
     <string name="brink_onboarding_cancel">Vazgeç</string>
@@ -358,13 +359,13 @@
     <string name="brink_onboarding_google">Google ile devam et</string>
     <string name="brink_onboarding_guest">Konuk olarak devam et</string>
     <string name="brink_onboarding_import_action">İçe aktar</string>
-    <string name="brink_onboarding_import_detail">Zaten Pocket Casts\'den takip ettiğiniz podcast\'leri getirin.</string>
-    <string name="brink_onboarding_import_progress">%1$d / %2$d işaretlendi</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts ve diğer podcast uygulamalarında zaten takip ettiğiniz podcast’leri getirin.</string>
+    <string name="brink_onboarding_import_progress">%1$d / %2$d kontrol edildi</string>
     <string name="brink_onboarding_import_skip">Şimdilik atla</string>
     <string name="brink_onboarding_import_summary">%1$d takip ediliyor · %2$d zaten takip ediliyor · %3$d kullanılamıyor</string>
     <string name="brink_onboarding_import_title">Programlarını Brink\'e getir</string>
     <string name="brink_onboarding_importing">Podcast\'ler içe aktarılıyor…</string>
-    <string name="brink_onboarding_intro_detail">Brink daha iyi dinlemenize, önemli anları notlarla kaydetmenize ve ilgi alanlarınıza göre bir sonraki şarkıyı keşfetmenize yardımcı olur.</string>
+    <string name="brink_onboarding_intro_detail">Brink daha iyi dinlemenize, önemli anları notlarla kaydetmenize ve ilgi alanlarınıza göre sırada ne dinleyeceğinizi keşfetmenize yardımcı olur.</string>
     <string name="brink_onboarding_intro_title">Podcast\'lerin hepsi tek bir yerde.</string>
     <string name="brink_onboarding_no_feeds_saved">Bazı podcast\'ler takip edilemedi. Tekrar deneyin veya başka programlar seçin.</string>
     <string name="brink_onboarding_opml_card_detail">Pocket Casts\'den dışa aktarılan bir abonelikler dosyası seçin.</string>
@@ -372,7 +373,7 @@
     <string name="brink_onboarding_opml_help_footnote">Bir OPML dosyası takip ettiğiniz programları getirir. Oynatılan bölümler ve dinleme konumları aktarılmaz.</string>
     <string name="brink_onboarding_opml_help_title">Bir OPML dosyasını dışa aktar</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
-    <string name="brink_onboarding_pocket_opml">İçe ve Dışa Aktar\'a OPML dokunun.</string>
+    <string name="brink_onboarding_pocket_opml">OPML\'yi İçe ve Dışa Aktar\'a dokunun.</string>
     <string name="brink_onboarding_pocket_profile">Pocket Casts\'i açın ve Profil\'e dokunun.</string>
     <string name="brink_onboarding_pocket_return">Brink\'e dönün ve OPML dosyasını yükle\'ye dokunun.</string>
     <string name="brink_onboarding_pocket_save">Dosyayı kaydet\'i seçin ve OPML dosyasını cihazınızda saklayın.</string>
@@ -398,7 +399,7 @@
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts\'de Podcast\'leri açın, üç noktalı menüye dokunun ve Düzen altında Liste\'yi seçin.</string>
     <string name="brink_onboarding_screenshot_tip_names">Gösteri adlarını tamamen görünür tutun. En fazla 10 ekran görüntüsü seçebilirsiniz.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink bu cihazdaki görüntüleri okur ve dizin araması için olası gösteri adlarını kullanır.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Maçları inceleyin ve hangi şovların takip edileceğini seçin.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Eşleşmeleri inceleyin ve hangi programları takip edeceğinizi seçin.</string>
     <string name="brink_onboarding_screenshot_title">Ekran görüntülerini yükleyin</string>
     <string name="brink_onboarding_screenshot_unavailable">Podcast araması kullanılamıyor. Yeniden bağlanın ve tekrar deneyin.</string>
     <string name="brink_onboarding_search">Podcast ara</string>
@@ -409,6 +410,8 @@
     <string name="brink_onboarding_start">Dinlemeye başla</string>
     <string name="brink_onboarding_suggestions">Takip etmek için podcast seç</string>
     <string name="brink_onboarding_suggestions_detail">Başlamak için birkaç programı izleyin. Feed\'iniz onların etrafında büyür.</string>
+    <string name="brink_onboarding_follow_requirement">Brink kurulumunu tamamlamak için en az %1$d podcast takip edin.</string>
+    <string name="brink_onboarding_follow_progress">%1$d/%2$d podcast</string>
     <string name="brink_onboarding_tap_to_continue">Devam etmek için bir yere dokun</string>
     <string name="brink_onboarding_top_chart">%1$s\'de en üstte</string>
     <string name="brink_onboarding_topics">Sevdiklerini seç</string>
@@ -429,20 +432,20 @@
     <string name="brink_playback_resume_rewind">Devam ederken geri sar</string>
     <string name="brink_playback_seconds">%1$d sn</string>
     <string name="brink_playback_start_resume">Başlatma ve devam ettirme</string>
-    <string name="brink_playback_using_audio_defaults">Uygulamanın hızını, sessizliği düzeltmeyi ve ses yükseltmeyi kullanır.</string>
+    <string name="brink_playback_using_audio_defaults">Uygulamanın hızını, sessizlik kırpmasını ve ses güçlendirmesini kullanır.</string>
     <string name="brink_playback_using_skip_defaults">Uygulama varsayılanları: geri %1$d saniye, ileri %2$d saniye.</string>
     <string name="brink_player_classic">Klasik</string>
     <string name="brink_player_classic_description">Gezinme çubuğunun üzerinde kayan mini oynatıcı.</string>
     <string name="brink_player_episode_notes">Bölüm notları</string>
     <string name="brink_player_episode_video">Bölüm videosu</string>
     <string name="brink_player_move_earlier">%1$s\'i erkene taşı</string>
-    <string name="brink_player_move_later">%1$s\'i daha sonra taşı</string>
+    <string name="brink_player_move_later">%1$s\'i sonraya taşı</string>
     <string name="brink_player_move_to_top_of_more">%1$s\'i Diğer\'in en üstüne taşı</string>
     <string name="brink_player_position">Oynatma konumu</string>
-    <string name="brink_player_prioritize_more_actions">Daha fazla eyleme öncelik verin</string>
+    <string name="brink_player_prioritize_more_actions">Daha fazla menüsündeki eylemleri önceliklendir</string>
     <string name="brink_player_prioritize_more_actions_hint">Diğer\'de hangi kısayolların ilk önce görüneceğini seçin.</string>
     <string name="brink_player_speed_description">Oynatma hızı, %1$s kat</string>
-    <string name="brink_player_strip">Oyuncu Şeridi</string>
+    <string name="brink_player_strip">Oynatıcı şeridi</string>
     <string name="brink_player_strip_description">Kompakt portre düzenlerinde gezinme çubuğunun altına yerleştirildi.</string>
     <string name="brink_podcast_settings_alerts">Yeni bölüm uyarıları</string>
     <string name="brink_podcast_settings_archive_rules">Hangi bölümlerin arşivleneceği</string>
@@ -460,7 +463,7 @@
     <string name="brink_podcast_settings_queue_summary">Yeni bölümleri Sırada listesine ekle</string>
     <string name="brink_podcast_settings_sort_group">Sıralama ve gruplama</string>
     <string name="brink_podcast_settings_title">Podcast ayarları</string>
-    <string name="brink_preview_show">Önizleme gösterisi</string>
+    <string name="brink_preview_show">Programı önizle</string>
     <string name="brink_profile_choose_photo">Fotoğraf seç</string>
     <string name="brink_profile_edit_photo">Profil fotoğrafını düzenle</string>
     <string name="brink_profile_listened_for">Toplam dinleme süren</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Fotoğraf seçici açılamadı. Tekrar deneyin.</string>
     <string name="brink_profile_remove_photo">Fotoğrafı kaldır</string>
     <string name="brink_profile_system_notifications">Sistem bildirimleri</string>
+    <string name="brink_profile_backup_account_detail">Yedekleri yönetin ve kayıtlı sürümlere göz atın.</string>
     <string name="brink_profile_theme">Açık ve karanlık modu</string>
     <string name="brink_profile_view_stats">Dinleme istatistiklerini gör</string>
     <string name="brink_publisher_ad_skip">Yayıncı tarafından işaretlenen reklamı atla</string>
@@ -482,9 +486,9 @@
     <string name="brink_queue_row_time_left">%1$s kaldı</string>
     <string name="brink_queue_search">Sırada listesinde ara</string>
     <string name="brink_queue_search_count">%2$d bölümden %1$d eşleşiyor</string>
-    <string name="brink_queue_search_failed">Yukarı Sonraki aranamadı</string>
+    <string name="brink_queue_search_failed">Sıradaki listesinde arama yapılamadı</string>
     <string name="brink_queue_search_hint">Gösteri, bölüm veya not</string>
-    <string name="brink_queue_searching">Sonraki Arama…</string>
+    <string name="brink_queue_searching">Sıradaki listesinde aranıyor…</string>
     <string name="brink_queue_time_known">%1$s · %2$s biliniyor</string>
     <string name="brink_queue_time_left">%1$s · %2$s kaldı</string>
     <string name="brink_search_bookmarks">Yer imlerinde ara</string>
@@ -495,7 +499,7 @@
     <string name="brink_select_shown">Gösterilenleri seç</string>
     <string name="brink_settings_home_sections">Ana sayfa bölümleri</string>
     <string name="brink_settings_update_preferences">Tercihleri güncelle</string>
-    <string name="brink_show_listened">%2$s / %1$s dinledi</string>
+    <string name="brink_show_listened">%1$s / %2$s dinlendi</string>
     <string name="brink_show_listened_unknown_duration">%1$s dinledim</string>
     <string name="brink_sleep_timer_notification">Brink uyku zamanlayıcısı</string>
     <string name="brink_sleep_timer_remaining">Kalan süre</string>
@@ -511,7 +515,12 @@
     <string name="brink_strip_timer_off">Zamanlayıcı kapalı</string>
     <string name="brink_strip_timer_on">Zamanlayıcı açık</string>
     <string name="brink_sync_checking">Kitaplığınız için Google Drive kontrol ediliyor…</string>
-    <string name="brink_sync_continue_offline">Senkronizasyon beklemedeyken devam et</string>
+    <string name="brink_sync_continue_offline">Brink kontrol ederken devam et</string>
+    <string name="brink_sync_recovery_waiting">Kitaplığınızın geri yüklenmeye hazır olması bekleniyor</string>
+    <string name="brink_sync_recovery_review">Bu Google hesabında bir yedek bulundu</string>
+    <string name="brink_sync_recovery_permission">Brink yedeğinizi aramak için Google Drive erişimine izin verin</string>
+    <string name="brink_sync_recovery_failed">Brink yedek arayamadı. Kitaplığınız bu telefonda güvende.</string>
+    <string name="brink_sync_recovery_retry">Yedek ara</string>
     <string name="brink_sync_failed">Google senkronizasyonu tamamlanamadı. Yerel kütüphaneniz bu telefona kayıtlı.</string>
     <string name="brink_sync_no_backup">Bu Google hesabında henüz kayıtlı bir kitaplık yok</string>
     <string name="brink_sync_now">Şimdi eşzamanla</string>
@@ -531,11 +540,11 @@
     <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Oynatıcının kalan süresindeki oynatma hızını hesaba katın</string>
     <string name="brink_ui_actions_ff8059" formatted="false">İşlemler</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Tam zaman damgasına dönmek için bir yer imi ekleyin veya bir notu kaydedin.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Menülerinden Up Next\'e bölüm ekleyin.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Menülerinden Sıradaki\'ye bölüm ekleyin.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Seçilen podcast\'lerden gelecekteki yayınları ekleyin. Bir kuralı etkinleştirdiğinizde mevcut bölümler eklenmez.</string>
     <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">İçe aktarılan dosyaları Sıradaki\'ye ekle</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Yeni bölümler ekle</string>
-    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Kitaplığınıza oynatma kontrolleri ve doğrudan rotalar ekleyin.</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Oynatma kontrolleri ve kitaplığınıza doğrudan kısayollar ekleyin.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Gösteriyi Ana ekrana ekle</string>
     <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Sıradaki\'nin sonuna ekle</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Çalma listesine ekle</string>
@@ -567,27 +576,27 @@
     <string name="brink_ui_apply_31e392" formatted="false">Uygula</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Değişiklikleri uygula</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Mevcut podcast\'lere uygula</string>
-    <string name="brink_ui_archive_534112" formatted="false">Arşiv…</string>
+    <string name="brink_ui_archive_534112" formatted="false">Arşivle…</string>
     <string name="brink_ui_archive_66f480" formatted="false">Arşivle</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Oynatılan tüm bölümleri arşivle…</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arşivleme ve saklama</string>
-    <string name="brink_ui_archive_episode_c9b729" formatted="false">Arşiv bölümü?</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Bölüm arşivlensin mi?</string>
     <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Arşiv, bölümleri gizler ve çevrimdışı kopyaları kaldırır. Dinleme geçmişi ve kaydedilen anlar kalır.</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Etkin olmayan bölümleri arşivle</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Oynatılan bölümleri arşivle</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Arşivlenen bölümler feed\'inizde gizlenir. Çevrimdışı kopyalar ve bekleyen kuyruk girişleri kaldırılır; dinleme geçmişi, beğeniler ve yer imleri kayıtlı kalır.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Oynatılan bölümü arşivler ve bir sonraki bölümü oynatır</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Özel sipariş verin…</string>
-    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Çizim ve oynatma kontrolleri</string>
-    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Kilit ekranında sanat eseri</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Özel sıralamayı düzenle…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Kapak görseli ve oynatma kontrolleri</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Kilit ekranında kapak görseli</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">İndirilmemiş bir bölümü oynatmadan önce sor</string>
-    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Ses ve video klipler bu telefonda yapılmaktadır ve yayınlanan bölümler için biraz zaman alabilir.</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Ses ve video klipler bu telefonda oluşturulur ve akışla dinlenen bölümlerde biraz zaman alabilir.</string>
     <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Ses efektleri</string>
     <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Son beş saniyede ses yavaşça azalıyor.</string>
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Otomatik ekleme sınırı</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Otomatik arşiv</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Otomatik indirme</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Otomatik arşiv, geçerli bölümü, Sıradaki bölümü ve yer imlerini saklar. Geri yüklenen bölümler, bölüm sınırından korunur.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Otomatik arşiv, geçerli bölümü, Sıradaki listesini ve yer imlerini saklar. Geri yüklenen bölümler, bölüm sınırından korunur.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Otomatik yedeklemeler sınırsız bağlantı kullanır</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Otomatik yedeklemeler duracaktır. Mevcut bulut yedeklemeleriniz ve yerel kitaplığınız korunacaktır.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Gösteri başına otomatik indirme sınırı</string>
@@ -596,7 +605,7 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Otomatik Drive yedeklemeleri bu telefonda durdurulacak. Buradaki kitaplığınız ve Google Drive içindeki yedekleriniz tutulmaktadır.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Otomatik oynatma listesi indirmeleri</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Otomatik kuyruk ayarları yüklenemedi.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Otomatik kurallar geçerli bölümü, Sıradaki bölümü ve yer imlerini korur. Beğenilen bölümler yukarıda etkinleştirilmedikçe saklanır. Arşivden çıkarma, tekrar indirmeye gerek kalmadan görünürlüğü geri yükler.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Otomatik kurallar geçerli bölümü, Sıradaki listesini ve yer imlerini korur. Beğenilen bölümler yukarıda etkinleştirilmedikçe saklanır. Arşivden çıkarma, tekrar indirmeye gerek kalmadan görünürlüğü geri yükler.</string>
     <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Otomatik Sıradaki</string>
     <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Otomatik Sıradaki podcast\'ler</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Otomatik çalışma yeterli pil ve depolamayı bekler. Android geciktirebilir. Akış önbelleği geçicidir; Kaydedilmiş bir çevrimdışı kopya için İndir\'i kullanın.</string>
@@ -604,7 +613,7 @@
     <string name="brink_ui_autoplay_892aea" formatted="false">Otomatik oynatma</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Takip ettiğin programlardan mevcut yeni çıkanlar.</string>
     <string name="brink_ui_back_76900f" formatted="false">Geri</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Oyuncuya geri dön</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Oynatıcıya geri dön</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Çalma listelerine dön</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Sıra geçmişine geri dön</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Ayarlara geri dön</string>
@@ -618,10 +627,10 @@
     <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Yer imi onay sesi</string>
     <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Yer imi notu</string>
     <string name="brink_ui_bookmarks_96316f" formatted="false">Yer imleri</string>
-    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink kaydedilen her bölümü yeni konuma tekrar indirir ve eski kopyayı kaldırır. Bölümler yeni kopyaları bitene kadar yayınlanır.</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink kaydedilen her bölümü yeni konuma tekrar indirir ve eski kopyayı kaldırır. Yeni kopya tamamlanana kadar bölümler akışla oynatılır.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Android için Brink</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink\'in hesabı, reklamı, analizi veya takibi yok. Kitaplığınız, dinleme geçmişiniz ve istatistikleriniz bu telefonda kalır;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink siyah, beyaz ve gri kalır; sanat eseri rengi sağlar.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink siyah, beyaz ve gri kalır; rengi kapak görselleri sağlar.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink web sitesi</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Akış sırasında tüm bölümü önbelleğe alın</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Vazgeç</string>
@@ -639,11 +648,11 @@
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Bir ön ayar seçin veya özel bir geri sayım ayarlayın.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Klasör seç</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Uyku Vakti\'nin nasıl yeniden başlayacağını seçin.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Oyuncunun ne kadar ileri ve geri atlayacağını seçin.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Oynatıcının ne kadar ileri ve geri atlayacağını seçin.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Bu podcast için aralıkları seçin</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML dosyasını seçin</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Podcast\'leri seçin</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Kısayolları ve sıralarını seçin. Diğerleri More\'un altında kalır.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Kısayolları ve sıralarını seçin. Diğerleri Daha fazla menüsünde kalır.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Gösterileri seçin</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Gösteri ayarlarından gösterileri seçin. Bu sınır değiştiğinde mevcut indirmeler korunur.</string>
     <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Ana satır düğmesini ve ilk kuyruk kaydırmasını seçin. Açık Oynatma ve sıraya alma eylemleri Diğer\'de kalır.</string>
@@ -668,7 +677,7 @@
     <string name="brink_ui_clear_up_next_c7598e" formatted="false">Sırayı temizle</string>
     <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Sıran temizlensin mi?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">Yer işaretlerini kapat</string>
-    <string name="brink_ui_close_player_df6a15" formatted="false">Oyuncuyu kapat</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Oynatıcıyı kapat</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Aramayı kapat</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Seçimi kapat</string>
     <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Gösteri yer işaretlerini kapat</string>
@@ -684,11 +693,11 @@
     <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Önce Kitaplık\'ta manuel bir oynatma listesi oluşturun.</string>
     <string name="brink_ui_create_and_add_1f0cce" formatted="false">Oluşturun ve ekleyin</string>
     <string name="brink_ui_create_clip_6cc23f" formatted="false">Klip oluştur</string>
-    <string name="brink_ui_current_chapter_50309f" formatted="false">Güncel bölüm</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Geçerli kısım</string>
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Güncel bölüm</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Geçerli zamanlayıcı</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Özel medya eylemleri</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Özel sipariş</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Özel sıralama</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Özel oynatma</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Özel atlama aralıkları</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Günlük dinleme hatırlatıcısı</string>
@@ -703,10 +712,10 @@
     <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Bu dosya silinsin mi?</string>
     <string name="brink_ui_device_language_1dd661" formatted="false">Cihaz dili</string>
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Bağlantıyı kes</string>
-    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Bağlantıyı kes Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Google Drive bağlantısını kes</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Google Drive bağlantısı kesilsin mi?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Bölgeyi keşfedin ve arayın</string>
-    <string name="brink_ui_display_34e108" formatted="false">Görüntülemek</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Keşfet ve arama bölgesi</string>
+    <string name="brink_ui_display_34e108" formatted="false">Ekran</string>
     <string name="brink_ui_done_11a676" formatted="false">Bitti</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Tümünü indir…</string>
     <string name="brink_ui_download_d6eafe" formatted="false">İndir</string>
@@ -715,19 +724,19 @@
     <string name="brink_ui_download_new_episodes_648c76" formatted="false">Yeni bölümleri indirin</string>
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Hemen indir · mobil verilere izin ver</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Çalma listelerini otomatik olarak indir</string>
-    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Podcast\'i ve bölüm resmini tekrar indirin</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Podcast ve bölüm resimlerini tekrar indirin</string>
     <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Sıradakini otomatik olarak indir</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Sonrakini İndir</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Sıradaki listesini indir</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Takip ederken indirin</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">İndirilenler</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Mobil veri üzerinden indirmeler</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">İndirilenler kısayolu</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Süre</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Süre emirleri halihazırda dinlenmiş olan süreyi hesaba katar.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Süreye göre sıralamalar, halihazırda dinlenen süreyi hesaba katar.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Adı düzenle</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Oynatmayı sonlandır</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Bölüm eylemleri</string>
-    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Bölüm ve bölüm sonları</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Bölüm ve kısım sonları</string>
     <string name="brink_ui_episode_details_8476bd" formatted="false">Bölüm ayrıntıları</string>
     <string name="brink_ui_episode_limit_a8e22c" formatted="false">Bölüm sınırı</string>
     <string name="brink_ui_episode_link_e94fca" formatted="false">Bölüm bağlantısı</string>
@@ -751,7 +760,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Transkriptte bul</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Podcast bul</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Tamamlanan podcast dosyalarını bulur ve çevrimdışı bağlantılarını geri yükler. Ses bu cihazda tutulur; hiçbir şey indirilmez veya silinmez.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Bu bölümü bitirin ve Sıradaki bölümündeki sonraki bölümü oynayın</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Bu bölümü bitirin ve Sıradaki listesindeki sonraki bölümü oynatın</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">İndirilenleri düzelt</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Klasör adı</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Klasörler</string>
@@ -767,8 +776,8 @@
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Bu programın bir bölümü yayınlandığında uyarı alın</string>
     <string name="brink_ui_go_to_show_7a36ae" formatted="false">Gösteriye git</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive yedeklemeler ve taşınabilir kurtarma dosyaları</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Grup bölümleri</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Bir kategoriyi paylaşan gruplandırılmamış şovlar. Siz bir klasör oluşturana kadar hiçbir şey değişmez.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Bölümleri grupla</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Bir kategoriyi paylaşan klasörsüz programları gruplayın. Siz bir klasör oluşturana kadar hiçbir şey değişmez.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Kılavuzlar ve iletişim bilgileri</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Dokunsal geribildirim</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Sorun mu yaşıyorsunuz?</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Varsayılan sıralama düzenini ve gruplamayı devralın</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Akıllı oynatmayı sürdürme</string>
     <string name="brink_ui_interests_756aae" formatted="false">İlgi alanları</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Giriş, çıkış ve özgeçmiş</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Geçerli bölümün ve Sıradakinin bir kopyasını çalma listesi olarak saklayın. Yukarı Sıranın kendisi değişmez.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Giriş, kapanış ve devam ettirme</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Geçerli bölümün ve Sıradaki listesinin bir kopyasını çalma listesi olarak saklayın. Sıradaki listesinin kendisi değişmez.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Dosya kopyasını sakla</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">En son bölümleri sakla</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Ekranı uyanık tut</string>
@@ -823,10 +832,10 @@
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Birkaç bölümü dinlediğinizde en iyi şovlarınız burada görünecektir.</string>
     <string name="brink_ui_listened_320591" formatted="false">Dinlendi</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Dinleme hatırlatma zamanı</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Dinleme süresi bu telefonun dinleme geçmişini içerir. Kazanılan süre, istatistiklerin başlatıldığı andan itibaren sayılır. İstatistikler yedeklemelerin parçası değildir.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Dinleme süresi bu telefonun dinleme geçmişini içerir. Kazanılan süre, istatistiklerin başlatıldığı andan itibaren sayılır. İstatistikler yedeklemelere dahildir; bir yedeği geri yüklemek bu telefonun istatistiklerinin yerini alır.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Dinleme toplamları, kazanılan süre ve yıllık özetiniz yeniden sıfırdan başlar. Dinleme geçmişi tutulur.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Daha fazla podcast yükle</string>
-    <string name="brink_ui_loading_chapters_487177" formatted="false">Bölümler yükleniyor…</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Kısımlar yükleniyor…</string>
     <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Yayıncı transkripti yükleniyor…</string>
     <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Kendi başınıza bir oynatma listesi oluşturun veya listeyi güncel tutmak için kuralları kullanın.</string>
     <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Alçak seslerin duyulmasını kolaylaştırın</string>
@@ -834,9 +843,9 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">İndirilenleri yönet</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manuel temizleme</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Manuel indirmeler yukarıdaki mobil veri ayarını kullanır</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manuel indirmeler, Depolama ve veri kullanımındaki mobil veri ayarını kullanır</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manuel indirmeler, Depolama ve Veri bölümündeki mobil veri ayarını kullanır</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Oynatıldı olarak işaretle</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark oynadı</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Oynatıldı olarak işaretle</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Oynatılmadı olarak işaretle</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">En fazla dakika</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Medya işlem sırası</string>
@@ -844,15 +853,15 @@
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Daha fazla işlem</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Daha fazla</string>
     <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Bölüm bilgileri için daha fazla alan</string>
-    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Çoğu podcast uygulaması, takip ettiğiniz programları listeleyen bir OPML dosyasını dışa aktarabilir. Brink içindeki her programı takip ediyor.</string>
-    <string name="brink_ui_move_6ecc3d" formatted="false">Taşınmak</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Çoğu podcast uygulaması, takip ettiğiniz programları listeleyen bir OPML dosyasını dışa aktarabilir. Brink dosyadaki her programı takip eder.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Taşı</string>
     <string name="brink_ui_move_earlier_736612" formatted="false">Öne al</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Mevcut indirilenleri taşı</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Arkaya al</string>
     <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Gösterileri yukarı veya aşağı taşıyın. Yeni gösteriler sona katılıyor.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Bir şovun buraya taşınması, onu önceki klasöründen kaldırır.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Ad</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Yerel Malzeme 3 Etkileyici · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Yerel Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Yeni bölüm eylemleri</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Yeni bölümler</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Yeni klasör</string>
@@ -863,7 +872,7 @@
     <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Haberler ve yardım</string>
     <string name="brink_ui_next_button_415c1d" formatted="false">Sonraki düğmesi</string>
     <string name="brink_ui_next_episode_a38c4e" formatted="false">Sonraki bölüm</string>
-    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Bölüm sağlanmadı</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Kısım bilgisi sağlanmadı</string>
     <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Hiçbir bölüm eşleşmiyor.</string>
     <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Eşleşen yer işareti yok</string>
     <string name="brink_ui_no_matching_text_37256f" formatted="false">Eşleşen metin yok</string>
@@ -878,21 +887,21 @@
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Bildirimler ve medya kontrolleri</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">Şimdi oynatılıyor</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">dinlemenin</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kapalı, beğendiğiniz bölümlerin indirilmesini sağlar</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kapalıyken beğendiğiniz bölümlerin indirmeleri korunur</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Çevrimdışı dinleme</string>
-    <string name="brink_ui_older_03281c" formatted="false">daha yaşlı</string>
+    <string name="brink_ui_older_03281c" formatted="false">Daha eski</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Çevrimiçi sonuçlar kullanılamıyor</string>
     <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Yalnızca Wi-Fi\'de</string>
     <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Yalnızca kayıtlı anlık görüntüleri kaldırır; mevcut sıranız değişmeden kalır.</string>
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Yalnızca şarj olurken</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Bu cihazda kayıtlı bölümleri aç</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Kitaplığı aç</string>
-    <string name="brink_ui_open_player" formatted="false">Oyuncuyu aç</string>
+    <string name="brink_ui_open_player" formatted="false">Oynatıcıyı aç</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Oynatma başladığında oynatıcıyı açın</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Açık kaynak lisansları</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Sırada listesini aç</string>
     <string name="brink_ui_opening_episode_9aac60" formatted="false">Bölüm açılıyor…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Şu anda Brink\'de açılıyor</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink\'te bu anda açılır</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">İsteğe bağlı. Brink\'in sunucusu yok: hesabınız bu telefonda kalır ve yedeklemeler yalnızca Drive\'ınızdaki özel bir klasöre gider.</string>
     <string name="brink_ui_order_6be090" formatted="false">Sıralama</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML dosyası sunan bir web adresini yapıştırın</string>
@@ -901,10 +910,10 @@
     <string name="brink_ui_play_436e61" formatted="false">Oynat</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Kulaklık yer imi kaydedildiğinde kısa bir ses tonu çal</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Bölümü oynat</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Son oyna</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">En son oynat</string>
     <string name="brink_ui_play_latest_146143" formatted="false">En yeniyi oynat</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Sırada oynat</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Bildirimleri oynat</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Bildirimler sırasında oynatmaya devam et</string>
     <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Dokunduğunuzda Sıradakini Oynat</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Videoyu ses olarak oynat</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Oynatma</string>
@@ -917,7 +926,7 @@
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Bu zamanlayıcı bittiğinde oynatma otomatik olarak durdurulur.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Oynatıldı</string>
     <string name="brink_ui_player_64aee8" formatted="false">Oynatıcı</string>
-    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Oyuncu kısayolları</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Oynatıcı kısayolları</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Çalma listesi adı</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Çalma listeleri</string>
     <string name="brink_ui_podcast_show" formatted="false">Podcast gösterisi</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Kulaklıklarda, arabalarda ve Bluetooth cihazlarda önceki ve sonraki düğmeler</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Önceki ve sonraki komutlar, Bluetooth cihazları da dahil olmak üzere her podcast için geçerlidir.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Önceki düğmesi</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Arama doğruluğuna öncelik verin</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Sarma doğruluğuna öncelik verin</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Öncelikli program</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Gizlilik</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Gizlilik politikası</string>
@@ -945,7 +954,7 @@
     <string name="brink_ui_recording_80e8dd" formatted="false">Kayıt</string>
     <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Önceki kitaplığı kurtar</string>
     <string name="brink_ui_refresh_0e9161" formatted="false">Yenile</string>
-    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Tüm çizimleri yenile</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Tüm kapak görsellerini yenile</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Şimdi yenile</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Arka planda podcast\'leri yenileyin</string>
     <string name="brink_ui_refresh_show_8afdef" formatted="false">Gösteriyi yenile</string>
@@ -954,7 +963,7 @@
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Hatırlatma zamanı</string>
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">İndirilenleri kaldır</string>
     <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">İndirilenleri kaldır…</string>
-    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Bekleyen her bölümü kaldırın. Oynatılan bölüm kalır ve sıra geçmişinin bir kopyası saklanır.</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Bekleyen her bölümü kaldırın. Oynatılan bölüm kalır ve sıra geçmişi bir kopyasını saklar.</string>
     <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Sırada listesinden kaldır</string>
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">İçe aktarılan sesi sonuna kadar oynatıldıktan sonra kaldırın</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Seçili indirilenler kaldırılsın mı?</string>
@@ -977,9 +986,9 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Kitaplığınızı geri yükleyin</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Kitaplığınız geri yükleniyor…</string>
     <string name="brink_ui_resume_listening" formatted="false">Dinlemeye devam et</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Dinleme kısayolunu devam ettir</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Geri sarmaya devam et</string>
-    <string name="brink_ui_retention_3b1f58" formatted="false">Tutulma</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Dinlemeye devam et kısayolu</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Devam ederken geri sar</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Saklama</string>
     <string name="brink_ui_retry_942087" formatted="false">Yeniden dene</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Bölüm ayrıntılarını yeniden dene</string>
     <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Bölümleri yüklemeyi yeniden deneyin</string>
@@ -992,12 +1001,12 @@
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Bir kopyasını kaydet</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Çalma listesi olarak kaydet</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Yeni indirilenleri şuraya kaydet:</string>
-    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Yeni sürümleri otomatik olarak kaydedin. Mevcut bölümler olduğu gibi kalır.</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Yeni yayınları otomatik olarak kaydedin. Mevcut bölümler olduğu gibi kalır.</string>
     <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Sıradaki bölümleri çevrimdışı dinlemek için kaydedin</string>
     <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Bir programı takip ettiğinizde en son bölümü kaydedin</string>
     <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Bir programı takip ettiğinizde en yeni bölümü kaydedin</string>
-    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Daha sorunsuz dinlemek için yayınlanan bölümün geri kalanını geçici depolamaya kaydedin. Mobil veri indirmeleri açık olmadığı sürece Wi-Fi kullanır.</string>
-    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Google Drive telefonunuza kaydedin ve Android telefonlarını değiştirdiğinizde geri yükleyin. Brink en son üç yedeğinizi saklar.</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Daha sorunsuz dinlemek için akışla dinlenen bölümün geri kalanını geçici depolamaya kaydedin. Mobil veri indirmeleri açık olmadığı sürece Wi-Fi kullanır.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Google Drive\'ınıza kaydedin ve Android telefonunuzu değiştirdiğinizde geri yükleyin. Brink en son üç yedeğinizi saklar.</string>
     <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Kaydedilen indirilenler bu cihazda kalır. Akış önbelleği geçicidir.</string>
     <string name="brink_ui_saved_moment_e55f78" formatted="false">Kaydedilen an</string>
     <string name="brink_ui_search_49c266" formatted="false">Ara</string>
@@ -1028,7 +1037,7 @@
     <string name="brink_ui_show_archived_e9de9f" formatted="false">Arşivlenenleri göster</string>
     <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Arşivlenmiş bölümleri göster</string>
     <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Bölüm resmini medya bildiriminde, kilit ekranında ve araba ekranında gösterin. Bir sonraki bölümden itibaren geçerlidir.</string>
-    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Gösteri, ev sahibi, konuk veya konu</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Program, sunucu, konuk veya konu</string>
     <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Daha fazla podcast göster</string>
     <string name="brink_ui_show_on_the_player_c54867" formatted="false">Oynatıcıda göster</string>
     <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Oynatılan bölümleri arabada göster</string>
@@ -1040,13 +1049,13 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google ile oturum açıldı</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Geri atla</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Atlama düğmeleri</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Kontrolleri atla</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Atlama kontrolleri</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Verilerden ve pilden tasarruf etmek için video podcast\'lerinde videonun kodunu çözmeyi atlayın</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">İleri atla</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Girişi atla</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">Çıkışı atla</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Sessizliği atla</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Bazı MP3 dosyalarında daha yavaş ama kesin arama. Yüklenen bir sonraki bölüm için geçerlidir.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Bazı MP3 dosyalarında daha yavaş ama kesin sarma. Yüklenen bir sonraki bölüm için geçerlidir.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Akıllı çalma listeleri</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Kuyruk değişikliklerinden önce kaydedilen anlık görüntüler. Geri yükleme, geçerli bölümü ve oynatma durumunu korurken Sıradaki\'nin yerini alır.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Bazı dosyaların eksiksiz olduğu doğrulanamadı. Değişmeden tutuldular.</string>
@@ -1055,11 +1064,11 @@
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Hız ve ses efektleri</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Hız ve ses efektleri her podcast için özelleştirilebilir.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Hız ve efektler</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Kare, hikaye veya manzara resmi</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Kare, hikâye veya yatay görsel</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Geçerli konumdan başla</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Dinlemeye başla</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts ve diğerleri için adımlar</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Bu bölümü durdurun ve kapatın. Yukarı Sıradaki kalır.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Bu bölümü durdurun ve kapatın. Sıradaki listesi kalır.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Belirli bir süre yerine doğal bir molada durun.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Depolama</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Akıştan dinle</string>
@@ -1076,10 +1085,10 @@
     <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Bu bölüm artık kütüphanenizde mevcut değil.</string>
     <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Bu büyük bir liste. Brink aynı anda bir podcast\'i içe aktarır. Durdurduğunuz takdirde tamamlanan abonelikler korunur; tamamlanmamış girişleri yeniden denemek için dosyayı yeniden açın.</string>
     <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Bu yayıncı, feed\'inde bir transkript sağlamıyor. Bölüm notlarını hala okuyabilirsiniz.</string>
-    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Bu yayıncı bu bölüm için bölüm işaretleyicileri eklemedi.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Bu yayıncı bu bölüm için kısım işaretleri eklemedi.</string>
     <string name="brink_ui_this_show_f6a43d" formatted="false">Bu gösteri</string>
     <string name="brink_ui_time_saved_ae8bfe" formatted="false">Kazanılan zaman</string>
-    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brink\'in ana ekran widget\'larını duvar kağıdı renklerinizle renklendirin</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Brink\'in ana ekran widget\'larını duvar kağıdı renklerinizle renklendirin</string>
     <string name="brink_ui_title_7e8cd2" formatted="false">Başlık</string>
     <string name="brink_ui_today_2b065c" formatted="false">Bugün</string>
     <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Bu yılın en iyi şovları</string>
@@ -1090,18 +1099,18 @@
     <string name="brink_ui_trim_silence_f521df" formatted="false">Sessizliği kırp</string>
     <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Başka bir program, konuk veya konu deneyin.</string>
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Bölüm ayrıntılarını açmak için kapatın. Her iki modda da yeniden sıralamak için bir satırı basılı tutun.</string>
-    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Bunun yerine podcast\'in çizimlerini göstermek için kapatın</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Bunun yerine podcast\'in kapak görselini göstermek için kapatın</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Tüm bölümleri arşivden çıkar</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Arşivden kaldır</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">Dosyalanmamış</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Seçilenin aksine</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Seçilenlerin beğenisini kaldır</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Oynatılmamış</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Sıradaki</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Sırada</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Yukarı Sonraki sipariş</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Yukarı Sonraki kaydırma</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Sıradaki sıralaması</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Sıradaki kaydırması</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Ses, video, kart veya bağlantı olarak beş dakikaya kadar</string>
-    <string name="brink_ui_use_a_link_2775e5" formatted="false">Bağlantı kullanma</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Bağlantı kullan</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">En az minimum kadar uzun bir maksimum kullanın.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Uygulama varsayılanlarını kullan</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Bu gösteri için uygulama varsayılanlarını kullanın veya kuralları seçin.</string>
@@ -1111,7 +1120,7 @@
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Otomatik indirme ağınızı ve pil ayarlarınızı kullanır</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">Ses güçlendirme</string>
     <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Widget\'lar için duvar kağıdı renkleri</string>
-    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Mobil veri üzerinden yayın yapmadan önce uyar</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Mobil veriyle akış başlatmadan önce uyar</string>
     <string name="brink_ui_website_b5a229" formatted="false">Web sitesi</string>
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Kaydedilenler</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Ne öne çıktı?</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Adın</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Bir sonraki güzel dinlemeniz burada başlıyor</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Bölümleri kaldırdıktan, temizledikten, sıraladıktan veya değiştirdikten sonra önceki sıranız burada görünür.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Sıranız belli</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Sıranız boş</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Kaydedilen bölümleriniz burada görünecek.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Bu telefondaki arama geçmişiniz kaldırılacak.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">En çok dinlediğin programlar</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Konularınız</string>
     <string name="brink_youtube_empty">Bu kaynak için doğrulanmış video yok.</string>
     <string name="brink_youtube_link_label">YouTube kanal, oynatma listesi veya video bağlantısı</string>
-    <string name="brink_youtube_lookup">Bakmak</string>
+    <string name="brink_youtube_lookup">Ara</string>
     <string name="brink_youtube_open">YouTube\'da aç</string>
     <string name="brink_youtube_open_link">Bir YouTube bağlantısını açın</string>
     <string name="brink_youtube_podcasts">YouTube\'deki podcast\'ler</string>

@@ -15,7 +15,7 @@
     <string name="brink_onboarding_pocket_save">Choose Save file and keep the OPML file on your device.</string>
     <string name="brink_onboarding_pocket_return">Return to Brink and tap Upload OPML file.</string>
     <string name="brink_onboarding_import_title">Bring your shows to Brink</string>
-    <string name="brink_onboarding_import_detail">Bring over the podcasts you already follow from Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Bring over the podcasts you already follow in Pocket Casts and other podcast apps.</string>
     <string name="brink_onboarding_choose">Upload OPML file</string>
     <string name="brink_onboarding_opml_card_detail">Choose a subscriptions file exported from Pocket Casts.</string>
     <string name="brink_onboarding_opml_help">How do I get an OPML file?</string>
@@ -54,6 +54,8 @@
     <string name="brink_onboarding_topics_detail">Tap the topics that sound like you. Brink keeps learning as you listen.</string>
     <string name="brink_onboarding_suggestions">Pick podcasts to follow</string>
     <string name="brink_onboarding_suggestions_detail">Follow a few shows to get started. Your feed grows around them.</string>
+    <string name="brink_onboarding_follow_requirement">Follow at least %1$d podcasts to finish setting up Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d of %2$d podcasts</string>
     <string name="brink_onboarding_import_action">Import</string>
     <string name="brink_onboarding_search">Search podcasts</string>
     <string name="brink_onboarding_clear_search">Clear search</string>

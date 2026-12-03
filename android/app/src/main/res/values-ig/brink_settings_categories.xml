@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Ọsọ, olu na ịgafe</string>
+    <string name="brink_settings_category_general_summary">Ọsọ ịge ntị mbụ, mmetụta olu na bọtịnụ ịgafe</string>
+    <string name="brink_settings_category_playback">Ọkpụkpọ na Oge Ura</string>
+    <string name="brink_settings_category_playback_summary">Ịkpọ ngwa ngwa, ịga n\'ihu, ihe mgbako oge na ngosi ngwa ọkpụkpọ</string>
+    <string name="brink_settings_category_up_next_summary">Ihe ịpị, ịkwagharị na ihe ịpịgharị Na-esote</string>
+    <string name="brink_settings_category_home_sections_summary">Gosi ma ọ bụ zoo shelf Ịga n\'ihu Ige Ntị</string>
+    <string name="brink_settings_category_notifications_summary">Njikwa mgbasa ozi, ihuenyo mkpọchi na mpempe ọhụrụ</string>
+    <string name="brink_settings_category_appearance">Ọdịdị na Mmetụta</string>
+    <string name="brink_settings_category_appearance_summary">Isiokwu, ọrụ nka, widget na ụzọ mkpụmkpụ</string>
+    <string name="brink_settings_category_inbox">Ndepụta Mpempe</string>
+    <string name="brink_settings_category_inbox_summary">Bọtịnụ mpempe, oge mwepụta, ịkpọkọta na ihe nzacha</string>
+    <string name="brink_settings_category_storage">Nchekwa na Data</string>
+    <string name="brink_settings_category_storage_summary">Ojiji, nhicha, ebe na data mkpanaka</string>
+    <string name="brink_settings_category_auto_archive">Ebe Nchekwa Akpaaka</string>
+    <string name="brink_settings_category_auto_archive_summary">Chekwaa mpempe ndị a kpọrọ na ndị anaghị arụ ọrụ</string>
+    <string name="brink_settings_category_auto_download_summary">Na-esote, mpempe ọhụrụ, ndepụta ọkpụkpọ na oke</string>
+    <string name="brink_settings_category_auto_add">Tinye Akpaaka na Na-esote</string>
+    <string name="brink_settings_category_auto_add_summary">Tinye mwepụta ọhụrụ sitere na podcast ndị a họọrọ</string>
+    <string name="brink_settings_category_headphones_summary">Bọtịnụ nke gara aga na nke ọzọ, olu ibe edokwubara</string>
+    <string name="brink_settings_category_import_export">Bubata na Bupụ</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ngwa ndị ọzọ na nkwado</string>
+    <string name="brink_settings_category_privacy_summary">Ihe Brink na-echekwa na ebe ọ dị</string>
+    <string name="brink_settings_category_advanced_summary">Izi ezi ịchọ na nchekwa nwa oge</string>
+    <string name="brink_settings_category_help">Enyemaka na nzaghachi</string>
+    <string name="brink_settings_category_help_summary">Nsogbu ọkpụkpọ na nchọpụta</string>
+    <string name="brink_settings_category_about_summary">Tụọ Brink, ikikere na nsụgharị</string>
+    <string name="brink_settings_group_general">Izugbe</string>
+    <string name="brink_settings_group_queue">Ahịrị Gị</string>
+    <string name="brink_settings_group_storage">Nbudata na Nchekwa</string>
+    <string name="brink_settings_group_privacy">Nzuzo na Nke dị elu</string>
+    <string name="brink_settings_group_help">Enyemaka na Nkwado</string>
+</resources>

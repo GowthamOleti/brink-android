@@ -1,7 +1,7 @@
 <resources>
     <string name="brink_apple_sign_in">通过 Apple 登录</string>
     <string name="brink_apple_access_title">来自 iPhone 的 Brink+</string>
-    <string name="brink_apple_access_reason">曾在 iPhone 上使用 Brink？使用 Apple 登录，即可保留 Brink+ 并将媒体库迁移过来。</string>
+    <string name="brink_apple_access_reason">曾在 iPhone 上使用 Brink？使用 Apple 登录，即可保留 Brink+ 并将资料库迁移过来。</string>
     <string name="brink_apple_access_detail">请使用在 iPhone 上登录 Brink 时所用的同一 Apple 账户。</string>
     <string name="brink_apple_access_active">已恢复 Brink+</string>
     <string name="brink_apple_access_no_purchase">未找到此 Apple 账户的 Brink+ 购买记录。请在 iPhone 上以此账户登录并打开 Brink，然后在账户设置中轻点“恢复购买”，再回到这里重新检查。</string>
@@ -16,8 +16,8 @@
     <string name="brink_iphone_backup_reading">正在读取 iPhone 备份…</string>
     <string name="brink_iphone_backup_import">导入 iPhone 备份</string>
     <string name="brink_iphone_backup_detail">请选择从 iPhone 上的 Brink 导出的 .brinkbackup 文件。</string>
-    <string name="brink_iphone_backup_confirm">导入此 iPhone 媒体库？</string>
-    <string name="brink_iphone_backup_summary">备份包含 %1$d 个节目、%2$d 集单集、%3$d 个播放列表和 %4$d 个书签。导入的项目将添加到当前媒体库。你可以重新下载音频文件。</string>
+    <string name="brink_iphone_backup_confirm">导入此 iPhone 资料库？</string>
+    <string name="brink_iphone_backup_summary">备份包含 %1$d 个节目、%2$d 集单集、%3$d 个播放列表和 %4$d 个书签。导入的项目将添加到当前资料库。你可以重新下载音频文件。</string>
     <string name="brink_apple_signed_in">已通过 Apple 登录</string>
     <string name="brink_apple_checking_sign_in">正在检查 Apple 登录…</string>
     <string name="brink_apple_check_sign_in">检查 Apple 登录</string>

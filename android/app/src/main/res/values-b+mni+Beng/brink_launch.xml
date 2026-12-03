@@ -47,7 +47,7 @@
     <string name="brink_apple_check_sign_in">এপল সাইন - ইন য়েংউ</string>
     <string name="brink_apple_check_transfer_and_access">লাইব্রেরি চেক তৌ অমসুং Brink +</string>
     <string name="brink_apple_checking_sign_in">এপল সাইন - ইন তৌবা য়েংশিনবা ।</string>
-    <string name="brink_apple_sign_in">এপলগা সাইন ইন তৌ ।</string>
+    <string name="brink_apple_sign_in">এপলগা সাইন ইন তৌ</string>
     <string name="brink_apple_sign_in_expired">অদোমগী Brink সাইন - ইন অসি লোইরে । এপলগা লোয়ননা অমুক হন্না সাইন ইন তৌ ।</string>
     <string name="brink_apple_sign_in_retry">এপল সাইন - ইন লোইদ্রি । হন্না হন্না হোৎনৌ ।</string>
     <string name="brink_apple_sign_in_unavailable">এপল সাইন - ইন অসি হৌজিক লৈতে । হন্না হন্না হোৎনবিয়ু ।</string>
@@ -95,9 +95,9 @@
     <string name="brink_bedtime_update">মতম লেপথোকউ</string>
     <string name="brink_bottom_player">নীথবা নেভিগেসন</string>
     <string name="brink_car_download_episode">এপিসোদ ডাউনলোড করুন</string>
-    <string name="brink_car_queue_last">অকোনবা শেমদোক - শাদোক</string>
-    <string name="brink_car_queue_next">মখা তানা প্লে তৌ ।</string>
-    <string name="brink_card_cover">কভর তৌ ।</string>
+    <string name="brink_car_queue_last">অপ নেক্সতকী অরোইবদা হাপচিল্লু</string>
+    <string name="brink_car_queue_next">মখা তানা প্লে তৌ</string>
+    <string name="brink_card_cover">কভর</string>
     <string name="brink_card_editorial">ইদিতরেল</string>
     <string name="brink_card_format">ফোর্মেৎ</string>
     <string name="brink_card_minimal">মিনিমম ওইবা</string>
@@ -116,7 +116,7 @@
     <string name="brink_design_discover_podcasts">পোডকাস্টশিং থিজিনবা</string>
     <string name="brink_design_listening_time">তাবা মতম</string>
     <string name="brink_design_open_show_details">ওপন শোগী অকুপ্পা মরোলশিং</string>
-    <string name="brink_design_retry_artwork">অমুক হন্না থবক তৌমিন্ননবা হোৎনৌ ।</string>
+    <string name="brink_design_retry_artwork">অমুক হন্না থবক তৌমিন্ননবা হোৎনৌ</string>
     <string name="brink_design_search_options">অপশনশিং থিবিয়ু</string>
     <string name="brink_design_search_placeholder">পোডকাস্ট নত্ত্রগা এপিসোদশিং থিবিয়ু</string>
     <string name="brink_design_search_shows">শোশিং</string>
@@ -125,7 +125,7 @@
     <string name="brink_design_welcome_detail">নংনা পাম্লিবা পোদকাস্তশিং থিজিনবা , নংনা পাম্নবা শোশিং অদু মখা তানা য়েংশিনবা অমসুং মীওই খুদিংমক মশাগী ওইনা তাবা ঙমহনবা ।</string>
     <string name="brink_empty_archived">আর্কাইভ তৌরবা এপিসোদ অমত্তা লৈতে</string>
     <string name="brink_empty_archived_support">মসিগী মেনুদগী এপিসোদ অমা আর্কাইব তৌদুনা মফম অসিদা ফংনবগীদমক ।</string>
-    <string name="brink_empty_bookmarks">হৌজিক ফাওবগী ওইনা লাইরিক লাইশু তমহনবা ঙমদে ।</string>
+    <string name="brink_empty_bookmarks">হৌজিক ফাওবগী ওইনা লাইরিক লাইশু তমহনবা ঙমদে</string>
     <string name="brink_empty_bookmarks_search_support">অতোপ্পা এপিসোদ , নোত , এসরস্ত , নত্রগা ফিলতর অমা চাংয়েং তৌ ।</string>
     <string name="brink_empty_bookmarks_support">মতম অদুদা হল্লক্নবা প্লেয়রদা বুকমার্ক অমা হাপচিল্লু ।</string>
     <string name="brink_empty_clear_filters">ফিলতরশিং লৌথোকউ</string>
@@ -140,23 +140,23 @@
     <string name="brink_empty_downloads_offline">এপিসোদ অমত্তা ওফলাইনদা সেভ তৌদে</string>
     <string name="brink_empty_downloads_search">মমৈথংদা লৈবা ডাউনলোডশিং লৈতে</string>
     <string name="brink_empty_downloads_support">এপিসোদ অমা ওনলাইনদা লৈদুনা মসিবু ওফলাইনদা তাবা ওইনা সেভ তৌনবা ডাউনলোড অমদা টেপ তৌ ।</string>
-    <string name="brink_empty_expected_releases">হৌজিক ফাওবদা ফোঙখ্রবা লাইরিক কয়া অমসু ফোঙদ্রি ।</string>
+    <string name="brink_empty_expected_releases">হৌজিক ফাওবদা ফোঙখ্রবা লাইরিক কয়া অমসু ফোঙদ্রি</string>
     <string name="brink_empty_files">ইমপোর্ত তৌরবা ওদিও লৈতে</string>
     <string name="brink_empty_files_support">ওদিও ফাইল অমা Brink দা তাবা ওইনা ইম্পোর্ত তৌ ।</string>
     <string name="brink_empty_in_progress">ইৎথ্নোগ্রফিগী থবকসু লেপ্পা লৈতে</string>
     <string name="brink_empty_in_progress_support">অদোম্না তাবা হৌরকপা এপিসোদশিং অসি মফম অসিদা উবা ফংগনি ।</string>
     <string name="brink_empty_inbox_checking">মখা তাবা শোশিং য়েংশিনবা . . .</string>
-    <string name="brink_empty_inbox_filters">ফিলতরশিং অসিগা এপিসোদ অমত্তা চূনদে ।</string>
+    <string name="brink_empty_inbox_filters">ফিলতরশিং অসিগা এপিসোদ অমত্তা চূনদে</string>
     <string name="brink_empty_inbox_priority">প্রাইওরিটি শোদগী রিলিজ অমত্তা লৈতে</string>
     <string name="brink_empty_inbox_priority_support">মসিগী অনৌবা এপিসোদশিং য়েংনবগীদমক মরু ওইবা ওইনা মখা তারকপা শো অমা মফম অসিদা মশক তাকপা ।</string>
     <string name="brink_empty_inbox_today">ঙসি ফোংবা ফোঙদোক্লোই</string>
-    <string name="brink_empty_inbox_week">চয়োল অসিদা রিলিজ অমত্তা লৌদে ।</string>
-    <string name="brink_empty_inbox_window">নৌনা ফোংখিবা লাইরিক কয়া অমসু নত্তে ।</string>
+    <string name="brink_empty_inbox_week">চয়োল অসিদা রিলিজ অমত্তা লৌদে</string>
+    <string name="brink_empty_inbox_window">নৌনা ফোংখিবা লাইরিক কয়া অমসু নত্তে</string>
     <string name="brink_empty_inbox_window_support">অদোম্না মখা তানা চৎলিবা পোদকাস্তশিংদগী অনৌবা এপিসোদশিং মফম অসিদা উবা ফংগনি ।</string>
     <string name="brink_empty_inbox_yesterday">গতকাল মুক্তি নেই</string>
     <string name="brink_empty_internet_settings">ইন্তর্নেৎ সেতিংশিং</string>
     <string name="brink_empty_liked">পামদবা এপিসোদ অমত্তা লৈতে</string>
-    <string name="brink_empty_liked_support">মফম অসিদা ফংনবগীদমক এপিসোদ অমা ওইনা য়েংবীয়ু ।</string>
+    <string name="brink_empty_liked_support">এপিসোদ অমা লাইক তৌরো, মফম অসিদা ফংগনি।</string>
     <string name="brink_empty_offline">ইন্তর্নেৎ কনেক্সন অমত্তা লৈতে</string>
     <string name="brink_empty_offline_chapters">এপিসোদ অসিগী চেপ্তর মার্করশিং লোদ তৌনবা ইন্তর্নেত্তা কনটেক্ত তৌ ।</string>
     <string name="brink_empty_offline_inbox">অনৌবা এপিসোদশিংগীদমক্তা মখা তারকপা পোদকাস্তশিং য়েংনবা কনৈকট তৌ ।</string>
@@ -169,26 +169,26 @@
     <string name="brink_empty_offline_youtube">YouTube দগী ভিদিওশিং লৌশিন্নবা ইন্তর্নেত্তা কনৈকট তৌ ।</string>
     <string name="brink_empty_onboarding_support">মমিং ওইনা পোদকাস্ত অমা থিবিয়ু নত্রগা ৱারোলশিং অমুক হন্না হাপচিল্লু ।</string>
     <string name="brink_empty_onboarding_unavailable">পোডকাস্তশিং লৈতে</string>
-    <string name="brink_empty_playlist">প্লে - লিস্ট অসি পোজিতিব ওই ।</string>
+    <string name="brink_empty_playlist">প্লে - লিস্ট অসি পোজিতিব ওই</string>
     <string name="brink_empty_playlist_support">প্লে - লিষ্ট অসিদা হাপচিল্লকপদা এপিসোদ অমগী মেনু শিজিন্নৌ ।</string>
     <string name="brink_empty_playlists">প্লে - লিস্ট অমত্তা লৈতে</string>
     <string name="brink_empty_queue">অপ নেক্সট খালি</string>
     <string name="brink_empty_queue_search">অপ নেক্সততা মান্নবা এপিসোদ অমত্তা লৈতে</string>
-    <string name="brink_empty_recent_listening">ইকুই কুইদ্রিবা ৱারী শান্নরমদে ।</string>
+    <string name="brink_empty_recent_listening">ইকুই কুইদ্রিবা ৱারী শান্নরমদে</string>
     <string name="brink_empty_recent_listening_support">হৌখিবা নুমিৎ 30নিগী থবক থৌরমশিং য়েংনবা মফম অসিদা ইপিসোদ অমা তাবা ।</string>
     <string name="brink_empty_search_support">অতোপ্পা থিবদা চাংয়েং তৌরো নত্রগা থিবগী লমদু মুত্থৎউ ।</string>
     <string name="brink_empty_settings">মান্নবা সেতিং লৈতে</string>
     <string name="brink_empty_show_episodes">এপিসোদ অমত্তা লৈতে</string>
     <string name="brink_empty_show_load_failed">এপিসোদশিং লৌশিনবা ঙমদে</string>
     <string name="brink_empty_show_refresh_failed">এপিসোদশিং রিফ্রেশ তৌবা ঙমদে</string>
-    <string name="brink_empty_smart_playlist">হায়রিবা চৎন - কাঙলোনশিং অসিগী মরী লৈনবা এপিসোদ অমত্তা লৈতে ।</string>
+    <string name="brink_empty_smart_playlist">হায়রিবা চৎন - কাঙলোনশিং অসিগী মরী লৈনবা এপিসোদ অমত্তা লৈতে</string>
     <string name="brink_empty_smart_playlist_support">নিয়মশিং শেমদোকউ নত্রগা শো কয়া হেন্না য়েংউ । মান্নবা এপিসোদশিং অদু মশানা মশাবু উৎপা ঙম্মি ।</string>
     <string name="brink_empty_youtube_unavailable">ভিডিওশিং লোড তৌবা ঙমদে</string>
     <string name="brink_episode_listening_progress">ইৎথ্নোগ্রফিগী ৱারোল</string>
     <string name="brink_episode_play_from">প্লে ফ্রম %1$s</string>
     <string name="brink_episode_season_number">ঋতু %1$d</string>
     <string name="brink_history_empty_detail">এপিসোদশিং অসি নংনা তাবা হৌখ্রবা মতুংদা মফম অসিদা উবা ফংই ।</string>
-    <string name="brink_history_episodes">পুৱারীদা অসুম্বগী</string>
+    <string name="brink_history_episodes">পুৱারীদা লৈরিবা এপিসোদশিং</string>
     <string name="brink_history_more">লোড আরো · %1$d এর %2$d</string>
     <string name="brink_history_no_episodes">ৱারী লীবা হৌদ্রি</string>
     <string name="brink_history_search_empty">এপিসোদকী মমিং নত্ত্রগা পোদকাস্তকী মমিং অমা চাংয়েং তৌ ।</string>
@@ -203,7 +203,7 @@
     <string name="brink_inbox_expected_explanation">অনুমানগুলি আপনি অনুসরণ করা শোগুলির সাম্প্রতিক রিলিজ হিস্ট্রি ব্যবহার করে ।</string>
     <string name="brink_inbox_expected_no_follows">পোডকাস্ত অমা য়েংদুনা মসিগী মথংগী রিলিজশিং য়েংসি ।</string>
     <string name="brink_inbox_expected_releases">ফোংবা পাম্লিবা ফিল্মশিং</string>
-    <string name="brink_inbox_expected_today">ঙসি মথৌ পাংথোকহনখ্রে ।</string>
+    <string name="brink_inbox_expected_today">ঙসি মথৌ পাংথোকহনখ্রে</string>
     <string name="brink_inbox_expected_tomorrow">আগামীকাল ( পুং 24 )</string>
     <string name="brink_inbox_released_today">ঙসি ফোংখিবা</string>
     <string name="brink_iphone_backup_confirm">মসিগী iPhone লাইব্রেরী অসি ইমপোর্ত তৌব্রা ?</string>
@@ -224,17 +224,18 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">মপুং ফানা লোইশিল্লবা মেম্বরশিপশিং থমগনি । ফাইল অদু অমুক হন্না চাংয়েং তৌনবগীদমক অমুক হন্না ইমপোর্ত তৌ ; হৌজিক লৈরিবা মখা তাবা অসি থাদোরক্কনি ।</string>
     <string name="brink_label_customize_inbox">ইনবক্স অদু কাষ্টোমাইজ তৌ</string>
     <string name="brink_label_delete">%1$s লৌথোকব্রা ?</string>
+    <string name="brink_bookmark_delete_title">বুকমার্ক অসি মুত্থৎকদ্রা?</string>
     <string name="brink_label_downloaded">%1$d ডাউনলোড করা হয়েছে</string>
     <string name="brink_label_episode_artwork">এপিসোদ আর্তর্কঃ %1$s</string>
     <string name="brink_label_episodes">%1$d এপিসোদশিং</string>
     <string name="brink_label_episodes_2">%1$s এপিসোদশিং</string>
     <string name="brink_label_filters">ফিলতর্স</string>
     <string name="brink_label_group">গ্রুপকী মীওইশিং</string>
-    <string name="brink_label_hide_played">খেলা Hide</string>
+    <string name="brink_label_hide_played">প্লে তৌরবাশিং লোত্তুনা থম</string>
     <string name="brink_label_hide_show_from_inbox">ইনবোক্সতগী শো মুত্থৎলু</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s অসি দউনলোড তৌদ্রি । স্ত্রিমিংদা মোবাইল দেতা শীজিন্নৈ ।</string>
     <string name="brink_label_length_genre_filters">অশাংবা অমসুং জেনরী ফিলতরশিং</string>
-    <string name="brink_label_link_at">লিঙ্ক অসি %1$s দা লৈ ।</string>
+    <string name="brink_label_link_at">লিঙ্ক অসি %1$s দা লৈ</string>
     <string name="brink_label_load_more">অহেনবা লোড তৌবা</string>
     <string name="brink_label_load_more_episodes_of">আরও এপিসোদ লোড করুন · %1$d এর %2$d</string>
     <string name="brink_label_load_more_of">লোড আরো · %1$d এর %2$d</string>
@@ -247,7 +248,7 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos স্পিকর অমত্তা ফংদ্রবা । ফোন অসি চপ মান্নবা Wi-Fi দা লৈ হায়না চাং য়েংউ ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d এর %2$d চেক করা হয়েছে · %3$d অনুসরণ করা হয়েছে · %4$d অনুপলব্ধ</string>
     <string name="brink_label_page">পেজ %1$d</string>
-    <string name="brink_label_played_inactive">খেলাঃ %1$s · নিষ্ক্রিয়ঃ %2$s</string>
+    <string name="brink_label_played_inactive">প্লে তৌরবা: %1$s · নিষ্ক্রিয়: %2$s</string>
     <string name="brink_label_podcast_import">পোডকাস্ট ইম্পোর্ত</string>
     <string name="brink_label_preview_of_the_first_episodes">অহানবা %1$d এপিসোদশিংগী প্রিভিউ</string>
     <string name="brink_label_releases_from">ফোংবা</string>
@@ -264,12 +265,12 @@
     <string name="brink_label_selected">%1$d নির্বাচিত</string>
     <string name="brink_label_share_podcasts">পোডকাস্তশিং শেয়র তৌ %1$d</string>
     <string name="brink_label_show">উৎপা</string>
-    <string name="brink_label_shuffle_up_next">অকোনবদা অমুক হন্না শেম - শাবা</string>
+    <string name="brink_label_shuffle_up_next">অপ নেক্সত শফল তৌ</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos না পব্লিসরগী ওদিও অসি হকথেংননা স্ত্রিম তৌই । সাইলেন্স ত্রিমিং অমসুং ভোল্যুম বুস্ত অসি ফোন অসিদা খক্তমক শীজিন্নৈ ।</string>
     <string name="brink_label_sort">অমনোযোগী শিক্ষার্থী</string>
     <string name="brink_label_speaker_controls">স্পিকার কন্ট্রোলশিং</string>
-    <string name="brink_label_speakers_on_this_wi_fi">এই Wi-Fi - এর উপর বক্তারা</string>
-    <string name="brink_label_stop_and_continue_on_phone">ফোনদা ৱা ঙাংবা অমসুং মখা চত্থবা</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Wi-Fi অসিদা লৈরিবা স্পীকরশিং</string>
+    <string name="brink_label_stop_and_continue_on_phone">লেপহল্লু অমসুং ফোনদা মখা চত্থরো</string>
     <string name="brink_label_stop_import">ইম্পোর্ত তৌবা থিংলু</string>
     <string name="brink_label_unhide">অমনোযোগী শিক্ষার্থী</string>
     <string name="brink_label_use_mobile_data">মোবাইল দেতা ব্যবহার করুন</string>
@@ -294,11 +295,11 @@
     <string name="brink_library_folder_selected_count">শো · %1$d খনগৎখ্রে</string>
     <string name="brink_library_hide_played">খেলা খেলনা খেলনা</string>
     <string name="brink_library_large_grid">অচৌবা গ্রিড</string>
-    <string name="brink_library_liked">পছন্দ হয়েছে ।</string>
+    <string name="brink_library_liked">পাম্লবা</string>
     <string name="brink_library_move_down">%1$s নমথবা</string>
     <string name="brink_library_move_to_top">%1$s খ্বাইদগী ৱাংবা মফমদা লৈয়ু</string>
     <string name="brink_library_move_up">%1$s ওপরে</string>
-    <string name="brink_library_no_folders">হৌজিক ফাওবগী ওইনদি ত্রাঞ্জেক্সন অমত্তা লৌদে ।</string>
+    <string name="brink_library_no_folders">হৌজিক ফাওবগী ওইনদি ত্রাঞ্জেক্সন অমত্তা লৌদে</string>
     <string name="brink_library_no_follows">মখা তাবা শোশিং লৈতে</string>
     <string name="brink_library_no_matches">মেচিনিং নাই</string>
     <string name="brink_library_no_suggestions">অনৌবা ফোল্ডরগী ৱারোল লৈতে</string>
@@ -309,9 +310,9 @@
     <string name="brink_library_share_shows">শিয়র শোশিং</string>
     <string name="brink_library_show_played">প্লে তৌবা শোশিং উৎলকউ</string>
     <string name="brink_library_sort_by">শম্না শান্না</string>
-    <string name="brink_library_suggestions_empty">ফাইল তৌদবা শোশিংনা কাংলুপ অমা শেয়র তৌবা মতমদা ৱাফমশিং থোরকই ।</string>
+    <string name="brink_library_suggestions_empty">ফোল্ডরদা থম্দবা শোশিংনা মখল অমা শেয়র তৌবা মতমদা ৱাফমশিং উৎলি।</string>
     <string name="brink_library_your_podcasts">মাগী পোডকাস্তশিং</string>
-    <string name="brink_link_accounts">এপল অমসুং গুগল একাউন্তশিং লিঙ্ক তৌ ।</string>
+    <string name="brink_link_accounts">এপল অমসুং গুগল একাউন্তশিং লিঙ্ক তৌ</string>
     <string name="brink_link_already_linked">হায়রিবা একাউন্তশিং অসিগী মনুংদগী অমদা হান্না লাইব্রেরী লিঙ্ক অমা লৈ । অতোপ্পা একাউন্ট খনদ্রিঙৈগী মমাংদা লিঙ্ক অদু ককথৎউ ।</string>
     <string name="brink_link_apple_account">অ্যাপল একাউন্ট</string>
     <string name="brink_link_apple_signed_in">এপলগা খুৎশম্নদুনা</string>
@@ -329,29 +330,29 @@
     <string name="brink_notification_refresh_channel">পোডকাস্ট রিফ্রেশ</string>
     <string name="brink_notification_refresh_progress">%1$d এর %2$d শো</string>
     <string name="brink_notification_refreshing">রিফ্রাসিং পোডকাস্ট</string>
-    <string name="brink_notification_reminder_body">করিগুম্বা করিগুম্বা অঙাং অদু লৈখ্রবদি , মদুগী পোডকাস্ত অমসুং অপ নেক্সত অসি শেমগনি ।</string>
+    <string name="brink_notification_reminder_body">অদোম শেমলবা মতমদা অদোমগী পোডকাস্ট অমসুং অপ নেক্সত শেম্লে।</string>
     <string name="brink_notification_reminder_channel">রিমেন্দরশিং লৌশিনবা</string>
     <string name="brink_notification_reminder_title">য়াম্না ফজনা তাবা মতম</string>
     <string name="brink_onboarding_brand">Brink</string>
-    <string name="brink_onboarding_cancel">মদু লেপকনু ।</string>
+    <string name="brink_onboarding_cancel">ককপা</string>
     <string name="brink_onboarding_catalog_unavailable">Brink শো কয়া ফংদ্রবসু ফংলমদে । অমুক হন্না চাংয়েং তৌনবগীদমক অমুক হন্না কনৈকট তৌ ।</string>
     <string name="brink_onboarding_choose">ফাইল OPML আপলোড করুন</string>
     <string name="brink_onboarding_choose_different">অতোপ্পা ফাইল অমা খনবিয়ু</string>
     <string name="brink_onboarding_clear_search">থিজিন হুমজিল্লু</string>
     <string name="brink_onboarding_continue_empty">মখা তানা মখা তানা য়েংশিনবা</string>
-    <string name="brink_onboarding_continue_library">হৌজিক লৈরিবা লাইব্রেরীগা লোইননা মখা চত্থৌ ।</string>
+    <string name="brink_onboarding_continue_library">হৌজিক লৈরিবা লাইব্রেরীগা লোইননা মখা চত্থৌ</string>
     <string name="brink_onboarding_dismiss">দিসমিস</string>
-    <string name="brink_onboarding_done">তৌরে ।</string>
+    <string name="brink_onboarding_done">তৌরে</string>
     <string name="brink_onboarding_error">করিগুম্বা খরা থোক্লে । অমুক হন্না হোৎনৌ ।</string>
-    <string name="brink_onboarding_following">মথংদা ৱা ঙাংবা</string>
+    <string name="brink_onboarding_following">ফোলো তৌরিবা</string>
     <string name="brink_onboarding_google">গুগলের সাথে যোগাযোগ করুন</string>
     <string name="brink_onboarding_guest">মীথুংলেন ওইনা মখা চত্থবা</string>
     <string name="brink_onboarding_import_action">ইম্পোর্ত তৌবা</string>
-    <string name="brink_onboarding_import_detail">Pocket Casts দগী অদোম্না হান্না চৎলম্বা পোদকাস্তশিং অদু পুশিল্লু ।</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts অমসুং অতোপ্পা পোদকাস্ত এপশিংদা অদোম্না হান্না চৎলম্বা পোদকাস্তশিং অদু পুশিল্লু।</string>
     <string name="brink_onboarding_import_progress">%1$d এর %2$d চেক করা হয়েছে</string>
-    <string name="brink_onboarding_import_skip">হৌজিক্কী ওইনা শিজিন্নগদবা শেন্দোয়</string>
+    <string name="brink_onboarding_import_skip">হৌজিক্কী ওইনা থাদোকপা</string>
     <string name="brink_onboarding_import_summary">%1$d ফলোয়িং · %2$d ইতিমধ্যেই ফলোয়িং · %3$d অনুপলব্ধ</string>
-    <string name="brink_onboarding_import_title">অদোমগী শোশিং অদু Brink দা পুশিল্লু ।</string>
+    <string name="brink_onboarding_import_title">অদোমগী শোশিং অদু Brink দা পুশিল্লু</string>
     <string name="brink_onboarding_importing">পোডকাস্টশিং ইম্পোর্ত তৌবা ।</string>
     <string name="brink_onboarding_intro_detail">Brink অসিনা নংনা হেন্না ফজনা তাবা , মরুওইবা মতমশিংবু নোতশিংগা লোয়ননা সেভ তৌবা অমসুং নংনা পাম্লিবা অদুগী মখা পোন্না করি পাংথোক্কদগে হায়বদু খঙদোকপদা মতেং পাংই ।</string>
     <string name="brink_onboarding_intro_title">মফম অমখক্তদা শিজিন্নবা ।</string>
@@ -359,7 +360,7 @@
     <string name="brink_onboarding_opml_card_detail">Pocket Casts দগী এক্সপোর্ত তৌবা সবস্ক্রিপ্সন ফাইল অমা খল্লু ।</string>
     <string name="brink_onboarding_opml_help">মতৌ করম্না ঐনা OPML ফাইল অমা লৌগদগে ?</string>
     <string name="brink_onboarding_opml_help_footnote">OPML ফাইল অমনা অদোম্না মখা তানা চৎলিবা শোশিং অদু পুথোরকই । প্লে তৌবা এপিসোদশিং অমসুং তাবা পোজিসনশিংনা মখা তানা ওইদে ।</string>
-    <string name="brink_onboarding_opml_help_title">OPML ফাইল অমা এক্সপোর্ত তৌ ।</string>
+    <string name="brink_onboarding_opml_help_title">OPML ফাইল অমা এক্সপোর্ত তৌ</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">ইম্পোর্ত অমসুং এক্সপোর্ত OPML দা টেপ তৌ ।</string>
     <string name="brink_onboarding_pocket_profile">Pocket Casts ওপন তৌ অদুগা প্রোফাইলদা টেপ তৌ ।</string>
@@ -369,7 +370,7 @@
     <string name="brink_onboarding_reading">লাইরিক লাইশু তমহনবা . . .</string>
     <string name="brink_onboarding_replay_detail">অদোম্না পাম্লিবা অপাম্বা অদু খল্লু অমসুং মখা তানা চৎনবগীদমক অনৌবা পোদকাস্তশিং থিবিয়ু ।</string>
     <string name="brink_onboarding_results">ফলশিং য়েংসি</string>
-    <string name="brink_onboarding_retry">হন্না হন্না ময়াম পুম্নমকপু হন্না - হন্না ইন্ননবা কৌশিঞ্জবা ।</string>
+    <string name="brink_onboarding_retry">হন্না হন্না ময়াম পুম্নমকপু হন্না - হন্না ইন্ননবা কৌশিঞ্জবা</string>
     <string name="brink_onboarding_return_to_picks">পোডকাস্ট পিকশিংদা অমুক হন্না চঙশিনবিয়ু</string>
     <string name="brink_onboarding_review">সাবস্ক্রিপসনশিং য়েংসি</string>
     <string name="brink_onboarding_saving">মাগী ৱাখল্লোনশিংবু য়োকখৎপা . . .</string>
@@ -381,30 +382,32 @@
     <string name="brink_onboarding_screenshot_no_matches">শোশিং অসি মান্নদে । মপুং ওইবা শোশিংগী মমিংশিং উবা ফংবা স্ক্রীনশোটশিং য়েংউ ।</string>
     <string name="brink_onboarding_screenshot_read_as">%1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink হায়রিবা স্ক্রীনশোটশিং অসি খঙবা ঙমখিদে । তোঙানবা ইমেজশিং খনবিয়ু অমসুং অমুক হন্না হোৎনৌ ।</string>
-    <string name="brink_onboarding_screenshot_review">ম্যাচশিং য়েংশিনবা</string>
+    <string name="brink_onboarding_screenshot_review">মান্নবাশিং য়েংশিনবা</string>
     <string name="brink_onboarding_screenshot_review_detail">অদোম্না মখা চত্থবা পাম্বিবগে হায়না উৎলিবা শোশিং অদু খল্লু ।</string>
     <string name="brink_onboarding_screenshot_scanning">পোডকাস্টকী মমিংশিং য়েংসি . . .</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts দা , পোদকাস্তশিং ওপন তৌ , দৎ অহুমগী মেনুদা টেপ তৌ , মদুগী মতুংদা লেৱাউৎকী মখাদা লিস্ত খনবিয়ু ।</string>
     <string name="brink_onboarding_screenshot_tip_names">শোগী মমিংশিং মপুং ফানা উবা ফংহনবিয়ু । অদোম্না স্ক্রীনশোট 10 ফাওবা লৌবা য়াগনি ।</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink অসিনা খুৎলাই অসিদা লৈরিবা মমিশিং অদু নৈনৈ অমসুং দাইরেক্তরী থিবগীদমক ওইথোকপা য়াবা শোগী মমিংশিং শীজিন্নৈ ।</string>
-    <string name="brink_onboarding_screenshot_tip_review">মেচশিং অদু য়েংউ অমসুং মখা তারকপা শোশিং অদু খনবিয়ু ।</string>
+    <string name="brink_onboarding_screenshot_tip_review">মান্নবাশিং য়েংশিল্লগা ফোলো তৌগদবা শোশিং খনবিয়ু।</string>
     <string name="brink_onboarding_screenshot_title">স্ক্রিনশট আপলোড করুন</string>
     <string name="brink_onboarding_screenshot_unavailable">পোদকাস্ত থিবগী থবক অসি লোইদ্রি । অমুক হন্না কন৆ক্ট্ তৌ অদুগা অমুক হন্না হোৎনৌ ।</string>
     <string name="brink_onboarding_search">পোডকাস্টশিং থিবিয়ু</string>
     <string name="brink_onboarding_search_empty">পোদকাস্ত অমত্তা ফংলমদে । অতোপ্পা থিবিয়ু ।</string>
-    <string name="brink_onboarding_see_all">পুম্নমক য়েংসি ।</string>
+    <string name="brink_onboarding_see_all">পুম্নমক য়েংসি</string>
     <string name="brink_onboarding_setup">পোডকাস্টশিং শেম - শাবা</string>
     <string name="brink_onboarding_signing_in">সাইন ইন করুন ।</string>
-    <string name="brink_onboarding_start">ৱা ঙাংবা হৌই ।</string>
+    <string name="brink_onboarding_start">ৱা ঙাংবা হৌই</string>
     <string name="brink_onboarding_suggestions">মখা তানা চৎথগদবা পোদকাস্তশিং খনবিয়ু</string>
-    <string name="brink_onboarding_suggestions_detail">শো খরা চৎলগা হৌদোক্নবা হোৎনৌ । মখোয়গী অকোয়বদা চান - থক্নবা কয়া লৈ ।</string>
-    <string name="brink_onboarding_tap_to_continue">মখা চত্থনবা মফম অমহেক্তদা টেপ তৌ ।</string>
-    <string name="brink_onboarding_top_chart">খ্বাইদগী ৱাংবা %1$s</string>
-    <string name="brink_onboarding_topics">ঐনা থেংনরখিবা মীশিংগী মরত্ত া অচৌবা মাঙজবা অমা ।</string>
+    <string name="brink_onboarding_suggestions_detail">হৌদোক্নবা শো খরা ফোলো তৌরো। অদোমগী ফীদ মখোয়গী অকোয়বদা হেনগৎলক্কনি।</string>
+    <string name="brink_onboarding_follow_requirement">Brink সেতঅপ লোইশিন্নবা খ্বাইদগী হন্থবদা পোদকাস্ত %1$d মখা চৎথবিয়ু।</string>
+    <string name="brink_onboarding_follow_progress">পোদকাস্ত %2$d গী মনুংদগী %1$d</string>
+    <string name="brink_onboarding_tap_to_continue">মখা চত্থনবা মফম অমহেক্তদা টেপ তৌ</string>
+    <string name="brink_onboarding_top_chart">%1$s দা খ্বাইদগী ৱাংবা</string>
+    <string name="brink_onboarding_topics">ঐনা থেংনরখিবা মীশিংগী মরত্ত া অচৌবা মাঙজবা অমা</string>
     <string name="brink_onboarding_topics_detail">ৱাহৈদুগা মান্নবা হীরমশিংদুদা নাকোয়নবা । Brink অদোম্না তাবা মতমদা তম্লি ।</string>
     <string name="brink_open_show">ওপন শো</string>
     <string name="brink_playback_audio">ৱা ঙাংবা অমসুং ৱা ঙাংবা</string>
-    <string name="brink_playback_autoplay">মখা তানা মখা তানা শান্নদুনা চৎলু ।</string>
+    <string name="brink_playback_autoplay">অপ নেক্সত লোইরবা মতুংদসু প্লে তৌবা মখা চত্থউ</string>
     <string name="brink_playback_custom_audio">স্পিড অমসুং সাউন্দ অদু কাস্তাৱাইজ তৌ</string>
     <string name="brink_playback_custom_skip">স্কিপ বতনশিং মওং চুম্না শেম্মু</string>
     <string name="brink_playback_defaults_summary">এপ দিফল্তশিং অদু মখা তানা চৎলিবা পোদকাস্তশিংনা শীজিন্নৈ ।</string>
@@ -425,27 +428,27 @@
     <string name="brink_player_episode_notes">ইপোৎ - ইপোৎশিংগী ৱারোলশিং</string>
     <string name="brink_player_episode_video">ভিডিও কভরেজ</string>
     <string name="brink_player_move_earlier">হান্না চৎখিবা %1$s</string>
-    <string name="brink_player_move_later">মতুংদা হোংবা %1$s</string>
-    <string name="brink_player_move_to_top_of_more">%1$s দা হেন্না ৱাংবা মফমদা চৎথোক - চৎশিন তৌবা</string>
+    <string name="brink_player_move_later">%1$s মতুংদা চৎহল্লু</string>
+    <string name="brink_player_move_to_top_of_more">%1$s \"অহেনবা\" গী খ্বাইদগী মথক্তা চৎহল্লু</string>
     <string name="brink_player_position">প্লেব্যাক পোজিসন</string>
-    <string name="brink_player_prioritize_more_actions">অহেনবা থবক - থৌরমশিংদা শরুক য়াবা</string>
+    <string name="brink_player_prioritize_more_actions">\"অহেনবা\" থবক-থৌরমশিংদা মমাংদা থম্মু</string>
     <string name="brink_player_prioritize_more_actions_hint">মোরদা ইহান হান্না উৎলিব শোর্টকটশিং অদু খল্লু ।</string>
     <string name="brink_player_speed_description">প্লেব্যাক স্পিড , %1$s বার</string>
     <string name="brink_player_strip">প্লেয়র স্ট্রিপ</string>
     <string name="brink_player_strip_description">নেভিগেসন বারগী মখাদা কম্পেক্ত পোর্ত্রেট লেআউটশিংদা দোক তৌখি ।</string>
     <string name="brink_podcast_settings_alerts">অনৌবা এপিসোদশিং</string>
     <string name="brink_podcast_settings_archive_rules">করম্বা এপিসোদশিং আর্কাইব তৌবা য়াবগে</string>
-    <string name="brink_podcast_settings_archive_summary">প্লে তৌবা নৎত্রগা অরিবা এপিসোদশিং লোত্তুনা থমগদবনি ।</string>
+    <string name="brink_podcast_settings_archive_summary">প্লে তৌবা নৎত্রগা অরিবা এপিসোদশিং লোত্তুনা থমগদবনি</string>
     <string name="brink_podcast_settings_custom_list">ইপোৎ - ইপোৎশিংগী লিস্ত শেমদোক্নবা</string>
     <string name="brink_podcast_settings_display_summary">গ্রুপকী ওইবা অমসুং কাংলুপকী ওইবা ৱারোলশিং</string>
     <string name="brink_podcast_settings_downloads_summary">অটোমেটিক ডাউনলোড এবং পর্ব সীমা</string>
     <string name="brink_podcast_settings_episode_list">এপিসোদ লিস্ত</string>
     <string name="brink_podcast_settings_list_defaults">এপ দিফল্তশিংঃ %1$s · %2$s</string>
     <string name="brink_podcast_settings_pin">পোডকাস্টকী শোর্টকত হাপচিল্লু</string>
-    <string name="brink_podcast_settings_pin_summary">মসিগী পোদকাস্ত অসি য়ুমগী স্ক্রীনদগী হাংদো ।</string>
+    <string name="brink_podcast_settings_pin_summary">মসিগী পোদকাস্ত অসি য়ুমগী স্ক্রীনদগী হাংদো</string>
     <string name="brink_podcast_settings_playback_summary">অমানিশা , অমানিশা অমসুং</string>
-    <string name="brink_podcast_settings_playlists_summary">পোডকাস্ট অসি স্মার্ট প্লেলিস্ততা হাপচিল্লু ।</string>
-    <string name="brink_podcast_settings_priority">Home ফরেক্সকপি</string>
+    <string name="brink_podcast_settings_playlists_summary">পোডকাস্ট অসি স্মার্ট প্লেলিস্ততা হাপচিল্লু</string>
+    <string name="brink_podcast_settings_priority">হোমদা মমাংদা থম্মু</string>
     <string name="brink_podcast_settings_queue_summary">অনৌবা এপিসোদশিং অপ নেক্সততা হাপচিল্লু</string>
     <string name="brink_podcast_settings_sort_group">গ্রুপকী ৱারেপ লৌবদা অমসুং</string>
     <string name="brink_podcast_settings_title">পোডকাস্ট সেতিংশিং</string>
@@ -457,6 +460,7 @@
     <string name="brink_profile_photo_picker_failed">ফোতো পিকরনা হাংদোকপসু ঙমখিদে । অমুক হন্না হোৎনৌ ।</string>
     <string name="brink_profile_remove_photo">ফোতো লৌথোকউ</string>
     <string name="brink_profile_system_notifications">সিস্টেম বিজ্ঞপ্তি</string>
+    <string name="brink_profile_backup_account_detail">বেকঅপশিং য়েংশিনবিয়ু অমসুং সেভ তৌরবা ভর্সনশিং য়েংবিয়ু।</string>
     <string name="brink_profile_theme">অমনোযোগী শিক্ষার্থী</string>
     <string name="brink_profile_view_stats">শোনার স্তেতিস্তিক্স য়েংসি</string>
     <string name="brink_publisher_ad_skip">পাবলিসরনা মার্ক তৌবা এদ অদু থাদোক্লকউ</string>
@@ -465,17 +469,17 @@
     <string name="brink_queue_history_add_missing">য়াওদবা এপিসোদশিং হাপচিনবা</string>
     <string name="brink_queue_history_replace">অকোনবদা অমুক হন্না শেম - শাবা</string>
     <string name="brink_queue_history_replace_description">সেভ তৌরবা এপিসোদশিং অসিনা ৱেতিং এপিসোদশিংবু মহুৎ শিন্দগনি । অদোম্না প্লে তৌরিবা এপিসোদনা অদু লৈরিবা মফমদুবু লেপ্লি ।</string>
-    <string name="brink_queue_history_replace_title">মথংগী সারিদা করি তৌগে ?</string>
+    <string name="brink_queue_history_replace_title">অদোমগী অপ নেক্সত সারি মহুৎ শিন্দগে?</string>
     <string name="brink_queue_open_inbox">ইনবক্স হাংদো</string>
     <string name="brink_queue_play_time">প্লে · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s বাম</string>
+    <string name="brink_queue_row_time_left">%1$s লৈরি</string>
     <string name="brink_queue_search">মখা তানা থিজিন হুমজিল্লু</string>
     <string name="brink_queue_search_count">%1$d এর %2$d এপিসোদ ম্যাচ</string>
-    <string name="brink_queue_search_failed">মখা তাবা মতমদা থিজিনবা ঙম্লোই ।</string>
+    <string name="brink_queue_search_failed">অপ নেক্সততা থিবা ঙম্লমদে</string>
     <string name="brink_queue_search_hint">শো , এপিসোদ নত্ত্রগা নোত</string>
-    <string name="brink_queue_searching">মতুংদা অমুক থোক ৱা . . .</string>
+    <string name="brink_queue_searching">অপ নেক্সততা থিরি…</string>
     <string name="brink_queue_time_known">%1$s · %2$s</string>
-    <string name="brink_queue_time_left">%1$s · %2$s বাম</string>
+    <string name="brink_queue_time_left">%1$s · %2$s লৈরি</string>
     <string name="brink_search_bookmarks">বুকমার্কশিং থিবিয়ু</string>
     <string name="brink_search_collection">শোক্নরিবা এপিসোদশিং</string>
     <string name="brink_search_downloads">ডাউনলোডগুলি সন্ধান করুন</string>
@@ -484,25 +488,30 @@
     <string name="brink_select_shown">উৎলিবদু খনবিয়ু</string>
     <string name="brink_settings_home_sections">হোমপেজশিং</string>
     <string name="brink_settings_update_preferences">অপদেট তৌবা প্রিফরেন্সশিং</string>
-    <string name="brink_show_listened">%1$s এর %2$s শ্রবণ</string>
-    <string name="brink_show_listened_unknown_duration">%1$s শ্রবণ করুন</string>
+    <string name="brink_show_listened">%2$s গী মনুংদা %1$s তারে</string>
+    <string name="brink_show_listened_unknown_duration">%1$s তারে</string>
     <string name="brink_sleep_timer_notification">Brink স্লিপ টাইমার</string>
-    <string name="brink_sleep_timer_remaining">মতম লেপ্পি ।</string>
+    <string name="brink_sleep_timer_remaining">মতম লেপ্পি</string>
     <string name="brink_stats_all_time">মতম পুম্বদা লৈবা</string>
     <string name="brink_stats_load_failed">স্তেতিসশিং তাবা মতমদা লৌশিনবা ঙমদে ।</string>
     <string name="brink_stats_since">যেহেতু %1$s</string>
     <string name="brink_stats_this_year">চহী অসিগী ওইনা</string>
     <string name="brink_strip_loading">প্লেবেক লৌশিনবা</string>
     <string name="brink_strip_more_actions">অহেনবা প্লেবেক এক্সন</string>
-    <string name="brink_strip_open_player">ওপন প্লেয়র ফোর %1$s</string>
+    <string name="brink_strip_open_player">%1$s গীদমক প্লেয়র হাংদোকউ</string>
     <string name="brink_strip_skip_back">বেক %1$d সেকেন্ড</string>
     <string name="brink_strip_skip_forward">সেকেন্দশিং %1$d</string>
     <string name="brink_strip_timer_off">মতম লেপ্পগী</string>
     <string name="brink_strip_timer_on">মতমগা চুনবা</string>
     <string name="brink_sync_checking">লাইব্রেরি অসিগী Google Drive চেক তৌবা ।</string>
-    <string name="brink_sync_continue_offline">সিঙ্ক অসি মতম কুইনা লৈত্রবসু মখা চত্থৌ ।</string>
+    <string name="brink_sync_continue_offline">Brink না চেক তৌরিঙৈদা মখা চত্থৌ</string>
+    <string name="brink_sync_recovery_waiting">নহাক্কী লাইব্রেরী নৌনা শেমগৎনবা শেম শারবা ফাওবা ঙাইরি</string>
+    <string name="brink_sync_recovery_review">গুগল একাউন্ট অসিদা বেকঅপ অমা ফংলে</string>
+    <string name="brink_sync_recovery_permission">নহাক্কী Brink বেকঅপ থিনবা গুগল ড্রাইভ এক্সেস য়াবিয়ু</string>
+    <string name="brink_sync_recovery_failed">Brink না বেকঅপ থিবা ঙমখিদে। নহাক্কী লাইব্রেরী ফোন অসিদা অশোইবা য়াওদনা লৈরি।</string>
+    <string name="brink_sync_recovery_retry">বেকঅপ থিবিয়ু</string>
     <string name="brink_sync_failed">গুগল সিঙ্ক শেষ করা যায়নি । আপনার স্থানীয় লাইব্রেরিটি ফোনটিতে সংরক্ষণ করা হয়েছে ।</string>
-    <string name="brink_sync_no_backup">হায়রিবা গুগল একাউন্ট অসিদা সেভ তৌরবা লাইব্রেরী অমত্তা লৈতে ।</string>
+    <string name="brink_sync_no_backup">হায়রিবা গুগল একাউন্ট অসিদা সেভ তৌরবা লাইব্রেরী অমত্তা লৈতে</string>
     <string name="brink_sync_now">হৌজিক সিঙ্ক তৌ</string>
     <string name="brink_sync_off">গুগল লাইব্রেরি সিঙ্ক বন্ধ করা হয়েছে</string>
     <string name="brink_sync_reconnect">গুগল সিঙ্ক পুনরায় শুরু করতে আবার সাইন ইন করুন</string>
@@ -510,26 +519,26 @@
     <string name="brink_sync_saved">লাইব্রেরি সিঙ্ক</string>
     <string name="brink_sync_title">গুগল লাইব্রেরি সিঙ্ক</string>
     <string name="brink_sync_waiting">সিঙ্ক তৌনবগীদমক্তা শেমদোক - শাদোকপশিং লৈরি</string>
-    <string name="brink_sync_wifi">Wi-Fi না লাইব্রেরীবু সিঙ্ক তৌনবা লেপখ্রে ।</string>
+    <string name="brink_sync_wifi">Wi-Fi না লাইব্রেরীবু সিঙ্ক তৌনবা লেপখ্রে</string>
     <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
     <string name="brink_ui_30_days_ago_35197c" formatted="false">30 দিন আগে</string>
-    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">মশা মশাগী শুবিধাগী য়েংনরগা তৌনবনিনা ।</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">মশা মশাগী শুবিধাগী য়েংনরগা তৌনবনিনা</string>
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink না পোদকাস্তশিং য়েংলিঙৈ মতমদদি ৱা ঙাংবা নোতিফিকেসন অমা । নোতিফিকেসনশিং অদু অয়াবা পীগদবনি ।</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">শো অমা হায়বসি ফোল্ডর অমদা লৈবা য়াই ।</string>
     <string name="brink_ui_about_4efca0" formatted="false">মসিগী মতাংদা</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">প্লেয়রগী মতম লেপ্পদা প্লেবেক স্পিদকী একাউন্ত</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">প্লেয়রগী লেফ্লিবা মতমদা প্লেবেক স্পীদ মীৎয়েং থম্মু</string>
     <string name="brink_ui_actions_ff8059" formatted="false">থবক থৌরমশিং</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">মসিগী চপ চাবা তাইমস্তাম্পতা হল্লক্নবা নত্রগা নোত অমা সেভ তৌনবা বুকমার্ক অমা হাপচিল্লু ।</string>
     <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">মখোয়গী মেনুশিংদগী অপ নেক্সত্তা এপিসোদশিং হাপচিল্লু ।</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">খনগৎলবা পোদকাস্তশিংদগী তুংদা ফোংবা পাউশিং হাপচিল্লু । হৌজিক লৈরিবা এপিসোদশিং অসি নংনা রুল অমা তৌবা মতমদা হাপচিল্লু ।</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">মখা তাবা মতমদা ইম্পোর্ত তৌরবা ফাইলশিং হাপচিল্লু</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">ইম্পোর্ত তৌরবা ফাইলশিং অপ নেক্সততা হাপচিল্লু</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">অনৌবা এপিসোদশিং হাপচিনবা</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">প্লেবেক কন্ত্রোলশিং অমসুং দাইরেক্ত রুৎশিং অসি লাইব্রেরীদা হাপচিল্লু ।</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">হোম স্ক্রীনদা শো হাপচিল্লু</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">অকোনবা শেমদোক - শাদোক</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">অপ নেক্সতকী অরোইবদা হাপচিল্লু</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">প্লে - লিষ্টতা হাপচিল্লু</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">লাই য়েকপা</string>
-    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">লেমহৌরিবা মতম অদু শেমদোক - শাদোকউ ।</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">লেমহৌরিবা মতম অদু শেমদোক - শাদোকউ</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">অৱাংবা থাক্কী</string>
     <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">পুং 24গী মতুংদা । খুৎনা শেম্বা কোপিশিং , লাইকশিং , বুকমার্কশিং অমসুং অপ নেক্সত থম্মী ।</string>
     <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">পুং 24গী মতুংদা । অপ নেক্সত্তা মেন্যুএল ওইনা ডাউনলোড , লাইক , বুকমার্ক অমসুং এপিসোদশিং থম্মী ।</string>
@@ -538,9 +547,9 @@
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">পোডকাস্ট পুম্নমক</string>
     <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">অদোম্না পামজব এপিসোদশিং ওটোমেতিক আর্কাইবতা হাপচিল্লু</string>
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">বেকগ্রাউন্দ ডাউনলোড নিয়মশিং অয়াবা পীয়ু</string>
-    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Brink শিজিন্নরিবরা ? লাইব্রেরী অমুক হন্না শাদুনা থম ।</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Brink শিজিন্নরিবরা ? লাইব্রেরী অমুক হন্না শাদুনা থম</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">দিফল্ত অমা হোংহল্লকপা মতমদা কস্তম এপিসোদ লিস্ত সেতিংসু অমুক হন্না শেমদোক্নবা</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">মতম পুম্বদা মচু শঙলবা মতুংদা অমুক হন্না উৎলকউ ।</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">অপ নেক্সত মতম পুম্বদা মমুবা মচুদা উৎলু</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">অপাবা সেলেক্সন অমদা মখা তাবা শো পুম্নমক য়াউই ।</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">ফোন অসিদা ওপসনেল রিমাইন্দর অমা ; Android বেত্রী কন্ত্রোলশিংনা দেলিবরী তৌবদা লেৎ তৌবা য়াই ।</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">করিগুম্বা ফোল্ডর অমা</string>
@@ -551,12 +560,12 @@
     <string name="brink_ui_appearance_3907fa" formatted="false">শক্তম লাংবগী মওং</string>
     <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">কাস্টম সেতিংশিং য়াওদনা পোদকাস্তশিংদা এপ্লাই তৌবা</string>
     <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">ওতোমেতিক ওইবা ডাউনলোডশিংদা মসি শীজিন্নবা য়াগনি</string>
-    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">অনৌবা মেন্যুএল ডাউনলোডশিংদা মসি চৎনগনি ।</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">অনৌবা মেন্যুএল ডাউনলোডশিংদা মসি চৎনগনি</string>
     <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">মীদিয়া নোতিফিকেসন , লোক স্ক্রীন অমসুং Android Auto দা মসি চৎনগনি ।</string>
     <string name="brink_ui_apply_31e392" formatted="false">এপ্লাই তৌবা</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">শেমদোক - শাদোকপশিং</string>
-    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">হৌজিক লৈরিবা পোদকাস্তশিংদা এপ্লিকেসন পী ।</string>
-    <string name="brink_ui_archive_534112" formatted="false">আর্কাইভ . .</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">হৌজিক লৈরিবা পোদকাস্তশিংদা এপ্লিকেসন পী</string>
+    <string name="brink_ui_archive_534112" formatted="false">আর্কাইভ তৌ…</string>
     <string name="brink_ui_archive_66f480" formatted="false">আর্কাইভ</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">প্লে তৌরবা এপিসোদ পুম্নমক আর্কাইব তৌ ।</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">আর্কাইভ অমসুং রিটেনসন</string>
@@ -565,11 +574,11 @@
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">আর্কাইভ নিষ্ক্রিয় পর্ব</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">আর্কাইভ প্লে এপিসোদশিং</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">আর্কাইভ তৌরবা এপিসোদশিং অসি অদোমগী ফীদগী লৌথোক্কনি । ওফলাইন কোপিশিং অমসুং লেমহৌরিবা ক্যু এন্ট্রিশিং লৌথোকই ; ৱারি , লাইক অমসুং বুকমার্কশিং তাবা মতম অদু সেভ ওইনা লৈগনি ।</string>
-    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">প্লেইং এপিসোদ অদু আর্কাইব তৌ অদুগা মথংগী অমা প্লে তৌ ।</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">চানবিদুনা লৈয়ু ।</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">প্লেইং এপিসোদ অদু আর্কাইব তৌ অদুগা মথংগী অমা প্লে তৌ</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">কস্তম ওর্দর শেম্মু…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">আর্ট অমসুং প্লেবেক কন্ত্রোলশিং</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">লোক স্ক্রীনদা আর্ত঵র্ক তৌবা</string>
-    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">ডাউনলোড তৌদ্রিবা এপিসোদ অমা প্লে তৌদ্রিঙৈদা হংলকউ ।</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">ডাউনলোড তৌদ্রিবা এপিসোদ অমা প্লে তৌদ্রিঙৈদা হংলকউ</string>
     <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">ওদিও অমসুং ভিদিও ক্লিপশিং অসি ফোন অসিদা শেম্মি অমসুং স্ট্রিম তৌরবা এপিসোদশিংগীদমক মতম অমা লৌবা য়াই ।</string>
     <string name="brink_ui_audio_effects_6f8bfb" formatted="false">অডিও ইফেক্ট</string>
     <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">অরোইবা থা মঙা অসিদা ওদিও অসি তপ্না - তপ্না হন্থরক্লে ।</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">অটো আর্কাইভ</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">অটো ডাউনলোড</string>
     <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">ওতোমেতিক আর্কাইবনা হৌজিক লৈরিবা এপিসোদ , অপ নেক্সত অমসুং বুকমার্কশিং থম্মি । নৌনা শেমদোক্লবা এপিসোদশিং অসি এপিসোদ লিমিটতগী ঙাকথোক্লি ।</string>
-    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">ওটোমেটিক ব্যাকঅপশিংনা অনমিতর কন্নেক্সন অমা শীজিন্নৈ ।</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">ওটোমেটিক ব্যাকঅপশিংনা অনমিতর কন্নেক্সন অমা শীজিন্নৈ</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">ওটোমেতিক বেকঅপশিং থিংলগনি । হৌজিক লৈরিবা ক্লাউদ বেকঅপশিং অমসুং লোকেল লাইব্রেরী অদু থমগনি ।</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">শো অমগী ওটোমেটিক ডাউনলোড লিমিট</string>
     <string name="brink_ui_automatic_downloads_349326" formatted="false">অটোমেটিক ডাউনলোড</string>
@@ -586,21 +595,21 @@
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">অটোমেটিক প্লে - লিস্ট ডাউনলোড</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">ওটোমেটিক ক্যুই সেটিংস লোড করা যায়নি ।</string>
     <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">ওতোমেতিক রুলশিংনা হৌজিক লৈরিবা এপিসোদ , অপ নেক্সত অমসুং বুকমার্কশিং থম্মি । পাম্লিবা এপিসোদশিং অদু মথক্তা ইবেবল তৌদ্রবদি থমগনি । অনআরকাইভিংনা অমুক হন্না ডাউনলোড তৌদনা ভিজিবিলিতী অমুক হন্না লৈহল্লি ।</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ওটোমেটিক আপ পরবর্তী</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">মথংগী পোডকাস্টশিং ওতোমেতিক অপ তৌ</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ওতোমেতিক অপ নেক্সত</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">ওতোমেতিক অপ নেক্সতকী পোডকাস্টশিং</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">ওতোমেতিক ওইবা থবক অসিনা মতুম তানা বেত্রী অমসুং স্তোরেজ লৈহন্নবা লেপ্লি । Android মসি মতম কুইনা চঙশিল্লকপা য়াই । ষ্ট্রিমিং কেশ অসি মতম খরগী ওই ; সেভ তৌখ্রবা ওফলাইন কোপি অমগীদমক ডাউনলোড শিজিন্নৌ ।</string>
-    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">পোদকাস্ত অমগী এপিসোদ অমা প্লে তৌবা মতমদা ওতোমেতিক ওইনা মখা তানা য়েংউ ।</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">পোদকাস্ত অমগী এপিসোদ অমা প্লে তৌবা মতমদা ওতোমেতিক ওইনা মখা তানা য়েংউ</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">অটোপ্লে</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">অদোম্না মখা চত্থরিবা শোশিংদগী ফংবা রিলিজশিং ।</string>
-    <string name="brink_ui_back_76900f" formatted="false">অমুক হন্না ময়াম পুম্নমকপু হন্না - হন্না</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">প্লেয়রদা অমুক হন্না হাপচিল্লু ।</string>
+    <string name="brink_ui_back_76900f" formatted="false">হল্লকপা</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">প্লেয়রদা হল্লকউ</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">প্লে - লিস্টতা অমুক হন্না চঙশিল্লু</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">ফিরে আসা ইতিহাস</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">ফিরে আসা</string>
     <string name="brink_ui_back_to_settings_ea37ec" formatted="false">সেটিংস - এ ফেরত যান</string>
-    <string name="brink_ui_back_to_welcome_69855b" formatted="false">হন্না হন্না ময়াম পুম্নমকপু হন্না - হন্না য়াইফ - পাওজেল পীবীরসি ।</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">হন্না হন্না ময়াম পুম্নমকপু হন্না - হন্না য়াইফ - পাওজেল পীবীরসি</string>
     <string name="brink_ui_back_up_automatically_83f381" formatted="false">ওতোমেতিক ওইনা বেক আপ তৌ</string>
-    <string name="brink_ui_back_up_now_02a284" formatted="false">হৌজিক অমুক হন্না য়েংবীয়ু ।</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">হৌজিক অমুক হন্না য়েংবীয়ু</string>
     <string name="brink_ui_badges_185d8e" formatted="false">বেজেসশিং</string>
     <string name="brink_ui_bedtime_57f8d3" formatted="false">শোয়নখিবা মতম</string>
     <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">লাইব্রেরীদা পোৎ - চৈ লৈরকপা নত্ত্রগা অমুক হন্না থম্বা মতমদা শোক্নবগী মতম অদু লাকশিনবা ঙমদে ।</string>
@@ -613,18 +622,18 @@
     <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink অসি অমুবা , অঙৌবা অমসুং গ্রে মচু ওই ; আর্তৱার্ক অসিনা মচু অদু পী ।</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink ৱেবসাইৎ</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">ইৎথ্নোগ্রফিদা য়াওরিবা মীওইশিংদা শেলগী মতেং পীবা</string>
-    <string name="brink_ui_cancel_19766e" formatted="false">মদু লেপকনু ।</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">ককপা</string>
     <string name="brink_ui_cancel_episode_43d785" formatted="false">এপিসোদ অদু লৌথোকউ</string>
     <string name="brink_ui_caption_optional_a56653" formatted="false">ক্যাপসন ( ওপসনেল )</string>
     <string name="brink_ui_card_and_video_format_a46170" formatted="false">কার্ড অমসুং ভিদিও ফোর্মেত</string>
     <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">কার্ড , QR অথবা ক্লিপ</string>
     <string name="brink_ui_change_timer_0a3f68" formatted="false">মতম হোংবা</string>
-    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">পোডকাস্ট অসিদা অহোংবা কয়া অমা লাকই ।</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">পোডকাস্ট অসিদা অহোংবা কয়া অমা লাকই</string>
     <string name="brink_ui_chapters_983137" formatted="false">চেপ্তরশিং</string>
     <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">অলর্তশিং , ওতোমেতিক অপ নেক্সত অমসুং দউনলোডশিংগী অনৌবা এপিসোদশিং য়েংউ । শো অমা হাংদোকপনা মতম পুম্বদা রিফ্রেস তৌই ।</string>
-    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android বেকঅপ অমা খল্লু ।</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android বেকঅপ অমা খল্লু</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">লাইব্রেরীদগী কলেক্সন অমা খল্লু ।</string>
-    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">অনৌবা মতম নৎত্রগা লোইরকপগী মতম অমা খল্লু ।</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">অনৌবা মতম নৎত্রগা লোইরকপগী মতম অমা খল্লু</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">প্রি - সেত অমা খল্লু নত্রগা কস্তম কাউন্তদোন অমা সেট তৌ ।</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">ফোল্ডর খনবিয়ু</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">মতৌ করম্না শোক্নগদগে হায়বদু হন্না হন্না খঙদোক্নবা হোৎনৌ ।</string>
@@ -632,19 +641,19 @@
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">পোদকাস্ত অসিগী ইন্তরভেলশিং খনবিয়ু</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">ফাইল OPML খনবিয়ু</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">পোদকাস্তশিং খনবিয়ু</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">শোর্টকতশিং অমসুং মখোয়গী ওর্দর অদু খল্লু । অতোপ্পশিংনা মোরগী মখাদা লৈ ।</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">শোর্টকতশিং অমসুং মখোয়গী ওর্দর অদু খল্লু। অতোপ্পশিংনা \"অহেনবা\" গী মখাদা লৈ।</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">শোশিং খনবিয়ু</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">মখোয়গী শো সেতিংশিংদগী শোশিং খনবিয়ু । হৌজিক লৈরিবা ডাউনলোডশিং অসি মসিগী লিমিট অদুনা হোংলকপা মতমদা থমগনি ।</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">মেন রো বতন অদু খল্লু অমসুং অহানবা ক্যু স্বাইপ তৌ । এক্সপ্লিসিট প্লে অমসুং ক্যু এক্সনশিং মোরদা লৈরি ।</string>
-    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android সেতিংশিংদা অনৌবা - ইপিসোদ সাউন্দ অমসুং ভাইব্রেসন অদু খল্লু ।</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">মেন রো বতন অমসুং অহানবা ক্যু স্বাইপ খল্লু। এক্সপ্লিসিট প্লে অমসুং ক্যু এক্সনশিং \"অহেনবা\" দা লৈরি।</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android সেতিংশিংদা অনৌবা - ইপিসোদ সাউন্দ অমসুং ভাইব্রেসন অদু খল্লু</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">ললোন ইতিক তৌনবগীদমক্তা হীরমশিং খনবিয়ু</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">পোদকাস্ত 100 ফাওবা খনবিয়ু । ফংলিবা মীওইশিংনা ফাইল অসি OPML ইম্পোর্ত তৌবা য়াগনি ; মসিদা ফীদ লিঙ্কশিং য়াওই অমসুং ৱারী তাবা লৈতে ।</string>
     <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">অনৌবা - ইপিসোদগী নোতিফিকেসনশিংদা বতন অহুম ফাওবা খনবিয়ু ।</string>
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">পোডকাস্ত অসিদগী তুংদা ফোংবা রিলিজশিং অদু কদায়দা য়াওগদগে হায়বদু খল্লু ।</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">মসিগী শো অসিদগী এপিসোদশিং য়াউরিবা স্মার্ট প্লেলিস্ত অদু খনবিয়ু ।</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">প্লে তৌরবা ওটোমেটিক ডাউনলোডশিং ক্লিন আপ তৌ</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">অকংবা</string>
-    <string name="brink_ui_clear_all_29a390" formatted="false">পুম্নমক লৌথোকউ ।</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">শেংদোকপা</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">পুম্নমক লৌথোকউ</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">আর্টৱার্ক কেশেদু লৌথোকউ</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">বুকমার্ক থিবদু লৌথোকউ</string>
     <string name="brink_ui_clear_history_496121" formatted="false">পুৱারী লীবা</string>
@@ -654,19 +663,19 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">থিজিন হুমজিল্লু</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">স্ট্রিমিং ক্যাশে সাফ করুন</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">ত্রান্সক্রিপ্ট থিবদু লৌথোকউ</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">অকোনবা শেমদোক - শাদোক</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">মখা তানা অমুক হন্না ময়াম পুম্নমকপু হন্না - হন্না হন্না হন্না ইন্ননবা ?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Up Next শেংদোকপা</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Up Next শেংদোককদ্রা?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">বুকমার্কশিং অদু মাংহন্দবা</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">প্লেয়রবু নমথবা</string>
-    <string name="brink_ui_close_search_55656b" formatted="false">শোক্নবশিংদু হন্না হন্না য়েংউ ।</string>
-    <string name="brink_ui_close_selection_737c4e" formatted="false">সেলেক্সন অদু ক্লোজ তৌ ।</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">শোক্নবশিংদু হন্না হন্না য়েংউ</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">সেলেক্সন অদু ক্লোজ তৌ</string>
     <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">শোগগী বুকমার্কশিং অদু ক্লোজ তৌ</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">মচু শঙলবা</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">কম্পেক্ত প্লেয়র ৱিজেৎ</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">কনটেক্ট তৌ Google Drive</string>
     <string name="brink_ui_continue_31fbef" formatted="false">মখা তানা চত্থোক চৎশিন তৌবা</string>
     <string name="brink_ui_continue_listening_7d9d58" formatted="false">মখা তানা ৱা ঙাংবা</string>
-    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">হৌজিক ওইরিবা ফীভম অসিদা মখা তানা য়েংবীয়ু ।</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">হৌজিক ওইরিবা ফীভম অসিদা মখা তানা য়েংবীয়ু</string>
     <string name="brink_ui_continuous_playback_75efaf" formatted="false">প্লেব্যাক তৌবা</string>
     <string name="brink_ui_create_475949" formatted="false">শেম্বিয়ু</string>
     <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">অহানবদা লাইব্রেরীদা ফোল্ডর অমা শেম্মু ।</string>
@@ -677,7 +686,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">হৌজিক ওইরিবা ফীভম</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">হৌজিক্কী মতম</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">মীদিয়াগী থবক থৌরমশিং</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">অমনোযোগী শিক্ষার্থী</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">কস্তম ওর্দর</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">কাস্টম প্লেবেক</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">স্বর্গগী ওইবা ৱারোলশিং</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">নুংতিগী তাবা রিমেন্দরশিং</string>
@@ -687,7 +696,7 @@
     <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">শোনার ফিভমনা ডাউনলোডশিং লৌথোকউ</string>
     <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">ডাউনলোড করা জিনিসপত্র মুছে ফেলুন</string>
     <string name="brink_ui_delete_e2d0a5" formatted="false">মুত্থৎপা</string>
-    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">প্লে তৌখ্রবা মতুংদা ফাইলশিং লৌথোকউ ।</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">প্লে তৌখ্রবা মতুংদা ফাইলশিং লৌথোকউ</string>
     <string name="brink_ui_delete_folder_39f35f" formatted="false">ফোল্ডর মুত্থৎলু</string>
     <string name="brink_ui_delete_this_file_ee4e10" formatted="false">ফাইল অসি মুত্থৎলব্রা ?</string>
     <string name="brink_ui_device_language_1dd661" formatted="false">লোনশিংগী লোল্</string>
@@ -696,23 +705,23 @@
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Google Drive কনটেক তৌব্রা ?</string>
     <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">লম য়েংশিনবা অমসুং থিজিল্লিবা</string>
     <string name="brink_ui_display_34e108" formatted="false">উৎপা</string>
-    <string name="brink_ui_done_11a676" formatted="false">তৌরে ।</string>
+    <string name="brink_ui_done_11a676" formatted="false">তৌরে</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">পুম্নমক কপ্লগা হাপচিল্লগা . . .</string>
     <string name="brink_ui_download_d6eafe" formatted="false">ডাউনলোড করুন</string>
-    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">খ্বাইদগী নৌবা এপিসোদ অদু মখাদা পীরিবা মতমদা ডাউনলোড তৌ ।</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">খ্বাইদগী নৌবা এপিসোদ অদু মখাদা পীরিবা মতমদা ডাউনলোড তৌ</string>
     <string name="brink_ui_download_limit_d9bd35" formatted="false">ডাউনলোডের সীমা</string>
     <string name="brink_ui_download_new_episodes_648c76" formatted="false">অনৌবা এপিসোদশিং ডাউনলোড তৌ</string>
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">মোবাইল দেতা এখন ডাউনলোড করুন</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">প্লে - লিস্তশিং খুদক্তা ডাউনলোড তৌ</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">পোদকাস্ত অমসুং এপিসোদ আর্ত঵র্ক অমুক হন্না ডাউনলোড তৌ</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">মখা তাবা খুদক্তা ডাউনলোড তৌ</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">মখা তাবা ডাউনলোড তৌ</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">অপ নেক্সত মশানা ডাউনলোড তৌ</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">অপ নেক্সত ডাউনলোড তৌ</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">মখা তাবা মতমদা ডাউনলোড তৌ</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">ডাউনলোড</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">মোবাইল দেতা ডাউনলোড করুন</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">শঙ্গোমগী ৱারোলশিং</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">মতম লেপ্পগী চাং</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">মতম কুইনা ৱারি শানবগী মওং অসি মতম কুইনা লৈ ।</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">মতমগী অসাংবগী ওর্দরনা হান্না তাখ্রবা মতম অদু মীৎয়েং থম্মি।</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">মমিং মথাদদি খজিক খেন্নরম্বা</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">প্লেব্যাক লোইশিল্লু</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">এপিসোদ এক্তিবশিং</string>
@@ -729,35 +738,35 @@
     <string name="brink_ui_episodes_83f972" formatted="false">এপিসোদশিং</string>
     <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">পোডকাস্ট পুম্নমক্কী এপিসোদশিং</string>
     <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">ইপিসোদশিং অসি লাইব্রেরী হোংলকপগা লোয়ননা মশানা মশাবু অপদেট তৌই ।</string>
-    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">করিগুম্বা এপিসোদ অমা খল্লবদি প্লেয়র অদু এক্সপেন তৌ ।</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">করিগুম্বা এপিসোদ অমা খল্লবদি প্লেয়র অদু এক্সপেন তৌ</string>
     <string name="brink_ui_export_and_backup_7979b1" formatted="false">এক্সপোর্ত অমসুং বেকঅপ</string>
     <string name="brink_ui_export_backup_file_41bb93" formatted="false">বেকআপ ফাইল এক্সপোর্ট তৌ</string>
     <string name="brink_ui_feedback_aac77d" formatted="false">পাউদমশিং</string>
-    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">খনগৎপা , প্লেবেক তৌবা অমসুং সেভ তৌখ্রবা মতমশিং অদু খঙহনবা ।</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">খনগৎপা , প্লেবেক তৌবা অমসুং সেভ তৌখ্রবা মতমশিং অদু খঙহনবা</string>
     <string name="brink_ui_file_check_78d6ed" formatted="false">ফাইল চেক</string>
     <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">মখা তাবা পোদকাস্ত অমা থিবিয়ু</string>
-    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">লোইশিল্লবা ফাইলশিং থিবিয়ু অমসুং ওফলাইন লিঙ্কশিং অমুক হন্না শেমদোক্নবা হোৎনৌ ।</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">লোইশিল্লবা ফাইলশিং থিবিয়ু অমসুং ওফলাইন লিঙ্কশিং অমুক হন্না শেমদোক্নবা হোৎনৌ</string>
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">ত্রান্সক্রিপ্টতা ফংলকউ</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">পোডকাস্টশিং থিবিয়ু</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">পোদকাস্ত ফাইলশিং অদু ফংলে অমসুং মখোয়গী ওফলাইন লিঙ্কশিং অমুক হন্না ফংলে । ওদিও অসি দিভাইস অসিদা থমগনি ; ডাউনলোড নত্ত্রগা ডিলিত তৌদে ।</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">এপিসোদ অসি লোইয়ু অমসুং অপ নেক্সত্তা মথংগী অমা প্লে তৌ ।</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">এপিসোদ অসি লোইয়ু অমসুং অপ নেক্সত্তা মথংগী অমা প্লে তৌ</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">ডাউনলোডগুলি ঠিক করুন</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">ফোল্ডরগী মমিং</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">ফোল্ডরশিং</string>
-    <string name="brink_ui_follow_641d1e" formatted="false">মখা তানা</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">ফোলো তৌবা</string>
     <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">পোদকাস্ত অমা য়েংদুনা মসিগী রিলিজশিং অদু অদোমগী ইনবোক্সতা য়েংউ ।</string>
     <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">ফোল্ডর অসিদা হাপচিল্লক্নবা শো অমা ফলো তৌ ।</string>
-    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS ফীদ অমা ফোলো তৌ ।</string>
-    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">পোদকাস্ত খুদিংমক এক্সপোর্ত তৌরবা সবস্ক্রিপসন ফাইল অমদা ফোলো তৌ ।</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS ফীদ অমা ফোলো তৌ</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">পোদকাস্ত খুদিংমক এক্সপোর্ত তৌরবা সবস্ক্রিপসন ফাইল অমদা ফোলো তৌ</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">প্লেবেককী মখা পোনবিয়ু</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">অদোম্না শান্নরিবা শোশিং অদু মখা তানা য়েংউ</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">মখা তানা চৎলিব শোশিং , লাইকশিং , অপ নেক্সত , প্লেলিস্তশিং , বুকমার্কশিং , তাবা খুমাং চাওশিল্লকপা , প্রোফাইল অমসুং অপাম্বা । ওদিও ডাউনলোডশিং অমসুং ইম্পোর্ত তৌরবা ওদিও ফাইলশিং অসি অদোমগী ফোনদা লৈ । বেকঅপশিং অসি অদোমগী Google Drive প্রাইবেৎ এপ দেতা ওই ; মখোয় অসি আইক্লাউদকা সিঙ্ক তৌদে নৎত্রগা দিভাইসশিংগী মরক্তা অহোংবাশিং পুনশিন</string>
-    <string name="brink_ui_following_344b42" formatted="false">মথংদা ৱা ঙাংবা</string>
-    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">থৌরম অসিনা এপিসোদ অমা ফোংবা মতমদা অলর্ত অমা লৌয়ু ।</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">অদোম্না প্লে তৌরিবা শোশিং ফোলো তৌ</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">মখা তানা চৎলিব শোশিং, লাইকশিং, অপ নেক্সত, প্লেলিস্তশিং, বুকমার্কশিং, তাবা খুমাং চাওশিল্লকপা, প্রোফাইল অমসুং অপাম্বা। ওদিও ডাউনলোডশিং অমসুং ইম্পোর্ত তৌরবা ওদিও ফাইলশিং অসি অদোমগী ফোনদা লৈ। বেকঅপশিং অসি অদোমগী Google Drive দা লৈরিবা প্রাইবেৎ এপ দেতানি; মখোয় অসি iCloud কা সিঙ্ক তৌদে অমসুং দিভাইসশিংগী মরক্তা অহোংবাশিং পুনশিন্দে।</string>
+    <string name="brink_ui_following_344b42" formatted="false">ফোলো তৌরিবা</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">থৌরম অসিনা এপিসোদ অমা ফোংবা মতমদা অলর্ত অমা লৌয়ু</string>
     <string name="brink_ui_go_to_show_7a36ae" formatted="false">শোদা চঙবা</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive বেকঅপ অমসুং পোর্তেল রিকভরী ফাইলশিং</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">গ্রুপ এপিসোদশিং</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">গ্রুপনা ফাইল তৌদবনা কাংলুপ অমা শেয়র তৌবা উৎলে । অদোম্না ফোল্ডর অমা শেম্বা ফাওবদি অমত্তা হোংদে ।</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">এপিসোদশিং গ্রুপ তৌ</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">মখল অমা শেয়র তৌবা ফোল্ডরদা থম্দবা শোশিং গ্রুপ তৌ। অদোম্না ফোল্ডর অমা শেম্বা ফাওবদি অমত্তা হোংদে।</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">পাউচে অমসুং পাউ ফাওনবগী অকুপ্পা মরোল</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">হেপতিক ফীদবেক</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">সমস্যা হচ্ছে কিনা ?</string>
@@ -765,11 +774,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">মতেং পাংই</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">অনলাইন শপিং ভোক্তা</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">নোতিফিকেসন অদু মতম লেপথোকখ্রবদি হনজিনবা</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">খনগৎলবা এপিসোদশিং অদু হাইদ তৌ , মখোয়গী ওফলাইন কোপীশিং লৌথোকউ অমসুং অপ নেক্সতদগী লৌথোকউ । হৌজিক লৈরিবা এপিসোদ অদু থমখ্রে । লাইকশিং , বুকমার্কশিং অমসুং ৱারি তাবা মতমদু সেভ তৌরে । অনআরকাইভিংনা অমুক হন্না ডাউনলোড তৌদে ।</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">এপিসোদ অসি লোত্তুনা মদুদু লৌথোকপা অমসুং অপ নেক্সত এন্ত্রী তৌদ্রিবা অদু লৌথোকউ । তাবা ফিভম , লাইকশিং অমসুং বুকমার্কশিং অদু সেভ ওইনা লৈ । হৌজিক লৈরিবা এপিসোদ অদু থমগদবনি ।</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">এপিসোদ অসি লোত্তুনা , মসিগী ওফলাইন কোপি অদু লৌথোকউ অমসুং অপ নেক্সততগী লৌথোকউ । হৌজিক লৈরিবা এপিসোদ অদু থমখ্রে । লাইকশিং , বুকমার্কশিং অমসুং ৱা ঙাংবা পুৱারীশিং অদু সেভ তৌরে ।</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">খনগৎলবা এপিসোদশিং অদু হাইদ তৌ, মখোয়গী ওফলাইন কোপীশিং লৌথোকউ অমসুং অপ নেক্সততগী লৌথোকউ। হৌজিক লৈরিবা এপিসোদ অদু থমখ্রে। লাইকশিং, বুকমার্কশিং অমসুং তাবগী পুৱারী সেভ তৌরে। অনআরকাইভিংনা অমুক হন্না ডাউনলোড তৌদে।</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">এপিসোদ অসি লোত্তুনা থম অমসুং মসিগী ডাউনলোড অমসুং লৈরিবা অপ নেক্সত এন্ত্রী অদু লৌথোকউ। তাবগী ফিভম, লাইকশিং অমসুং বুকমার্কশিং সেভ ওইনা লৈ। হৌজিক লৈরিবা এপিসোদ অদু থমগনি।</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">এপিসোদ অসি লোত্তুনা থম, মসিগী ওফলাইন কোপি অদু লৌথোকউ অমসুং অপ নেক্সততগী লৌথোকউ। হৌজিক লৈরিবা এপিসোদ অদু থমখ্রে। লাইকশিং, বুকমার্কশিং অমসুং তাবগী পুৱারী সেভ তৌরে।</string>
     <string name="brink_ui_history_0e7696" formatted="false">পুৱারী</string>
-    <string name="brink_ui_home_3a7869" formatted="false">Home \" লাইফস্টাইল</string>
+    <string name="brink_ui_home_3a7869" formatted="false">হোম</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">হোম স্ক্রিন</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">মতৌ করম্না Brink অদোমগী ঈ পাউদু লাকশিনবগে</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -782,66 +791,66 @@
     <string name="brink_ui_import_podcasts_1449e5" formatted="false">পোডকাস্টশিং ইম্পোর্ত তৌ</string>
     <string name="brink_ui_in_progress_c1f88e" formatted="false">চৎথরিঙৈ মতম</string>
     <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">আর্কাইভ তৌরবা এপিসোদশিং য়াউবা</string>
-    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">দিফল্ত ওইনা শো খুদিংমক্কী ইপিসোদ লিস্ততা আর্কাইব তৌরবা এপিসোদশিং হাপচিনবা ।</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">দিফল্ত ওইনা শো খুদিংমক্কী ইপিসোদ লিস্ততা আর্কাইব তৌরবা এপিসোদশিং হাপচিনবা</string>
     <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">পছন্দের পর্বগুলি অন্তর্ভুক্ত করুন</string>
-    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Android Auto নত্রগা ওতোমোতিবতা শো অমগী এপিসোদশিং ব্রাউজ তৌবা মতমদা প্লে তৌরবা এপিসোদশিং য়াউউ ।</string>
-    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">দিফল্ত ওইবা মখল - মখা কয়াগী ওর্দর অমসুং গ্রুপিং ইনহেরিত তৌ ।</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Android Auto নত্রগা ওতোমোতিবতা শো অমগী এপিসোদশিং ব্রাউজ তৌবা মতমদা প্লে তৌরবা এপিসোদশিং য়াউউ</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">দিফল্ত ওইবা মখল - মখা কয়াগী ওর্দর অমসুং গ্রুপিং ইনহেরিত তৌ</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">ইন্টেলিজেন্ত প্লেবেক রিহেবিলিটেসন</string>
     <string name="brink_ui_interests_756aae" formatted="false">পাম্লিবা অপাম্বা</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">ইন্ট্রো , আউত্রো অমসুং রেজ্যুমে</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">ইন্ট্রো, আউত্রো অমসুং মখা চত্থবা</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">হৌজিক ওইরিবা এপিসোদ অসিগী কোপি অমা অমসুং অপ নেক্সৎপু প্লেলিস্ত অমা ওইনা থমগদবনি । অপ নেক্সত মশামক্না হোংবা লৈতে ।</string>
-    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">ফাইল কোপি অমা থম ।</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">ফাইল কোপি অমা থম</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">খ্বাইদগী নৌবা এপিসোদশিং থমবিয়ু</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">স্ক্রীন অদু মাংজিল থানবা</string>
-    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">হায়রিবা এপিসোদ অসিগী ৱা ঙাংবা মফম অদু লৈয়ু ।</string>
-    <string name="brink_ui_keep_this_moment_648c95" formatted="false">মতম অসি লাকউ ।</string>
-    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">লাইব্রেরী অদু নংগী মফমদা থমজিল্লি ।</string>
-    <string name="brink_ui_last_30_days_f8f03f" formatted="false">হৌখিবা হপ্তা 30 ।</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">হায়রিবা এপিসোদ অসিগী ৱা ঙাংবা মফম অদু লৈয়ু</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">মতম অসি লাকউ</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">লাইব্রেরী অদু নংগী মফমদা থমজিল্লি</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">হৌখিবা হপ্তা 30</string>
     <string name="brink_ui_last_successful_backup_60d18c" formatted="false">অকোনবা মায় পাকখিবা বেকঅপ</string>
     <string name="brink_ui_layout_a51190" formatted="false">লেমহৌবা</string>
     <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">গুগল প্লেদা রিভ্যু অমা থাদোকপা</string>
-    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">মীওই অমহেক্তনা মসিগী এপিসোদ অসি স্কেন তৌরো ।</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">মীওই অমহেক্তনা মসিগী এপিসোদ অসি স্কেন তৌরো</string>
     <string name="brink_ui_library_backup_3bc589" formatted="false">লাইব্রেরীগী বেকঅপ</string>
     <string name="brink_ui_library_dc20b3" formatted="false">লাইব্রেরী</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">ওপন - সোর্স সোফৱেয়রগী লাইসেন্স অমসুং নোতিসশিং Brink দা য়াওরি । মসিগী মনুংদা য়াওরিবা সোর্স ফাইলশিং অদু মখাদা পীরি ।</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">লাইসেন্স অমসুং সোর্স এক্নোলগেমেন্ত</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">খনগৎলবা</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">খনগৎলবাশিং লাইক তৌ</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">অৱাংবা থাক্কী ওইবা লাইরিকশিং</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">শো অমগী অকক্নবা মতম</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">মমিং মথাদদি</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">এপিসোদ খরা তাবা অমসুং মসিদা খ্বাইদগী ফবা শোশিং য়াওগনি ।</string>
-    <string name="brink_ui_listened_320591" formatted="false">ৱা ঙাংগনি ।</string>
+    <string name="brink_ui_listened_320591" formatted="false">ৱা ঙাংগনি</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">রিমেন্দর তৌবা মতম</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">ৱা ঙাংবা মতমদা ফোন অসিগী ৱা ঙাংবা পুৱারী য়াওই । মতম লেপথোকখিবসি স্তেতিস্তিক্স হৌরকপা মতমদগীনি । স্তেতসশিং অসি বেকঅপশিংগী শরুক নত্তে ।</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">তাবা মতমদা ফোন অসিগী তাবগী পুৱারী য়াওই। মতম লেপথোকখিবসি স্তেতিস্তিক্স হৌরকপা মতমদগী মশিং থীরি। স্তেতসশিং বেকঅপশিংদা য়াওই; বেকঅপ অমা রিস্তোর তৌবদা ফোন অসিগী স্তেতসশিং মহুৎ শিন্দগনি।</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">অপুনবা ৱারিশিং , মতম লেপথোকপ অমসুং চহি খুদিংগী রিকেপ অসি জেরোগী মখা পোন্না হৌই । ৱারী তাবা মতম অদু থমগদবনি ।</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">অহেনবা পোদকাস্তশিং হাপচিনবা</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">ৱাশিংটনঃ পাউচেশিং . . .</string>
     <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">পাবলিসর ত্রান্সক্রিপ্তেন্ত লৌশিনবা . . .</string>
     <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">খুৎনা প্লেলিস্ত অমা শেম্বা , নত্রগা চৎন - কাঙলোনশিং শিজিন্নদুনা অপ - ত - ডেট ওইনা থম্বা ।</string>
-    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">ৱা ঙাংবা খোঞ্জেলশিং অদু হেন্না লায়না তাবা ঙমহনবা ।</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">ৱা ঙাংবা খোঞ্জেলশিং অদু হেন্না লায়না তাবা ঙমহনবা</string>
     <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">হেন্না কুপ্পা খোঞ্জেলশিং তাবা ঙমহনবা</string>
     <string name="brink_ui_manage_downloads_db077d" formatted="false">ডাউনলোডগুলি পরিচালনা করুন</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">ম্যানুএল ক্লিনআপ</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">মেনুএল ডাউনলোডশিংনা মথক্তা পীরিবা মোবাইল - দেতা সেতিং অসি শীজিন্নৈ ।</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">মেনুএল ডাউনলোডশিংনা মোবাইল - দেতা সেতিং অসি ষ্টোরেজ অমসুং দেতা য়ুজতা শীজিন্নৈ ।</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">মেনুএল ডাউনলোডশিংনা মথক্তা পীরিবা মোবাইল - দেতা সেতিং অসি শীজিন্নৈ</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">মেনুএল ডাউনলোডশিংনা ষ্টোরেজ অমসুং দেতাদা মোবাইল-দেতা সেতিং শীজিন্নৈ</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">প্লে তৌরকখিবা মার্ক</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">মার্কনা শান্নখি ।</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">মার্ক প্লে তৌদে</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">তাখ্রে হায়না মার্ক তৌবা</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">তাদ্রি হায়না মার্ক তৌবা</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">মেক্সিমম ওইবা মিনিৎশিং</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">মীদিয়াগী থবক থৌরম</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">মীদিয়াগী থবক-থৌরমগী ওর্দর</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">মিনিমম ওইবা মিনিটশিং</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">অহেনবা থবক - থৌরমশিং</string>
-    <string name="brink_ui_more_d47d7c" formatted="false">অহেনবা ইনফোর্মেসনগীদমক্তা MHRD</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">অহেনবা</string>
     <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">অহেনবা ইনফোর্মেসনগীদমক্তা MHRD</string>
     <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">পোদকাস্ত এপ অয়াম্বনা অদোম্না মখা চত্থরিবা শোশিং অদু লিস্ত তৌবা OPML ফাইল অমা এক্সপোর্ত তৌবা য়াগনি । Brink না মসিদা লৈরিবা শো খুদিংমক ফোলো তৌই ।</string>
     <string name="brink_ui_move_6ecc3d" formatted="false">চৎথোক চৎশিন তৌবা</string>
-    <string name="brink_ui_move_earlier_736612" formatted="false">মমাংদা চৎথোক চৎশিন তৌরো ।</string>
-    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">হৌজিক লৈরিবা ডাউনলোডশিং হোংদোক - হোংজিন তৌ ।</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">মমাংদা চৎথোক চৎশিন তৌরো</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">হৌজিক লৈরিবা ডাউনলোডশিং হোংদোক - হোংজিন তৌ</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">মতুংদা অমুক হনজিনবা</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">মুভ অদু মথক্তা নত্রগা মখাদা উৎলে । অনৌবা শোশিংনা লোইরকপদা চঙশিল্লি ।</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">শোশিং মথক্তা নত্রগা মখাদা চৎহল্লু। অনৌবা শোশিংনা লোইরকপদা চঙশিল্লি।</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">মফম অমদা শো অমা হোংলকপা মতমদা মদু মাগী মমাংগী ফোল্ডরদগী লৌথোকই ।</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">মমিং মথাদদি</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">নেতিব মেতরিএল 3 এক্সপ্রেসিব · 0.1</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">নেতিব Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">অনৌবা এপিসোদশিং</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">অনৌবা থৌওং / থৌরাং</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">অনৌবা পেজ</string>
@@ -858,16 +867,16 @@
     <string name="brink_ui_no_matching_text_37256f" formatted="false">মান্নবা ৱাহৈ লৈতে</string>
     <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">পাবলিসর ত্রান্সক্রিপসন লৈতে</string>
     <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">ক্যুগী অহোংবশিং অদু হৌজিক ফাওবা সেভ তৌদ্রি</string>
-    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">লাইরিক লাইশু তমহনবা য়াবা লাইরিক - লাইশু লৈতে ।</string>
-    <string name="brink_ui_no_results_a43619" formatted="false">মহৈ তম্ফমশিং ফাওবা থোংবদি নত্তে ।</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">লাইরিক লাইশু তমহনবা য়াবা লাইরিক - লাইশু লৈতে</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">মহৈ তম্ফমশিং ফাওবা থোংবদি নত্তে</string>
     <string name="brink_ui_none_dc937b" formatted="false">কনা অমত্তনা</string>
-    <string name="brink_ui_not_now_a0e63d" formatted="false">মদু পুম্নমক ঙসিদি লৈতে ।</string>
-    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">হৌজিক ফাওবগী ওইনদি য়ানদবা অমা লৈতে ।</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">হৌজিক নত্তে</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">হৌজিক ফাওবগী ওইনদি য়ানদবা অমা লৈতে</string>
     <string name="brink_ui_notifications_788011" formatted="false">পাউদমশিং</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">পাউ অমসুং মীদিয়াগী মীহুৎশিং ,</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">হৌজিক - হৌজিক শান্নরিবা</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">হৌজিক প্লে তৌরি</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">ৱা ঙাংবা</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">অফ কিপসনা নংনা পামজব এপিসোদশিং ডাউনলোড তৌই</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">অফ ওইরবদি, অদোম্না পাম্লবা এপিসোদশিংগী ডাউনলোডশিং থমগনি</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">অফলাইন শ্রবণ</string>
     <string name="brink_ui_older_03281c" formatted="false">হেন্না লিরবা</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">ওনলাইন ফলশিং ফংদ্রে</string>
@@ -876,25 +885,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">চার্জ তৌবা মতমদা</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">যন্ত্রটিতে সংরক্ষিত এপিসোডগুলি খুলুন</string>
     <string name="brink_ui_open_library_11e903" formatted="false">লাইব্রেরী হাংদোক্নবা</string>
-    <string name="brink_ui_open_player" formatted="false">ওপন প্লেয়র</string>
+    <string name="brink_ui_open_player" formatted="false">প্লেয়র হাংদোকউ</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">প্লেবেক হৌবা মতমদা প্লেয়র হাংদোক্নবা</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">ওপন সোর্স লাইসেন্স</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">মখা তানা অমুক হন্না শঙ্গানবা</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">ৱা ঙাংবা . . .</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink দা হৌজিক্কী ওইনা হাংদোক্লে</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">অপ নেক্সত হাংদোকউ</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">এপিসোদ হাংদোক্লি…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink দা মতম অসিদগী হাংদোকই</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">ওপ্সনেল । Brink সর্বর অমত্তা লৈতেঃ অদোমগী একাউন্ট অসি ফোন অসিদা লৈ , অমসুং বেকঅপশিং অদু অদোমগী দ্রাইবতা লৈবা প্রাইবেৎ ফোল্ডর অমখক্তদা চেল্লি ।</string>
     <string name="brink_ui_order_6be090" formatted="false">অর্ডার</string>
-    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">ফাইল অমা OPML ফংলিবা ৱেব এদ্রেস অমা পেস্ত তৌ ।</string>
-    <string name="brink_ui_pause_858e4b" formatted="false">থেঙখিবশিং</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">ফাইল অমা OPML ফংলিবা ৱেব এদ্রেস অমা পেস্ত তৌ</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">পোজ তৌ</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">হন্না হন্না ময়াম পুম্নমকপু হন্না - হন্না ইন্ননবা</string>
     <string name="brink_ui_play_436e61" formatted="false">প্লে তৌরো</string>
-    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">হেদফোন বুকমার্ক অমা সেভ তৌখ্রবদি অতেনবা টোন্ অমা প্লে তৌ ।</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">হেদফোন বুকমার্ক অমা সেভ তৌখ্রবদি অতেনবা টোন্ অমা প্লে তৌ</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">প্লে এপিসোদ</string>
     <string name="brink_ui_play_last_2b8d5b" formatted="false">অরোইবা ওইনা প্লে তৌ</string>
     <string name="brink_ui_play_latest_146143" formatted="false">খ্বাইদগী নৌবা প্লে তৌ</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">মখা তানা প্লে তৌ ।</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">নোতিফিকেসনশিং প্লে তৌ</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">প্লে আপ নেক্সট অন টেপ</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">মসিগী মতুংদা প্লে তৌ</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">নোতিফিকেসনশিংগী মথক্তা প্লে তৌবা মখা চত্থউ</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">টেপ তৌবদা অপ নেক্সত প্লে তৌ</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">অডিও ওইনা ভিদিও প্লে তৌ</string>
     <string name="brink_ui_playback_2db1db" formatted="false">প্লেব্যাক</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">প্লেবেক হোংখ্রে । হায়রিবা থবকশিং অসি অমুক হন্না তৌবি ।</string>
@@ -905,7 +914,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">প্লেব্যাক স্পিড</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">তাইমর অসি লোইরবা মতুংদদি প্লেবেক অসি মশানা মশাবু লেপথোকচখি ।</string>
     <string name="brink_ui_played_900b1e" formatted="false">খেলা</string>
-    <string name="brink_ui_player_64aee8" formatted="false">প্লেয়রশিং</string>
+    <string name="brink_ui_player_64aee8" formatted="false">প্লেয়র</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">প্লেয়রগী শোর্টকৎশিং</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">প্লে - লিস্টকী মমিং</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">প্লে - লিস্টশিং</string>
@@ -915,7 +924,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">হেদফোন , কার অমসুং Bluetooth দিভাইসশিংদা মমাংগী অমসুং মথংগী বতনশিং</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">মমাংগী অমসুং মথংগী কমান্ডশিং অসি Bluetooth দিভাইসশিং য়াওনা পোদকাস্ত খুদিংদা শীজিন্নৈ ।</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">আগের পাতা</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">অক্যুরাসি থিজিনবা য়াহনউ</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">সীক তৌবগী অক্যুরাসীদা মমাংদা থম্মু</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">প্রাইওরিটি শো</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">প্রাইভেসি</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">প্রাইভেসি পোলিসি</string>
@@ -944,17 +953,17 @@
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">ডাউনলোডগুলি সরিয়ে ফেলুন</string>
     <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">ডাউনলোডগুলি সরিয়ে ফেলুন ।</string>
     <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">ৱেতিং এপিসোদ খুদিংমক লৌথোকউ । প্লেইং এপিসোদনা লৈরি , অমসুং ক্যুগী পুৱারীনা কোপি অমা থম্মি ।</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">মথক্তগী লৌথোকউ</string>
-    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">ইমপোর্ত তৌরবা ওদিও অদু লোইরকপদা প্লে তৌখ্রবদি মদু লৌথোকউ ।</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Up Next তগী লৌথোকউ</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">ইমপোর্ত তৌরবা ওদিও অদু লোইরকপদা প্লে তৌখ্রবদি মদু লৌথোকউ</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">খনগৎলবা ডাউনলোডশিং লৌথোকব্রা ?</string>
-    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">প্লেবেক অদু লেপথোকপগা লোয়ননা মীদিয়াগী নোতিফিকেসন অদু লৌথোকউ ।</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">প্লেবেক অদু লেপথোকপগা লোয়ননা মীদিয়াগী নোতিফিকেসন অদু লৌথোকউ</string>
     <string name="brink_ui_rename_file_e3526a" formatted="false">ফাইলগী মমিং নৌনা হাপচিল্লু</string>
     <string name="brink_ui_rename_playlist_b89f2c" formatted="false">প্লে - লিষ্টকী মমিং নৌনা হাপচিল্লু</string>
     <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">হৌজিক লৈরিবা এপিসোদ অমসুং প্লেবেক ষ্টেট অদু থমদুনা লেপতুনা লেপতুনা লেপতুনা লেপতুনা লেপতুনা লৈ । মান্নবা নত্রগা খঙবা ঙমদবা ভেল্যুশিংনা মখোয়গী ক্যুগী ওর্দর অদু থম্মি ।</string>
-    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">ৱেলকম অমসুং তীপ সেটআপ অদু অমুক হন্না তৌ ।</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">ৱেলকম অমসুং তীপ সেটআপ অদু অমুক হন্না তৌ</string>
     <string name="brink_ui_replace_up_next_59007e" formatted="false">মথংদা ৱারীমচা ?</string>
-    <string name="brink_ui_reset_daee76" formatted="false">নৌনা শেম - শাবা</string>
-    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">শোনার স্তেতিস্তিক্স পুনরায় সেট করুন ?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">রিসেট তৌবা</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">তাবগী স্তেতিস্তিক্স রিসেট তৌবা?</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">দিফল্ততা অমুক হন্না শেমদোক্নবা</string>
     <string name="brink_ui_restart_options_b11f88" formatted="false">নৌনা শেম - শাবা</string>
     <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">হান্নগী মতম অদু অমুক হন্না হৌদোক্নবা</string>
@@ -963,35 +972,35 @@
     <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">ড্রাইভ থেকে পুনরুদ্ধার করুন</string>
     <string name="brink_ui_restore_library_213b17" formatted="false">লাইব্রেরী নৌনা শেমগৎপা</string>
     <string name="brink_ui_restore_queue_695e62" formatted="false">ক্যু পুনশিল্লু</string>
-    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">লাইব্রেরী অদু অমুক হন্না শাদুনা থম্লকউ ।</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">লাইব্রেরী অদু অমুক হন্না শাদুনা থম্লকউ</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">লাইব্রেরীবু অমুক হন্না শেমগৎপা ।</string>
     <string name="brink_ui_resume_listening" formatted="false">হন্না হন্না ৱা ঙাংবা</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">শক্তাউবা ৱাহৈদু হন্না হাপকৎলু</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">রিহেবিলিটেসন</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">তাবা মখা চত্থনবা শোর্তকত</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">মখা চত্থবা মতমদা রিৱাইন্দ</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">রিহেবিলিটেসন</string>
-    <string name="brink_ui_retry_942087" formatted="false">অমুক হন্না য়েংশিনবা</string>
+    <string name="brink_ui_retry_942087" formatted="false">অমুক হন্না হোৎনবা</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">এপিসোদ অকুপ্পা মরোলশিং অমুক হন্না য়েংবীয়ু</string>
     <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">লোদিং এপিসোদশিং অমুক হন্না চাংয়েং তৌ</string>
     <string name="brink_ui_retry_online_search_9ef373" formatted="false">অনলাইন অনুসন্ধান</string>
     <string name="brink_ui_retry_playback_090c88" formatted="false">প্লেব্যাক অমুক হন্না য়েংউ</string>
-    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">মিনিট 5গী থোক্লবা মতুংদা সেকেন্দ 10 , পুং 15গী মতুংদা অমসুং নুমিৎ 30গী মতুংদা অমুক হন্না তৌ ।</string>
-    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">সেকেন্দ 30 হেন্না শাংলবা মতুংদা সেকন্দ 5 অমুক হন্না তৌ ।</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">মিনিট 5গী থোক্লবা মতুংদা সেকেন্দ 10 , পুং 15গী মতুংদা অমসুং নুমিৎ 30গী মতুংদা অমুক হন্না তৌ</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">সেকেন্দ 30 হেন্না শাংলবা মতুংদা সেকন্দ 5 অমুক হন্না তৌ</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS ফিড</string>
-    <string name="brink_ui_save_1509f5" formatted="false">সেভ তৌ ।</string>
-    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">কোপি অমা সেভ তৌ ।</string>
-    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">প্লে - লিষ্ট ওইনা সেভ তৌ ।</string>
+    <string name="brink_ui_save_1509f5" formatted="false">সেভ তৌ</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">কোপি অমা সেভ তৌ</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">প্লে - লিষ্ট ওইনা সেভ তৌ</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">অনৌবা ডাউনলোডশিং সেভ তৌ</string>
     <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">অনৌবা রিলিজশিং মশামক্না সেভ তৌ । হৌজিক লৈরিবা এপিসোদশিং অদু মতৌ করম্না লৈরি হায়বদু য়েংসি ।</string>
-    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">ওফলাইনদা তাবা লাইশিংগী লাই য়েকপা এপিসোদশিং সেভ তৌ ।</string>
-    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">অদোম্না শো অমা চৎপদা খ্বাইদগী নৌবা এপিসোদ অদু সেভ তৌ ।</string>
-    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">অদোম্না শো অমা চৎলক্লবদি খ্বাইদগী নৌবা এপিসোদ অদু সেভ তৌ ।</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">ওফলাইনদা তাবা লাইশিংগী লাই য়েকপা এপিসোদশিং সেভ তৌ</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">অদোম্না শো অমা চৎপদা খ্বাইদগী নৌবা এপিসোদ অদু সেভ তৌ</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">অদোম্না শো অমা চৎলক্লবদি খ্বাইদগী নৌবা এপিসোদ অদু সেভ তৌ</string>
     <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">স্ট্রিম তৌরবা এপিসোদ অমগী লেমহৌরিবা শরুক অদু মতম কুইনা লৈহন্নবা ষ্টোরেজতা সেভ তৌ । মোবাইল - দেতা ডাউনলোডশিং ওন তৌদ্রবদি Wi-Fi শিজিন্নৌ ।</string>
     <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Google Drive দা সেভ তৌ অদুগা Android ফোনশিং হোংহল্লকপা মতমদা অমুক হন্না শেমদো । Brink না খ্বাইদগী নৌবা বেকঅপ অহুম থম্মি ।</string>
     <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">সেভ তৌখ্রবা ডাউনলোডশিং অসি দিভাইস অসিদা লৈ । ষ্ট্রিমিং কেশ অসি মতম খরগী ওইনা ওই ।</string>
     <string name="brink_ui_saved_moment_e55f78" formatted="false">সেভ তৌরবা মতম</string>
     <string name="brink_ui_search_49c266" formatted="false">থিবিয়ু</string>
     <string name="brink_ui_search_folders_b2132d" formatted="false">ফোল্ডরশিং থিবিয়ু</string>
-    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">লাইব পোদকাস্তশিং অমসুং লাইব্রেরী অদু থিবিয়ু ।</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">লাইব পোদকাস্তশিং অমসুং লাইব্রেরী অদু থিবিয়ু</string>
     <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">নোতশিং , ৱারোলশিং নত্রগা এপিসোদশিং থিবিয়ু</string>
     <string name="brink_ui_search_shows_b67257" formatted="false">শোশিং য়েংসি</string>
     <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">অহেনবা ইনফোর্মেসনগীদমক্তা MHRD</string>
@@ -1001,7 +1010,7 @@
     <string name="brink_ui_select_episode_1060cc" formatted="false">এপিসোদ খনবিয়ু</string>
     <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">উৎপা ( 100 ফাওবগী মনুংদা লৈবা )</string>
     <string name="brink_ui_settings_74a883" formatted="false">সেতিংশিং</string>
-    <string name="brink_ui_share_29887a" formatted="false">শেয়র তৌ ।</string>
+    <string name="brink_ui_share_29887a" formatted="false">শেয়র তৌ</string>
     <string name="brink_ui_share_audio_f3a243" formatted="false">অডিও শেয়ার করুন</string>
     <string name="brink_ui_share_card_61f132" formatted="false">শেয়র কার্দ</string>
     <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">দিস্ক্রিক্সনশিং শেয়র তৌ</string>
@@ -1013,7 +1022,7 @@
     <string name="brink_ui_share_video_401c5c" formatted="false">ভিডিও শেয়ার করুন</string>
     <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">ৱা ঙাংবা অমসুং ৱা ঙাংবা ৱাহৈশিংবু হেন্না লায়না তাবা ঙমহল্লি ।</string>
     <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">ৱা ঙাংবা মতমদা সাইলেন্ত পোজশিং অদু হন্থহনবা</string>
-    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">প্লেবেক কন্ত্রোলশিংগী মনাক্তা প্লে তৌরকখিবা স্পিড অমসুং মার্কগুম্বা এক্সনশিং উৎলকউ ।</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">প্লেবেক কন্ত্রোলশিংগী মনাক্তা প্লে তৌরকখিবা স্পিড অমসুং মার্কগুম্বা এক্সনশিং উৎলকউ</string>
     <string name="brink_ui_show_archived_e9de9f" formatted="false">আর্কাইভ করা দেখাও</string>
     <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">আর্কাইভ তৌরবা এপিসোদশিং উৎলকউ</string>
     <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">মীদিয়াগী নোতিফিকেসন , লোক স্ক্রীন অমসুং কার দিসপ্লেদা এপিসোদ আর্তৱার্ক উৎলকউ । মথংগী এপিসোদগী মসি চৎনগনি ।</string>
@@ -1024,18 +1033,18 @@
     <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">রিফ্রেশ প্রোগ্রেস উৎলকউ</string>
     <string name="brink_ui_show_settings_1be61d" formatted="false">সেতিংশিং উৎলকউ</string>
     <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">স্কিপ বেক অমসুং ফোরৱার্দ উৎলকউ । মসিগী মহুত্তা মমাংগী অমসুং মথংগী এপিসোদ উৎলকপদা মদু থিংজিনবিয়ু ।</string>
-    <string name="brink_ui_sign_out_48f0d3" formatted="false">সাইন আউট করুন</string>
-    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">গুগল থেকে সাইন আউট ?</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">সাইন আউট তৌবা</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">গুগলদগী সাইন আউট তৌবা?</string>
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">গুগলের সাথে যোগাযোগ করুন</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">অমুক হনজিনবা</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">বতনশিং চিংথবা</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">কন্ট্রোল তৌহন্দবা</string>
-    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">দেতা অমসুং বেত্রী সেভ তৌনবা ভিদিও পোদকাস্তশিংদা দিকোদিং ভিদিও অদু থাদোক্লকউ ।</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">স্কিপ কন্ট্রোলশিং</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">দেতা অমসুং বেত্রী সেভ তৌনবা ভিদিও পোদকাস্তশিংদা দিকোদিং ভিদিও অদু থাদোক্লকউ</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">মাংজিল থানা চৎথোক চৎশিন তৌবা</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">ইনস্তোলেসন লৌথোকপা</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">পাখৎনি পাখি</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">আউত্রো স্কিপ তৌ</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">চুপ চুপ করে</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">MP3 ফাইল খরদা হেন্না ৱাংঙি অদুবু চপ চানা থিবনি । মসি মখা তারকপা এপিসোদ লোদ তৌবদা শিজিন্নৈ ।</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">MP3 ফাইল খরদা লায়না অদুবু চপ চানা সীক তৌই। মসি মথংদা লোদ তৌবা এপিসোদতা শিজিন্নৈ।</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">স্মার্ট প্লে - লিস্ট</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">ক্যু হোংদ্রিঙৈগী মমাংদা স্ন্যাপশোটশিং সেভ তৌখি । নৌনা শেমজিন তৌবনা হৌজিক লৈরিবা এপিসোদ অমসুং প্লেবেক স্তেৎ অদু থমদুনা অপ নেক্সতপু মহুৎ শিন্দ্রে ।</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">ফাইল খরদি মপুং ফানা চাং য়েংশিনবা ঙমখিদে । মখোয় অসি শেমদোক - শাদোকখ্রে ।</string>
@@ -1044,11 +1053,11 @@
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">স্পিড অমসুং ওদিও ইফেক্তশিং</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">স্পিড অমসুং ওদিও ইফেক্তশিং অসি পোদকাস্ত খুদিংমক্কী ওইনা মওং চুম্না শেম্বা য়াই ।</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">খোঙজেল অমসুং ইফেক্তশিং</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">স্ক্বার , পুৱারী নত্ত্রগা লেন্দস্কেপ ইমেজ</string>
-    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">হৌজিক ওইরিবা ফীভম অসিদগী হৌরকই ।</string>
-    <string name="brink_ui_start_listening_4c1510" formatted="false">ৱা ঙাংবা হৌই ।</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">স্ক্বার, স্তোরী নত্ত্রগা লেন্দস্কেপ ইমেজ</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">হৌজিক ওইরিবা ফীভম অসিদগী হৌরকই</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">ৱা ঙাংবা হৌই</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts , Spotify , Pocket Casts অমসুং অতোপ্পাশিংগী খোংথাংশিং</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">এপিসোদ অসি থিংলু অমসুং লোইয়ু । মখা তাবা মতম অদু লাক্কনু ।</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">এপিসোদ অসি লেপহল্লু অমসুং লোইশিন্নু। অপ নেক্সত অদুমক লৈগনি।</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">অকক্নবা মতম অমগী মহুত্তা মহৌশাগী ওইবা ব্রেক অমদা থমগদবনি ।</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">ষ্টোরিং</string>
     <string name="brink_ui_stream_1eec30" formatted="false">স্ট্রিমিং</string>
@@ -1067,7 +1076,7 @@
     <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">মসিগী পব্লিসর অসিনা মখোয়গী ফীদতা ত্রান্সক্রিপ্ত অমা পীদে । অদোম্না হৌজিক ফাওবা এপিসোদ নোৎশিং অদু য়েংবা য়াগনি ।</string>
     <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">মসিগী লাইরিক অসি পাবদা য়াওরিবা মতিক ময়াম্বা মীওইশিং অদুনা লাইরিক অসিগী মগুন অদু য়েংদে ।</string>
     <string name="brink_ui_this_show_f6a43d" formatted="false">এই শো</string>
-    <string name="brink_ui_time_saved_ae8bfe" formatted="false">মতম লেপ্নখ্রে ।</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">মতম লেপ্নখ্রে</string>
     <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">তিন্ত Brink গী হোম - স্ক্রীন ৱিজেৎশিং অদু অদোমগী ৱালপেপরগী মচুশিংগা লোয়ননা</string>
     <string name="brink_ui_title_7e8cd2" formatted="false">মমিং মথাদদি</string>
     <string name="brink_ui_today_2b065c" formatted="false">ঙসি ঐখোয়না</string>
@@ -1079,25 +1088,25 @@
     <string name="brink_ui_trim_silence_f521df" formatted="false">চুপ চুপ করে</string>
     <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">অতোপ্পা শো , গেস্ত নত্ত্রগা তেব অমা চাংয়েং তৌ ।</string>
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">এপিসোদ অসিগী অকুপ্পা মরোলশিং হাংদোক্নবা থিংজি । মোদ অমহেক্তদা অমুক হন্না শেমজিন তৌনবা পরিং অমা থম ।</string>
-    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">পোদকাস্তকী আর্ত঵র্ক অদু উৎনবা মদুগী মহুৎতা ওফ তৌ ।</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">পোদকাস্তকী আর্ত঵র্ক অদু উৎনবা মদুগী মহুৎতা ওফ তৌ</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">এপিসোদ খুদিংমক লৌথোকপা</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">অনারকিং</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">অমনোযোগী শিক্ষার্থী</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">খনগৎলবা অদুগা মান্নদবা</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">আর্কাইভতগী লৌথোকপা</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">ফোল্ডরদা থম্দবা</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">খনগৎলবাশিংগী লাইক লৌথোকউ</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">শকখঙদবা</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">মথংদা ৱা ঙাংবা</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">মথংদা ৱা ঙাংবা</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">মথংগী খোঙথাং</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">অপ নেক্সত</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">অপ নেক্সত ওর্দর</string>
     <string name="brink_ui_up_next_swipe_4ee858" formatted="false">অপ নেক্সট সোয়াইপ</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">ওদিও , ভিদিও , কার্দ নত্ত্রগা লিঙ্ক অমা ওইনা মিনিৎ মঙাগী মথক্তা</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">লিঙ্ক অমা শিজিন্নৌ</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">য়ামদ্রবদা খ্বাইদগী হন্থবা ৱাহৈনা শিজিন্নগদবা শেন্দোয়গী চাংদুনি ।</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">মিনিমম চাংদগী হন্না শাংবা নত্রগা মান্নবা মেক্সিমম অমা শিজিন্নৌ।</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">এপ দিফল্তশিং শিজিন্নৌ</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">এপ দিফল্তশিং শিজিন্নৌ নত্রগা মসিগী শো অসিগী চৎন - কাঙলোনশিং খনবিয়ু ।</string>
-    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">পোদকাস্ত অসিগীদমক্তা তোঙান - তোঙানবা খোঙজেল অমসুং ইফেক্তশিং শিজিন্নৌ ।</string>
-    <string name="brink_ui_use_library_order_3b7603" formatted="false">লাইব্রেরি অর্ডার ব্যবহার করুন</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">পোদকাস্ত অসিগীদমক্তা তোঙান - তোঙানবা খোঙজেল অমসুং ইফেক্তশিং শিজিন্নৌ</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">লাইব্রেরীগী ওর্দর শিজিন্নৌ</string>
     <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">অরোইবা শোক্নবগী মতম শীজিন্নবা</string>
-    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">অদোমগী ওটোমেতিক ডাউনলোড নেৎৱার্ক অমসুং বেত্রী সেতিংশিং শিজিন্নৌ ।</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">অদোমগী ওটোমেতিক ডাউনলোড নেৎৱার্ক অমসুং বেত্রী সেতিংশিং শিজিন্নৌ</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">ৱা ঙাংবা</string>
     <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">ভিজেৎশিংগীদমক ৱালপেপরগী মচুশিং</string>
     <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">মোবাইল দেতা ষ্ট্রিমিং করার আগে ওয়ার্ন করুন</string>
@@ -1105,7 +1114,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">অমুক্তং হোংদোক্তুনা থম্বা</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">করি ওইরকপা হায়বদু য়েংবদা তাবনি হৌজিক ।</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">মতম অদুদদি লানফম থোকই</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">অপ নেক্সট লোইরকপদা , অদোম্না অরোইবা ওইনা শান্নখিবা শো , প্লেলিস্ত , ডাউনলোদ নত্ত্রগা লাইক লিস্ততগী প্লে তৌদবা মথংগী এপিসোদ অদু প্লে তৌবা লেপউ ।</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">অপ নেক্সত লোইরকপদা, অদোম্না অরোইবা ওইনা প্লে তৌখিবা শো, প্লেলিস্ত, ডাউনলোদ নত্ত্রগা লাইক লিস্ততগী প্লে তৌদ্রিবা মথংগী এপিসোদ অদু প্লে তৌবা মখা চত্থউ</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">ওদিও প্লে তৌরিঙৈ মতম অমসুং Brink হাংদোকখ্রে</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi শুধুমাত্র</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">প্লেয়র ৱেবত</string>
@@ -1115,7 +1124,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">নোতশিংগা লোয়ননা</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">থবক তৌবা Google Drive</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">চেক অদুনা মখা চত্থরকপদা অদোম্না শীৎ অসি থিংবা য়াই ।</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">হৌজিক ওইরিবা প্লেবেক , অপ নেক্সৎ , ডাউনলোড অমসুং ৱা ঙাংবা হিস্তরী অসি মতম অমত্তদা লৈতে ।</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">হৌজিক ওইরিবা প্লেবেক, অপ নেক্সত, ডাউনলোড অমসুং তাবগী পুৱারী অসি হোংদনা লৈগনি।</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">লাইরিক লাইশুদা য়াওরিবা লাইরিকশিংগী ৱারী , লাইরিক - লাইশুগী লাইরিক , লাইরিক - লাইশুগী লাইরিক অমসুং লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশুগী লাইরিক - লাইশু</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">অদোম্না মখা তানা চৎলিব শোশিং , এপিসোদশিং অমসুং ডাউনলোদশিং অসি লাইব্রেরীদা লৈ । ফোলদর অসি শীজিন্নদুনা শেম - শাবা প্লে - লিষ্টশিং অদু অহানবদা শেমদোকপিগদবনি ।</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">মাগী ইনবোক্স</string>
@@ -1123,9 +1132,9 @@
     <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">মসিগী খুৎলাই অসিদা অদোমগী লাইব্রেরী অদু থম্মী । অতোপ্পা Android ফোনদা অমুক হন্না ফংনবগীদমক Google Drive দা বেকঅপ অমা সেভ তৌ ।</string>
     <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">লাইব্রেরি অদুনা ওফলাইন ওইনা মথৌ তৌই । অতোপ্পা Android ফোন অমগী রিকভরী কোপি অমা সেভ তৌনবা লাইব্রেরী বেকঅপতা Google Drive কনটেক্ত তৌ ।</string>
     <string name="brink_ui_your_name_2c6b2e" formatted="false">অদোমগী মমলੰদুনা মিং চল্লবা</string>
-    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">অদোমগী মথংগী অফবা ৱারী অসি মফম অসিদগী হৌগনি ।</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">অদোমগী মথংগী অফবা ৱারী অসি মফম অসিদগী হৌগনি</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">এপিসোদশিং লৌথোকখ্রবা , ক্লিয়র তৌখ্রবা , মখল খায়রবা নত্ত্রগা মহুৎ শিনখ্রবা মতুংদা অদোমগী মমাংগী ক্যু অসি মফম অসিদা উবা ফংই ।</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">অদোমগী ক্যু অসি ময়েক শেংলে ।</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">অদোমগী ক্যু খালি ওইরে</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">অদোমগী সেভ তৌরবা এপিসোদশিং অসি মফম অসিদা উবা ফংগনি ।</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">ফোন অসিদা লৈরিবা অদোমগী থিবগী হিস্তরী অদু লৌথোক্কনি ।</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">খ্বাইদগী ফবা শোশিং</string>
@@ -1136,7 +1145,7 @@
     <string name="brink_youtube_open">ওপন ইন YouTube</string>
     <string name="brink_youtube_open_link">YouTube লিঙ্ক অমা হাংদো</string>
     <string name="brink_youtube_podcasts">পোডকাস্ট ওন YouTube</string>
-    <string name="brink_youtube_see_all">পুম্নমক য়েংসি ।</string>
+    <string name="brink_youtube_see_all">পুম্নমক য়েংসি</string>
     <string name="brink_youtube_show_less">হন্থবা উৎলকউ</string>
     <string name="brink_youtube_unavailable">হৌজিক ফাওবদা মখোয়গী মরমদা লীনরিবা ৱারোলদু হৌজিক ফাওবা ফোঙদ্রি ।</string>
 </resources>

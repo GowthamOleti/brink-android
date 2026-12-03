@@ -14,8 +14,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -71,7 +69,7 @@ internal fun BrinkLanguageSettings(enabled: Boolean) {
     ListItem(
         content = { Text(title) },
         supportingContent = { Text(if (selected.isEmpty()) deviceLabel else BrinkAppLanguages.nativeLabel(selected)) },
-        trailingContent = { Icon(Icons.Default.ArrowDropDown, null) },
+        trailingContent = { Icon(BrinkSymbols.ArrowDropDown, null) },
         enabled = enabled,
         modifier = Modifier.heightIn(min = 64.dp),
         onClick = { feedback(BrinkHaptic.Press); open = true },

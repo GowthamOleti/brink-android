@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Rýchlosť, zvuk a preskakovanie</string>
+    <string name="brink_settings_category_general_summary">Predvolená rýchlosť počúvania, zvukové efekty a tlačidlá preskakovania</string>
+    <string name="brink_settings_category_playback">Prehrávanie a spánok</string>
+    <string name="brink_settings_category_playback_summary">Automatické prehrávanie, pokračovanie, časovače a zobrazenie prehrávača</string>
+    <string name="brink_settings_category_up_next_summary">Akcia ťuknutia, náhodné poradie a gestá potiahnutia v zozname Nasledujúce</string>
+    <string name="brink_settings_category_home_sections_summary">Zobrazenie alebo skrytie police Pokračovať v počúvaní</string>
+    <string name="brink_settings_category_notifications_summary">Ovládanie médií, uzamknutá obrazovka a nové epizódy</string>
+    <string name="brink_settings_category_appearance">Vzhľad a správanie</string>
+    <string name="brink_settings_category_appearance_summary">Motív, obálky, widgety a skratky</string>
+    <string name="brink_settings_category_inbox">Zoznamy epizód</string>
+    <string name="brink_settings_category_inbox_summary">Tlačidlá epizód, obdobia vydania, zoskupovanie a filtre</string>
+    <string name="brink_settings_category_storage">Úložisko a dáta</string>
+    <string name="brink_settings_category_storage_summary">Využitie, čistenie, umiestnenie a mobilné dáta</string>
+    <string name="brink_settings_category_auto_archive">Automatický archív</string>
+    <string name="brink_settings_category_auto_archive_summary">Archivovanie prehraných a neaktívnych epizód</string>
+    <string name="brink_settings_category_auto_download_summary">Nasledujúce, nové epizódy, playlisty a limity</string>
+    <string name="brink_settings_category_auto_add">Automaticky pridať do Nasledujúcich</string>
+    <string name="brink_settings_category_auto_add_summary">Pridávanie nových epizód z vybraných podcastov</string>
+    <string name="brink_settings_category_headphones_summary">Tlačidlá predchádzajúci a ďalší, zvuk záložky</string>
+    <string name="brink_settings_category_import_export">Import a export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, iné aplikácie a zálohy</string>
+    <string name="brink_settings_category_privacy_summary">Čo si Brink ukladá a kde</string>
+    <string name="brink_settings_category_advanced_summary">Presnosť pretáčania a vyrovnávacia pamäť</string>
+    <string name="brink_settings_category_help">Pomoc a spätná väzba</string>
+    <string name="brink_settings_category_help_summary">Problémy s prehrávaním a diagnostika</string>
+    <string name="brink_settings_category_about_summary">Ohodnoťte Brink, licencie a verzia</string>
+    <string name="brink_settings_group_general">Všeobecné</string>
+    <string name="brink_settings_group_queue">Vaše Nasledujúce</string>
+    <string name="brink_settings_group_storage">Stiahnuté a úložisko</string>
+    <string name="brink_settings_group_privacy">Súkromie a rozšírené</string>
+    <string name="brink_settings_group_help">Pomoc a podpora</string>
+</resources>

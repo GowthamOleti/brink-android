@@ -40,7 +40,7 @@ class BrinkEpisodeFeaturePolicyTest {
         assertFalse(BrinkPlayerFeatureAvailability.transcript(current, BrinkState(transcript = listOf(cue))))
         assertTrue(BrinkPlayerFeatureAvailability.transcript(current, BrinkState(transcriptEpisodeId = current.id, transcript = listOf(cue))))
         assertTrue(BrinkPlayerFeatureAvailability.transcript(current.copy(transcriptUrls = listOf("https://example.invalid/transcript.vtt")),
-            BrinkState(transcriptEpisodeId = current.id, transcriptError = "Offline", transcript = emptyList())))
+            BrinkState(transcriptEpisodeId = current.id, transcriptError = R.string.brink_ui2_transcript_failed, transcript = emptyList())))
     }
 
     @Test fun chaptersSupportInlineParsedAndDeclaredRemoteSourcesWithoutLeakingOtherEpisodeData() {
@@ -53,7 +53,7 @@ class BrinkEpisodeFeaturePolicyTest {
         assertTrue(BrinkPlayerFeatureAvailability.chapters(current,
             BrinkState(chaptersEpisodeId = current.id, chapters = listOf(Chapter(10_000, "Parsed timestamp")))))
         assertTrue(BrinkPlayerFeatureAvailability.chapters(current.copy(chaptersUrl = "https://example.invalid/chapters.json"),
-            BrinkState(chaptersEpisodeId = current.id, chaptersError = "Offline")))
+            BrinkState(chaptersEpisodeId = current.id, chaptersError = R.string.brink_ui2_chapters_failed)))
     }
 
     @Test fun invalidChapterPositionsDoNotAdvertiseChaptersAndUnrelatedPlaybackDurationIsIgnored() {

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Snelheid, lûd &amp; oerslaan</string>
+    <string name="brink_settings_category_general_summary">Standert harksnelheid, lûdseffekten en oerslaan-knoppen</string>
+    <string name="brink_settings_category_playback">Ofspylje &amp; Bêdtiid</string>
+    <string name="brink_settings_category_playback_summary">Automatysk ofspylje, trochgean, timers en werjefte fan de spiler</string>
+    <string name="brink_settings_category_up_next_summary">Tikaksje, willekeurige folchoarder en feegaksjes foar de wachtrige</string>
+    <string name="brink_settings_category_home_sections_summary">De seksje Trochgean mei harkjen toane of ferstopje</string>
+    <string name="brink_settings_category_notifications_summary">Mediabehear, fergrindelskerm en nije ôfleveringen</string>
+    <string name="brink_settings_category_appearance">Utsjoch en gefoel</string>
+    <string name="brink_settings_category_appearance_summary">Tema, artwork, widgets en fluchkeppelingen</string>
+    <string name="brink_settings_category_inbox">Ôfleveringslisten</string>
+    <string name="brink_settings_category_inbox_summary">Ôfleveringsknoppen, útbringperioaden, groepearring en filters</string>
+    <string name="brink_settings_category_storage">Opslach &amp; Gegevens</string>
+    <string name="brink_settings_category_storage_summary">Gebrûk, opromjen, lokaasje en mobile gegevens</string>
+    <string name="brink_settings_category_auto_archive">Automatysk argivearje</string>
+    <string name="brink_settings_category_auto_archive_summary">Argivearje spile en ynaktive ôfleveringen</string>
+    <string name="brink_settings_category_auto_download_summary">Wachtrige, nije ôfleveringen, ofspyllisten en limiten</string>
+    <string name="brink_settings_category_auto_add">Automatysk tafoegje oan de wachtrige</string>
+    <string name="brink_settings_category_auto_add_summary">Nije ôfleveringen fan keazen podcasts tafoegje</string>
+    <string name="brink_settings_category_headphones_summary">Foarige- en folgjende-knoppen, blêdwizerlûd</string>
+    <string name="brink_settings_category_import_export">Ymportearje &amp; Eksportearje</string>
+    <string name="brink_settings_category_import_export_summary">OPML, oare apps en reservekopyen</string>
+    <string name="brink_settings_category_privacy_summary">Wat Brink bewarret en wêr</string>
+    <string name="brink_settings_category_advanced_summary">Sykjenauwurkeurigens en caching</string>
+    <string name="brink_settings_category_help">Help &amp; feedback</string>
+    <string name="brink_settings_category_help_summary">Ofspyljproblemen en diagnostyk</string>
+    <string name="brink_settings_category_about_summary">Wurdearje Brink, lisinsjes en ferzje</string>
+    <string name="brink_settings_group_general">Algemien</string>
+    <string name="brink_settings_group_queue">Dyn wachtrige</string>
+    <string name="brink_settings_group_storage">Downloads &amp; Opslach</string>
+    <string name="brink_settings_group_privacy">Privacy &amp; Avansearre</string>
+    <string name="brink_settings_group_help">Help &amp; Stipe</string>
+</resources>

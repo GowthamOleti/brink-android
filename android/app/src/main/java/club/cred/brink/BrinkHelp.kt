@@ -6,8 +6,6 @@ import android.app.DownloadManager
 import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -51,33 +49,35 @@ internal object BrinkDiagnostics {
         File(BrinkShareCards.shareDirectory(context), "brink-diagnostics-${System.currentTimeMillis()}.txt").also { it.writeText(report(context, state)) }
 
     /** Plain-language checks for the error the player is showing. */
-    fun tips(error: String?): List<String> = buildList {
-        if (error != null && (error.contains("network", true) || error.contains("connection", true) || error.contains("offline", true)))
-            add("Check your connection, or download the episode to listen offline.")
+    /** [connectionError] is the player's own connection message, which is in the app language rather than English. */
+    fun tips(error: String?, connectionError: String? = null): List<Int> = buildList {
+        if (error != null && (error == connectionError || error.contains("network", true) || error.contains("connection", true) || error.contains("offline", true)))
+            add(R.string.brink_ui2_help_tip_connection)
         if (error != null && (error.contains("format", true) || error.contains("decode", true) || error.contains("unsupported", true)))
-            add("The publisher's file may be damaged or in an unusual format. Try another episode from this show.")
-        add("Tap Retry in the player. Brink resumes from where it stopped.")
-        add("If a downloaded episode won't play, use Settings → Storage & data use → Fix downloads.")
-        add("Clear the streaming cache in Settings → Storage & data use if streamed audio stutters or stops.")
-        add("Still stuck? Share diagnostics with the Brink team. They contain device and settings details, not your podcasts.")
+            add(R.string.brink_ui2_help_tip_format)
+        add(R.string.brink_ui2_help_tip_retry)
+        add(R.string.brink_ui2_help_tip_fix_downloads)
+        add(R.string.brink_ui2_help_tip_clear_cache)
+        add(R.string.brink_ui2_help_tip_diagnostics)
     }
 }
 
 /** Shared by Settings → Help & feedback and the player's "Having trouble?" link. */
 @Composable
 internal fun BrinkHelpContent(state: BrinkState, model: BrinkViewModel) {
-    BrinkSettingsSection(stringResource(R.string.brink_ui_playback_problems_6c25a4), state.playbackError ?: "No playback error right now") {
-        BrinkDiagnostics.tips(state.playbackError).forEach { tip ->
-            ListItem(content = { Text(tip, style = MaterialTheme.typography.bodyMedium) }, leadingContent = { Icon(Icons.Default.TipsAndUpdates, null) },
+    BrinkSettingsSection(stringResource(R.string.brink_ui_playback_problems_6c25a4),
+        state.playbackError ?: stringResource(R.string.brink_ui_no_playback_error_right_now_fa54bd)) {
+        BrinkDiagnostics.tips(state.playbackError, stringResource(R.string.brink_ui2_playback_error_network)).forEach { tip ->
+            ListItem(content = { Text(stringResource(tip), style = MaterialTheme.typography.bodyMedium) }, leadingContent = { Icon(BrinkSymbols.TipsAndUpdates, null) },
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
         }
-        if (state.playbackError != null) BrinkSettingsAction(stringResource(R.string.brink_ui_retry_playback_090c88), "", Icons.Default.Refresh, state.connected) { model.retryPlayback() }
+        if (state.playbackError != null) BrinkSettingsAction(stringResource(R.string.brink_ui_retry_playback_090c88), "", BrinkSymbols.Refresh, state.connected) { model.retryPlayback() }
     }
     BrinkSettingsSection(stringResource(R.string.brink_ui_feedback_aac77d)) {
         BrinkSettingsAction(stringResource(R.string.brink_ui_share_diagnostics_f6f1db), stringResource(R.string.brink_ui_app_version_device_settings_and_recent_app_log_no__9be322),
-            Icons.Default.BugReport, !state.sharing) { model.shareDiagnostics() }
+            BrinkSymbols.BugReport, !state.sharing) { model.shareDiagnostics() }
         val context = androidx.compose.ui.platform.LocalContext.current
-        BrinkSettingsAction(stringResource(R.string.brink_ui_help_on_the_web_4b56e1), stringResource(R.string.brink_ui_guides_and_contact_details_4d5b94), Icons.Default.HelpOutline) { openBrinkLink(context, "https://www.gowthamoleti.com/brink") }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_help_on_the_web_4b56e1), stringResource(R.string.brink_ui_guides_and_contact_details_4d5b94), BrinkSymbols.HelpOutline) { openBrinkLink(context, "https://www.gowthamoleti.com/brink") }
     }
 }
 

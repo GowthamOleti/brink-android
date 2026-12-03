@@ -141,6 +141,35 @@ internal object BrinkSmartPlaylistEngine {
         checkCancelled()
         return BrinkSmartPlaylistResult(retained.toList().sortedWith(comparator), total)
     }
+    /**
+     * Playlist-grid covers: the first [limit] matches of every playlist in one pass over the previews, so each card
+     * shows its own episodes instead of the same followed shows. Same retention bound as [evaluate], per playlist.
+     */
+    fun top(episodes: Sequence<Episode>, playlists: Map<String, BrinkSmartRules>, context: BrinkSmartPlaylistContext,
+        limit: Int, checkCancelled: () -> Unit = {}): Map<String, List<Episode>> {
+        checkCancelled()
+        val count = limit.coerceIn(1, MAX_RESULTS)
+        class Slot(val rules: BrinkSmartRules, val scope: Set<String>, val comparator: Comparator<Episode>) {
+            val retained = PriorityQueue(count, comparator.reversed())
+        }
+        val slots = playlists.mapNotNull { (id, rules) ->
+            val valid = runCatching { rules.validated() }.isSuccess
+            val scope = if (valid) club.cred.brink.thirdparty.PocketCastsSmartRules.scope(rules, context) else null
+            if (scope.isNullOrEmpty()) null else id to Slot(rules, scope, comparator(rules.sort))
+        }
+        if (slots.isEmpty()) return emptyMap()
+        var inspected = 0
+        episodes.forEach { episode ->
+            if (inspected++ % 64 == 0) checkCancelled()
+            for ((_, slot) in slots) {
+                if (!club.cred.brink.thirdparty.PocketCastsSmartRules.matches(episode, slot.rules, context, slot.scope)) continue
+                if (slot.retained.size < count) slot.retained.add(episode)
+                else if (slot.comparator.compare(episode, slot.retained.peek()) < 0) { slot.retained.poll(); slot.retained.add(episode) }
+            }
+        }
+        checkCancelled()
+        return slots.associate { (id, slot) -> id to slot.retained.toList().sortedWith(slot.comparator) }
+    }
     private fun comparator(sort: BrinkSmartSort): Comparator<Episode> = Comparator { a, b ->
         val first = when (sort) {
             BrinkSmartSort.Newest, BrinkSmartSort.Oldest -> compareKnown(a.publishedAt, b.publishedAt,

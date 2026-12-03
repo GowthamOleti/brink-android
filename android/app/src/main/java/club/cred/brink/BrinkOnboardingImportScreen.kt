@@ -13,14 +13,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Scanner
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -82,16 +74,19 @@ private fun OnboardingImportHub(ready: Boolean, chooseOpml: () -> Unit, openScre
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter),
         ) {
             OnboardingImportHero()
-            OnboardingImportHeading(stringResource(R.string.brink_onboarding_import_title),
-                stringResource(R.string.brink_onboarding_import_detail))
+            OnboardingImportHeading(
+                stringResource(R.string.brink_onboarding_import_title),
+                stringResource(R.string.brink_onboarding_import_detail),
+                alignStart = true,
+            )
             Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                OnboardingImportAction(Icons.Default.Description, stringResource(R.string.brink_onboarding_choose),
+                OnboardingImportAction(BrinkSymbols.Description, stringResource(R.string.brink_onboarding_choose),
                     stringResource(R.string.brink_onboarding_opml_card_detail), ready, chooseOpml)
-                OnboardingImportAction(Icons.Default.PhotoLibrary, stringResource(R.string.brink_onboarding_screenshot_title),
+                OnboardingImportAction(BrinkSymbols.PhotoLibrary, stringResource(R.string.brink_onboarding_screenshot_title),
                     stringResource(R.string.brink_onboarding_screenshot_card_detail), ready, openScreenshots)
             }
             TextButton(onClick = openHelp, shapes = ButtonDefaults.shapes()) {
-                Icon(Icons.Default.Info, null, Modifier.size(16.dp))
+                Icon(BrinkSymbols.Info, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(BrinkSpacing.medium))
                 Text(stringResource(R.string.brink_onboarding_opml_help))
             }
@@ -113,7 +108,7 @@ private fun OnboardingImportHero() {
             OnboardingPocketCastsIcon(68.dp * scale)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 repeat(3) { position ->
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(18.dp * scale),
+                    Icon(BrinkSymbols.KeyboardArrowRight, null, Modifier.size(18.dp * scale),
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = .30f + position * .25f))
                 }
             }
@@ -129,11 +124,16 @@ private fun OnboardingPocketCastsIcon(size: Dp) {
 }
 
 @Composable
-private fun OnboardingImportHeading(title: String, detail: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLargeEmphasized, textAlign = TextAlign.Center)
+private fun OnboardingImportHeading(title: String, detail: String, alignStart: Boolean = false) {
+    val textAlign = if (alignStart) TextAlign.Start else TextAlign.Center
+    Column(
+        Modifier.fillMaxWidth(),
+        horizontalAlignment = if (alignStart) Alignment.Start else Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+    ) {
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLargeEmphasized, textAlign = textAlign)
         Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center)
+            textAlign = textAlign)
     }
 }
 
@@ -149,7 +149,7 @@ private fun OnboardingImportAction(icon: ImageVector, title: String, detail: Str
                 Text(title, style = MaterialTheme.typography.titleMediumEmphasized)
                 Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(20.dp),
+            Icon(BrinkSymbols.KeyboardArrowRight, null, Modifier.size(20.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -182,7 +182,7 @@ private fun OnboardingOpmlHelp(onClose: () -> Unit, chooseOpml: (() -> Unit)?) {
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (chooseOpml != null) {
                 // Leave the help sheet mounted beneath the system picker so cancelling returns to the instructions.
-                PrimaryAction(stringResource(R.string.brink_onboarding_choose), Icons.Default.Description,
+                PrimaryAction(stringResource(R.string.brink_onboarding_choose), BrinkSymbols.Description,
                     Modifier.fillMaxWidth(), onClick = chooseOpml)
             }
             TextButton(onClick = dismiss, shapes = ButtonDefaults.shapes(), modifier = Modifier.align(Alignment.CenterHorizontally)) {
@@ -198,14 +198,14 @@ private fun OnboardingScreenshotInstructions(ready: Boolean, choose: () -> Unit)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.gutter),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter)) {
             Surface(Modifier.size(84.dp), color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
-                Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.PhotoLibrary, null, Modifier.size(42.dp)) }
+                Box(contentAlignment = Alignment.Center) { Icon(BrinkSymbols.PhotoLibrary, null, Modifier.size(42.dp)) }
             }
             OnboardingImportHeading(stringResource(R.string.brink_onboarding_screenshot_heading),
                 stringResource(R.string.brink_onboarding_screenshot_instructions))
-            val tips = listOf(Icons.Default.PhotoLibrary to R.string.brink_onboarding_screenshot_tip_library,
-                Icons.Default.Scanner to R.string.brink_onboarding_screenshot_tip_names,
-                Icons.Default.Lock to R.string.brink_onboarding_screenshot_tip_privacy,
-                Icons.Default.Check to R.string.brink_onboarding_screenshot_tip_review)
+            val tips = listOf(BrinkSymbols.PhotoLibrary to R.string.brink_onboarding_screenshot_tip_library,
+                BrinkSymbols.Scanner to R.string.brink_onboarding_screenshot_tip_names,
+                BrinkSymbols.Lock to R.string.brink_onboarding_screenshot_tip_privacy,
+                BrinkSymbols.Check to R.string.brink_onboarding_screenshot_tip_review)
             BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
                 tips.forEach { (icon, label) ->
                     ListItem(content = { Text(stringResource(label)) }, leadingContent = { Icon(icon, null) },
@@ -214,7 +214,7 @@ private fun OnboardingScreenshotInstructions(ready: Boolean, choose: () -> Unit)
             }
         }
         OnboardingActions {
-            PrimaryAction(stringResource(R.string.brink_onboarding_screenshot_choose), Icons.Default.PhotoLibrary,
+            PrimaryAction(stringResource(R.string.brink_onboarding_screenshot_choose), BrinkSymbols.PhotoLibrary,
                 Modifier.fillMaxWidth(), enabled = ready, onClick = choose)
         }
     }
@@ -247,7 +247,7 @@ private fun OnboardingOpmlReview(stage: BrinkOnboardingImport.Review, ready: Boo
         }
         OnboardingActions {
             PrimaryAction(pluralStringResource(R.plurals.brink_onboarding_import_count, count, count),
-                Icons.Default.Check, Modifier.fillMaxWidth(), enabled = count > 0 && ready) {
+                BrinkSymbols.Check, Modifier.fillMaxWidth(), enabled = count > 0 && ready) {
                 apply(stage.urls.filterIndexed { index, _ -> index !in unchecked })
             }
             TextButton(onClick = chooseAgain, shapes = ButtonDefaults.shapes()) {
@@ -295,7 +295,7 @@ private fun OnboardingScreenshotReview(
         }
         OnboardingActions {
             PrimaryAction(pluralStringResource(R.plurals.brink_onboarding_import_count, selected.size, selected.size),
-                Icons.Default.Check, Modifier.fillMaxWidth(), enabled = ready && selected.isNotEmpty()) { apply(selected) }
+                BrinkSymbols.Check, Modifier.fillMaxWidth(), enabled = ready && selected.isNotEmpty()) { apply(selected) }
             TextButton(onClick = chooseAgain, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_onboarding_screenshot_choose_again))
             }

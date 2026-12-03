@@ -136,10 +136,10 @@ private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
                     },
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(onClick = { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") }) {
+                    TextButton(onClick = { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") }, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_ui_privacy_policy_ba445c))
                     }
-                    TextButton(onClick = { openBrinkLink(context, "https://play.google.com/about/play-terms/") }) {
+                    TextButton(onClick = { openBrinkLink(context, "https://play.google.com/about/play-terms/") }, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_plus_play_terms))
                     }
                 }
@@ -269,7 +269,7 @@ private fun BrinkPaywallActions(
             }
         }
         if (!play.configured || largeType || play.hasSubscription) {
-            TextButton(onClick = openAppleAccess, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            TextButton(onClick = openAppleAccess, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_plus_apple_restore))
             }
         }

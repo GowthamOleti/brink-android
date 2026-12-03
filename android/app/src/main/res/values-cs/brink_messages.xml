@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Launcheru může chvíli trvat, než zobrazí novou ikonu</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Výběr souboru se nepodařilo otevřít. Zkus export znovu.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Než skryješ další podcast, zobraz jeden zpět.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Označeno jako přehrané</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Playlist se změnil. Zkus to znovu.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Nejnovější epizodu se nepodařilo načíst.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Tento požadavek na přehrávání se nepodařilo dokončit. Zkus hledání nebo vyber epizodu.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Přehrávání se nepodařilo připojit. Znovu otevři Brink a zkus to znovu.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Změnu se nepodařilo uložit. Zkus to znovu.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Postup poslechu se nepodařilo uložit. Zkus to znovu.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Uložený postup poslechu se nepodařilo přečíst. Byl ponechán pro obnovu.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Nepodařilo se archivovat žádné epizody.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Archivaci v Doručené poště se nepodařilo dokončit.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Změny v Doručené poště byly uloženy. Seznam se brzy obnoví.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Archivaci se nepodařilo dokončit. Dokončené změny byly ponechány.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Správu stažených se nepodařilo dokončit. Dokončené změny byly ponechány.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Přesun stažených se nepodařilo dokončit. Už přesunuté soubory byly ponechány.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Tohle nemůže sdílet žádná aplikace.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Vytvářím klip…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Vytvářím videoklip…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Statistiky poslechu byly resetovány</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Tuto epizodu se nepodařilo spustit znovu. Zkus to znovu.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Přehrávání se na této pozici nepodařilo spustit. Klepni znovu na Přehraj.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Nadcházející se změnily. Klepni znovu na Přehraj.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Přehrávání se nepodařilo spustit při zachování Nadcházejících. Zkus to znovu.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Vyber epizodu a začni poslouchat.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Tuto změnu v knihovně se nepodařilo uložit.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Obálky se obnoví, jakmile se objeví</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Obálky se nepodařilo obnovit. Zkus to znovu.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Přehrávání se změnilo. Zkus to znovu.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Nadcházející byly vymazány. Obnov je z historie fronty.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Přehrávání se nepodařilo ukončit. Zkus to znovu.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Tuto reklamní kapitolu se nepodařilo bezpečně přeskočit.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Přehrávání se změnilo. Znovu otevři akce epizody.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Akce epizody se nepodařilo dokončit. Zkus to znovu.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Fronta se změnila, ale historii vrácení se nepodařilo uložit.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Nadcházející se nepodařilo seřadit. Zkus to znovu.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Tato historie fronty patří starší knihovně.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Historii fronty se nepodařilo obnovit. Zkus to znovu.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Odebráno z Nadcházejících</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Přehrávání se změnilo před úpravou fronty. Zkus to znovu.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Pasáž se nepodařilo přidat do záložek.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Složku záložek se nepodařilo smazat. Zkus to znovu.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Historie poslechu vymazána</string>
+    <string name="brink_msg_download_added_cb2f53">Stažení přidáno</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Toto stažení se používá nebo je v Nadcházejících. Odeber ho z Nadcházejících nebo nejdřív ukonči přehrávání.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Ponech vybranou alespoň jednu kapitolu.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Výběr kapitol se nepodařilo uložit.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Zvol platný název a podcasty pro tuto kolekci.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Než tuto složku smažeš, uprav chytré playlisty, které ji používají.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Vybrané epizody se nepodařilo načíst.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Vyber epizody dostupné v této knihovně.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Hromadnou akci se nepodařilo dokončit. Dokončené změny byly ponechány.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Nadcházející jsou prázdné.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Pořadí playlistu se nepodařilo uložit. Zkus to znovu.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Záloha knihovny byla exportována. Importované zvukové soubory zůstávají v tomto zařízení.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Tvoje knihovna byla obnovena ze zálohy Androidu.</string>
+    <string name="brink_msg_file_renamed_1610cf">Soubor přejmenován</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Obálka aktualizována</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Zvuk importován</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Není co měnit</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Nic z toho nebylo archivováno</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Nic z toho nebylo v Nadcházejících</string>
+    <string name="brink_msg_these_were_already_played_de8420">Tyto už jsou přehrané</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Nic z toho nebylo přehráno</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Tyto už mají srdíčko</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Nic z toho nemá srdíčko</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Tyto už jsou stažené</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Nic z toho nemělo stažení k odebrání</string>
+    <string name="brink_msg_episode_archived_e0ad04">Epizoda archivována</string>
+    <string name="brink_msg_episode_unarchived_62130a">Epizoda vrácena z archivu</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Žádné epizody k archivaci</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">V tomto podcastu nejsou žádné archivované epizody</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">chráněná nebo nedostupná stažení ponechána</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Všechna stažení už tam jsou</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Nová stažení se budou ukládat na SD kartu</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Nová stažení se budou ukládat do paměti telefonu</string>
+    <string name="brink_msg_playing_on_a1b4b9">Přehrává se na: %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Nepodařilo se přehrát na: %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Reproduktor neodpověděl</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Seznam podcastů se nepodařilo vytvořit.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kartu se nepodařilo vytvořit.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR kód se nepodařilo vytvořit.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Klip se nepodařilo vytvořit.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Videoklip se nepodařilo vytvořit.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Tvůj souhrn se nepodařilo vytvořit.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostiku se nepodařilo vytvořit.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Mezipaměť streamování vymazána</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Část zvuku v mezipaměti se používá a byla ponechána</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Stažení přidáno, v případě potřeby přes mobilní data</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Toto stažení se teď nepodařilo spustit. Zkontroluj Wi-Fi a nastavení Spořiče dat v Androidu.</string>
+    <string name="brink_msg_playing_next_b23445">Přehraje se jako další</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Přesunuto na konec Nadcházejících</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Přidáno do Nadcházejících</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Nadcházející už jsou v tomto pořadí</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Fronta seřazena. Ukládání se zopakuje.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Fronta seřazena. Historii vrácení se nepodařilo uložit.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Fronta seřazena · Vrácení v historii fronty</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Fronta se změnila. Znovu otevři historii fronty a zkus to znovu.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Nadcházející obnoveny</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Žádné epizody k přidání</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Historii vrácení se nepodařilo uložit</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Pasáž přidána do záložek</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Tento okamžik už je v záložkách</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Všechny epizody jsou už přehrané</string>
+    <string name="brink_msg_download_removed_9f4bbd">Stažení odebráno</string>
+    <string name="brink_msg_download_cancelled_ba5475">Stažení zrušeno</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Něco se pokazilo. Zkus to znovu.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Žádné nové epizody</string>
+    <string name="brink_msg_following_772802">Sleduješ: %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Už v: %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">playlistu</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Náhodné pořadí zapnuto. Jako další se přehraje náhodná epizoda z Nadcházejících.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Náhodné pořadí vypnuto</string>
+    <string name="brink_msg_added_to_b5883c">Přidáno do: %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Knihovna z Googlu obnovena</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Knihovna z iPhonu importována: %1$s, %2$s a %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Předchozí knihovna obnovena</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Záloha obnovena. Předchozí knihovnu můžeš obnovit v Záloze knihovny.</string>
+    <string name="brink_msg_file_deleted_80bb63">Soubor smazán</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Sleduj podcasty a vytvoř si svůj přehled</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Tvoje podcasty jsou aktuální</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Zkusit znovu nedostupné podcasty</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Odběry se nepodařilo exportovat. Zkus soubor uložit znovu.</string>
+    <string name="brink_msg_unfollowed_ca1081">Přestal jsi sledovat: %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">starší verze Brinku</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Obnovit předchozí knihovnu?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Nahradit tuto knihovnu?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Tím se vrátí knihovna z doby před posledním obnovením. Tvoje současná knihovna zůstane jako záložní kopie pro obnovu.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Záloha z %1$s obsahuje %2$s, %3$s a %4$s spolu s postupem tvého poslechu. Seznamy epizod se znovu načtou z kanálu každého podcastu. Nahradí tvou knihovnu, profil a předvolby. Tvoje současná knihovna zůstane jako záložní kopie pro obnovu. Zvukové soubory zůstávají v tomto telefonu.</string>
+    <string name="brink_msg_recover_4addbf">Obnovit</string>
+    <string name="brink_msg_replace_library_d569e7">Nahradit knihovnu</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">Archivována %1$d epizoda</item>
+        <item quantity="few">Archivovány %1$d epizody</item>
+        <item quantity="many">Archivovány %1$d epizody</item>
+        <item quantity="other">Archivováno %1$d epizod</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">Vrácena z archivu %1$d epizoda</item>
+        <item quantity="few">Vráceny z archivu %1$d epizody</item>
+        <item quantity="many">Vráceny z archivu %1$d epizody</item>
+        <item quantity="other">Vráceno z archivu %1$d epizod</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">Jako další se přehraje %1$d epizoda</item>
+        <item quantity="few">Jako další se přehrají %1$d epizody</item>
+        <item quantity="many">Jako další se přehrají %1$d epizody</item>
+        <item quantity="other">Jako další se přehraje %1$d epizod</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d epizoda přidána do Nadcházejících</item>
+        <item quantity="few">%1$d epizody přidány do Nadcházejících</item>
+        <item quantity="many">%1$d epizody přidány do Nadcházejících</item>
+        <item quantity="other">%1$d epizod přidáno do Nadcházejících</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d epizoda odebrána z Nadcházejících</item>
+        <item quantity="few">%1$d epizody odebrány z Nadcházejících</item>
+        <item quantity="many">%1$d epizody odebrány z Nadcházejících</item>
+        <item quantity="other">%1$d epizod odebráno z Nadcházejících</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d epizoda označena jako přehraná</item>
+        <item quantity="few">%1$d epizody označeny jako přehrané</item>
+        <item quantity="many">%1$d epizody označeny jako přehrané</item>
+        <item quantity="other">%1$d epizod označeno jako přehrané</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d epizoda označena jako nepřehraná</item>
+        <item quantity="few">%1$d epizody označeny jako nepřehrané</item>
+        <item quantity="many">%1$d epizody označeny jako nepřehrané</item>
+        <item quantity="other">%1$d epizod označeno jako nepřehrané</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d epizoda dostala srdíčko</item>
+        <item quantity="few">%1$d epizody dostaly srdíčko</item>
+        <item quantity="many">%1$d epizody dostaly srdíčko</item>
+        <item quantity="other">%1$d epizod dostalo srdíčko</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d epizodě bylo odebráno srdíčko</item>
+        <item quantity="few">%1$d epizodám bylo odebráno srdíčko</item>
+        <item quantity="many">%1$d epizodám bylo odebráno srdíčko</item>
+        <item quantity="other">%1$d epizodám bylo odebráno srdíčko</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">Přidáno %1$d stažení</item>
+        <item quantity="few">Přidána %1$d stažení</item>
+        <item quantity="many">Přidána %1$d stažení</item>
+        <item quantity="other">Přidáno %1$d stažení</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">Odebráno %1$d stažení</item>
+        <item quantity="few">Odebrána %1$d stažení</item>
+        <item quantity="many">Odebrána %1$d stažení</item>
+        <item quantity="other">Odebráno %1$d stažení</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">Ponecháno pro přehrávání: %1$d</item>
+        <item quantity="few">Ponecháno pro přehrávání: %1$d</item>
+        <item quantity="many">Ponecháno pro přehrávání: %1$d</item>
+        <item quantity="other">Ponecháno pro přehrávání: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">Aktualizováno %1$d stažení</item>
+        <item quantity="few">Aktualizována %1$d stažení</item>
+        <item quantity="many">Aktualizována %1$d stažení</item>
+        <item quantity="other">Aktualizováno %1$d stažení</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Přesunuto %1$d stažení</item>
+        <item quantity="few">Přesunuta %1$d stažení</item>
+        <item quantity="many">Přesunuta %1$d stažení</item>
+        <item quantity="other">Přesunuto %1$d stažení</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">Zůstalo na původním místě: %1$d</item>
+        <item quantity="few">Zůstalo na původním místě: %1$d</item>
+        <item quantity="many">Zůstalo na původním místě: %1$d</item>
+        <item quantity="other">Zůstalo na původním místě: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Přidáno do Nadcházejících: %1$d</item>
+        <item quantity="few">Přidáno do Nadcházejících: %1$d</item>
+        <item quantity="many">Přidáno do Nadcházejících: %1$d</item>
+        <item quantity="other">Přidáno do Nadcházejících: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">Přeskočena %1$d nedostupná epizoda</item>
+        <item quantity="few">Přeskočeny %1$d nedostupné epizody</item>
+        <item quantity="many">Přeskočeny %1$d nedostupné epizody</item>
+        <item quantity="other">Přeskočeno %1$d nedostupných epizod</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d nová epizoda</item>
+        <item quantity="few">%1$d nové epizody</item>
+        <item quantity="many">%1$d nové epizody</item>
+        <item quantity="other">%1$d nových epizod</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">Přeskočeno nebo nedostupné: %1$d</item>
+        <item quantity="few">Přeskočeno nebo nedostupné: %1$d</item>
+        <item quantity="many">Přeskočeno nebo nedostupné: %1$d</item>
+        <item quantity="other">Přeskočeno nebo nedostupné: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Přidána %1$d epizoda do: %2$s</item>
+        <item quantity="few">Přidány %1$d epizody do: %2$s</item>
+        <item quantity="many">Přidány %1$d epizody do: %2$s</item>
+        <item quantity="other">Přidáno %1$d epizod do: %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Uložena %1$d epizoda do „%2$s“</item>
+        <item quantity="few">Uloženy %1$d epizody do „%2$s“</item>
+        <item quantity="many">Uloženy %1$d epizody do „%2$s“</item>
+        <item quantity="other">Uloženo %1$d epizod do „%2$s“</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podcast</item>
+        <item quantity="few">%1$d podcasty</item>
+        <item quantity="many">%1$d podcasty</item>
+        <item quantity="other">%1$d podcastů</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d playlist</item>
+        <item quantity="few">%1$d playlisty</item>
+        <item quantity="many">%1$d playlisty</item>
+        <item quantity="other">%1$d playlistů</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d záložka</item>
+        <item quantity="few">%1$d záložky</item>
+        <item quantity="many">%1$d záložky</item>
+        <item quantity="other">%1$d záložek</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Sleduješ %1$d podcast</item>
+        <item quantity="few">Sleduješ %1$d podcasty</item>
+        <item quantity="many">Sleduješ %1$d podcasty</item>
+        <item quantity="other">Sleduješ %1$d podcastů</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">Už sledované: %1$d</item>
+        <item quantity="few">Už sledované: %1$d</item>
+        <item quantity="many">Už sledované: %1$d</item>
+        <item quantity="other">Už sledované: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">Nedostupné: %1$d</item>
+        <item quantity="few">Nedostupné: %1$d</item>
+        <item quantity="many">Nedostupné: %1$d</item>
+        <item quantity="other">Nedostupné: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">Smazán %1$d soubor</item>
+        <item quantity="few">Smazány %1$d soubory</item>
+        <item quantity="many">Smazány %1$d soubory</item>
+        <item quantity="other">Smazáno %1$d souborů</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">Aktualizováno %1$d z %2$d podcastů</item>
+        <item quantity="few">Aktualizováno %1$d z %2$d podcastů</item>
+        <item quantity="many">Aktualizováno %1$d z %2$d podcastů</item>
+        <item quantity="other">Aktualizováno %1$d z %2$d podcastů</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">Už se obnovuje: %1$d</item>
+        <item quantity="few">Už se obnovuje: %1$d</item>
+        <item quantity="many">Už se obnovuje: %1$d</item>
+        <item quantity="other">Už se obnovuje: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">Bez kanálu vydavatele: %1$d</item>
+        <item quantity="few">Bez kanálu vydavatele: %1$d</item>
+        <item quantity="many">Bez kanálu vydavatele: %1$d</item>
+        <item quantity="other">Bez kanálu vydavatele: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Exportován %1$d odběr podcastu.</item>
+        <item quantity="few">Exportovány %1$d odběry podcastů.</item>
+        <item quantity="many">Exportovány %1$d odběry podcastů.</item>
+        <item quantity="other">Exportováno %1$d odběrů podcastů.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d sledovaný podcast</item>
+        <item quantity="few">%1$d sledované podcasty</item>
+        <item quantity="many">%1$d sledované podcasty</item>
+        <item quantity="other">%1$d sledovaných podcastů</item>
+    </plurals>
+</resources>

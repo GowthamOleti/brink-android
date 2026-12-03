@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">رفتار، آواز اور اسکپ</string>
+    <string name="brink_settings_category_general_summary">سننے کی ڈیفالٹ رفتار، آڈیو ایفیکٹس اور اسکپ بٹن</string>
+    <string name="brink_settings_category_playback">پلے بیک اور بیڈ ٹائم</string>
+    <string name="brink_settings_category_playback_summary">آٹو پلے، دوبارہ شروع کرنا، ٹائمر اور پلیئر ڈسپلے</string>
+    <string name="brink_settings_category_up_next_summary">ٹیپ ایکشن، شفل اور قطار کے سوائپ ایکشن</string>
+    <string name="brink_settings_category_home_sections_summary">سننا جاری رکھیں شیلف دکھائیں یا چھپائیں</string>
+    <string name="brink_settings_category_notifications_summary">میڈیا کنٹرولز، لاک اسکرین اور نئی اقساط</string>
+    <string name="brink_settings_category_appearance">ظاہری شکل و احساس</string>
+    <string name="brink_settings_category_appearance_summary">تھیم، آرٹ ورک، ویجٹس اور شارٹ کٹس</string>
+    <string name="brink_settings_category_inbox">اقساط کی فہرستیں</string>
+    <string name="brink_settings_category_inbox_summary">اقساط کے بٹن، ریلیز ونڈوز، گروپنگ اور فلٹرز</string>
+    <string name="brink_settings_category_storage">اسٹوریج اور ڈیٹا</string>
+    <string name="brink_settings_category_storage_summary">استعمال، صفائی، مقام اور موبائل ڈیٹا</string>
+    <string name="brink_settings_category_auto_archive">آٹو آرکائیو</string>
+    <string name="brink_settings_category_auto_archive_summary">سنی ہوئی اور غیر فعال اقساط آرکائیو کریں</string>
+    <string name="brink_settings_category_auto_download_summary">“اگلا”، نئی اقساط، پلے لسٹس اور حدود</string>
+    <string name="brink_settings_category_auto_add">“اگلا” میں خودکار اضافہ</string>
+    <string name="brink_settings_category_auto_add_summary">منتخب پوڈکاسٹس کی نئی اقساط شامل کریں</string>
+    <string name="brink_settings_category_headphones_summary">پچھلا اور اگلا بٹن، بک مارک کی آواز</string>
+    <string name="brink_settings_category_import_export">امپورٹ اور ایکسپورٹ</string>
+    <string name="brink_settings_category_import_export_summary">OPML، دوسری ایپس اور بیک اپس</string>
+    <string name="brink_settings_category_privacy_summary">Brink کیا اور کہاں رکھتا ہے</string>
+    <string name="brink_settings_category_advanced_summary">سیک کی درستگی اور کیشنگ</string>
+    <string name="brink_settings_category_help">مدد اور فیڈ بیک</string>
+    <string name="brink_settings_category_help_summary">پلے بیک کے مسائل اور تشخیص</string>
+    <string name="brink_settings_category_about_summary">Brink کو ریٹ کریں، لائسنس اور ورژن</string>
+    <string name="brink_settings_group_general">عمومی</string>
+    <string name="brink_settings_group_queue">آپ کی قطار</string>
+    <string name="brink_settings_group_storage">ڈاؤن لوڈز اور اسٹوریج</string>
+    <string name="brink_settings_group_privacy">رازداری اور ایڈوانسڈ</string>
+    <string name="brink_settings_group_help">مدد اور معاونت</string>
+</resources>

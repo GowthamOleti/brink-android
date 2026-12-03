@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">ਤੁਹਾਡੇ ਲਾਂਚਰ ਨੂੰ ਨਵਾਂ ਆਈਕਨ ਦਿਖਾਉਣ ਵਿੱਚ ਕੁਝ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ਫਾਈਲ ਪਿਕਰ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਐਕਸਪੋਰਟ ਕਰਕੇ ਵੇਖੋ।</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">ਦੂਜਾ ਸ਼ੋਅ ਲੁਕਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਕੋਈ ਸ਼ੋਅ ਅਣਲੁਕਾਓ।</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">ਸੁਣਿਆ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਕੀਤਾ</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">ਪਲੇਲਿਸਟ ਬਦਲ ਗਈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">ਤਾਜ਼ਾ ਐਪੀਸੋਡ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">ਇਹ ਪਲੇਬੈਕ ਬੇਨਤੀ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਖੋਜ ਅਜ਼ਮਾਓ ਜਾਂ ਕੋਈ ਐਪੀਸੋਡ ਚੁਣੋ।</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">ਪਲੇਬੈਕ ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ Brink ਮੁੜ ਖੋਲ੍ਹੋ।</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">ਤੁਹਾਡੀ ਤਬਦੀਲੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">ਸੁਣਨ ਦੀ ਪ੍ਰਗਤੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">ਤੁਹਾਡੀ ਸੰਭਾਲੀ ਹੋਈ ਸੁਣਨ ਦੀ ਪ੍ਰਗਤੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਇਹ ਰਿਕਵਰੀ ਲਈ ਰੱਖੀ ਗਈ ਹੈ।</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">ਕੋਈ ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">ਇਨਬਾਕਸ ਪੁਰਾਲੇਖ ਕਾਰਵਾਈ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">ਇਨਬਾਕਸ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ। ਸੂਚੀ ਜਲਦੀ ਹੀ ਰਿਫ੍ਰੈਸ਼ ਹੋਵੇਗੀ।</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">ਇਹ ਪੁਰਾਲੇਖ ਕਾਰਵਾਈ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਪੂਰੀਆਂ ਹੋ ਚੁੱਕੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ।</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">ਡਾਊਨਲੋਡ ਪ੍ਰਬੰਧਨ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਪੂਰੀਆਂ ਹੋ ਚੁੱਕੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ।</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">ਡਾਊਨਲੋਡ ਭੇਜਣਾ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਜੋ ਡਾਊਨਲੋਡ ਪਹਿਲਾਂ ਹੀ ਭੇਜੇ ਜਾ ਚੁੱਕੇ ਹਨ, ਉਹ ਰੱਖੇ ਗਏ।</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">ਕੋਈ ਐਪ ਇਸਨੂੰ ਸਾਂਝਾ ਨਹੀਂ ਕਰ ਸਕਦੀ।</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">ਤੁਹਾਡੀ ਕਲਿੱਪ ਬਣਾਈ ਜਾ ਰਹੀ ਹੈ…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">ਤੁਹਾਡੀ ਵੀਡੀਓ ਕਲਿੱਪ ਬਣਾਈ ਜਾ ਰਹੀ ਹੈ…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">ਸੁਣਨ ਦੇ ਅੰਕੜੇ ਰੀਸੈੱਟ ਕੀਤੇ</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">ਇਹ ਐਪੀਸੋਡ ਮੁੜ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">ਉਸ ਥਾਂ ਤੋਂ ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਚਲਾਓ ਉੱਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">“ਅੱਗੇ” ਬਦਲ ਗਿਆ। ਦੁਬਾਰਾ ਚਲਾਓ ਉੱਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">“ਅੱਗੇ” ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਦਿਆਂ ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਐਪੀਸੋਡ ਚੁਣੋ।</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">ਲਾਇਬ੍ਰੇਰੀ ਦੀ ਉਹ ਤਬਦੀਲੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">ਆਰਟਵਰਕ ਦਿਖਣ ਦੇ ਨਾਲ ਰਿਫ੍ਰੈਸ਼ ਹੋਵੇਗਾ</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">ਆਰਟਵਰਕ ਰਿਫ੍ਰੈਸ਼ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">ਪਲੇਬੈਕ ਬਦਲ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">“ਅੱਗੇ” ਖਾਲੀ ਕੀਤਾ ਗਿਆ। ਇਸਨੂੰ ਕਤਾਰ ਦੇ ਇਤਿਹਾਸ ਤੋਂ ਬਹਾਲ ਕਰੋ।</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">ਪਲੇਬੈਕ ਖ਼ਤਮ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">ਇਹ ਇਸ਼ਤਿਹਾਰ ਅਧਿਆਇ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸਕਿੱਪ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">ਪਲੇਬੈਕ ਬਦਲ ਗਿਆ। ਐਪੀਸੋਡ ਐਕਸ਼ਨ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">ਐਪੀਸੋਡ ਐਕਸ਼ਨ ਪੂਰੇ ਨਹੀਂ ਹੋ ਸਕੇ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">ਕਤਾਰ ਬਦਲ ਗਈ, ਪਰ ਇਸਦਾ ਅਣਡੂ ਇਤਿਹਾਸ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">“ਅੱਗੇ” ਨੂੰ ਕ੍ਰਮਬੱਧ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">ਇਹ ਕਤਾਰ ਇਤਿਹਾਸ ਪੁਰਾਣੀ ਲਾਇਬ੍ਰੇਰੀ ਦਾ ਹੈ।</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">ਕਤਾਰ ਇਤਿਹਾਸ ਬਹਾਲ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_removed_from_up_next_410e02">“ਅੱਗੇ” ਵਿੱਚੋਂ ਹਟਾਇਆ ਗਿਆ</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">ਕਤਾਰ ਸੋਧ ਤੋਂ ਪਹਿਲਾਂ ਪਲੇਬੈਕ ਬਦਲ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">ਅੰਸ਼ ਨੂੰ ਬੁੱਕਮਾਰਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">ਬੁੱਕਮਾਰਕ ਫੋਲਡਰ ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">ਸੁਣਨ ਦਾ ਇਤਿਹਾਸ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ</string>
+    <string name="brink_msg_download_added_cb2f53">ਡਾਊਨਲੋਡ ਜੋੜਿਆ ਗਿਆ</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">ਇਹ ਡਾਊਨਲੋਡ ਵਰਤੋਂ ਵਿੱਚ ਹੈ ਜਾਂ “ਅੱਗੇ” ਵਿੱਚ ਹੈ। ਇਸਨੂੰ “ਅੱਗੇ” ਵਿੱਚੋਂ ਹਟਾਓ ਜਾਂ ਪਹਿਲਾਂ ਪਲੇਬੈਕ ਖ਼ਤਮ ਕਰੋ।</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਧਿਆਇ ਚੁਣਿਆ ਹੋਇਆ ਰੱਖੋ।</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">ਅਧਿਆਇ ਦੀ ਚੋਣ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">ਇਸ ਸੰਗ੍ਰਹਿ ਲਈ ਜਾਇਜ਼ ਨਾਮ ਅਤੇ ਸ਼ੋਅ ਚੁਣੋ।</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">ਇਸ ਫੋਲਡਰ ਨੂੰ ਵਰਤਣ ਵਾਲੀਆਂ ਸਮਾਰਟ ਪਲੇਲਿਸਟਾਂ ਨੂੰ ਮਿਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਸੋਧੋ।</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">ਚੁਣੇ ਹੋਏ ਐਪੀਸੋਡ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ।</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">ਇਸ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਉਪਲਬਧ ਐਪੀਸੋਡ ਚੁਣੋ।</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">ਬਲਕ ਐਕਸ਼ਨ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਹਾਡੀਆਂ ਪੂਰੀਆਂ ਹੋ ਚੁੱਕੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ।</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">“ਅੱਗੇ” ਖਾਲੀ ਹੈ।</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">ਪਲੇਲਿਸਟ ਦਾ ਕ੍ਰਮ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">ਲਾਇਬ੍ਰੇਰੀ ਬੈਕਅੱਪ ਐਕਸਪੋਰਟ ਹੋਇਆ। ਇੰਪੋਰਟ ਕੀਤੀਆਂ ਆਡੀਓ ਫਾਈਲਾਂ ਇਸੇ ਡੀਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਤੁਹਾਡੇ Android ਬੈਕਅੱਪ ਤੋਂ ਬਹਾਲ ਕੀਤੀ ਗਈ।</string>
+    <string name="brink_msg_file_renamed_1610cf">ਫਾਈਲ ਦਾ ਨਾਮ ਬਦਲਿਆ ਗਿਆ</string>
+    <string name="brink_msg_artwork_updated_42b4cb">ਆਰਟਵਰਕ ਅੱਪਡੇਟ ਹੋਇਆ</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ਆਡੀਓ ਇੰਪੋਰਟ ਹੋਇਆ</string>
+    <string name="brink_msg_nothing_to_change_b0929a">ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਪੁਰਾਲੇਖ ਨਹੀਂ ਹੋਇਆ</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ “ਅੱਗੇ” ਵਿੱਚ ਨਹੀਂ ਸੀ</string>
+    <string name="brink_msg_these_were_already_played_de8420">ਇਹ ਪਹਿਲਾਂ ਹੀ ਸੁਣੇ ਜਾ ਚੁੱਕੇ ਹਨ</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਸੁਣਿਆ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਨਹੀਂ ਹੋਇਆ</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">ਇਹ ਪਹਿਲਾਂ ਹੀ ਪਸੰਦ ਕੀਤੇ ਹੋਏ ਹਨ</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਪਸੰਦ ਨਹੀਂ ਕੀਤਾ ਗਿਆ</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">ਇਹ ਪਹਿਲਾਂ ਹੀ ਡਾਊਨਲੋਡ ਹਨ</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਦਾ ਹਟਾਉਣ ਲਈ ਡਾਊਨਲੋਡ ਨਹੀਂ ਸੀ</string>
+    <string name="brink_msg_episode_archived_e0ad04">ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਕੀਤਾ ਗਿਆ</string>
+    <string name="brink_msg_episode_unarchived_62130a">ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਤੋਂ ਕੱਢਿਆ ਗਿਆ</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">ਪੁਰਾਲੇਖ ਕਰਨ ਲਈ ਕੋਈ ਐਪੀਸੋਡ ਨਹੀਂ</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">ਇਸ ਸ਼ੋਅ ਵਿੱਚ ਕੋਈ ਪੁਰਾਲੇਖ ਕੀਤੇ ਐਪੀਸੋਡ ਨਹੀਂ</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">ਸੁਰੱਖਿਅਤ ਜਾਂ ਅਣਉਪਲਬਧ ਡਾਊਨਲੋਡ ਰੱਖੇ ਗਏ</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">ਸਾਰੇ ਡਾਊਨਲੋਡ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹਨ</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ਨਵੇਂ ਡਾਊਨਲੋਡ SD ਕਾਰਡ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋਣਗੇ</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ਨਵੇਂ ਡਾਊਨਲੋਡ ਫ਼ੋਨ ਸਟੋਰੇਜ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋਣਗੇ</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s ਉੱਤੇ ਚੱਲ ਰਿਹਾ ਹੈ</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s ਉੱਤੇ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">ਸਪੀਕਰ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">ਪੌਡਕਾਸਟ ਸੂਚੀ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">ਕਾਰਡ ਬਣਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR ਕੋਡ ਬਣਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">ਕਲਿੱਪ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">ਵੀਡੀਓ ਕਲਿੱਪ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">ਤੁਹਾਡਾ ਰੀਕੈਪ ਬਣਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">ਡਾਇਗਨੌਸਟਿਕਸ ਬਣਾਏ ਨਹੀਂ ਜਾ ਸਕੇ।</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">ਸਟ੍ਰੀਮਿੰਗ ਕੈਸ਼ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">ਕੁਝ ਕੈਸ਼ ਕੀਤੀ ਆਡੀਓ ਵਰਤੋਂ ਵਿੱਚ ਹੈ, ਇਸ ਲਈ ਰੱਖੀ ਗਈ</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">ਲੋੜ ਪੈਣ ਉੱਤੇ ਮੋਬਾਈਲ ਡਾਟਾ ਨਾਲ ਡਾਊਨਲੋਡ ਜੋੜਿਆ ਗਿਆ</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">ਇਹ ਡਾਊਨਲੋਡ ਹੁਣੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। Wi-Fi ਅਤੇ Android ਡਾਟਾ ਸੇਵਰ ਸੈਟਿੰਗਾਂ ਵੇਖੋ।</string>
+    <string name="brink_msg_playing_next_b23445">ਅੱਗੇ ਚੱਲੇਗਾ</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">“ਅੱਗੇ” ਦੇ ਅੰਤ ਵਿੱਚ ਭੇਜਿਆ ਗਿਆ</string>
+    <string name="brink_msg_added_to_up_next_a2f639">“ਅੱਗੇ” ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">“ਅੱਗੇ” ਪਹਿਲਾਂ ਹੀ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਹੈ</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">ਕਤਾਰ ਕ੍ਰਮਬੱਧ ਕੀਤੀ ਗਈ। ਸੰਭਾਲਣ ਦੀ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੋਵੇਗੀ।</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">ਕਤਾਰ ਕ੍ਰਮਬੱਧ ਕੀਤੀ ਗਈ। ਅਣਡੂ ਇਤਿਹਾਸ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">ਕਤਾਰ ਕ੍ਰਮਬੱਧ ਕੀਤੀ ਗਈ · ਕਤਾਰ ਇਤਿਹਾਸ ਵਿੱਚ ਅਣਡੂ ਕਰੋ</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">ਕਤਾਰ ਬਦਲ ਗਈ। ਕਤਾਰ ਇਤਿਹਾਸ ਦੁਬਾਰਾ ਖੋਲ੍ਹ ਕੇ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_up_next_restored_4bc669">“ਅੱਗੇ” ਬਹਾਲ ਕੀਤਾ ਗਿਆ</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">ਜੋੜਨ ਲਈ ਕੋਈ ਐਪੀਸੋਡ ਨਹੀਂ</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">ਅਣਡੂ ਇਤਿਹਾਸ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
+    <string name="brink_msg_passage_bookmarked_70066d">ਅੰਸ਼ ਬੁੱਕਮਾਰਕ ਕੀਤਾ ਗਿਆ</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">ਇਹ ਪਲ ਪਹਿਲਾਂ ਹੀ ਬੁੱਕਮਾਰਕ ਕੀਤਾ ਹੋਇਆ ਹੈ</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">ਹਰ ਐਪੀਸੋਡ ਪਹਿਲਾਂ ਹੀ ਸੁਣਿਆ ਜਾ ਚੁੱਕਾ ਹੈ</string>
+    <string name="brink_msg_download_removed_9f4bbd">ਡਾਊਨਲੋਡ ਹਟਾਇਆ ਗਿਆ</string>
+    <string name="brink_msg_download_cancelled_ba5475">ਡਾਊਨਲੋਡ ਰੱਦ ਕੀਤਾ ਗਿਆ</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_msg_no_new_episodes_8116fb">ਕੋਈ ਨਵਾਂ ਐਪੀਸੋਡ ਨਹੀਂ</string>
+    <string name="brink_msg_following_772802">%1$s ਨੂੰ ਫ਼ਾਲੋ ਕੀਤਾ</string>
+    <string name="brink_msg_already_in_2ba27c">ਪਹਿਲਾਂ ਹੀ %1$s ਵਿੱਚ ਹੈ</string>
+    <string name="brink_msg_the_playlist_0bed1e">ਪਲੇਲਿਸਟ</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">ਸ਼ਫ਼ਲ ਚਾਲੂ। “ਅੱਗੇ” ਵਿੱਚੋਂ ਕੋਈ ਬੇਤਰਤੀਬਾ ਐਪੀਸੋਡ “ਅੱਗੇ” ਚੱਲੇਗਾ।</string>
+    <string name="brink_msg_shuffle_off_e59f97">ਸ਼ਫ਼ਲ ਬੰਦ</string>
+    <string name="brink_msg_added_to_b5883c">%1$s ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google ਲਾਇਬ੍ਰੇਰੀ ਬਹਾਲ ਕੀਤੀ ਗਈ</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone ਲਾਇਬ੍ਰੇਰੀ ਇੰਪੋਰਟ ਕੀਤੀ ਗਈ: %1$s, %2$s ਅਤੇ %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">ਪਿਛਲੀ ਲਾਇਬ੍ਰੇਰੀ ਮੁੜ ਹਾਸਲ ਕੀਤੀ ਗਈ</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">ਬੈਕਅੱਪ ਬਹਾਲ ਕੀਤਾ ਗਿਆ। ਤੁਹਾਡੀ ਪਿਛਲੀ ਲਾਇਬ੍ਰੇਰੀ ਲਾਇਬ੍ਰੇਰੀ ਬੈਕਅੱਪ ਤੋਂ ਮੁੜ ਹਾਸਲ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।</string>
+    <string name="brink_msg_file_deleted_80bb63">ਫਾਈਲ ਮਿਟਾਈ ਗਈ</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">ਆਪਣੀ ਫੀਡ ਬਣਾਉਣ ਲਈ ਸ਼ੋਅ ਫ਼ਾਲੋ ਕਰੋ</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">ਤੁਹਾਡੇ ਸ਼ੋਅ ਅੱਪ ਟੂ ਡੇਟ ਹਨ</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">ਅਣਉਪਲਬਧ ਸ਼ੋਅ ਦੁਬਾਰਾ ਅਜ਼ਮਾਓ</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਐਕਸਪੋਰਟ ਨਹੀਂ ਹੋ ਸਕੇ। ਫਾਈਲ ਦੁਬਾਰਾ ਸੰਭਾਲ ਕੇ ਵੇਖੋ।</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s ਨੂੰ ਅਣਫ਼ਾਲੋ ਕੀਤਾ</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">Brink ਦਾ ਇੱਕ ਪੁਰਾਣਾ ਵਰਜ਼ਨ</string>
+    <string name="brink_msg_recover_previous_library_c1b200">ਪਿਛਲੀ ਲਾਇਬ੍ਰੇਰੀ ਮੁੜ ਹਾਸਲ ਕਰਨੀ ਹੈ?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">ਇਹ ਲਾਇਬ੍ਰੇਰੀ ਬਦਲਣੀ ਹੈ?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">ਇਹ ਤੁਹਾਡੀ ਪਿਛਲੀ ਬਹਾਲੀ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਲਾਇਬ੍ਰੇਰੀ ਵਾਪਸ ਲਿਆਵੇਗਾ। ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਲਾਇਬ੍ਰੇਰੀ ਰਿਕਵਰੀ ਕਾਪੀ ਵਜੋਂ ਰੱਖੀ ਜਾਵੇਗੀ।</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s ਦੇ ਬੈਕਅੱਪ ਵਿੱਚ ਤੁਹਾਡੀ ਸੁਣਨ ਦੀ ਪ੍ਰਗਤੀ ਸਮੇਤ %2$s, %3$s ਅਤੇ %4$s ਹਨ। ਐਪੀਸੋਡ ਸੂਚੀਆਂ ਹਰ ਸ਼ੋਅ ਦੀ ਫੀਡ ਤੋਂ ਦੁਬਾਰਾ ਲੋਡ ਹੁੰਦੀਆਂ ਹਨ। ਇਹ ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ, ਪ੍ਰੋਫ਼ਾਈਲ ਅਤੇ ਤਰਜੀਹਾਂ ਨੂੰ ਬਦਲ ਦੇਵੇਗਾ। ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਲਾਇਬ੍ਰੇਰੀ ਰਿਕਵਰੀ ਕਾਪੀ ਵਜੋਂ ਰੱਖੀ ਜਾਵੇਗੀ। ਆਡੀਓ ਫਾਈਲਾਂ ਇਸ ਫ਼ੋਨ ਉੱਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="brink_msg_recover_4addbf">ਮੁੜ ਹਾਸਲ ਕਰੋ</string>
+    <string name="brink_msg_replace_library_d569e7">ਲਾਇਬ੍ਰੇਰੀ ਬਦਲੋ</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਤੋਂ ਕੱਢਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ ਪੁਰਾਲੇਖ ਤੋਂ ਕੱਢੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ “ਅੱਗੇ” ਚੱਲੇਗਾ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ “ਅੱਗੇ” ਚੱਲਣਗੇ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ “ਅੱਗੇ” ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ “ਅੱਗੇ” ਵਿੱਚ ਜੋੜੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ “ਅੱਗੇ” ਵਿੱਚੋਂ ਹਟਾਇਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ “ਅੱਗੇ” ਵਿੱਚੋਂ ਹਟਾਏ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ ਸੁਣਿਆ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ ਸੁਣੇ ਹੋਏ ਚਿੰਨ੍ਹਿਤ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ ਅਣਸੁਣਿਆ ਚਿੰਨ੍ਹਿਤ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ ਅਣਸੁਣੇ ਚਿੰਨ੍ਹਿਤ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ ਪਸੰਦ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ ਪਸੰਦ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ ਨਾਪਸੰਦ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ ਨਾਪਸੰਦ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ ਜੋੜਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ ਜੋੜੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ ਹਟਾਇਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ ਹਟਾਏ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d ਪਲੇਬੈਕ ਲਈ ਰੱਖਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਪਲੇਬੈਕ ਲਈ ਰੱਖੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ ਅੱਪਡੇਟ ਹੋਇਆ</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ ਅੱਪਡੇਟ ਹੋਏ</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ ਭੇਜਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ ਭੇਜੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d ਆਪਣੀ ਮੂਲ ਥਾਂ ਉੱਤੇ ਹੀ ਰਿਹਾ</item>
+        <item quantity="other">%1$d ਆਪਣੀ ਮੂਲ ਥਾਂ ਉੱਤੇ ਹੀ ਰਹੇ</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">“ਅੱਗੇ” ਵਿੱਚ %1$d ਜੋੜਿਆ ਗਿਆ</item>
+        <item quantity="other">“ਅੱਗੇ” ਵਿੱਚ %1$d ਜੋੜੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d ਅਣਉਪਲਬਧ ਐਪੀਸੋਡ ਛੱਡਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਅਣਉਪਲਬਧ ਐਪੀਸੋਡ ਛੱਡੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d ਨਵਾਂ ਐਪੀਸੋਡ</item>
+        <item quantity="other">%1$d ਨਵੇਂ ਐਪੀਸੋਡ</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d ਛੱਡਿਆ ਗਿਆ ਜਾਂ ਅਣਉਪਲਬਧ</item>
+        <item quantity="other">%1$d ਛੱਡੇ ਗਏ ਜਾਂ ਅਣਉਪਲਬਧ</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$s ਵਿੱਚ %1$d ਐਪੀਸੋਡ ਜੋੜਿਆ ਗਿਆ</item>
+        <item quantity="other">%2$s ਵਿੱਚ %1$d ਐਪੀਸੋਡ ਜੋੜੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d ਐਪੀਸੋਡ “%2$s” ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਐਪੀਸੋਡ “%2$s” ਵਿੱਚ ਸੰਭਾਲੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d ਸ਼ੋਅ</item>
+        <item quantity="other">%1$d ਸ਼ੋਅ</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d ਪਲੇਲਿਸਟ</item>
+        <item quantity="other">%1$d ਪਲੇਲਿਸਟਾਂ</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d ਬੁੱਕਮਾਰਕ</item>
+        <item quantity="other">%1$d ਬੁੱਕਮਾਰਕ</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d ਪੌਡਕਾਸਟ ਫ਼ਾਲੋ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਪੌਡਕਾਸਟ ਫ਼ਾਲੋ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d ਪਹਿਲਾਂ ਹੀ ਫ਼ਾਲੋ ਹੈ</item>
+        <item quantity="other">%1$d ਪਹਿਲਾਂ ਹੀ ਫ਼ਾਲੋ ਹਨ</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d ਅਣਉਪਲਬਧ</item>
+        <item quantity="other">%1$d ਅਣਉਪਲਬਧ</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d ਫਾਈਲ ਮਿਟਾਈ ਗਈ</item>
+        <item quantity="other">%1$d ਫਾਈਲਾਂ ਮਿਟਾਈਆਂ ਗਈਆਂ</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%2$d ਵਿੱਚੋਂ %1$d ਸ਼ੋਅ ਅੱਪਡੇਟ ਹੋਇਆ</item>
+        <item quantity="other">%2$d ਵਿੱਚੋਂ %1$d ਸ਼ੋਅ ਅੱਪਡੇਟ ਹੋਏ</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ਪਹਿਲਾਂ ਹੀ ਰਿਫ੍ਰੈਸ਼ ਹੋ ਰਿਹਾ ਹੈ</item>
+        <item quantity="other">%1$d ਪਹਿਲਾਂ ਹੀ ਰਿਫ੍ਰੈਸ਼ ਹੋ ਰਹੇ ਹਨ</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d ਦੀ ਕੋਈ ਪਬਲਿਸ਼ਰ ਫੀਡ ਨਹੀਂ ਹੈ</item>
+        <item quantity="other">%1$d ਦੀ ਕੋਈ ਪਬਲਿਸ਼ਰ ਫੀਡ ਨਹੀਂ ਹੈ</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d ਪੌਡਕਾਸਟ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਐਕਸਪੋਰਟ ਕੀਤੀ ਗਈ।</item>
+        <item quantity="other">%1$d ਪੌਡਕਾਸਟ ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ ਐਕਸਪੋਰਟ ਕੀਤੀਆਂ ਗਈਆਂ।</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d ਫ਼ਾਲੋ ਕੀਤਾ ਪੌਡਕਾਸਟ</item>
+        <item quantity="other">%1$d ਫ਼ਾਲੋ ਕੀਤੇ ਪੌਡਕਾਸਟ</item>
+    </plurals>
+</resources>

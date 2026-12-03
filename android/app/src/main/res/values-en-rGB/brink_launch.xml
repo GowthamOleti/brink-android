@@ -205,6 +205,7 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Completed subscriptions are kept. Import the file again to retry; existing follows are skipped.</string>
     <string name="brink_label_customize_inbox">Customize Inbox</string>
     <string name="brink_label_delete">Delete %1$s?</string>
+    <string name="brink_bookmark_delete_title">Delete this bookmark?</string>
     <string name="brink_label_downloaded">%1$d downloaded</string>
     <string name="brink_label_episode_artwork">Episode artwork: %1$s</string>
     <string name="brink_label_episodes">%1$d episodes</string>
@@ -314,7 +315,7 @@
     <string name="brink_onboarding_google">Sign in with Google</string>
     <string name="brink_onboarding_guest">Continue as guest</string>
     <string name="brink_onboarding_import_action">Import</string>
-    <string name="brink_onboarding_import_detail">Bring over the podcasts you already follow from Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Bring over the podcasts you already follow in Pocket Casts and other podcast apps.</string>
     <string name="brink_onboarding_import_progress">%1$d of %2$d checked</string>
     <string name="brink_onboarding_import_skip">Skip for now</string>
     <string name="brink_onboarding_import_summary">%1$d followed · %2$d already followed · %3$d unavailable</string>
@@ -365,6 +366,8 @@
     <string name="brink_onboarding_start">Start listening</string>
     <string name="brink_onboarding_suggestions">Pick podcasts to follow</string>
     <string name="brink_onboarding_suggestions_detail">Follow a few shows to get started. Your feed grows around them.</string>
+    <string name="brink_onboarding_follow_requirement">Follow at least %1$d podcasts to finish setting up Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d of %2$d podcasts</string>
     <string name="brink_onboarding_tap_to_continue">Tap anywhere to continue</string>
     <string name="brink_onboarding_top_chart">Top in %1$s</string>
     <string name="brink_onboarding_topics">Pick what you love</string>
@@ -424,6 +427,7 @@
     <string name="brink_profile_photo_picker_failed">The photo picker couldn’t open. Try again.</string>
     <string name="brink_profile_remove_photo">Remove photo</string>
     <string name="brink_profile_system_notifications">System notifications</string>
+    <string name="brink_profile_backup_account_detail">Manage backups and browse saved versions.</string>
     <string name="brink_profile_theme">Light &amp; dark mode</string>
     <string name="brink_profile_view_stats">View listening stats</string>
     <string name="brink_publisher_ad_skip">Skip publisher-marked ad</string>
@@ -732,7 +736,7 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Manage downloads</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manual cleanup</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Manual downloads use the mobile-data setting above</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manual downloads use the mobile-data setting in Storage &amp; data use</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manual downloads use the mobile-data setting in Storage &amp; Data</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max minutes</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Media action order</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minutes</string>

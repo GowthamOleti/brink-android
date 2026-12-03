@@ -308,7 +308,7 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Manage downloads</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manual cleanup</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Manual downloads use the mobile-data setting above</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manual downloads use the mobile-data setting in Storage &amp; data use</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manual downloads use the mobile-data setting in Storage &amp; Data</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Mark as played</string>
     <string name="brink_ui_mark_played_ec3643" formatted="false">Mark played</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark unplayed</string>

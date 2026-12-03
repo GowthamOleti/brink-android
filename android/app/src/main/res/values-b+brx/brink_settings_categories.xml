@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">स्पिड, सावराय आरो स्किप</string>
+    <string name="brink_settings_category_general_summary">दामनाय स्पिड, अडियो इफेक्ट आरो स्किप बटनफोर</string>
+    <string name="brink_settings_category_playback">प्लेबेक आरो बेडटाइम</string>
+    <string name="brink_settings_category_playback_summary">अटोप्ले, फिन सिमांनाय, टाइमारफोर आरो दामग्रा नुनाय</string>
+    <string name="brink_settings_category_up_next_summary">टेप खालामनाय, शफल आरो उननि स्वाइप खालामनाय</string>
+    <string name="brink_settings_category_home_sections_summary">Continue Listening शेल्फखौ नुथाय एबा गिदिङै</string>
+    <string name="brink_settings_category_notifications_summary">मिडिया सामलायफोर, लक स्क्रिन आरो नवथा एपिसोडफोर</string>
+    <string name="brink_settings_category_appearance">नुथाइ आरो थाखो</string>
+    <string name="brink_settings_category_appearance_summary">थिम, आर्टवर्क, विजेट आरो शर्टकटफोर</string>
+    <string name="brink_settings_category_inbox">एपिसोड लिस्टफोर</string>
+    <string name="brink_settings_category_inbox_summary">एपिसोड बटन, रिलिज सोलोंथाइ, ग्रुप खालामनाय आरो फिल्टारफोर</string>
+    <string name="brink_settings_category_storage">स्टोरेज आरो डेटा</string>
+    <string name="brink_settings_category_storage_summary">बाहायनाय, सावरायनाय, थाखाय आरो मोबाइल डेटा</string>
+    <string name="brink_settings_category_auto_archive">गावनो आर्काइभ</string>
+    <string name="brink_settings_category_auto_archive_summary">दामनाय जानाय आरो गोमानै थाखाय एपिसोडफोरखौ आर्काइभ खालाम</string>
+    <string name="brink_settings_category_auto_download_summary">उननि, नवथा एपिसोडफोर, प्लेलिस्टफोर आरो लिमिटफोर</string>
+    <string name="brink_settings_category_auto_add">गावनो उननिआव फिसा</string>
+    <string name="brink_settings_category_auto_add_summary">खायसे पडकास्टफोरनि नवथा एपिसोडफोरखौ फिसा</string>
+    <string name="brink_settings_category_headphones_summary">आगानि आरो उननि बटनफोर, बुकमार्क सावराय</string>
+    <string name="brink_settings_category_import_export">इम्पोर्ट आरो एक्सपोर्ट</string>
+    <string name="brink_settings_category_import_export_summary">OPML, अन्जा एपफोर आरो बेकअपफोर</string>
+    <string name="brink_settings_category_privacy_summary">Brink हाबायनाय आरो बेसेबो</string>
+    <string name="brink_settings_category_advanced_summary">सिक थैनाय आरो कैसिङ</string>
+    <string name="brink_settings_category_help">हेल्प आरो फिडबेक</string>
+    <string name="brink_settings_category_help_summary">प्लेबेक बेयाबफोर आरो डायग्नोस्टिक</string>
+    <string name="brink_settings_category_about_summary">Brinkखौ रेट खालाम, लाइसेन्सफोर आरो भर्सन</string>
+    <string name="brink_settings_group_general">जेनारेल</string>
+    <string name="brink_settings_group_queue">नोंनि उननि</string>
+    <string name="brink_settings_group_storage">डाउनलोडफोर आरो स्टोरेज</string>
+    <string name="brink_settings_group_privacy">गावारिथि आरो गोजौ थाखो</string>
+    <string name="brink_settings_group_help">हेल्प आरो सहयोग</string>
+</resources>

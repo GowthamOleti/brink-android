@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Spoed, klank &amp; oorslaan</string>
+    <string name="brink_settings_category_general_summary">Verstek luisterspoed, klankeffekte en oorslaan-knoppies</string>
+    <string name="brink_settings_category_playback">Afspeel &amp; Slaaptyd</string>
+    <string name="brink_settings_category_playback_summary">Outospeel, hervat, tydhouers en spelervertoning</string>
+    <string name="brink_settings_category_up_next_summary">Tikaksie, skommel en veeg-aksies vir die tou</string>
+    <string name="brink_settings_category_home_sections_summary">Wys of versteek die Gaan voort luister-rak</string>
+    <string name="brink_settings_category_notifications_summary">Mediabeheer, sluitskerm en nuwe episodes</string>
+    <string name="brink_settings_category_appearance">Voorkoms en gevoel</string>
+    <string name="brink_settings_category_appearance_summary">Tema, kunswerk, legstukke en kortpaaie</string>
+    <string name="brink_settings_category_inbox">Episodelyste</string>
+    <string name="brink_settings_category_inbox_summary">Episodeknoppies, vrystellingsvensters, groepering en filters</string>
+    <string name="brink_settings_category_storage">Berging &amp; Data</string>
+    <string name="brink_settings_category_storage_summary">Gebruik, opruiming, ligging en mobiele data</string>
+    <string name="brink_settings_category_auto_archive">Outomatiese argief</string>
+    <string name="brink_settings_category_auto_archive_summary">Argiveer gespeelde en onaktiewe episodes</string>
+    <string name="brink_settings_category_auto_download_summary">Volgende, nuwe episodes, snitlyste en perke</string>
+    <string name="brink_settings_category_auto_add">Voeg outomaties by Volgende</string>
+    <string name="brink_settings_category_auto_add_summary">Voeg nuwe uitgawes van gekose potgooie by</string>
+    <string name="brink_settings_category_headphones_summary">Vorige- en volgende-knoppies, boekmerkklank</string>
+    <string name="brink_settings_category_import_export">Invoer &amp; Uitvoer</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ander toepassings en rugsteun</string>
+    <string name="brink_settings_category_privacy_summary">Wat Brink bewaar en waar</string>
+    <string name="brink_settings_category_advanced_summary">Soeknoukeurigheid en kasberging</string>
+    <string name="brink_settings_category_help">Hulp &amp; terugvoer</string>
+    <string name="brink_settings_category_help_summary">Afspeelprobleme en diagnostiek</string>
+    <string name="brink_settings_category_about_summary">Gradeer Brink, lisensies en weergawe</string>
+    <string name="brink_settings_group_general">Algemeen</string>
+    <string name="brink_settings_group_queue">Jou tou</string>
+    <string name="brink_settings_group_storage">Aflaaie &amp; Berging</string>
+    <string name="brink_settings_group_privacy">Privaatheid &amp; Gevorderd</string>
+    <string name="brink_settings_group_help">Hulp &amp; Ondersteuning</string>
+</resources>

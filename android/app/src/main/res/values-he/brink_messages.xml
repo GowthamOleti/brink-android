@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">ייתכן שיידרש ל-Launcher רגע להציג את הסמל החדש</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">בורר הקבצים לא נפתח. נסו לייצא שוב.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">בטלו הסתרה של פודקאסט לפני שתסתירו אחר.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">סומן כהושמע</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">הפלייליסט השתנה. נסו שוב.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">לא ניתן היה לטעון את הפרק האחרון.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">לא ניתן היה להשלים את בקשת ההשמעה. נסו חיפוש או בחרו פרק.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">ההשמעה לא הצליחה להתחבר. פתחו את Brink מחדש כדי לנסות שוב.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">לא ניתן היה לשמור את השינוי. נסו שוב.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">לא ניתן היה לשמור את התקדמות ההאזנה. נסו שוב.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">לא ניתן היה לקרוא את התקדמות ההאזנה השמורה שלכם. היא נשמרה לשחזור.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">לא ניתן היה להעביר פרקים לארכיון.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">פעולת הארכיון של תיבת הדואר לא הסתיימה.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">השינויים בתיבת הדואר נשמרו. הרשימה תתרענן בקרוב.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">פעולת הארכיון לא הסתיימה. השינויים שהושלמו נשמרו.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">ניהול ההורדות לא הסתיים. השינויים שהושלמו נשמרו.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">העברת ההורדות לא הסתיימה. הורדות שכבר הועברו נשמרו.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">אין אפליקציה שיכולה לשתף את זה.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">יוצרים את הקליפ שלכם…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">יוצרים את קליפ הווידאו שלכם…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">סטטיסטיקת ההאזנה אופסה</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">לא ניתן היה להפעיל מחדש את הפרק. נסו שוב.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">ההשמעה לא התחילה במיקום הזה. הקישו על הפעל שוב.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">תור ההשמעה השתנה. הקישו על הפעל שוב.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">ההשמעה לא התחילה תוך שמירה על תור ההשמעה. נסו שוב.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">בחרו פרק כדי להתחיל להאזין.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">לא ניתן היה לשמור את שינוי הספרייה.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">העטיפות יתרעננו ככל שיופיעו</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">לא ניתן היה לרענן את העטיפה. נסו שוב.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">ההשמעה השתנתה. נסו שוב.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">תור ההשמעה נוקה. שחזרו אותו מהיסטוריית התור.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">לא ניתן היה לסיים את ההשמעה. נסו שוב.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">לא ניתן היה לדלג בבטחה על פרק הפרסומת הזה.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">ההשמעה השתנתה. פתחו שוב את פעולות הפרק.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">פעולות הפרק לא הסתיימו. נסו שוב.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">התור השתנה, אך לא ניתן היה לשמור את היסטוריית הביטול שלו.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">לא ניתן היה למיין את תור ההשמעה. נסו שוב.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">היסטוריית התור הזו שייכת לספרייה ישנה יותר.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">לא ניתן היה לשחזר את היסטוריית התור. נסו שוב.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">הוסר מתור ההשמעה</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">ההשמעה השתנתה לפני עריכת התור. נסו שוב.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">לא ניתן היה להוסיף את הקטע לסימניות.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">לא ניתן היה למחוק את תיקיית הסימניות. נסו שוב.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">היסטוריית ההאזנה נוקתה</string>
+    <string name="brink_msg_download_added_cb2f53">ההורדה נוספה</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">ההורדה הזו בשימוש או בתור ההשמעה. הסירו אותה מהתור או סיימו קודם את ההשמעה.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">השאירו לפחות פרק אחד נבחר.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">לא ניתן היה לשמור את בחירת הפרק.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">בחרו שם תקין ופודקאסטים לאוסף הזה.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">ערכו את הפלייליסטים החכמים שמשתמשים בתיקייה הזו לפני שתמחקו אותה.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">לא ניתן היה לטעון את הפרקים שנבחרו.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">בחרו פרקים הזמינים בספרייה הזו.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">הפעולה הקבוצתית לא הסתיימה. השינויים שהושלמו נשמרו.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">תור ההשמעה ריק.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">לא ניתן היה לשמור את סדר הפלייליסט. נסו שוב.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">גיבוי הספרייה יוצא. קובצי שמע שיובאו נשארים במכשיר הזה.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">הספרייה שלכם שוחזרה מגיבוי Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">שם הקובץ שונה</string>
+    <string name="brink_msg_artwork_updated_42b4cb">העטיפה עודכנה</string>
+    <string name="brink_msg_audio_imported_d1d5e5">השמע יובא</string>
+    <string name="brink_msg_nothing_to_change_b0929a">אין מה לשנות</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">אף אחד מהם לא הועבר לארכיון</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">אף אחד מהם לא היה בתור ההשמעה</string>
+    <string name="brink_msg_these_were_already_played_de8420">אלה כבר הושמעו</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">אף אחד מהם לא סומן כהושמע</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">אלה כבר סומנו באהבתי</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">אף אחד מהם לא סומן באהבתי</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">אלה כבר הורדו</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">לאף אחד מהם לא הייתה הורדה להסרה</string>
+    <string name="brink_msg_episode_archived_e0ad04">הפרק הועבר לארכיון</string>
+    <string name="brink_msg_episode_unarchived_62130a">הפרק הוצא מהארכיון</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">אין פרקים להעברה לארכיון</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">אין פרקים בארכיון בפודקאסט הזה</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">הורדות מוגנות או לא זמינות נשמרו</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">כל ההורדות כבר כאן</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">הורדות חדשות יישמרו בכרטיס SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">הורדות חדשות יישמרו באחסון הטלפון</string>
+    <string name="brink_msg_playing_on_a1b4b9">מושמע ב-%1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">לא ניתן היה להשמיע ב-%1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">הרמקול לא הגיב</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">לא ניתן היה ליצור את רשימת הפודקאסטים.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">לא ניתן היה ליצור את הכרטיס.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">לא ניתן היה ליצור את קוד ה-QR.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">לא ניתן היה ליצור את הקליפ.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">לא ניתן היה ליצור את קליפ הווידאו.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">לא ניתן היה ליצור את הסיכום שלכם.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">לא ניתן היה ליצור את האבחון.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">מטמון הסטרימינג נוקה</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">חלק משמע המטמון בשימוש ולכן נשמר</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">ההורדה נוספה, באמצעות נתונים סלולריים במידת הצורך</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">לא ניתן היה להתחיל את ההורדה הזו כעת. בדקו את ההגדרות של Wi-Fi וחיסכון בנתונים ב-Android.</string>
+    <string name="brink_msg_playing_next_b23445">הבא בתור יושמע</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">הועבר לסוף תור ההשמעה</string>
+    <string name="brink_msg_added_to_up_next_a2f639">נוסף לתור ההשמעה</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">תור ההשמעה כבר בסדר הזה</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">התור מוין. השמירה תנוסה שוב.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">התור מוין. לא ניתן היה לשמור את היסטוריית הביטול.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">התור מוין · ביטול בהיסטוריית התור</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">התור השתנה. פתחו שוב את היסטוריית התור ונסו שוב.</string>
+    <string name="brink_msg_up_next_restored_4bc669">תור ההשמעה שוחזר</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">אין פרקים להוספה</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">לא ניתן היה לשמור את היסטוריית הביטול</string>
+    <string name="brink_msg_passage_bookmarked_70066d">הקטע נוסף לסימניות</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">הרגע הזה כבר בסימניות</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">כל הפרקים כבר הושמעו</string>
+    <string name="brink_msg_download_removed_9f4bbd">ההורדה הוסרה</string>
+    <string name="brink_msg_download_cancelled_ba5475">ההורדה בוטלה</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">משהו השתבש. נסו שוב.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">אין פרקים חדשים</string>
+    <string name="brink_msg_following_772802">במעקב אחרי %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">כבר ב%1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">הפלייליסט</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">הערבוב פועל. פרק אקראי מתור ההשמעה יושמע בהמשך.</string>
+    <string name="brink_msg_shuffle_off_e59f97">הערבוב כבוי</string>
+    <string name="brink_msg_added_to_b5883c">נוסף ל%1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">ספריית Google שוחזרה</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">ספריית iPhone יובאה: %1$s, %2$s ו-%3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">הספרייה הקודמת שוחזרה</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">הגיבוי שוחזר. אפשר לשחזר את הספרייה הקודמת שלכם מתוך גיבוי הספרייה.</string>
+    <string name="brink_msg_file_deleted_80bb63">הקובץ נמחק</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">עקבו אחרי פודקאסטים כדי לבנות את הפיד שלכם</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">הפודקאסטים שלכם מעודכנים</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">נסו שוב פודקאסטים לא זמינים</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">לא ניתן היה לייצא את המנויים. נסו לשמור את הקובץ שוב.</string>
+    <string name="brink_msg_unfollowed_ca1081">המעקב אחרי %1$s הופסק</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">גרסה קודמת של Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">לשחזר את הספרייה הקודמת?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">להחליף את הספרייה הזו?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">פעולה זו תחזיר את הספרייה שהייתה לפני השחזור האחרון. הספרייה הנוכחית שלכם תישמר כעותק לשחזור.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">הגיבוי מ-%1$s כולל %2$s, %3$s ו-%4$s, עם התקדמות ההאזנה שלכם. רשימות הפרקים נטענות מחדש מהפיד של כל פודקאסט. הוא יחליף את הספרייה, הפרופיל וההעדפות שלכם. הספרייה הנוכחית שלכם תישמר כעותק לשחזור. קובצי השמע נשארים בטלפון הזה.</string>
+    <string name="brink_msg_recover_4addbf">שחזור</string>
+    <string name="brink_msg_replace_library_d569e7">החלפת הספרייה</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d פרק הועבר לארכיון</item>
+        <item quantity="two">%1$d פרקים הועברו לארכיון</item>
+        <item quantity="other">%1$d פרקים הועברו לארכיון</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d פרק הוצא מהארכיון</item>
+        <item quantity="two">%1$d פרקים הוצאו מהארכיון</item>
+        <item quantity="other">%1$d פרקים הוצאו מהארכיון</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d פרק יושמע בהמשך</item>
+        <item quantity="two">%1$d פרקים יושמעו בהמשך</item>
+        <item quantity="other">%1$d פרקים יושמעו בהמשך</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d פרק נוסף לתור ההשמעה</item>
+        <item quantity="two">%1$d פרקים נוספו לתור ההשמעה</item>
+        <item quantity="other">%1$d פרקים נוספו לתור ההשמעה</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d פרק הוסר מתור ההשמעה</item>
+        <item quantity="two">%1$d פרקים הוסרו מתור ההשמעה</item>
+        <item quantity="other">%1$d פרקים הוסרו מתור ההשמעה</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d פרק סומן כהושמע</item>
+        <item quantity="two">%1$d פרקים סומנו כהושמעו</item>
+        <item quantity="other">%1$d פרקים סומנו כהושמעו</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d פרק סומן כלא הושמע</item>
+        <item quantity="two">%1$d פרקים סומנו כלא הושמעו</item>
+        <item quantity="other">%1$d פרקים סומנו כלא הושמעו</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d פרק סומן באהבתי</item>
+        <item quantity="two">%1$d פרקים סומנו באהבתי</item>
+        <item quantity="other">%1$d פרקים סומנו באהבתי</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">הסימון באהבתי הוסר מ-%1$d פרק</item>
+        <item quantity="two">הסימון באהבתי הוסר מ-%1$d פרקים</item>
+        <item quantity="other">הסימון באהבתי הוסר מ-%1$d פרקים</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d הורדה נוספה</item>
+        <item quantity="two">%1$d הורדות נוספו</item>
+        <item quantity="other">%1$d הורדות נוספו</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d הורדה הוסרה</item>
+        <item quantity="two">%1$d הורדות הוסרו</item>
+        <item quantity="other">%1$d הורדות הוסרו</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d נשמרו להשמעה</item>
+        <item quantity="two">%1$d נשמרו להשמעה</item>
+        <item quantity="other">%1$d נשמרו להשמעה</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d הורדה עודכנה</item>
+        <item quantity="two">%1$d הורדות עודכנו</item>
+        <item quantity="other">%1$d הורדות עודכנו</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">הועברה %1$d הורדה</item>
+        <item quantity="two">הועברו %1$d הורדות</item>
+        <item quantity="other">הועברו %1$d הורדות</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d נשארו במיקום המקורי</item>
+        <item quantity="two">%1$d נשארו במיקום המקורי</item>
+        <item quantity="other">%1$d נשארו במיקום המקורי</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">נוספו %1$d לתור ההשמעה</item>
+        <item quantity="two">נוספו %1$d לתור ההשמעה</item>
+        <item quantity="other">נוספו %1$d לתור ההשמעה</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">דולג %1$d פרק לא זמין</item>
+        <item quantity="two">דולגו %1$d פרקים לא זמינים</item>
+        <item quantity="other">דולגו %1$d פרקים לא זמינים</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d פרק חדש</item>
+        <item quantity="two">%1$d פרקים חדשים</item>
+        <item quantity="other">%1$d פרקים חדשים</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d דולגו או לא זמינים</item>
+        <item quantity="two">%1$d דולגו או לא זמינים</item>
+        <item quantity="other">%1$d דולגו או לא זמינים</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">נוסף %1$d פרק ל%2$s</item>
+        <item quantity="two">נוספו %1$d פרקים ל%2$s</item>
+        <item quantity="other">נוספו %1$d פרקים ל%2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">נשמר %1$d פרק ב-“%2$s”</item>
+        <item quantity="two">נשמרו %1$d פרקים ב-“%2$s”</item>
+        <item quantity="other">נשמרו %1$d פרקים ב-“%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d פודקאסט</item>
+        <item quantity="two">%1$d פודקאסטים</item>
+        <item quantity="other">%1$d פודקאסטים</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d פלייליסט</item>
+        <item quantity="two">%1$d פלייליסטים</item>
+        <item quantity="other">%1$d פלייליסטים</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d סימנייה</item>
+        <item quantity="two">%1$d סימניות</item>
+        <item quantity="other">%1$d סימניות</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">נוסף מעקב אחרי %1$d פודקאסט</item>
+        <item quantity="two">נוסף מעקב אחרי %1$d פודקאסטים</item>
+        <item quantity="other">נוסף מעקב אחרי %1$d פודקאסטים</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d כבר במעקב</item>
+        <item quantity="two">%1$d כבר במעקב</item>
+        <item quantity="other">%1$d כבר במעקב</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d לא זמינים</item>
+        <item quantity="two">%1$d לא זמינים</item>
+        <item quantity="other">%1$d לא זמינים</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d קובץ נמחק</item>
+        <item quantity="two">%1$d קבצים נמחקו</item>
+        <item quantity="other">%1$d קבצים נמחקו</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">עודכנו %1$d מתוך %2$d פודקאסטים</item>
+        <item quantity="two">עודכנו %1$d מתוך %2$d פודקאסטים</item>
+        <item quantity="other">עודכנו %1$d מתוך %2$d פודקאסטים</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d כבר מתרעננים</item>
+        <item quantity="two">%1$d כבר מתרעננים</item>
+        <item quantity="other">%1$d כבר מתרעננים</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">ל-%1$d אין פיד של המפרסם</item>
+        <item quantity="two">ל-%1$d אין פיד של המפרסם</item>
+        <item quantity="other">ל-%1$d אין פיד של המפרסם</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">יוצא מנוי אחד לפודקאסט (%1$d).</item>
+        <item quantity="two">יוצאו %1$d מנויים לפודקאסטים.</item>
+        <item quantity="other">יוצאו %1$d מנויים לפודקאסטים.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d פודקאסט במעקב</item>
+        <item quantity="two">%1$d פודקאסטים במעקב</item>
+        <item quantity="other">%1$d פודקאסטים במעקב</item>
+    </plurals>
+</resources>

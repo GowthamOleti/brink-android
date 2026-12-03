@@ -86,7 +86,7 @@
     <string name="brink_apple_sign_in_unavailable">„Apple“ prisijungimas šiuo metu nepasiekiamas. Bandykite dar kartą.</string>
     <string name="brink_apple_sign_in_waiting">Naršyklėje užbaikite prisijungti naudodami „Apple“, tada grįžkite į Brink.</string>
     <string name="brink_apple_signed_in">Prisijungta naudojant „Apple“</string>
-    <string name="brink_assistant_description">Raskite Brink serijas, tvarkykite „Up Next“, išsaugokite atsisiuntimus ir žymes, valdykite atkūrimą ir nustatykite miego laikmatį.</string>
+    <string name="brink_assistant_description">Raskite serijas Brink, tvarkykite „Toliau“, išsaugokite atsisiuntimus ir žymes, valdykite leidimą ir nustatykite miego laikmatį.</string>
     <string name="brink_assistant_playback_channel">Atkūrimo užklausos</string>
     <string name="brink_assistant_playback_message">Bakstelėkite Brink pranešimą, kad atidarytumėte seriją, tada paspauskite Play.</string>
     <string name="brink_assistant_playback_title">Atidaryti seriją Brink</string>
@@ -128,7 +128,7 @@
     <string name="brink_bedtime_update">Atnaujinkite laikmatį</string>
     <string name="brink_bottom_player">Apatinė naršymo juosta</string>
     <string name="brink_car_download_episode">Atsisiųsk epizodą</string>
-    <string name="brink_car_queue_last">Pridėti prie „Up Next“ pabaigos</string>
+    <string name="brink_car_queue_last">Pridėti į „Toliau“ pabaigą</string>
     <string name="brink_car_queue_next">Leisk kitą</string>
     <string name="brink_card_cover">Viršelis</string>
     <string name="brink_card_editorial">Redakcija</string>
@@ -137,7 +137,7 @@
     <string name="brink_card_preparing">Ruošiama peržiūra…</string>
     <string name="brink_card_preview">Bendrinkite kortelės peržiūrą</string>
     <string name="brink_card_retry_preview">Bandykite peržiūrėti dar kartą</string>
-    <string name="brink_card_split">Padalinti</string>
+    <string name="brink_card_split">Padalytas</string>
     <string name="brink_card_style">Stilius</string>
     <string name="brink_continue_empty">Nėra pusiau baigtų epizodų</string>
     <string name="brink_continue_empty_support">Pradėti serijos bus rodomos čia, kai pereisite prie kažko kito.</string>
@@ -189,7 +189,7 @@
     <string name="brink_empty_inbox_yesterday">Vakar nebuvo jokių leidimų</string>
     <string name="brink_empty_internet_settings">Interneto nustatymai</string>
     <string name="brink_empty_liked">Patikusių epizodų nėra</string>
-    <string name="brink_empty_liked_support">Kaip epizodas, kad jį rastum čia.</string>
+    <string name="brink_empty_liked_support">Pažymėkite epizodą „Patinka“, kad jį rastumėte čia.</string>
     <string name="brink_empty_offline">Nėra interneto ryšio</string>
     <string name="brink_empty_offline_chapters">Prisijunkite prie interneto, kad įkeltumėte šios serijos skyrių žymeklius.</string>
     <string name="brink_empty_offline_inbox">Prisijunkite, kad patikrintumėte, ar stebimose tinklalaidėse nėra naujų serijų.</string>
@@ -205,8 +205,8 @@
     <string name="brink_empty_playlist">Šis grojaraštis tuščias</string>
     <string name="brink_empty_playlist_support">Norėdami įtraukti jį į šį grojaraštį, naudokite serijos meniu.</string>
     <string name="brink_empty_playlists">Grojaraščių dar nėra</string>
-    <string name="brink_empty_queue">„Up Next“ tuščia</string>
-    <string name="brink_empty_queue_search">Nėra atitinkamų serijų „Up Next“.</string>
+    <string name="brink_empty_queue">„Toliau“ eilė tuščia</string>
+    <string name="brink_empty_queue_search">„Toliau“ nėra atitinkančių serijų</string>
     <string name="brink_empty_recent_listening">Nebuvo paskutinio klausymosi</string>
     <string name="brink_empty_recent_listening_support">Klausykite serijos, kad pamatytumėte pastarųjų 30 dienų veiklą čia.</string>
     <string name="brink_empty_search_support">Išbandykite kitą paiešką arba išvalykite paieškos lauką.</string>
@@ -254,16 +254,17 @@
     <string name="brink_label_archive_these_and_older">Archyvuokite šiuos ir senesnius (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d galimi epizodai</string>
     <string name="brink_label_brink_action">Brink veiksmas</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Užbaigti abonementai saugomi. Importuokite failą dar kartą ir bandykite dar kartą; esami sekantys praleidžiami.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Užbaigti abonementai išsaugomi. Importuokite failą dar kartą, kad bandytumėte iš naujo; jau sekamos laidos praleidžiamos.</string>
     <string name="brink_label_customize_inbox">Pritaikyk skiltį „Gautieji“</string>
     <string name="brink_label_delete">Ištrinti %1$s?</string>
+    <string name="brink_bookmark_delete_title">Ištrinti šią žymelę?</string>
     <string name="brink_label_downloaded">%1$d atsisiųsta</string>
     <string name="brink_label_episode_artwork">Epizodo iliustracija: %1$s</string>
     <string name="brink_label_episodes">%1$d epizodų</string>
     <string name="brink_label_episodes_2">%1$s epizodų</string>
     <string name="brink_label_filters">Filtrai</string>
     <string name="brink_label_group">Grupavimas</string>
-    <string name="brink_label_hide_played">Slėpti grojo</string>
+    <string name="brink_label_hide_played">Slėpti perklausytus</string>
     <string name="brink_label_hide_show_from_inbox">Slėpti laidą gautuosiuose</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s neatsisiųstas. Srautiniam perdavimui naudojami mobiliojo ryšio duomenys.</string>
     <string name="brink_label_length_genre_filters">Ilgio ir žanro filtrai</string>
@@ -280,13 +281,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nerasta Sonos garsiakalbių. Įsitikinkite, kad šis telefonas prijungtas prie to paties Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d iš %2$d pažymėta · %3$d stebima · %4$d nepasiekiama</string>
     <string name="brink_label_page">Puslapis %1$d</string>
-    <string name="brink_label_played_inactive">Žaidė: %1$s · Neaktyvus: %2$s</string>
+    <string name="brink_label_played_inactive">Išklausyta: %1$s · Neaktyvu: %2$s</string>
     <string name="brink_label_podcast_import">Podcast importavimas</string>
     <string name="brink_label_preview_of_the_first_episodes">Pirmųjų %1$d serijų peržiūra</string>
     <string name="brink_label_releases_from">Leidimai iš</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Pašalinkite %1$s ir jo garsą iš šio įrenginio. To negalima anuliuoti.</string>
     <string name="brink_label_remove_from">Pašalinti iš %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Pašalinkite neprisijungus pasiekiamas kopijas iki %1$d pasirinktų serijų. Šiuo metu grojamos arba esančios „Up Next“ kopijos išsaugomos. Epizodai ir išsaugotos akimirkos lieka jūsų bibliotekoje.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Pašalinti neprisijungus pasiekiamas kopijas iki %1$d pasirinktų serijų. Šiuo metu grojamos arba esančios „Toliau“ kopijos išsaugomos. Epizodai ir išsaugotos akimirkos lieka jūsų bibliotekoje.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Pašalinkite %1$d laukiančius epizodus. Leidžiamas epizodas toliau leidžiamas, o sąrašą galite atkurti iš eilės istorijos.</string>
     <string name="brink_label_rows">Eilutės</string>
     <string name="brink_label_saved_at">Išsaugota %1$s</string>
@@ -297,11 +298,11 @@
     <string name="brink_label_selected">%1$d pasirinkta</string>
     <string name="brink_label_share_podcasts">Bendrinkite %1$d podcast\'us</string>
     <string name="brink_label_show">Laida</string>
-    <string name="brink_label_shuffle_up_next">Sumaišyti toliau</string>
+    <string name="brink_label_shuffle_up_next">Sumaišyti „Toliau“</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos tiesiogiai transliuoja leidėjo garsą. Tylos apkarpymas ir garsumo didinimas taikomi tik šiame telefone.</string>
     <string name="brink_label_sort">Rikiuok</string>
     <string name="brink_label_speaker_controls">Garsiakalbio valdikliai</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Pranešėjai apie tai Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Garsiakalbiai šiame Wi-Fi tinkle</string>
     <string name="brink_label_stop_and_continue_on_phone">Sustokite ir tęskite telefonu</string>
     <string name="brink_label_stop_import">Sustabdyti importavimą</string>
     <string name="brink_label_unhide">Rodyk</string>
@@ -324,7 +325,7 @@
     <string name="brink_library_empty_folder">Šiame aplanke laidų nėra</string>
     <string name="brink_library_find_follows">Raskite internetinių transliacijų, kad pradėtumėte kurti savo biblioteką.</string>
     <string name="brink_library_folder_actions">Aplanko veiksmai</string>
-    <string name="brink_library_folder_selected_count">Rodo · Pasirinktas %1$d</string>
+    <string name="brink_library_folder_selected_count">Laidos · pasirinkta: %1$d</string>
     <string name="brink_library_hide_played">Slėpk leistas laidas</string>
     <string name="brink_library_large_grid">Didelis tinklelis</string>
     <string name="brink_library_liked">Patikę</string>
@@ -342,7 +343,7 @@
     <string name="brink_library_share_shows">Bendrink laidas</string>
     <string name="brink_library_show_played">Rodyk leistas laidas</string>
     <string name="brink_library_sort_by">Rikiuoti pagal</string>
-    <string name="brink_library_suggestions_empty">Pasiūlymai rodomi, kai nepateiktos laidos dalijasi viena kategorija.</string>
+    <string name="brink_library_suggestions_empty">Pasiūlymai rodomi, kai laidos be aplanko turi bendrą kategoriją.</string>
     <string name="brink_library_your_podcasts">Jūsų tinklalaidės</string>
     <string name="brink_link_accounts">Susieti Apple ir Google paskyras</string>
     <string name="brink_link_already_linked">Viena iš šių paskyrų jau turi bibliotekos nuorodą. Atjunkite tą nuorodą prieš pasirinkdami kitą paskyrą.</string>
@@ -361,8 +362,8 @@
     <string name="brink_nav_inbox">Gautieji</string>
     <string name="brink_notification_refresh_channel">Podcast atnaujinimas</string>
     <string name="brink_notification_refresh_progress">%1$d iš %2$d rodo</string>
-    <string name="brink_notification_refreshing">Atgaivina podcast\'ai</string>
-    <string name="brink_notification_reminder_body">Jūsų tinklalaidės ir „Up Next“ yra paruoštos, kai būsite pasiruošę.</string>
+    <string name="brink_notification_refreshing">Atnaujinamos tinklalaidės</string>
+    <string name="brink_notification_reminder_body">Jūsų tinklalaidės ir „Toliau“ yra paruoštos, kai būsite pasiruošę.</string>
     <string name="brink_notification_reminder_channel">Klausymo priminimai</string>
     <string name="brink_notification_reminder_title">Laikas gerai pasiklausyti</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -380,7 +381,7 @@
     <string name="brink_onboarding_google">Tęskite su Google</string>
     <string name="brink_onboarding_guest">Tęsk be paskyros</string>
     <string name="brink_onboarding_import_action">Importuok</string>
-    <string name="brink_onboarding_import_detail">Perkelkite tinklalaides, kurias jau stebite iš Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Perkelkite tinklalaides, kurias jau sekate Pocket Casts ir kitose tinklalaidžių programėlėse.</string>
     <string name="brink_onboarding_import_progress">%1$d iš %2$d patikrinta</string>
     <string name="brink_onboarding_import_skip">Kol kas praleiskite</string>
     <string name="brink_onboarding_import_summary">%1$d sekė · %2$d jau sekė · %3$d nepasiekiama</string>
@@ -414,13 +415,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Nėra atitikusių laidų. Išbandykite ekrano kopijas, kuriose matomi visi laidų pavadinimai.</string>
     <string name="brink_onboarding_screenshot_read_as">Skaityti kaip %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink negalėjo perskaityti tų ekrano kopijų. Pasirinkite skirtingus vaizdus ir bandykite dar kartą.</string>
-    <string name="brink_onboarding_screenshot_review">Peržiūrėkite rungtynes</string>
+    <string name="brink_onboarding_screenshot_review">Peržiūrėti atitikmenis</string>
     <string name="brink_onboarding_screenshot_review_detail">Pasirinkite laidas, kurias norite stebėti.</string>
     <string name="brink_onboarding_screenshot_scanning">Ieškoma tinklalaidžių pavadinimų…</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts atidarykite Podcasts, bakstelėkite trijų taškų meniu, tada skiltyje Layout pasirinkite List.</string>
     <string name="brink_onboarding_screenshot_tip_names">Laikykite laidų pavadinimus visiškai matomus. Galite pasirinkti iki 10 ekrano kopijų.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink nuskaito vaizdus šiame įrenginyje ir katalogų paieškai naudoja galimus rodomų pavadinimus.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Peržiūrėkite rungtynes ​​ir pasirinkite, kurias laidas norite sekti.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Peržiūrėkite atitikmenis ir pasirinkite, kurias laidas norite sekti.</string>
     <string name="brink_onboarding_screenshot_title">Įkelk ekrano kopijas</string>
     <string name="brink_onboarding_screenshot_unavailable">Tinklalaidių paieška negalima. Prisijunkite iš naujo ir bandykite dar kartą.</string>
     <string name="brink_onboarding_search">Ieškok tinklalaidžių</string>
@@ -431,13 +432,15 @@
     <string name="brink_onboarding_start">Pradėkite klausytis</string>
     <string name="brink_onboarding_suggestions">Pasirink tinklalaides sekti</string>
     <string name="brink_onboarding_suggestions_detail">Pradžiai pradėk sekti kelias laidas. Tavo srautas augs aplink jas.</string>
+    <string name="brink_onboarding_follow_requirement">Sek bent %1$d tinklalaides, kad baigtum nustatyti Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d iš %2$d tinklalaidžių</string>
     <string name="brink_onboarding_tap_to_continue">Bakstelėk bet kur, kad tęstum</string>
     <string name="brink_onboarding_top_chart">Populiariausi %1$s</string>
     <string name="brink_onboarding_topics">Pasirink, kas tau patinka</string>
     <string name="brink_onboarding_topics_detail">Bakstelėk temas, kurios tau artimos. „Brink“ mokosi toliau, kol klausaisi.</string>
     <string name="brink_open_show">Atidaryk laidą</string>
     <string name="brink_playback_audio">Greitis ir garsas</string>
-    <string name="brink_playback_autoplay">Žaiskite toliau po „Up Next“.</string>
+    <string name="brink_playback_autoplay">Tęsti leidimą pasibaigus „Toliau“</string>
     <string name="brink_playback_custom_audio">Tinkinkite greitį ir garsą</string>
     <string name="brink_playback_custom_skip">Tinkinkite praleidimo mygtukus</string>
     <string name="brink_playback_defaults_summary">Naudojama podcast\'uose, kurie atitinka programos numatytuosius nustatymus.</string>
@@ -459,9 +462,9 @@
     <string name="brink_player_episode_video">Epizodo vaizdo įrašas</string>
     <string name="brink_player_move_earlier">Perkelti %1$s anksčiau</string>
     <string name="brink_player_move_later">Perkelkite %1$s vėliau</string>
-    <string name="brink_player_move_to_top_of_more">Perkelkite %1$s į Daugiau viršų</string>
+    <string name="brink_player_move_to_top_of_more">Perkelti %1$s į meniu „Daugiau“ viršų</string>
     <string name="brink_player_position">Atkūrimo vieta</string>
-    <string name="brink_player_prioritize_more_actions">Suteikite pirmenybę daugiau veiksmų</string>
+    <string name="brink_player_prioritize_more_actions">Pirmenybė meniu „Daugiau“ veiksmams</string>
     <string name="brink_player_prioritize_more_actions_hint">Pasirinkite, kurie spartieji klavišai pirmiausia rodomi skiltyje Daugiau.</string>
     <string name="brink_player_speed_description">Atkūrimo greitis, %1$s kartų</string>
     <string name="brink_player_strip">Leistuvo juosta</string>
@@ -478,7 +481,7 @@
     <string name="brink_podcast_settings_pin_summary">Atidarykite šią podcast\'ą pagrindiniame ekrane</string>
     <string name="brink_podcast_settings_playback_summary">Greitis, garsas ir praleidimas</string>
     <string name="brink_podcast_settings_playlists_summary">Įtraukite šią podcast\'ą į išmaniuosius grojaraščius</string>
-    <string name="brink_podcast_settings_priority">Pirmenybę teikite namams</string>
+    <string name="brink_podcast_settings_priority">Pirmenybė skiltyje „Pradžia“</string>
     <string name="brink_podcast_settings_queue_summary">Įtraukti naujus epizodus į eilę „Toliau“</string>
     <string name="brink_podcast_settings_sort_group">Rūšiavimas ir grupavimas</string>
     <string name="brink_podcast_settings_title">Tinklalaidės nustatymai</string>
@@ -490,6 +493,7 @@
     <string name="brink_profile_photo_picker_failed">Nepavyko atidaryti nuotraukų rinkiklio. Bandykite dar kartą.</string>
     <string name="brink_profile_remove_photo">Pašalinti nuotrauką</string>
     <string name="brink_profile_system_notifications">Sistemos pranešimai</string>
+    <string name="brink_profile_backup_account_detail">Tvarkykite atsargines kopijas ir peržiūrėkite išsaugotas versijas.</string>
     <string name="brink_profile_theme">Šviesus ir tamsus režimas</string>
     <string name="brink_profile_view_stats">Peržiūrėk klausymosi statistiką</string>
     <string name="brink_publisher_ad_skip">Praleisti leidėjo pažymėtą skelbimą</string>
@@ -498,15 +502,15 @@
     <string name="brink_queue_history_add_missing">Pridėkite trūkstamas serijas</string>
     <string name="brink_queue_history_replace">Pakeisk eilę „Toliau“</string>
     <string name="brink_queue_history_replace_description">Išsaugotos serijos pakeis laukiančias serijas. Leidžiamas epizodas lieka ten, kur yra.</string>
-    <string name="brink_queue_history_replace_title">Pakeisti kitą eilę?</string>
+    <string name="brink_queue_history_replace_title">Pakeisti eilę „Toliau“?</string>
     <string name="brink_queue_open_inbox">Atidaryk skiltį „Gautieji“</string>
     <string name="brink_queue_play_time">Žaisti · %1$s</string>
     <string name="brink_queue_row_time_left">%1$s liko</string>
     <string name="brink_queue_search">Ieškok eilėje „Toliau“</string>
     <string name="brink_queue_search_count">%1$d iš %2$d epizodų atitinka</string>
-    <string name="brink_queue_search_failed">„Up Next“ nepavyko ieškoti</string>
+    <string name="brink_queue_search_failed">Nepavyko ieškoti „Toliau“</string>
     <string name="brink_queue_search_hint">Laida, serija arba pastaba</string>
-    <string name="brink_queue_searching">Ieškoma toliau…</string>
+    <string name="brink_queue_searching">Ieškoma „Toliau“…</string>
     <string name="brink_queue_time_known">%1$s · %2$s žinoma</string>
     <string name="brink_queue_time_left">%1$s · %2$s liko</string>
     <string name="brink_search_bookmarks">Ieškok žymelių</string>
@@ -517,8 +521,8 @@
     <string name="brink_select_shown">Pasirinkite rodomą</string>
     <string name="brink_settings_home_sections">Pradžios skiltys</string>
     <string name="brink_settings_update_preferences">Atnaujink nustatymus</string>
-    <string name="brink_show_listened">%1$s iš %2$s klausėsi</string>
-    <string name="brink_show_listened_unknown_duration">%1$s klausėsi</string>
+    <string name="brink_show_listened">Išklausyta %1$s iš %2$s</string>
+    <string name="brink_show_listened_unknown_duration">Išklausyta %1$s</string>
     <string name="brink_sleep_timer_notification">Brink miego laikmatis</string>
     <string name="brink_sleep_timer_remaining">Likęs laikas</string>
     <string name="brink_stats_all_time">Visą laiką</string>
@@ -527,13 +531,18 @@
     <string name="brink_stats_this_year">Šiemet</string>
     <string name="brink_strip_loading">Įkeliamas atkūrimas</string>
     <string name="brink_strip_more_actions">Daugiau atkūrimo veiksmų</string>
-    <string name="brink_strip_open_player">Atidaryti grotuvą %1$s</string>
+    <string name="brink_strip_open_player">Atidaryti %1$s leistuvą</string>
     <string name="brink_strip_skip_back">Atgal %1$d sekundės</string>
     <string name="brink_strip_skip_forward">Pirmyn %1$d sekundės</string>
     <string name="brink_strip_timer_off">Laikmatis išjungtas</string>
     <string name="brink_strip_timer_on">Laikmatis įjungtas</string>
     <string name="brink_sync_checking">Tikrinama Google Drive jūsų bibliotekoje…</string>
-    <string name="brink_sync_continue_offline">Tęsti, kol laukiama sinchronizavimo</string>
+    <string name="brink_sync_continue_offline">Tęsti, kol Brink tikrina</string>
+    <string name="brink_sync_recovery_waiting">Laukiama, kol jūsų biblioteka bus paruošta atkurti</string>
+    <string name="brink_sync_recovery_review">Šioje „Google“ paskyroje rasta atsarginė kopija</string>
+    <string name="brink_sync_recovery_permission">Leiskite pasiekti „Google Drive“, kad rastume jūsų Brink atsarginę kopiją</string>
+    <string name="brink_sync_recovery_failed">Brink nepavyko ieškoti atsarginės kopijos. Jūsų biblioteka saugi šiame telefone.</string>
+    <string name="brink_sync_recovery_retry">Ieškoti atsarginės kopijos</string>
     <string name="brink_sync_failed">Nepavyko užbaigti „Google“ sinchronizavimo. Jūsų vietinė biblioteka išsaugota šiame telefone.</string>
     <string name="brink_sync_no_backup">Šioje „Google“ paskyroje dar nėra išsaugotos bibliotekos</string>
     <string name="brink_sync_now">Sinchronizuok dabar</string>
@@ -550,22 +559,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Tylus pranešimas, kol Brink tikrina podcast\'us. Reikia leisti pranešimus.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Laida gali būti viename aplanke.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Apie</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Atsižvelgiama į atkūrimo greitį per likusį grotuvo laiką</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Atsižvelgti į leidimo greitį skaičiuojant leistuvo likusį laiką</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Veiksmai</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Pridėkite žymę, kad grįžtumėte prie tikslios laiko žymos arba išsaugotumėte pastabą.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Pridėkite serijų prie „Up Next“ iš jų meniu.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Pridėkite serijų į „Toliau“ iš jų meniu.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Pridėkite būsimus leidimus iš pasirinktų tinklalaidžių. Esami epizodai nepridedami, kai įgalinate taisyklę.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Pridėkite importuotus failus į „Up Next“.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Pridėti importuotus failus į „Toliau“</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Pridėti naujų epizodų</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Pridėkite atkūrimo valdiklius ir tiesioginius maršrutus į savo biblioteką.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Pridėkite laidą prie pagrindinio ekrano</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Pridėti prie „Up Next“ pabaigos</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Pridėti į „Toliau“ pabaigą</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Pridėti prie grojaraščio</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Įtrauk į eilę</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Sureguliuokite likusį laiką</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Išplėstinės parinktys</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Po 24 valandų. Išsaugo neautomatines kopijas, mygtukus „Patinka“, žymes ir „Kitas“.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Po 24 valandų. Išsaugo neautomatinius atsisiuntimus, mygtukus „Patinka“, žymes ir serijas „Up Next“.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Po 24 valandų. Išsaugo rankines kopijas, patiktukus, žymes ir „Toliau“.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Po 24 valandų. Išsaugo rankinius atsisiuntimus, patiktukus, žymes ir serijas „Toliau“ eilėje.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Visi</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Visos sekamos laidos</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Visi podcast\'ai</string>
@@ -573,7 +582,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Leisti atsisiuntimo fone taisykles</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Jau naudojate Brink? Atkurkite savo biblioteką</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Taip pat iš naujo nustatykite pasirinktinius serijų sąrašo nustatymus, kai keičiate numatytuosius nustatymus</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Visada rodyti kitą tamsiomis spalvomis</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Visada rodyti „Toliau“ tamsiomis spalvomis</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Tuščias pasirinkimas apima visas sekamas laidas.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Pasirenkamas priminimas šiame telefone; pristatymas gali būti atidėtas dėl Android akumuliatoriaus valdiklių.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Bet koks aplankas</string>
@@ -599,7 +608,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archyvuoti leidžiami epizodai</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Suarchyvuotos serijos paslėptos jūsų sklaidos kanale. Pašalinamos neprisijungus veikiančios kopijos ir laukiantys eilės įrašai; klausymosi istorija, mygtukai „Patinka“ ir žymės išsaugomi.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archyvuoja leidžiamą epizodą ir paleidžia kitą</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Sutvarkyti individualų užsakymą…</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Nustatyti savo tvarką…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Meno kūrinių ir atkūrimo valdikliai</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Meno kūriniai užrakinimo ekrane</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Prieš paleisdami neatsisiųstą seriją paklauskite</string>
@@ -609,7 +618,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Automatinio pridėjimo limitas</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Automatinis archyvas</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Automatinis atsisiuntimas</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatinis archyvas išsaugo dabartinę seriją, „Kitas“ ir žymes. Atkurtos serijos yra apsaugotos nuo serijų limito.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatinis archyvavimas išsaugo dabartinę seriją, „Toliau“ ir žymes. Atkurtos serijos apsaugotos nuo serijų limito.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Automatinės atsarginės kopijos naudoja nematuotą ryšį</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Automatinės atsarginės kopijos bus sustabdytos. Bus išsaugotos esamos debesies atsarginės kopijos ir vietinė biblioteka.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Automatinio atsisiuntimo limitas vienai laidai</string>
@@ -618,15 +627,15 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Šiame telefone bus sustabdytas automatinis Disko atsarginių kopijų kūrimas. Čia saugoma jūsų biblioteka ir Google Drive atsarginės kopijos.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Automatinis grojaraščio atsisiuntimas</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Nepavyko įkelti automatinių eilės nustatymų.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatinės taisyklės išlaiko dabartinę seriją, „Kitas“ ir žymes. Patinkantys epizodai išsaugomi, nebent tai įjungta aukščiau. Išarchyvavus atkuriamas matomumas vėl neatsisiunčiant.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatinis Aukštyn Kitas</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatiniai podcast\'ai aukštyn</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatinės taisyklės išlaiko dabartinę seriją, „Toliau“ ir žymes. Patikę epizodai išsaugomi, nebent tai įjungta aukščiau. Išarchyvavus atkuriamas matomumas vėl neatsisiunčiant.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatinis „Toliau“</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Tinklalaidės automatiniam „Toliau“</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Automatinis darbas laukia pakankamai akumuliatoriaus ir saugyklos. Android gali atidėti. Srautinio perdavimo talpykla yra laikina; naudokite Atsisiųsti, kad išsaugotumėte kopiją neprisijungus.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Automatiškai sekite podcast\'ą, kai leidžiate vieną iš jos epizodų</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Automatinis atkūrimas</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Pasiekiami nauji sekamų laidų epizodai.</string>
     <string name="brink_ui_back_76900f" formatted="false">Atgal</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Atgal į grotuvą</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Atgal į leistuvą</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Atgal į grojaraščius</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Grįžti į eilės istoriją</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Grįžti į nustatymus</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink vėl atsisiunčia kiekvieną išsaugotą seriją į naują vietą ir pašalina senąją kopiją. Epizodai perduodami srautu, kol baigsis jų nauja kopija.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink už Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink neturi paskyrų, skelbimų, analizės ar stebėjimo. Jūsų biblioteka, klausymosi istorija ir statistika lieka šiame telefone;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink lieka juoda, balta ir pilka; meno kūriniai suteikia spalvą.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink lieka juodas, baltas ir pilkas; spalvą suteikia viršeliai.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink svetainėje</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Srautinio perdavimo metu saugokite visą seriją talpykloje</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Atšaukti</string>
@@ -654,18 +663,18 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Keisti laikmatį</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Pakeitimai taikomi šiai tinklalaidei</string>
     <string name="brink_ui_chapters_983137" formatted="false">Skyriai</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Patikrinkite, ar nėra naujų serijų įspėjimų, automatinio „Kitas“ ir atsisiuntimų. Parodos atidarymas visada jį atnaujina.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Tikrinti, ar yra naujų serijų, skirtų pranešimams, automatiniam „Toliau“ ir atsisiuntimams. Atidarius laidą, ji visada atnaujinama.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Pasirinkite Brink Android atsarginę kopiją</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Pasirinkite kolekciją iš bibliotekos.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Pasirinkite naują trukmę arba pabaigą</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Pasirinkite išankstinį nustatymą arba nustatykite pasirinktinį atgalinį skaičiavimą.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Pasirinkite aplanką</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Pasirinkite, kaip vėl prasidės laikas miegoti.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Pasirinkite, kiek žaidėjas šokinėja atgal ir į priekį.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Pasirinkite, kiek leistuvas peršoka atgal ir į priekį.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Pasirinkite šio podcast\'o intervalus</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Pasirinkite OPML failą</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Pasirinkite podcast\'us</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Pasirinkite sparčiuosius klavišus ir jų tvarką. Kiti lieka „More“.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Pasirinkite sparčiuosius veiksmus ir jų tvarką. Kiti lieka meniu „Daugiau“.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Pasirinkite laidas</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Pasirinkite laidas iš jų laidų nustatymų. Esami atsisiuntimai išsaugomi, kai pasikeičia šis apribojimas.</string>
     <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Pasirinkite pagrindinės eilutės mygtuką ir pirmąjį eilės braukimą. Aiškūs paleidimo ir eilės veiksmai lieka skiltyje Daugiau.</string>
@@ -693,7 +702,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Uždaryk leistuvą</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Uždaryk paiešką</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Uždaryti pasirinkimą</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Uždaryti rodyti žymes</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Uždaryti laidos žymes</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Spalva</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompaktiškas grotuvo valdiklis</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Prisijunkite Google Drive</string>
@@ -710,7 +719,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Dabartinis epizodas</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Dabartinis laikmatis</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Pasirinktiniai žiniasklaidos veiksmai</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Individualus užsakymas</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Sava tvarka</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Pasirinktinis atkūrimas</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Pasirinktiniai praleidimo intervalai</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Kasdienio klausymo priminimas</string>
@@ -727,7 +736,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Atjunk</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Atjungti Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Atjungti Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Atraskite ir ieškokite regiono</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Atradimų ir paieškos regionas</string>
     <string name="brink_ui_display_34e108" formatted="false">Ekranas</string>
     <string name="brink_ui_done_11a676" formatted="false">Atlikta</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Atsisiųsti visus…</string>
@@ -738,14 +747,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Atsisiųskite dabar · leisti mobiliuosius duomenis</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Atsisiųskite grojaraščius automatiškai</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Dar kartą atsisiųskite podcast\'o ir epizodo iliustraciją</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Atsisiųskite „Up Next“ automatiškai</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Atsisiųskite toliau</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Automatiškai atsisiųsti „Toliau“</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Atsisiųsti „Toliau“</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Atsisiųskite sekdami</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Atsisiuntimai</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Atsisiuntimai naudojant mobiliuosius duomenis</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Atsisiuntimų nuoroda</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Trukmė</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Trukmės užsakymai apima jau išklausytą laiką.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Rikiavimas pagal trukmę atsižvelgia į jau išklausytą laiką.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Redaguoti pavadinimą</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Baigti atkūrimą</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Epizodo veiksmai</string>
@@ -773,7 +782,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Rasti stenogramoje</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Raskite podcast\'us</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Suranda užbaigtus podcast failus ir atkuria jų neprisijungus nuorodas. Garsas saugomas šiame įrenginyje; nieko neatsisiunčiama ir neištrinama.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Užbaikite šią seriją ir paleiskite kitą skiltyje „Up Next“.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Užbaigti šią seriją ir paleisti kitą iš „Toliau“</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Pataisyti atsisiuntimus</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Aplanko pavadinimas</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Aplankai</string>
@@ -783,14 +792,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Sekite RSS kanalą</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Sekite kiekvieną internetinę transliaciją eksportuotame prenumeratos faile</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Sekite atkūrimą</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Stebėkite rodomus žaidimus</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Stebėtos laidos, mygtukai „Patinka“, „Toliau“, grojaraščiai, žymės, klausymo eiga, profilis ir nuostatos. Garso atsisiuntimai ir importuoti garso failai lieka jūsų telefone. Atsarginės kopijos yra privatūs programos duomenys jūsų Google Drive; jie nesinchronizuojami su „iCloud“ arba nesujungia pakeitimų tarp įrenginių.</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Sekti laidas, kurias leidžiate</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Sekamos laidos, patiktukai, „Toliau“, grojaraščiai, žymės, klausymo eiga, profilis ir nuostatos. Garso atsisiuntimai ir importuoti garso failai lieka jūsų telefone. Atsarginės kopijos yra privatūs programos duomenys jūsų Google Drive; jos nesinchronizuojamos su iCloud ir nesujungia pakeitimų tarp įrenginių.</string>
     <string name="brink_ui_following_344b42" formatted="false">Sekama</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Gaukite įspėjimą, kai pasirodys šios laidos serija</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Eiti rodyti</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Eiti į laidą</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive atsarginės kopijos ir nešiojamieji atkūrimo failai</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Grupiniai epizodai</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Nepateiktos grupės rodo, kurios dalijasi kategorija. Niekas nepasikeičia, kol nesukuriate aplanko.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Grupuoti epizodus</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Sugrupuoti laidas be aplanko, kurios turi bendrą kategoriją. Niekas nepasikeičia, kol nesukuriate aplanko.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Vadovai ir kontaktiniai duomenys</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptinis atsiliepimas</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Turite problemų?</string>
@@ -798,9 +807,9 @@
     <string name="brink_ui_help_b79cac" formatted="false">Pagalba</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Pagalba internete</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Slėpti pranešimą, kai pristabdytas</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Paslėpkite pasirinktus epizodus, pašalinkite jų kopijas neprisijungus ir pašalinkite jas iš „Kitas“. Dabartinis epizodas išsaugomas. Patinka, žymės ir klausymosi istorija išsaugomi. Išarchyvuojant vėl neatsisiunčiama.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Paslėpkite šią seriją ir pašalinkite jos atsisiuntimą bei laukiantį įrašą „Up Next“. Klausymosi būsena, teigiami įvertinimai ir žymės išsaugomi. Dabartinis epizodas išsaugomas.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Paslėpkite šią seriją, pašalinkite jos kopiją neprisijungus ir pašalinkite ją iš „Up Next“. Dabartinis epizodas išsaugomas. Patinka, žymės ir klausymosi istorija išsaugomi.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Paslėpti pasirinktus epizodus, pašalinti jų kopijas neprisijungus ir pašalinti juos iš „Toliau“. Dabartinis epizodas išsaugomas. Patiktukai, žymės ir klausymosi istorija išsaugomi. Išarchyvavus jie vėl neatsisiunčiami.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Paslėpti šią seriją ir pašalinti jos atsisiuntimą bei laukiantį įrašą „Toliau“ eilėje. Klausymosi būsena, patiktukai ir žymės išsaugomi. Dabartinis epizodas išsaugomas.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Paslėpti šią seriją, pašalinti jos kopiją neprisijungus ir pašalinti ją iš „Toliau“. Dabartinis epizodas išsaugomas. Patiktukai, žymės ir klausymosi istorija išsaugomi.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Istorija</string>
     <string name="brink_ui_home_3a7869" formatted="false">Pradžia</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Pagrindinis ekranas</string>
@@ -821,8 +830,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Paveldėti numatytąją rūšiavimo tvarką ir grupavimą</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Sumanus atkūrimo atnaujinimas</string>
     <string name="brink_ui_interests_756aae" formatted="false">Pomėgiai</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; Resume</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Išsaugokite dabartinės serijos kopiją ir „Up Next“ kaip grojaraštį. Pats „Up Next“ nesikeičia.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Įžanga, pabaiga ir tęsimas</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Išsaugoti dabartinės serijos ir „Toliau“ kopiją kaip grojaraštį. Pati „Toliau“ eilė nesikeičia.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Išsaugokite failo kopiją</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Laikyti naujausias serijas</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Neleiskite ekranui budėti</string>
@@ -838,14 +847,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Biblioteka</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Atvirojo kodo programinės įrangos licencijos ir pranešimai, įtraukti į Brink. Įtraukti šaltinio failai pateikiami žemiau.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licencijos ir šaltinio patvirtinimai</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Patinka pasirinktas</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Pažymėti pasirinktus „Patinka“</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Patiko tik epizodai</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Vienos laidos limitas</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Sąrašo pavadinimas</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Klausykite kelių serijų ir čia bus rodomos geriausios jūsų laidos.</string>
     <string name="brink_ui_listened_320591" formatted="false">Išklausyta</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Klausymosi priminimo laikas</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Klausymosi laikas apima šio telefono klausymosi istoriją. Sutaupytas laikas skaičiuojamas nuo statistikos pradžios. Statistika nėra atsarginių kopijų dalis.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Klausymosi laikas apima šio telefono klausymosi istoriją. Sutaupytas laikas skaičiuojamas nuo statistikos pradžios. Statistika įtraukiama į atsargines kopijas; atkūrus kopiją, šio telefono statistika pakeičiama.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Bendra klausymo suma, sutaupytas laikas ir metinė santrauka vėl prasideda nuo nulio. Išsaugoma klausymosi istorija.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Įkelkite daugiau podcast\'ų</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Įkeliami skyriai…</string>
@@ -856,9 +865,9 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Tvarkyti atsisiuntimus</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Rankinis valymas</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Atsisiunčiant rankiniu būdu naudojamas aukščiau nurodytas mobiliojo ryšio duomenų nustatymas</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Neautomatiniam atsisiuntimui naudojamas mobiliojo ryšio duomenų nustatymas skiltyje „Saugykla ir duomenų naudojimas“.</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Neautomatiniam atsisiuntimui naudojamas mobiliojo ryšio duomenų nustatymas skiltyje „Saugykla ir duomenys“</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Pažymėti kaip žaidžiamą</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Markas žaidė</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Pažymėti kaip grotą</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Pažymėti kaip negrotą</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Daugiausia minučių</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Žiniasklaidos veiksmų tvarka</string>
@@ -871,10 +880,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Perkelk anksčiau</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Perkelti esamus atsisiuntimus</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Perkelk vėliau</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Judėjimas rodomas aukštyn arba žemyn. Nauji pasirodymai prisijungia prie pabaigos.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Perkelkite laidas aukštyn arba žemyn. Naujos laidos pridedamos į pabaigą.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Perkėlus laidą čia, ji pašalinama iš ankstesnio aplanko.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Pavadinimas</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Gimtoji medžiaga 3 išraiškinga · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Natyvus Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Naujų epizodų veiksmai</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nauji epizodai</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Naujas aplankas</string>
@@ -898,9 +907,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Čia dar nieko nėra</string>
     <string name="brink_ui_notifications_788011" formatted="false">Pranešimai</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Pranešimai ir žiniasklaidos valdikliai</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Dabar žaidžia</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Dabar leidžiama</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">klausymosi</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Išjungta, toliau atsisiunčiamos jums patikusios serijos</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kai išjungta, patikusių serijų atsisiuntimai išsaugomi</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Klausymasis neprisijungus</string>
     <string name="brink_ui_older_03281c" formatted="false">Vyresni</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Internetiniai rezultatai nepasiekiami</string>
@@ -909,12 +918,12 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Tik kraunant</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Atidaryti šiame įrenginyje išsaugotas serijas</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Atidaryk biblioteką</string>
-    <string name="brink_ui_open_player" formatted="false">Atidaryti grotuvą</string>
+    <string name="brink_ui_open_player" formatted="false">Atidaryti leistuvą</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Atidarykite grotuvą, kai prasideda atkūrimas</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Atvirojo kodo licencijos</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Atidaryk eilę „Toliau“</string>
     <string name="brink_ui_opening_episode_9aac60" formatted="false">Epizodo atidarymas…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Šiuo metu atidaroma Brink</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Atidaroma šioje vietoje programoje Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Neprivaloma. Brink neturi serverių: jūsų paskyra lieka šiame telefone, o atsarginės kopijos siunčiamos tik į privatų aplanką jūsų Diske.</string>
     <string name="brink_ui_order_6be090" formatted="false">Tvarka</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Įklijuokite žiniatinklio adresą, kuris aptarnauja OPML failą</string>
@@ -923,11 +932,11 @@
     <string name="brink_ui_play_436e61" formatted="false">Leisk</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Leiskite trumpą toną, kai išsaugota ausinių žyma</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Leisk epizodą</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Žaisti paskutinį</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Žaisti naujausią</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Leisti paskutinį</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Leisti naujausią</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Leisk kitą</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Žaisti pranešimus</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Bakstelėkite Play Up Next</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Leisti per pranešimus</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Leisti „Toliau“ bakstelėjus</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Leisti vaizdo įrašą kaip garsą</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Atkūrimas</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Atkūrimas pakeistas. Pabandykite dar kartą atidaryti šiuos veiksmus.</string>
@@ -948,7 +957,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Ankstesni ir kiti mygtukai ant ausinių, automobilių ir Bluetooth įrenginių</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Ankstesnės ir kitos komandos taikomos kiekvienam podcast\'ui, įskaitant Bluetooth įrenginius.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Ankstesnis mygtukas</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Pirmenybę teikite tikslumui</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Pirmenybė prasukimo tikslumui</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Pirmenybinė laida</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Privatumas</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Privatumo politika</string>
@@ -970,7 +979,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Atnaujinkite visus meno kūrinius</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Atnaujinkite dabar</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Atnaujinkite podcast\'us fone</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Atnaujinti šou</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Atnaujinti laidą</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Atnaujinti laidas</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Atnaujinkite, kad patikrintumėte, ar šioje paskyroje nėra išsaugotų Brink bibliotekų.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Priminimo laikas</string>
@@ -999,8 +1008,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Atkurkite savo biblioteką</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Atkuriama jūsų biblioteka…</string>
     <string name="brink_ui_resume_listening" formatted="false">Tęsti klausymą</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Tęsti klausymą spartusis klavišas</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Tęsti atsukimą atgal</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Spartusis mygtukas „Tęsti klausymą“</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Atsukimas atgal tęsiant</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Išlaikymas</string>
     <string name="brink_ui_retry_942087" formatted="false">Bandyk dar kartą</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Bandykite dar kartą sužinoti išsamią serijos informaciją</string>
@@ -1062,26 +1071,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Prisijungta su Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Prasuk atgal</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Prasukimo mygtukai</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Praleisti valdiklius</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Praleidimo valdikliai</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Praleiskite vaizdo dekodavimą vaizdo įrašų tinklalaidėse, kad taupytumėte duomenis ir akumuliatorių</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Prasuk pirmyn</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Praleisk įžangą</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Praleisti outro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Praleisti pabaigą</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Praleisti tylą</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Lėtesnė, bet tiksli paieška kai kuriuose MP3 failuose. Taikoma kitai įkeltai serijai.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Lėtesnis, bet tikslus prasukimas kai kuriuose MP3 failuose. Taikoma kitai įkeltai serijai.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Išmanieji grojaraščiai</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Momentinės nuotraukos išsaugotos prieš keičiant eilę. Atkūrimas pakeičia „Up Next“, išlaikant dabartinį epizodą ir jo atkūrimo būseną.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Momentinės kopijos, išsaugotos prieš keičiant eilę. Atkūrimas pakeičia „Toliau“, išlaikant dabartinį epizodą ir jo leidimo būseną.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Kai kurių failų nepavyko patvirtinti kaip užbaigtų. Jie buvo laikomi nepakeisti.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Rikiuok epizodus</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Garsas ir vibracija</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Greitis ir garso efektai</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Kiekvienam podcast\'ui galima pritaikyti greitį ir garso efektus.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Greitis ir efektai</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Kvadrato, istorijos ar kraštovaizdžio vaizdas</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Kvadratinis, istorijos ar gulsčias vaizdas</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Pradėkite nuo dabartinės padėties</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Pradėkite klausytis</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Žingsniai Apple Podcasts, Spotify, Pocket Casts ir kitiems</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Sustabdykite ir uždarykite šį epizodą. Up Next lieka.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Sustabdyti ir uždaryti šį epizodą. „Toliau“ lieka.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Sustokite prie natūralios pertraukos, o ne nustatyto laiko.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Saugykla</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Transliuok</string>
@@ -1091,7 +1100,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Kol kas tiek</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Nepavyko įkelti serijos. Jūsų biblioteka nepasikeitė.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Pirmieji du veiksmai rodomi pranešimo ir užrakinimo ekrane. Android Auto gali parodyti daugiau.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Leidžiamas epizodas ir Up Next visada saugomi.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Leidžiamas epizodas ir „Toliau“ visada išsaugomi.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Leidėjas neįtraukė pastabų apie epizodą.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Leidėjo nuoraše nėra įskaitomo teksto. Epizodo pastabos vis dar pasiekiamos.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
@@ -1115,16 +1124,16 @@
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Išjunkite, kad būtų rodomas podcast\'o meno kūrinys</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Išarchyvuoti visas serijas</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Išarchyvuok</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Nepaduotas</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Skirtingai nuo pasirinktų</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Be aplanko</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Pašalinti „Patinka“ iš pasirinktų</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Neleista</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Toliau</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Toliau</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Aukštyn Kitas užsakymas</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Aukštyn Kitas braukimas</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">„Toliau“ tvarka</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">„Toliau“ braukimas</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Iki penkių minučių kaip garsas, vaizdo įrašas, kortelė ar nuoroda</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Naudokite nuorodą</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Naudokite maksimalų mažiausiai tiek pat, kiek mažiausia.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Didžiausia reikšmė turi būti ne mažesnė už mažiausią.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Naudokite numatytuosius programos nustatymus</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Naudokite numatytuosius programos nustatymus arba pasirinkite šios laidos taisykles.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Šiam podcast\'ui naudokite skirtingą greitį ir efektus</string>
@@ -1138,7 +1147,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Kas išgelbėta</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Kas išsiskyrė?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Kai pasiekiama riba</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kai „Up Next“ baigsis, toliau leiskite kitą neleistą seriją iš laidos, grojaraščio, atsisiuntimų arba „Patinka“ sąrašo, iš kurio paskutinį kartą žaidėte</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kai „Toliau“ baigsis, toliau leisti kitą neperklausytą seriją iš laidos, grojaraščio, atsisiuntimų arba „Patikę“ sąrašo, iš kurio paskutinį kartą klausėtės</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Kol groja garsas ir atidarytas Brink</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Tik „Wi-Fi“</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Platus grotuvo valdiklis</string>
@@ -1148,7 +1157,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Su užrašais</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Darbas su Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Galite uždaryti šį lapą, kol tęsiamas patikrinimas.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Dabartinis atkūrimas, „Up Next“, atsisiuntimai ir klausymo istorija nesikeičia.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Dabartinis leidimas, „Toliau“, atsisiuntimai ir klausymo istorija nesikeičia.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Jūsų serijos, atsisiuntimai, žymės ir klausymosi istorija lieka bibliotekoje.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Jūsų stebimos laidos, serijos ir atsisiuntimai lieka jūsų bibliotekoje. Pirmiausia reikia redaguoti šį aplanką naudojantys išmanieji grojaraščiai.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Tavo „Gautieji“</string>
@@ -1165,7 +1174,7 @@
     <string name="brink_ui_your_topics_04f8da" formatted="false">Jūsų temos</string>
     <string name="brink_youtube_empty">Šiame šaltinyje nėra patvirtintų vaizdo įrašų.</string>
     <string name="brink_youtube_link_label">YouTube kanalo, grojaraščio arba vaizdo įrašo nuoroda</string>
-    <string name="brink_youtube_lookup">Pažiūrėk aukštyn</string>
+    <string name="brink_youtube_lookup">Ieškoti</string>
     <string name="brink_youtube_open">Atidaryk programoje „YouTube“</string>
     <string name="brink_youtube_open_link">Atidarykite YouTube nuorodą</string>
     <string name="brink_youtube_podcasts">Tinklalaidės YouTube</string>

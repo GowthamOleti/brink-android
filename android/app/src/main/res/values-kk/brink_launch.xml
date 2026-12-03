@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Apple жүйесіне кіру дәл қазір мүмкін емес. Қайталап көріңіз.</string>
     <string name="brink_apple_sign_in_waiting">Браузеріңізде Apple жүйесімен кіруді аяқтаңыз, содан кейін Brink бөліміне оралыңыз.</string>
     <string name="brink_apple_signed_in">Apple арқылы кірді</string>
-    <string name="brink_assistant_description">Brink ішінде эпизодтарды табыңыз, Келесіні басқарыңыз, жүктеп алынғандар мен бетбелгілерді сақтаңыз, ойнатуды басқарыңыз және ұйқы таймерін орнатыңыз.</string>
+    <string name="brink_assistant_description">Brink ішінде эпизодтарды табыңыз, «Келесі» тізімін басқарыңыз, жүктеулер мен бетбелгілерді сақтаңыз, ойнатуды басқарыңыз және ұйқы таймерін орнатыңыз.</string>
     <string name="brink_assistant_playback_channel">Ойнату сұраулары</string>
     <string name="brink_assistant_playback_message">Эпизодты ашу үшін Brink хабарландыруын түртіңіз, одан кейін Ойнату түймесін басыңыз.</string>
     <string name="brink_assistant_playback_title">Brink сериясын ашу</string>
@@ -106,16 +106,16 @@
     <string name="brink_bedtime_update">Таймерді жаңарту</string>
     <string name="brink_bottom_player">Төменгі шарлау</string>
     <string name="brink_car_download_episode">Эпизодты жүктеп алу</string>
-    <string name="brink_car_queue_last">Келесінің соңына қосыңыз</string>
+    <string name="brink_car_queue_last">«Келесі» тізімінің соңына қосу</string>
     <string name="brink_car_queue_next">Келесі ойнаңыз</string>
-    <string name="brink_card_cover">Қақпақ</string>
+    <string name="brink_card_cover">Мұқаба</string>
     <string name="brink_card_editorial">Редакциялық</string>
     <string name="brink_card_format">Формат</string>
     <string name="brink_card_minimal">Минималды</string>
     <string name="brink_card_preparing">Алдын ала қарау дайындалуда…</string>
     <string name="brink_card_preview">Картаны алдын ала қарауды бөлісу</string>
     <string name="brink_card_retry_preview">Алдын ала қарауды қайталап көріңіз</string>
-    <string name="brink_card_split">Сызат</string>
+    <string name="brink_card_split">Бөлінген</string>
     <string name="brink_card_style">Стиль</string>
     <string name="brink_continue_empty">Жартылай біткен ештеңе жоқ</string>
     <string name="brink_continue_empty_support">Сіз басқа нәрсеге өткенде, сіз бастаған эпизодтар осы жерде пайда болады.</string>
@@ -167,7 +167,7 @@
     <string name="brink_empty_inbox_yesterday">Кеше шығарылымдар жоқ</string>
     <string name="brink_empty_internet_settings">Интернет параметрлері</string>
     <string name="brink_empty_liked">Ұнаған эпизодтар жоқ</string>
-    <string name="brink_empty_liked_support">Оны осы жерден табу үшін эпизод сияқты.</string>
+    <string name="brink_empty_liked_support">Эпизодты осы жерден табу үшін оны ұнатыңыз.</string>
     <string name="brink_empty_offline">Интернет байланысы жоқ</string>
     <string name="brink_empty_offline_chapters">Осы эпизодқа арналған тарау маркерлерін жүктеу үшін интернетке қосылыңыз.</string>
     <string name="brink_empty_offline_inbox">Жаңа эпизодтар үшін жазылған подкасттарды тексеру үшін қосылыңыз.</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">Бұл ойнату тізімі бос</string>
     <string name="brink_empty_playlist_support">Оны осы ойнату тізіміне қосу үшін эпизод мәзірін пайдаланыңыз.</string>
     <string name="brink_empty_playlists">Әзірге ойнату тізімдері жоқ</string>
-    <string name="brink_empty_queue">Жоғарыға Келесі бос</string>
-    <string name="brink_empty_queue_search">Келесіде сәйкес эпизодтар жоқ</string>
+    <string name="brink_empty_queue">«Келесі» тізімі бос</string>
+    <string name="brink_empty_queue_search">«Келесі» тізімінде сәйкес эпизодтар жоқ</string>
     <string name="brink_empty_recent_listening">Жақында тыңдау жоқ</string>
     <string name="brink_empty_recent_listening_support">Соңғы 30 күндегі әрекетті көру үшін осы жерден эпизодты тыңдаңыз.</string>
     <string name="brink_empty_search_support">Басқа іздеуді қолданып көріңіз немесе іздеу өрісін тазалаңыз.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Белгісіз тыңдау күні</string>
     <string name="brink_history_yesterday">Кеше</string>
     <string name="brink_home_filter_priority">Басымдық</string>
-    <string name="brink_home_filter_releases">Сүзгі шығарылымдары</string>
+    <string name="brink_home_filter_releases">Шығарылымдарды сүзу</string>
     <string name="brink_home_filter_this_week">Осы аптада</string>
     <string name="brink_home_filter_yesterday">Кеше</string>
     <string name="brink_inbox_expected_empty">Бүгін немесе ертең ешқандай шығарылым күтілмейді.</string>
@@ -232,16 +232,17 @@
     <string name="brink_label_archive_these_and_older">Осы және одан да үлкенірек мұрағат (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d қол жетімді эпизодтар</string>
     <string name="brink_label_brink_action">Brink әрекет</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Аяқталған жазылымдар сақталады. Қайталау үшін файлды қайта импорттаңыз; бар келесілер өткізіп жіберіледі.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Аяқталған жазылымдар сақталады. Қайталау үшін файлды қайта импорттаңыз; бұрыннан бақыланатындар өткізіп жіберіледі.</string>
     <string name="brink_label_customize_inbox">Кіріс жәшігін теңшеу</string>
     <string name="brink_label_delete">%1$s жою керек пе?</string>
+    <string name="brink_bookmark_delete_title">Бұл бетбелгіні жою керек пе?</string>
     <string name="brink_label_downloaded">%1$d жүктелді</string>
     <string name="brink_label_episode_artwork">Эпизод өнері: %1$s</string>
     <string name="brink_label_episodes">%1$d эпизодтар</string>
     <string name="brink_label_episodes_2">%1$s эпизодтар</string>
     <string name="brink_label_filters">Сүзгілер</string>
     <string name="brink_label_group">Топ</string>
-    <string name="brink_label_hide_played">Жасыру ойнады</string>
+    <string name="brink_label_hide_played">Ойнатылғандарды жасыру</string>
     <string name="brink_label_hide_show_from_inbox">Кіріс қалтасынан көрсетілімді жасыру</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s жүктелмеді. Ағын мобильді деректерді пайдаланады.</string>
     <string name="brink_label_length_genre_filters">Ұзындық және жанр сүзгілері</string>
@@ -258,13 +259,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ешбір Sonos динамик табылмады. Бұл телефонның Wi-Fi қосулы екеніне көз жеткізіңіз.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d ішінен %1$d тексерілді · %3$d жазылды · %4$d қолжетімсіз</string>
     <string name="brink_label_page">Бет %1$d</string>
-    <string name="brink_label_played_inactive">Ойналған: %1$s · Белсенді емес: %2$s</string>
+    <string name="brink_label_played_inactive">Ойнатылған: %1$s · Белсенді емес: %2$s</string>
     <string name="brink_label_podcast_import">Подкаст импорты</string>
     <string name="brink_label_preview_of_the_first_episodes">Алғашқы %1$d эпизодтарды алдын ала қарау</string>
     <string name="brink_label_releases_from">Шығарылымдары</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Осы құрылғыдан %1$s және оның дыбысын жойыңыз. Мұны қайтару мүмкін емес.</string>
     <string name="brink_label_remove_from">%1$s тізімінен жою</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Таңдалған %1$d эпизодқа дейін офлайн көшірмелерді жойыңыз. Қазіргі уақытта ойнатылып жатқан немесе «Келесі» режиміндегі көшірмелер сақталады. Эпизодтар мен сақталған сәттер кітапханада қалады.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Таңдалған %1$d эпизодқа дейін офлайн көшірмелерді жойыңыз. Қазір ойнатылып жатқан немесе «Келесі» тізіміндегі көшірмелер сақталады. Эпизодтар мен сақталған сәттер кітапханада қалады.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d күту эпизодтарын жойыңыз. Ойнату эпизоды ойнатыла береді және тізімді кезек журналынан қалпына келтіруге болады.</string>
     <string name="brink_label_rows">Жолдар</string>
     <string name="brink_label_saved_at">Сақталған: %1$s</string>
@@ -275,12 +276,12 @@
     <string name="brink_label_selected">%1$d таңдалды</string>
     <string name="brink_label_share_podcasts">%1$d подкасттарды бөлісіңіз</string>
     <string name="brink_label_show">Көрсету</string>
-    <string name="brink_label_shuffle_up_next">Келесіні араластырыңыз</string>
+    <string name="brink_label_shuffle_up_next">«Келесі» тізімін араластыру</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos баспагердің дыбысын тікелей ағынмен жібереді. Үнсіздікті кесу және дыбыс деңгейін арттыру тек осы телефонда қолданылады.</string>
     <string name="brink_label_sort">Сұрыптау</string>
     <string name="brink_label_speaker_controls">Динамикті басқару элементтері</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Бұл туралы спикерлер Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Телефонда тоқтап, жалғастырыңыз</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Осы Wi-Fi желісіндегі динамиктер</string>
+    <string name="brink_label_stop_and_continue_on_phone">Тоқтатып, телефонда жалғастыру</string>
     <string name="brink_label_stop_import">Импортты тоқтату</string>
     <string name="brink_label_unhide">Көрсету</string>
     <string name="brink_label_use_mobile_data">Мобильді деректерді пайдаланыңыз</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Бұл қалтада көрсетілімдер жоқ</string>
     <string name="brink_library_find_follows">Кітапханаңызды құруды бастау үшін подкасттарды табыңыз.</string>
     <string name="brink_library_folder_actions">Қалта әрекеттері</string>
-    <string name="brink_library_folder_selected_count">Таңдалған · %1$d көрсетеді</string>
+    <string name="brink_library_folder_selected_count">Подкасттар · %1$d таңдалды</string>
     <string name="brink_library_hide_played">Ойнатылған шоуларды жасыру</string>
     <string name="brink_library_large_grid">Үлкен тор</string>
     <string name="brink_library_liked">Ұнады</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">Шоуларды бөлісу</string>
     <string name="brink_library_show_played">Ойнатылған шоуларды көрсету</string>
     <string name="brink_library_sort_by">Бойынша сұрыптау</string>
-    <string name="brink_library_suggestions_empty">Ұсыныстар жіберілмеген шоулар санатты бөліскенде пайда болады.</string>
+    <string name="brink_library_suggestions_empty">Ұсыныстар қалтасыз подкасттардың санаты ортақ болғанда пайда болады.</string>
     <string name="brink_library_your_podcasts">Сіздің подкасттарыңыз</string>
     <string name="brink_link_accounts">Apple және Google тіркелгілерін байланыстырыңыз</string>
     <string name="brink_link_already_linked">Осы тіркелгілердің бірінде кітапхана сілтемесі әлдеқашан бар. Басқа есептік жазбаны таңдамас бұрын сол сілтемені ажыратыңыз.</string>
@@ -339,8 +340,8 @@
     <string name="brink_nav_inbox">Кіріс жәшігі</string>
     <string name="brink_notification_refresh_channel">Подкастты жаңарту</string>
     <string name="brink_notification_refresh_progress">%2$d ішінен %1$d көрсетеді</string>
-    <string name="brink_notification_refreshing">Подкасттарды жаңарту</string>
-    <string name="brink_notification_reminder_body">Сіз дайын болғанда подкасттарыңыз және келесіге дейін дайын болады.</string>
+    <string name="brink_notification_refreshing">Подкасттар жаңартылуда</string>
+    <string name="brink_notification_reminder_body">Подкасттарыңыз бен «Келесі» тізіміңіз сіз дайын болғанда дайын.</string>
     <string name="brink_notification_reminder_channel">Еске салғыштарды тыңдау</string>
     <string name="brink_notification_reminder_title">Жақсы тыңдайтын уақыт</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -358,7 +359,7 @@
     <string name="brink_onboarding_google">Google арқылы жалғастырыңыз</string>
     <string name="brink_onboarding_guest">Қонақ ретінде жалғастырыңыз</string>
     <string name="brink_onboarding_import_action">Импорттау</string>
-    <string name="brink_onboarding_import_detail">Pocket Casts ішінен жазылған подкасттарды әкеліңіз.</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts және басқа подкаст қолданбаларында бұрыннан жазылған подкасттарыңызды әкеліңіз.</string>
     <string name="brink_onboarding_import_progress">%2$d ішінен %1$d тексерілді</string>
     <string name="brink_onboarding_import_skip">Әзірге өткізіп жіберіңіз</string>
     <string name="brink_onboarding_import_summary">%1$d жазылды · %2$d жазылды · %3$d қолжетімсіз</string>
@@ -369,7 +370,7 @@
     <string name="brink_onboarding_no_feeds_saved">Кейбір подкасттарды бақылау мүмкін болмады. Қайталап көріңіз немесе басқа шоуларды таңдаңыз.</string>
     <string name="brink_onboarding_opml_card_detail">Pocket Casts ішінен экспортталған жазылымдар файлын таңдаңыз.</string>
     <string name="brink_onboarding_opml_help">OPML файлын қалай алуға болады?</string>
-    <string name="brink_onboarding_opml_help_footnote">OPML файлы сіздің бақыланатын шоуларыңызды әкеледі. Ойнатылған эпизодтар мен тыңдау позициялары ауыстырылмайды.</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML файлы бақыланатын подкасттарыңызды көшіреді. Ойнатылған эпизодтар мен тыңдау позициялары көшірілмейді.</string>
     <string name="brink_onboarding_opml_help_title">OPML файлын экспорттаңыз</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">Импорттау және экспорттау OPML түймесін түртіңіз.</string>
@@ -398,7 +399,7 @@
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts ішінде Подкасттарды ашыңыз, үш нүктелі мәзірді түртіңіз, содан кейін Орналасу астындағы Тізімді таңдаңыз.</string>
     <string name="brink_onboarding_screenshot_tip_names">Шоу атауларын толығымен көрінетін етіп сақтаңыз. Сіз 10 скриншотқа дейін таңдай аласыз.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink осы құрылғыдағы кескіндерді оқиды және каталог іздеу үшін ықтимал шоу атауларын пайдаланады.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Сәйкестіктерді қарап шығыңыз және келесі шоуларды таңдаңыз.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Сәйкестіктерді қарап шығып, қай подкасттарды бақылайтыныңызды таңдаңыз.</string>
     <string name="brink_onboarding_screenshot_title">Скриншоттарды жүктеп салу</string>
     <string name="brink_onboarding_screenshot_unavailable">Подкаст іздеу қолжетімсіз. Қайта қосылып, әрекетті қайталаңыз.</string>
     <string name="brink_onboarding_search">Подкасттарды іздеу</string>
@@ -408,14 +409,16 @@
     <string name="brink_onboarding_signing_in">Жүйеге кіру…</string>
     <string name="brink_onboarding_start">Тыңдауды бастаңыз</string>
     <string name="brink_onboarding_suggestions">Жазылатын подкасттарды таңдаңыз</string>
-    <string name="brink_onboarding_suggestions_detail">Бастау үшін бірнеше шоуды орындаңыз. Сіздің жеміңіз олардың айналасында өседі.</string>
+    <string name="brink_onboarding_suggestions_detail">Бастау үшін бірнеше подкастты бақылаңыз. Лентаңыз солардың айналасында қалыптасады.</string>
+    <string name="brink_onboarding_follow_requirement">Brink баптауын аяқтау үшін кемінде %1$d подкастқа жазылыңыз.</string>
+    <string name="brink_onboarding_follow_progress">%1$d / %2$d подкаст</string>
     <string name="brink_onboarding_tap_to_continue">Жалғастыру үшін кез келген жерді түртіңіз</string>
-    <string name="brink_onboarding_top_chart">Үздік %1$s</string>
+    <string name="brink_onboarding_top_chart">%1$s бойынша үздіктер</string>
     <string name="brink_onboarding_topics">Өзіңізге ұнайтын нәрсені таңдаңыз</string>
     <string name="brink_onboarding_topics_detail">Сізге ұқсайтын тақырыптарды түртіңіз. Brink тыңдаған сайын үйренуді жалғастырады.</string>
     <string name="brink_open_show">Ашық шоу</string>
     <string name="brink_playback_audio">Жылдамдық және дыбыс</string>
-    <string name="brink_playback_autoplay">Келесіден кейін ойнауды жалғастырыңыз</string>
+    <string name="brink_playback_autoplay">«Келесі» тізімінен кейін ойнатуды жалғастыру</string>
     <string name="brink_playback_custom_audio">Жылдамдық пен дыбысты реттеңіз</string>
     <string name="brink_playback_custom_skip">Өткізіп жіберу түймелерін реттеңіз</string>
     <string name="brink_playback_defaults_summary">Қолданбаның әдепкі параметрлерін орындайтын подкасттар пайдаланады.</string>
@@ -436,13 +439,13 @@
     <string name="brink_player_episode_notes">Эпизод жазбалары</string>
     <string name="brink_player_episode_video">Эпизодтық бейне</string>
     <string name="brink_player_move_earlier">%1$s ертерек жылжытыңыз</string>
-    <string name="brink_player_move_later">%1$s кейінірек жылжытыңыз</string>
-    <string name="brink_player_move_to_top_of_more">%1$s параметрін \"Қосымша\" параметрінің жоғарғы жағына жылжытыңыз</string>
+    <string name="brink_player_move_later">%1$s кезекте кейінірек жылжыту</string>
+    <string name="brink_player_move_to_top_of_more">%1$s элементін «Көбірек» мәзірінің басына жылжыту</string>
     <string name="brink_player_position">Ойнату орны</string>
-    <string name="brink_player_prioritize_more_actions">Басқа әрекеттерге басымдық беріңіз</string>
+    <string name="brink_player_prioritize_more_actions">«Көбірек» әрекеттеріне басымдық беру</string>
     <string name="brink_player_prioritize_more_actions_hint">«Қосымша» бөлімінде бірінші болатын таңбашаларды таңдаңыз.</string>
     <string name="brink_player_speed_description">Ойнату жылдамдығы, %1$s рет</string>
-    <string name="brink_player_strip">Ойыншы жолағы</string>
+    <string name="brink_player_strip">Ойнатқыш жолағы</string>
     <string name="brink_player_strip_description">Шағын портрет орналасуларында шарлау жолағының астына қондырылған.</string>
     <string name="brink_podcast_settings_alerts">Жаңа эпизод ескертулері</string>
     <string name="brink_podcast_settings_archive_rules">Қандай эпизодтарды мұрағаттау керек</string>
@@ -456,11 +459,11 @@
     <string name="brink_podcast_settings_pin_summary">Бұл подкастты негізгі экраннан ашыңыз</string>
     <string name="brink_podcast_settings_playback_summary">Жылдамдық, дыбыс және секіру</string>
     <string name="brink_podcast_settings_playlists_summary">Бұл подкастты смарт ойнату тізімдеріне қосыңыз</string>
-    <string name="brink_podcast_settings_priority">Негізгі бетке басымдық беріңіз</string>
+    <string name="brink_podcast_settings_priority">Басты бетте басымдық беру</string>
     <string name="brink_podcast_settings_queue_summary">Келесіге жаңа эпизодтарды қосыңыз</string>
     <string name="brink_podcast_settings_sort_group">Сұрыптау және топтау</string>
     <string name="brink_podcast_settings_title">Подкаст параметрлері</string>
-    <string name="brink_preview_show">Шоуды алдын ала қарау</string>
+    <string name="brink_preview_show">Подкастты алдын ала қарау</string>
     <string name="brink_profile_choose_photo">Фотосуретті таңдаңыз</string>
     <string name="brink_profile_edit_photo">Профиль фотосуретін өңдеу</string>
     <string name="brink_profile_listened_for">Сіз тыңдадыңыз</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Фотосурет таңдау құралы аша алмады. Қайтадан байқап көріңіз.</string>
     <string name="brink_profile_remove_photo">Фотосуретті жою</string>
     <string name="brink_profile_system_notifications">Жүйелік хабарландырулар</string>
+    <string name="brink_profile_backup_account_detail">Сақтық көшірмелерді басқарып, сақталған нұсқаларды қараңыз.</string>
     <string name="brink_profile_theme">Ашық және қараңғы режим</string>
     <string name="brink_profile_view_stats">Тыңдау статистикасын көру</string>
     <string name="brink_publisher_ad_skip">Баспагер белгілеген жарнаманы өткізіп жіберу</string>
@@ -475,16 +479,16 @@
     <string name="brink_queue_hide_search">Іздеуді жасыру</string>
     <string name="brink_queue_history_add_missing">Жетіспейтін эпизодтарды қосыңыз</string>
     <string name="brink_queue_history_replace">Келесіні ауыстырыңыз</string>
-    <string name="brink_queue_history_replace_description">Сақталған эпизодтар күткен эпизодтарды ауыстырады. Сіздің ойнап жатқан эпизодыңыз сол жерде қалады.</string>
-    <string name="brink_queue_history_replace_title">Келесі кезекті ауыстыру керек пе?</string>
+    <string name="brink_queue_history_replace_description">Сақталған эпизодтар кезекте күтіп тұрған эпизодтарды ауыстырады. Ойнатылып жатқан эпизод орнында қалады.</string>
+    <string name="brink_queue_history_replace_title">«Келесі» кезегін ауыстыру керек пе?</string>
     <string name="brink_queue_open_inbox">Кіріс қалтасын ашыңыз</string>
     <string name="brink_queue_play_time">Ойнату · %1$s</string>
     <string name="brink_queue_row_time_left">%1$s қалды</string>
     <string name="brink_queue_search">Келесі іздеу</string>
     <string name="brink_queue_search_count">%2$d эпизодтың %1$d сәйкес келеді</string>
-    <string name="brink_queue_search_failed">Келесіні іздеу мүмкін болмады</string>
+    <string name="brink_queue_search_failed">«Келесі» тізімінде іздеу мүмкін болмады</string>
     <string name="brink_queue_search_hint">Көрсету, эпизод немесе ескерту</string>
-    <string name="brink_queue_searching">Келесі іздеуде…</string>
+    <string name="brink_queue_searching">«Келесі» тізімінде іздеу…</string>
     <string name="brink_queue_time_known">%1$s · %2$s белгілі</string>
     <string name="brink_queue_time_left">%1$s · %2$s қалды</string>
     <string name="brink_search_bookmarks">Бетбелгілерді іздеу</string>
@@ -492,11 +496,11 @@
     <string name="brink_search_downloads">Жүктеп алуларды іздеу</string>
     <string name="brink_search_languages">Тілдерді іздеу</string>
     <string name="brink_search_settings">Іздеу параметрлері</string>
-    <string name="brink_select_shown">Көрсетілген таңдаңыз</string>
+    <string name="brink_select_shown">Көрсетілгендерді таңдау</string>
     <string name="brink_settings_home_sections">Үй бөлімдері</string>
     <string name="brink_settings_update_preferences">Параметрлерді жаңарту</string>
     <string name="brink_show_listened">%2$s ішінен %1$s тыңдалды</string>
-    <string name="brink_show_listened_unknown_duration">%1$s тыңдады</string>
+    <string name="brink_show_listened_unknown_duration">%1$s тыңдалды</string>
     <string name="brink_sleep_timer_notification">Brink ұйқы таймері</string>
     <string name="brink_sleep_timer_remaining">Қалған уақыт</string>
     <string name="brink_stats_all_time">Барлық уақытта</string>
@@ -511,7 +515,12 @@
     <string name="brink_strip_timer_off">Таймер өшірулі</string>
     <string name="brink_strip_timer_on">Таймер қосулы</string>
     <string name="brink_sync_checking">Кітапханаңыз үшін Google Drive тексерілуде…</string>
-    <string name="brink_sync_continue_offline">Синхрондауды күту кезінде жалғастырыңыз</string>
+    <string name="brink_sync_continue_offline">Brink тексеріп жатқанда жалғастырыңыз</string>
+    <string name="brink_sync_recovery_waiting">Кітапханаңыз қалпына келтіруге дайын болғанша күтуде</string>
+    <string name="brink_sync_recovery_review">Бұл Google есептік жазбасында сақтық көшірме табылды</string>
+    <string name="brink_sync_recovery_permission">Brink сақтық көшірмесін тексеру үшін Google Drive-қа кіруге рұқсат беріңіз</string>
+    <string name="brink_sync_recovery_failed">Brink сақтық көшірмені тексере алмады. Кітапханаңыз осы телефонда қауіпсіз сақтаулы.</string>
+    <string name="brink_sync_recovery_retry">Сақтық көшірмені тексеру</string>
     <string name="brink_sync_failed">Google синхрондау аяқталмады. Жергілікті кітапхана осы телефонда сақталған.</string>
     <string name="brink_sync_no_backup">Бұл Google есептік жазбасында әлі сақталған кітапхана жоқ</string>
     <string name="brink_sync_now">Қазір синхрондаңыз</string>
@@ -533,17 +542,17 @@
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Оның нақты уақыт белгісіне оралу немесе жазбаны сақтау үшін бетбелгі қосыңыз.</string>
     <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Мәзірлерінен «Келесі» бөліміне эпизодтарды қосыңыз.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Таңдалған подкасттардан болашақ шығарылымдарды қосыңыз. Ережені қосқан кезде бар эпизодтар қосылмайды.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Импортталған файлдарды Келесіге қосыңыз</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Импортталған файлдарды «Келесі» тізіміне қосу</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Жаңа эпизодтарды қосыңыз</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Кітапханаға ойнатуды басқару элементтерін және тікелей маршруттарды қосыңыз.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Негізгі экранға шоу қосу</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Келесінің соңына қосыңыз</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">«Келесі» тізімінің соңына қосу</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Ойнату тізіміне қосу</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Кезекке қосу</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Қалған уақытты реттеңіз</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Жетілдірілген</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 сағаттан кейін. Қолмен көшірмелерді, ұнатуларды, бетбелгілерді және Келесіні сақтайды.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 сағаттан кейін. Қолмен жүктеп алуларды, ұнатуларды, бетбелгілерді және эпизодтарды Келесіде сақтайды.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 сағаттан кейін. Қолмен жасалған көшірмелерді, ұнатуларды, бетбелгілерді және «Келесі» тізімін сақтайды.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 сағаттан кейін. Қолмен жүктеп алынғандарды, ұнатуларды, бетбелгілерді және «Келесі» тізіміндегі эпизодтарды сақтайды.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Барлығы</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Барлық кейінгі шоулар</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Барлық подкасттар</string>
@@ -551,7 +560,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Фондық жүктеп алу ережелеріне рұқсат беріңіз</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Brink пайдаланып жатырсыз ба? Кітапханаңызды қалпына келтіріңіз</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Сондай-ақ әдепкі параметрді өзгерткен кезде пайдаланушы эпизод тізімінің параметрлерін қалпына келтіріңіз</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Әрқашан «Келесі» күйін қою түстермен көрсетіңіз</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">«Келесі» тізімін әрқашан қою түстермен көрсету</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Бос таңдау барлық кейінгі шоуларды қамтиды.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Осы телефондағы қосымша еске салғыш; жеткізу Android батареяны басқару элементтері арқылы кешіктірілуі мүмкін.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Кез келген қалта</string>
@@ -567,7 +576,7 @@
     <string name="brink_ui_apply_31e392" formatted="false">Қолдану</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Өзгерістерді қолдану</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Қолданыстағы подкасттарға қолданыңыз</string>
-    <string name="brink_ui_archive_534112" formatted="false">Мұрағат…</string>
+    <string name="brink_ui_archive_534112" formatted="false">Мұрағаттау…</string>
     <string name="brink_ui_archive_66f480" formatted="false">Мұрағат</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Барлық ойнатылған эпизодтарды мұрағаттау…</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Мұрағаттау және сақтау</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Ойнатылған эпизодтарды мұрағаттау</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Мұрағатталған эпизодтар арнаңыздан жасырылған. Офлайн көшірмелер мен күтудегі кезек жазбалары жойылады; тыңдау тарихы, ұнатулар және бетбелгілер сақталады.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Ойналатын эпизодты мұрағаттап, келесісін ойнатады</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Арнаулы тапсырысты реттеу…</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Жеке ретті реттеу…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Өнер туындысы мен ойнатуды басқару элементтері</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Құлыпталған экрандағы өнер туындысы</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Жүктеп алынбаған эпизодты ойнатпас бұрын сұраңыз</string>
@@ -587,7 +596,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Автоматты қосу шегі</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Автоматты мұрағат</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Автоматты жүктеу</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Автоматты мұрағат ағымдағы эпизодты, Келесіге дейін және бетбелгілерді сақтайды. Қалпына келтірілген эпизодтар эпизод шегінен қорғалған.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Автоматты мұрағат ағымдағы эпизодты, «Келесі» тізімін және бетбелгілерді сақтайды. Қалпына келтірілген эпизодтар эпизод шегінен қорғалған.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Автоматты сақтық көшірмелер өлшенбеген қосылымды пайдаланады</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Автоматты сақтық көшірмелер тоқтатылады. Бұрыннан бар бұлттық сақтық көшірмелеріңіз және жергілікті кітапхана сақталады.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Әр шоуға автоматты жүктеу шегі</string>
@@ -596,15 +605,15 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Автоматты Drive сақтық көшірмелері осы телефонда тоқтайды. Мұнда кітапханаңыз және Google Drive ішіндегі сақтық көшірмелеріңіз сақталады.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Ойнату тізімдерін автоматты түрде жүктеп алу</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Автоматты кезек параметрлері жүктелмеді.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Автоматты ережелер ағымдағы эпизодты, Келесіге дейін және бетбелгілерді сақтайды. Жоғарыда қосылмайынша, ұнаған эпизодтар сақталады. Мұрағаттан шығару қайта жүктеп алмай-ақ көруді қалпына келтіреді.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Келесіге автоматты түрде</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Келесі подкасттарды автоматты түрде көтеру</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Автоматты ережелер ағымдағы эпизодты, «Келесі» тізімін және бетбелгілерді сақтайды. Жоғарыда қосылмайынша, ұнаған эпизодтар сақталады. Мұрағаттан шығару қайта жүктеп алмай-ақ көрінуді қалпына келтіреді.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Автоматты «Келесі»</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Автоматты «Келесі» подкасттары</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Автоматты жұмыс жеткілікті батарея мен сақтауды күтеді. Android оны кешіктіруі мүмкін. Ағынды кэш уақытша болып табылады; сақталған офлайн көшірме үшін Жүктеуді пайдаланыңыз.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Подкасттың эпизодтарының бірін ойнаған кезде оны автоматты түрде бақылаңыз</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Автоматты ойнату</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Сіз бақылайтын шоулардан қолжетімді шығарылымдар.</string>
     <string name="brink_ui_back_76900f" formatted="false">Артқа</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Ойыншыға оралу</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Ойнатқышқа оралу</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Ойнату тізімдеріне оралу</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Кезек тарихына оралу</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Параметрлерге оралу</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink әрбір сақталған эпизодты жаңа орынға қайта жүктеп алады және ескі көшірмені жояды. Эпизодтар олардың жаңа көшірмелері аяқталғанша трансляцияланады.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink Android үшін</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink тіркелгілері, жарнамалары, талдаулары немесе бақылаулары жоқ. Кітапханаңыз, тыңдау тарихыңыз және статистикаңыз осы телефонда қалады;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink қара, ақ және сұр болып қалады; өнер туындысы түс береді.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink қара, ақ және сұр болып қалады; түсті мұқаба суреттері береді.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink веб-сайты</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Трансляция кезінде бүкіл эпизодты кэштеңіз</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Болдырмау</string>
@@ -632,21 +641,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Таймерді өзгерту</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Өзгерістер осы подкастқа қолданылады</string>
     <string name="brink_ui_chapters_983137" formatted="false">тараулар</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Ескертулер үшін жаңа эпизодтарды, автоматты келесіге және жүктеп алуларды тексеріңіз. Шоу ашу оны әрқашан жаңартады.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Ескертулер, автоматты «Келесі» және жүктеулер үшін жаңа эпизодтарды тексеру. Подкастты ашқанда ол әрқашан жаңартылады.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android сақтық көшірмесін таңдаңыз</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Кітапханадан жинақ таңдаңыз.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Жаңа ұзақтығын немесе аяқталуын таңдаңыз</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Алдын ала орнатуды таңдаңыз немесе реттелетін кері санақты орнатыңыз.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Қалтаны таңдаңыз</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Ұйқы уақыты қалай басталатынын таңдаңыз.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Ойыншының алға және артқа қаншалықты секіретінін таңдаңыз.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Ойнатқыштың артқа және алға қаншалықты өтетінін таңдаңыз.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Осы подкаст үшін аралықтарды таңдаңыз</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML файлын таңдаңыз</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Подкасттарды таңдаңыз</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Таңбашаларды және олардың ретін таңдаңыз. Басқалары More астында қалады.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Таңбашаларды және олардың ретін таңдаңыз. Басқалары «Көбірек» астында қалады.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Шоуларды таңдаңыз</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Шоу параметрлерінен шоуларды таңдаңыз. Бұл шектеу өзгерген кезде бар жүктеп алулар сақталады.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Негізгі жол түймешігін және бірінші кезекте сырғытуды таңдаңыз. Айқын ойнату және кезек әрекеттері \"Көбірек\" бөлімінде қалады.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Жолдағы негізгі түймені және кезектегі бірінші сырғытуды таңдаңыз. Нақты «Ойнату» және кезек әрекеттері «Көбірек» бөлімінде қалады.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android параметрлерінде жаңа эпизодтық дыбыс пен дірілді таңдаңыз</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Ашуды жекелендіру үшін тақырыптарды таңдаңыз</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">100 подкастқа дейін таңдаңыз. Алушылар осы OPML файлын импорттай алады; онда арна сілтемелері бар және тыңдау тарихы жоқ.</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Осы подкасттың болашақ шығарылымдары қай жерде көрсетілетінін таңдаңыз.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Қай смарт ойнату тізімдерінде осы шоудың эпизодтары бар екенін таңдаңыз.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Ойнатылған автоматты жүктеулерді тазалаңыз</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Таза</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Тазалау</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Барлығын өшіру</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Өнер туындысының кэшін тазалау</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Бетбелгі іздеуді өшіріңіз</string>
@@ -671,7 +680,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Ойыншыны жабу</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Іздеуді жабу</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Таңдауды жабу</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Бетбелгілерді көрсетуді жабу</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Подкаст бетбелгілерін жабу</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Түс</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Шағын ойнатқыш виджеті</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Қосылу Google Drive</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Ағымдағы эпизод</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Ағымдағы таймер</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Арнаулы медиа әрекеттері</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Арнайы тапсырыс</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Жеке рет</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Арнаулы ойнату</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Арнаулы өткізіп жіберу аралықтары</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Күнделікті тыңдау туралы еске салғыш</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Ажырату</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Ажырату Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Google Drive ажыратылсын ба?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Аймақты табу және іздеу</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Шолу мен іздеу аймағы</string>
     <string name="brink_ui_display_34e108" formatted="false">Дисплей</string>
     <string name="brink_ui_done_11a676" formatted="false">Дайын</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Барлығын жүктеп алу…</string>
@@ -716,14 +725,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Қазір жүктеп алу · мобильді деректерге рұқсат беру</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Ойнату тізімдерін автоматты түрде жүктеп алыңыз</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Подкаст пен эпизод суретін қайта жүктеп алыңыз</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Келесіні автоматты түрде жүктеп алыңыз</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Келесіні жүктеп алыңыз</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">«Келесі» тізімін автоматты түрде жүктеп алу</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">«Келесі» тізімін жүктеп алу</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Келесі кезде жүктеп алыңыз</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Жүктеулер</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Мобильді деректерге жүктеп алулар</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Жүктеп алулар таңбашасы</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Ұзақтығы</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ұзақтық тапсырыстары бұрыннан тыңдалған уақытты есепке алады.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ұзақтық бойынша сұрыптау бұрыннан тыңдалған уақытты есепке алады.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Атын өңдеу</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Ойнатуды аяқтау</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Эпизод әрекеттері</string>
@@ -751,7 +760,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Транскрипттен табыңыз</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Подкасттарды табыңыз</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Аяқталған подкаст файлдарын табады және олардың желіден тыс сілтемелерін қалпына келтіреді. Дыбыс осы құрылғыда сақталады; ештеңе жүктелмейді немесе жойылмайды.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Осы эпизодты аяқтап, келесісін «Келесі» бөлімінде ойнатыңыз</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Осы эпизодты аяқтап, «Келесі» тізіміндегі келесісін ойнату</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Жүктеп алуларды түзетіңіз</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Қалта атауы</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Қалталар</string>
@@ -761,14 +770,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS арнасын орындаңыз</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Экспортталған жазылым файлындағы әрбір подкастты қадағалаңыз</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Ойнатуды бақылаңыз</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Сіз ойнайтын шоуларды бақылаңыз</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Бақыланатын шоулар, ұнатулар, Келесіге дейін, ойнату тізімдері, бетбелгілер, тыңдау барысы, профиль және теңшелімдер. Аудио жүктеп алынған және импортталған аудио файлдар телефонда қалады. Сақтық көшірмелер Google Drive ішіндегі жеке қолданба деректері болып табылады; олар iCloud-пен синхрондалмайды немесе құрылғылар арасындағы өзгерістерді біріктірмейді.</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Өзіңіз ойнататын подкасттарды бақылау</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Бақыланатын подкасттар, ұнатулар, «Келесі», ойнату тізімдері, бетбелгілер, тыңдау барысы, профиль және теңшелімдер. Аудио жүктеулер мен импортталған аудио файлдар телефоныңызда қалады. Сақтық көшірмелер Google Drive ішіндегі жеке қолданба деректері болып табылады; олар iCloud-пен синхрондалмайды және құрылғылар арасындағы өзгерістерді біріктірмейді.</string>
     <string name="brink_ui_following_344b42" formatted="false">Бақылау</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Бұл шоу эпизодты шығарғанда ескерту алыңыз</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Көрсетуге барыңыз</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Подкастқа өту</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive сақтық көшірмелер және портативті қалпына келтіру файлдары</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Топтық эпизодтар</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Санаттарды бөлісетін топ файлдан босатылған көрсетеді. Қалта жасамайынша ештеңе өзгермейді.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Эпизодтарды топтау</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Санаты ортақ қалтасыз подкасттарды топтау. Қалта жасамайынша ештеңе өзгермейді.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Нұсқаулар мен байланыс мәліметтері</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Гаптикалық кері байланыс</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Қиындық бар ма?</string>
@@ -776,11 +785,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">Көмек</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Интернеттегі анықтама</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Кідірту кезінде хабарландыруды жасыру</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Таңдалған эпизодтарды жасырыңыз, олардың офлайн көшірмелерін жойыңыз және оларды «Келесі» бөлімінен жойыңыз. Ағымдағы эпизод сақталады. Ұнатулар, бетбелгілер және тыңдау тарихы сақталады. Мұрағаттан шығару қайта жүктеп алынбайды.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Бұл эпизодты жасырып, жүктеп алуды және күтудегі Келесі жазбаны жойыңыз. Тыңдау күйі, ұнатулар және бетбелгілер сақталады. Ағымдағы эпизод сақталады.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Таңдалған эпизодтарды жасырыңыз, олардың офлайн көшірмелерін жойыңыз және оларды «Келесі» тізімінен алып тастаңыз. Ағымдағы эпизод сақталады. Ұнатулар, бетбелгілер және тыңдау тарихы сақталады. Мұрағаттан шығарғанда қайта жүктелмейді.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Бұл эпизодты жасырып, оның жүктеуін және «Келесі» тізіміндегі күтудегі жазбасын жойыңыз. Тыңдау күйі, ұнатулар және бетбелгілер сақталады. Ағымдағы эпизод сақталады.</string>
     <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Бұл эпизодты жасырыңыз, оның офлайн көшірмесін жойыңыз және оны «Келесі» бөлімінен жойыңыз. Ағымдағы эпизод сақталады. Ұнатулар, бетбелгілер және тыңдау тарихы сақталады.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Тарих</string>
-    <string name="brink_ui_home_3a7869" formatted="false">Үй</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Басты бет</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Негізгі экран</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brink ақпаратыңызды қалай өңдейді</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Әдепкі сұрыптау ретін және топтастыруды иеленіңіз</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Ойнатуды интеллектуалды қайта бастау</string>
     <string name="brink_ui_interests_756aae" formatted="false">Қызығушылықтар</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Кіріспе, шығыс және түйіндеме</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Ағымдағы эпизодтың көшірмесін және келесіні ойнату тізімі ретінде сақтаңыз. Up Next өзі өзгермейді.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Кіріспе, қорытынды және жалғастыру</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Ағымдағы эпизод пен «Келесі» тізімінің көшірмесін ойнату тізімі ретінде сақтау. «Келесі» тізімінің өзі өзгермейді.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Файл көшірмесін сақтаңыз</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Соңғы эпизодтарды сақтаңыз</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Экранды ояту</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Кітапхана</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Ашық бастапқы бағдарламалық құралға арналған лицензиялар мен ескертулер Brink. Қосылған бастапқы файлдар төменде қол жетімді.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Лицензиялар және дереккөзді растау</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Таңдалған сияқты</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Таңдалғандарды ұнату</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Тек ұнаған эпизодтар</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Әр шоуға шектеу</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Тізім атауы</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Бірнеше эпизодты тыңдаңыз және сіздің ең жақсы шоуларыңыз осы жерде пайда болады.</string>
     <string name="brink_ui_listened_320591" formatted="false">Тыңдады</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Еске салғышты тыңдау уақыты</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Тыңдау уақыты осы телефонның тыңдау тарихын қамтиды. Сақталған уақыт статистика басталған сәттен бастап есептеледі. Статистика сақтық көшірмелердің бөлігі емес.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Тыңдау уақыты осы телефонның тыңдау тарихын қамтиды. Үнемделген уақыт статистика басталған сәттен бастап есептеледі. Статистика сақтық көшірмелерге кіреді; біреуін қалпына келтіру осы телефонның статистикасын ауыстырады.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Тыңдау қорытындылары, үнемделген уақыт және жылдық қорытындылар нөлден басталады. Тыңдау тарихы сақталады.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Қосымша подкасттарды жүктеңіз</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Тараулар жүктелуде…</string>
@@ -834,12 +843,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Жүктеп алуларды басқару</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Қолмен тазалау</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Қолмен жүктеулер жоғарыдағы мобильді деректер параметрін пайдаланады</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Қолмен жүктеп алулар Сақтау және деректерді пайдалану бөліміндегі мобильді деректер параметрін пайдаланады</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Қолмен жүктеп алулар «Сақтау және деректер» бөліміндегі мобильді деректер параметрін пайдаланады</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Ойнады деп белгілеңіз</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Марк ойнады</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Ойнатылды деп белгілеу</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Ойнатылмаған деп белгілеңіз</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Максималды минуттар</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Бұқаралық ақпарат құралдары әрекетінің реті</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Медиа әрекеттерінің реті</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Мин минут</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Қосымша әрекеттер</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Көбірек</string>
@@ -849,10 +858,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Ертерек жылжытыңыз</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Бар жүктеп алуларды жылжытыңыз</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Кейінірек жылжытыңыз</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Жылжыту жоғары немесе төмен көрсетіледі. Жаңа шоулар соңына қосылады.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Подкасттарды жоғары не төмен жылжытыңыз. Жаңа подкасттар соңына қосылады.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Шоуды осы жерге жылжыту оны алдыңғы қалтасынан жояды.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Аты</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Туған материал 3 Экспрессивті · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Нативті Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Жаңа эпизод әрекеттері</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Жаңа эпизодтар</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Жаңа қалта</string>
@@ -876,9 +885,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Мұнда әлі ештеңе жоқ</string>
     <string name="brink_ui_notifications_788011" formatted="false">Хабарландырулар</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Хабарландырулар және медиа басқару элементтері</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Қазір ойнап жатыр</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Қазір ойнатылуда</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">тыңдау</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Өшірулі күй сізге ұнаған эпизодтарды жүктеп алуды сақтайды</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Өшірулі болса, ұнаған эпизодтардың жүктеулері сақталады</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Офлайн тыңдау</string>
     <string name="brink_ui_older_03281c" formatted="false">Үлкенірек</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Онлайн нәтижелер қолжетімді емес</string>
@@ -887,25 +896,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Тек зарядтау кезінде</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Осы құрылғыда сақталған эпизодтарды ашыңыз</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Кітапхананы ашу</string>
-    <string name="brink_ui_open_player" formatted="false">Ашық ойыншы</string>
+    <string name="brink_ui_open_player" formatted="false">Ойнатқышты ашу</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Ойнату басталған кезде ойнатқышты ашыңыз</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Ашық бастапқы лицензиялар</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Келесіні ашыңыз</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">«Келесі» тізімін ашу</string>
     <string name="brink_ui_opening_episode_9aac60" formatted="false">Эпизод ашылуда…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Осы сәтте ашылады Brink</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink-те осы сәтте ашылады</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Қосымша. Brink серверлері жоқ: есептік жазбаңыз осы телефонда қалады және сақтық көшірмелер тек Drive ішіндегі жеке қалтаға өтеді.</string>
     <string name="brink_ui_order_6be090" formatted="false">Тапсырыс беру</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML файлына қызмет көрсететін веб-мекенжайды қойыңыз</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Кідірту</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">Қайтадан жекелендіріңіз</string>
-    <string name="brink_ui_play_436e61" formatted="false">Ойнау</string>
+    <string name="brink_ui_play_436e61" formatted="false">Ойнату</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Құлаққап бетбелгі сақталған кезде қысқа дыбысты ойнатыңыз</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Эпизодты ойнату</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Соңғы ойнаңыз</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Соңғы ойнату</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Келесі ойнаңыз</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Хабарландырулар арқылы ойнату</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">«Келесі» түймесін түртіңіз</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Соңында ойнату</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Ең соңғысын ойнату</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Келесі болып ойнату</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Хабарландырулар кезінде ойнатуды жалғастыру</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Түрткенде «Келесі» тізімін ойнату</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Бейнені аудио ретінде ойнату</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Ойнату</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Ойнату өзгертілді. Бұл әрекеттерді қайта ашып көріңіз.</string>
@@ -916,7 +925,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Ойнату жылдамдығы</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Осы таймер аяқталған кезде ойнату автоматты түрде тоқтайды.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Ойнады</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Ойыншы</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Ойнатқыш</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Ойыншының таңбашалары</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Ойнату тізімінің аты</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Ойнату тізімдері</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Құлаққаптардағы, автомобильдердегі және Bluetooth құрылғыларындағы алдыңғы және келесі түймелер</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Алдыңғы және келесі пәрмендер әрбір подкастқа, соның ішінде Bluetooth құрылғыларға қолданылады.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Алдыңғы түйме</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Іздеу дәлдігіне басымдық беріңіз</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Айналдыру дәлдігіне басымдық беру</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Приоритет шоу</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Құпиялық</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Құпиялылық саясаты</string>
@@ -948,7 +957,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Барлық өнер туындыларын жаңартыңыз</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Қазір жаңартыңыз</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Подкасттарды фондық режимде жаңартыңыз</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Шоуды жаңарту</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Подкастты жаңарту</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Шоуларды жаңарту</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Сақталған Brink кітапханалар үшін осы тіркелгіні тексеру үшін жаңартыңыз.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Еске салу уақыты</string>
@@ -964,8 +973,8 @@
     <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Ағымдағы эпизодты және ойнату күйін сақтай отырып, күту эпизодтарының ретін өзгертеді. Тең немесе белгісіз мәндер кезек ретін сақтайды.</string>
     <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Сәлемдесу мен тақырыпты орнатуды қайталаңыз</string>
     <string name="brink_ui_replace_up_next_59007e" formatted="false">Келесіні ауыстыру керек пе?</string>
-    <string name="brink_ui_reset_daee76" formatted="false">Қалпына келтіру</string>
-    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Тыңдау статистикасын қалпына келтіру керек пе?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Ысыру</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Тыңдау статистикасын ысыру керек пе?</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Әдепкіге қайта орнату</string>
     <string name="brink_ui_restart_options_b11f88" formatted="false">Қайта іске қосу опциялары</string>
     <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Алдыңғы таймерді қайта іске қосыңыз</string>
@@ -978,7 +987,7 @@
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Кітапханаңыз қалпына келтірілуде…</string>
     <string name="brink_ui_resume_listening" formatted="false">Тыңдауды жалғастыру</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Тыңдауды жалғастыру таңбашасы</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Артқа айналдыруды жалғастыру</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Жалғастырғанда артқа айналдыру</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Сақтау</string>
     <string name="brink_ui_retry_942087" formatted="false">Қайталап көріңіз</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Эпизод мәліметтерін қайталап көріңіз</string>
@@ -1040,15 +1049,15 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google арқылы кірдіңіз</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Артқа өткізіп жіберу</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Өткізіп жіберу түймелері</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Басқару элементтерін өткізіп жіберу</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Өткізу түймелері</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Деректерді және батареяны үнемдеу үшін бейне подкасттарындағы декодтауды өткізіп жіберіңіз</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Алға өту</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Кіріспеді өткізіп жіберу</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Өткізіп жіберу</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Қорытындыны өткізу</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Тыныштықты өткізіп жіберіңіз</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Кейбір MP3 файлдарда баяу, бірақ дәл іздеу. Жүктелген келесі эпизодқа қолданылады.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Кейбір MP3 файлдарда баяуырақ, бірақ дәл айналдыру. Келесі жүктелетін эпизодқа қолданылады.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Ақылды ойнату тізімдері</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Кезекті өзгерту алдында сақталған суреттер. Қалпына келтіру ағымдағы эпизодты және оның ойнату күйін сақтай отырып, Келесіні ауыстырады.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Кезек өзгермес бұрын сақталған көшірмелер. Қалпына келтіру ағымдағы эпизод пен оның ойнату күйін сақтай отырып, «Келесі» тізімін ауыстырады.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Кейбір файлдардың аяқталғанын растау мүмкін болмады. Олар өзгеріссіз сақталды.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Эпизодтарды сұрыптау</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Дыбыс және діріл</string>
@@ -1059,7 +1068,7 @@
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Ағымдағы позициядан бастаңыз</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Тыңдауды бастаңыз</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Қадамдар Apple Podcasts, Spotify, Pocket Casts және т.б</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Осы эпизодты тоқтатып, жабыңыз. Жоғарыға Келесі қалады.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Осы эпизодты тоқтатып, жабыңыз. «Келесі» тізімі қалады.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Белгіленген уақыттың орнына табиғи үзілісте тоқтаңыз.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Сақтау</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Ағын</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Әзірше солай</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Эпизод жүктелмеді. Сіздің кітапханаңыз өзгеріссіз.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Алғашқы екі әрекет хабарландыру мен құлыптау экранында пайда болады. Android Auto көбірек көрсете алады.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Ойнату эпизоды және келесіге дейін әрқашан сақталады.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Ойнатылып жатқан эпизод пен «Келесі» тізімі әрқашан сақталады.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Баспагер эпизод жазбаларын қоспаған.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Баспагердің транскриптінде оқылатын мәтін жоқ. Эпизод жазбалары әлі де қолжетімді.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Тақырып</string>
@@ -1093,16 +1102,16 @@
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Оның орнына подкасттың өнер туындысын көрсету үшін өшіріңіз</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Барлық эпизодтарды мұрағаттан шығару</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Мұрағаттан шығару</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Өткізілмеген</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Таңдалғанға қарағанда</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Қалтасыз</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Таңдалғандардың ұнатуын алып тастау</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Ойнатылмаған</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Келесі</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Келесі</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Келесі тапсырыс</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Жоғарыға Келесі жанау</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">«Келесі» реті</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">«Келесі» сырғытуы</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Аудио, бейне, карта немесе сілтеме ретінде бес минутқа дейін</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Сілтемені пайдаланыңыз</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Ең аз дегендей максималды пайдаланыңыз.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Ең көп мәнді кемінде ең аз мәнге тең етіп қойыңыз.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Қолданбаның әдепкі параметрлерін пайдаланыңыз</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Қолданбаның әдепкі параметрлерін пайдаланыңыз немесе осы шоу үшін ережелерді таңдаңыз.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Осы подкаст үшін әртүрлі жылдамдық пен әсерлерді пайдаланыңыз</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Не сақталады</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Не ерекшеленді?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Шектеуге жеткенде</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">«Келесі» аяқталғанда, соңғы ойнаған шоу, ойнату тізімі, Жүктеп алынғандар немесе ұнағандар тізіміндегі келесі ойнатылмаған эпизодты ойнатуды жалғастырыңыз.</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">«Келесі» тізімі аяқталғанда, соңғы рет ойнатқан подкаст, ойнату тізімі, «Жүктеулер» немесе «Ұнады» тізіміндегі келесі ойнатылмаған эпизодты ойнатуды жалғастыру</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Аудио ойнатылып жатқанда және Brink ашық кезде</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">тек Wi-Fi</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Кең ойыншы виджеті</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Жазбалармен</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Google Drive бағдарламасымен жұмыс істеу…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Тексеру жалғасып жатқанда, бұл парақты жабуға болады.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ағымдағы ойнату, Келесі, жүктеп алулар және тыңдау тарихы өзгеріссіз қалады.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ағымдағы ойнату, «Келесі» тізімі, жүктеулер және тыңдау тарихы өзгеріссіз қалады.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Сіздің эпизодтарыңыз, жүктеп алуларыңыз, бетбелгілеріңіз және тыңдау тарихы кітапханада қалады.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Сіз жазылған шоулар, эпизодтар және жүктеп алынғандар кітапханада қалады. Алдымен осы қалтаны пайдаланатын смарт ойнату тізімдерін өңдеу керек.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Сіздің кіріс жәшігіңіз</string>
@@ -1136,7 +1145,7 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Сіздің атыңыз</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Сіздің келесі жақсы тыңдауыңыз осы жерден басталады</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Алдыңғы кезек эпизодтарды жойғаннан, тазартқаннан, сұрыптаудан немесе ауыстырғаннан кейін осы жерде пайда болады.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Кезегіңіз анық</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Кезегіңіз бос</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Сақталған эпизодтарыңыз осы жерде пайда болады.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Бұл телефондағы іздеу тарихыңыз жойылады.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Үздік шоуларыңыз</string>

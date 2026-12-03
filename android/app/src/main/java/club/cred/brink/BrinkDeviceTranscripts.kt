@@ -121,7 +121,7 @@ internal sealed interface BrinkDeviceTranscriptPhase {
     data class Transcribing(val progress: Float) : BrinkDeviceTranscriptPhase
     /** Android allows Gemini Nano only while Brink is on screen; the job waits here until it is. */
     data class Paused(val progress: Float) : BrinkDeviceTranscriptPhase
-    data class Failed(val message: String) : BrinkDeviceTranscriptPhase
+    data class Failed(@androidx.annotation.StringRes val message: Int) : BrinkDeviceTranscriptPhase
     data object Done : BrinkDeviceTranscriptPhase
 }
 
@@ -179,7 +179,7 @@ internal object BrinkDeviceTranscriber {
             val phase = try { transcribe(app, episodeId, audio); BrinkDeviceTranscriptPhase.Done }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: GenAiException) { BrinkDeviceTranscriptPhase.Failed(message(failure)) }
-            catch (failure: Exception) { BrinkDeviceTranscriptPhase.Failed("Brink couldn't transcribe this download. Progress is saved; try again.") }
+            catch (failure: Exception) { BrinkDeviceTranscriptPhase.Failed(R.string.brink_ui2_device_transcript_failed) }
             mutableJob.update { if (it?.episodeId == episodeId) it.copy(phase = phase, revision = it.revision + 1) else it }
         }
     }
@@ -192,12 +192,12 @@ internal object BrinkDeviceTranscriber {
 
     private fun message(failure: GenAiException) = when (failure.errorCode) {
         GenAiException.ErrorCode.PER_APP_BATTERY_USE_QUOTA_EXCEEDED ->
-            "Android paused on-device transcription to save battery. Progress is saved; try again later."
-        GenAiException.ErrorCode.NOT_ENOUGH_DISK_SPACE -> "There isn't enough storage for the speech model."
-        GenAiException.ErrorCode.NEEDS_SYSTEM_UPDATE -> "Update Android System Intelligence (AICore) to transcribe on this phone."
+            R.string.brink_ui2_device_transcript_battery
+        GenAiException.ErrorCode.NOT_ENOUGH_DISK_SPACE -> R.string.brink_ui2_device_transcript_no_space
+        GenAiException.ErrorCode.NEEDS_SYSTEM_UPDATE -> R.string.brink_ui2_device_transcript_update_aicore
         GenAiException.ErrorCode.NOT_AVAILABLE, GenAiException.ErrorCode.NOT_SUPPORTED, GenAiException.ErrorCode.AICORE_INCOMPATIBLE ->
-            "On-device transcription isn't available on this phone."
-        else -> "On-device transcription stopped. Progress is saved; try again."
+            R.string.brink_ui2_device_transcript_unavailable
+        else -> R.string.brink_ui2_device_transcript_stopped
     }
 
     private fun update(episodeId: String, phase: BrinkDeviceTranscriptPhase, saved: Boolean = false) = mutableJob.update {

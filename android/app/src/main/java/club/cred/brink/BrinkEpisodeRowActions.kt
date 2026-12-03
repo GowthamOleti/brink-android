@@ -11,7 +11,7 @@ internal data class BrinkEpisodeRowUi(
     val active: Boolean, val playing: Boolean, val editable: Boolean, val connected: Boolean, val loaded: Boolean,
     val primary: PocketCastsEpisodeRowAction, val primaryEnabled: Boolean, val queueSwipe: PocketCastsQueueRowAction?,
     val downloadStatus: Int?, val archived: Boolean, val liked: Boolean, val completed: Boolean, val queued: Boolean,
-    val durationMs: Long, val resumePositionMs: Long,
+    val durationMs: Long, val resumePositionMs: Long, val compact: Boolean,
 ) {
     companion object {
         fun from(episode: Episode, state: BrinkState, hasModel: Boolean): BrinkEpisodeRowUi {
@@ -25,7 +25,8 @@ internal data class BrinkEpisodeRowUi(
             return BrinkEpisodeRowUi(active, playing, editable, state.connected, state.loaded, primary,
                 if (hasModel) BrinkEpisodeRowPolicy.enabled(primary, state) else state.connected && editable,
                 BrinkEpisodeRowPolicy.queue(state, id), state.downloads[id]?.status, id in state.archived, id in state.liked,
-                id in state.completed, id in state.queueSet, duration, if (active) 0 else state.resumes[id]?.positionMs ?: 0L)
+                id in state.completed, id in state.queueSet, duration, if (active) 0 else state.resumes[id]?.positionMs ?: 0L,
+                state.librarySettings.inbox.compact)
         }
     }
 }

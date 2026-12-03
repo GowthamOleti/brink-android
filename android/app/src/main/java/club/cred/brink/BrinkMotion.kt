@@ -3,6 +3,7 @@
 package club.cred.brink
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.TwoWayConverter
@@ -15,22 +16,68 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
+import kotlin.math.abs
+import kotlin.math.sign
+
+/** A Back preview belongs to the visible page that received the gesture. */
+@Stable
+internal class BrinkPageBackPreview {
+    private val travel = Animatable(0f)
+    private var owner by mutableStateOf<String?>(null)
+    private var committed by mutableStateOf(false)
+
+    suspend fun track(route: String, signedProgress: Float) {
+        owner = route
+        committed = false
+        travel.snapTo(signedProgress.coerceIn(-1f, 1f))
+    }
+
+    fun commit(route: String) {
+        if (owner == route) committed = true
+    }
+
+    suspend fun cancel(route: String, spec: FiniteAnimationSpec<Float>) {
+        if (owner == route && !committed) travel.animateTo(0f, spec)
+    }
+
+    fun retire(route: String) {
+        if (owner == route && committed) owner = null
+    }
+
+    fun progress(route: String?): Float = if (route != null && owner == route) travel.value else 0f
+
+    fun exitDirection(route: String?): Int? =
+        if (committed) progress(route).sign.toInt().takeIf { it != 0 } else null
+}
+
+internal fun Modifier.brinkBackPreview(preview: BrinkPageBackPreview, route: String): Modifier = graphicsLayer {
+    val displacement = preview.progress(route)
+    val progress = abs(displacement)
+    val scale = 1f - .1f * progress
+    scaleX = scale
+    scaleY = scale
+    translationX = size.width * .05f * displacement
+    shape = if (progress > 0f) RoundedCornerShape(28.dp * progress) else androidx.compose.ui.graphics.RectangleShape
+    clip = progress > 0f
+}
 
 /** Material spatial spring for page movement; system animation scale is honoured by Compose. */
 @Composable
-internal fun BrinkPageTransition(route: String, modifier: Modifier = Modifier, content: @Composable (String) -> Unit) {
+internal fun BrinkPageTransition(route: String, backPreview: BrinkPageBackPreview, modifier: Modifier = Modifier,
+    content: @Composable (String) -> Unit) {
     val savedPages = rememberSaveableStateHolder()
     val navigation = rememberSaveable(saver = listSaver<BrinkNavDirectionPolicy, String>(
         save = { it.snapshot() }, restore = { BrinkNavDirectionPolicy.restore(it) })) { BrinkNavDirectionPolicy(route) }
@@ -45,42 +92,24 @@ internal fun BrinkPageTransition(route: String, modifier: Modifier = Modifier, c
     // Every destination keeps its filters and scroll, Search/Discover included: leaving Discover for a show and
     // coming back used to rebuild it at the top with skeleton charts.
     val savedContent: @Composable (String) -> Unit = { page -> savedPages.SaveableStateProvider(page) { content(page) } }
-    if (rememberBrinkDeviceProfile().constrained) BrinkAnimatedPage(destination, modifier, null, savedContent)
-    else SharedTransitionLayout(modifier) { BrinkAnimatedPage(destination, Modifier.fillMaxSize(), this, savedContent) }
+    if (rememberBrinkDeviceProfile().constrained) BrinkAnimatedPage(destination, backPreview, modifier, null, savedContent)
+    else SharedTransitionLayout(modifier) { BrinkAnimatedPage(destination, backPreview, Modifier.fillMaxSize(), this, savedContent) }
 }
 
 @Composable
-private fun BrinkAnimatedPage(destination: BrinkNavDestination, modifier: Modifier, sharedScope: SharedTransitionScope?,
+private fun BrinkAnimatedPage(destination: BrinkNavDestination, backPreview: BrinkPageBackPreview, modifier: Modifier, sharedScope: SharedTransitionScope?,
     content: @Composable (String) -> Unit) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val motion = MaterialTheme.motionScheme
-    val spatial = motion.defaultSpatialSpec<IntOffset>()
-    val effects = motion.defaultEffectsSpec<Float>()
-    val tabOffset = with(LocalDensity.current) { 24.dp.roundToPx() }
+    val pageOffset = with(LocalDensity.current) { 32.dp.roundToPx() }
     val transition = updateTransition(destination, label = "Page navigation")
-    val from = transition.currentState.route
-    val to = transition.targetState.route
     transition.AnimatedContent(modifier = modifier, contentKey = { it.route },
         transitionSpec = {
             val direction = targetState.direction.physicalSign(rtl)
-            val showTransition = initialState.route.startsWith("show:") || targetState.route.startsWith("show:")
             val tabSwitch = initialState.route.startsWith("tab:") && targetState.route.startsWith("tab:")
-            val heldSpatial = BrinkHeldSpec(spatial, PAGE_BUILD_HOLD_MS)
-            val heldEffects = BrinkHeldSpec(effects, PAGE_BUILD_HOLD_MS)
-            val enter = when {
-                showTransition -> slideInHorizontally(heldSpatial) { (it * .20f * direction).roundToInt() } + fadeIn(heldEffects)
-                tabSwitch -> slideInHorizontally(BrinkHeldSpec(motion.fastSpatialSpec(), PAGE_BUILD_HOLD_MS)) { tabOffset * direction } +
-                    fadeIn(BrinkHeldSpec(motion.fastEffectsSpec(), PAGE_BUILD_HOLD_MS))
-                else -> slideInHorizontally(heldSpatial) { it * direction }
-            }
-            val exit = when {
-                showTransition -> slideOutHorizontally(heldSpatial) { (-it * .12f * direction).roundToInt() } + fadeOut(heldEffects)
-                tabSwitch -> slideOutHorizontally(BrinkHeldSpec(motion.fastSpatialSpec(), PAGE_BUILD_HOLD_MS)) { -tabOffset * direction / 2 } +
-                    fadeOut(BrinkHeldSpec(motion.fastEffectsSpec(), PAGE_BUILD_HOLD_MS))
-                else -> slideOutHorizontally(heldSpatial) { -it * direction }
-            }
-            (enter togetherWith exit)
-                .using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
+            val enterOffset = if (tabSwitch) 0 else pageOffset * direction
+            val exitOffset = backPreview.exitDirection(initialState.route)?.let { it * pageOffset / 2 } ?: -enterOffset / 2
+            brinkPageSlide(motion, enterOffset, PAGE_BUILD_HOLD_MS, exitOffset)
         }) { page ->
         // Every page always offers the shared scope and every cover always carries its key, so the cover that was tapped
         // has a measured position before its page starts leaving. Attaching it only once the transition began left the
@@ -88,6 +117,16 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, modifier: Modifi
         val artwork = if (sharedScope != null) remember(sharedScope, this) { BrinkSharedShowArtwork(sharedScope, this) } else null
         CompositionLocalProvider(LocalBrinkSharedShowArtwork provides artwork) { content(page.route) }
     }
+}
+
+internal fun brinkPageSlide(motion: MotionScheme, offset: Int, holdMs: Int = 0, exitOffset: Int = -offset / 2): ContentTransform {
+    val spatial = motion.defaultSpatialSpec<IntOffset>().let { if (holdMs > 0) BrinkHeldSpec(it, holdMs) else it }
+    val effects = motion.defaultEffectsSpec<Float>().let { if (holdMs > 0) BrinkHeldSpec(it, holdMs) else it }
+    return ContentTransform(
+        targetContentEnter = fadeIn(effects) + if (offset != 0) slideInHorizontally(spatial) { offset } else EnterTransition.None,
+        initialContentExit = fadeOut(effects) + if (exitOffset != 0) slideOutHorizontally(spatial) { exitOffset } else ExitTransition.None,
+        sizeTransform = SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }),
+    )
 }
 
 /**
@@ -156,11 +195,11 @@ internal fun <T> BrinkSubpageTransition(
 ) {
     val saved = rememberSaveableStateHolder()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    val motion = MaterialTheme.motionScheme
+    val offset = with(LocalDensity.current) { 32.dp.roundToPx() }
     AnimatedContent(targetState = target, modifier = modifier, label = label, transitionSpec = {
         val sign = (if (depth(targetState) >= depth(initialState)) BrinkNavDirection.Forward else BrinkNavDirection.Back).physicalSign(rtl)
-        (slideInHorizontally(spatial) { it * sign } togetherWith slideOutHorizontally(spatial) { -it * sign })
-            .using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
+        brinkPageSlide(motion, offset * sign, PAGE_BUILD_HOLD_MS)
     }) { state ->
         saved.SaveableStateProvider(state?.toString() ?: "root") { content(state) }
     }

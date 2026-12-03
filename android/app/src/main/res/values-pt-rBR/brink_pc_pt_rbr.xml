@@ -9,7 +9,7 @@
     <string name="brink_ui_all_a52ace" formatted="false">Todos</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Todos os podcasts</string>
     <string name="brink_ui_appearance_3907fa" formatted="false">Aparência</string>
-    <string name="brink_ui_archive_66f480" formatted="false">Arquivo</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Arquivar</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">Arquivar episódio?</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Arquivar episódios inativos</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Arquivar episódios reproduzidos</string>
@@ -105,17 +105,17 @@
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Ordenar episódios</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Armazenamento</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Transmissão</string>
-    <string name="brink_ui_support_be9194" formatted="false">Suporte</string>
+    <string name="brink_ui_support_be9194" formatted="false">Apoiar</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
     <string name="brink_ui_title_7e8cd2" formatted="false">Título</string>
     <string name="brink_ui_today_2b065c" formatted="false">Hoje</string>
     <string name="brink_ui_transcript_721164" formatted="false">Transcrição</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Desarquivar</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Não reproduzido</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Arrastar lista de Próximos</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Deslizar em Próximos</string>
     <string name="brink_ui_website_b5a229" formatted="false">Site</string>
     <string name="brink_ui_following_344b42" formatted="false">Seguindo</string>
-    <string name="brink_ui_history_0e7696" formatted="false">História</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Histórico</string>
     <string name="brink_ui_home_3a7869" formatted="false">Início</string>
     <string name="brink_ui_library_dc20b3" formatted="false">Biblioteca</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pausar</string>

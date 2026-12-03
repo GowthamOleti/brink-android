@@ -3,6 +3,13 @@ package club.cred.brink
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -54,6 +61,14 @@ internal object BrinkShapes {
     /** Ranks one to five in a top-shows list. */
     val Ranks: List<RoundedPolygon> get() = listOf(MaterialShapes.Sunny, MaterialShapes.Cookie9Sided,
         MaterialShapes.Clover8Leaf, MaterialShapes.Flower, MaterialShapes.Puffy)
+    /** More buttons on episode cards; [episodeMore] picks one per episode. Only near-square, soft library shapes. */
+    val EpisodeMore: List<RoundedPolygon> get() = listOf(MaterialShapes.Cookie4Sided, MaterialShapes.Cookie6Sided,
+        MaterialShapes.Cookie7Sided, MaterialShapes.Cookie9Sided, MaterialShapes.Cookie12Sided, MaterialShapes.Clover4Leaf,
+        MaterialShapes.Clover8Leaf, MaterialShapes.Sunny, MaterialShapes.Gem, MaterialShapes.Pentagon, MaterialShapes.Puffy,
+        MaterialShapes.PuffyDiamond, MaterialShapes.SoftBurst, MaterialShapes.Flower)
+    /** Stable for an episode (String.hashCode is fixed by the JVM spec), so a card keeps its shape across launches. */
+    fun episodeMoreIndex(episodeId: String, count: Int): Int = (episodeId.hashCode() and Int.MAX_VALUE) % count
+    fun episodeMore(episodeId: String): RoundedPolygon = EpisodeMore.let { it[episodeMoreIndex(episodeId, it.size)] }
 }
 
 /** A library-polygon morph scaled to its square slot. Polygons are normalised, so progress stays within the slot. */
@@ -160,4 +175,45 @@ private fun playPauseOuterCorner(playing: Boolean, pressed: Boolean, height: Dp)
 internal fun BrinkControlLoadingIndicator(color: Color, modifier: Modifier = Modifier, size: Dp = 36.dp) {
     if (rememberBrinkDeviceProfile().constrained) CircularProgressIndicator(modifier.size(size * 0.78f), color = color)
     else LoadingIndicator(modifier.size(size), color = color)
+}
+
+/**
+ * The More button on episode cards: a Material 3 Expressive library shape chosen per episode, so neighbouring cards
+ * differ while each episode keeps its own. Pressing morphs it toward a circle and back with the spatial spring; the
+ * morph runs in the layer (no recomposition per frame). Low-RAM devices draw the static shape.
+ */
+@Composable
+internal fun BrinkEpisodeMoreButton(
+    episodeId: String,
+    contentDescription: String,
+    icon: ImageVector,
+    containerColor: Color,
+    contentColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val polygon = remember(episodeId) { BrinkShapes.episodeMore(episodeId) }
+    val interaction = remember { MutableInteractionSource() }
+    val outline = if (rememberBrinkDeviceProfile().decorativeEffects) {
+        val pressed by interaction.collectIsPressedAsState()
+        val morph = remember(polygon) { Morph(polygon, MaterialShapes.Circle) }
+        val progress = animateFloatAsState(if (pressed) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(),
+            label = "More button morph")
+        Modifier.graphicsLayer {
+            val value = progress.value
+            shape = BrinkMorphShape(morph, value)
+            clip = true
+            val scale = 1f - .08f * value
+            scaleX = scale; scaleY = scale
+        }
+    } else {
+        Modifier.clip(polygon.toShape())
+    }
+    FilledTonalIconButton(onClick = onClick, enabled = enabled, interactionSource = interaction,
+        modifier = modifier.size(48.dp).then(outline),
+        shapes = IconButtonDefaults.shapes(shape = RectangleShape, pressedShape = RectangleShape),
+        colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = containerColor, contentColor = contentColor)) {
+        Icon(icon, contentDescription)
+    }
 }

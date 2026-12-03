@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Trình khởi chạy có thể mất một lúc để hiện biểu tượng mới</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Không thể mở trình chọn tệp. Vui lòng thử xuất lại.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Hãy bỏ ẩn một chương trình trước khi ẩn chương trình khác.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Đã đánh dấu là đã nghe</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Danh sách phát đã thay đổi. Hãy thử lại.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Không thể tải tập mới nhất.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Không thể hoàn tất yêu cầu phát này. Hãy thử Tìm kiếm hoặc chọn một tập.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Phát lại không thể kết nối. Hãy mở lại Brink để thử lại.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Không thể lưu thay đổi của bạn. Vui lòng thử lại.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Không thể lưu tiến trình nghe. Vui lòng thử lại.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Không thể đọc tiến trình nghe đã lưu. Tiến trình được giữ lại để khôi phục.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Không có tập nào có thể lưu trữ.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Thao tác lưu trữ Hộp thư không thể hoàn tất.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Đã lưu thay đổi của Hộp thư. Danh sách sẽ sớm được làm mới.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Thao tác lưu trữ này không thể hoàn tất. Các thay đổi đã xong vẫn được giữ lại.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Việc quản lý tải xuống không thể hoàn tất. Các thay đổi đã xong vẫn được giữ lại.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Việc chuyển tệp tải xuống không thể hoàn tất. Các tệp đã chuyển vẫn được giữ lại.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Không có ứng dụng nào có thể chia sẻ nội dung này.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Đang tạo đoạn clip của bạn…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Đang tạo video clip của bạn…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Đã đặt lại thống kê nghe</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Không thể phát lại tập này từ đầu. Vui lòng thử lại.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Không thể bắt đầu phát tại vị trí đó. Hãy chạm Phát lại.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Tiếp theo đã thay đổi. Hãy chạm Phát lại.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Không thể bắt đầu phát khi giữ nguyên Tiếp theo. Vui lòng thử lại.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Chọn một tập để bắt đầu nghe.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Không thể lưu thay đổi thư viện đó.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Ảnh bìa sẽ được làm mới khi xuất hiện</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Không thể làm mới ảnh bìa. Hãy thử lại.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Phát lại đã thay đổi. Hãy thử lại.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Đã xóa Tiếp theo. Hãy khôi phục từ lịch sử hàng đợi.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Không thể kết thúc phát. Hãy thử lại.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Không thể bỏ qua chương quảng cáo này một cách an toàn.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Phát lại đã thay đổi. Hãy mở lại thao tác của tập.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Thao tác của tập không thể hoàn tất. Hãy thử lại.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Hàng đợi đã thay đổi nhưng không thể lưu lịch sử hoàn tác.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Không thể sắp xếp Tiếp theo. Hãy thử lại.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Lịch sử hàng đợi này thuộc về một thư viện cũ hơn.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Không thể khôi phục lịch sử hàng đợi. Vui lòng thử lại.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Đã xóa khỏi Tiếp theo</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Phát lại đã thay đổi trước khi chỉnh sửa hàng đợi. Vui lòng thử lại.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Không thể đặt dấu trang cho đoạn này.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Không thể xóa thư mục dấu trang. Hãy thử lại.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Đã xóa lịch sử nghe</string>
+    <string name="brink_msg_download_added_cb2f53">Đã thêm tệp tải xuống</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Tệp tải xuống này đang được dùng hoặc nằm trong Tiếp theo. Hãy xóa khỏi Tiếp theo hoặc kết thúc phát trước.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Hãy giữ ít nhất một chương được chọn.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Không thể lưu lựa chọn chương.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Hãy chọn tên và chương trình hợp lệ cho bộ sưu tập này.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Hãy chỉnh sửa các danh sách phát thông minh đang dùng thư mục này trước khi xóa.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Không thể tải các tập đã chọn.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Hãy chọn các tập có trong thư viện này.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Thao tác hàng loạt không thể hoàn tất. Các thay đổi đã xong của bạn vẫn được giữ lại.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Tiếp theo đang trống.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Không thể lưu thứ tự danh sách phát. Hãy thử lại.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Đã xuất bản sao lưu thư viện. Các tệp âm thanh đã nhập vẫn ở trên thiết bị này.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Thư viện của bạn đã được khôi phục từ bản sao lưu Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">Đã đổi tên tệp</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Đã cập nhật ảnh bìa</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Đã nhập âm thanh</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Không có gì để thay đổi</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Không có tập nào trong số này được lưu trữ</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Không có tập nào trong số này nằm trong Tiếp theo</string>
+    <string name="brink_msg_these_were_already_played_de8420">Các tập này đã được nghe rồi</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Không có tập nào trong số này được đánh dấu đã nghe</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Các tập này đã được thích rồi</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Không có tập nào trong số này được thích</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Các tập này đã được tải xuống rồi</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Không có tập nào trong số này có tệp tải xuống để xóa</string>
+    <string name="brink_msg_episode_archived_e0ad04">Đã lưu trữ tập</string>
+    <string name="brink_msg_episode_unarchived_62130a">Đã bỏ lưu trữ tập</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Không có tập nào để lưu trữ</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Không có tập nào được lưu trữ trong chương trình này</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">các tệp tải xuống được bảo vệ hoặc không khả dụng đã được giữ lại</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Tất cả tệp tải xuống đã có sẵn</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Tệp tải xuống mới sẽ được lưu vào thẻ SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Tệp tải xuống mới sẽ được lưu vào bộ nhớ điện thoại</string>
+    <string name="brink_msg_playing_on_a1b4b9">Đang phát trên %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Không thể phát trên %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Loa không phản hồi</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Không thể tạo danh sách podcast.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Không thể tạo thẻ.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Không thể tạo mã QR.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Không thể tạo đoạn clip.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Không thể tạo video clip.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Không thể tạo bản tổng kết của bạn.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Không thể tạo dữ liệu chẩn đoán.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Đã xóa bộ nhớ đệm phát trực tuyến</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Một số âm thanh trong bộ nhớ đệm đang được dùng và đã được giữ lại</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Đã thêm tệp tải xuống, dùng dữ liệu di động nếu cần</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Không thể bắt đầu tải xuống này ngay bây giờ. Hãy kiểm tra Wi-Fi và cài đặt Trình tiết kiệm dữ liệu của Android.</string>
+    <string name="brink_msg_playing_next_b23445">Phát tiếp theo</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Đã chuyển xuống cuối Tiếp theo</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Đã thêm vào Tiếp theo</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Tiếp theo đã theo thứ tự này</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Đã sắp xếp hàng đợi. Sẽ thử lưu lại.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Đã sắp xếp hàng đợi. Không thể lưu lịch sử hoàn tác.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Đã sắp xếp hàng đợi · Hoàn tác trong lịch sử hàng đợi</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Hàng đợi đã thay đổi. Hãy mở lại lịch sử hàng đợi và thử lại.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Đã khôi phục Tiếp theo</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Không có tập nào để thêm</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Không thể lưu lịch sử hoàn tác</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Đã đặt dấu trang cho đoạn này</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Khoảnh khắc này đã có dấu trang</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Tất cả các tập đã được nghe</string>
+    <string name="brink_msg_download_removed_9f4bbd">Đã xóa tệp tải xuống</string>
+    <string name="brink_msg_download_cancelled_ba5475">Đã hủy tải xuống</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Đã xảy ra lỗi. Vui lòng thử lại.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Không có tập mới</string>
+    <string name="brink_msg_following_772802">Đang theo dõi %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Đã có trong %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">danh sách phát</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Đã bật xáo trộn. Một tập ngẫu nhiên từ Tiếp theo sẽ phát kế tiếp.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Đã tắt xáo trộn</string>
+    <string name="brink_msg_added_to_b5883c">Đã thêm vào %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Đã khôi phục thư viện Google</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Đã nhập thư viện iPhone: %1$s, %2$s và %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Đã khôi phục thư viện trước đó</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Đã khôi phục bản sao lưu. Bạn có thể khôi phục thư viện trước đó từ Sao lưu thư viện.</string>
+    <string name="brink_msg_file_deleted_80bb63">Đã xóa tệp</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Hãy theo dõi chương trình để xây dựng nguồn cấp của bạn</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Các chương trình của bạn đã được cập nhật</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Thử lại các chương trình không khả dụng</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Không thể xuất các lượt đăng ký. Hãy thử lưu lại tệp.</string>
+    <string name="brink_msg_unfollowed_ca1081">Đã bỏ theo dõi %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">một phiên bản Brink cũ hơn</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Khôi phục thư viện trước đó?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Thay thế thư viện này?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Thao tác này sẽ đưa lại thư viện từ trước lần khôi phục gần nhất. Thư viện hiện tại sẽ được giữ làm bản sao khôi phục.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Bản sao lưu từ %1$s chứa %2$s, %3$s và %4$s, cùng tiến trình nghe của bạn. Danh sách tập sẽ tải lại từ nguồn cấp của từng chương trình. Bản sao lưu sẽ thay thế thư viện, hồ sơ và tùy chọn của bạn. Thư viện hiện tại sẽ được giữ làm bản sao khôi phục. Các tệp âm thanh vẫn ở trên điện thoại này.</string>
+    <string name="brink_msg_recover_4addbf">Khôi phục</string>
+    <string name="brink_msg_replace_library_d569e7">Thay thế thư viện</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">Đã lưu trữ %1$d tập</item>
+        <item quantity="other">Đã lưu trữ %1$d tập</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">Đã bỏ lưu trữ %1$d tập</item>
+        <item quantity="other">Đã bỏ lưu trữ %1$d tập</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d tập sẽ phát tiếp theo</item>
+        <item quantity="other">%1$d tập sẽ phát tiếp theo</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">Đã thêm %1$d tập vào Tiếp theo</item>
+        <item quantity="other">Đã thêm %1$d tập vào Tiếp theo</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">Đã xóa %1$d tập khỏi Tiếp theo</item>
+        <item quantity="other">Đã xóa %1$d tập khỏi Tiếp theo</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">Đã đánh dấu %1$d tập là đã nghe</item>
+        <item quantity="other">Đã đánh dấu %1$d tập là đã nghe</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">Đã đánh dấu %1$d tập là chưa nghe</item>
+        <item quantity="other">Đã đánh dấu %1$d tập là chưa nghe</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">Đã thích %1$d tập</item>
+        <item quantity="other">Đã thích %1$d tập</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">Đã bỏ thích %1$d tập</item>
+        <item quantity="other">Đã bỏ thích %1$d tập</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">Đã thêm %1$d tệp tải xuống</item>
+        <item quantity="other">Đã thêm %1$d tệp tải xuống</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">Đã xóa %1$d tệp tải xuống</item>
+        <item quantity="other">Đã xóa %1$d tệp tải xuống</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">Đã giữ lại %1$d để phát</item>
+        <item quantity="other">Đã giữ lại %1$d để phát</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">Đã cập nhật %1$d tệp tải xuống</item>
+        <item quantity="other">Đã cập nhật %1$d tệp tải xuống</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Đã chuyển %1$d tệp tải xuống</item>
+        <item quantity="other">Đã chuyển %1$d tệp tải xuống</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d vẫn ở vị trí ban đầu</item>
+        <item quantity="other">%1$d vẫn ở vị trí ban đầu</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Đã thêm %1$d vào Tiếp theo</item>
+        <item quantity="other">Đã thêm %1$d vào Tiếp theo</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">Đã bỏ qua %1$d tập không khả dụng</item>
+        <item quantity="other">Đã bỏ qua %1$d tập không khả dụng</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d tập mới</item>
+        <item quantity="other">%1$d tập mới</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d bị bỏ qua hoặc không khả dụng</item>
+        <item quantity="other">%1$d bị bỏ qua hoặc không khả dụng</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Đã thêm %1$d tập vào %2$s</item>
+        <item quantity="other">Đã thêm %1$d tập vào %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Đã lưu %1$d tập vào “%2$s”</item>
+        <item quantity="other">Đã lưu %1$d tập vào “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d chương trình</item>
+        <item quantity="other">%1$d chương trình</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d danh sách phát</item>
+        <item quantity="other">%1$d danh sách phát</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d dấu trang</item>
+        <item quantity="other">%1$d dấu trang</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Đã theo dõi %1$d podcast</item>
+        <item quantity="other">Đã theo dõi %1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d đã được theo dõi</item>
+        <item quantity="other">%1$d đã được theo dõi</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d không khả dụng</item>
+        <item quantity="other">%1$d không khả dụng</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">Đã xóa %1$d tệp</item>
+        <item quantity="other">Đã xóa %1$d tệp</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">Đã cập nhật %1$d trong %2$d chương trình</item>
+        <item quantity="other">Đã cập nhật %1$d trong %2$d chương trình</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d đang làm mới</item>
+        <item quantity="other">%1$d đang làm mới</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d không có nguồn cấp của nhà xuất bản</item>
+        <item quantity="other">%1$d không có nguồn cấp của nhà xuất bản</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Đã xuất %1$d lượt đăng ký podcast.</item>
+        <item quantity="other">Đã xuất %1$d lượt đăng ký podcast.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcast đã theo dõi</item>
+        <item quantity="other">%1$d podcast đã theo dõi</item>
+    </plurals>
+</resources>

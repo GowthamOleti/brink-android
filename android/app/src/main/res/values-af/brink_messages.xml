@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Jou lanseerder kan \'n oomblik neem om die nuwe ikoon te wys</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Die lêerkieser kon nie oopmaak nie. Probeer asseblief weer uitvoer.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Wys \'n potgooi weer voordat jy \'n ander een versteek.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Gemerk as gespeel</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Die snitlys het verander. Probeer weer.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Die nuutste episode kon nie gelaai word nie.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Hierdie afspeelversoek kon nie voltooi word nie. Probeer Soek of kies \'n episode.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Afspeel kon nie koppel nie. Maak Brink weer oop om weer te probeer.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Jou verandering kon nie gestoor word nie. Probeer asseblief weer.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Luistervordering kon nie gestoor word nie. Probeer asseblief weer.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Jou gestoorde luistervordering kon nie gelees word nie. Dit is vir herstel bewaar.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Geen episodes kon geargiveer word nie.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Die Inkassie-argiefaksie kon nie klaarmaak nie.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Inkassie-veranderinge is gestoor. Die lys sal binnekort herlaai.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Hierdie argiefaksie kon nie klaarmaak nie. Voltooide veranderinge is behou.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Aflaaibestuur kon nie klaarmaak nie. Voltooide veranderinge is behou.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Die skuif van aflaaie kon nie klaarmaak nie. Aflaaie wat reeds geskuif is, is behou.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Geen toepassing kan dit deel nie.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Jou snit word gemaak…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Jou videosnit word gemaak…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Luisterstatistiek teruggestel</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Hierdie episode kon nie herbegin nie. Probeer asseblief weer.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Afspeel kon nie by daardie posisie begin nie. Tik weer op Speel.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Volgende het verander. Tik weer op Speel.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Afspeel kon nie begin terwyl Volgende behou word nie. Probeer asseblief weer.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Kies \'n episode om te begin luister.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Daardie biblioteekverandering kon nie gestoor word nie.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Kunswerk sal verfris soos dit verskyn</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Kunswerk kon nie verfris word nie. Probeer weer.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Afspeel het verander. Probeer weer.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Volgende is uitgevee. Herstel dit uit die touwgeskiedenis.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Afspeel kon nie eindig nie. Probeer weer.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Hierdie advertensiehoofstuk kon nie veilig oorgeslaan word nie.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Afspeel het verander. Maak die episode-aksies weer oop.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Episode-aksies kon nie klaarmaak nie. Probeer weer.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Die tou het verander, maar die ontdoen-geskiedenis kon nie gestoor word nie.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Volgende kon nie gesorteer word nie. Probeer weer.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Hierdie touwgeskiedenis behoort aan \'n ouer biblioteek.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Touwgeskiedenis kon nie herstel word nie. Probeer asseblief weer.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Uit Volgende verwyder</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Afspeel het verander voor die touwwysiging. Probeer asseblief weer.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Die gedeelte kon nie as boekmerk gestoor word nie.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Die boekmerkgids kon nie uitgevee word nie. Probeer weer.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Luistergeskiedenis uitgevee</string>
+    <string name="brink_msg_download_added_cb2f53">Aflaai bygevoeg</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Hierdie aflaai is in gebruik of in Volgende. Verwyder dit uit Volgende of beëindig eers afspeel.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Hou ten minste een hoofstuk gekies.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Hoofstukkeuse kon nie gestoor word nie.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Kies \'n geldige naam en potgooie vir hierdie versameling.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Wysig die slim snitlyste wat hierdie gids gebruik voordat jy dit uitvee.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Die gekose episodes kon nie gelaai word nie.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Kies episodes wat in hierdie biblioteek beskikbaar is.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Die grootmaataksie kon nie klaarmaak nie. Jou voltooide veranderinge is behou.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Volgende is leeg.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Snitlysvolgorde kon nie gestoor word nie. Probeer weer.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Biblioteekrugsteun uitgevoer. Ingevoerde oudiolêers bly op hierdie toestel.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Jou biblioteek is herstel uit jou Android-rugsteun.</string>
+    <string name="brink_msg_file_renamed_1610cf">Lêer hernoem</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Kunswerk opgedateer</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Oudio ingevoer</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Niks om te verander nie</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Niks hiervan is geargiveer nie</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Niks hiervan was in Volgende nie</string>
+    <string name="brink_msg_these_were_already_played_de8420">Hierdie is reeds gespeel</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Niks hiervan is as gespeel gemerk nie</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Hierdie is reeds gelaaik</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Niks hiervan is gelaaik nie</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Hierdie is reeds afgelaai</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Niks hiervan het \'n aflaai gehad om te verwyder nie</string>
+    <string name="brink_msg_episode_archived_e0ad04">Episode geargiveer</string>
+    <string name="brink_msg_episode_unarchived_62130a">Episode uit argief gehaal</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Geen episodes om te argiveer nie</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Geen geargiveerde episodes in hierdie potgooi nie</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">beskermde of onbeskikbare aflaaie behou</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Alle aflaaie is reeds daar</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Nuwe aflaaie sal op die SD-kaart gestoor word</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Nuwe aflaaie sal in foonberging gestoor word</string>
+    <string name="brink_msg_playing_on_a1b4b9">Speel op %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Kon nie op %1$s speel nie</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Die luidspreker het nie reageer nie</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Die potgooilys kon nie geskep word nie.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Die kaart kon nie geskep word nie.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Die QR-kode kon nie geskep word nie.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Die snit kon nie geskep word nie.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Die videosnit kon nie geskep word nie.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Jou oorsig kon nie geskep word nie.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostiek kon nie geskep word nie.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Stroomkas uitgevee</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Sommige gekaste oudio is in gebruik en is behou</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Aflaai bygevoeg, indien nodig met mobiele data</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Kon nie nou hierdie aflaai begin nie. Kontroleer Wi-Fi en Android se Databespaarder-instellings.</string>
+    <string name="brink_msg_playing_next_b23445">Speel volgende</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Skuif na die einde van Volgende</string>
+    <string name="brink_msg_added_to_up_next_a2f639">By Volgende gevoeg</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Volgende is reeds in hierdie volgorde</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Tou gesorteer. Stoor sal weer probeer.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Tou gesorteer. Ontdoen-geskiedenis kon nie gestoor word nie.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Tou gesorteer · Ontdoen in Touwgeskiedenis</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Die tou het verander. Maak touwgeskiedenis weer oop en probeer weer.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Volgende herstel</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Geen episodes om by te voeg nie</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Ontdoen-geskiedenis kon nie gestoor word nie</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Gedeelte as boekmerk gestoor</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Hierdie oomblik het reeds \'n boekmerk</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Elke episode is reeds gespeel</string>
+    <string name="brink_msg_download_removed_9f4bbd">Aflaai verwyder</string>
+    <string name="brink_msg_download_cancelled_ba5475">Aflaai gekanselleer</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Iets het skeefgeloop. Probeer asseblief weer.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Geen nuwe episodes nie</string>
+    <string name="brink_msg_following_772802">Volg nou %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Reeds in %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">die snitlys</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Skommel aan. \'n Lukrake episode uit Volgende speel volgende.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Skommel af</string>
+    <string name="brink_msg_added_to_b5883c">By %1$s gevoeg</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google-biblioteek herstel</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone-biblioteek ingevoer: %1$s, %2$s en %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Vorige biblioteek herwin</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Rugsteun herstel. Jou vorige biblioteek kan uit Biblioteekrugsteun herwin word.</string>
+    <string name="brink_msg_file_deleted_80bb63">Lêer uitgevee</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Volg potgooie om jou stroom te bou</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Jou potgooie is op datum</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Probeer onbeskikbare potgooie weer</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Intekeninge kon nie uitgevoer word nie. Probeer die lêer weer stoor.</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s nie meer gevolg nie</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">\'n vroeëre Brink-weergawe</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Vorige biblioteek herwin?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Hierdie biblioteek vervang?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Dit bring die biblioteek terug van voor jou laaste herstel. Jou huidige biblioteek word as \'n herwinningskopie behou.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Die rugsteun van %1$s bevat %2$s, %3$s en %4$s, met jou luistervordering. Episodelyste laai weer uit elke potgooi se voer. Dit sal jou biblioteek, profiel en voorkeure vervang. Jou huidige biblioteek word as \'n herwinningskopie behou. Oudiolêers bly op hierdie foon.</string>
+    <string name="brink_msg_recover_4addbf">Herwin</string>
+    <string name="brink_msg_replace_library_d569e7">Vervang biblioteek</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d episode geargiveer</item>
+        <item quantity="other">%1$d episodes geargiveer</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d episode uit argief gehaal</item>
+        <item quantity="other">%1$d episodes uit argief gehaal</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d episode speel volgende</item>
+        <item quantity="other">%1$d episodes speel volgende</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d episode by Volgende gevoeg</item>
+        <item quantity="other">%1$d episodes by Volgende gevoeg</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d episode uit Volgende verwyder</item>
+        <item quantity="other">%1$d episodes uit Volgende verwyder</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d episode as gespeel gemerk</item>
+        <item quantity="other">%1$d episodes as gespeel gemerk</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d episode as ongespeel gemerk</item>
+        <item quantity="other">%1$d episodes as ongespeel gemerk</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d episode gelaaik</item>
+        <item quantity="other">%1$d episodes gelaaik</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d episode nie meer gelaaik</item>
+        <item quantity="other">%1$d episodes nie meer gelaaik</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d aflaai bygevoeg</item>
+        <item quantity="other">%1$d aflaaie bygevoeg</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d aflaai verwyder</item>
+        <item quantity="other">%1$d aflaaie verwyder</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d behou vir afspeel</item>
+        <item quantity="other">%1$d behou vir afspeel</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d aflaai opgedateer</item>
+        <item quantity="other">%1$d aflaaie opgedateer</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d aflaai geskuif</item>
+        <item quantity="other">%1$d aflaaie geskuif</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d het in sy oorspronklike ligging gebly</item>
+        <item quantity="other">%1$d het in hul oorspronklike ligging gebly</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d by Volgende gevoeg</item>
+        <item quantity="other">%1$d by Volgende gevoeg</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d onbeskikbare episode oorgeslaan</item>
+        <item quantity="other">%1$d onbeskikbare episodes oorgeslaan</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d nuwe episode</item>
+        <item quantity="other">%1$d nuwe episodes</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d oorgeslaan of onbeskikbaar</item>
+        <item quantity="other">%1$d oorgeslaan of onbeskikbaar</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d episode by %2$s gevoeg</item>
+        <item quantity="other">%1$d episodes by %2$s gevoeg</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d episode in “%2$s” gestoor</item>
+        <item quantity="other">%1$d episodes in “%2$s” gestoor</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d potgooi</item>
+        <item quantity="other">%1$d potgooie</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d snitlys</item>
+        <item quantity="other">%1$d snitlyste</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d boekmerk</item>
+        <item quantity="other">%1$d boekmerke</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d potgooi gevolg</item>
+        <item quantity="other">%1$d potgooie gevolg</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d reeds gevolg</item>
+        <item quantity="other">%1$d reeds gevolg</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d onbeskikbaar</item>
+        <item quantity="other">%1$d onbeskikbaar</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d lêer uitgevee</item>
+        <item quantity="other">%1$d lêers uitgevee</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d van %2$d potgooi opgedateer</item>
+        <item quantity="other">%1$d van %2$d potgooie opgedateer</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d verfris reeds</item>
+        <item quantity="other">%1$d verfris reeds</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d het geen uitgewersvoer nie</item>
+        <item quantity="other">%1$d het geen uitgewersvoer nie</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d potgooi-intekening uitgevoer.</item>
+        <item quantity="other">%1$d potgooi-intekeninge uitgevoer.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d gevolgde potgooi</item>
+        <item quantity="other">%1$d gevolgde potgooie</item>
+    </plurals>
+</resources>

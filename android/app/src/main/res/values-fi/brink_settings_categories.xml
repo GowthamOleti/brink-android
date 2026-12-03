@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Nopeus, ääni ja ohitus</string>
+    <string name="brink_settings_category_general_summary">Oletuskuunteluopeus, äänitehosteet ja ohituspainikkeet</string>
+    <string name="brink_settings_category_playback">Toisto ja Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Automaattinen toisto, jatkaminen, ajastimet ja soittimen näkymä</string>
+    <string name="brink_settings_category_up_next_summary">Napautustoiminto, sekoitus ja jonon pyyhkäisytoiminnot</string>
+    <string name="brink_settings_category_home_sections_summary">Näytä tai piilota Jatka kuuntelua -hylly</string>
+    <string name="brink_settings_category_notifications_summary">Mediasäätimet, lukitusnäyttö ja uudet jaksot</string>
+    <string name="brink_settings_category_appearance">Ulkoasu ja tuntuma</string>
+    <string name="brink_settings_category_appearance_summary">Teema, kansikuvat, widgetit ja pikakuvakkeet</string>
+    <string name="brink_settings_category_inbox">Jaksoluettelot</string>
+    <string name="brink_settings_category_inbox_summary">Jaksopainikkeet, julkaisuikkunat, ryhmittely ja suodattimet</string>
+    <string name="brink_settings_category_storage">Tallennustila ja tiedot</string>
+    <string name="brink_settings_category_storage_summary">Käyttö, siivous, sijainti ja mobiilidata</string>
+    <string name="brink_settings_category_auto_archive">Automaattinen arkistointi</string>
+    <string name="brink_settings_category_auto_archive_summary">Arkistoi kuullut ja passiiviset jaksot</string>
+    <string name="brink_settings_category_auto_download_summary">Seuraavaksi, uudet jaksot, soittolistat ja rajat</string>
+    <string name="brink_settings_category_auto_add">Automaattinen lisäys Seuraavaksi-jonoon</string>
+    <string name="brink_settings_category_auto_add_summary">Lisää valittujen podcastien uudet julkaisut</string>
+    <string name="brink_settings_category_headphones_summary">Edellinen- ja seuraava-painikkeet, kirjanmerkin ääni</string>
+    <string name="brink_settings_category_import_export">Tuonti ja vienti</string>
+    <string name="brink_settings_category_import_export_summary">OPML, muut sovellukset ja varmuuskopiot</string>
+    <string name="brink_settings_category_privacy_summary">Mitä Brink säilyttää ja missä</string>
+    <string name="brink_settings_category_advanced_summary">Haun tarkkuus ja välimuisti</string>
+    <string name="brink_settings_category_help">Ohje ja palaute</string>
+    <string name="brink_settings_category_help_summary">Toisto-ongelmat ja diagnostiikka</string>
+    <string name="brink_settings_category_about_summary">Arvioi Brink, lisenssit ja versio</string>
+    <string name="brink_settings_group_general">Yleiset</string>
+    <string name="brink_settings_group_queue">Jonosi</string>
+    <string name="brink_settings_group_storage">Lataukset ja tallennustila</string>
+    <string name="brink_settings_group_privacy">Yksityisyys ja lisäasetukset</string>
+    <string name="brink_settings_group_help">Ohje ja tuki</string>
+</resources>

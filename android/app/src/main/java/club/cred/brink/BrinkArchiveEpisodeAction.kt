@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.ui.res.stringResource
@@ -6,14 +8,6 @@ import android.content.Intent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Unarchive
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -25,6 +19,7 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
     val writable = state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && episode.showId != "local-files"
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val shareUrl = episode.link.ifBlank { episode.audio }
     if (episode.showId == "local-files") {
         BrinkLocalFileActions(episode, state, model, shortcuts, detailControls)
@@ -33,17 +28,17 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
     // The playing episode can't be archived: confirming used to end in "0 episodes updated; 1 skipped".
     // Archive works as in the Inbox and episode rows: at once, with Undo.
     val actions = listOf(
-        BrinkIconAction(if (archived) Icons.Default.Unarchive else Icons.Default.Archive,
+        BrinkIconAction(if (archived) BrinkSymbols.Unarchive else BrinkSymbols.Archive,
             if (archived) "Unarchive episode" else "Archive episode", writable && (archived || state.current?.id != episode.id)) {
             feedback(BrinkHaptic.Confirm)
             if (archived) model.setArchived(listOf(episode.id), false) else model.archiveFromInbox(listOf(episode.id))
         },
-        BrinkIconAction(Icons.Default.Share, "Share episode", shareUrl.startsWith("https://")) {
+        BrinkIconAction(BrinkSymbols.Share, "Share episode", shareUrl.startsWith("https://")) {
             feedback(BrinkHaptic.Press)
             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, "${episode.title} — ${episode.showTitle}\n$shareUrl")
-            }, "Share episode"))
+            }, resources.getString(R.string.brink_ui_share_episode_5a0321)))
         },
     )
     BrinkEpisodeActionToolbar(detailControls ?: actions, if (detailControls == null) shortcuts else actions + shortcuts)
@@ -62,25 +57,25 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
         if (uri != null) model.setFileArtwork(episode.id, uri)
     }
     val actions = listOf(
-        BrinkIconAction(Icons.Default.Edit, "Rename file", writable) { feedback(BrinkHaptic.Press); title = episode.title; renaming = true },
-        BrinkIconAction(Icons.Default.Image, "Change artwork", writable) { feedback(BrinkHaptic.Press); image.launch("image/*") },
-        BrinkIconAction(Icons.Default.Delete, "Delete file", writable && state.current?.id != episode.id) { feedback(BrinkHaptic.Press); deleting = true },
+        BrinkIconAction(BrinkSymbols.Edit, "Rename file", writable) { feedback(BrinkHaptic.Press); title = episode.title; renaming = true },
+        BrinkIconAction(BrinkSymbols.Image, "Change artwork", writable) { feedback(BrinkHaptic.Press); image.launch("image/*") },
+        BrinkIconAction(BrinkSymbols.Delete, "Delete file", writable && state.current?.id != episode.id) { feedback(BrinkHaptic.Press); deleting = true },
     )
     BrinkEpisodeActionToolbar(detailControls ?: actions, if (detailControls == null) shortcuts else actions + shortcuts)
     if (renaming) BrinkAlertDialog(onDismissRequest = { renaming = false }, title = { Text(stringResource(R.string.brink_ui_rename_file_e3526a)) },
         text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_title_7e8cd2)) }) },
-        confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
-        dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
+        dismissButton = { TextButton(onClick = { renaming = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (deleting) BrinkAlertDialog(onDismissRequest = { deleting = false }, title = { Text(stringResource(R.string.brink_ui_delete_this_file_ee4e10)) },
         text = { Text(stringResource(R.string.brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un, episode.title)) },
-        confirmButton = { TextButton(enabled = writable, onClick = { deleting = false; feedback(BrinkHaptic.Confirm); model.deleteFiles(listOf(episode.id)) }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } },
-        dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(enabled = writable, onClick = { deleting = false; feedback(BrinkHaptic.Confirm); model.deleteFiles(listOf(episode.id)) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } },
+        dismissButton = { TextButton(onClick = { deleting = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable
 private fun BrinkEpisodeActionToolbar(pinned: List<BrinkIconAction>, shortcuts: List<BrinkIconAction>) {
     var menu by remember { mutableStateOf(false) }
-    val actions = if (shortcuts.isEmpty()) pinned else pinned + BrinkIconAction(Icons.Default.MoreHoriz, "More episode actions") { menu = true }
+    val actions = if (shortcuts.isEmpty()) pinned else pinned + BrinkIconAction(BrinkSymbols.MoreHoriz, "More episode actions") { menu = true }
     BrinkIconActionGroup(actions, Modifier.padding(end = 12.dp)) {
         if (shortcuts.isNotEmpty()) DropdownMenu(menu, onDismissRequest = { menu = false }) {
             shortcuts.forEach { action ->

@@ -1,17 +1,16 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import android.icu.text.BreakIterator
+import android.os.Build
+import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -22,19 +21,10 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Podcasts
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,10 +32,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.blur.BlurRadiusSpec
+import androidx.compose.ui.graphics.blur.BlurStop
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -54,17 +49,26 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
@@ -101,8 +105,11 @@ internal fun OnboardingScreen(
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     val replay = onDismiss != null
     val flow = BrinkOnboardingPolicy
-    var page by rememberSaveable { mutableStateOf(flow.firstPage(replay)) }
-    var name by rememberSaveable { mutableStateOf(profile.displayName) }
+    val firstRunGoogleAccount = account.account.takeUnless { replay }
+    var page by rememberSaveable { mutableStateOf(flow.firstPage(replay, firstRunGoogleAccount != null)) }
+    var name by rememberSaveable {
+        mutableStateOf(profile.displayName.ifBlank { firstRunGoogleAccount?.firstName.orEmpty().take(60) })
+    }
     var topics by rememberSaveable {
         mutableStateOf(ArrayList(flow.topics.map(BrinkOnboardingTopic::name).filter { replay && it in profile.topics }))
     }
@@ -111,13 +118,25 @@ internal fun OnboardingScreen(
     var showingScreenshots by rememberSaveable { mutableStateOf(false) }
     var finishing by remember { mutableStateOf(false) }
     var followFailure by rememberSaveable { mutableStateOf(false) }
+    var skippedFollows by rememberSaveable { mutableStateOf(false) }
     val stage by model.onboardingImport.collectAsStateWithLifecycle()
-    val displayPage = if (importFromSuggestions) BrinkOnboardingPage.Import else page
-    val busy = stage is BrinkOnboardingImport.Reading || stage is BrinkOnboardingImport.ReadingScreenshots ||
+    val savingPicks = when (val save = stage) {
+        is BrinkOnboardingImport.Applying -> save.kind == BrinkOnboardingImportKind.Picks
+        is BrinkOnboardingImport.Done -> save.kind == BrinkOnboardingImportKind.Picks
+        else -> false
+    }
+    val displayPage = when {
+        importFromSuggestions -> BrinkOnboardingPage.Import
+        savingPicks -> BrinkOnboardingPage.Setup
+        else -> page
+    }
+    val busy = savingPicks || stage is BrinkOnboardingImport.Reading || stage is BrinkOnboardingImport.ReadingScreenshots ||
         stage is BrinkOnboardingImport.Applying || finishing
     val ready = library.loaded && !library.restoring && !library.loadFailed && !profile.loading
-    val followed by produceState(emptySet<String>(), page, library.followed, busy) {
-        if (page == BrinkOnboardingPage.Suggestions && !busy) value = model.onboardingFollowedFeeds()
+    val followed by produceState(emptySet<String>(), page, library.followed, ready) {
+        if (ready && (page == BrinkOnboardingPage.Suggestions || page == BrinkOnboardingPage.Setup)) {
+            value = model.onboardingFollowedFeeds()
+        }
     }
 
     fun go(next: BrinkOnboardingPage) {
@@ -127,11 +146,11 @@ internal fun OnboardingScreen(
         page = next
     }
 
-    fun finish(saveTopicChoices: Boolean = true) {
-        if (finishing || !ready) return
+    fun finish() {
+        if (finishing || !ready || !flow.canFinish(replay, followed.size, skippedFollows)) return
         finishing = true
         haptic(true)
-        val savedTopics = if (saveTopicChoices) flow.mergeTopics(profile.topics, topics, replay) else profile.topics
+        val savedTopics = flow.mergeTopics(profile.topics, topics, replay)
         extras.completeOnboarding(name, savedTopics, onComplete)
     }
 
@@ -145,14 +164,20 @@ internal fun OnboardingScreen(
         }
     }
 
-    val cloud by BrinkGoogleSync.status.collectAsStateWithLifecycle()
+    val recovery by BrinkGoogleSync.signInRecovery.collectAsStateWithLifecycle()
+    var advanceAfterSignIn by rememberSaveable { mutableStateOf(false) }
     val signIn = rememberBrinkGoogleSignIn("onboarding") { google ->
         if (name.isBlank()) name = google.firstName.take(60)
+        advanceAfterSignIn = page == BrinkOnboardingPage.Welcome
     }
-    val drive: BrinkDriveViewModel = viewModel()
-    val driveState by drive.state.collectAsStateWithLifecycle()
-    val cloudConnected = driveState.account?.let { it.equals(account.account?.email, ignoreCase = true) } == true
-    val checkingCloud = cloudConnected && (cloud == BrinkGoogleSyncPhase.Checking || cloud == BrinkGoogleSyncPhase.Waiting)
+    LaunchedEffect(advanceAfterSignIn, recovery, page) {
+        if (!advanceAfterSignIn || recovery.pending) return@LaunchedEffect
+        advanceAfterSignIn = false
+        if (page == BrinkOnboardingPage.Welcome && (recovery == BrinkSignInRecovery.NoBackup ||
+                recovery == BrinkSignInRecovery.Current || recovery == BrinkSignInRecovery.Restored)) {
+            page = BrinkOnboardingPage.Intro
+        }
+    }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(model::readOnboardingOpml)
     }
@@ -175,13 +200,16 @@ internal fun OnboardingScreen(
                     showingScreenshots = false
                     importFromSuggestions = false
                 }
-                else finish()
+                else {
+                    val persisted = model.onboardingFollowedFeeds()
+                    go(if (flow.canFinish(replay, persisted.size)) BrinkOnboardingPage.Setup else BrinkOnboardingPage.Suggestions)
+                }
             }
             BrinkOnboardingImportKind.CurrentLibrary -> finish()
             BrinkOnboardingImportKind.Picks -> {
                 val persisted = model.onboardingFollowedFeeds()
                 picks = ArrayList(picks.filterNot { it in persisted })
-                if (persisted.size >= flow.Minimum) go(BrinkOnboardingPage.Setup)
+                if (persisted.size >= flow.followTarget(replay) || skippedFollows && persisted.isNotEmpty()) go(BrinkOnboardingPage.Setup)
                 else followFailure = true
             }
         }
@@ -194,54 +222,52 @@ internal fun OnboardingScreen(
     BackHandler(enabled = showBack || busy) { back() }
 
     val darkColors = remember { monochromeColors(true).copy(background = Color.Black, surface = Color.Black) }
-    val welcomeColors = monochromeColors(false)
-    val showingWelcome = displayPage == BrinkOnboardingPage.Welcome
-    val colors = if (showingWelcome) welcomeColors else darkColors
-    val welcomePager = rememberBrinkWelcomePager()
-    val animateWelcome = rememberBrinkWelcomeMotion(showingWelcome && decorative)
-    val welcomeBackground = if (showingWelcome) Modifier.drawBehind {
-        drawRect(brinkWelcomeBackdrop(welcomePager, animateWelcome))
-    } else Modifier
-    BrinkSystemBars(if (showingWelcome) brinkWelcomeBackdrop(welcomePager) else colors.background)
+    val lightColors = monochromeColors(false)
+    val colors = when (displayPage) {
+        BrinkOnboardingPage.Welcome, BrinkOnboardingPage.Intro -> lightColors
+        else -> darkColors
+    }
+    BrinkSystemBars(colors.background)
     MaterialTheme(colorScheme = colors) {
-        Surface(Modifier.fillMaxSize(), color = if (showingWelcome) Color.Transparent else colors.background,
+        Surface(Modifier.fillMaxSize(), color = colors.background,
             contentColor = colors.onBackground) {
-            Box(Modifier.fillMaxSize().then(welcomeBackground), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.safeDrawingPadding().imePadding().brinkReadableWidth(BrinkLayout.ONBOARDING_MAX)) {
                     if (showBack) {
                         OnboardingTopBar(close = replay && page == BrinkOnboardingPage.Topics && !importFromSuggestions,
                             enabled = !busy, onBack = ::back)
                     }
 
-                    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-                    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+                    val motion = MaterialTheme.motionScheme
+                    val offset = with(LocalDensity.current) { 48.dp.roundToPx() }
                     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                     AnimatedContent(displayPage, Modifier.weight(1f).fillMaxWidth(), label = "Onboarding page", transitionSpec = {
                         val direction = (if (targetState > initialState) 1 else -1) * (if (rtl) -1 else 1)
-                        (slideInHorizontally(spatial) { direction * it / 6 } + fadeIn(effects)) togetherWith
-                            (slideOutHorizontally(spatial) { -direction * it / 6 } + fadeOut(effects))
+                        brinkPageSlide(motion, direction * offset)
                     }) { shown ->
                         when (shown) {
-                            BrinkOnboardingPage.Welcome -> MaterialTheme(colorScheme = welcomeColors) {
+                            BrinkOnboardingPage.Welcome -> MaterialTheme(colorScheme = lightColors) {
                                 CompositionLocalProvider(
                                     LocalBrinkDarkTheme provides false,
-                                    LocalContentColor provides welcomeColors.onBackground,
+                                    LocalContentColor provides lightColors.onBackground,
                                 ) {
                                     OnboardingWelcome(
                                         account = account,
                                         onSignIn = signIn,
                                         onStartAppleSignIn = accounts::dismissMessage,
-                                        cloud = cloud.takeIf { cloudConnected },
-                                        checkingCloud = checkingCloud,
-                                        pager = welcomePager,
-                                        animateArtwork = animateWelcome,
+                                        recovery = recovery.takeUnless { it == BrinkSignInRecovery.Off || account.account == null },
+                                        onRetryBackup = { accounts.retryBackupCheck("onboarding") },
                                     ) {
                                         if (name.isBlank()) name = account.account?.firstName.orEmpty().take(60)
                                         go(BrinkOnboardingPage.Intro)
                                     }
                                 }
                             }
-                            BrinkOnboardingPage.Intro -> OnboardingIntro { go(BrinkOnboardingPage.Import) }
+                            BrinkOnboardingPage.Intro -> MaterialTheme(colorScheme = lightColors) {
+                                CompositionLocalProvider(LocalContentColor provides lightColors.onBackground) {
+                                    OnboardingIntro(animate = decorative, active = displayPage == shown) { go(BrinkOnboardingPage.Import) }
+                                }
+                            }
                             BrinkOnboardingPage.Import -> BrinkOnboardingImportScreen(
                                 stage = stage,
                                 progress = library.subscriptionImport,
@@ -276,18 +302,17 @@ internal fun OnboardingScreen(
                                     topics = ArrayList(if (topic in topics) topics - topic else topics + topic)
                                 },
                                 canSkip = flow.offersTopicSkip(replay),
-                                skipEnabled = ready && !busy,
-                                onSkip = { finish(saveTopicChoices = false) },
+                                skipEnabled = !busy,
+                                onSkip = { topics = arrayListOf(); go(BrinkOnboardingPage.Suggestions) },
                                 onContinue = { go(BrinkOnboardingPage.Suggestions) },
                             )
                             BrinkOnboardingPage.Suggestions -> OnboardingSuggestions(
                                 model = model,
                                 topics = topics,
+                                replay = replay,
                                 followed = followed,
                                 picks = picks,
                                 enabled = ready && !busy,
-                                saving = stage is BrinkOnboardingImport.Applying,
-                                progress = library.subscriptionImport,
                                 onToggle = { url ->
                                     haptic(false)
                                     picks = ArrayList(if (url in picks) picks - url else picks + url)
@@ -299,30 +324,41 @@ internal fun OnboardingScreen(
                                     importFromSuggestions = true
                                 },
                                 onSave = {
+                                    if (flow.remaining(followed, picks, flow.followTarget(replay)) != 0) return@OnboardingSuggestions
                                     val urls = picks.filterNot { it in followed }
+                                    focus.clearFocus()
                                     followFailure = false
                                     if (urls.isEmpty()) go(BrinkOnboardingPage.Setup)
                                     else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.Picks)
                                 },
-                                onLeave = {
+                                onLeave = if (replay) ({
                                     val urls = picks.filterNot { it in followed }
                                     if (urls.isEmpty()) finish()
                                     else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.CurrentLibrary)
+                                }) else null,
+                                onSkipFollows = {
+                                    followFailure = false
+                                    skippedFollows = true
+                                    val urls = picks.filterNot { it in followed }
+                                    if (urls.isEmpty()) go(BrinkOnboardingPage.Setup)
+                                    else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.Picks)
                                 },
-                                onCancel = model::cancelOnboardingImport,
                             )
-                            BrinkOnboardingPage.Setup -> OnboardingSetup(library, decorative) { finish() }
+                            BrinkOnboardingPage.Setup -> OnboardingSetup(
+                                library, decorative, committed = page == BrinkOnboardingPage.Setup && ready &&
+                                    flow.canFinish(replay, followed.size, skippedFollows),
+                            ) { finish() }
                         }
                     }
                     val stageError = stage as? BrinkOnboardingImport.Failed
-                    val errorText = profile.error ?: stageError?.let { it.detail ?: stringResource(R.string.brink_onboarding_error) }
+                    val errorText = profile.error?.let { stringResource(it) } ?: stageError?.let { it.notice?.resolve(LocalContext.current) ?: it.detail ?: stringResource(R.string.brink_onboarding_error) }
                         ?: if (followFailure) stringResource(R.string.brink_onboarding_no_feeds_saved) else null
                     if (errorText != null) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                             Text(errorText, Modifier.weight(1f), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-                            IconButton(onClick = { followFailure = false; model.cancelOnboardingImport() }) {
-                                Icon(Icons.Default.Close, stringResource(R.string.brink_onboarding_dismiss))
+                            IconButton(onClick = { followFailure = false; model.cancelOnboardingImport() }, shapes = IconButtonDefaults.shapes()) {
+                                Icon(BrinkSymbols.Close, stringResource(R.string.brink_onboarding_dismiss))
                             }
                         }
                     }
@@ -337,7 +373,7 @@ private fun OnboardingTopBar(close: Boolean, enabled: Boolean, onBack: () -> Uni
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = BrinkSpacing.large),
         verticalAlignment = Alignment.CenterVertically) {
         FilledTonalIconButton(onClick = onBack, enabled = enabled, shapes = IconButtonDefaults.shapes()) {
-            Icon(if (close) Icons.Default.Close else Icons.AutoMirrored.Filled.ArrowBack,
+            Icon(if (close) BrinkSymbols.Close else BrinkSymbols.ArrowBack,
                 stringResource(if (close) R.string.brink_onboarding_dismiss else R.string.brink_ui_back_76900f))
         }
     }
@@ -348,17 +384,16 @@ private fun OnboardingWelcome(
     account: AccountState,
     onSignIn: () -> Unit,
     onStartAppleSignIn: () -> Unit,
-    cloud: BrinkGoogleSyncPhase?,
-    checkingCloud: Boolean,
-    pager: PagerState,
-    animateArtwork: Boolean,
+    recovery: BrinkSignInRecovery?,
+    onRetryBackup: () -> Unit,
     onContinue: () -> Unit,
 ) {
     val apple: BrinkAppleAccessViewModel = viewModel()
     val appleState by apple.state.collectAsStateWithLifecycle()
     val applePending = appleState.busy || appleState.waitingForBrowser
     val canSwitch = !account.busy && !applePending
-    val showGoogle = account.account == null && !appleState.signedIn && !checkingCloud
+    val checkingCloud = recovery?.pending == true
+    val showGoogle = account.account == null && !appleState.signedIn
     val connectProviders = showGoogle && !appleState.waitingForBrowser
     val pressedShape = RoundedCornerShape(16.dp)
     // Google comes first on Android; Apple follows for people moving from Brink on iPhone.
@@ -372,46 +407,31 @@ private fun OnboardingWelcome(
         val viewportHeight = maxHeight
         Column(
             Modifier.widthIn(max = 432.dp).fillMaxSize().verticalScroll(rememberScrollState())
-                .heightIn(min = viewportHeight).padding(vertical = 16.dp),
+                .heightIn(min = viewportHeight).padding(vertical = BrinkSpacing.gutter),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.section, Alignment.CenterVertically),
         ) {
-            // The Apple reason line needs about two lines below the buttons. Below ~880 dp take that room from the
-            // space above the artwork, so Continue as guest still fits without scrolling down to ~740 dp.
-            val reasonRoom = if (connectProviders) (880.dp - viewportHeight).coerceIn(0.dp, 40.dp) else 0.dp
-            val upperInset = (((viewportHeight - 530.dp) / 4).coerceIn(0.dp, 84.dp) - reasonRoom).coerceAtLeast(0.dp)
+            val markSize = (viewportHeight * .26f).coerceIn(88.dp, 180.dp)
+            Image(
+                painterResource(R.drawable.brink_welcome_mark), contentDescription = null,
+                modifier = Modifier.size(markSize).clip(RoundedCornerShape(markSize * .225f)),
+            )
             Column(
-                Modifier.fillMaxWidth().padding(top = upperInset),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(24.dp),
-            ) {
-                BrinkWelcomeCarousel(
-                    pager,
-                    maxCoverSize = (viewportHeight * .37f).coerceIn(124.dp, 272.dp),
-                    animate = animateArtwork,
-                    autoAdvance = canSwitch && showGoogle,
-                )
-                Column(
-                    Modifier.padding(horizontal = 24.dp).widthIn(max = 336.dp).fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        BrinkAppMark(36.dp)
-                        Text(stringResource(R.string.brink_design_welcome), Modifier.weight(1f, fill = false).semantics { heading() },
-                            style = MaterialTheme.typography.headlineLargeEmphasized.copy(fontWeight = FontWeight.Bold),
-                            textAlign = TextAlign.Center)
-                    }
-                    Text(stringResource(R.string.brink_design_welcome_detail), style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                }
-            }
-            Column(
-                Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp).widthIn(max = 336.dp).fillMaxWidth(),
+                Modifier.padding(horizontal = BrinkSpacing.gutter).widthIn(max = 336.dp).fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small),
             ) {
+                Column(
+                    Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(stringResource(R.string.brink_design_welcome), Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineLargeEmphasized.copy(fontWeight = FontWeight.Bold),
+                        textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.brink_design_welcome_detail), style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                }
                 account.account?.let { google ->
                     Text(google.name.ifBlank { google.email }, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                     if (google.name.isNotBlank()) {
@@ -422,9 +442,9 @@ private fun OnboardingWelcome(
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
                         textAlign = TextAlign.Center)
                 }
-                if (cloud != null) {
+                if (recovery != null) {
                     if (checkingCloud) BrinkLoadingIndicator()
-                    Text(stringResource(cloud.label), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    Text(stringResource(recovery.label), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
                     if (showGoogle) {
@@ -436,13 +456,20 @@ private fun OnboardingWelcome(
                                 contentColor = MaterialTheme.colorScheme.onSurface),
                             onClick = onSignIn)
                     }
-                    BrinkAppleAccessControls(Modifier.fillMaxWidth(), enabled = !account.busy, signInOnly = true,
-                        signInButtonShapes = appleShapes, onSignInStarted = onStartAppleSignIn)
+                    if (account.account == null) {
+                        BrinkAppleAccessControls(Modifier.fillMaxWidth(), enabled = !account.busy, signInOnly = true,
+                            signInButtonShapes = appleShapes, onSignInStarted = onStartAppleSignIn)
+                    }
                 }
                 // Apple on an Android phone needs a reason: it carries Brink+ and the library over from iPhone.
                 if (connectProviders) {
                     Text(stringResource(R.string.brink_apple_access_reason), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                }
+                if (recovery?.canRetry == true) {
+                    TextButton(onClick = onRetryBackup, enabled = canSwitch, shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.brink_sync_recovery_retry))
+                    }
                 }
                 when {
                     checkingCloud -> TextButton(onClick = onContinue, enabled = canSwitch, shapes = ButtonDefaults.shapes()) {
@@ -460,7 +487,7 @@ private fun OnboardingWelcome(
 }
 
 @Composable
-private fun OnboardingIntro(onContinue: () -> Unit) {
+private fun OnboardingIntro(animate: Boolean, active: Boolean, onContinue: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.gutter),
@@ -470,13 +497,66 @@ private fun OnboardingIntro(onContinue: () -> Unit) {
                 BrinkAppMark(28.dp)
                 Text(stringResource(R.string.brink_onboarding_brand), style = MaterialTheme.typography.titleSmall)
             }
-            Text(stringResource(R.string.brink_onboarding_intro_title),
-                Modifier.semantics { heading() }, style = MaterialTheme.typography.displaySmallEmphasized)
-            Text(stringResource(R.string.brink_onboarding_intro_detail),
-                style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val intro = stringResource(R.string.brink_onboarding_intro_title) + "\n\n" +
+                stringResource(R.string.brink_onboarding_intro_detail)
+            OnboardingTypedIntro(intro, animate, active)
         }
         OnboardingActions { OnboardingContinue(onClick = onContinue) }
     }
+}
+
+private val IntroEmphasis = Regex("\\b(podcasts|listen|better|save important moments|discover)\\b", RegexOption.IGNORE_CASE)
+
+@Composable
+private fun OnboardingTypedIntro(copy: String, animate: Boolean, active: Boolean) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val touchExploration = LocalContext.current.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+    val feedback = LocalBrinkFeedback.current
+    val characterEnds = remember(copy) {
+        val characters = BreakIterator.getCharacterInstance().apply { setText(copy) }
+        generateSequence { characters.next().takeUnless { it == BreakIterator.DONE } }.toList()
+    }
+    var revealed by rememberSaveable(copy) { mutableIntStateOf(0) }
+    LaunchedEffect(copy, animate, active, touchExploration, lifecycle) {
+        if (!active) return@LaunchedEffect
+        val motionScale = coroutineContext[MotionDurationScale]
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (revealed >= characterEnds.size) return@repeatOnLifecycle
+            for (index in revealed until characterEnds.size) {
+                if (!animate || touchExploration || motionScale?.scaleFactor == 0f) {
+                    revealed = characterEnds.size
+                    return@repeatOnLifecycle
+                }
+                val character = copy[characterEnds.getOrElse(index - 1) { 0 }]
+                val punctuation = character == '.' || character == ','
+                revealed = index + 1
+                if (punctuation) feedback(BrinkHaptic.Press)
+                else if (index % 6 == 0) feedback(BrinkHaptic.Selection)
+                delay(when (character) {
+                    ' ' -> 28L
+                    '\n' -> 220L
+                    '.', ',' -> 180L
+                    else -> 34L
+                })
+            }
+            feedback(BrinkHaptic.Confirm)
+        }
+    }
+    val fullCopy = remember(copy) { AnnotatedString(copy) }
+    val emphasis = remember(copy) { IntroEmphasis.findAll(copy).map { it.range }.toList() }
+    val ink = MaterialTheme.colorScheme.onSurface
+    val end = if (animate && !touchExploration) characterEnds.getOrElse(revealed - 1) { 0 } else copy.length
+    // Keep the complete text in layout so lines don't reflow during the reveal.
+    Text(
+        text = buildAnnotatedString {
+            append(copy)
+            emphasis.forEach { addStyle(SpanStyle(color = ink), it.first, it.last + 1) }
+            if (end < copy.length) addStyle(SpanStyle(color = Color.Transparent), end, copy.length)
+        },
+        modifier = Modifier.clearAndSetSemantics { heading(); text = fullCopy },
+        style = MaterialTheme.typography.displayMediumEmphasized.copy(fontSize = 42.sp, lineHeight = 50.sp, fontWeight = FontWeight.SemiBold),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable
@@ -484,13 +564,14 @@ internal fun OnboardingImportProgress(title: String, progress: BrinkSubscription
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.large),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMediumEmphasized)
             if (progress?.running == true && progress.total > 0) {
-                LinearWavyProgressIndicator(progress = { progress.processed.toFloat() / progress.total }, Modifier.fillMaxWidth())
+                // The shared progress keeps the wave off on low-RAM phones, as everywhere else in the app.
+                BrinkLinearProgress(Modifier.fillMaxWidth(), progress = { progress.processed.toFloat() / progress.total })
                 Text(stringResource(R.string.brink_onboarding_import_progress, progress.processed, progress.total))
                 Text(stringResource(R.string.brink_onboarding_import_summary, progress.added, progress.alreadyFollowed, progress.failed),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-            } else LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+            } else BrinkLinearProgress(Modifier.fillMaxWidth())
         }
         OnboardingActions { OutlinedButton(onClick = cancel, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.brink_onboarding_cancel))
@@ -510,10 +591,19 @@ private fun OnboardingTopics(
     onContinue: () -> Unit,
 ) {
     val permits = remember { Semaphore(2) }
-    Column(Modifier.fillMaxSize()) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+    OnboardingPicker(actions = {
+        val remaining = (BrinkOnboardingPolicy.MinimumTopics - topics.size).coerceAtLeast(0)
+        OnboardingContinue(
+            label = if (remaining != 0) pluralStringResource(R.plurals.brink_onboarding_pick_more, remaining, remaining)
+                else stringResource(R.string.brink_ui_continue_31fbef),
+            enabled = remaining == 0, onClick = onContinue)
+        if (canSkip) TextButton(onClick = onSkip, enabled = skipEnabled, shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(R.string.brink_onboarding_import_skip), textAlign = TextAlign.Center)
+        }
+    }) { modifier, padding ->
+        BoxWithConstraints(modifier) {
             val columns = if (maxWidth < 336.dp || LocalDensity.current.fontScale >= 1.4f) 1 else 2
-            LazyVerticalGrid(GridCells.Fixed(columns), Modifier.fillMaxSize(), contentPadding = PaddingValues(BrinkSpacing.large),
+            LazyVerticalGrid(GridCells.Fixed(columns), Modifier.fillMaxSize(), contentPadding = padding,
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     OnboardingHeading(stringResource(R.string.brink_onboarding_topics), stringResource(R.string.brink_onboarding_topics_detail))
@@ -524,10 +614,24 @@ private fun OnboardingTopics(
                     }
                     val selected = topic.name in topics
                     val colors = MaterialTheme.colorScheme
-                    Surface(selected = selected, onClick = { onToggle(topic.name) }, shape = MaterialTheme.shapes.extraLarge,
-                        color = if (selected) colors.inverseSurface else colors.surfaceContainer,
-                        contentColor = if (selected) colors.inverseOnSurface else colors.onSurface) {
-                        Column(Modifier.fillMaxWidth().heightIn(min = 116.dp).padding(BrinkSpacing.large),
+                    FilledTonalToggleButton(
+                        checked = selected,
+                        onCheckedChange = { onToggle(topic.name) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shapes = FilledTonalToggleButtonDefaults.shapesFor(116.dp).copy(
+                            shape = MaterialTheme.shapes.large,
+                            pressedShape = MaterialTheme.shapes.medium,
+                            checkedShape = MaterialTheme.shapes.extraLarge,
+                        ),
+                        colors = FilledTonalToggleButtonDefaults.colors(
+                            containerColor = colors.surfaceContainer,
+                            contentColor = colors.onSurface,
+                            checkedContainerColor = colors.inverseSurface,
+                            checkedContentColor = colors.inverseOnSurface,
+                        ),
+                        contentPadding = PaddingValues(BrinkSpacing.large),
+                    ) {
+                        Column(Modifier.fillMaxWidth().heightIn(min = 84.dp),
                             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                                 Box(Modifier.weight(1f).height(48.dp), contentAlignment = Alignment.CenterStart) {
@@ -535,25 +639,49 @@ private fun OnboardingTopics(
                                         covers.forEachIndexed { index, show ->
                                             OnboardingCover(show, Modifier.size(34.dp).graphicsLayer { rotationZ = (index - 1) * 9f })
                                         }
-                                    } else Icon(Icons.Default.Headphones, null, Modifier.size(27.dp))
+                                    } else Icon(BrinkSymbols.Headphones, null, Modifier.size(27.dp))
                                 }
-                                if (selected) Icon(Icons.Default.Check, null, Modifier.align(Alignment.Top).size(18.dp))
+                                if (selected) Icon(BrinkSymbols.Check, null, Modifier.align(Alignment.Top).size(18.dp))
                             }
-                            Text(topic.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(brinkTopicLabel(topic.name), style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
             }
         }
-        val remaining = (BrinkOnboardingPolicy.Minimum - topics.size).coerceAtLeast(0)
-        OnboardingActions {
-            OnboardingContinue(
-                label = if (remaining != 0) pluralStringResource(R.plurals.brink_onboarding_pick_more, remaining, remaining)
-                    else stringResource(R.string.brink_ui_continue_31fbef),
-                enabled = remaining == 0, onClick = onContinue)
-            if (canSkip) TextButton(onClick = onSkip, enabled = skipEnabled, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.brink_onboarding_import_skip), textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun OnboardingPicker(
+    actions: @Composable ColumnScope.() -> Unit,
+    content: @Composable (Modifier, PaddingValues) -> Unit,
+) {
+    val density = LocalDensity.current
+    var actionsHeight by remember { mutableIntStateOf(0) }
+    val actionsInset = with(density) { actionsHeight.toDp() }
+    val canBlur = Build.VERSION.SDK_INT >= 33 && rememberBrinkDeviceProfile().decorativeEffects
+    val blur = if (canBlur) Modifier.blur {
+        if (actionsInset > 0.dp && size.height > 0.dp) {
+            val start = (1f - actionsInset / size.height).coerceIn(.01f, .99f)
+            blurRadiusSpec = BlurRadiusSpec.verticalGradient(listOf(BlurStop(0f, 0.dp), BlurStop(start, 0.dp), BlurStop(1f, 18.dp)))
+        }
+    } else Modifier
+    val background = MaterialTheme.colorScheme.background
+    Box(Modifier.fillMaxSize()) {
+        content(Modifier.fillMaxSize().then(blur), PaddingValues(
+            start = BrinkSpacing.large, top = BrinkSpacing.large, end = BrinkSpacing.large,
+            bottom = actionsInset + BrinkSpacing.large,
+        ))
+        // Fade the grid out above the actions, then stay opaque behind them. The scrim used to reach full colour only
+        // at the bottom, so a disabled (translucent) Continue showed the tile labels underneath through its text.
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { actionsHeight = it.height }
+            .drawBehind {
+                drawRect(Brush.verticalGradient(listOf(Color.Transparent, background.copy(alpha = .9f), background),
+                    startY = 0f, endY = BrinkSpacing.gutter.toPx()))
             }
+            .padding(top = BrinkSpacing.gutter)) {
+            OnboardingActions(actions)
         }
     }
 }
@@ -562,25 +690,20 @@ private fun OnboardingTopics(
 private fun OnboardingSuggestions(
     model: BrinkViewModel,
     topics: List<String>,
+    replay: Boolean,
     followed: Set<String>,
     picks: List<String>,
     enabled: Boolean,
-    saving: Boolean,
-    progress: BrinkSubscriptionImportProgress,
     onToggle: (String) -> Unit,
     onImport: () -> Unit,
     onSave: () -> Unit,
-    onLeave: () -> Unit,
-    onCancel: () -> Unit,
+    onLeave: (() -> Unit)?,
+    onSkipFollows: () -> Unit,
 ) {
-    if (saving) {
-        OnboardingImportProgress(stringResource(R.string.brink_onboarding_saving), progress, onCancel)
-        return
-    }
     var query by rememberSaveable { mutableStateOf("") }
     var reload by remember { mutableIntStateOf(0) }
     var expanded by rememberSaveable { mutableStateOf<String?>(null) }
-    val selectedTopics = remember(topics) { BrinkOnboardingPolicy.topics.filter { it.name in topics } }
+    val selectedTopics = remember(topics) { BrinkOnboardingPolicy.suggestionTopics(topics) }
     val shelves = remember { mutableStateMapOf<String, List<Show>>() }
     var loading by remember { mutableStateOf(true) }
     var searching by remember { mutableStateOf(false) }
@@ -614,17 +737,31 @@ private fun OnboardingSuggestions(
         searching = false
     }
 
-    val remaining = BrinkOnboardingPolicy.remaining(followed, picks)
+    val target = BrinkOnboardingPolicy.followTarget(replay)
+    val remaining = BrinkOnboardingPolicy.remaining(followed, picks, target)
     val chartCandidates by remember { derivedStateOf { shelves.values.flatten() } }
-    val leave = BrinkOnboardingPolicy.canContinueWithCurrentLibrary(loading || searching, followed, chartCandidates + results, picks)
+    val leave = onLeave?.takeIf { BrinkOnboardingPolicy.canContinueWithCurrentLibrary(loading || searching, followed, chartCandidates + results, picks) }
+        ?: onSkipFollows.takeIf { remaining > 0 &&
+            BrinkOnboardingPolicy.offersFollowSkip(replay, offline, loading || searching, chartCandidates.isNotEmpty() || results.isNotEmpty()) }
     val selected = remember(followed, picks) { followed + picks }
-    Column(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(BrinkSpacing.large),
+    OnboardingPicker(actions = {
+        if (!replay) OnboardingFollowProgress(target - remaining, target)
+        OnboardingContinue(
+            label = if (replay && remaining > 0) pluralStringResource(R.plurals.brink_onboarding_follow_more, remaining, remaining)
+                else stringResource(R.string.brink_ui_continue_31fbef),
+            enabled = enabled && remaining == 0, onClick = onSave)
+        if (leave != null) TextButton(onClick = leave, enabled = enabled, shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(if (followed.isEmpty()) R.string.brink_onboarding_continue_empty else R.string.brink_onboarding_continue_library),
+                textAlign = TextAlign.Center)
+        }
+    }) { modifier, padding ->
+        LazyColumn(modifier, contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
             item("heading") {
                 OnboardingTextAndAction(text = { modifier ->
-                    OnboardingHeading(stringResource(R.string.brink_onboarding_suggestions),
-                        stringResource(R.string.brink_onboarding_suggestions_detail), modifier)
+                    val detail = if (replay) stringResource(R.string.brink_onboarding_suggestions_detail)
+                        else stringResource(R.string.brink_onboarding_follow_requirement, target)
+                    OnboardingHeading(stringResource(R.string.brink_onboarding_suggestions), detail, modifier)
                 }) {
                     TextButton(onClick = onImport, enabled = enabled, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_onboarding_import_action))
@@ -632,19 +769,27 @@ private fun OnboardingSuggestions(
                 }
             }
             item("search") {
-                OutlinedTextField(query, { query = it.take(200) }, Modifier.fillMaxWidth(), singleLine = true,
-                    leadingIcon = { Icon(Icons.Default.Search, null) },
-                    label = { Text(stringResource(R.string.brink_onboarding_search)) },
+                val searchLabel = stringResource(R.string.brink_onboarding_search)
+                TextField(query, { query = it.take(200) }, singleLine = true, shape = CircleShape,
+                    leadingIcon = { Icon(BrinkSymbols.Search, null) },
+                    placeholder = { Text(searchLabel) },
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = searchLabel },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent,
+                    ),
                     trailingIcon = if (query.isBlank()) null else { {
-                        IconButton(onClick = { query = "" }) { Icon(Icons.Default.Close, stringResource(R.string.brink_onboarding_clear_search)) }
+                        IconButton(onClick = { query = "" }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_onboarding_clear_search)) }
                     } })
             }
             if (query.trim().length >= 2) {
                 if (offline) item("search-offline") { BrinkOfflineState(stringResource(R.string.brink_empty_offline_onboarding), compact = true) }
-                else if (searching) item("search-progress") { LinearWavyProgressIndicator(Modifier.fillMaxWidth()) }
+                else if (searching) item("search-progress") { BrinkLinearProgress(Modifier.fillMaxWidth()) }
                 else if (results.isEmpty()) item("search-empty") {
                     EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4),
-                        Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                        BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_onboarding_clear_search)) { query = "" }
                     }
                 }
@@ -655,41 +800,32 @@ private fun OnboardingSuggestions(
             items(selectedTopics, key = BrinkOnboardingTopic::name) { topic ->
                 val shows = shelves[topic.name]
                 if (!shows.isNullOrEmpty()) {
-                    OnboardingShelf(stringResource(R.string.brink_onboarding_top_chart, topic.name), shows, followed, selected, enabled,
+                    OnboardingShelf(stringResource(R.string.brink_onboarding_top_chart, brinkTopicLabel(topic.name)), shows, followed, selected, enabled,
                         onToggle, onMore = { expanded = topic.name })
                 }
             }
-            if (loading) item("suggestions-progress") { LinearWavyProgressIndicator(Modifier.fillMaxWidth()) }
-            if (leave && query.trim().length < 2) item("suggestions-empty") {
+            if (loading) item("suggestions-progress") { BrinkLinearProgress(Modifier.fillMaxWidth()) }
+            if (!loading && chartCandidates.isEmpty() && remaining > 0 && query.trim().length < 2) item("suggestions-empty") {
                 if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_onboarding), compact = true)
                 else EmptyCollection(stringResource(R.string.brink_empty_onboarding_unavailable),
-                    stringResource(R.string.brink_empty_onboarding_support), Icons.Default.Podcasts, compact = true) {
-                    BrinkEmptyAction(stringResource(R.string.brink_onboarding_retry), Icons.Default.Refresh) { reload++ }
+                    stringResource(R.string.brink_empty_onboarding_support), BrinkSymbols.Podcasts, compact = true) {
+                    BrinkEmptyAction(stringResource(R.string.brink_onboarding_retry), BrinkSymbols.Refresh) { reload++ }
                 }
-            }
-        }
-        OnboardingActions {
-            OnboardingContinue(
-                label = if (remaining > 0) pluralStringResource(R.plurals.brink_onboarding_follow_more, remaining, remaining)
-                    else stringResource(R.string.brink_ui_continue_31fbef),
-                enabled = enabled && remaining == 0, onClick = onSave)
-            if (leave) TextButton(onClick = onLeave, enabled = enabled, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(if (followed.isEmpty()) R.string.brink_onboarding_continue_empty else R.string.brink_onboarding_continue_library),
-                    textAlign = TextAlign.Center)
             }
         }
     }
     selectedTopics.firstOrNull { it.name == expanded }?.let { topic ->
         val shows by produceState(shelves[topic.name].orEmpty(), topic) { value = model.onboardingTopicShows(topic, expanded = true) }
         AlertDialog(onDismissRequest = { expanded = null },
-            title = { Text(stringResource(R.string.brink_onboarding_top_chart, topic.name)) },
+            title = { Text(stringResource(R.string.brink_onboarding_top_chart, brinkTopicLabel(topic.name))) },
             text = {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                LazyVerticalGrid(GridCells.Adaptive(104.dp), Modifier.heightIn(max = 420.dp),
+                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                     items(shows, key = Show::feedUrl) { show ->
-                        ListItem(headlineContent = { Text(show.title) }, supportingContent = { Text(show.publisher) },
-                            leadingContent = { OnboardingCover(show, Modifier.size(44.dp)) },
-                            trailingContent = { Checkbox(show.feedUrl in selected, onCheckedChange = { onToggle(show.feedUrl) },
-                                enabled = enabled && show.feedUrl !in followed) })
+                        OnboardingPodcastCard(show, show.feedUrl in selected, enabled && show.feedUrl !in followed) {
+                            onToggle(show.feedUrl)
+                        }
                     }
                 }
             },
@@ -702,38 +838,26 @@ private fun OnboardingShelf(
     title: String, shows: List<Show>, followed: Set<String>, selected: Set<String>, enabled: Boolean,
     onToggle: (String) -> Unit, onMore: (() -> Unit)? = null,
 ) {
-    val largeText = LocalDensity.current.fontScale >= 1.4f
-    val cardWidth = if (largeText) 152.dp else 120.dp
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
         if (onMore == null) {
-            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
         } else {
             OnboardingTextAndAction(text = { modifier ->
-                Text(title, modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                Text(title, modifier.semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
             }) {
                 TextButton(onClick = onMore, enabled = enabled, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.brink_onboarding_see_all))
                 }
             }
         }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-            items(shows, key = Show::feedUrl) { show ->
-                val chosen = show.feedUrl in selected
-                Surface(selected = chosen, onClick = { onToggle(show.feedUrl) }, enabled = enabled && show.feedUrl !in followed,
-                    shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
-                    Column(Modifier.width(cardWidth).padding(BrinkSpacing.medium), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                        Box {
-                            OnboardingCover(show, Modifier.size(cardWidth - BrinkSpacing.large))
-                            if (chosen) Surface(Modifier.align(Alignment.BottomEnd).padding(BrinkSpacing.small),
-                                shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.inverseSurface,
-                                contentColor = MaterialTheme.colorScheme.inverseOnSurface) {
-                                Icon(Icons.Default.Check, stringResource(R.string.brink_onboarding_following),
-                                    Modifier.padding(BrinkSpacing.small).size(16.dp))
-                            }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val cardWidth = ((maxWidth - BrinkSpacing.medium * 2) / 2.5f).coerceAtLeast(88.dp)
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                items(shows, key = Show::feedUrl) { show ->
+                    Box(Modifier.width(cardWidth)) {
+                        OnboardingPodcastCard(show, show.feedUrl in selected, enabled && show.feedUrl !in followed) {
+                            onToggle(show.feedUrl)
                         }
-                        val titleLines = if (largeText) 3 else 2
-                        Text(show.title, maxLines = titleLines, minLines = titleLines,
-                            overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -742,7 +866,58 @@ private fun OnboardingShelf(
 }
 
 @Composable
-private fun OnboardingSetup(library: BrinkState, decorative: Boolean, onDone: () -> Unit) {
+private fun OnboardingFollowProgress(selected: Int, target: Int) {
+    val fraction = selected.toFloat() / target
+    val decorative = rememberBrinkDeviceProfile().decorativeEffects
+    Row(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.small), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        Text(stringResource(R.string.brink_onboarding_follow_progress, selected, target),
+            style = MaterialTheme.typography.labelLargeEmphasized)
+        if (decorative) {
+            val progress = animateFloatAsState(fraction, MaterialTheme.motionScheme.fastEffectsSpec(), label = "Podcast picks")
+            LinearWavyProgressIndicator(progress = { progress.value.coerceIn(0f, 1f) }, modifier = Modifier.weight(1f).height(10.dp),
+                waveSpeed = 0.dp, gapSize = 0.dp, stopSize = 0.dp,
+                amplitude = { if (selected == target) .65f else 0f }, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+        } else {
+            LinearProgressIndicator(progress = { fraction }, modifier = Modifier.weight(1f).height(6.dp),
+                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+        }
+    }
+}
+
+@Composable
+private fun OnboardingPodcastCard(show: Show, chosen: Boolean, enabled: Boolean, onToggle: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val action = stringResource(if (chosen) R.string.brink_onboarding_following else R.string.brink_ui_follow_641d1e)
+    val titleLines = if (LocalDensity.current.fontScale >= 1.4f) 3 else 2
+    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.large)) {
+            OnboardingCover(show, Modifier.fillMaxSize())
+            FilledIconToggleButton(
+                checked = chosen,
+                onCheckedChange = { onToggle() },
+                enabled = enabled,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(BrinkSpacing.small),
+                shapes = IconButtonDefaults.toggleableShapes(
+                    shape = CircleShape, pressedShape = MaterialTheme.shapes.small, checkedShape = MaterialTheme.shapes.medium,
+                ),
+                colors = IconButtonDefaults.filledIconToggleButtonColors(
+                    containerColor = colors.surface,
+                    contentColor = colors.onSurface,
+                    checkedContainerColor = colors.inverseSurface,
+                    checkedContentColor = colors.inverseOnSurface,
+                ),
+            ) {
+                Icon(if (chosen) BrinkSymbols.Check else BrinkSymbols.Add, "$action, ${show.title}")
+            }
+        }
+        Text(show.title, maxLines = titleLines, minLines = titleLines, overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.titleSmallEmphasized)
+    }
+}
+
+@Composable
+private fun OnboardingSetup(library: BrinkState, decorative: Boolean, committed: Boolean, onDone: () -> Unit) {
     val finish by rememberUpdatedState(onDone)
     val progress = remember { Animatable(0f) }
     val covers by produceState(emptyList<Show>(), library.followed, decorative) {
@@ -751,7 +926,8 @@ private fun OnboardingSetup(library: BrinkState, decorative: Boolean, onDone: ()
         }
     }
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    LaunchedEffect(decorative) {
+    LaunchedEffect(decorative, committed) {
+        if (!committed) return@LaunchedEffect
         if (decorative && (coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) > 0f) {
             delay(280)
             progress.animateTo(1f, spatial)
@@ -763,6 +939,9 @@ private fun OnboardingSetup(library: BrinkState, decorative: Boolean, onDone: ()
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(192.dp), contentAlignment = Alignment.Center) {
+            if (decorative) {
+                Box(Modifier.size(144.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest, MaterialShapes.SoftBurst.toShape()))
+            }
             BrinkAppMark()
             covers.forEachIndexed { index, show ->
                 val angle = 2.0 * kotlin.math.PI * index / covers.size
@@ -772,13 +951,16 @@ private fun OnboardingSetup(library: BrinkState, decorative: Boolean, onDone: ()
                     translationY = kotlin.math.sin(angle).toFloat() * 65.dp.toPx() * fraction
                     scaleX = fraction
                     scaleY = fraction
+                    rotationZ = (if (index % 2 == 0) 18f else -18f) * progress.value
                     alpha = fraction
                 })
             }
         }
         Text(stringResource(R.string.brink_onboarding_setup), Modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-        TextButton(onClick = finish, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_onboarding_start)) }
+            style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = TextAlign.Center)
+        if (committed) TextButton(onClick = finish, shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(R.string.brink_onboarding_start))
+        }
     }
 }
 
@@ -804,7 +986,7 @@ internal fun BrinkAppMark(size: Dp = 84.dp) {
 @Composable
 internal fun OnboardingHeading(title: String, detail: String, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLargeEmphasized)
         Text(detail, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -834,5 +1016,5 @@ internal fun OnboardingActions(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun OnboardingContinue(label: String = stringResource(R.string.brink_ui_continue_31fbef), enabled: Boolean = true, onClick: () -> Unit) {
-    PrimaryAction(label, Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth(), enabled, onClick = onClick)
+    PrimaryAction(label, BrinkSymbols.ArrowForward, Modifier.fillMaxWidth(), enabled, onClick = onClick)
 }

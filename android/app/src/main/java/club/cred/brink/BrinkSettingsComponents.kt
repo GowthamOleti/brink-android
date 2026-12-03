@@ -3,23 +3,31 @@ package club.cred.brink
 
 import androidx.compose.ui.res.stringResource
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
 import kotlin.math.roundToInt
 
 internal val LocalBrinkSettingsAccents = compositionLocalOf { false }
@@ -27,53 +35,82 @@ internal val LocalBrinkSettingsAccents = compositionLocalOf { false }
 /** Small native settings vocabulary shared by immediate show settings and the playback draft. */
 @Composable
 internal fun BrinkSettingsSection(title: String, subtitle: String? = null, bottomSpacing: Dp = BrinkSpacing.gutter,
-    content: @Composable ColumnScope.() -> Unit) {
+    nativeSegments: Boolean = false, literal: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    // [literal]: the text is a name the user or a publisher chose; show it as written, even when it matches a
+    // translated label such as "News" (brinkUiLabel would translate it).
+    val shownTitle = if (literal) title else brinkUiLabel(title)
     Column(Modifier.fillMaxWidth().padding(bottom = bottomSpacing), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
         Column(Modifier.padding(horizontal = BrinkSpacing.small), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
             if (LocalBrinkSettingsAccents.current) {
                 val (fill, ink) = brinkPastelPair(title.hashCode())
                 Surface(shape = MaterialTheme.shapes.medium, color = fill, contentColor = ink) {
-                    Text(brinkUiLabel(title), Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small).semantics { heading() },
+                    Text(shownTitle, Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small).semantics { heading() },
                         style = MaterialTheme.typography.titleMediumEmphasized)
                 }
-            } else Text(brinkUiLabel(title), Modifier.semantics { heading() },
+            } else Text(shownTitle, Modifier.semantics { heading() },
                 style = MaterialTheme.typography.titleMediumEmphasized, color = MaterialTheme.colorScheme.onSurface)
-            if (!subtitle.isNullOrBlank()) Text(brinkUiLabel(subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (!subtitle.isNullOrBlank()) Text(if (literal) subtitle else brinkUiLabel(subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        // Expressive segmented group: each row is its own rounded segment with a 2dp seam.
-        BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth(), content = content)
+        if (nativeSegments) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap), content = content)
+        else BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth(), content = content)
     }
 }
 
 @Composable
 internal fun BrinkSettingsSwitch(title: String, subtitle: String, checked: Boolean, enabled: Boolean, change: (Boolean) -> Unit) {
+    BrinkSettingsSwitchRow(title, subtitle, checked, enabled, leading = null, literal = false, change = change)
+}
+
+/** [literal]: the title is a name (a playlist, a show) shown as written, never through brinkUiLabel. */
+@Composable
+internal fun BrinkSettingsSwitch(title: String, subtitle: String, checked: Boolean, enabled: Boolean, literal: Boolean,
+    change: (Boolean) -> Unit) {
+    BrinkSettingsSwitchRow(title, subtitle, checked, enabled, leading = null, literal = literal, change = change)
+}
+
+/** A switch row led by a shaped glyph; its thumb carries a check while on, as M3 Expressive switches do. */
+@Composable
+internal fun BrinkSettingsSwitch(title: String, subtitle: String, checked: Boolean, enabled: Boolean,
+    leading: @Composable () -> Unit, change: (Boolean) -> Unit) {
+    BrinkSettingsSwitchRow(title, subtitle, checked, enabled, leading, literal = false, change = change)
+}
+
+@Composable
+private fun BrinkSettingsSwitchRow(title: String, subtitle: String, checked: Boolean, enabled: Boolean,
+    leading: (@Composable () -> Unit)?, literal: Boolean, change: (Boolean) -> Unit) {
     val feedback = LocalBrinkFeedback.current
-    ListItem(content = { Text(brinkUiLabel(title)) },
-        supportingContent = if (subtitle.isNotBlank()) ({ Text(brinkUiLabel(subtitle)) }) else null, enabled = enabled,
+    ListItem(content = { Text(if (literal) title else brinkUiLabel(title)) },
+        supportingContent = if (subtitle.isNotBlank()) ({ Text(if (literal) subtitle else brinkUiLabel(subtitle)) }) else null, enabled = enabled,
+        leadingContent = leading,
         modifier = Modifier.heightIn(min = 64.dp).semantics {
             role = Role.Switch
             toggleableState = ToggleableState(checked)
         },
         onClick = { feedback(if (checked) BrinkHaptic.ToggleOff else BrinkHaptic.ToggleOn); change(!checked) },
-        trailingContent = { Switch(checked, onCheckedChange = null, enabled = enabled) },
+        trailingContent = {
+            Switch(checked, onCheckedChange = null, enabled = enabled, thumbContent = if (leading != null && checked) ({
+                Icon(BrinkSymbols.Check, null, Modifier.size(SwitchDefaults.IconSize))
+            }) else null)
+        },
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
 }
 
 @Composable
 internal fun <T> BrinkSettingsChoice(title: String, selected: T, options: List<T>, label: (T) -> String,
-    enabled: Boolean = true, change: (T) -> Unit) {
+    enabled: Boolean = true, literalTitle: Boolean = false, change: (T) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
     LaunchedEffect(enabled) { if (!enabled) expanded = false }
     Box(Modifier.fillMaxWidth()) {
-        ListItem(content = { Text(brinkUiLabel(title)) }, supportingContent = { Text(brinkUiLabel(label(selected))) },
-            trailingContent = { Icon(Icons.Default.ArrowDropDown, null) }, enabled = enabled,
+        // A show title is shown as written, even when it matches a translated label such as "News".
+        ListItem(content = { Text(if (literalTitle) title else brinkUiLabel(title)) }, supportingContent = { Text(brinkUiLabel(label(selected))) },
+            trailingContent = { Icon(BrinkSymbols.ArrowDropDown, null) }, enabled = enabled,
             modifier = Modifier.heightIn(min = 64.dp),
             onClick = { feedback(BrinkHaptic.Press); expanded = true },
             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
         DropdownMenu(expanded && enabled, { expanded = false }, modifier = Modifier.heightIn(max = 360.dp)) {
             options.forEach { option -> DropdownMenuItem(text = { Text(brinkUiLabel(label(option))) }, enabled = enabled,
-                trailingIcon = { if (selected == option) Icon(Icons.Default.Check, null) },
+                trailingIcon = { if (selected == option) Icon(BrinkSymbols.Check, null) },
                 onClick = {
                     expanded = false
                     if (selected != option) {
@@ -87,16 +124,13 @@ internal fun <T> BrinkSettingsChoice(title: String, selected: T, options: List<T
 
 /** Dragging changes only presentation; persist a speed once on release rather than every tick. */
 @Composable
-internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, change: (Float) -> Unit) {
+internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, leading: (@Composable () -> Unit)? = null, change: (Float) -> Unit) {
     var displayed by remember(value) { mutableFloatStateOf(value) }
     val label = stringResource(R.string.brink_ui_playback_speed_afec2b)
     val feedback = LocalBrinkFeedback.current
     val presets = remember { listOf(1f, 1.5f, 2f) }
     Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            Text(brinkPlaybackSpeedLabel(displayed), style = MaterialTheme.typography.headlineSmallEmphasized)
-        }
+        BrinkSettingsValueHeader(label, brinkPlaybackSpeedLabel(displayed), MaterialTheme.typography.headlineSmallEmphasized, leading)
         Slider(
             value = displayed,
             onValueChange = { displayed = (it * 10).roundToInt() / 10f },
@@ -122,15 +156,127 @@ internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, change: (Float) 
     }
 }
 
+/** A control's name with its live value set large beside it, after an optional shaped glyph. */
+@Composable
+internal fun BrinkSettingsValueHeader(title: String, value: String, valueStyle: TextStyle,
+    leading: (@Composable () -> Unit)? = null) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        leading?.invoke()
+        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Text(value, style = valueStyle, maxLines = 1)
+    }
+}
+
+/**
+ * A library shape behind a settings glyph. Pastel on the accented settings surfaces, neutral elsewhere.
+ * [turn] rotates only the shape, so a stepped control can wind it as its value moves.
+ */
+@Composable
+internal fun BrinkSettingsGlyph(polygon: RoundedPolygon, accent: Int, turn: Float = 0f, content: @Composable () -> Unit) {
+    val (fill, ink) = if (LocalBrinkSettingsAccents.current) brinkPastelPair(accent)
+        else MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+    val animate = rememberBrinkDeviceProfile().decorativeEffects
+    val rotation by animateFloatAsState(if (animate) turn else 0f, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "Glyph turn")
+    val shape = polygon.toShape()
+    Box(Modifier.size(40.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+        Box(Modifier.matchParentSize().graphicsLayer { rotationZ = rotation }.background(fill, shape))
+        CompositionLocalProvider(LocalContentColor provides ink) { content() }
+    }
+}
+
+@Composable
+internal fun BrinkSettingsGlyph(icon: ImageVector, polygon: RoundedPolygon, accent: Int, turn: Float = 0f) {
+    BrinkSettingsGlyph(polygon, accent, turn) { Icon(icon, null, Modifier.size(20.dp)) }
+}
+
+/**
+ * A short ordered choice (trim level, skip interval) as a stepped M3 Expressive slider. Dragging moves the handle
+ * with a tick per stop; the choice is kept once, on release. [leading] receives the option under the handle.
+ */
+@Composable
+internal fun <T> BrinkSettingsStepSlider(title: String, selected: T, options: List<T>, label: (T) -> String,
+    enabled: Boolean, labelEveryStop: Boolean = options.size <= 5, leading: (@Composable (T) -> Unit)? = null,
+    change: (T) -> Unit) {
+    if (options.isEmpty()) return
+    val feedback = LocalBrinkFeedback.current
+    val selectedIndex = options.indexOf(selected).coerceAtLeast(0)
+    val slider = remember(selectedIndex, options.size) {
+        SliderState(selectedIndex.toFloat(), (options.size - 2).coerceAtLeast(0), 0f..options.lastIndex.coerceAtLeast(1).toFloat())
+    }
+    val index = slider.value.roundToInt().coerceIn(0, options.lastIndex)
+    val labels = options.map { brinkUiLabel(label(it)) }
+    val value = labels[index]
+    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+        BrinkSettingsValueHeader(title, value, MaterialTheme.typography.titleLargeEmphasized,
+            leading?.let { glyph -> { glyph(options[index]) } })
+        if (options.size < 2) return@Column
+        Slider(
+            state = slider,
+            onValueChange = { next ->
+                if (next.roundToInt() != slider.value.roundToInt()) feedback(BrinkHaptic.SliderTick)
+                slider.value = next
+            },
+            onValueChangeFinished = {
+                val chosen = options[slider.value.roundToInt().coerceIn(0, options.lastIndex)]
+                if (enabled && chosen != selected) change(chosen)
+            },
+            enabled = enabled,
+            // Plain values only: a state read inside semantics crashes recycled list rows (see BrinkUpNext).
+            modifier = Modifier.fillMaxWidth().semantics {
+                contentDescription = title
+                stateDescription = value
+            },
+        )
+        val stops = if (labelEveryStop) labels.indices.toList() else listOf(0, options.lastIndex)
+        BrinkSliderStopLabels(stops.map { labels[it] }, stops.map { it / options.lastIndex.toFloat() },
+            selected = stops.indexOf(index))
+    }
+}
+
+/** Stop names under a slider, each centred on its stop and kept inside the track and clear of its neighbours. */
+@Composable
+private fun BrinkSliderStopLabels(labels: List<String>, fractions: List<Float>, selected: Int) {
+    val colors = MaterialTheme.colorScheme
+    Layout(content = {
+        labels.forEachIndexed { index, text ->
+            Text(text, style = if (index == selected) MaterialTheme.typography.labelMediumEmphasized else MaterialTheme.typography.labelMedium,
+                color = if (index == selected) colors.onSurface else colors.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }, modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val gap = 4.dp.roundToPx()
+        // Edge labels sit inside the track, so a middle label may use two thirds of the distance between stops.
+        val slot = if (labels.size > 2) 2 * width / (3 * (labels.size - 1)) - gap else width / 2 - gap
+        val placeables = measurables.map { it.measure(Constraints(maxWidth = slot.coerceAtLeast(0))) }
+        layout(width, placeables.maxOfOrNull { it.height } ?: 0) {
+            placeables.forEachIndexed { index, placeable ->
+                val center = (fractions[index] * width).roundToInt()
+                placeable.placeRelative((center - placeable.width / 2).coerceIn(0, (width - placeable.width).coerceAtLeast(0)), 0)
+            }
+        }
+    }
+}
+
 @Composable
 internal fun BrinkSettingsAction(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
-    enabled: Boolean = true, onClick: () -> Unit) {
+    enabled: Boolean = true, onClick: () -> Unit) = BrinkSettingsActionRow(title, subtitle, icon, enabled, literal = false, onClick)
+
+/** [literal]: names (shows, folders, playlists, speakers, the user's own name and email) are shown as written. */
+@Composable
+internal fun BrinkSettingsAction(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
+    enabled: Boolean = true, literal: Boolean, onClick: () -> Unit) = BrinkSettingsActionRow(title, subtitle, icon, enabled, literal, onClick)
+
+@Composable
+private fun BrinkSettingsActionRow(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
+    enabled: Boolean, literal: Boolean, onClick: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
-    ListItem(content = { Text(brinkUiLabel(title)) },
-        supportingContent = if (subtitle.isBlank()) null else ({ Text(brinkUiLabel(subtitle)) }),
+    ListItem(content = { Text(if (literal) title else brinkUiLabel(title)) },
+        supportingContent = if (subtitle.isBlank()) null else ({ Text(if (literal) subtitle else brinkUiLabel(subtitle)) }),
         leadingContent = { BrinkShapedIcon(icon, MaterialShapes.Circle, MaterialTheme.colorScheme.secondaryContainer,
             MaterialTheme.colorScheme.onSecondaryContainer, size = 40.dp) },
-        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) }, enabled = enabled,
+        trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) }, enabled = enabled,
         modifier = Modifier.heightIn(min = if (subtitle.isBlank()) 56.dp else 72.dp),
         onClick = { feedback(BrinkHaptic.Press); onClick() },
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))

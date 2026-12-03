@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">गतिः, ध्वनिः, स्किपश्च</string>
+    <string name="brink_settings_category_general_summary">श्रवणस्य मूलगतिः, ऑडियो-प्रभावाः, स्किप-बटनानि च</string>
+    <string name="brink_settings_category_playback">प्लेबैक-बेडटाइमौ च</string>
+    <string name="brink_settings_category_playback_summary">स्वतःवादनम्, पुनरारम्भः, टाइमराः, प्लेयर-प्रदर्शनं च</string>
+    <string name="brink_settings_category_up_next_summary">टैप्-क्रिया, शफलः, पङ्क्तेः स्वाइप्-क्रियाश्च</string>
+    <string name="brink_settings_category_home_sections_summary">श्रवणं निरन्तरं कुरुत शेल्फं दर्शयत वा गोपयत वा</string>
+    <string name="brink_settings_category_notifications_summary">मीडिया-नियन्त्रणानि, लॉक-स्क्रीन्, नूतनाः एपिसोडाश्च</string>
+    <string name="brink_settings_category_appearance">रूपं भावश्च</string>
+    <string name="brink_settings_category_appearance_summary">थीम, आर्टवर्क, विजेट्, शॉर्टकट् च</string>
+    <string name="brink_settings_category_inbox">एपिसोड-सूचयः</string>
+    <string name="brink_settings_category_inbox_summary">एपिसोड-बटनानि, प्रकाशन-वातायनानि, समूहीकरणं फिल्टराश्च</string>
+    <string name="brink_settings_category_storage">संग्रहः दत्तांशश्च</string>
+    <string name="brink_settings_category_storage_summary">उपयोगः, शोधनं, स्थानं, मोबाइल-दत्तांशश्च</string>
+    <string name="brink_settings_category_auto_archive">स्वतः अभिलेखः</string>
+    <string name="brink_settings_category_auto_archive_summary">श्रुतान् निष्क्रियांश्च एपिसोडान् अभिलेखागारे स्थापयन्तु</string>
+    <string name="brink_settings_category_auto_download_summary">आगामिसूची, नूतनाः एपिसोडाः, प्लेलिस्ट्, सीमाश्च</string>
+    <string name="brink_settings_category_auto_add">आगामिसूच्यां स्वतः योजयत</string>
+    <string name="brink_settings_category_auto_add_summary">चितानां पॉडकास्टानां नूतनान् प्रकाशनान् योजयत</string>
+    <string name="brink_settings_category_headphones_summary">पूर्ववर्ती परवर्ती च बटने, बुकमार्क-ध्वनिः</string>
+    <string name="brink_settings_category_import_export">आयातः निर्यातश्च</string>
+    <string name="brink_settings_category_import_export_summary">OPML, अन्यानि एप्स्, बैकअप् च</string>
+    <string name="brink_settings_category_privacy_summary">Brink किं कुत्र च रक्षति</string>
+    <string name="brink_settings_category_advanced_summary">सीक्-याथार्थ्यं कैशिङ्गं च</string>
+    <string name="brink_settings_category_help">साहाय्यं प्रतिक्रिया च</string>
+    <string name="brink_settings_category_help_summary">प्लेबैक-समस्याः निदानानि च</string>
+    <string name="brink_settings_category_about_summary">Brink इत्येतत् मूल्यांकयत, अनुज्ञापत्राणि, संस्करणं च</string>
+    <string name="brink_settings_group_general">सामान्यम्</string>
+    <string name="brink_settings_group_queue">भवतः पङ्क्तिः</string>
+    <string name="brink_settings_group_storage">डाउनलोड्स् संग्रहश्च</string>
+    <string name="brink_settings_group_privacy">गोपनीयता उन्नतं च</string>
+    <string name="brink_settings_group_help">साहाय्यं समर्थनं च</string>
+</resources>

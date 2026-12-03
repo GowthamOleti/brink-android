@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Velocitât, sun e salt</string>
+    <string name="brink_settings_category_general_summary">Velocitât di scolt predefinide, efiets audio e botons di salt</string>
+    <string name="brink_settings_category_playback">Riproduzion e Ore di dormî</string>
+    <string name="brink_settings_category_playback_summary">Riproduzion automatiche, ripresse, temporizadôrs e visualizazion dal letôr</string>
+    <string name="brink_settings_category_up_next_summary">Azion al tocjâ, casuâl e azions di strissinament de code</string>
+    <string name="brink_settings_category_home_sections_summary">Mostre o plate la sezion Continue a scoltâ</string>
+    <string name="brink_settings_category_notifications_summary">Controi multimedia, schermade di bloc e episodis gnûfs</string>
+    <string name="brink_settings_category_appearance">Aspiet</string>
+    <string name="brink_settings_category_appearance_summary">Teme, copertinis, widget e scurtis</string>
+    <string name="brink_settings_category_inbox">Listis di episodis</string>
+    <string name="brink_settings_category_inbox_summary">Botons dai episodis, finestris di publicazion, ingrumament e filtris</string>
+    <string name="brink_settings_category_storage">Archiviazion e dâts</string>
+    <string name="brink_settings_category_storage_summary">Ûs, netament, posizion e dâts mobii</string>
+    <string name="brink_settings_category_auto_archive">Archiviazion automatiche</string>
+    <string name="brink_settings_category_auto_archive_summary">Archivie i episodis scoltâts e inativs</string>
+    <string name="brink_settings_category_auto_download_summary">In code, episodis gnûfs, playlist e limits</string>
+    <string name="brink_settings_category_auto_add">Zonte in automatic a In code</string>
+    <string name="brink_settings_category_auto_add_summary">Zonte lis novitâts dai podcast sielts</string>
+    <string name="brink_settings_category_headphones_summary">Botons precedent e sucessîf, sun dai segnalibris</string>
+    <string name="brink_settings_category_import_export">Impuartâ e espuartâ</string>
+    <string name="brink_settings_category_import_export_summary">OPML, altris app e copiis di sigurece</string>
+    <string name="brink_settings_category_privacy_summary">Ce che Brink al cjape e dulà</string>
+    <string name="brink_settings_category_advanced_summary">Precision de ricercje e cache</string>
+    <string name="brink_settings_category_help">Jutori e opinions</string>
+    <string name="brink_settings_category_help_summary">Problemis di riproduzion e diagnostichis</string>
+    <string name="brink_settings_category_about_summary">Vude Brink, licencis e version</string>
+    <string name="brink_settings_group_general">Gjenerâl</string>
+    <string name="brink_settings_group_queue">La tô code</string>
+    <string name="brink_settings_group_storage">Scarichi e archiviazion</string>
+    <string name="brink_settings_group_privacy">Riservatece e avanzât</string>
+    <string name="brink_settings_group_help">Jutori e assistence</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Kiirus, heli ja vahelejätmine</string>
+    <string name="brink_settings_category_general_summary">Vaikimisi kuulamiskiirus, heliefektid ja vahelejätmise nupud</string>
+    <string name="brink_settings_category_playback">Taasesitus ja Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Automaatesitus, jätkamine, taimerid ja mängija kuva</string>
+    <string name="brink_settings_category_up_next_summary">Puudutustoiming, segamine ja järjekorra pühkimistoimingud</string>
+    <string name="brink_settings_category_home_sections_summary">Näita või peida jaotis Jätka kuulamist</string>
+    <string name="brink_settings_category_notifications_summary">Meedia juhtnupud, lukustuskuva ja uued episoodid</string>
+    <string name="brink_settings_category_appearance">Välimus ja tunnetus</string>
+    <string name="brink_settings_category_appearance_summary">Teema, kaaned, vidinad ja otseteed</string>
+    <string name="brink_settings_category_inbox">Episoodide loendid</string>
+    <string name="brink_settings_category_inbox_summary">Episoodide nupud, ilmumisaknad, rühmitamine ja filtrid</string>
+    <string name="brink_settings_category_storage">Salvestusruum ja andmed</string>
+    <string name="brink_settings_category_storage_summary">Kasutus, puhastus, asukoht ja mobiilne andmeside</string>
+    <string name="brink_settings_category_auto_archive">Automaatne arhiveerimine</string>
+    <string name="brink_settings_category_auto_archive_summary">Arhiveeri kuulatud ja mitteaktiivsed episoodid</string>
+    <string name="brink_settings_category_auto_download_summary">Järgmisena, uued episoodid, esitusloendid ja piirangud</string>
+    <string name="brink_settings_category_auto_add">Automaatne lisamine järjekorda Järgmisena</string>
+    <string name="brink_settings_category_auto_add_summary">Lisa valitud podcastide uued episoodid</string>
+    <string name="brink_settings_category_headphones_summary">Eelmise ja järgmise nupud, järjehoidja heli</string>
+    <string name="brink_settings_category_import_export">Import ja eksport</string>
+    <string name="brink_settings_category_import_export_summary">OPML, muud rakendused ja varukoopiad</string>
+    <string name="brink_settings_category_privacy_summary">Mida Brink hoiab ja kus</string>
+    <string name="brink_settings_category_advanced_summary">Kerimistäpsus ja vahemällu salvestamine</string>
+    <string name="brink_settings_category_help">Abi ja tagasiside</string>
+    <string name="brink_settings_category_help_summary">Taasesituse probleemid ja diagnostika</string>
+    <string name="brink_settings_category_about_summary">Hinda Brinki, litsentsid ja versioon</string>
+    <string name="brink_settings_group_general">Üldine</string>
+    <string name="brink_settings_group_queue">Sinu järjekord</string>
+    <string name="brink_settings_group_storage">Allalaadimised ja salvestusruum</string>
+    <string name="brink_settings_group_privacy">Privaatsus ja täiustatud</string>
+    <string name="brink_settings_group_help">Abi ja tugi</string>
+</resources>

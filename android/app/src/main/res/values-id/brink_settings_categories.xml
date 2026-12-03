@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Kecepatan, suara &amp; lompat</string>
+    <string name="brink_settings_category_general_summary">Kecepatan dengar default, efek audio, dan tombol lompat</string>
+    <string name="brink_settings_category_playback">Pemutaran &amp; Waktu Tidur</string>
+    <string name="brink_settings_category_playback_summary">Putar otomatis, lanjutkan, timer, dan tampilan pemutar</string>
+    <string name="brink_settings_category_up_next_summary">Aksi ketuk, acak, dan aksi geser antrean</string>
+    <string name="brink_settings_category_home_sections_summary">Tampilkan atau sembunyikan rak Lanjutkan Mendengarkan</string>
+    <string name="brink_settings_category_notifications_summary">Kontrol media, layar kunci, dan episode baru</string>
+    <string name="brink_settings_category_appearance">Tampilan &amp; Nuansa</string>
+    <string name="brink_settings_category_appearance_summary">Tema, sampul, widget, dan pintasan</string>
+    <string name="brink_settings_category_inbox">Daftar Episode</string>
+    <string name="brink_settings_category_inbox_summary">Tombol episode, jendela rilis, pengelompokan, dan filter</string>
+    <string name="brink_settings_category_storage">Penyimpanan &amp; Data</string>
+    <string name="brink_settings_category_storage_summary">Penggunaan, pembersihan, lokasi, dan data seluler</string>
+    <string name="brink_settings_category_auto_archive">Arsip Otomatis</string>
+    <string name="brink_settings_category_auto_archive_summary">Arsipkan episode yang sudah diputar dan tidak aktif</string>
+    <string name="brink_settings_category_auto_download_summary">Berikutnya, episode baru, playlist, dan batas</string>
+    <string name="brink_settings_category_auto_add">Tambah Otomatis ke Berikutnya</string>
+    <string name="brink_settings_category_auto_add_summary">Tambahkan rilis baru dari podcast pilihan</string>
+    <string name="brink_settings_category_headphones_summary">Tombol sebelumnya dan berikutnya, suara markah</string>
+    <string name="brink_settings_category_import_export">Impor &amp; Ekspor</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aplikasi lain, dan cadangan</string>
+    <string name="brink_settings_category_privacy_summary">Yang disimpan Brink dan lokasinya</string>
+    <string name="brink_settings_category_advanced_summary">Akurasi pencarian dan cache</string>
+    <string name="brink_settings_category_help">Bantuan &amp; masukan</string>
+    <string name="brink_settings_category_help_summary">Masalah pemutaran dan diagnostik</string>
+    <string name="brink_settings_category_about_summary">Beri nilai Brink, lisensi, dan versi</string>
+    <string name="brink_settings_group_general">Umum</string>
+    <string name="brink_settings_group_queue">Antrean Anda</string>
+    <string name="brink_settings_group_storage">Unduhan &amp; Penyimpanan</string>
+    <string name="brink_settings_group_privacy">Privasi &amp; Lanjutan</string>
+    <string name="brink_settings_group_help">Bantuan &amp; Dukungan</string>
+</resources>

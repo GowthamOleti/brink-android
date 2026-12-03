@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Hindi available sa ngayon ang Apple sign-in. Pakisubukang muli.</string>
     <string name="brink_apple_sign_in_waiting">Tapusin ang pag-sign in gamit ang Apple sa iyong browser, pagkatapos ay bumalik sa Brink.</string>
     <string name="brink_apple_signed_in">Naka-sign in gamit ang Apple</string>
-    <string name="brink_assistant_description">Maghanap ng mga episode sa Brink, pamahalaan ang Up Next, i-save ang mga download at bookmark, kontrolin ang pag-playback, at magtakda ng sleep timer.</string>
+    <string name="brink_assistant_description">Maghanap ng mga episode sa Brink, pamahalaan ang Susunod, i-save ang mga download at bookmark, kontrolin ang pag-playback, at magtakda ng sleep timer.</string>
     <string name="brink_assistant_playback_channel">Mga kahilingan sa pag-playback</string>
     <string name="brink_assistant_playback_message">I-tap ang Brink notification para buksan ang episode, pagkatapos ay pindutin ang Play.</string>
     <string name="brink_assistant_playback_title">Buksan ang episode noong Brink</string>
@@ -106,9 +106,9 @@
     <string name="brink_bedtime_update">I-update ang timer</string>
     <string name="brink_bottom_player">Ibabang Nabigasyon</string>
     <string name="brink_car_download_episode">I-download ang episode</string>
-    <string name="brink_car_queue_last">Idagdag sa dulo ng Up Next</string>
+    <string name="brink_car_queue_last">Idagdag sa dulo ng Susunod</string>
     <string name="brink_car_queue_next">Maglaro sa susunod</string>
-    <string name="brink_card_cover">Takpan</string>
+    <string name="brink_card_cover">Pabalat</string>
     <string name="brink_card_editorial">Editoryal</string>
     <string name="brink_card_format">Format</string>
     <string name="brink_card_minimal">Minimal</string>
@@ -167,7 +167,7 @@
     <string name="brink_empty_inbox_yesterday">Walang release kahapon</string>
     <string name="brink_empty_internet_settings">Mga setting ng Internet</string>
     <string name="brink_empty_liked">Walang liked episodes</string>
-    <string name="brink_empty_liked_support">Tulad ng isang episode upang mahanap ito dito.</string>
+    <string name="brink_empty_liked_support">I-like ang isang episode para makita ito rito.</string>
     <string name="brink_empty_offline">Walang koneksyon sa internet</string>
     <string name="brink_empty_offline_chapters">Kumonekta sa internet upang i-load ang mga marker ng kabanata para sa episode na ito.</string>
     <string name="brink_empty_offline_inbox">Kumonekta para tingnan ang iyong mga sinusundan na podcast para sa mga bagong episode.</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">Walang laman ang playlist na ito</string>
     <string name="brink_empty_playlist_support">Gumamit ng menu ng isang episode para idagdag ito sa playlist na ito.</string>
     <string name="brink_empty_playlists">Wala pang mga playlist</string>
-    <string name="brink_empty_queue">Walang laman ang Up Next</string>
-    <string name="brink_empty_queue_search">Walang katugmang mga episode sa Up Next</string>
+    <string name="brink_empty_queue">Walang laman ang Susunod</string>
+    <string name="brink_empty_queue_search">Walang katugmang mga episode sa Susunod</string>
     <string name="brink_empty_recent_listening">Walang kamakailang pakikinig</string>
     <string name="brink_empty_recent_listening_support">Makinig sa isang episode upang makita ang aktibidad mula sa huling 30 araw dito.</string>
     <string name="brink_empty_search_support">Subukan ang ibang paghahanap o i-clear ang field ng paghahanap.</string>
@@ -199,7 +199,7 @@
     <string name="brink_episode_play_from">I-play mula sa %1$s</string>
     <string name="brink_episode_season_number">Season %1$d</string>
     <string name="brink_history_empty_detail">Lalabas dito ang mga episode pagkatapos mong simulan ang pakikinig.</string>
-    <string name="brink_history_episodes">Mga yugto sa kasaysayan</string>
+    <string name="brink_history_episodes">Mga episode sa kasaysayan</string>
     <string name="brink_history_more">Mag-load ng higit pa · %1$d ng %2$d</string>
     <string name="brink_history_no_episodes">Wala pang history ng pakikinig</string>
     <string name="brink_history_search_empty">Subukan ang pamagat ng episode o pangalan ng podcast.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Hindi kilalang petsa ng pakikinig</string>
     <string name="brink_history_yesterday">Kahapon</string>
     <string name="brink_home_filter_priority">Priyoridad</string>
-    <string name="brink_home_filter_releases">Mga paglabas ng filter</string>
+    <string name="brink_home_filter_releases">I-filter ang mga bagong labas</string>
     <string name="brink_home_filter_this_week">Ngayong linggo</string>
     <string name="brink_home_filter_yesterday">Kahapon</string>
     <string name="brink_inbox_expected_empty">Walang inaasahang paglalabas ngayon o bukas.</string>
@@ -232,16 +232,17 @@
     <string name="brink_label_archive_these_and_older">I-archive ang mga ito at mas luma (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d magagamit na mga episode</string>
     <string name="brink_label_brink_action">Brink aksyon</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Ang mga nakumpletong subscription ay pinananatili. I-import muli ang file upang muling subukan; nilaktawan ang mga umiiral na sumusunod.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Pinapanatili ang mga nakumpletong subscription. I-import muli ang file para subukan ulit; nilalaktawan ang mga palabas na sinusundan na.</string>
     <string name="brink_label_customize_inbox">I-customize ang Inbox</string>
     <string name="brink_label_delete">Tanggalin %1$s?</string>
+    <string name="brink_bookmark_delete_title">Tanggalin ang bookmark na ito?</string>
     <string name="brink_label_downloaded">%1$d na-download</string>
     <string name="brink_label_episode_artwork">Episode artwork: %1$s</string>
     <string name="brink_label_episodes">%1$d mga yugto</string>
     <string name="brink_label_episodes_2">%1$s mga yugto</string>
     <string name="brink_label_filters">Mga filter</string>
     <string name="brink_label_group">Grupo</string>
-    <string name="brink_label_hide_played">Naglaro si Hide</string>
+    <string name="brink_label_hide_played">Itago ang na-play na</string>
     <string name="brink_label_hide_show_from_inbox">Itago ang palabas mula sa Inbox</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ay hindi na-download. Gumagamit ang streaming ng mobile data.</string>
     <string name="brink_label_length_genre_filters">Mga filter ng haba at genre</string>
@@ -264,7 +265,7 @@
     <string name="brink_label_releases_from">Mga release mula sa</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Alisin ang %1$s at ang audio nito sa device na ito. Hindi na ito maaaring bawiin.</string>
     <string name="brink_label_remove_from">Alisin sa %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Alisin ang mga offline na kopya para sa hanggang %1$d napiling mga episode. Ang mga kopya na kasalukuyang nagpe-play o nasa Up Next ay pinapanatili. Mananatili sa iyong library ang mga episode at naka-save na sandali.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Alisin ang mga offline na kopya para sa hanggang %1$d napiling mga episode. Pinapanatili ang mga kopyang kasalukuyang nagpe-play o nasa Susunod. Mananatili sa iyong library ang mga episode at naka-save na sandali.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Alisin ang %1$d naghihintay na mga yugto. Patuloy na naglalaro ang episode ng paglalaro, at maaari mong ibalik ang listahan mula sa kasaysayan ng pila.</string>
     <string name="brink_label_rows">Mga hilera</string>
     <string name="brink_label_saved_at">Na-save sa %1$s</string>
@@ -279,7 +280,7 @@
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos direktang nag-stream ng audio ng publisher. Nalalapat lang sa teleponong ito ang pag-trim ng katahimikan at pagpapalakas ng volume.</string>
     <string name="brink_label_sort">Pagbukud-bukurin</string>
     <string name="brink_label_speaker_controls">Mga kontrol ng speaker</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Mga nagsasalita tungkol dito Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Mga speaker sa Wi-Fi na ito</string>
     <string name="brink_label_stop_and_continue_on_phone">Huminto at magpatuloy sa telepono</string>
     <string name="brink_label_stop_import">Itigil ang pag-import</string>
     <string name="brink_label_unhide">I-unhide</string>
@@ -340,7 +341,7 @@
     <string name="brink_notification_refresh_channel">Pag-refresh ng podcast</string>
     <string name="brink_notification_refresh_progress">%1$d ng %2$d palabas</string>
     <string name="brink_notification_refreshing">Nagre-refresh ng mga podcast</string>
-    <string name="brink_notification_reminder_body">Ang iyong mga podcast at Up Next ay handa na kapag handa ka na.</string>
+    <string name="brink_notification_reminder_body">Handa na ang iyong mga podcast at Susunod kapag handa ka na.</string>
     <string name="brink_notification_reminder_channel">Mga paalala sa pakikinig</string>
     <string name="brink_notification_reminder_title">Oras para sa mabuting pakikinig</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -358,7 +359,7 @@
     <string name="brink_onboarding_google">Magpatuloy sa Google</string>
     <string name="brink_onboarding_guest">Magpatuloy bilang panauhin</string>
     <string name="brink_onboarding_import_action">Mag-import</string>
-    <string name="brink_onboarding_import_detail">Dalhin ang mga podcast na sinusundan mo na mula sa Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Dalhin ang mga podcast na sinusundan mo na sa Pocket Casts at iba pang podcast app.</string>
     <string name="brink_onboarding_import_progress">%1$d ng %2$d nasuri</string>
     <string name="brink_onboarding_import_skip">Laktawan sa ngayon</string>
     <string name="brink_onboarding_import_summary">%1$d sinundan · %2$d sinundan na · %3$d hindi magagamit</string>
@@ -369,7 +370,7 @@
     <string name="brink_onboarding_no_feeds_saved">Hindi masundan ang ilang podcast. Subukang muli o pumili ng iba pang palabas.</string>
     <string name="brink_onboarding_opml_card_detail">Pumili ng file ng mga subscription na na-export mula sa Pocket Casts.</string>
     <string name="brink_onboarding_opml_help">Paano ako makakakuha ng OPML file?</string>
-    <string name="brink_onboarding_opml_help_footnote">Dinadala ng OPML file ang iyong mga sinusundan na palabas. Ang mga na-play na episode at mga posisyon sa pakikinig ay hindi nagpapatuloy.</string>
+    <string name="brink_onboarding_opml_help_footnote">Dinadala ng OPML file ang iyong mga sinusundang palabas. Hindi nadadala ang mga na-play na episode at mga posisyon sa pakikinig.</string>
     <string name="brink_onboarding_opml_help_title">Mag-export ng OPML file</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">I-tap ang Import at Export OPML.</string>
@@ -398,7 +399,7 @@
     <string name="brink_onboarding_screenshot_tip_library">Sa Pocket Casts, buksan ang Mga Podcast, i-tap ang tatlong tuldok na menu, pagkatapos ay piliin ang Listahan sa ilalim ng Layout.</string>
     <string name="brink_onboarding_screenshot_tip_names">Panatilihing ganap na nakikita ang mga pangalan ng palabas. Maaari kang pumili ng hanggang 10 screenshot.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Binabasa ng Brink ang mga larawan sa device na ito at gumagamit ng malamang na mga pangalan ng palabas para sa paghahanap ng direktoryo.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Suriin ang mga laban at piliin kung aling mga palabas ang susundan.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Suriin ang mga tugma at piliin kung aling mga palabas ang susundan.</string>
     <string name="brink_onboarding_screenshot_title">Mag-upload ng mga screenshot</string>
     <string name="brink_onboarding_screenshot_unavailable">Hindi available ang paghahanap sa podcast. Kumonekta muli at subukang muli.</string>
     <string name="brink_onboarding_search">Maghanap ng mga podcast</string>
@@ -409,13 +410,15 @@
     <string name="brink_onboarding_start">Simulan ang pakikinig</string>
     <string name="brink_onboarding_suggestions">Pumili ng mga podcast na susundan</string>
     <string name="brink_onboarding_suggestions_detail">Subaybayan ang ilang palabas para makapagsimula. Lumalaki ang iyong feed sa paligid nila.</string>
+    <string name="brink_onboarding_follow_requirement">Sundan ang hindi bababa sa %1$d podcast para matapos ang pag-set up ng Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d sa %2$d podcast</string>
     <string name="brink_onboarding_tap_to_continue">Mag-tap kahit saan para magpatuloy</string>
     <string name="brink_onboarding_top_chart">Nangunguna sa %1$s</string>
     <string name="brink_onboarding_topics">Piliin kung ano ang gusto mo</string>
     <string name="brink_onboarding_topics_detail">I-tap ang mga paksa na parang ikaw. Brink patuloy na natututo habang nakikinig ka.</string>
     <string name="brink_open_show">Buksan ang palabas</string>
     <string name="brink_playback_audio">Bilis at tunog</string>
-    <string name="brink_playback_autoplay">Patuloy na maglaro pagkatapos ng Up Next</string>
+    <string name="brink_playback_autoplay">Patuloy na mag-play pagkatapos ng Susunod</string>
     <string name="brink_playback_custom_audio">I-customize ang bilis at tunog</string>
     <string name="brink_playback_custom_skip">I-customize ang mga pindutan ng laktawan</string>
     <string name="brink_playback_defaults_summary">Ginagamit ng mga podcast na sumusunod sa mga default ng app.</string>
@@ -436,13 +439,13 @@
     <string name="brink_player_episode_notes">Mga tala sa episode</string>
     <string name="brink_player_episode_video">Episode video</string>
     <string name="brink_player_move_earlier">Ilipat %1$s mas maaga</string>
-    <string name="brink_player_move_later">Ilipat %1$s mamaya</string>
+    <string name="brink_player_move_later">Ilipat pababa ang %1$s</string>
     <string name="brink_player_move_to_top_of_more">Ilipat %1$s sa tuktok ng Higit pa</string>
     <string name="brink_player_position">Posisyon ng playback</string>
-    <string name="brink_player_prioritize_more_actions">Unahin ang Higit pang mga aksyon</string>
+    <string name="brink_player_prioritize_more_actions">Unahin ang mga aksyon sa Higit pa</string>
     <string name="brink_player_prioritize_more_actions_hint">Piliin kung aling mga shortcut ang unang lalabas sa Higit pa.</string>
     <string name="brink_player_speed_description">Bilis ng pag-playback, %1$s beses</string>
-    <string name="brink_player_strip">Strip ng Manlalaro</string>
+    <string name="brink_player_strip">Strip ng Player</string>
     <string name="brink_player_strip_description">Naka-dock sa ibaba ng navigation bar sa mga compact na layout ng portrait.</string>
     <string name="brink_podcast_settings_alerts">Mga alerto sa bagong episode</string>
     <string name="brink_podcast_settings_archive_rules">Aling mga episode ang i-archive</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Hindi mabuksan ng tagapili ng larawan. Subukan muli.</string>
     <string name="brink_profile_remove_photo">Alisin ang larawan</string>
     <string name="brink_profile_system_notifications">Mga notification ng system</string>
+    <string name="brink_profile_backup_account_detail">Pamahalaan ang mga backup at tingnan ang mga naka-save na bersyon.</string>
     <string name="brink_profile_theme">Light at dark mode</string>
     <string name="brink_profile_view_stats">Tingnan ang mga istatistika ng pakikinig</string>
     <string name="brink_publisher_ad_skip">Laktawan ang ad na may marka ng publisher</string>
@@ -475,18 +479,18 @@
     <string name="brink_queue_hide_search">Itago ang paghahanap</string>
     <string name="brink_queue_history_add_missing">Magdagdag ng mga nawawalang episode</string>
     <string name="brink_queue_history_replace">Palitan ang Susunod</string>
-    <string name="brink_queue_history_replace_description">Papalitan ng mga na-save na episode ang naghihintay na mga episode. Ang iyong episode ng paglalaro ay nananatili kung nasaan ito.</string>
-    <string name="brink_queue_history_replace_title">Palitan ang iyong Up Next queue?</string>
+    <string name="brink_queue_history_replace_description">Papalitan ng mga na-save na episode ang mga naghihintay na episode. Mananatili sa puwesto nito ang episode na kasalukuyang nagpe-play.</string>
+    <string name="brink_queue_history_replace_title">Palitan ang queue ng iyong Susunod?</string>
     <string name="brink_queue_open_inbox">Buksan ang Inbox</string>
     <string name="brink_queue_play_time">Maglaro · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s umalis</string>
+    <string name="brink_queue_row_time_left">%1$s ang natitira</string>
     <string name="brink_queue_search">Maghanap sa Susunod</string>
     <string name="brink_queue_search_count">%1$d ng %2$d mga episode ay tumutugma</string>
-    <string name="brink_queue_search_failed">Hindi mahanap ang Up Next</string>
+    <string name="brink_queue_search_failed">Hindi makapaghanap sa Susunod</string>
     <string name="brink_queue_search_hint">Ipakita, episode, o tala</string>
-    <string name="brink_queue_searching">Hinahanap ang Susunod...</string>
+    <string name="brink_queue_searching">Naghahanap sa Susunod…</string>
     <string name="brink_queue_time_known">%1$s · %2$s kilala</string>
-    <string name="brink_queue_time_left">%1$s · %2$s umalis</string>
+    <string name="brink_queue_time_left">%1$s · %2$s ang natitira</string>
     <string name="brink_search_bookmarks">Maghanap ng mga bookmark</string>
     <string name="brink_search_collection">Maghanap ng mga episode</string>
     <string name="brink_search_downloads">Maghanap ng mga download</string>
@@ -495,8 +499,8 @@
     <string name="brink_select_shown">Piliin ang ipinapakita</string>
     <string name="brink_settings_home_sections">Mga Seksyon ng Tahanan</string>
     <string name="brink_settings_update_preferences">I-update ang Mga Kagustuhan</string>
-    <string name="brink_show_listened">%1$s ng %2$s nakinig</string>
-    <string name="brink_show_listened_unknown_duration">%1$s nakinig</string>
+    <string name="brink_show_listened">%1$s sa %2$s ang napakinggan</string>
+    <string name="brink_show_listened_unknown_duration">%1$s ang napakinggan</string>
     <string name="brink_sleep_timer_notification">Brink timer ng pagtulog</string>
     <string name="brink_sleep_timer_remaining">Oras na natitira</string>
     <string name="brink_stats_all_time">Sa lahat ng oras</string>
@@ -511,7 +515,12 @@
     <string name="brink_strip_timer_off">Naka-off ang timer</string>
     <string name="brink_strip_timer_on">Naka-on ang timer</string>
     <string name="brink_sync_checking">Sinusuri ang Google Drive para sa iyong library...</string>
-    <string name="brink_sync_continue_offline">Magpatuloy habang nakabinbin ang pag-sync</string>
+    <string name="brink_sync_continue_offline">Magpatuloy habang nagsusuri ang Brink</string>
+    <string name="brink_sync_recovery_waiting">Naghihintay hanggang handa nang i-restore ang iyong library</string>
+    <string name="brink_sync_recovery_review">May nakitang backup sa Google account na ito</string>
+    <string name="brink_sync_recovery_permission">Payagan ang access sa Google Drive para hanapin ang iyong Brink backup</string>
+    <string name="brink_sync_recovery_failed">Hindi ma-check ng Brink kung may backup. Ligtas ang iyong library sa teleponong ito.</string>
+    <string name="brink_sync_recovery_retry">Maghanap ng backup</string>
     <string name="brink_sync_failed">Hindi matapos ang Google sync. Ang iyong lokal na library ay naka-save sa teleponong ito.</string>
     <string name="brink_sync_no_backup">Wala pang naka-save na library sa Google account na ito</string>
     <string name="brink_sync_now">I-sync ngayon</string>
@@ -528,16 +537,16 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Isang tahimik na notification habang sinusuri ng Brink ang mga podcast. Nangangailangan ng mga notification na payagan.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Ang isang palabas ay maaaring nasa isang folder.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Tungkol sa</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Itala ang bilis ng pag-playback sa natitirang oras ng player</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Isaalang-alang ang bilis ng pag-playback sa natitirang oras ng player</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Mga aksyon</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Magdagdag ng bookmark upang bumalik sa eksaktong timestamp nito o mag-save ng tala.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Magdagdag ng mga episode sa Up Next mula sa kanilang mga menu.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Magdagdag ng mga episode sa Susunod mula sa kanilang mga menu.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Magdagdag ng mga release sa hinaharap mula sa mga napiling podcast. Hindi idinaragdag ang mga kasalukuyang episode kapag pinagana mo ang isang panuntunan.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Magdagdag ng mga na-import na file sa Up Next</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Magdagdag ng mga na-import na file sa Susunod</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Magdagdag ng mga bagong episode</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Magdagdag ng mga kontrol sa pag-playback at direktang ruta sa iyong library.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Magdagdag ng palabas sa Home screen</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Idagdag sa dulo ng Up Next</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Idagdag sa dulo ng Susunod</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Idagdag sa playlist</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Idagdag sa pila</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Ayusin ang natitirang oras</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">I-archive ang mga na-play na episode</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Nakatago ang mga naka-archive na episode sa iyong feed. Ang mga offline na kopya at nakabinbing mga entry sa pila ay tinanggal; mananatiling naka-save ang kasaysayan ng pakikinig, mga gusto at mga bookmark.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Ini-archive ang paglalaro ng episode at ipe-play ang susunod</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Ayusin ang custom na order...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Ayusin ang custom na pagkakasunod-sunod…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Mga kontrol sa artwork at playback</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Artwork sa lock screen</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Magtanong bago i-play ang isang episode na hindi na-download</string>
@@ -598,7 +607,7 @@
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Hindi ma-load ang mga setting ng awtomatikong queue.</string>
     <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Pinapanatili ng mga awtomatikong panuntunan ang kasalukuyang episode, Susunod at mga bookmark. Pinapanatili ang mga gustong episode maliban kung naka-enable sa itaas. Ibinabalik ng pag-unarchive ang visibility nang hindi nagda-download muli.</string>
     <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Awtomatikong Susunod</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Awtomatikong Susunod na mga podcast</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Mga podcast sa Awtomatikong Susunod</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Ang awtomatikong trabaho ay naghihintay para sa sapat na baterya at imbakan. Android ay maaaring maantala ito. Ang pag-stream ng cache ay pansamantala; gamitin ang Download para sa isang naka-save na offline na kopya.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Awtomatikong sundan ang isang podcast kapag pinatugtog mo ang isa sa mga episode nito</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
@@ -639,14 +648,14 @@
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Pumili ng preset o magtakda ng custom na countdown.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Pumili ng folder</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Piliin kung paano magsisimula muli ang oras ng pagtulog.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Piliin kung gaano kalayo ang tumalon pabalik at pasulong ang manlalaro.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Piliin kung gaano kalayo tumatalon pabalik at pasulong ang player.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Pumili ng mga agwat para sa podcast na ito</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Piliin ang OPML file</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Pumili ng mga podcast</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Pumili ng mga shortcut at ang kanilang pagkakasunud-sunod. Ang iba ay nananatili sa ilalim ng More.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Pumili ng mga shortcut at ang kanilang pagkakasunud-sunod. Ang iba ay nananatili sa ilalim ng Higit pa.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Pumili ng mga palabas</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Pumili ng mga palabas mula sa kanilang mga setting ng palabas. Ang mga kasalukuyang pag-download ay pinapanatili kapag nagbago ang limitasyong ito.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Piliin ang pangunahing row button at ang unang queue swipe. Mananatili sa Higit pa ang mga tahasang Play at queue action.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Piliin ang pangunahing button ng row at ang unang swipe sa queue. Mananatili sa Higit pa ang mga tahasang aksyon na I-play at queue.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Piliin ang bagong-episode na tunog at vibration sa Android na mga setting</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Pumili ng mga paksa upang i-personalize ang pagtuklas</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Pumili ng hanggang 100 podcast. Maaaring i-import ng mga tatanggap ang OPML file na ito; naglalaman ito ng mga link ng feed at walang kasaysayan ng pakikinig.</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Piliin kung saan lalabas ang mga release sa hinaharap mula sa podcast na ito.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Piliin kung aling mga smart playlist ang may kasamang mga episode mula sa palabas na ito.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Linisin ang mga na-play na awtomatikong pag-download</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Maaliwalas</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">I-clear</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">I-clear lahat</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">I-clear ang cache ng artwork</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">I-clear ang paghahanap sa bookmark</string>
@@ -671,7 +680,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Isara ang manlalaro</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Isara ang paghahanap</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Isara ang pagpili</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Isara ang ipakita ang mga bookmark</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Isara ang mga bookmark ng palabas</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Kulay</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Compact na widget ng player</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Kumonekta Google Drive</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Kasalukuyang episode</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Kasalukuyang timer</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Mga custom na pagkilos sa media</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Pasadyang order</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Pasadyang pagkakasunod-sunod</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Custom na pag-playback</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Mga custom na agwat ng paglaktaw</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Araw-araw na paalala sa pakikinig</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Idiskonekta</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Idiskonekta Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Idiskonekta Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Tumuklas at maghanap ng rehiyon</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Rehiyon para sa pagtuklas at paghahanap</string>
     <string name="brink_ui_display_34e108" formatted="false">Display</string>
     <string name="brink_ui_done_11a676" formatted="false">Tapos na</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">I-download lahat…</string>
@@ -723,7 +732,7 @@
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Mga download sa mobile data</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Shortcut sa pag-download</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Tagal</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ang mga tagal ng order ay tumutukoy sa oras na nakinig na.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Isinasaalang-alang ng pagkakasunod-sunod ayon sa tagal ang oras na napakinggan na.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">I-edit ang pangalan</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Tapusin ang pag-playback</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Mga aksyon sa episode</string>
@@ -751,24 +760,24 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Hanapin sa transcript</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Maghanap ng mga podcast</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Naghahanap ng mga nakumpletong podcast file at nire-restore ang kanilang mga offline na link. Pinapanatili ang audio sa device na ito; walang na-download o natanggal.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Tapusin ang episode na ito at i-play ang susunod sa Up Next</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Tapusin ang episode na ito at i-play ang susunod sa Susunod</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Ayusin ang mga pag-download</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Pangalan ng folder</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Mga folder</string>
-    <string name="brink_ui_follow_641d1e" formatted="false">Sundin</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Sundan</string>
     <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Sundin ang isang podcast upang makita ang mga release nito sa iyong Inbox.</string>
     <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Sundin ang isang palabas upang idagdag ito sa folder na ito.</string>
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Sundin ang isang RSS feed</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Sundin ang bawat podcast sa isang na-export na file ng subscription</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Sundin ang pag-playback</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Subaybayan ang mga palabas na iyong nilalaro</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Sundan ang mga palabas na iyong pine-play</string>
     <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Mga sinusubaybayang palabas, gusto, Susunod, mga playlist, bookmark, progreso ng pakikinig, profile, at mga kagustuhan. Ang mga pag-download ng audio at mga na-import na audio file ay mananatili sa iyong telepono. Ang mga backup ay pribadong data ng app sa iyong Google Drive; hindi sila nagsi-sync sa iCloud o nagsasama ng mga pagbabago sa pagitan ng mga device.</string>
     <string name="brink_ui_following_344b42" formatted="false">Sumusunod</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Makakuha ng alerto kapag naglabas ng episode ang palabas na ito</string>
     <string name="brink_ui_go_to_show_7a36ae" formatted="false">Pumunta sa palabas</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive backup at portable recovery file</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Mga yugto ng pangkat</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Pangkat na hindi nai-file na mga palabas na nagbabahagi ng isang kategorya. Walang magbabago hanggang sa gumawa ka ng folder.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Ipangkat ang mga episode</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Ipangkat ang mga hindi nai-file na palabas na may iisang kategorya. Walang magbabago hanggang sa gumawa ka ng folder.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Mga gabay at mga detalye ng contact</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptic feedback</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Nagkakaproblema?</string>
@@ -777,10 +786,10 @@
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Tulong sa web</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Itago ang notification kapag naka-pause</string>
     <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Itago ang mga napiling episode, alisin ang kanilang mga offline na kopya at alisin ang mga ito sa Susunod. Ang kasalukuyang episode ay pinananatili. Mananatiling naka-save ang mga likes, bookmark at history ng pakikinig. Ang pag-alis sa archive ay hindi nagda-download muli.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Itago ang episode na ito at alisin ang pag-download nito at nakabinbing Up Next entry. Mananatiling naka-save ang status sa pakikinig, mga gusto at mga bookmark. Ang kasalukuyang episode ay pinananatili.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Itago ang episode na ito, alisin ang offline na kopya nito at alisin ito sa Up Next. Ang kasalukuyang episode ay pinananatili. Mananatiling naka-save ang mga likes, bookmark at history ng pakikinig.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Itago ang episode na ito at alisin ang download nito at ang nakabinbing entry nito sa Susunod. Mananatiling naka-save ang status sa pakikinig, mga gusto at mga bookmark. Ang kasalukuyang episode ay pinananatili.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Itago ang episode na ito, alisin ang offline na kopya nito at alisin ito sa Susunod. Ang kasalukuyang episode ay pinananatili. Mananatiling naka-save ang mga like, bookmark at history ng pakikinig.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Kasaysayan</string>
-    <string name="brink_ui_home_3a7869" formatted="false">Bahay</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Tahanan</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Home screen</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Paano pinangangasiwaan ng Brink ang iyong impormasyon</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Magmana ng default na pagkakasunud-sunod at pagpapangkat</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Pagpapatuloy ng matalinong pag-playback</string>
     <string name="brink_ui_interests_756aae" formatted="false">Mga interes</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro at resume</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Panatilihin ang isang kopya ng kasalukuyang episode at Susunod bilang isang playlist. Ang Up Next mismo ay hindi nagbabago.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro at pagpapatuloy</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Panatilihin ang isang kopya ng kasalukuyang episode at Susunod bilang isang playlist. Hindi nagbabago ang Susunod mismo.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Panatilihin ang isang kopya ng file</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Panatilihin ang pinakabagong mga episode</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Panatilihing gising ang screen</string>
@@ -813,17 +822,17 @@
     <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Mag-iwan ng review sa Google Play</string>
     <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Hayaang may mag-scan sa episode na ito</string>
     <string name="brink_ui_library_backup_3bc589" formatted="false">Library Backup</string>
-    <string name="brink_ui_library_dc20b3" formatted="false">Aklatan</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Library</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Mga lisensya at paunawa para sa open-source na software na kasama sa Brink. Ang mga kasamang source file ay available sa ibaba.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Mga lisensya at pagkilala sa pinagmulan</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Tulad ng napili</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">I-like ang napili</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Mga ni-like na episode lang</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limitasyon sa bawat palabas</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Pangalan ng listahan</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Makinig sa ilang episode at lalabas dito ang iyong mga nangungunang palabas.</string>
     <string name="brink_ui_listened_320591" formatted="false">Nakinig</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Oras ng paalala sa pakikinig</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Kasama sa oras ng pakikinig ang kasaysayan ng pakikinig ng teleponong ito. Ang oras na natipid ay binibilang mula noong nagsimula ang mga istatistika. Ang mga istatistika ay hindi bahagi ng mga backup.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Kasama sa oras ng pakikinig ang kasaysayan ng pakikinig ng teleponong ito. Binibilang ang oras na natipid mula nang magsimula ang mga istatistika. Kasama ang mga istatistika sa mga backup; papalitan ng pag-restore ng isa ang mga istatistika ng teleponong ito.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Mga kabuuan ng pakikinig, oras na natipid at ang iyong taunang recap ay magsisimulang muli mula sa zero. Ang kasaysayan ng pakikinig ay pinananatili.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Mag-load ng higit pang mga podcast</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Naglo-load ng mga kabanata…</string>
@@ -834,12 +843,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Pamahalaan ang mga pag-download</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manu-manong paglilinis</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ginagamit ng mga manu-manong pag-download ang setting ng mobile-data sa itaas</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ginagamit ng mga manual na pag-download ang setting ng mobile-data sa Storage at paggamit ng data</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ginagamit ng mga manual na pag-download ang setting ng mobile-data sa Imbakan at Data</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Markahan bilang nilalaro</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Naglaro si Mark</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Hindi na nilalaro si Mark</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Markahan bilang na-play</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Markahan bilang hindi pa na-play</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max na minuto</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Kautusan ng pagkilos ng media</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Pagkakasunod-sunod ng mga aksyon ng media</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minuto</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Higit pang mga aksyon</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Higit pa</string>
@@ -849,7 +858,7 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Lumipat ng mas maaga</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Ilipat ang mga kasalukuyang download</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Lumipat mamaya</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Ang paglipat ay lalabas pataas o pababa. Ang mga bagong palabas ay sumali sa dulo.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Ilipat pataas o pababa ang mga palabas. Sa dulo napupunta ang mga bagong palabas.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Ang paglipat ng palabas dito ay nag-aalis nito sa dati nitong folder.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Pangalan</string>
     <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Expressive · 0.1.0</string>
@@ -876,9 +885,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Wala pa dito</string>
     <string name="brink_ui_notifications_788011" formatted="false">Mga abiso</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Mga abiso at kontrol ng media</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Naglalaro ngayon</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Nagpe-play ngayon</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">ng pakikinig</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Pinapanatili ng Off ang pag-download ng mga episode na nagustuhan mo</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kapag naka-off, pinapanatili ang mga download ng mga episode na nagustuhan mo</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offline na pakikinig</string>
     <string name="brink_ui_older_03281c" formatted="false">Mas matanda</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Hindi available ang mga online na resulta</string>
@@ -887,25 +896,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Habang nagcha-charge lang</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Buksan ang mga episode na naka-save sa device na ito</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Buksan ang Library</string>
-    <string name="brink_ui_open_player" formatted="false">Buksan ang manlalaro</string>
+    <string name="brink_ui_open_player" formatted="false">Buksan ang player</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Buksan ang player kapag nagsimula ang playback</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Mga lisensyang open source</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Buksan ang Susunod</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Pagbubukas ng episode…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Nagbubukas sa sandaling ito sa Brink</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Binubuksan ang episode…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Magbubukas sa puntong ito sa Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Opsyonal. Ang Brink ay walang mga server: mananatili ang iyong account sa teleponong ito, at ang mga backup ay mapupunta lamang sa isang pribadong folder sa iyong Drive.</string>
     <string name="brink_ui_order_6be090" formatted="false">Umorder</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Mag-paste ng web address na naghahatid ng OPML file</string>
     <string name="brink_ui_pause_858e4b" formatted="false">I-pause</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">I-personalize ulit</string>
-    <string name="brink_ui_play_436e61" formatted="false">Maglaro</string>
+    <string name="brink_ui_play_436e61" formatted="false">I-play</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Magpatugtog ng maikling tono kapag may naka-save na bookmark ng headphone</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">I-play ang episode</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Huling laro</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">I-play sa huli</string>
     <string name="brink_ui_play_latest_146143" formatted="false">I-play ang pinakabago</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Maglaro sa susunod</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">I-play ang mga notification</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">I-play ang Susunod sa tapikin</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">I-play nang susunod</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Mag-play kahit may notification</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">I-play ang Susunod kapag tinapik</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">I-play ang video bilang audio</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Pag-playback</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Nagbago ang pag-playback. Subukang buksan muli ang mga pagkilos na ito.</string>
@@ -916,7 +925,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Bilis ng playback</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Awtomatikong hihinto ang pag-playback kapag natapos na ang timer na ito.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Pinatugtog</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Manlalaro</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Player</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Mga shortcut ng player</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Pangalan ng playlist</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Mga playlist</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Ang nakaraan at susunod na mga button sa mga headphone, kotse at Bluetooth device</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Nalalapat ang mga nauna at susunod na command sa bawat podcast, kabilang ang Bluetooth device.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Nakaraang button</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Unahin ang paghahanap ng katumpakan</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Unahin ang katumpakan sa pagtalon sa posisyon</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Priority show</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Pagkapribado</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Patakaran sa privacy</string>
@@ -977,8 +986,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">I-restore ang iyong library</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Nire-restore ang iyong library…</string>
     <string name="brink_ui_resume_listening" formatted="false">Ipagpatuloy ang pakikinig</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ipagpatuloy ang pakikinig shortcut</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Ipagpatuloy ang pag-rewind</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Shortcut para ipagpatuloy ang pakikinig</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Mag-rewind kapag nagpapatuloy</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Pagpapanatili</string>
     <string name="brink_ui_retry_942087" formatted="false">Subukan muli</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Subukang muli ang mga detalye ng episode</string>
@@ -1040,26 +1049,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Naka-sign in sa Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Laktawan pabalik</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Laktawan ang mga pindutan</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Laktawan ang mga kontrol</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Mga kontrol sa paglaktaw</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Laktawan ang pag-decode ng video sa mga video podcast para makatipid ng data at baterya</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Lumaktaw pasulong</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Laktawan ang intro</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Laktawan outro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Laktawan ang outro</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Laktawan ang katahimikan</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Mas mabagal ngunit eksaktong paghahanap sa ilang MP3 file. Nalalapat sa susunod na episode na na-load.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Mas mabagal pero eksaktong pagtalon sa posisyon sa ilang MP3 file. Nalalapat sa susunod na episode na ilo-load.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Mga matalinong playlist</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Na-save ang mga snapshot bago magpalit ng queue. Pinapalitan ng pagpapanumbalik ang Up Next habang pinapanatili ang kasalukuyang episode at ang estado ng pag-playback nito.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Na-save ang mga snapshot bago magbago ang queue. Pinapalitan ng pag-restore ang Susunod habang pinapanatili ang kasalukuyang episode at ang estado ng pag-playback nito.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Ang ilang mga file ay hindi ma-verify bilang kumpleto. Sila ay pinananatiling walang pagbabago.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Pagbukud-bukurin ang mga episode</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Tunog at panginginig ng boses</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Bilis at audio effect</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Ang bilis at mga audio effect ay maaaring ipasadya para sa bawat podcast.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Bilis at epekto</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Larawan ng parisukat, kuwento o landscape</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Parisukat, story o landscape na larawan</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Magsimula sa kasalukuyang posisyon</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Simulan ang pakikinig</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Mga hakbang para sa Apple Podcasts, Spotify, Pocket Casts at iba pa</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Itigil at isara ang episode na ito. Nananatili ang Up Next.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Itigil at isara ang episode na ito. Nananatili ang Susunod.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Huminto sa isang natural na pahinga sa halip na isang nakatakdang oras.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Imbakan</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Stream</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Iyon lang muna</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Hindi ma-load ang episode. Ang iyong library ay hindi nagbabago.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Lalabas ang unang dalawang aksyon sa notification at lock screen. Android Auto ay maaaring magpakita ng higit pa.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Ang paglalaro ng episode at ang Up Next ay palaging pinapanatili.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Palaging pinapanatili ang nagpe-play na episode at ang Susunod.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Ang publisher ay hindi nagsama ng mga tala ng episode.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Walang nababasang teksto ang transcript ng publisher. Available pa rin ang mga tala sa episode.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
@@ -1094,19 +1103,19 @@
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Alisin sa archive ang lahat ng episode</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Alisin sa archive</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">Hindi nai-file</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Hindi tulad ng napili</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">I-unlike ang napili</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Hindi nilalaro</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Sa susunod</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Susunod</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Susunod na order</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Pataas Susunod na pag-swipe</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Pagkakasunod-sunod ng Susunod</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Pag-swipe sa Susunod</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Hanggang limang minuto bilang audio, video, card o link</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Gumamit ng link</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Gumamit ng maximum kahit man lang hangga\'t minimum.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Gumamit ng maximum na kasinghaba man lang ng minimum.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Gamitin ang mga default ng app</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Gamitin ang mga default ng app o pumili ng mga panuntunan para sa palabas na ito.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Gumamit ng iba\'t ibang bilis at epekto para sa podcast na ito</string>
-    <string name="brink_ui_use_library_order_3b7603" formatted="false">Gamitin ang library order</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Gamitin ang pagkakasunod-sunod ng Library</string>
     <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Gamitin ang iyong huling oras ng pagtulog timer</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Ginagamit ang iyong awtomatikong pag-download ng network at mga setting ng baterya</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">Paglakas ng boses</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Ano ang nailigtas</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Ano ang nag-stand out?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Kapag naabot na ang limitasyon</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kapag natapos na ang Up Next, patuloy na i-play ang susunod na hindi na-play na episode mula sa palabas, playlist, Mga Download o Listahan ng mga ni-like kung saan ka huling naglaro</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kapag natapos na ang Susunod, patuloy na i-play ang susunod na hindi pa na-play na episode mula sa palabas, playlist, Mga Download o listahan ng Nagustuhan kung saan ka huling nag-play</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Habang nagpe-play ang audio at Brink ay bukas</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi lang</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Malawak na widget ng player</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">May mga tala</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Nagtatrabaho sa Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Maaari mong isara ang sheet na ito habang nagpapatuloy ang tseke.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ang iyong kasalukuyang pag-playback, Up Next, mga pag-download at history ng pakikinig ay mananatiling hindi nagbabago.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Mananatiling hindi nagbabago ang iyong kasalukuyang pag-playback, Susunod, mga download at history ng pakikinig.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Ang iyong mga episode, download, bookmark at history ng pakikinig ay mananatili sa library.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Ang iyong mga sinusubaybayang palabas, episode at download ay mananatili sa iyong library. Dapat i-edit muna ang mga smart playlist na gumagamit ng folder na ito.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Ang iyong Inbox</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">pangalan mo</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Ang iyong susunod na magandang pakikinig ay magsisimula dito</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Ang iyong nakaraang pila ay lilitaw dito pagkatapos alisin, i-clear, pag-uri-uriin o palitan ang mga episode.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Malinaw ang iyong pila</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Walang laman ang iyong pila</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Lalabas dito ang iyong mga na-save na episode.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Aalisin ang iyong history ng paghahanap sa teleponong ito.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Ang iyong mga nangungunang palabas</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Iyong mga paksa</string>
     <string name="brink_youtube_empty">Walang mga na-verify na video na magagamit para sa pinagmulang ito.</string>
     <string name="brink_youtube_link_label">YouTube channel, playlist, o link ng video</string>
-    <string name="brink_youtube_lookup">Tumingin sa taas</string>
+    <string name="brink_youtube_lookup">Hanapin</string>
     <string name="brink_youtube_open">Buksan sa YouTube</string>
     <string name="brink_youtube_open_link">Magbukas ng YouTube link</string>
     <string name="brink_youtube_podcasts">Mga Podcast sa YouTube</string>

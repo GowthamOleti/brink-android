@@ -5,10 +5,6 @@ package club.cred.brink
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.PlayCircleOutline
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -27,14 +23,14 @@ internal fun LazyListScope.brinkYouTubeDirectory(channels: List<BrinkYouTubeDire
     item(key = "youtube-heading") {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.brink_youtube_podcasts), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            if (channels.size > 4) TextButton(onClick = toggleExpanded) {
+            if (channels.size > 4) TextButton(onClick = toggleExpanded, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(if (expanded) R.string.brink_youtube_show_less else R.string.brink_youtube_see_all))
             }
         }
     }
     items(if (expanded) channels else channels.take(4), key = { "youtube:${it.sourceId}" }) { channel ->
         ListItem(onClick = { open(channel) }, content = { Text(channel.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            leadingContent = { Icon(Icons.Default.PlayCircleOutline, null) })
+            leadingContent = { Icon(BrinkSymbols.PlayCircleOutline, null) })
     }
 }
 
@@ -45,8 +41,8 @@ internal fun BrinkYouTubeLinkDialog(initialLink: String, onOpen: (BrinkYouTubeCa
     BrinkAlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.brink_youtube_open_link)) },
         text = { OutlinedTextField(link, { link = it.take(2_048) }, singleLine = true,
             label = { Text(stringResource(R.string.brink_youtube_link_label)) }) },
-        confirmButton = { TextButton(onClick = { source?.let(onOpen) }, enabled = source != null) { Text(stringResource(R.string.brink_youtube_lookup)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(onClick = { source?.let(onOpen) }, enabled = source != null, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_youtube_lookup)) } },
+        dismissButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable
@@ -66,7 +62,7 @@ internal fun BrinkYouTubeUploadsSheet(title: String, source: BrinkYouTubeCatalog
     BrinkPlaybackModalSheet(title, onDismiss) {
         item(key = "open-youtube") {
             FilledTonalButton(onClick = { openBrinkLink(context, source.url) }, shapes = ButtonDefaults.shapes()) {
-                Icon(Icons.AutoMirrored.Filled.OpenInNew, null)
+                Icon(BrinkSymbols.OpenInNew, null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.brink_youtube_open))
             }
@@ -78,19 +74,19 @@ internal fun BrinkYouTubeUploadsSheet(title: String, source: BrinkYouTubeCatalog
             }
             failed -> item(key = "unavailable") {
                 EmptyCollection(stringResource(R.string.brink_empty_youtube_unavailable),
-                    stringResource(R.string.brink_youtube_unavailable), Icons.Default.PlayCircleOutline, compact = true) {
-                    BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { retry++ }
+                    stringResource(R.string.brink_youtube_unavailable), BrinkSymbols.PlayCircleOutline, compact = true) {
+                    BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), BrinkSymbols.Refresh) { retry++ }
                 }
             }
             rows == null -> item(key = "loading") { BrinkRowSkeletons(artworkSize = 0.dp, rowHeight = 64.dp, trailing = true) }
             rows.isEmpty() -> item(key = "empty") {
-                EmptyCollection(stringResource(R.string.brink_youtube_empty), "", Icons.Default.PlayCircleOutline, compact = true)
+                EmptyCollection(stringResource(R.string.brink_youtube_empty), "", BrinkSymbols.PlayCircleOutline, compact = true)
             }
             else -> items(rows, key = BrinkYouTubeCatalog.Video::id) { video ->
                 ListItem(onClick = { openBrinkLink(context, video.url) },
                     content = { Text(video.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                     supportingContent = if (video.durationMs > 0) ({ Text(brinkDuration(video.durationMs)) }) else null,
-                    trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) })
+                    trailingContent = { Icon(BrinkSymbols.OpenInNew, null) })
             }
         }
     }

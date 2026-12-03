@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Хурд, дуу &amp; алгасах</string>
+    <string name="brink_settings_category_general_summary">Сонсох анхдагч хурд, аудио эффект болон алгасах товчнууд</string>
+    <string name="brink_settings_category_playback">Тоглуулалт ба Унтах цаг</string>
+    <string name="brink_settings_category_playback_summary">Автомат тоглуулалт, үргэлжлүүлэх, таймер болон тоглуулагчийн дэлгэц</string>
+    <string name="brink_settings_category_up_next_summary">Товших үйлдэл, холих болон дарааллын шудрах үйлдлүүд</string>
+    <string name="brink_settings_category_home_sections_summary">Үргэлжлүүлэн сонсох тавиурыг харуулах эсвэл нуух</string>
+    <string name="brink_settings_category_notifications_summary">Медиа удирдлага, түгжээтэй дэлгэц болон шинэ ангиуд</string>
+    <string name="brink_settings_category_appearance">Гадаад төрх ба мэдрэмж</string>
+    <string name="brink_settings_category_appearance_summary">Загвар, зураг, виджет болон товчлолууд</string>
+    <string name="brink_settings_category_inbox">Ангийн жагсаалт</string>
+    <string name="brink_settings_category_inbox_summary">Ангийн товчнууд, нийтлэх цонх, бүлэглэлт болон шүүлтүүр</string>
+    <string name="brink_settings_category_storage">Хадгалалт ба өгөгдөл</string>
+    <string name="brink_settings_category_storage_summary">Ашиглалт, цэвэрлэгээ, байршил болон гар утасны дата</string>
+    <string name="brink_settings_category_auto_archive">Автомат архив</string>
+    <string name="brink_settings_category_auto_archive_summary">Сонссон болон идэвхгүй ангиудыг архивлах</string>
+    <string name="brink_settings_category_auto_download_summary">Дараагийнх, шинэ ангиуд, жагсаалтууд болон хязгаарууд</string>
+    <string name="brink_settings_category_auto_add">Дараагийнх руу автоматаар нэмэх</string>
+    <string name="brink_settings_category_auto_add_summary">Сонгосон подкастуудын шинэ ангиудыг нэмэх</string>
+    <string name="brink_settings_category_headphones_summary">Өмнөх ба дараагийн товчнууд, хавчуургын дуу</string>
+    <string name="brink_settings_category_import_export">Импорт ба экспорт</string>
+    <string name="brink_settings_category_import_export_summary">OPML, бусад апп болон нөөцлөлт</string>
+    <string name="brink_settings_category_privacy_summary">Brink юуг хаана хадгалдаг</string>
+    <string name="brink_settings_category_advanced_summary">Урагшлуулах нарийвчлал болон кэш</string>
+    <string name="brink_settings_category_help">Тусламж ба санал хүсэлт</string>
+    <string name="brink_settings_category_help_summary">Тоглуулалтын асуудал болон оношилгоо</string>
+    <string name="brink_settings_category_about_summary">Brink-г үнэлэх, лиценз болон хувилбар</string>
+    <string name="brink_settings_group_general">Ерөнхий</string>
+    <string name="brink_settings_group_queue">Таны дараалал</string>
+    <string name="brink_settings_group_storage">Татаж авсан зүйлс ба хадгалалт</string>
+    <string name="brink_settings_group_privacy">Нууцлал ба дэвшилтэт</string>
+    <string name="brink_settings_group_help">Тусламж ба дэмжлэг</string>
+</resources>

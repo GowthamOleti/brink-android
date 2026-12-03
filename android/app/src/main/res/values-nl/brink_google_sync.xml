@@ -13,8 +13,13 @@
     <string name="brink_sync_no_backup">Er is nog geen bibliotheek opgeslagen in dit Google-account</string>
     <string name="brink_sync_reconnect">Log opnieuw in om de Google-synchronisatie te hervatten</string>
     <string name="brink_sync_failed">Synchronisatie met Google kon niet worden voltooid. Je lokale bibliotheek is opgeslagen op deze telefoon.</string>
-    <string name="brink_sync_continue_offline">Doorgaan terwijl de synchronisatie wacht</string>
-    <string name="brink_backup_cloud_included">Google Drive bewaart privékopieën van je gevolgde podcasts, likes, wachtrij, afspeellijsten, bladwijzers, luistervoortgang en -statistieken, profiel en voorkeuren. Na herstel worden afleveringsnotities opgehaald uit de feed van elke podcast en kun je afleveringen opnieuw downloaden. Schakel back-ups van geïmporteerde audio in om je eigen bestanden te bewaren.</string>
+    <string name="brink_sync_continue_offline">Doorgaan terwijl Brink controleert</string>
+    <string name="brink_sync_recovery_waiting">Wachten tot je bibliotheek klaar is om te herstellen</string>
+    <string name="brink_sync_recovery_review">Er is een back-up gevonden in dit Google-account</string>
+    <string name="brink_sync_recovery_permission">Geef toegang tot Google Drive om je Brink-back-up te zoeken</string>
+    <string name="brink_sync_recovery_failed">Brink kon niet zoeken naar een back-up. Je bibliotheek is veilig op deze telefoon.</string>
+    <string name="brink_sync_recovery_retry">Zoeken naar back-up</string>
+    <string name="brink_backup_cloud_included">Google Drive bewaart privékopieën van je gevolgde podcasts, likes, ‘Hierna’, afspeellijsten, bladwijzers, luistervoortgang en -statistieken, profiel en voorkeuren. Na herstel worden afleveringsnotities opgehaald uit de feed van elke podcast en kun je afleveringen opnieuw downloaden. Schakel back-ups van geïmporteerde audio in om je eigen bestanden te bewaren.</string>
     <string name="brink_link_title">Synchroniseren met iPhone</string>
     <string name="brink_link_accounts">Apple- en Google-accounts koppelen</string>
     <string name="brink_link_sign_in_both">Log in met Google en Apple om je Brink-bibliotheek met je iPhone te delen.</string>

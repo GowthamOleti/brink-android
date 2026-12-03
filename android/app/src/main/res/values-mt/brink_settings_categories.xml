@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Veloċità, ħoss u qbiż</string>
+    <string name="brink_settings_category_general_summary">Veloċità predefinita tas-smigħ, effetti tal-awdjo u buttuni tal-qbiż</string>
+    <string name="brink_settings_category_playback">Playback u Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Awto-play, tkomplija, timers u d-dehra tal-plejer</string>
+    <string name="brink_settings_category_up_next_summary">Azzjoni tal-ittappjar, shuffle u azzjonijiet tas-swipe tal-kju</string>
+    <string name="brink_settings_category_home_sections_summary">Uri jew aħbi x-xelf Kompli Isma\'</string>
+    <string name="brink_settings_category_notifications_summary">Kontrolli tal-midja, lock screen u episodji ġodda</string>
+    <string name="brink_settings_category_appearance">Dehra u Ħass</string>
+    <string name="brink_settings_category_appearance_summary">Tema, artwork, widgets u shortcuts</string>
+    <string name="brink_settings_category_inbox">Listi tal-Episodji</string>
+    <string name="brink_settings_category_inbox_summary">Buttuni tal-episodji, twieqi tal-ħruġ, raggruppament u filtri</string>
+    <string name="brink_settings_category_storage">Ħażna u Dejta</string>
+    <string name="brink_settings_category_storage_summary">Użu, tindif, post u dejta mobbli</string>
+    <string name="brink_settings_category_auto_archive">Arkivju Awtomatiku</string>
+    <string name="brink_settings_category_auto_archive_summary">Arkivja episodji maħduma jew inattivi</string>
+    <string name="brink_settings_category_auto_download_summary">Up Next, episodji ġodda, playlists u limiti</string>
+    <string name="brink_settings_category_auto_add">Żid Awtomatikament ma\' Up Next</string>
+    <string name="brink_settings_category_auto_add_summary">Żid ħruġ ġdid minn podcasts magħżula</string>
+    <string name="brink_settings_category_headphones_summary">Buttuni preċedenti u li jmiss, ħoss tal-bookmark</string>
+    <string name="brink_settings_category_import_export">Importazzjoni u Esportazzjoni</string>
+    <string name="brink_settings_category_import_export_summary">OPML, apps oħra u backups</string>
+    <string name="brink_settings_category_privacy_summary">Dak li Brink iżomm u fejn</string>
+    <string name="brink_settings_category_advanced_summary">Eżattezza tal-isseekjar u caching</string>
+    <string name="brink_settings_category_help">Għajnuna u feedback</string>
+    <string name="brink_settings_category_help_summary">Problemi tal-playback u dijanjostika</string>
+    <string name="brink_settings_category_about_summary">Ivvaluta Brink, liċenzji u verżjoni</string>
+    <string name="brink_settings_group_general">Ġenerali</string>
+    <string name="brink_settings_group_queue">Il-Kju Tiegħek</string>
+    <string name="brink_settings_group_storage">Downloads u Ħażna</string>
+    <string name="brink_settings_group_privacy">Privatezza u Avvanzat</string>
+    <string name="brink_settings_group_help">Għajnuna u Appoġġ</string>
+</resources>

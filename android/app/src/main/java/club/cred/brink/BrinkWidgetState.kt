@@ -30,6 +30,22 @@ internal data class BrinkWidgetState(
         BrinkWidgetPhase.Error -> if (offline) "Offline · tap play to retry" else "Playback stopped · tap play to retry"
         else -> if (offline) "Offline · $showTitle" else showTitle
     }
+    /** What the widget draws: [title] and [detail] in the app language. The English properties stay for tests. */
+    fun title(context: Context): String = when {
+        episodeId != null -> title
+        title == "Ready when you are" -> context.getString(R.string.brink_ui_ready_when_you_are_aec132)
+        title == "Open Brink" -> context.getString(R.string.brink_ui_open_brink_e18465)
+        else -> title
+    }
+    fun detail(context: Context): String = when (phase) {
+        BrinkWidgetPhase.Restoring -> context.getString(R.string.brink_ui_restoring_your_library_61bde3)
+        BrinkWidgetPhase.Empty -> if (episodeId == null && showTitle == "Choose an episode in Brink")
+            context.getString(R.string.brink_ui_choose_an_episode_in_brink_906343) else showTitle
+        BrinkWidgetPhase.Buffering -> context.getString(R.string.brink_ui_loading_audio_011ae4)
+        BrinkWidgetPhase.Error -> context.getString(if (offline) R.string.brink_ui_offline_tap_play_to_retry_3e2034
+            else R.string.brink_ui_playback_stopped_tap_play_to_retry_f62891)
+        else -> if (offline) context.getString(R.string.brink_ui_offline_947a0a, showTitle) else showTitle
+    }
 }
 internal object BrinkWidgetStateReader {
     fun phase(episodeId: String?, state: Int, playWhenReady: Boolean, error: Boolean, restoring: Boolean): BrinkWidgetPhase = when {

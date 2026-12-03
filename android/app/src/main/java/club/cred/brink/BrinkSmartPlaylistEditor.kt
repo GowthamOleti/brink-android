@@ -9,9 +9,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
@@ -31,6 +28,7 @@ private val smartRulesSaver = Saver<BrinkSmartRules, String>(
 @Composable
 internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<Show>, folders: List<BrinkFolder>,
     onSave: (String, BrinkSmartRules) -> Unit, onDismiss: () -> Unit) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val key = initial?.id ?: "new"
     var name by rememberSaveable(key) { mutableStateOf(initial?.name.orEmpty()) }
     // Unfollowed shows can't be listed or unchecked here, so they leave the selection. If none is left the saved
@@ -95,7 +93,7 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
                             extraCount > 0 -> stringResource(R.string.brink_label_selected, extraCount)
                             else -> null
                         },
-                        icon = if (moreRules) Icons.Default.ExpandLess else Icons.Default.ExpandMore) {
+                        icon = if (moreRules) BrinkSymbols.ExpandLess else BrinkSymbols.ExpandMore) {
                         feedback(BrinkHaptic.Press)
                         moreRules = !moreRules
                     }
@@ -109,7 +107,7 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
                             rules.downloaded, BrinkSmartDownload.entries, ::smartDownloadLabel) { rules = rules.copy(downloaded = it) }
                         SmartEditorChoice(stringResource(R.string.brink_label_releases_from),
                             rules.releasedWithinDays, listOf(null, 1, 3, 7, 14, 31),
-                            { if (it == null) "Any time" else if (it == 1) "Last 24 hours" else "Last $it days" }) {
+                            { if (it == null) "Any time" else if (it == 1) "Last 24 hours" else resources.getQuantityString(R.plurals.brink_ui_last_days_ecb83f, it, it) }) {
                             rules = rules.copy(releasedWithinDays = it)
                         }
                         Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
@@ -162,7 +160,7 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
 }
 
 @Composable
-private fun SmartEditorRow(title: String, value: String?, icon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+private fun SmartEditorRow(title: String, value: String?, icon: ImageVector = BrinkSymbols.KeyboardArrowRight,
     onClick: () -> Unit) {
     ListItem(onClick = onClick, content = { Text(title) },
         supportingContent = value?.let { { Text(it) } },
@@ -183,10 +181,10 @@ private fun <T> SmartEditorChoice(title: String, selected: T, options: List<T>, 
     var expanded by remember { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
     Box {
-        SmartEditorRow(title, brinkUiLabel(label(selected)), icon = Icons.Default.ArrowDropDown) { feedback(BrinkHaptic.Press); expanded = true }
+        SmartEditorRow(title, brinkUiLabel(label(selected)), icon = BrinkSymbols.ArrowDropDown) { feedback(BrinkHaptic.Press); expanded = true }
         DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option -> DropdownMenuItem(text = { Text(brinkUiLabel(label(option))) },
-                trailingIcon = { if (option == selected) Icon(Icons.Default.Check, null) },
+                trailingIcon = { if (option == selected) Icon(BrinkSymbols.Check, null) },
                 onClick = { feedback(BrinkHaptic.Selection); choose(option); expanded = false }) }
         }
     }
@@ -207,9 +205,9 @@ private fun SmartShowPicker(shows: List<Show>, selected: Set<String>, change: (S
             LazyColumn(Modifier.heightIn(max = 340.dp)) {
                 if (shows.isEmpty()) item {
                     EmptyCollection(stringResource(R.string.brink_library_no_follows), stringResource(R.string.brink_library_find_follows),
-                        Icons.Default.Podcasts, compact = true)
+                        BrinkSymbols.Podcasts, compact = true)
                 } else if (candidates.isEmpty()) item {
-                    EmptyCollection(stringResource(R.string.brink_library_no_matches), "", Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                    EmptyCollection(stringResource(R.string.brink_library_no_matches), "", BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
                     }
                 }
@@ -222,8 +220,8 @@ private fun SmartShowPicker(shows: List<Show>, selected: Set<String>, change: (S
                 if (candidates.size == 50) item { Text(stringResource(R.string.brink_ui_search_to_find_more_shows_204bde), style = MaterialTheme.typography.bodySmall) }
             }
         }
-    }, confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_done_11a676)) } },
-        dismissButton = { TextButton(onClick = { change(emptySet()); onDismiss() }) { Text(stringResource(R.string.brink_ui_all_followed_shows_de3968)) } })
+    }, confirmButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_done_11a676)) } },
+        dismissButton = { TextButton(onClick = { change(emptySet()); onDismiss() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_all_followed_shows_de3968)) } })
 }
 
 @Composable
@@ -245,16 +243,16 @@ private fun SmartFolderPicker(folders: List<BrinkFolder>, selected: String?, cha
                 }
                 if (folders.isEmpty()) item {
                     EmptyCollection(stringResource(R.string.brink_library_no_folders), stringResource(R.string.brink_ui_create_a_folder_in_library_first_215743),
-                        Icons.Default.Folder, compact = true)
+                        BrinkSymbols.Folder, compact = true)
                 } else if (candidates.isEmpty()) item {
-                    EmptyCollection(stringResource(R.string.brink_library_no_matches), "", Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                    EmptyCollection(stringResource(R.string.brink_library_no_matches), "", BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
                     }
                 }
                 if (candidates.size == 50) item { Text(stringResource(R.string.brink_ui_search_to_find_more_folders_82a8d3), style = MaterialTheme.typography.bodySmall) }
             }
         }
-    }, confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_done_11a676)) } })
+    }, confirmButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_done_11a676)) } })
 }
 
 internal fun smartStatusLabel(value: BrinkSmartStatus): String = when (value) {

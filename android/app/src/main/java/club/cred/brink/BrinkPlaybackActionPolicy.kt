@@ -26,13 +26,12 @@ internal object BrinkPlaybackActionPolicy {
     fun retryPosition(nativeMs: Long, lastKnownMs: Long): Long =
         if (nativeMs >= 0) nativeMs else lastKnownMs.coerceAtLeast(0)
 
-    fun errorMessage(code: Int): String = when (code) {
+    @androidx.annotation.StringRes
+    fun errorMessage(code: Int): Int = when (code) {
         PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
-            "Audio could not load. Check your connection, then retry."
-        PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS ->
-            "The publisher could not provide this audio. Try again in a moment."
-        PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ->
-            "This audio file is unavailable. Retry to use the available download or stream."
-        else -> "Audio could not play. Retry to continue from your current position."
+            R.string.brink_ui2_playback_error_network
+        PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> R.string.brink_ui2_playback_error_http
+        PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND -> R.string.brink_ui2_playback_error_missing
+        else -> R.string.brink_ui2_playback_error_generic
     }
 }

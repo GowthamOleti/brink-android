@@ -33,7 +33,8 @@ internal object BrinkLinkedLibrary {
     fun invalidate() { generation.incrementAndGet() }
 
     suspend fun synchronize(context: Context, model: BrinkViewModel? = null) = BrinkDriveBackup.mutex.withLock {
-        if (!BrinkGoogleSyncClient.available || model?.canCheckCloud == false) return@withLock
+        if (!BrinkGoogleSyncClient.available || model?.canCheckCloud == false ||
+            BrinkGoogleSync.recoveringOnSignIn(context)) return@withLock
         if (model == null && withContext(Dispatchers.IO) { BrinkStorage.googleSyncState(context).owner == null }) return@withLock
         val lease = generation.get()
         val coroutine = currentCoroutineContext()

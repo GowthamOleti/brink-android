@@ -10,7 +10,9 @@ internal data class BrinkOnboardingTopic(
 )
 
 internal object BrinkOnboardingPolicy {
-    const val Minimum = 3
+    const val MinimumTopics = 3
+    const val RequiredFollows = 6
+    private const val PersonalizationFollows = 3
     const val ShelfSize = 6
     const val ExpandedShelfSize = 12
     const val SetupCoverLimit = 7
@@ -45,7 +47,24 @@ internal object BrinkOnboardingPolicy {
     // First-run personalization is optional; replay can be dismissed without saving changes.
     fun offersTopicSkip(replay: Boolean) = !replay
 
-    fun firstPage(replay: Boolean) = if (replay) BrinkOnboardingPage.Topics else BrinkOnboardingPage.Welcome
+    fun followTarget(replay: Boolean) = if (replay) PersonalizationFollows else RequiredFollows
+
+    /** [skippedFollows]: first run with no suggestions to pick from (offline or unavailable) may finish with fewer follows. */
+    fun canFinish(replay: Boolean, followedCount: Int, skippedFollows: Boolean = false) =
+        replay || skippedFollows || followedCount >= RequiredFollows
+
+    /** First run offers "Continue without following" only when nothing can be picked: offline, or no suggestions loaded. */
+    fun offersFollowSkip(replay: Boolean, offline: Boolean, loading: Boolean, hasSuggestions: Boolean) =
+        !replay && !loading && (offline || !hasSuggestions)
+
+    fun suggestionTopics(selected: List<String>): List<BrinkOnboardingTopic> =
+        topics.filter { it.name in selected }.ifEmpty { topics.take(4) }
+
+    fun firstPage(replay: Boolean, signedInWithGoogle: Boolean) = when {
+        replay -> BrinkOnboardingPage.Topics
+        signedInWithGoogle -> BrinkOnboardingPage.Intro
+        else -> BrinkOnboardingPage.Welcome
+    }
 
     fun back(page: BrinkOnboardingPage, replay: Boolean): BrinkOnboardingPage? = when (page) {
         BrinkOnboardingPage.Intro -> BrinkOnboardingPage.Welcome
@@ -65,11 +84,11 @@ internal object BrinkOnboardingPolicy {
         .map { it.copy(episodes = emptyList(), description = "", podroll = emptyList(), publisherFeeds = emptyList()) }
         .toList()
 
-    fun remaining(followed: Set<String>, picks: Collection<String>) =
-        (Minimum - (followed.size + picks.asSequence().distinct().count { it !in followed })).coerceAtLeast(0)
+    fun remaining(followed: Set<String>, picks: Collection<String>, target: Int) =
+        (target - (followed.size + picks.asSequence().distinct().count { it !in followed })).coerceAtLeast(0)
 
     fun canContinueWithCurrentLibrary(loading: Boolean, followed: Set<String>, candidates: List<Show>, picks: List<String>) =
-        !loading && remaining(followed, candidates.map(Show::feedUrl) + picks) > 0
+        !loading && remaining(followed, candidates.map(Show::feedUrl) + picks, PersonalizationFollows) > 0
 
     fun imported(progress: BrinkSubscriptionImportProgress) = progress.added + progress.alreadyFollowed > 0
 }
@@ -84,5 +103,5 @@ internal sealed interface BrinkOnboardingImport {
     data class ReviewScreenshots(val result: BrinkScreenshotReview) : BrinkOnboardingImport
     data class Applying(val kind: BrinkOnboardingImportKind) : BrinkOnboardingImport
     data class Done(val kind: BrinkOnboardingImportKind, val progress: BrinkSubscriptionImportProgress) : BrinkOnboardingImport
-    data class Failed(val detail: String?) : BrinkOnboardingImport
+    data class Failed(val detail: String?, val notice: BrinkNotice? = null) : BrinkOnboardingImport
 }

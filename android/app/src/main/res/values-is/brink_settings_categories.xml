@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Hraði, hljóð &amp; sleppa</string>
+    <string name="brink_settings_category_general_summary">Sjálfgefinn hlustunarhraði, hljóðbrellur og hnappar til að sleppa</string>
+    <string name="brink_settings_category_playback">Spilun &amp; Háttatími</string>
+    <string name="brink_settings_category_playback_summary">Sjálfvirk spilun, áframhald, tímamælar og birting spilara</string>
+    <string name="brink_settings_category_up_next_summary">Aðgerð við snertingu, stokkun og strokuaðgerðir fyrir biðröðina</string>
+    <string name="brink_settings_category_home_sections_summary">Sýna eða fela hilluna Halda áfram að hlusta</string>
+    <string name="brink_settings_category_notifications_summary">Miðlastýringar, læsiskjár og nýir þættir</string>
+    <string name="brink_settings_category_appearance">Útlit og yfirbragð</string>
+    <string name="brink_settings_category_appearance_summary">Þema, myndir, græjur og flýtileiðir</string>
+    <string name="brink_settings_category_inbox">Þáttalistar</string>
+    <string name="brink_settings_category_inbox_summary">Þáttahnappar, útgáfutímabil, flokkun og síur</string>
+    <string name="brink_settings_category_storage">Geymsla &amp; Gögn</string>
+    <string name="brink_settings_category_storage_summary">Notkun, tiltekt, staðsetning og farsímagögn</string>
+    <string name="brink_settings_category_auto_archive">Sjálfvirk geymsla</string>
+    <string name="brink_settings_category_auto_archive_summary">Setja spilaða og óvirka þætti í geymslu</string>
+    <string name="brink_settings_category_auto_download_summary">Biðröð, nýir þættir, spilunarlistar og takmörk</string>
+    <string name="brink_settings_category_auto_add">Bæta sjálfkrafa í biðröð</string>
+    <string name="brink_settings_category_auto_add_summary">Bæta við nýjum þáttum frá völdum hlaðvörpum</string>
+    <string name="brink_settings_category_headphones_summary">Fyrri og næsti hnappar, bókamerkjahljóð</string>
+    <string name="brink_settings_category_import_export">Innflutningur &amp; Útflutningur</string>
+    <string name="brink_settings_category_import_export_summary">OPML, önnur forrit og afrit</string>
+    <string name="brink_settings_category_privacy_summary">Hvað Brink geymir og hvar</string>
+    <string name="brink_settings_category_advanced_summary">Nákvæmni við spólun og skyndiminni</string>
+    <string name="brink_settings_category_help">Hjálp &amp; ábendingar</string>
+    <string name="brink_settings_category_help_summary">Spilunarvandamál og greining</string>
+    <string name="brink_settings_category_about_summary">Gefðu Brink einkunn, leyfi og útgáfa</string>
+    <string name="brink_settings_group_general">Almennt</string>
+    <string name="brink_settings_group_queue">Biðröðin þín</string>
+    <string name="brink_settings_group_storage">Niðurhal &amp; Geymsla</string>
+    <string name="brink_settings_group_privacy">Persónuvernd &amp; Ítarlegt</string>
+    <string name="brink_settings_group_help">Hjálp &amp; Aðstoð</string>
+</resources>

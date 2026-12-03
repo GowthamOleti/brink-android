@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Apple\'i sisselogimine pole praegu saadaval. Palun proovi uuesti.</string>
     <string name="brink_apple_sign_in_waiting">Lõpetage oma brauseris Apple\'iga sisselogimine ja naaske seejärel Brink-le.</string>
     <string name="brink_apple_signed_in">Sisse logitud Apple\'iga</string>
-    <string name="brink_assistant_description">Otsige üles jaotises Brink jagusid, hallake funktsiooni Up Next, salvestage allalaadimisi ja järjehoidjaid, juhtige taasesitust ja määrake unetaimer.</string>
+    <string name="brink_assistant_description">Leia Brinkist jagusid, halda loendit „Järgmisena“, salvesta allalaadimisi ja järjehoidjaid, juhi taasesitust ja määra unetaimer.</string>
     <string name="brink_assistant_playback_channel">Taasesituse taotlused</string>
     <string name="brink_assistant_playback_message">Episoodi avamiseks puudutage teatist Brink, seejärel vajutage Esita.</string>
     <string name="brink_assistant_playback_title">Ava osa filmis Brink</string>
@@ -106,7 +106,7 @@
     <string name="brink_bedtime_update">Taimeri värskendamine</string>
     <string name="brink_bottom_player">Alumine navigeerimine</string>
     <string name="brink_car_download_episode">Laadige episood alla</string>
-    <string name="brink_car_queue_last">Lisa Up Next lõppu</string>
+    <string name="brink_car_queue_last">Lisa loendi „Järgmisena“ lõppu</string>
     <string name="brink_car_queue_next">Mängi järgmisena</string>
     <string name="brink_card_cover">Kaas</string>
     <string name="brink_card_editorial">Juhtkiri</string>
@@ -167,7 +167,7 @@
     <string name="brink_empty_inbox_yesterday">Eile ei avaldatud</string>
     <string name="brink_empty_internet_settings">Interneti-seaded</string>
     <string name="brink_empty_liked">Ei meeldinud episoode</string>
-    <string name="brink_empty_liked_support">Nagu episood, et see siit leida.</string>
+    <string name="brink_empty_liked_support">Märkige jagu meeldivaks, et see siit leida.</string>
     <string name="brink_empty_offline">Interneti-ühendus puudub</string>
     <string name="brink_empty_offline_chapters">Selle jao peatükkide markerite laadimiseks looge Interneti-ühendus.</string>
     <string name="brink_empty_offline_inbox">Looge ühendus, et vaadata oma jälgitavates taskuhäälingusaadetes uusi jagusid.</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">See esitusloend on tühi</string>
     <string name="brink_empty_playlist_support">Kasutage jao menüüd selle esitusloendisse lisamiseks.</string>
     <string name="brink_empty_playlists">Esitusloendeid pole veel</string>
-    <string name="brink_empty_queue">Up Next on tühi</string>
-    <string name="brink_empty_queue_search">Jaotises Up Next pole sobivaid jagusid</string>
+    <string name="brink_empty_queue">Loend „Järgmisena“ on tühi</string>
+    <string name="brink_empty_queue_search">Loendis „Järgmisena“ pole sobivaid jagusid</string>
     <string name="brink_empty_recent_listening">Hiljutine kuulamine puudub</string>
     <string name="brink_empty_recent_listening_support">Kuulake jagu, et näha siin viimase 30 päeva tegevust.</string>
     <string name="brink_empty_search_support">Proovige teist otsingut või tühjendage otsinguväli.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Tundmatu kuulamiskuupäev</string>
     <string name="brink_history_yesterday">eile</string>
     <string name="brink_home_filter_priority">Prioriteet</string>
-    <string name="brink_home_filter_releases">Filtri väljalasked</string>
+    <string name="brink_home_filter_releases">Filtreeri väljalaskeid</string>
     <string name="brink_home_filter_this_week">Sel nädalal</string>
     <string name="brink_home_filter_yesterday">eile</string>
     <string name="brink_inbox_expected_empty">Täna ega homme väljalaseid pole oodata.</string>
@@ -232,9 +232,10 @@
     <string name="brink_label_archive_these_and_older">Arhiivige need ja vanemad (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d saadaolevad episoodid</string>
     <string name="brink_label_brink_action">Brink tegevus</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Täidetud tellimused säilitatakse. Uuesti proovimiseks importige fail uuesti; olemasolevad järgmised jäetakse vahele.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Lõpetatud tellimused säilitatakse. Uuesti proovimiseks importige fail uuesti; olemasolevad jälgimised jäetakse vahele.</string>
     <string name="brink_label_customize_inbox">Kohandage postkasti</string>
     <string name="brink_label_delete">Kas kustutada %1$s?</string>
+    <string name="brink_bookmark_delete_title">Kas kustutada see järjehoidja?</string>
     <string name="brink_label_downloaded">%1$d alla laaditud</string>
     <string name="brink_label_episode_artwork">Episoodi kujundus: %1$s</string>
     <string name="brink_label_episodes">%1$d episoodi</string>
@@ -264,7 +265,7 @@
     <string name="brink_label_releases_from">Väljaanded alates</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Eemaldage sellest seadmest %1$s ja selle heli. Seda ei saa tagasi võtta.</string>
     <string name="brink_label_remove_from">Eemalda %1$s hulgast</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Eemaldage kuni %1$d valitud jao võrguühenduseta koopiad. Hetkel esitatavad või Up Nexti koopiad säilitatakse. Jaod ja salvestatud hetked jäävad teie kogusse.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Eemaldage kuni %1$d valitud jao võrguühenduseta koopiad. Hetkel esitatavad või loendis „Järgmisena“ olevad koopiad säilitatakse. Jaod ja salvestatud hetked jäävad teie kogusse.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Eemalda %1$d ootavat episoodi. Esitatava episoodi esitamist jätkatakse ja saate loendi järjekorra ajaloost taastada.</string>
     <string name="brink_label_rows">read</string>
     <string name="brink_label_saved_at">Salvestatud aadressil %1$s</string>
@@ -275,11 +276,11 @@
     <string name="brink_label_selected">%1$d valitud</string>
     <string name="brink_label_share_podcasts">Jagage %1$d taskuhäälingusaateid</string>
     <string name="brink_label_show">Näita</string>
-    <string name="brink_label_shuffle_up_next">Segage järgmisena</string>
+    <string name="brink_label_shuffle_up_next">Sega loend „Järgmisena“</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos voogesitab otse väljaandja heli. Vaikuse kärpimine ja helitugevuse suurendamine kehtivad ainult sellel telefonil.</string>
     <string name="brink_label_sort">Sorteeri</string>
     <string name="brink_label_speaker_controls">Kõlari juhtnupud</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Kõnelejad sellel teemal Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Kõlarid selles Wi-Fi-võrgus</string>
     <string name="brink_label_stop_and_continue_on_phone">Peatage ja jätkake telefoniga</string>
     <string name="brink_label_stop_import">Peata import</string>
     <string name="brink_label_unhide">Too peidus välja</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Selles kaustas pole ühtegi saadet</string>
     <string name="brink_library_find_follows">Otsige taskuhäälingusaateid, et alustada oma raamatukogu koostamist.</string>
     <string name="brink_library_folder_actions">Kausta toimingud</string>
-    <string name="brink_library_folder_selected_count">Näitab · %1$d on valitud</string>
+    <string name="brink_library_folder_selected_count">Saated · %1$d valitud</string>
     <string name="brink_library_hide_played">Peida mängitud saated</string>
     <string name="brink_library_large_grid">Suur ruudustik</string>
     <string name="brink_library_liked">Meeldis</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">Jaga saateid</string>
     <string name="brink_library_show_played">Näita mängitud saateid</string>
     <string name="brink_library_sort_by">Sorteeri</string>
-    <string name="brink_library_suggestions_empty">Soovitused ilmuvad, kui failimata saated jagavad kategooriat.</string>
+    <string name="brink_library_suggestions_empty">Soovitused ilmuvad, kui kaustata saadetel on ühine kategooria.</string>
     <string name="brink_library_your_podcasts">Teie taskuhäälingusaated</string>
     <string name="brink_link_accounts">Linkige Apple\'i ja Google\'i kontod</string>
     <string name="brink_link_already_linked">Ühel neist kontodest on juba teegi link. Enne teise konto valimist katkestage selle lingi ühendus.</string>
@@ -339,8 +340,8 @@
     <string name="brink_nav_inbox">Postkast</string>
     <string name="brink_notification_refresh_channel">Podcasti värskendamine</string>
     <string name="brink_notification_refresh_progress">%1$d / %2$d näitab</string>
-    <string name="brink_notification_refreshing">Värskendavad podcastid</string>
-    <string name="brink_notification_reminder_body">Teie taskuhäälingusaated ja Up Next on valmis, kui olete valmis.</string>
+    <string name="brink_notification_refreshing">Podcastide värskendamine</string>
+    <string name="brink_notification_reminder_body">Teie podcastid ja loend „Järgmisena“ ootavad, kui olete valmis.</string>
     <string name="brink_notification_reminder_channel">Kuulamise meeldetuletused</string>
     <string name="brink_notification_reminder_title">Hea kuulamise aeg</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -358,7 +359,7 @@
     <string name="brink_onboarding_google">Jätkake Google\'iga</string>
     <string name="brink_onboarding_guest">Jätka külalisena</string>
     <string name="brink_onboarding_import_action">Import</string>
-    <string name="brink_onboarding_import_detail">Tooge üle juba jälgitavad taskuhäälingusaated Pocket Casts-st.</string>
+    <string name="brink_onboarding_import_detail">Tooge üle taskuhäälingusaated, mida juba jälgite rakenduses Pocket Casts ja teistes taskuhäälingurakendustes.</string>
     <string name="brink_onboarding_import_progress">%1$d / %2$d on kontrollitud</string>
     <string name="brink_onboarding_import_skip">Jäta praegu vahele</string>
     <string name="brink_onboarding_import_summary">%1$d järgiti · %2$d juba jälgiti · %3$d pole saadaval</string>
@@ -398,7 +399,7 @@
     <string name="brink_onboarding_screenshot_tip_library">Avage rakenduses Pocket Casts Podcasts, puudutage kolme punktiga menüüd ja seejärel valige Paigutus alt Loend.</string>
     <string name="brink_onboarding_screenshot_tip_names">Hoidke saatenimed täielikult nähtaval. Saate valida kuni 10 ekraanipilti.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink loeb sellel seadmel olevaid pilte ja kasutab kataloogiotsinguks tõenäoliselt saatenimesid.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Vaadake mängud üle ja valige, milliseid saateid jälgida.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Vaadake vasted üle ja valige, milliseid saateid jälgida.</string>
     <string name="brink_onboarding_screenshot_title">Laadige üles ekraanipildid</string>
     <string name="brink_onboarding_screenshot_unavailable">Taskuhäälingusaadete otsing pole saadaval. Ühendage uuesti ja proovige uuesti.</string>
     <string name="brink_onboarding_search">Otsige taskuhäälingusaateid</string>
@@ -408,14 +409,16 @@
     <string name="brink_onboarding_signing_in">Sisselogimine…</string>
     <string name="brink_onboarding_start">Hakka kuulama</string>
     <string name="brink_onboarding_suggestions">Valige jälgitavad podcastid</string>
-    <string name="brink_onboarding_suggestions_detail">Alustamiseks järgige mõnda saadet. Teie sööt kasvab nende ümber.</string>
+    <string name="brink_onboarding_suggestions_detail">Alustamiseks jälgige mõnda saadet. Teie voog kasvab nende ümber.</string>
+    <string name="brink_onboarding_follow_requirement">Brinki seadistamise lõpetamiseks jälgige vähemalt %1$d podcasti.</string>
+    <string name="brink_onboarding_follow_progress">%1$d podcasti %2$d-st</string>
     <string name="brink_onboarding_tap_to_continue">Jätkamiseks puudutage ükskõik kus</string>
     <string name="brink_onboarding_top_chart">Parimad %1$s</string>
     <string name="brink_onboarding_topics">Valige see, mis teile meeldib</string>
     <string name="brink_onboarding_topics_detail">Puudutage teemasid, mis kõlavad teie moodi. Brink õpib kuulamise ajal edasi.</string>
     <string name="brink_open_show">Avatud saade</string>
     <string name="brink_playback_audio">Kiirus ja heli</string>
-    <string name="brink_playback_autoplay">Jätkake mängimist pärast Up Nextit</string>
+    <string name="brink_playback_autoplay">Jätka esitamist pärast loendit „Järgmisena“</string>
     <string name="brink_playback_custom_audio">Kohandage kiirust ja heli</string>
     <string name="brink_playback_custom_skip">Kohandage vahelejätmise nuppe</string>
     <string name="brink_playback_defaults_summary">Kasutavad taskuhäälingusaated, mis järgivad rakenduse vaikeseadeid.</string>
@@ -439,7 +442,7 @@
     <string name="brink_player_move_later">Teisalda %1$s hiljem</string>
     <string name="brink_player_move_to_top_of_more">Liigutage %1$s jaotise Rohkem ülaossa</string>
     <string name="brink_player_position">Taasesituse asend</string>
-    <string name="brink_player_prioritize_more_actions">Eelistage rohkem toiminguid</string>
+    <string name="brink_player_prioritize_more_actions">Eelista jaotise Rohkem toiminguid</string>
     <string name="brink_player_prioritize_more_actions_hint">Valige, millised otseteed kuvatakse jaotises Rohkem.</string>
     <string name="brink_player_speed_description">Taasesituse kiirus, %1$s korda</string>
     <string name="brink_player_strip">Mängija riba</string>
@@ -456,7 +459,7 @@
     <string name="brink_podcast_settings_pin_summary">Avage see podcast oma avakuval</string>
     <string name="brink_podcast_settings_playback_summary">Kiirus, heli ja vahelejätmine</string>
     <string name="brink_podcast_settings_playlists_summary">Kaasake see podcast nutikatesse esitusloenditesse</string>
-    <string name="brink_podcast_settings_priority">Eelistage kodu</string>
+    <string name="brink_podcast_settings_priority">Eelista avalehel</string>
     <string name="brink_podcast_settings_queue_summary">Lisage jaotisesse Up Next uusi jagusid</string>
     <string name="brink_podcast_settings_sort_group">Sorteerimine ja rühmitamine</string>
     <string name="brink_podcast_settings_title">Podcasti seaded</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Fotovalijat ei saanud avada. Proovi uuesti.</string>
     <string name="brink_profile_remove_photo">Eemalda foto</string>
     <string name="brink_profile_system_notifications">Süsteemi teatised</string>
+    <string name="brink_profile_backup_account_detail">Hallake varukoopiaid ja sirvige salvestatud versioone.</string>
     <string name="brink_profile_theme">Hele ja tume režiim</string>
     <string name="brink_profile_view_stats">Vaadake kuulamisstatistikat</string>
     <string name="brink_publisher_ad_skip">Jäta väljaandja märgitud reklaam vahele</string>
@@ -476,17 +480,17 @@
     <string name="brink_queue_history_add_missing">Lisage puuduvad episoodid</string>
     <string name="brink_queue_history_replace">Asenda Üles Järgmine</string>
     <string name="brink_queue_history_replace_description">Salvestatud episoodid asendavad ootel olevad episoodid. Teie esitatav episood jääb sinna, kus see on.</string>
-    <string name="brink_queue_history_replace_title">Kas asendada järgmine järjekord?</string>
+    <string name="brink_queue_history_replace_title">Kas asendada loend „Järgmisena“?</string>
     <string name="brink_queue_open_inbox">Avage Inbox</string>
     <string name="brink_queue_play_time">Esita · %1$s</string>
     <string name="brink_queue_row_time_left">%1$s jäänud</string>
     <string name="brink_queue_search">Otsige üles järgmisena</string>
     <string name="brink_queue_search_count">%1$d episoodist %2$d-st vastavad</string>
-    <string name="brink_queue_search_failed">Järgmisena ei saanud otsida</string>
+    <string name="brink_queue_search_failed">Loendist „Järgmisena“ ei saanud otsida</string>
     <string name="brink_queue_search_hint">Saade, jagu või märge</string>
-    <string name="brink_queue_searching">Järgmisena otsitakse…</string>
+    <string name="brink_queue_searching">Otsitakse loendist „Järgmisena“…</string>
     <string name="brink_queue_time_known">%1$s · %2$s teada</string>
-    <string name="brink_queue_time_left">%1$s · %2$s lahkus</string>
+    <string name="brink_queue_time_left">%1$s · %2$s jäänud</string>
     <string name="brink_search_bookmarks">Otsige järjehoidjaid</string>
     <string name="brink_search_collection">Otsi episoode</string>
     <string name="brink_search_downloads">Otsige allalaadimisi</string>
@@ -495,8 +499,8 @@
     <string name="brink_select_shown">Valige kuvatud</string>
     <string name="brink_settings_home_sections">Avaleht Sektsioonid</string>
     <string name="brink_settings_update_preferences">Värskenda eelistusi</string>
-    <string name="brink_show_listened">%1$s / %2$s kuulas</string>
-    <string name="brink_show_listened_unknown_duration">%1$s kuulas</string>
+    <string name="brink_show_listened">%1$s / %2$s kuulatud</string>
+    <string name="brink_show_listened_unknown_duration">%1$s kuulatud</string>
     <string name="brink_sleep_timer_notification">Brink unetaimer</string>
     <string name="brink_sleep_timer_remaining">Aega jäänud</string>
     <string name="brink_stats_all_time">Kogu aeg</string>
@@ -511,7 +515,12 @@
     <string name="brink_strip_timer_off">Taimer väljas</string>
     <string name="brink_strip_timer_on">Taimer sees</string>
     <string name="brink_sync_checking">Teie teegi Google Drive otsimine…</string>
-    <string name="brink_sync_continue_offline">Jätkake, kuni sünkroonimine on ootel</string>
+    <string name="brink_sync_continue_offline">Jätkake, kuni Brink kontrollib</string>
+    <string name="brink_sync_recovery_waiting">Oodatakse, kuni raamatukogu on taastamiseks valmis</string>
+    <string name="brink_sync_recovery_review">Sellelt Google\'i kontolt leiti varukoopia</string>
+    <string name="brink_sync_recovery_permission">Lubage juurdepääs Google Drive\'ile, et otsida oma Brinki varukoopiat</string>
+    <string name="brink_sync_recovery_failed">Brink ei saanud varukoopiat otsida. Teie raamatukogu on selles telefonis turvaliselt alles.</string>
+    <string name="brink_sync_recovery_retry">Otsi varukoopiat</string>
     <string name="brink_sync_failed">Google\'i sünkroonimine ei saanud lõpule viia. Teie kohalik raamatukogu on sellesse telefoni salvestatud.</string>
     <string name="brink_sync_no_backup">Sellel Google\'i kontol pole veel ühtegi salvestatud kogu</string>
     <string name="brink_sync_now">Sünkrooni kohe</string>
@@ -531,19 +540,19 @@
     <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Arvestage taasesituse kiirust mängija järelejäänud ajas</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Tegevused</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Lisage järjehoidja, et naasta selle täpse ajatempli juurde või salvestada märge.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Lisage nende menüüdest jaotisesse Up Next episoode.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Lisage jagusid loendisse „Järgmisena“ nende menüüdest.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Lisage valitud taskuhäälingusaadete tulevased väljaanded. Reegli lubamisel olemasolevaid episoode ei lisata.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Lisage imporditud failid jaotisesse Up Next</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Lisa imporditud failid loendisse „Järgmisena“</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Lisage uusi episoode</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Lisage taasesituse juhtnupud ja otse marsruudid oma teeki.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Lisa saate avakuvale</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Lisa Up Next lõppu</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Lisa loendi „Järgmisena“ lõppu</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Lisa esitusloendisse</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Lisa järjekorda</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Reguleerige järelejäänud aega</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Täiustatud</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 tunni pärast. Säilitab käsitsi koopiad, meeldimised, järjehoidjad ja Up Next.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 tunni pärast. Hoiab käsitsi allalaadimisi, meeldimisi, järjehoidjaid ja jagusid jaotises Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 tunni pärast. Säilitab käsitsi koopiad, meeldimised, järjehoidjad ja loendi „Järgmisena“.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 tunni pärast. Hoiab käsitsi allalaadimisi, meeldimisi, järjehoidjaid ja loendis „Järgmisena“ olevaid jagusid.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Kõik</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Kõik järgnevad saated</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Kõik taskuhäälingusaated</string>
@@ -551,7 +560,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Luba taustal allalaadimise reeglid</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Kas kasutate juba Brink? Taasta oma raamatukogu</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Vaikeseadete muutmisel lähtestage ka kohandatud episoodide loendi sätted</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Kuva Up Next alati tumedates värvides</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Kuva loend „Järgmisena“ alati tumedates värvides</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Tühi valik sisaldab kõiki jälgitavaid saateid.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Valikuline meeldetuletus sellel telefonil; tarne võib viibida Android aku juhtelementide tõttu.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Mis tahes kaust</string>
@@ -567,8 +576,8 @@
     <string name="brink_ui_apply_31e392" formatted="false">Rakenda</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Rakenda muudatused</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Rakenda olemasolevatele taskuhäälingusaadetele</string>
-    <string name="brink_ui_archive_534112" formatted="false">Arhiiv…</string>
-    <string name="brink_ui_archive_66f480" formatted="false">Arhiiv</string>
+    <string name="brink_ui_archive_534112" formatted="false">Arhiveeri…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Arhiveeri</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Arhiivige kõik mängitud jaod…</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arhiveerimine ja säilitamine</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">Kas arhiivida episood?</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Arhiivige esitatud jagusid</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Arhiivitud jaod on teie voos peidetud. Võrguühenduseta koopiad ja ootel järjekorra kirjed eemaldatakse; kuulamisajalugu, meeldimised ja järjehoidjad jäävad alles.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Arhiveerib esitatava episoodi ja esitab järgmise</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Korraldage kohandatud tellimus…</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Korralda kohandatud järjestus…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Kunstiteose ja taasesituse juhtnupud</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Kunstiteos lukustuskuval</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Küsige enne jao esitamist, mida pole alla laaditud</string>
@@ -587,7 +596,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Automaatse lisamise limiit</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Automaatne arhiiv</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Automaatne allalaadimine</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automaatne arhiiv säilitab praeguse jao, järgmise jao ja järjehoidjad. Taastatud episoodid on episoodipiirangu eest kaitstud.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automaatne arhiveerimine säilitab praeguse jao, loendi „Järgmisena“ ja järjehoidjad. Taastatud jaod on jagude piirangu eest kaitstud.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Automaatsed varukoopiad kasutavad mõõtmata ühendust</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Automaatne varundamine peatub. Teie olemasolevad pilvevarukoopiad ja kohalik raamatukogu jäetakse alles.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Automaatne allalaadimise limiit saate kohta</string>
@@ -596,9 +605,9 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Automaatne Drive\'i varundamine selles telefonis peatub. Säilitatakse teie siinne teek ja teie varukoopiad failis Google Drive.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Esitusloendite automaatne allalaadimine</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Automaatseid järjekorra seadeid ei saanud laadida.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automaatsed reeglid säilitavad praeguse jao, järgmise jao ja järjehoidjad. Meeldinud episoodid jäetakse alles, kui see pole ülal lubatud. Arhiveerimise tühistamine taastab nähtavuse ilma uuesti allalaadimiseta.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automaatne üles järgmisena</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automaatsed üles järgmiseks podcastid</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automaatsed reeglid säilitavad praeguse jao, loendi „Järgmisena“ ja järjehoidjad. Meeldinud jaod jäetakse alles, kui see pole ülal lubatud. Arhiveerimise tühistamine taastab nähtavuse ilma uuesti allalaadimiseta.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automaatne „Järgmisena“</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automaatse „Järgmisena“ podcastid</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Automaatne töö ootab piisavat akut ja salvestusruumi. Android võib seda edasi lükata. Voogesituse vahemälu on ajutine; kasutage salvestatud võrguühenduseta koopia jaoks allalaadimist.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Jälgige automaatselt taskuhäälingusaadet, kui esitate mõnda selle episoodi</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Automaatne esitus</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink laadib iga salvestatud episoodi uuesti uude asukohta ja eemaldab vana koopia. Jagusid voogesitatakse kuni nende uue koopia valmimiseni.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink jaoks Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink ei oma kontosid, reklaame, analüüse ega jälgimist. Teie raamatukogu, kuulamisajalugu ja statistika jäävad sellesse telefoni;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink jääb mustaks, valgeks ja halliks; kunstiteos annab värvi.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink jääb mustaks, valgeks ja halliks; kaanepildid annavad värvi.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink veebisait</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Vahemällu kogu jagu voogesituse ajal</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Tühista</string>
@@ -632,7 +641,7 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Muutke taimerit</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Muudatused kehtivad sellele podcastile</string>
     <string name="brink_ui_chapters_983137" formatted="false">Peatükid</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Otsige uusi jagusid hoiatuste, automaatse üles järgmisena ja allalaadimiste jaoks. Saate avamine värskendab seda alati.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Kontrolli uusi jagusid teavituste, automaatse „Järgmisena“ ja allalaadimiste jaoks. Saate avamine värskendab seda alati.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Valige Brink Android varukoopia</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Valige raamatukogust kogu.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Valige uus kestus või lõpp</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Valige selle podcasti jaoks intervallid</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Valige fail OPML</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Valige taskuhäälingusaated</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Valige otseteed ja nende järjekord. Teised jäävad More alla.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Vali otseteed ja nende järjekord. Ülejäänud jäävad jaotisesse Rohkem.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Valige saated</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Valige saate seadete hulgast saated. Olemasolevad allalaadimised jäetakse alles, kui see limiit muutub.</string>
     <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Valige põhirea nupp ja esimene järjekorra pühkimine. Selgesõnalised esitus- ja järjekorratoimingud jäävad jaotisesse Rohkem.</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Valige, kus selle podcasti tulevased väljaanded kuvatakse.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Valige, millised nutikad esitusloendid sisaldavad selle saate jagusid.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Puhastage mängitud automaatsed allalaadimised</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Selge</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Tühjenda</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Tühjenda kõik</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Tühjendage kunstiteose vahemälu</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Tühjenda järjehoidjate otsing</string>
@@ -671,7 +680,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Sule mängija</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Sule otsing</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Sule valik</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Sule näitamise järjehoidjad</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Sulge saate järjehoidjad</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Värv</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompaktne mängija vidin</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Ühenda Google Drive</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Praegune episood</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Praegune taimer</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Kohandatud meediatoimingud</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Kohandatud tellimus</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Kohandatud järjestus</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Kohandatud taasesitus</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Kohandatud vahelejätmise intervallid</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Igapäevane kuulamise meeldetuletus</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Katkesta ühendus</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Katkesta ühendus Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Katkesta ühendus Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Avasta ja otsi piirkonda</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Avastamise ja otsingu piirkond</string>
     <string name="brink_ui_display_34e108" formatted="false">Ekraan</string>
     <string name="brink_ui_done_11a676" formatted="false">Valmis</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Laadi alla kõik…</string>
@@ -716,14 +725,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Laadi kohe alla · luba mobiilne andmeside</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Esitusloendite automaatne allalaadimine</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Laadige uuesti alla taskuhäälingusaade ja episoodi kujundus</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Laadige Up Next automaatselt alla</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Laadige alla järgmisena</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Laadi loend „Järgmisena“ automaatselt alla</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Laadi alla „Järgmisena“</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Laadige alla, kui jälgite</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Allalaadimised</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Allalaadimised mobiilse andmeside kaudu</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Allalaadimiste otsetee</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Kestus</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Kestustellimused arvestavad juba kuulatud aega.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Kestuse järgi järjestamine arvestab juba kuulatud aega.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Muuda nime</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Lõpeta taasesitus</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Episoodi toimingud</string>
@@ -751,7 +760,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Leia ärakirjast</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Otsige taskuhäälingusaateid</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Otsib valmis taskuhäälingusaadete failid ja taastab nende võrguühenduseta lingid. Heli hoitakse selles seadmes; midagi ei laadita alla ega kustutata.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Lõpetage see jagu ja esitage järgmist jaotises Up Next</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Lõpeta see jagu ja esita loendis „Järgmisena“ järgmine jagu</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Allalaadimiste parandamine</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Kausta nimi</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Kaustad</string>
@@ -762,13 +771,13 @@
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Jälgige eksporditud tellimusfailis iga taskuhäälingusaadet</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Jälgige taasesitust</string>
     <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Jälgige mängitavaid saateid</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Jälgitud saated, meeldimised, Up Next, esitusloendid, järjehoidjad, kuulamise edenemine, profiil ja eelistused. Allalaaditavad helifailid ja imporditud helifailid jäävad teie telefoni. Varukoopiad on teie Google Drive privaatsed rakenduse andmed; need ei sünkrooni iCloudiga ega ühenda muudatusi seadmete vahel.</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Jälgitud saated, meeldimised, „Järgmisena“, esitusloendid, järjehoidjad, kuulamise edenemine, profiil ja eelistused. Allalaaditud heli ja imporditud helifailid jäävad teie telefoni. Varukoopiad on teie Google Drive’is privaatsed rakenduse andmed; need ei sünkrooni iCloudiga ega ühenda muudatusi seadmete vahel.</string>
     <string name="brink_ui_following_344b42" formatted="false">Jälgides</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Saate märguande, kui selle saate episood ilmub</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Mine näitama</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Mine saate juurde</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive varukoopiad ja kaasaskantavad taastefailid</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Grupi episoodid</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Rühmita esitamata saated, mis jagavad kategooriat. Midagi ei muutu enne, kui loote kausta.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Rühmita jaod</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Rühmita kaustata saated, millel on ühine kategooria. Midagi ei muutu enne, kui loote kausta.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Juhendid ja kontaktandmed</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptiline tagasiside</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Kas teil on probleeme?</string>
@@ -776,11 +785,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">Abi</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Abi veebis</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Peida märguanne peatamise ajal</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Peida valitud episoodid, eemaldage nende võrguühenduseta koopiad ja eemaldage need jaotisest Up Next. Praegune episood jäetakse alles. Meeldimised, järjehoidjad ja kuulamisajalugu jäävad alles. Arhiveerimise tühistamine ei laadi uuesti alla.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Peida see episood ja eemalda selle allalaadimine ja ootel järgmine kirje. Kuulamise olek, meeldimised ja järjehoidjad jäävad alles. Praegune episood jäetakse alles.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Peida see jagu, eemaldage selle võrguühenduseta koopia ja eemaldage see jaotisest Up Next. Praegune episood jäetakse alles. Meeldimised, järjehoidjad ja kuulamisajalugu jäävad alles.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Peida valitud jaod, eemalda nende võrguühenduseta koopiad ja eemalda need loendist „Järgmisena“. Praegune jagu jäetakse alles. Meeldimised, järjehoidjad ja kuulamisajalugu jäävad alles. Arhiveerimise tühistamine ei laadi uuesti alla.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Peida see jagu ning eemalda selle allalaadimine ja ootel kirje loendis „Järgmisena“. Kuulamise olek, meeldimised ja järjehoidjad jäävad alles. Praegune jagu jäetakse alles.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Peida see jagu, eemalda selle võrguühenduseta koopia ja eemalda see loendist „Järgmisena“. Praegune jagu jäetakse alles. Meeldimised, järjehoidjad ja kuulamisajalugu jäävad alles.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Ajalugu</string>
-    <string name="brink_ui_home_3a7869" formatted="false">Kodu</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Avaleht</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Avakuva</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Kuidas Brink teie teavet käsitleb</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Pärib vaikejärjestuse ja rühmituse</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Arukas taasesituse jätkamine</string>
     <string name="brink_ui_interests_756aae" formatted="false">Huvid</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Sissejuhatus, lõpp ja CV</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Hoidke esitusloendina praeguse jao koopia ja Up Next. Up Next ise ei muutu.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Sissejuhatus, lõpp ja jätkamine</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Säilita praeguse jao ja loendi „Järgmisena“ koopia esitusloendina. Loend „Järgmisena“ ise ei muutu.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Hoidke faili koopia alles</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Säilitage viimased jaod</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Hoidke ekraan ärkvel</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Raamatukogu</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brink sisalduva avatud lähtekoodiga tarkvara litsentsid ja teatised. Kaasatud lähtefailid on saadaval allpool.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Litsentsid ja allikate kinnitused</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Meeldib valitud</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Märgi valitud meeldivaks</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Meeldis ainult episoodid</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Piirang etenduse kohta</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Loendi nimi</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Kuulake mõnda osa ja teie parimad saated kuvatakse siin.</string>
     <string name="brink_ui_listened_320591" formatted="false">Kuulas</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Kuulamise meeldetuletuse aeg</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Kuulamisaeg sisaldab selle telefoni kuulamisajalugu. Säästetud aega arvestatakse alates statistika käivitamisest. Statistika ei kuulu varukoopiate hulka.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Kuulamisaeg sisaldab selle telefoni kuulamisajalugu. Säästetud aega arvestatakse alates statistika alustamisest. Statistika kuulub varukoopiatesse; varukoopia taastamine asendab selle telefoni statistika.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Kuulamiste kogusumma, säästetud aeg ja iga-aastane kokkuvõte algavad uuesti nullist. Kuulamisajalugu säilitatakse.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Laadige rohkem podcaste</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Peatükkide laadimine…</string>
@@ -834,12 +843,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Allalaadimiste haldamine</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Käsitsi puhastamine</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Käsitsi allalaadimisel kasutatakse ülaltoodud mobiilse andmeside seadeid</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Käsitsi allalaadimine kasutab mobiilse andmeside seadet jaotises Salvestusruum ja andmekasutus</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Käsitsi allalaadimine kasutab mobiilse andmeside seadet jaotises Säilitamine ja andmed</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Märgi mängituks</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark mängis</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Märgi kuulatuks</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Märgi mängimata</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max minutid</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Meedia tegevuse korraldus</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Meedia toimingute järjestus</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minutid</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Rohkem toiminguid</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Rohkem</string>
@@ -849,10 +858,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Liigu varem</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Teisaldage olemasolevad allalaadimised</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Liigu hiljem</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Liikumine kuvatakse üles või alla. Uued saated ühinevad lõpus.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Liiguta saateid üles või alla. Uued saated lisatakse lõppu.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Saate teisaldamisel siia eemaldatakse see eelmisest kaustast.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Nimi</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Looduslik materjal 3 Ekspressiivne · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Natiivne Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Uue episoodi toimingud</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Uued episoodid</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Uus kaust</string>
@@ -878,7 +887,7 @@
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Märguanded ja meedia juhtelemendid</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">Nüüd mängib</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">kuulamisest</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Väljas säilitab teile meeldinud jagude allalaadimise</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kui väljas, säilitatakse teile meeldinud jagude allalaadimised</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Võrguühenduseta kuulamine</string>
     <string name="brink_ui_older_03281c" formatted="false">Vanemad</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Võrgutulemused pole saadaval</string>
@@ -890,9 +899,9 @@
     <string name="brink_ui_open_player" formatted="false">Avage mängija</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Avage mängija, kui taasesitus algab</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Avatud lähtekoodiga litsentsid</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Avage Järgmine</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Ava „Järgmisena“</string>
     <string name="brink_ui_opening_episode_9aac60" formatted="false">Episoodi avamine…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Avatakse sel hetkel Brink</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Avaneb Brinkis sellest kohast</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Valikuline. Brink-l pole servereid: teie konto jääb sellesse telefoni ja varukoopiad lähevad ainult teie Drive\'i privaatsesse kausta.</string>
     <string name="brink_ui_order_6be090" formatted="false">Telli</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Kleepige veebiaadress, mis teenindab faili OPML</string>
@@ -904,8 +913,8 @@
     <string name="brink_ui_play_last_2b8d5b" formatted="false">Mängi viimasena</string>
     <string name="brink_ui_play_latest_146143" formatted="false">Esita uusim</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Mängi järgmisena</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Mängige märguandeid üle</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Esita järgmisena puudutage</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Jätka esitust teavituste ajal</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Esita „Järgmisena“ puudutusel</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Esitage videot helina</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Taasesitus</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Taasesitus muudetud. Proovige need toimingud uuesti avada.</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Kõrvaklappide, autode ja Bluetooth seadmete eelmised ja järgmised nupud</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Eelmised ja järgmised käsud kehtivad kõikidele taskuhäälingusaadetele, sealhulgas Bluetooth seadmetele.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Eelmine nupp</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Eelistage täpsuse otsimist</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Eelista kerimise täpsust</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioriteetne saade</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Privaatsus</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Privaatsuspoliitika</string>
@@ -978,7 +987,7 @@
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Teie kogu taastamine…</string>
     <string name="brink_ui_resume_listening" formatted="false">Jätkake kuulamist</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Kuulamise jätkamise otsetee</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Jätkake tagasikerimist</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Tagasikerimine jätkamisel</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Säilitamine</string>
     <string name="brink_ui_retry_942087" formatted="false">Proovi uuesti</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Proovige jao üksikasju uuesti</string>
@@ -1040,26 +1049,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google\'iga sisse logitud</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Hüppa tagasi</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Vahelejätmise nupud</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Juhtnuppude vahelejätmine</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Vahelejätmise juhtnupud</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Andmete ja aku säästmiseks jätke video netisaadetes video dekodeerimine vahele</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Hüppa edasi</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Jäta sissejuhatus vahele</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Jäta outro vahele</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Jäta lõpp vahele</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Jäta vaikus vahele</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Aeglasem, kuid täpne otsimine mõnes MP3 failis. Kehtib järgmisele laaditud episoodile.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Aeglasem, kuid täpne kerimine mõnes MP3-failis. Kehtib järgmisele laaditavale jaole.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Nutikad esitusloendid</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Enne järjekorra muutmist salvestatud hetktõmmised. Taastamine asendab suvandi Up Next, säilitades samal ajal praeguse jao ja selle taasesituse oleku.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Enne järjekorra muutmist salvestatud hetktõmmised. Taastamine asendab loendi „Järgmisena“, säilitades praeguse jao ja selle taasesituse oleku.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Mõne faili täielikkust ei õnnestunud kinnitada. Neid jäeti muutmata.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Sorteeri episoode</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Heli ja vibratsioon</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Kiirus ja heliefektid</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Iga taskuhäälingusaate jaoks saab kohandada kiirust ja heliefekte.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Kiirus ja efektid</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Ruudu-, loo- või maastikupilt</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Ruudukujuline, loo- või horisontaalne pilt</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Alusta praegusest asukohast</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Hakka kuulama</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Sammud Apple Podcasts, Spotify, Pocket Casts ja teiste jaoks</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Peatage ja sulgege see episood. Up Next jääb.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Peata ja sulge see jagu. Loend „Järgmisena“ jääb alles.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Määratud aja asemel peatuge loomulikul pausil.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Säilitamine</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Voog</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">See selleks korraks</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Jagu ei saanud laadida. Teie raamatukogu on muutumatu.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Esimesed kaks toimingut ilmuvad teavitus- ja lukustuskuval. Android Auto saab näidata rohkem.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Esitatav episood ja Up Next on alati alles.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Esitatav jagu ja loend „Järgmisena“ jäävad alati alles.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Väljaandja pole episoodi märkmeid lisanud.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Väljaandja ärakiri ei sisalda loetavat teksti. Episoodi märkmed on endiselt saadaval.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Teema</string>
@@ -1093,20 +1102,20 @@
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Lülitage välja, et kuvada selle asemel taskuhäälingusaate kujundus</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Tühista kõik jaod</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Tühista arhiveerimine</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Esitamata</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Erinevalt valitud</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Kaustata</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Eemalda valitutelt meeldimine</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Mängimata</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Järgmisena</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">Üles Järgmine</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Üles Järgmine tellimus</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Üles Järgmine pühkimine</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Järgmisena</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">„Järgmisena“ järjestus</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">„Järgmisena“ pühkimine</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Kuni viis minutit heli, video, kaardi või lingina</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Kasutage linki</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Kasutage maksimumi vähemalt sama kaua kui miinimumi.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Kasutage rakenduse vaikeseadeid</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Kasutage rakenduse vaikeseadeid või valige selle saate jaoks reeglid.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Kasutage selle taskuhäälingusaate jaoks erinevat kiirust ja efekte</string>
-    <string name="brink_ui_use_library_order_3b7603" formatted="false">Kasutage raamatukogu tellimust</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Kasuta raamatukogu järjestust</string>
     <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Kasutage oma viimast unetaimerit</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Kasutab teie automaatset allalaadimisvõrgu ja aku seadeid</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">Hääle võimendus</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Mis on salvestatud</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Mis silma jäi?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Kui piir on täis</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kui Up Next lõpeb, jätkake järgmise esitamata jao esitamist saatest, esitusloendist, allalaadimistest või meeldimiste loendist, millest viimati mängisite</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kui loend „Järgmisena“ lõpeb, jätka järgmise esitamata jao esitamist saatest, esitusloendist, allalaadimistest või meeldinute loendist, millest viimati esitasid</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Heli esitamise ajal ja Brink on avatud</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi ainult</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Lai mängija vidin</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Märkmetega</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Koostöö Google Drive-ga…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Saate selle lehe sulgeda, kuni kontroll jätkub.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Teie praegune taasesitus, Up Next, allalaadimised ja kuulamisajalugu jäävad muutumatuks.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Teie praegune taasesitus, loend „Järgmisena“, allalaadimised ja kuulamisajalugu jäävad muutumatuks.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Teie jaod, allalaadimised, järjehoidjad ja kuulamisajalugu jäävad kogusse.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Teie jälgitud saated, jaod ja allalaaditavad failid jäävad teie kogusse. Seda kausta kasutavad nutikad esitusloendid tuleb esmalt redigeerida.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Teie postkast</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Sinu nimi</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Sinu järgmine hea kuulamine algab siit</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Teie eelmine järjekord kuvatakse siin pärast jagude eemaldamist, tühjendamist, sortimist või asendamist.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Teie järjekord on puhas</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Teie järjekord on tühi</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Teie salvestatud jaod kuvatakse siin.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Teie otsinguajalugu selles telefonis eemaldatakse.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Teie parimad saated</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Teie teemad</string>
     <string name="brink_youtube_empty">Selle allika jaoks pole kinnitatud videoid saadaval.</string>
     <string name="brink_youtube_link_label">YouTube kanal, esitusloend või video link</string>
-    <string name="brink_youtube_lookup">Vaata üles</string>
+    <string name="brink_youtube_lookup">Otsi üles</string>
     <string name="brink_youtube_open">Avatud: YouTube</string>
     <string name="brink_youtube_open_link">Avage link YouTube</string>
     <string name="brink_youtube_podcasts">Taskuhäälingusaated saidil YouTube</string>

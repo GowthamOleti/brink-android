@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">వేగం, ధ్వని &amp; స్కిప్</string>
+    <string name="brink_settings_category_general_summary">డిఫాల్ట్ వినే వేగం, ఆడియో ప్రభావాలు, స్కిప్ బటన్లు</string>
+    <string name="brink_settings_category_playback">ప్లేబ్యాక్ &amp; బెడ్‌టైమ్</string>
+    <string name="brink_settings_category_playback_summary">ఆటోప్లే, తిరిగి కొనసాగించడం, టైమర్లు, ప్లేయర్ డిస్‌ప్లే</string>
+    <string name="brink_settings_category_up_next_summary">ట్యాప్ చర్య, షఫుల్, క్యూ స్వైప్ చర్యలు</string>
+    <string name="brink_settings_category_home_sections_summary">కంటిన్యూ లిజనింగ్ షెల్ఫ్‌ను చూపండి లేదా దాచండి</string>
+    <string name="brink_settings_category_notifications_summary">మీడియా నియంత్రణలు, లాక్ స్క్రీన్, కొత్త ఎపిసోడ్‌లు</string>
+    <string name="brink_settings_category_appearance">లుక్ అండ్ ఫీల్</string>
+    <string name="brink_settings_category_appearance_summary">థీమ్, ఆర్ట్‌వర్క్, విడ్జెట్‌లు, షార్ట్‌కట్‌లు</string>
+    <string name="brink_settings_category_inbox">ఎపిసోడ్ జాబితాలు</string>
+    <string name="brink_settings_category_inbox_summary">ఎపిసోడ్ బటన్లు, విడుదల సమయ పరిధులు, సమూహం, ఫిల్టర్లు</string>
+    <string name="brink_settings_category_storage">స్టోరేజ్ &amp; డేటా</string>
+    <string name="brink_settings_category_storage_summary">వినియోగం, క్లీనప్, లొకేషన్, మొబైల్ డేటా</string>
+    <string name="brink_settings_category_auto_archive">ఆటో ఆర్కైవ్</string>
+    <string name="brink_settings_category_auto_archive_summary">ప్లే చేసిన, వినని ఎపిసోడ్‌లను ఆర్కైవ్ చేయండి</string>
+    <string name="brink_settings_category_auto_download_summary">తదుపరి, కొత్త ఎపిసోడ్‌లు, ప్లేలిస్ట్‌లు, పరిమితులు</string>
+    <string name="brink_settings_category_auto_add">తదుపరిలో ఆటో జోడింపు</string>
+    <string name="brink_settings_category_auto_add_summary">ఎంచుకున్న పాడ్‌క్యాస్ట్‌ల కొత్త విడుదలలను జోడించండి</string>
+    <string name="brink_settings_category_headphones_summary">మునుపటి, తదుపరి బటన్లు, బుక్‌మార్క్ ధ్వని</string>
+    <string name="brink_settings_category_import_export">ఇంపోర్ట్ &amp; ఎగుమతి</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ఇతర యాప్‌లు, బ్యాకప్‌లు</string>
+    <string name="brink_settings_category_privacy_summary">Brink ఏమి ఉంచుతుంది, ఎక్కడ</string>
+    <string name="brink_settings_category_advanced_summary">సీక్ ఖచ్చితత్వం, కాషింగ్</string>
+    <string name="brink_settings_category_help">సహాయం &amp; అభిప్రాయం</string>
+    <string name="brink_settings_category_help_summary">ప్లేబ్యాక్ సమస్యలు, డయాగ్నస్టిక్స్</string>
+    <string name="brink_settings_category_about_summary">Brinkకు రేటింగ్ ఇవ్వండి, లైసెన్సులు, వెర్షన్</string>
+    <string name="brink_settings_group_general">సాధారణం</string>
+    <string name="brink_settings_group_queue">మీ క్యూ</string>
+    <string name="brink_settings_group_storage">డౌన్‌లోడ్‌లు &amp; స్టోరేజ్</string>
+    <string name="brink_settings_group_privacy">గోప్యత &amp; అధునాతనం</string>
+    <string name="brink_settings_group_help">సహాయం &amp; మద్దతు</string>
+</resources>

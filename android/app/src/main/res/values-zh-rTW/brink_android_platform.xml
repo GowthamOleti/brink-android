@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="brink_assistant_description">在 Brink 中尋找單集、管理播放佇列、儲存下載項目和書籤、控制播放並設定睡眠計時器。</string>
+    <string name="brink_assistant_description">在 Brink 中尋找單集、管理「接下來播放」、儲存下載項目和書籤、控制播放並設定睡眠計時器。</string>
     <string name="brink_assistant_playback_channel">播放要求</string>
     <string name="brink_assistant_playback_title">在 Brink 中開啟單集</string>
     <string name="brink_assistant_playback_message">輕觸 Brink 通知以開啟單集，再輕觸播放。</string>

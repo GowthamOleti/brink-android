@@ -19,13 +19,14 @@ internal object BrinkArtworkSwatchStore {
     private val lock = Any()
     private var file: File? = null
     private var capacity = 3_000
-    private var entries: LinkedHashMap<String, BrinkArtworkSwatch>? = null
+    @Volatile private var entries: LinkedHashMap<String, BrinkArtworkSwatch>? = null
     private var clearOnLoad = false
     private var writeScheduled = false
     private val writer = Executors.newSingleThreadScheduledExecutor { task -> Thread(task, "BrinkSwatches").apply { isDaemon = true } }
 
     /** Never touches disk; null until [get] or [put] has loaded the file. Safe in composition. */
-    fun peek(key: String): BrinkArtworkSwatch? = synchronized(lock) { entries?.get(key) }
+    fun peek(key: String): BrinkArtworkSwatch? =
+        if (entries == null) null else synchronized(lock) { entries?.get(key) }
 
     /**
      * Read the file on the store's own thread as the UI starts. [peek] colours a card's first frame only once the
@@ -75,13 +76,18 @@ internal object BrinkArtworkSwatchStore {
     }
 
     private fun write() {
-        val (target, lines) = synchronized(lock) {
+        val (target, snapshot) = synchronized(lock) {
             writeScheduled = false
-            (file ?: return) to entries.orEmpty().map { (key, swatch) -> encode(key, swatch) }
+            (file ?: return) to entries.orEmpty().toList()
         }
         runCatching {
             val temp = File(target.parentFile, target.name + ".tmp")
-            temp.bufferedWriter().use { out -> lines.forEach { out.write(it); out.write("\n") } }
+            temp.bufferedWriter().use { out ->
+                snapshot.forEach { (key, swatch) ->
+                    out.write(encode(key, swatch))
+                    out.newLine()
+                }
+            }
             if (!temp.renameTo(target)) temp.delete()
         }
     }

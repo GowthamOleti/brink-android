@@ -9,8 +9,9 @@ class BrinkOnboardingPolicyTest {
     private val policy = BrinkOnboardingPolicy
 
     @Test fun firstRunIncludesImportAndReplayStartsAtTopics() {
-        assertEquals(BrinkOnboardingPage.Welcome, policy.firstPage(replay = false))
-        assertEquals(BrinkOnboardingPage.Topics, policy.firstPage(replay = true))
+        assertEquals(BrinkOnboardingPage.Welcome, policy.firstPage(replay = false, signedInWithGoogle = false))
+        assertEquals(BrinkOnboardingPage.Intro, policy.firstPage(replay = false, signedInWithGoogle = true))
+        assertEquals(BrinkOnboardingPage.Topics, policy.firstPage(replay = true, signedInWithGoogle = true))
         assertEquals(BrinkOnboardingPage.Import, policy.back(BrinkOnboardingPage.Topics, replay = false))
         assertEquals(BrinkOnboardingPage.Intro, policy.back(BrinkOnboardingPage.Import, replay = false))
         assertNull(policy.back(BrinkOnboardingPage.Topics, replay = true))
@@ -42,12 +43,37 @@ class BrinkOnboardingPolicyTest {
         val followed = setOf("https://a.example/rss")
         val second = show("https://b.example/rss")
         val third = show("https://c.example/rss")
-        assertEquals(1, policy.remaining(followed, listOf(second.feedUrl, second.feedUrl, followed.single())))
-        assertEquals(0, policy.remaining(followed, listOf(second.feedUrl, third.feedUrl)))
+        val target = policy.followTarget(replay = true)
+        assertEquals(1, policy.remaining(followed, listOf(second.feedUrl, second.feedUrl, followed.single()), target))
+        assertEquals(0, policy.remaining(followed, listOf(second.feedUrl, third.feedUrl), target))
         assertFalse(policy.canContinueWithCurrentLibrary(loading = true, followed, listOf(second), emptyList()))
         assertTrue(policy.canContinueWithCurrentLibrary(loading = false, followed, listOf(second, second), emptyList()))
         assertFalse(policy.canContinueWithCurrentLibrary(loading = false, followed, listOf(second, third), emptyList()))
         assertFalse(policy.canContinueWithCurrentLibrary(loading = false, followed, listOf(second), listOf(third.feedUrl)))
+    }
+
+    @Test fun firstRunRequiresSixDistinctSavedFollows() {
+        val followed = (1..5).map { "https://show-$it.example/rss" }.toSet()
+        val sixth = "https://show-6.example/rss"
+        val target = policy.followTarget(replay = false)
+        assertEquals(6, target)
+        assertEquals(1, policy.remaining(followed, listOf(followed.first(), followed.first()), target))
+        assertEquals(0, policy.remaining(followed, listOf(sixth, sixth), target))
+        assertFalse(policy.canFinish(replay = false, followedCount = followed.size))
+        assertTrue(policy.canFinish(replay = false, followedCount = (followed + sixth).size))
+        assertTrue(policy.canFinish(replay = true, followedCount = 0))
+        assertTrue(policy.suggestionTopics(emptyList()).isNotEmpty())
+    }
+
+    @Test fun firstRunCanSkipFollowsOnlyWhenNothingCanBePicked() {
+        assertTrue(policy.offersFollowSkip(replay = false, offline = true, loading = false, hasSuggestions = false))
+        assertTrue(policy.offersFollowSkip(replay = false, offline = true, loading = false, hasSuggestions = true))
+        assertTrue(policy.offersFollowSkip(replay = false, offline = false, loading = false, hasSuggestions = false))
+        assertFalse(policy.offersFollowSkip(replay = false, offline = false, loading = false, hasSuggestions = true))
+        assertFalse(policy.offersFollowSkip(replay = false, offline = false, loading = true, hasSuggestions = false))
+        assertFalse(policy.offersFollowSkip(replay = true, offline = true, loading = false, hasSuggestions = false))
+        assertTrue(policy.canFinish(replay = false, followedCount = 0, skippedFollows = true))
+        assertFalse(policy.canFinish(replay = false, followedCount = 0, skippedFollows = false))
     }
 
     @Test fun firstRunMergesRestoredTopicsWhileReplayUpdatesOnlyCurrentCatalogChoices() {

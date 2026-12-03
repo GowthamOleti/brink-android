@@ -203,6 +203,20 @@ internal object BrinkCatalogStore {
         }.also { checkCurrent() }
     }
 
+    fun latestEligiblePreview(context: Context, showId: String, until: Long,
+        checkCurrent: () -> Unit, eligible: (String) -> Boolean): Episode? {
+        checkCurrent()
+        val stored = document(context, showKey(showId))
+        val ids = BrinkStorage.catalogLatestEligibleIds(context, stored.getString("slot"), stored.getInt("episodeCount"), until) {
+            checkCurrent()
+            eligible(it)
+        } ?: browseKeys(context, showId, checkCurrent)
+            .filter { it.publishedAt in 1..until && eligible(it.id) }
+            .minWithOrNull(compareByDescending<BrinkEpisodeBrowseKey> { it.publishedAt }.thenBy { it.id })
+            ?.let { listOf(it.id) }.orEmpty()
+        return previews(context, showId, ids).firstOrNull()
+    }
+
     /** Visits the catalog in short transactions for search and other explicitly opened collections. */
     fun browsePreviews(context: Context, showId: String? = null, checkCurrent: () -> Unit = {}): Sequence<Episode> = sequence {
         var offset = 0

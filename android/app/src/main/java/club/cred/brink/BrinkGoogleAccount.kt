@@ -40,6 +40,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -86,15 +87,18 @@ internal data class BrinkGoogleAccount(val email: String, val name: String, val 
     val firstName: String get() = givenName.ifBlank { name.substringBefore(' ') }
 }
 
-internal class BrinkAccountFailure(message: String) : Exception(message)
+internal class BrinkAccountFailure(override val notice: BrinkNotice) : Exception(), BrinkLocalizedFailure {
+    constructor(@androidx.annotation.StringRes text: Int, vararg args: Any) : this(BrinkNotice.text(text, *args))
+}
 
 internal object BrinkGoogleAccounts {
     private val scopes = listOf(Scope("openid"), Scope("email"), Scope("profile"))
     private const val USERINFO = "https://www.googleapis.com/oauth2/v3/userinfo"
-    internal const val CANCELLED = "Google sign-in was cancelled."
-    internal const val OFFLINE = "You're offline. Connect to the internet, then try signing in again."
-    internal const val NO_PLAY_SERVICES =
-        "Sign in with Google needs Google Play services, which this phone doesn't have. You can keep using Brink as a guest."
+    internal val CANCELLED = R.string.brink_ui2_google_sign_in_cancelled
+    internal val OFFLINE = R.string.brink_ui2_google_offline
+    internal val NO_PLAY_SERVICES = R.string.brink_ui2_google_no_play_services
+    /** The application ID Google Cloud's Android OAuth client must name; not translated. */
+    private const val PACKAGE = "club.cred.brink"
 
     /** Builds without the Worker's Web client ID sign in on the device; see [BrinkGoogleAccount]. */
     val deviceSignIn: Boolean get() = !BrinkGoogleSyncClient.available
@@ -114,12 +118,12 @@ internal object BrinkGoogleAccounts {
         connection.setRequestProperty("Accept", "application/json")
         try {
             if (connection.responseCode !in 200..299)
-                throw BrinkAccountFailure("Google couldn't share your profile (HTTP ${connection.responseCode}). Please try again.")
+                throw BrinkAccountFailure(R.string.brink_ui2_google_profile_http, connection.responseCode)
             connection.inputStream.use { input ->
                 val output = ByteArrayOutputStream(); val buffer = ByteArray(4096)
                 while (true) {
                     val count = input.read(buffer); if (count < 0) break
-                    if (output.size() + count > 64 * 1024) throw BrinkAccountFailure("Google returned an unexpected profile.")
+                    if (output.size() + count > 64 * 1024) throw BrinkAccountFailure(R.string.brink_ui2_google_unexpected_profile)
                     output.write(buffer, 0, count)
                 }
                 parseProfile(output.toString("UTF-8"))
@@ -128,13 +132,13 @@ internal object BrinkGoogleAccounts {
     }
 
     /** Problems Brink can name before Google's sheet opens; null when sign-in can start. */
-    internal fun preflightProblem(playServices: Int, online: Boolean): String? = when (playServices) {
-        ConnectionResult.SUCCESS -> if (online) null else OFFLINE
-        ConnectionResult.SERVICE_MISSING, ConnectionResult.SERVICE_INVALID -> NO_PLAY_SERVICES
-        ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED -> "Update Google Play services from the Play Store, then try signing in again."
-        ConnectionResult.SERVICE_DISABLED -> "Turn on Google Play services in your phone's settings, then try signing in again."
-        ConnectionResult.SERVICE_UPDATING -> "Google Play services is updating. Try signing in again in a minute."
-        else -> "Google Play services isn't ready on this phone (code $playServices). Update it, then try again."
+    internal fun preflightProblem(playServices: Int, online: Boolean): BrinkNotice? = when (playServices) {
+        ConnectionResult.SUCCESS -> if (online) null else BrinkNotice.text(OFFLINE)
+        ConnectionResult.SERVICE_MISSING, ConnectionResult.SERVICE_INVALID -> BrinkNotice.text(NO_PLAY_SERVICES)
+        ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED -> BrinkNotice.text(R.string.brink_ui2_google_update_play_services)
+        ConnectionResult.SERVICE_DISABLED -> BrinkNotice.text(R.string.brink_ui2_google_enable_play_services)
+        ConnectionResult.SERVICE_UPDATING -> BrinkNotice.text(R.string.brink_ui2_google_play_services_updating)
+        else -> BrinkNotice.text(R.string.brink_ui2_google_play_services_not_ready, playServices)
     }
 
     fun preflight(context: Context) {
@@ -175,7 +179,7 @@ internal object BrinkGoogleAccounts {
         val address = email.trim()
         val at = address.indexOf('@')
         if (address.length !in 3..254 || at <= 0 || at != address.lastIndexOf('@') || at == address.lastIndex || address.any { it.isWhitespace() })
-            throw BrinkAccountFailure("Google did not share a valid account email")
+            throw BrinkAccountFailure(R.string.brink_ui2_google_invalid_email)
         return BrinkGoogleAccount(address, clean(displayName), clean(givenName), photo?.trim()?.takeIf(::safePhoto))
     }
     /** Only Google-hosted HTTPS avatars are loaded; anything else falls back to the monogram. */
@@ -190,8 +194,8 @@ internal object BrinkGoogleAccounts {
         val json = JSONObject(body)
         fun text(key: String) = if (json.isNull(key)) null else json.optString(key)
         if (json.has("email_verified") && !json.optBoolean("email_verified", false))
-            throw BrinkAccountFailure("Verify this Google account's email address, then sign in again.")
-        return fromClaims(text("email") ?: throw BrinkAccountFailure("Google did not share this account's email"),
+            throw BrinkAccountFailure(R.string.brink_ui2_google_verify_email)
+        return fromClaims(text("email") ?: throw BrinkAccountFailure(R.string.brink_ui2_google_no_email),
             text("name"), text("given_name"), text("picture"))
     }
 
@@ -202,26 +206,26 @@ internal object BrinkGoogleAccounts {
     internal fun verifiedProfile(acceptedToken: String, credentialId: String): BrinkGoogleAccount {
         val segments = acceptedToken.split('.')
         if (acceptedToken.length > 16_384 || segments.size != 3 || segments.any { it.isBlank() })
-            throw BrinkAccountFailure("Google returned an unexpected profile.")
+            throw BrinkAccountFailure(R.string.brink_ui2_google_unexpected_profile)
         val json = try {
             JSONObject(Base64.decode(segments[1], Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP).toString(Charsets.UTF_8))
         } catch (_: IllegalArgumentException) {
-            throw BrinkAccountFailure("Google returned an unexpected profile.")
+            throw BrinkAccountFailure(R.string.brink_ui2_google_unexpected_profile)
         } catch (_: org.json.JSONException) {
-            throw BrinkAccountFailure("Google returned an unexpected profile.")
+            throw BrinkAccountFailure(R.string.brink_ui2_google_unexpected_profile)
         }
         if (json.opt("email_verified") != true)
-            throw BrinkAccountFailure("Verify this Google account's email address, then sign in again.")
+            throw BrinkAccountFailure(R.string.brink_ui2_google_verify_email)
         val account = parseProfile(json.toString())
         if (!account.email.equals(credentialId, ignoreCase = true))
-            throw BrinkAccountFailure("Google returned a different account. Please pick the account again.")
+            throw BrinkAccountFailure(R.string.brink_ui2_google_different_account)
         return account
     }
 
     /** Drive backups belong to one account; a different sign-in would split them silently. */
     internal fun checkDriveAccount(signedIn: String, drive: String?) {
         if (drive != null && !drive.equals(signedIn, ignoreCase = true))
-            throw BrinkAccountFailure("Google Drive backups use $drive. Sign in with that account, or disconnect Google Drive in Library Backup first.")
+            throw BrinkAccountFailure(R.string.brink_ui2_google_drive_account_mismatch, drive)
     }
 
     fun save(context: Context, account: BrinkGoogleAccount) {
@@ -247,6 +251,7 @@ internal object BrinkGoogleAccounts {
                     prefs.edit().apply { prefs.all.keys.forEach(::remove) }.commit()
                 }
             }
+            BrinkGoogleSync.endSignInRecovery(BrinkSignInRecovery.Off)
             BrinkDriveBackup.schedule(context)
             BrinkGoogleSync.schedule(context)
         }
@@ -269,60 +274,58 @@ internal object BrinkGoogleAccounts {
         }
     }
 
-    private fun unregistered(signingSha1: String?) =
-        "Google hasn't registered this build. In Google Cloud Console, add an Android OAuth client for club.cred.brink " +
-            "with SHA-1 ${signingSha1 ?: "of this build's signing key"}."
-
-    private fun unreachable(action: String) = "Brink couldn't reach Google. Check your internet connection, then try $action again."
+    private fun unregistered(context: Context, signingSha1: String?) =
+        if (signingSha1 == null) context.getString(R.string.brink_ui2_google_unregistered_build_no_key, PACKAGE)
+        else context.getString(R.string.brink_ui2_google_unregistered_build, PACKAGE, signingSha1)
 
     /** Google Play services failures shared by sign-in and Drive authorization; null for anything else. */
-    private fun googleServices(error: Exception, signingSha1: String?, action: String): String? = when {
-        error is IOException && error !is BrinkGoogleSyncHttp -> unreachable(action)
+    private fun googleServices(context: Context, error: Exception, signingSha1: String?, drive: Boolean): String? = when {
+        error is IOException && error !is BrinkGoogleSyncHttp ->
+            context.getString(if (drive) R.string.brink_ui2_google_unreachable_drive else R.string.brink_ui2_google_unreachable_sign_in)
         error !is ApiException -> null
-        error.statusCode == CommonStatusCodes.DEVELOPER_ERROR -> unregistered(signingSha1)
+        error.statusCode == CommonStatusCodes.DEVELOPER_ERROR -> unregistered(context, signingSha1)
         error.statusCode == CommonStatusCodes.NETWORK_ERROR || error.statusCode == CommonStatusCodes.TIMEOUT ->
-            unreachable(action)
+            context.getString(if (drive) R.string.brink_ui2_google_unreachable_drive else R.string.brink_ui2_google_unreachable_sign_in)
         error.statusCode == CommonStatusCodes.SIGN_IN_REQUIRED || error.statusCode == CommonStatusCodes.INVALID_ACCOUNT ->
-            "Add a Google account to this phone in Settings, then try $action again."
+            context.getString(if (drive) R.string.brink_ui2_google_add_account_drive else R.string.brink_ui2_google_add_account_sign_in)
         error.statusCode == CommonStatusCodes.API_NOT_CONNECTED || error.statusCode == ConnectionResult.SERVICE_MISSING ->
-            NO_PLAY_SERVICES
+            context.getString(NO_PLAY_SERVICES)
         error.statusCode == ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED || error.statusCode == ConnectionResult.SERVICE_DISABLED ->
-            preflightProblem(error.statusCode, online = true)
+            preflightProblem(error.statusCode, online = true)?.resolve(context)
         else -> null
     }
 
-    fun describe(error: Exception, signingSha1: String? = null): String = when {
-        error is BrinkAccountFailure -> error.message.orEmpty()
-        error is GetCredentialCancellationException -> CANCELLED
-        error is NoCredentialException -> "No Google account is on this phone. Add one in Settings, then try signing in again."
-        error is GetCredentialProviderConfigurationException || error is GetCredentialUnsupportedException -> NO_PLAY_SERVICES
+    fun describe(context: Context, error: Exception, signingSha1: String? = null): String = when {
+        error is BrinkAccountFailure -> error.notice.resolve(context)
+        error is GetCredentialCancellationException -> context.getString(CANCELLED)
+        error is NoCredentialException -> context.getString(R.string.brink_ui2_google_no_account)
+        error is GetCredentialProviderConfigurationException || error is GetCredentialUnsupportedException -> context.getString(NO_PLAY_SERVICES)
         // 404: the Worker is reachable but its Google sign-in routes are not deployed yet.
         error is BrinkGoogleSyncHttp && (error.status == 503 || error.status == 404) ->
-            "Google sign-in isn’t available right now. Try again later or continue as guest."
+            context.getString(R.string.brink_ui2_google_sign_in_unavailable)
         error is BrinkGoogleSyncHttp && error.status == 401 ->
-            "Brink couldn’t verify Google sign-in. Please try again."
+            context.getString(R.string.brink_ui2_google_sign_in_unverified)
         error is BrinkGoogleSyncHttp && error.status == 409 ->
-            "This Brink account is pending deletion. Sign-in is unavailable while that finishes."
-        error is BrinkGoogleSyncHttp -> "Brink couldn’t finish Google sign-in (HTTP ${error.status}). Please try again."
-        error is ApiException && error.statusCode == CommonStatusCodes.CANCELED -> CANCELLED
-        else -> googleServices(error, signingSha1, "signing in")
-            ?: if (error is ApiException) "Google sign-in failed (${error.statusCode}). Update Google Play services and try again."
-            else error.message?.take(200) ?: "Google sign-in couldn't finish. Please try again."
+            context.getString(R.string.brink_ui2_google_account_pending_deletion)
+        error is BrinkGoogleSyncHttp -> context.getString(R.string.brink_ui2_google_sign_in_http, error.status)
+        error is ApiException && error.statusCode == CommonStatusCodes.CANCELED -> context.getString(CANCELLED)
+        else -> googleServices(context, error, signingSha1, drive = false)
+            ?: if (error is ApiException) context.getString(R.string.brink_ui2_google_sign_in_failed_code, error.statusCode)
+            else error.userMessage(context)?.take(200) ?: context.getString(R.string.brink_ui2_google_sign_in_failed)
     }
 
     /** Drive authorization and transfer failures, in the same words as sign-in where they share a cause. */
-    fun describeDrive(error: Exception, signingSha1: String? = null): String = when {
-        error is ApiException && error.statusCode == CommonStatusCodes.CANCELED -> "Google Drive connection cancelled"
-        else -> googleServices(error, signingSha1, "Google Drive")
-            ?: if (error is ApiException) "Google Drive authorization failed (${error.statusCode}). Check that this account is a test user " +
-                "on Brink's OAuth consent screen and that the Drive API is enabled, then try again."
-            else error.message?.take(220) ?: "Google Drive couldn't connect. Please try again."
+    fun describeDrive(context: Context, error: Exception, signingSha1: String? = null): String = when {
+        error is ApiException && error.statusCode == CommonStatusCodes.CANCELED -> context.getString(R.string.brink_ui2_drive_connection_cancelled)
+        else -> googleServices(context, error, signingSha1, drive = true)
+            ?: if (error is ApiException) context.getString(R.string.brink_ui2_drive_authorization_failed_code, error.statusCode)
+            else error.userMessage(context)?.take(220) ?: context.getString(R.string.brink_ui2_drive_connect_failed)
     }
 }
 
 /**
- * The completion event names the screen that initiated sign-in. [requester] also picks the one screen that launches
- * Google's on-device account chooser ([resolution]).
+ * The completion event names the screen that initiated sign-in. The activity-level host launches [resolution]
+ * for Google's account chooser and Drive permission.
  */
 internal data class AccountState(
     val account: BrinkGoogleAccount? = null, val busy: Boolean = false, val message: String? = null,
@@ -334,6 +337,7 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
     private val prefs = BrinkGoogleAccounts.prefs(application)
     private val mutable = MutableStateFlow(AccountState(account = BrinkGoogleAccounts.read(prefs)))
     val state = mutable.asStateFlow()
+    private var driveRecovery: BrinkGoogleAccount? = null
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> mutable.update { it.copy(account = BrinkGoogleAccounts.read(prefs)) } }
     init { prefs.registerOnSharedPreferenceChangeListener(listener) }
 
@@ -350,11 +354,11 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
         }
     }
 
-    /** Opens Google's account chooser; the screen that asked launches [AccountState.resolution]. */
+    /** Opens Google's account chooser through [AccountState.resolution]. */
     private suspend fun startDeviceSignIn() {
         val result = Identity.getAuthorizationClient(getApplication<Application>()).authorize(BrinkGoogleAccounts.deviceRequest()).await()
         if (result.hasResolution()) {
-            val intent = result.pendingIntent ?: throw BrinkAccountFailure("Google sign-in couldn't open. Please try again.")
+            val intent = result.pendingIntent ?: throw BrinkAccountFailure(R.string.brink_ui2_google_sign_in_could_not_open)
             mutable.update { it.copy(resolution = IntentSenderRequest.Builder(intent.intentSender).build()) }
         } else finishDeviceSignIn(result)
     }
@@ -362,18 +366,24 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
     fun resolutionLaunched() { mutable.update { it.copy(resolution = null) } }
 
     fun resolutionResult(resultCode: Int, data: Intent?) {
-        // Backing out of the chooser (or of an "Add account" detour) reports RESULT_CANCELED with no further detail.
-        if (resultCode != Activity.RESULT_OK) { cancelled(); return }
+        val recovering = driveRecovery
+        if (resultCode != Activity.RESULT_OK) {
+            if (recovering != null) recoveryEnded(recovering, BrinkSignInRecovery.PermissionNeeded) else cancelled()
+            return
+        }
         mutable.update { it.copy(busy = true) }
         viewModelScope.launch {
-            try { finishDeviceSignIn(Identity.getAuthorizationClient(getApplication<Application>()).getAuthorizationResultFromIntent(data)) }
+            try {
+                val result = Identity.getAuthorizationClient(getApplication<Application>()).getAuthorizationResultFromIntent(data)
+                if (recovering != null) finishDriveRecovery(recovering, result) else finishDeviceSignIn(result)
+            }
             catch (cancel: CancellationException) { throw cancel }
             catch (error: Exception) { failed(error) }
         }
     }
 
     private suspend fun finishDeviceSignIn(result: AuthorizationResult) {
-        val token = result.accessToken ?: throw BrinkAccountFailure("Google didn't share your account. Please try again.")
+        val token = result.accessToken ?: throw BrinkAccountFailure(R.string.brink_ui2_google_account_not_shared)
         val account = BrinkGoogleAccounts.profile(token)
         val app = getApplication<Application>()
         BrinkDriveBackup.mutex.withLock {
@@ -382,8 +392,9 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
                 BrinkGoogleSync.checkOwner(app, account.email)
                 BrinkGoogleAccounts.save(app, account)
             }
+            BrinkGoogleSync.beginSignInRecovery()
         }
-        completed(account)
+        startDriveRecovery(account)
     }
 
     /** Worker-verified identity: issues the sync session that Google library sync needs. */
@@ -407,9 +418,7 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
                     }
                     replaced
                 }
-                // Do not turn a successful identity sign-in into a failure if
-                // background scheduling is unavailable on this device.
-                runCatching { BrinkGoogleSync.checkOnSignIn(app) }
+                BrinkGoogleSync.beginSignInRecovery()
                 replaced
             }
         } catch (cancel: CancellationException) { throw cancel }
@@ -417,8 +426,46 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
             revokeQuietly(result.session)
             throw error
         }
-        completed(account)
         previous?.let { old -> viewModelScope.launch { revokeQuietly(old) } }
+        startDriveRecovery(account)
+    }
+
+    fun retryBackupCheck(requester: String) {
+        val account = mutable.value.account ?: return
+        if (mutable.value.busy || BrinkGoogleSync.signInRecovery.value.pending) return
+        mutable.update { it.copy(busy = true, message = null, requester = requester, completed = null) }
+        BrinkGoogleSync.beginSignInRecovery()
+        viewModelScope.launch {
+            try { startDriveRecovery(account) }
+            catch (cancel: CancellationException) { throw cancel }
+            catch (error: Exception) { failed(error) }
+        }
+    }
+
+    private suspend fun startDriveRecovery(account: BrinkGoogleAccount) {
+        driveRecovery = account
+        val result = Identity.getAuthorizationClient(getApplication<Application>())
+            .authorize(BrinkDriveBackup.authorization(account.email)).await()
+        if (result.hasResolution()) {
+            val intent = result.pendingIntent ?: brinkFail(R.string.brink_ui2_drive_permission_could_not_open)
+            mutable.update { it.copy(resolution = IntentSenderRequest.Builder(intent.intentSender).build()) }
+        } else finishDriveRecovery(account, result)
+    }
+
+    private suspend fun finishDriveRecovery(account: BrinkGoogleAccount, result: AuthorizationResult) {
+        if (result.accessToken.isNullOrBlank() || BrinkDriveClient.SCOPE !in result.grantedScopes) {
+            recoveryEnded(account, BrinkSignInRecovery.PermissionNeeded)
+            return
+        }
+        BrinkDriveBackup.mutex.withLock { BrinkGoogleSync.checkOnSignIn(getApplication(), account.email) }
+        driveRecovery = null
+        completed(account)
+    }
+
+    private fun recoveryEnded(account: BrinkGoogleAccount, phase: BrinkSignInRecovery) {
+        driveRecovery = null
+        BrinkGoogleSync.endSignInRecovery(phase)
+        completed(account)
     }
 
     private fun completed(account: BrinkGoogleAccount) = mutable.update {
@@ -426,13 +473,18 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
     }
 
     private fun cancelled() = mutable.update {
-        it.copy(busy = false, requester = null, resolution = null, message = BrinkGoogleAccounts.CANCELLED)
+        it.copy(busy = false, requester = null, resolution = null, message = getApplication<Application>().getString(BrinkGoogleAccounts.CANCELLED))
     }
 
     fun failed(error: Exception) {
+        driveRecovery?.let { account ->
+            recoveryEnded(account, if (error is ApiException && error.statusCode == CommonStatusCodes.CANCELED)
+                BrinkSignInRecovery.PermissionNeeded else BrinkSignInRecovery.Failed)
+            return
+        }
         val sha1 = if (error is ApiException && error.statusCode == CommonStatusCodes.DEVELOPER_ERROR)
             BrinkGoogleAccounts.signingSha1(getApplication()) else null
-        mutable.update { it.copy(busy = false, requester = null, resolution = null, message = BrinkGoogleAccounts.describe(error, sha1)) }
+        mutable.update { it.copy(busy = false, requester = null, resolution = null, message = BrinkGoogleAccounts.describe(getApplication(), error, sha1)) }
     }
 
     private suspend fun revokeQuietly(session: BrinkGoogleSyncSession) {
@@ -451,9 +503,9 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
         viewModelScope.launch {
             try {
                 BrinkGoogleAccounts.signOut(getApplication())
-                mutable.update { it.copy(account = null, message = "Signed out. Your library and Google Drive backups are kept.") }
+                mutable.update { it.copy(account = null, message = getApplication<Application>().getString(R.string.brink_ui2_google_signed_out)) }
             } catch (cancel: CancellationException) { throw cancel }
-            catch (error: Exception) { mutable.update { it.copy(message = BrinkGoogleAccounts.describe(error)) } }
+            catch (error: Exception) { mutable.update { it.copy(message = BrinkGoogleAccounts.describe(getApplication(), error)) } }
             finally { mutable.update { it.copy(busy = false) } }
         }
     }
@@ -462,8 +514,8 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
 }
 
 /**
- * Returns a launcher for Google's account chooser. [requester] must be unique per screen;
- * [onSignedIn] runs once the identity (and, with the Worker, its session) is saved.
+ * Starts Google sign-in. [requester] must be unique per screen. [onSignedIn] runs when the account is saved
+ * and the backup check is queued or Drive access was declined.
  */
 @Composable
 internal fun rememberBrinkGoogleSignIn(requester: String, onSignedIn: (BrinkGoogleAccount) -> Unit = {}): () -> Unit {
@@ -472,15 +524,6 @@ internal fun rememberBrinkGoogleSignIn(requester: String, onSignedIn: (BrinkGoog
     val haptic = LocalBrinkHaptic.current
     val activity = LocalContext.current
     val latest by rememberUpdatedState(onSignedIn)
-    val chooser = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-        accounts.resolutionResult(result.resultCode, result.data)
-    }
-    LaunchedEffect(state.resolution, state.requester) {
-        val request = state.resolution ?: return@LaunchedEffect
-        if (state.requester != requester) return@LaunchedEffect
-        accounts.resolutionLaunched()
-        try { chooser.launch(request) } catch (error: Exception) { accounts.failed(error) }
-    }
     LaunchedEffect(state.completed) {
         val (who, account) = state.completed ?: return@LaunchedEffect
         if (who != requester) return@LaunchedEffect
@@ -489,9 +532,24 @@ internal fun rememberBrinkGoogleSignIn(requester: String, onSignedIn: (BrinkGoog
     return remember(accounts, requester, activity) { { accounts.signIn(requester, activity) } }
 }
 
+/** Keeps Google's result receiver alive if the user leaves the screen that started sign-in. */
+@Composable
+internal fun BrinkGoogleAuthorizationHost() {
+    val accounts: BrinkAccountViewModel = viewModel()
+    val state by accounts.state.collectAsStateWithLifecycle()
+    val chooser = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        accounts.resolutionResult(result.resultCode, result.data)
+    }
+    LaunchedEffect(state.resolution) {
+        val request = state.resolution ?: return@LaunchedEffect
+        accounts.resolutionLaunched()
+        try { chooser.launch(request) } catch (error: Exception) { accounts.failed(error) }
+    }
+}
+
 /** Google's branded button: standard "G" mark on a neutral outlined surface. */
 @Composable
-internal fun BrinkGoogleSignInButton(modifier: Modifier = Modifier, label: String = "Sign in with Google", enabled: Boolean = true,
+internal fun BrinkGoogleSignInButton(modifier: Modifier = Modifier, label: String = stringResource(R.string.brink_onboarding_google), enabled: Boolean = true,
     minHeight: Dp = 48.dp, shapes: ButtonShapes = ButtonDefaults.shapes(),
     textStyle: TextStyle = MaterialTheme.typography.labelLarge,
     colors: ButtonColors = ButtonDefaults.outlinedButtonColors(), onClick: () -> Unit) {

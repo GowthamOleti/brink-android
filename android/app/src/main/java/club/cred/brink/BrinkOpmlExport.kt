@@ -32,21 +32,19 @@ internal object BrinkOpmlExport {
                     task.ensureActive()
                     val epoch = BrinkStorage.restoreEpoch()
                     val revision = BrinkStorage.playbackRevision().library
-                    check(!BrinkStorage.restoring) { "Wait for the library restore to finish before exporting subscriptions." }
+                    brinkCheck(!BrinkStorage.restoring, R.string.brink_ui2_opml_wait_for_restore)
                     val followed = BrinkStorage.preferences(app, "brink-native")
                         .getStringSet("followed", emptySet()).orEmpty().toSet()
-                    require(followed.size <= MAX_FEEDS) { "This subscription list is too large to export safely." }
-                    check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() &&
-                        revision == BrinkStorage.playbackRevision().library) { "Your library changed during export. Please try again." }
+                    brinkRequire(followed.size <= MAX_FEEDS, R.string.brink_ui2_opml_too_large)
+                    brinkCheck(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() &&
+                        revision == BrinkStorage.playbackRevision().library, R.string.brink_ui2_opml_library_changed)
                     Snapshot(epoch, revision, followed)
                 }.get() // Only an IO thread waits for this short ordered barrier.
             } catch (failure: ExecutionException) { throw failure.cause ?: failure }
             fun checkSnapshot() {
                 task.ensureActive()
-                check(!BrinkStorage.restoring && snapshot.epoch == BrinkStorage.restoreEpoch() &&
-                    snapshot.revision == BrinkStorage.playbackRevision().library) {
-                    "Your library changed during export. Please try again."
-                }
+                brinkCheck(!BrinkStorage.restoring && snapshot.epoch == BrinkStorage.restoreEpoch() &&
+                    snapshot.revision == BrinkStorage.playbackRevision().library, R.string.brink_ui2_opml_library_changed)
             }
             val subscriptions = snapshot.followed.asSequence().filter { it != "local-files" }.sorted().map { id ->
                 checkSnapshot()
@@ -68,7 +66,7 @@ internal object BrinkOpmlExport {
                     }
                     output.flush()
                 }
-            } ?: error("The subscription file could not be opened for writing.")
+            } ?: brinkFail(R.string.brink_ui2_opml_file_unopened)
             task.ensureActive()
             count
         } finally { file.delete() }
@@ -88,17 +86,17 @@ internal object BrinkOpmlExport {
             val feed = subscription.feedUrl.trim()
             // Local files and malformed/missing publisher URLs are not portable subscriptions.
             if (feed.isBlank()) return@forEach
-            require(feed.length <= MAX_FIELD_CHARS) { "A subscription feed URL is too long to export safely." }
-            require(isWebUrl(feed)) { "A subscription has an invalid feed URL. Correct it before exporting." }
+            brinkRequire(feed.length <= MAX_FIELD_CHARS, R.string.brink_ui2_opml_feed_too_long)
+            brinkRequire(isWebUrl(feed), R.string.brink_ui2_opml_invalid_feed)
             if (!seen.add(feed)) return@forEach
-            require(seen.size <= MAX_FEEDS) { "This subscription list is too large to export safely." }
+            brinkRequire(seen.size <= MAX_FEEDS, R.string.brink_ui2_opml_too_large)
             val title = subscription.title.ifBlank { "Podcast" }
-            require(title.length <= MAX_FIELD_CHARS) { "A podcast title is too long to export safely." }
+            brinkRequire(title.length <= MAX_FIELD_CHARS, R.string.brink_ui2_opml_title_too_long)
             val website = subscription.websiteUrl.trim().takeIf {
                 it.isNotBlank() && it.length <= MAX_FIELD_CHARS && isWebUrl(it)
             }.orEmpty()
             characters += feed.length + title.length + website.length
-            require(characters <= MAX_TOTAL_CHARS) { "This subscription list is too large to export safely." }
+            brinkRequire(characters <= MAX_TOTAL_CHARS, R.string.brink_ui2_opml_too_large)
             output.write("<outline type=\"rss\" text=\"")
             attribute(output, title, checkActive)
             output.write("\" title=\"")

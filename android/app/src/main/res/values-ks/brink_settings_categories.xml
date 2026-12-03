@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">رفتار، آواز تہٕ سکپ</string>
+    <string name="brink_settings_category_general_summary">سُنُن ہُند ڈیفالٹ رفتار، آڈیو ایفیکٹ تہٕ سکپ بٹن</string>
+    <string name="brink_settings_category_playback">پلے بیک تہٕ بیڈ ٹائم</string>
+    <string name="brink_settings_category_playback_summary">آٹو پلے، دوبارہ شروع کرُن، ٹائمر تہٕ پلیئر ڈسپلے</string>
+    <string name="brink_settings_category_up_next_summary">ٹیپ کارروائی، شفل تہٕ کیو سوائپ کارروائی</string>
+    <string name="brink_settings_category_home_sections_summary">سُنُن جاری رَچھو شیلف ظاہر کرو یا چھپاو</string>
+    <string name="brink_settings_category_notifications_summary">میڈیا کنٹرول، لاک سکرین تہٕ نوو ایپی سوڈ</string>
+    <string name="brink_settings_category_appearance">روپ تہٕ احساس</string>
+    <string name="brink_settings_category_appearance_summary">تھیم، آرٹ ورک، ویجٹ تہٕ شارٹ کٹ</string>
+    <string name="brink_settings_category_inbox">ایپی سوڈ فہرست</string>
+    <string name="brink_settings_category_inbox_summary">ایپی سوڈ بٹن، ریلیز مدت، گروپ تہٕ فلٹر</string>
+    <string name="brink_settings_category_storage">سٹوریج تہٕ ڈیٹا</string>
+    <string name="brink_settings_category_storage_summary">استعمال، صفائی، جاے تہٕ موبائل ڈیٹا</string>
+    <string name="brink_settings_category_auto_archive">آٹو آرکائیو</string>
+    <string name="brink_settings_category_auto_archive_summary">سُنمُت تہٕ غیر فعال ایپی سوڈ آرکائیو کرو</string>
+    <string name="brink_settings_category_auto_download_summary">اپ نیکسٹ، نوو ایپی سوڈ، پلے لسٹ تہٕ حد</string>
+    <string name="brink_settings_category_auto_add">اپ نیکسٹ منز خود بخود زور</string>
+    <string name="brink_settings_category_auto_add_summary">چھنمُت پوڈکاسٹن ہند نوو ریلیز زور</string>
+    <string name="brink_settings_category_headphones_summary">پیٹھمُک تہٕ اگلُک بٹن، بُک مارک ہند آواز</string>
+    <string name="brink_settings_category_import_export">امپورٹ تہٕ ایکسپورٹ</string>
+    <string name="brink_settings_category_import_export_summary">OPML، دویم ایپ تہٕ بیک اپ</string>
+    <string name="brink_settings_category_privacy_summary">Brink کیا رَچھ تہٕ کتھ</string>
+    <string name="brink_settings_category_advanced_summary">سیک درستی تہٕ کیشنگ</string>
+    <string name="brink_settings_category_help">مدد تہٕ فیڈ بیک</string>
+    <string name="brink_settings_category_help_summary">پلے بیک مسئلہ تہٕ ڈائگناسٹکس</string>
+    <string name="brink_settings_category_about_summary">Brink کس ریٹنگ دیو، لائسنس تہٕ ورژن</string>
+    <string name="brink_settings_group_general">عام</string>
+    <string name="brink_settings_group_queue">تُہنٛد کیو</string>
+    <string name="brink_settings_group_storage">ڈاؤن لوڈ تہٕ سٹوریج</string>
+    <string name="brink_settings_group_privacy">رازداری تہٕ ترقی یافتہ</string>
+    <string name="brink_settings_group_help">مدد تہٕ حمایت</string>
+</resources>

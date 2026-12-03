@@ -29,7 +29,8 @@ class BrinkShowLoadingPolicyTest {
     @Test fun cancellationIsNotReportedAsAnEmptyOrFailedPublisherFeed() {
         assertNull(BrinkShowLoadingPolicy.failureMessage(kotlinx.coroutines.CancellationException("Left page")))
         assertNotNull(BrinkShowLoadingPolicy.failureMessage(java.io.IOException("private provider details")))
-        assertFalse(BrinkShowLoadingPolicy.failureMessage(java.io.IOException("private provider details"))!!.contains("private provider details"))
+        // A resource, never the provider's own text.
+        assertEquals(R.string.brink_ui2_show_connect_failed, BrinkShowLoadingPolicy.failureMessage(java.io.IOException("private provider details")))
     }
     @Test fun failedOrNeverLoadedFeedRemainsRetryableAndLocalShowsDoNotFetch() {
         assertTrue(BrinkShowLoadingPolicy.shouldFetch("https://example.com/feed", null, 1))
@@ -37,11 +38,15 @@ class BrinkShowLoadingPolicyTest {
     }
 
     @Test fun batchRefreshDistinguishesInFlightShowsFromPublisherFailures() {
-        assertEquals("Your shows are up to date", BrinkShowLoadingPolicy.refreshSummary(3, 3, 0, 0))
-        assertEquals("Updated 1 of 4 shows. 2 already refreshing. Retry unavailable shows.",
-            BrinkShowLoadingPolicy.refreshSummary(4, 1, 2, 0))
-        assertEquals("Updated 0 of 2 shows. 2 already refreshing.", BrinkShowLoadingPolicy.refreshSummary(2, 0, 2, 0))
-        assertEquals("Updated 0 of 1 shows. 1 has no publisher feed.", BrinkShowLoadingPolicy.refreshSummary(1, 0, 0, 1))
+        val updated = { done: Int, total: Int -> BrinkNotice.Plural(R.plurals.brink_msg_updated_of_shows_9571b8, total, listOf(done, total)) }
+        val refreshing = { count: Int -> BrinkNotice.Plural(R.plurals.brink_msg_already_refreshing_38aeb4, count) }
+        val retry = BrinkNotice.Text(R.string.brink_msg_retry_unavailable_shows_4d0fb5)
+        assertEquals(BrinkNotice.text(R.string.brink_msg_follow_shows_to_build_your_feed_f59dce), BrinkShowLoadingPolicy.refreshSummary(0, 0, 0, 0))
+        assertEquals(BrinkNotice.text(R.string.brink_msg_your_shows_are_up_to_date_e308cb), BrinkShowLoadingPolicy.refreshSummary(3, 3, 0, 0))
+        assertEquals(BrinkNotice(listOf(updated(1, 4), refreshing(2), retry)), BrinkShowLoadingPolicy.refreshSummary(4, 1, 2, 0))
+        assertEquals(BrinkNotice(listOf(updated(0, 2), refreshing(2))), BrinkShowLoadingPolicy.refreshSummary(2, 0, 2, 0))
+        assertEquals(BrinkNotice(listOf(updated(0, 1), BrinkNotice.Plural(R.plurals.brink_msg_have_no_publisher_feed_8523c7, 1))),
+            BrinkShowLoadingPolicy.refreshSummary(1, 0, 0, 1))
     }
 
     @Test fun refreshedHeadersKeepUnchangedShowInstancesAndTheListWhenNothingChanged() {

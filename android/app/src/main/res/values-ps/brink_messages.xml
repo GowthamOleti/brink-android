@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">لانچر ښايي د نوي آیکون ښودلو لپاره لږ وخت ونیسي</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">د فایل غوراوی نه خلاصیده. مهرباني وکړئ بیا صادرول هڅه کړئ.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">بل پوډکاسټ پټولو دمخه یو پوډکاسټ ښکاره کړئ.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">د اوریدل شوي په توګه نښه شو</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">پلی لیست بدل شو. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">وروستی قسمت نه شو پورته کېدای.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">دا د غږولو غوښتنه بشپړه نه شوه. لټون وکاروئ یا یو قسمت وټاکئ.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">غږول ونه شو نښلېدای. د بیا هڅې لپاره Brink بیا خلاص کړئ.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">ستاسو بدلون ثبت نه شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">د اوریدلو پرمختګ ثبت نه شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">ستاسو د اوریدلو ثبت شوی پرمختګ ونه لوستل شو. دا د بیا رغونې لپاره وساتل شو.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">هیڅ قسمت آرشیف نه شو.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">د انباکس د آرشیف کولو عمل پای ته ونه رسید.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">د انباکس بدلونونه ثبت شول. لیست به ډېر ژر تازه شي.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">دا د آرشیف کولو عمل پای ته ونه رسید. بشپړ شوي بدلونونه وساتل شول.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">د ډاونلوډونو مدیریت پای ته ونه رسید. بشپړ شوي بدلونونه وساتل شول.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">د ډاونلوډونو لېږدول پای ته ونه رسېدل. لېږدول شوي ډاونلوډونه وساتل شول.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">هیڅ اپلیکیشن دا نه شي شریکولای.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">ستاسو کلیپ جوړېږي…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">ستاسو ویډیو کلیپ جوړېږي…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">د اوریدلو احصایې بیا تنظیم شوې</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">دا قسمت بیا پیل نه شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">غږول په هغه ځای کې پیل نه شو. بیا غږول ټیپ کړئ.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">راتلونکی بدل شو. بیا غږول ټیپ کړئ.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">د راتلونکي ساتلو سره غږول پیل نه شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">د اوریدلو پیلولو لپاره یو قسمت وټاکئ.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">د کتابتون بدلون ثبت نه شو.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">پوښ انځورونه به د ښکاره کېدو سره تازه شي</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">پوښ انځور تازه نه شو. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">غږول بدل شو. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">راتلونکی پاک شو. دا د کتار له تاریخچې بیرته راوګرځوئ.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">غږول پای ته ونه رسېد. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">دا د اعلان فصل په خوندي ډول پرېښودل نه شو.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">غږول بدل شو. د قسمت عملونه بیا خلاص کړئ.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">د قسمت عملونه پای ته ونه رسېدل. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">کتار بدل شو، خو د هغه د بېرته کولو تاریخچه ثبت نه شوه.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">راتلونکی ترتیب نه شو. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">دا د کتار تاریخچه د یو زوړ کتابتون ده.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">د کتار تاریخچه بیرته نه شوه راوګرځول. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">له راتلونکي لیرې شو</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">د کتار له سمولو مخکې غږول بدل شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">برخه نه شوه نښه کېدای.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">د نښو فولډر ونه ړنګېد. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">د اوریدلو تاریخچه پاکه شوه</string>
+    <string name="brink_msg_download_added_cb2f53">ډاونلوډ زیات شو</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">دا ډاونلوډ کارول کېږي یا په راتلونکي کې دی. له راتلونکي یې لرې کړئ یا لومړی غږول پای ته ورسوئ.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">لږ تر لږه یو فصل ټاکل شوی وساتئ.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">د فصل انتخاب ثبت نه شو.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">د دې ټولګې لپاره سم نوم او پوډکاسټونه وټاکئ.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">دا فولډر له ړنګولو مخکې هغه سمارټ پلی لیستونه سم کړئ چې دا کاروي.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">ټاکل شوي قسمتونه نه شول پورته کېدای.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">هغه قسمتونه وټاکئ چې په دې کتابتون کې شته.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">ډله ییز عمل پای ته ونه رسید. ستاسو بشپړ شوي بدلونونه وساتل شول.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">راتلونکی خالي دی.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">د پلی لیست ترتیب ثبت نه شو. بیا هڅه وکړئ.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">د کتابتون بیک اپ صادر شو. وارد شوې غږیزې فایلونه په دې وسیله کې پاتې کېږي.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">ستاسو کتابتون ستاسو د Android له بیک اپ څخه بېرته راوګرځول شو.</string>
+    <string name="brink_msg_file_renamed_1610cf">د فایل نوم بدل شو</string>
+    <string name="brink_msg_artwork_updated_42b4cb">پوښ انځور تازه شو</string>
+    <string name="brink_msg_audio_imported_d1d5e5">آډیو وارده شوه</string>
+    <string name="brink_msg_nothing_to_change_b0929a">د بدلولو لپاره څه نشته</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">هیڅ یو آرشیف نه شو</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">هیڅ یو په راتلونکي کې نه و</string>
+    <string name="brink_msg_these_were_already_played_de8420">دا مخکې اوریدل شوي دي</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">هیڅ یو د اوریدل شوي په توګه نښه نه شو</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">دا مخکې خوښ شوي دي</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">هیڅ یو خوښ نه شو</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">دا مخکې ډاونلوډ شوي دي</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">هیڅ یو د لرې کولو لپاره ډاونلوډ نه درلود</string>
+    <string name="brink_msg_episode_archived_e0ad04">قسمت آرشیف شو</string>
+    <string name="brink_msg_episode_unarchived_62130a">قسمت له آرشیف را ووت</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">د آرشیف لپاره قسمت نشته</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">په دې پوډکاسټ کې آرشیف شوي قسمتونه نشته</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">خوندي یا نه موجود ډاونلوډونه وساتل شول</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">ټول ډاونلوډونه مخکې شتون لري</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">نوي ډاونلوډونه به د SD کارت کې ثبت شي</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">نوي ډاونلوډونه به د تلیفون په ذخیره کې ثبت شي</string>
+    <string name="brink_msg_playing_on_a1b4b9">په %1$s کې غږېږي</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">په %1$s کې ونه غږېد</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">سپیکر ځواب ورنکړ</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">د پوډکاسټونو لیست جوړ نه شو.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">کارت جوړ نه شو.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">د QR کوډ جوړ نه شو.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">کلیپ جوړ نه شو.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">ویډیو کلیپ جوړ نه شو.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">ستاسو لنډیز جوړ نه شو.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">تشخیص جوړ نه شو.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">د ستریمینګ کیش پاک شو</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">ځینې کیش شوي آډیو کارول کېږي او وساتل شول</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">ډاونلوډ زیات شو، که اړتیا وي د موبایل ډاټا سره</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">دا ډاونلوډ همدا اوس پیل نه شو. د Wi-Fi او د Android د ډاټا سپما ترتیبات وګورئ.</string>
+    <string name="brink_msg_playing_next_b23445">راتلونکی غږېږي</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">د راتلونکي پای ته یوړل شو</string>
+    <string name="brink_msg_added_to_up_next_a2f639">راتلونکي ته زیات شو</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">راتلونکی مخکې په دې ترتیب دی</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">کتار ترتیب شو. ثبتول به بیا هڅه وشي.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">کتار ترتیب شو. د بېرته کولو تاریخچه ثبت نه شوه.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">کتار ترتیب شو · د کتار په تاریخچه کې بېرته کړئ</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">کتار بدل شو. د کتار تاریخچه بیا خلاصه کړئ او هڅه وکړئ.</string>
+    <string name="brink_msg_up_next_restored_4bc669">راتلونکی بیرته راوګرځول شو</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">د زیاتولو لپاره قسمت نشته</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">د بېرته کولو تاریخچه ثبت نه شوه</string>
+    <string name="brink_msg_passage_bookmarked_70066d">برخه نښه شوه</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">دا شېبه مخکې نښه شوې ده</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">هر قسمت مخکې اوریدل شوی دی</string>
+    <string name="brink_msg_download_removed_9f4bbd">ډاونلوډ لرې شو</string>
+    <string name="brink_msg_download_cancelled_ba5475">ډاونلوډ لغوه شو</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">یو څه غلط شول. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">نوي قسمتونه نشته</string>
+    <string name="brink_msg_following_772802">%1$s تعقیبېږي</string>
+    <string name="brink_msg_already_in_2ba27c">مخکې په %1$s کې دی</string>
+    <string name="brink_msg_the_playlist_0bed1e">پلی لیست</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">ګډوډول چالان دی. د راتلونکي یو تصادفي قسمت به وغږېږي.</string>
+    <string name="brink_msg_shuffle_off_e59f97">ګډوډول بند دی</string>
+    <string name="brink_msg_added_to_b5883c">%1$s ته زیات شو</string>
+    <string name="brink_msg_google_library_restored_4c75c3">د Google کتابتون بېرته راوګرځول شو</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">د iPhone کتابتون وارد شو: %1$s، %2$s او %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">مخکینی کتابتون بېرته راوګرځول شو</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">بیک اپ بېرته راوګرځول شو. ستاسو مخکینی کتابتون د کتابتون بیک اپ څخه بېرته راوستل کېدای شي.</string>
+    <string name="brink_msg_file_deleted_80bb63">فایل ړنګ شو</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">د خپل فید جوړولو لپاره پوډکاسټونه تعقیب کړئ</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">ستاسو پوډکاسټونه تازه دي</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">نه موجود پوډکاسټونه بیا هڅه وکړئ</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">ګډونونه صادر نه شول. فایل بیا ثبت کړئ.</string>
+    <string name="brink_msg_unfollowed_ca1081">د %1$s تعقیب بند شو</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">د Brink یوه زړه نسخه</string>
+    <string name="brink_msg_recover_previous_library_c1b200">مخکینی کتابتون بېرته راوګرځول شي؟</string>
+    <string name="brink_msg_replace_this_library_cf0d81">دا کتابتون بدل شي؟</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">دا به هغه کتابتون بېرته راولي چې ستاسو له وروستۍ بیا رغونې دمخه و. ستاسو اوسنی کتابتون به د بیا رغونې د کاپي په توګه وساتل شي.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">د %1$s بیک اپ کې %2$s، %3$s او %4$s شامل دي، ستاسو د اوریدلو پرمختګ سره. د قسمتونو لیستونه د هر پوډکاسټ له فید څخه بیا پورته کېږي. دا به ستاسو کتابتون، پروفایل او ترجیحات بدل کړي. ستاسو اوسنی کتابتون به د بیا رغونې د کاپي په توګه وساتل شي. غږیزې فایلونه په دې تلیفون کې پاتې کېږي.</string>
+    <string name="brink_msg_recover_4addbf">بېرته راوګرځول</string>
+    <string name="brink_msg_replace_library_d569e7">کتابتون بدل کړئ</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d قسمت آرشیف شو</item>
+        <item quantity="other">%1$d قسمت آرشیف شو</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d قسمت له آرشیف را ووت</item>
+        <item quantity="other">%1$d قسمت له آرشیف را ووت</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d قسمت راتلونکی کېږي</item>
+        <item quantity="other">%1$d قسمت راتلونکی کېږي</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d قسمت راتلونکي ته زیات شو</item>
+        <item quantity="other">%1$d قسمت راتلونکي ته زیات شو</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d قسمت له راتلونکي لرې شو</item>
+        <item quantity="other">%1$d قسمت له راتلونکي لرې شو</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d قسمت د اوریدل شوي په توګه نښه شو</item>
+        <item quantity="other">%1$d قسمت د اوریدل شوي په توګه نښه شو</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d قسمت د نااوریدل شوي په توګه نښه شو</item>
+        <item quantity="other">%1$d قسمت د نااوریدل شوي په توګه نښه شو</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d قسمت خوښ شو</item>
+        <item quantity="other">%1$d قسمت خوښ شو</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d قسمت له خوښو لرې شو</item>
+        <item quantity="other">%1$d قسمت له خوښو لرې شو</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d ډاونلوډ زیات شو</item>
+        <item quantity="other">%1$d ډاونلوډ زیات شو</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d ډاونلوډ لرې شو</item>
+        <item quantity="other">%1$d ډاونلوډ لرې شو</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d د غږولو لپاره وساتل شو</item>
+        <item quantity="other">%1$d د غږولو لپاره وساتل شو</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d ډاونلوډ تازه شو</item>
+        <item quantity="other">%1$d ډاونلوډ تازه شو</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d ډاونلوډ ولېږدول شو</item>
+        <item quantity="other">%1$d ډاونلوډ ولېږدول شو</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d په خپل اصلي ځای کې پاتې شو</item>
+        <item quantity="other">%1$d په خپل اصلي ځای کې پاتې شو</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d راتلونکي ته زیات شو</item>
+        <item quantity="other">%1$d راتلونکي ته زیات شو</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d نه موجود قسمت پرېښودل شو</item>
+        <item quantity="other">%1$d نه موجود قسمت پرېښودل شو</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d نوی قسمت</item>
+        <item quantity="other">%1$d نوی قسمت</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d پرېښودل شو یا نه شته</item>
+        <item quantity="other">%1$d پرېښودل شو یا نه شته</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d قسمت %2$s ته زیات شو</item>
+        <item quantity="other">%1$d قسمت %2$s ته زیات شو</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d قسمت «%2$s» ته ثبت شو</item>
+        <item quantity="other">%1$d قسمت «%2$s» ته ثبت شو</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d پوډکاسټ</item>
+        <item quantity="other">%1$d پوډکاسټ</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d پلی لیست</item>
+        <item quantity="other">%1$d پلی لیست</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d نښه</item>
+        <item quantity="other">%1$d نښه</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d پوډکاسټ تعقیب شو</item>
+        <item quantity="other">%1$d پوډکاسټ تعقیب شو</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d مخکې تعقیبېږي</item>
+        <item quantity="other">%1$d مخکې تعقیبېږي</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d نه شته</item>
+        <item quantity="other">%1$d نه شته</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d فایل ړنګ شو</item>
+        <item quantity="other">%1$d فایل ړنګ شو</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">له %2$d پوډکاسټونو %1$d تازه شو</item>
+        <item quantity="other">له %2$d پوډکاسټونو %1$d تازه شو</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d مخکې تازه کېږي</item>
+        <item quantity="other">%1$d مخکې تازه کېږي</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d خپرونکی فید نه لري</item>
+        <item quantity="other">%1$d خپرونکی فید نه لري</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d د پوډکاسټ ګډون صادر شو.</item>
+        <item quantity="other">%1$d د پوډکاسټ ګډون صادر شو.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d تعقیب شوی پوډکاسټ</item>
+        <item quantity="other">%1$d تعقیب شوی پوډکاسټ</item>
+    </plurals>
+</resources>

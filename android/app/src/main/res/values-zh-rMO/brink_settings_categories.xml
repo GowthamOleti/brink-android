@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">速度、聲音和跳過</string>
+    <string name="brink_settings_category_general_summary">預設收聽速度、音訊效果和跳過按鈕</string>
+    <string name="brink_settings_category_playback">播放與就寢</string>
+    <string name="brink_settings_category_playback_summary">自動播放、接續播放、計時器和播放器顯示</string>
+    <string name="brink_settings_category_up_next_summary">點按動作、隨機播放和佇列滑動動作</string>
+    <string name="brink_settings_category_home_sections_summary">顯示或隱藏「繼續收聽」區塊</string>
+    <string name="brink_settings_category_notifications_summary">媒體控制項、鎖定畫面和新單集</string>
+    <string name="brink_settings_category_appearance">外觀與操作感</string>
+    <string name="brink_settings_category_appearance_summary">主題、封面圖片、小工具和捷徑</string>
+    <string name="brink_settings_category_inbox">單集列表</string>
+    <string name="brink_settings_category_inbox_summary">單集按鈕、發布時間範圍、分組和篩選條件</string>
+    <string name="brink_settings_category_storage">儲存空間與資料</string>
+    <string name="brink_settings_category_storage_summary">用量、清理、位置和行動數據</string>
+    <string name="brink_settings_category_auto_archive">自動封存</string>
+    <string name="brink_settings_category_auto_archive_summary">封存已播放和長期未播放的單集</string>
+    <string name="brink_settings_category_auto_download_summary">接下來播放、新單集、播放清單和上限</string>
+    <string name="brink_settings_category_auto_add">自動加入接下來播放</string>
+    <string name="brink_settings_category_auto_add_summary">從所選 Podcast 加入新發布的內容</string>
+    <string name="brink_settings_category_headphones_summary">上一個和下一個按鈕、書籤提示音</string>
+    <string name="brink_settings_category_import_export">OPML、其他 App 和備份</string>
+    <string name="brink_settings_category_import_export_summary">匯入與匯出</string>
+    <string name="brink_settings_category_privacy_summary">Brink 保留的內容及位置</string>
+    <string name="brink_settings_category_advanced_summary">搜尋精準度和快取</string>
+    <string name="brink_settings_category_help">說明與意見回饋</string>
+    <string name="brink_settings_category_help_summary">播放問題和診斷資訊</string>
+    <string name="brink_settings_category_about_summary">為 Brink 評分、授權和版本</string>
+    <string name="brink_settings_group_general">一般</string>
+    <string name="brink_settings_group_queue">你的佇列</string>
+    <string name="brink_settings_group_storage">下載與儲存空間</string>
+    <string name="brink_settings_group_privacy">隱私權與進階</string>
+    <string name="brink_settings_group_help">說明與支援</string>
+</resources>

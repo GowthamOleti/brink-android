@@ -3,6 +3,7 @@ package club.cred.brink
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
@@ -61,8 +62,19 @@ private val BrinkRecapDisplayFamily = FontFamily(Font(R.font.google_sans_flex, w
 
 internal fun TextStyle.brinkRecapDisplay(): TextStyle = copy(fontFamily = BrinkRecapDisplayFamily, fontWeight = FontWeight.W800)
 
+private val BrinkDiscoverDisplayFamily = FontFamily(Font(R.font.google_sans_flex, weight = FontWeight.W800,
+    variationSettings = FontVariation.Settings(FontVariation.weight(800), FontVariation.width(92f),
+        FontVariation.Setting("opsz", 32f), FontVariation.Setting("ROND", 24f))))
+
+internal fun TextStyle.brinkDiscoverDisplay(): TextStyle = copy(fontFamily = BrinkDiscoverDisplayFamily, fontWeight = FontWeight.W800)
+
+/**
+ * Paragraph direction follows the text, as Android's TextView does. Left unspecified, Compose forces the layout
+ * direction, so in Arabic or Hebrew an English title such as "100 Objects #26: Purity Ring" read
+ * "Objects #26: Purity Ring 100" and "99% Invisible" read "Invisible 99%".
+ */
 private fun TextStyle.flex(tier: BrinkOpticalTier, emphasized: Boolean = false): TextStyle =
-    copy(fontFamily = brinkFlexFamily(tier, emphasized))
+    copy(fontFamily = brinkFlexFamily(tier, emphasized), textDirection = TextDirection.Content)
 
 internal fun brinkTypography(): Typography {
     val base = Typography()

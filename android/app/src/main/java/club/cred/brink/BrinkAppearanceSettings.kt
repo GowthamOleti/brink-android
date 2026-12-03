@@ -21,8 +21,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -37,12 +35,12 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
         BrinkLanguageSettings(enabled)
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399), stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5), settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
         BrinkArtworkSurface.entries.forEach { surface ->
-            BrinkSettingsSwitch(stringResource(R.string.brink_label_episode_artwork, surface.label), stringResource(R.string.brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006),
+            BrinkSettingsSwitch(stringResource(R.string.brink_label_episode_artwork, brinkUiLabel(surface.label)), stringResource(R.string.brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006),
                 surface in settings.episodeArtwork, enabled) { on ->
                 model.updateLibrarySettings { it.copy(episodeArtwork = if (on) it.episodeArtwork + surface else it.episodeArtwork - surface) }
             }
         }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_refresh_all_artwork_d6b982), stringResource(R.string.brink_ui_download_podcast_and_episode_artwork_again_329756), Icons.Default.Refresh, enabled) { model.refreshArtwork() }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_refresh_all_artwork_d6b982), stringResource(R.string.brink_ui_download_podcast_and_episode_artwork_again_329756), BrinkSymbols.Refresh, enabled) { model.refreshArtwork() }
         val context = androidx.compose.ui.platform.LocalContext.current
         var icon by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppIcons.current(context)) }
         if (android.os.Build.VERSION.SDK_INT >= 31) {
@@ -53,7 +51,7 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
         }
         BrinkSettingsChoice(stringResource(R.string.brink_ui_app_icon_56244b), icon, BrinkAppIcon.entries, { it.label }, enabled) { value ->
             BrinkAppIcons.apply(context, value); icon = value
-            model.message("Your launcher may take a moment to show the new icon")
+            model.message(R.string.brink_msg_your_launcher_may_take_a_moment_to_show_52eec9)
         }
     }
     if ("library" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_library_dc20b3)) {

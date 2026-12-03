@@ -9,14 +9,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,7 +34,10 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
     var sortMenu by remember { mutableStateOf(false) }
     val readable = state.loaded && !state.restoring && !state.loadFailed
     val pageMemory = BrinkPageMemory.key("saved:$title")
-    val page by produceState<SavedCollectionPage?>(BrinkPageMemory.get(pageMemory), title, query, state.shows, state.catalogVersion, state.archived, relevantLiked, limit, filesSort, readable) {
+    var retry by remember(title) { mutableIntStateOf(0) }
+    var failed by remember(title) { mutableStateOf(false) }
+    val page by produceState<SavedCollectionPage?>(BrinkPageMemory.get(pageMemory), title, query, state.shows, state.catalogVersion, state.archived, relevantLiked, limit, filesSort, readable, retry) {
+        failed = false
         if (!readable) { value = null; return@produceState }
         if (query.isNotEmpty()) delay(200)
         try { value = BrinkPageMemory.remember(pageMemory, model.readCatalog { app, check ->
@@ -61,7 +56,9 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             val result = BrinkSmartPlaylistEngine.evaluate(candidates, rules, context, if (liked) maxOf(limit, 100) else limit) { check() }
             SavedCollectionPage(title, query, result.episodes, result.totalCount)
         }) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-        catch (_: Exception) { /* Keep the last page until the catalog settles. */ }
+        // Keep the last page until the catalog settles. With no page to keep, the list offers Retry instead of a
+        // skeleton that never resolved.
+        catch (_: Exception) { failed = true }
     }
     val ready = page?.takeIf { it.title == title && it.query == query && readable }
     val episodes = remember(ready, limit) { ready?.episodes.orEmpty().take(limit) }
@@ -70,23 +67,26 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
     LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
     val pagePadding = brinkPageContentPadding()
     val listState = rememberLazyListState()
+    val likedHero = liked && episodes.isNotEmpty() && !selection.active && query.isEmpty()
     Column(Modifier.fillMaxSize().imePadding()) {
-        if (liked && !selection.active) {
-            BrinkCollectionTopBar(brinkUiLabel(title), onBack) {
-                if (episodes.isNotEmpty()) ActionIcon(Icons.Default.Checklist, stringResource(R.string.brink_ui_select_2a7802),
-                    enabled = !state.bulkWorking) { selection.start() }
-            }
-        }
         if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
             BrinkBulkSelectionBar(selection, state, model, shownIds)
         }
         LazyColumn(Modifier.weight(1f), state = listState, contentPadding =
             if (selection.active || liked) PaddingValues(bottom = pagePadding.calculateBottomPadding()) else pagePadding) {
+            // Liked scrolls as one page: its bar is the first row, so the hero and episodes run up under the status bar.
+            // The hero carries the title, so the bar leaves it out until searching hides the hero.
+            if (liked && !selection.active) item(key = "liked-toolbar") {
+                BrinkCollectionTopBar(if (likedHero) "" else brinkUiLabel(title), onBack) {
+                    if (episodes.isNotEmpty()) ActionIcon(BrinkSymbols.Checklist, stringResource(R.string.brink_ui_select_2a7802),
+                        enabled = !state.bulkWorking) { selection.start() }
+                }
+            }
             if (!selection.active && !liked) item(key = "collection-header") {
                 val actions = buildList {
-                    if (episodes.isNotEmpty()) add(BrinkIconAction(Icons.Default.Checklist,
+                    if (episodes.isNotEmpty()) add(BrinkIconAction(BrinkSymbols.Checklist,
                         stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking) { selection.start() })
-                    if (title == "Files") add(BrinkIconAction(Icons.AutoMirrored.Filled.Sort, brinkUiLabel(filesSort.label)) { sortMenu = true })
+                    if (title == "Files") add(BrinkIconAction(BrinkSymbols.Sort, brinkUiLabel(filesSort.label)) { sortMenu = true })
                 }
                 BrinkPageHeader(brinkUiLabel(title),
                     Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium), onBack = onBack) {
@@ -94,7 +94,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                         DropdownMenu(sortMenu, { sortMenu = false }) {
                             BrinkFilesSort.entries.forEach { option -> DropdownMenuItem(text = { Text(brinkUiLabel(option.label)) },
                                 onClick = { sortMenu = false; model.updateLibrarySettings { it.copy(filesSort = option) } },
-                                trailingIcon = { if (option == filesSort) Icon(Icons.Default.Check, null) }) }
+                                trailingIcon = { if (option == filesSort) Icon(BrinkSymbols.Check, null) }) }
                         }
                     }
                 }
@@ -104,7 +104,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                     BrinkPageSearchField(search, stringResource(if (liked) R.string.brink_search_liked else R.string.brink_search_collection)) { search = it.take(120) }
                 }
             }
-            if (liked && episodes.isNotEmpty() && !selection.active && query.isEmpty()) item(key = "liked-hero") {
+            if (likedHero) item(key = "liked-hero") {
                 val count = ready?.total ?: episodes.size
                 val queueIds = ready?.episodes.orEmpty().take(100).map { it.id }
                 BrinkCollectionHero(
@@ -117,48 +117,55 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                     enabled = state.connected && !state.bulkWorking,
                     onPlay = { play(episodes.first()) },
                     onPlayLater = { model.bulkEpisodes(queueIds, BrinkBulkAction.PlayLast) },
-                    queueIsLimited = count > queueIds.size,
+                    backdrop = BrinkLibraryCollection.Liked.shape,
+                    // The blush of the Liked card in Library, behind the covers and on the badge and Up Next button.
+                    accent = brinkPastelPair(BrinkLibraryCollection.Liked.accent),
                 )
             }
             if (title == "Files" && query.isEmpty()) item {
-                PrimaryAction(stringResource(R.string.brink_ui_import_audio_77fd62), Icons.Default.AudioFile,
+                PrimaryAction(stringResource(R.string.brink_ui_import_audio_77fd62), BrinkSymbols.AudioFile,
                     Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium)) { show("__import_audio__") }
             }
-            if (ready == null) item {
+            if (ready == null && failed) item(key = "collection-error") {
+                EmptyCollection(stringResource(R.string.brink_empty_show_load_failed), "", BrinkSymbols.CloudOff,
+                    BrinkEmptyStyle.Offline) {
+                    BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), BrinkSymbols.Refresh) { retry++ }
+                }
+            }
+            else if (ready == null) item {
                 BrinkRowSkeletons(episode = true)
             }
             else if (episodes.isEmpty()) item {
                 if (query.isNotEmpty()) EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619),
-                    stringResource(R.string.brink_empty_search_support), Icons.Default.Search, BrinkEmptyStyle.Search) {
+                    stringResource(R.string.brink_empty_search_support), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
                 } else {
                     val (emptyTitle, message, icon) = when (title) {
                         "Liked" -> Triple(R.string.brink_empty_liked, R.string.brink_empty_liked_support, BrinkLibraryCollection.Liked.icon)
-                        "Archive" -> Triple(R.string.brink_empty_archived, R.string.brink_empty_archived_support, Icons.Default.Archive)
-                        else -> Triple(R.string.brink_empty_files, R.string.brink_empty_files_support, Icons.Default.AudioFile)
+                        "Archive" -> Triple(R.string.brink_empty_archived, R.string.brink_empty_archived_support, BrinkSymbols.Archive)
+                        else -> Triple(R.string.brink_empty_files, R.string.brink_empty_files_support, BrinkSymbols.AudioFile)
                     }
                     EmptyCollection(stringResource(emptyTitle), stringResource(message), icon)
                 }
             }
             items(episodes, key = { it.id }) { episode ->
-                val row: @Composable () -> Unit = { EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
+                EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                     { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection,
-                    showDivider = !liked || selection.active,
                     openDetails = if (liked) ({ openEpisode(episode.id) }) else null,
-                    preferPlayback = liked, collectionCard = liked,
+                    preferPlayback = liked,
                     extraMenu = if (title != "Files") null else { dismiss ->
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
-                            leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
+                            leadingIcon = { Icon(BrinkSymbols.Info, contentDescription = null) },
                             onClick = { dismiss(); openEpisode(episode.id) },
                         )
-                    }) }
-                if (liked && !selection.active) BrinkCollectionEpisodeCard(row) else row()
+                    })
             }
             if ((ready?.total ?: 0) > episodes.size) item {
                 TextButton(onClick = { limit = (limit + 50).coerceAtMost(1000) }, enabled = limit < 1000,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
-                    Text(if (limit < 1000) "Load more · ${episodes.size} of ${ready?.total}" else "Showing the first 1000 episodes")
+                    Text(if (limit < 1000) stringResource(R.string.brink_ui2_load_more_count, episodes.size, ready?.total ?: 0)
+                        else androidx.compose.ui.res.pluralStringResource(R.plurals.brink_ui2_showing_first_episodes, 1000, 1000))
                 }
             }
         }

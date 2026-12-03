@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">स्पिड, सः व स्किप</string>
+    <string name="brink_settings_category_general_summary">सामान्य न्यनेगु स्पिड, अडियो इफेक्ट व स्किप बटन</string>
+    <string name="brink_settings_category_playback">प्लेब्याक व बेडटाइम</string>
+    <string name="brink_settings_category_playback_summary">अटोप्ले, लिसः न्यनेगु, टाइमर व प्लेयर क्यनेगु</string>
+    <string name="brink_settings_category_up_next_summary">ट्याप कारबाही, सफ्ल व क्यू स्वाइप कारबाही</string>
+    <string name="brink_settings_category_home_sections_summary">Continue Listening शेल्फ क्यनेगु वा सुचुकेगु</string>
+    <string name="brink_settings_category_notifications_summary">मिडिया नियन्त्रण, लक स्क्रिन व न्हूगु एपिसोड</string>
+    <string name="brink_settings_category_appearance">स्वरूप व अनुभव</string>
+    <string name="brink_settings_category_appearance_summary">थिम, आर्टवर्क, विजेट व सर्टकट</string>
+    <string name="brink_settings_category_inbox">एपिसोड सूची</string>
+    <string name="brink_settings_category_inbox_summary">एपिसोड बटन, रिलिज समय, समूह व फिल्टर</string>
+    <string name="brink_settings_category_storage">स्टोरेज व डेटा</string>
+    <string name="brink_settings_category_storage_summary">प्रयोग, सफा, थाय् व मोबाइल डेटा</string>
+    <string name="brink_settings_category_auto_archive">अटो आर्काइभ</string>
+    <string name="brink_settings_category_auto_archive_summary">न्यंगु व छुं मयाःगु एपिसोड आर्काइभ या</string>
+    <string name="brink_settings_category_auto_download_summary">अप नेक्स्ट, न्हूगु एपिसोड, प्लेलिस्ट व सीमा</string>
+    <string name="brink_settings_category_auto_add">अप नेक्स्टय् अटो थुनेगु</string>
+    <string name="brink_settings_category_auto_add_summary">ल्वःगु पडकास्टया न्हूगु रिलिज थुनेगु</string>
+    <string name="brink_settings_category_headphones_summary">न्ह्यःगु व लिपाःगु बटन, बुकमार्क सः</string>
+    <string name="brink_settings_category_import_export">इम्पोर्ट व एक्सपोर्ट</string>
+    <string name="brink_settings_category_import_export_summary">OPML, मेगु एप व ब्याकअप</string>
+    <string name="brink_settings_category_privacy_summary">Brink नं छु तयाच्वनी व गन</string>
+    <string name="brink_settings_category_advanced_summary">सिक सही व क्यासिङ</string>
+    <string name="brink_settings_category_help">सहयोग व प्रतिक्रिया</string>
+    <string name="brink_settings_category_help_summary">प्लेब्याक समस्या व डायग्नोस्टिक</string>
+    <string name="brink_settings_category_about_summary">Brink रेट या, लाइसेन्स व भर्सन</string>
+    <string name="brink_settings_group_general">सामान्य</string>
+    <string name="brink_settings_group_queue">छिं क्यू</string>
+    <string name="brink_settings_group_storage">डाउनलोड व स्टोरेज</string>
+    <string name="brink_settings_group_privacy">गोपनीयता व उच्च</string>
+    <string name="brink_settings_group_help">सहयोग व समर्थन</string>
+</resources>

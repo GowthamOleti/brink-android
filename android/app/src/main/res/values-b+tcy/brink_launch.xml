@@ -97,7 +97,7 @@
     <string name="brink_car_download_episode">ಎಪಿಸೋಡ್ ನ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_car_queue_last">ಅಪ್ ನೆಕ್ಸ್ಟ್ ದ ಅಂತ್ಯೊಗು ಸೇರಾಲೆ</string>
     <string name="brink_car_queue_next">ದುಂಬುಗು ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_card_cover">ಮುಚ್ಚುನು</string>
+    <string name="brink_card_cover">ಕವರ್</string>
     <string name="brink_card_editorial">ಸಂಪಾದಕೀಯ</string>
     <string name="brink_card_format">ಸ್ವರೂಪ</string>
     <string name="brink_card_minimal">ಕನಿಷ್ಠ</string>
@@ -156,7 +156,7 @@
     <string name="brink_empty_inbox_yesterday">ನಿನ್ನೆ ಬಿಡುಗಡೆ ಇಜ್ಜಿ</string>
     <string name="brink_empty_internet_settings">ಇಂಟರ್ನೆಟ್ ಸೆಟ್ಟಿಂಗ್ಸ್</string>
     <string name="brink_empty_liked">ಇಷ್ಟ ಆಯಿನ ಕಂತುಲು ಇಜ್ಜಿ</string>
-    <string name="brink_empty_liked_support">ಒಂಜಿ ಎಪಿಸೋಡ್ ದಲೆಕ ಉಂದೆನ್ ಮುಲ್ಪ ತೂವೊಲಿ.</string>
+    <string name="brink_empty_liked_support">ಒಂಜಿ ಎಪಿಸೋಡ್ ನ್ ಇಷ್ಟ ಮಲ್ಪುಲೆ, ಅಯಿನ್ ಮುಲ್ಪ ತೂವೊಲಿ.</string>
     <string name="brink_empty_offline">ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಜ್ಜಿ</string>
     <string name="brink_empty_offline_chapters">ಈ ಕಂತ್ ಗ್ ಅಧ್ಯಾಯ ಗುರುತುಲೆನ್ ಲೋಡ್ ಮಲ್ಪರೆ ಇಂಟರ್ನೆಟ್ ಗ್ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_empty_offline_inbox">ಪೊಸ ಕಂತುಲೆಗ್ ನಿಕ್ಲೆನ ಫಾಲೋ ಮಲ್ತಿನ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ತೂಯೆರೆ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ.</string>
@@ -172,7 +172,7 @@
     <string name="brink_empty_playlist">ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಖಾಲಿ ಉಂಡು</string>
     <string name="brink_empty_playlist_support">ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಗ್ ಸೇರಾವುನಗ ಒಂಜಿ ಎಪಿಸೋಡ್ ದ ಮೆನುನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_empty_playlists">ಇತ್ತೆ ಪ್ಲೇಲಿಸ್ಟ್ ಇಜ್ಜಿ</string>
-    <string name="brink_empty_queue">ದುಂಬುದ ಮಿತ್ತ್ ಖಾಲಿ ಉಂಡು</string>
+    <string name="brink_empty_queue">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಖಾಲಿ ಉಂಡು</string>
     <string name="brink_empty_queue_search">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ ಸರಿ ಆಪಿನ ಕಂತುಲು ಇಜ್ಜಿ</string>
     <string name="brink_empty_recent_listening">ಇತ್ತೆದ ಕೇನ್ಪುಜಿ</string>
     <string name="brink_empty_recent_listening_support">ಕಡೆತ 30 ದಿನೊತ ಚಟುವಟಿಕೆನ್ ತೂಯೆರೆ ಒಂಜಿ ಕಂತ್ ನ್ ಕೇನ್ಲೆ.</string>
@@ -224,13 +224,14 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">ಪೂರ್ಣ ಆಯಿನ ಚಂದಾದಾರಿಕೆಲೆನ್ ದೀದ್ ದೀಪೆರ್. ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪೆರೆ ಫೈಲ್ ನ್ ಮತ್ತೆ ಆಮದು ಮಲ್ಪುಲೆ; ಇತ್ತೆದ ಅನುಸರಣೆಲೆನ್ ಬುಡ್ದು ಪೋಪೆರ್.</string>
     <string name="brink_label_customize_inbox">ಇನ್ಬಾಕ್ಸ್ ನ್ ಕಸ್ಟಮೈಸ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_label_delete">%1$s ನ್ ಅಳಿಸೊಡು?</string>
+    <string name="brink_bookmark_delete_title">ಈ ಬುಕ್ಮಾರ್ಕ್ ನ್ ಒರೆಸೊಡೆ?</string>
     <string name="brink_label_downloaded">%1$d ಡೌನ್ ಲೋಡ್ ಮಲ್ತೆರ್</string>
     <string name="brink_label_episode_artwork">ಕಂತ್ ಕಲಾಕೃತಿ: %1$s</string>
     <string name="brink_label_episodes">%1$d ಕಂತುಲು</string>
     <string name="brink_label_episodes_2">%1$s ಕಂತುಲು</string>
     <string name="brink_label_filters">ಫಿಲ್ಟರ್ ಲು</string>
     <string name="brink_label_group">ಗುಂಪು</string>
-    <string name="brink_label_hide_played">ಆಡೊಂದಿತ್ತೆ</string>
+    <string name="brink_label_hide_played">ಪ್ಲೇ ಆಯಿನವುನು ದೆಂಗಾಲೆ</string>
     <string name="brink_label_hide_show_from_inbox">ಇನ್ಬಾಕ್ಸ್ ಡ್ದ್ ಶೋನ್ ಮರೆಮಾಚೊಡು</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ಡೌನ್ ಲೋಡ್ ಆಯಿಜಿ. ಸ್ಟ್ರೀಮಿಂಗ್ ಮೊಬೈಲ್ ಡೇಟಾನ್ ಬಳಕೆ ಮಲ್ಪುಂಡು.</string>
     <string name="brink_label_length_genre_filters">ಉದ್ದ ಬೊಕ್ಕ ಪ್ರಕಾರದ ಫಿಲ್ಟರ್ ಲು</string>
@@ -247,13 +248,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos ಸ್ಪೀಕರ್ ಲು ಇಜ್ಜಿ. ಈ ಫೋನ್ ಅದೇ Wi-Fi ಡ್ ಉಂಡು ಪನ್ಪಿನೆನ್ ಖಚಿತ್ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ದ %2$d ತಪಾಸಣೆ ಮಲ್ತೆರ್ · %3$d ಅನುಸರಿಸಯೆರ್ · %4$d ಲಭ್ಯ ಇಜ್ಜಿ</string>
     <string name="brink_label_page">ಪುಟ %1$d</string>
-    <string name="brink_label_played_inactive">ಆಡೊಂದಿತ್ತೆರ್: %1$s · ನಿಷ್ಕ್ರಿಯ: %2$s</string>
+    <string name="brink_label_played_inactive">ಪ್ಲೇ ಆಯಿನವು: %1$s · ನಿಷ್ಕ್ರಿಯ: %2$s</string>
     <string name="brink_label_podcast_import">ಪಾಡ್ಕಾಸ್ಟ್ ಆಮದು</string>
     <string name="brink_label_preview_of_the_first_episodes">ಸುರುತ %1$d ಕಂತುಲೆನ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
     <string name="brink_label_releases_from">ಡ್ದ್ ಬಿಡುಗಡೆ ಆತ್ಂಡ್</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">ಈ ಸಾಧನೊಡ್ದ್ %1$s ಬೊಕ್ಕ ಅಯಿತ ಆಡಿಯೋನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ. ಉಂದೆನ್ ರದ್ದು ಮಲ್ಪೆರೆ ಸಾಧ್ಯ ಇಜ್ಜಿ.</string>
     <string name="brink_label_remove_from">%1$s ಡ್ದ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">%1$d ಮುಟ್ಟ ಆಯ್ಕೆ ಮಲ್ತಿನ ಕಂತುಲೆಗ್ ಆಫ್ಲೈನ್ ​​ಪ್ರತಿಲೆನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ. ಇತ್ತೆ ಪ್ಲೇ ಆವೊಂದುಪ್ಪುನ ಅತ್ತಂದೆ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ ಉಪ್ಪುನ ಪ್ರತಿಲೆನ್ ದೀದ್ ದೀಪೆರ್. ಕಂತುಲು ಬೊಕ್ಕ ಉಳಿತಾಯ ಆಯಿನ ಕ್ಷಣೊಲು ನಿಕ್ಲೆನ ಲೈಬ್ರರಿಡ್ ಉಪ್ಪುಂಡು.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">%1$d ಮುಟ್ಟ ಆಯ್ಕೆ ಮಲ್ತಿನ ಕಂತುಲೆಗ್ ಆಫ್ಲೈನ್ ಪ್ರತಿಲೆನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ. ಇತ್ತೆ ಪ್ಲೇ ಆವೊಂದುಪ್ಪುನ ಅತ್ತಂದೆ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ ಉಪ್ಪುನ ಪ್ರತಿಲೆನ್ ದೀದ್ ದೀಪೆರ್. ಕಂತುಲು ಬೊಕ್ಕ ಉಳಿತಾಯ ಆಯಿನ ಕ್ಷಣೊಲು ನಿಕ್ಲೆನ ಲೈಬ್ರರಿಡ್ ಉಪ್ಪುಂಡು.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d ಕಾತೊಂದುಪ್ಪುನ ಕಂತುಲೆನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ. ಪ್ಲೇ ಆಪಿನ ಎಪಿಸೋಡ್ ಪ್ಲೇ ಆವೊಂದುಂಡು, ಬೊಕ್ಕ ಈರ್ ಕ್ಯೂ ಇತಿಹಾಸೊಡ್ದ್ ಪಟ್ಟಿನ್ ಮರುಸ್ಥಾಪಿಸವೊಲಿ.</string>
     <string name="brink_label_rows">ಸಾಲುಲು</string>
     <string name="brink_label_saved_at">%1$s ಡ್ ಉಳಿತಾಯ ಆತ್ಂಡ್</string>
@@ -264,11 +265,11 @@
     <string name="brink_label_selected">%1$d ಆಯ್ಕೆ ಮಲ್ತೆರ್</string>
     <string name="brink_label_share_podcasts">%1$d ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಪಾಡ್ಲೆ</string>
     <string name="brink_label_show">ಪ್ರದರ್ಶನ</string>
-    <string name="brink_label_shuffle_up_next">ದುಂಬುಗು ಶಫಲ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_label_shuffle_up_next">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನ್ ಶಫಲ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ಪ್ರಕಾಶಕೆರೆನ ಆಡಿಯೋನ್ ನೇರವಾದ್ ಸ್ಟ್ರೀಮ್ ಮಲ್ಪುಂಡು. ಸೈಲೆನ್ಸ್ ಟ್ರಿಮ್ಮಿಂಗ್ ಬೊಕ್ಕ ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟ್ ಈ ಫೋನ್ ಡ್ ಮಾತ್ರ ಅನ್ವಯ ಆಪುಂಡು.</string>
     <string name="brink_label_sort">ಅಜಪ್ಪುನು</string>
     <string name="brink_label_speaker_controls">ಸ್ಪೀಕರ್ ನಿಯಂತ್ರಣೊಲು</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ಈ ಬಗ್ಗೆ ಪಾತೆರುನಕುಲು Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">ಈ Wi-Fi ಡ್ ಉಪ್ಪುನ ಸ್ಪೀಕರ್ ಲು</string>
     <string name="brink_label_stop_and_continue_on_phone">ನಿಂತುದು ಫೋನ್ ಡ್ ಮುಂದುವರಿಸಲೆ</string>
     <string name="brink_label_stop_import">ಆಮದುನ್ ನಿಲ್ಲಿಸಲೆ</string>
     <string name="brink_label_unhide">ಅನ್ಹೈಡ್</string>
@@ -291,7 +292,7 @@
     <string name="brink_library_empty_folder">ಈ ಫೋಲ್ಡರ್ ಡ್ ದಾಲ ತೋಜುಜಿ</string>
     <string name="brink_library_find_follows">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿನ್ ನಿರ್ಮಾಣ ಮಲ್ಪೆರೆ ಸುರು ಮಲ್ಪರೆ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ತೂಲೆ.</string>
     <string name="brink_library_folder_actions">ಫೋಲ್ಡರ್ ಕ್ರಿಯೆಲು</string>
-    <string name="brink_library_folder_selected_count">ತೋಜಾವುಂಡು · %1$d ಆಯ್ಕೆ ಆತ್ಂಡ್</string>
+    <string name="brink_library_folder_selected_count">ಶೋಲು · %1$d ಆಯ್ಕೆ ಆತ್ಂಡ್</string>
     <string name="brink_library_hide_played">ಪ್ಲೇ ಆಯಿನ ಶೋಲೆನ್ ಮರೆಮಾಚೊಡು</string>
     <string name="brink_library_large_grid">ಮಲ್ಲ ಗ್ರಿಡ್</string>
     <string name="brink_library_liked">ಇಷ್ಟ ಆಂಡ್</string>
@@ -329,7 +330,7 @@
     <string name="brink_notification_refresh_channel">ಪಾಡ್ಕಾಸ್ಟ್ ರಿಫ್ರೆಶ್</string>
     <string name="brink_notification_refresh_progress">%1$d ದ %2$d ತೋಜಾವುಂಡು</string>
     <string name="brink_notification_refreshing">ರಿಫ್ರೆಶ್ ಮಲ್ಪುನ ಪಾಡ್ಕಾಸ್ಟ್ ಲು</string>
-    <string name="brink_notification_reminder_body">ಈರ್ ಉಪ್ಪುನಗ ನಿಕ್ಲೆನ ಪಾಡ್ಕಾಸ್ಟ್ ಲು ಬೊಕ್ಕ ಅಪ್ ನೆಕ್ಸ್ಟ್ ರೆಡಿ ಆಪುಂಡು.</string>
+    <string name="brink_notification_reminder_body">ಈರ್ ತಯಾರಾಯಿನಗ ನಿಕ್ಲೆನ ಪಾಡ್ಕಾಸ್ಟ್ ಲು ಬೊಕ್ಕ ಅಪ್ ನೆಕ್ಸ್ಟ್ ರೆಡಿ ಉಂಡು.</string>
     <string name="brink_notification_reminder_channel">ಕೇನ್ಪಿನ ನೆನಪುಲು</string>
     <string name="brink_notification_reminder_title">ಎಡ್ಡೆ ಕೇನ್ಪಿನ ಸಮಯ</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -343,11 +344,11 @@
     <string name="brink_onboarding_dismiss">ದೆತ್ತ್ ಪಾಡುನು</string>
     <string name="brink_onboarding_done">ಮಲ್ತೆ</string>
     <string name="brink_onboarding_error">ದಾದನಾ ತಪ್ಪು ಆಂಡ್. ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
-    <string name="brink_onboarding_following">ಅಯಿಡ್ದ್ ಬೊಕ್ಕ</string>
+    <string name="brink_onboarding_following">ಫಾಲೋ ಮಲ್ತಿನವು</string>
     <string name="brink_onboarding_google">ಗೂಗಲ್ ಡ್ ಮುಂದುವರಿಸಲೆ</string>
     <string name="brink_onboarding_guest">ಅತಿಥಿಯಾದ್ ಮುಂದುವರಿಸಲೆ</string>
     <string name="brink_onboarding_import_action">ಆಮದು</string>
-    <string name="brink_onboarding_import_detail">Pocket Casts ಡ್ದ್ ಈರ್ ದುಂಬೇ ಅನುಸರಿಸೊಂದಿತ್ತಿನ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ತೂಲೆ.</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts ಬೊಕ್ಕ ಬೇತೆ ಪಾಡ್ಕಾಸ್ಟ್ ಆಪ್ ಲೆಡ್ ಈರ್ ದುಂಬೇ ಅನುಸರಿಸೊಂದಿತ್ತಿನ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಕನಲೆ.</string>
     <string name="brink_onboarding_import_progress">%1$d ದ %2$d ತಪಾಸಣೆ ಮಲ್ತೆರ್</string>
     <string name="brink_onboarding_import_skip">ಇತ್ತೆ ಬುಡ್ಲೆ</string>
     <string name="brink_onboarding_import_summary">%1$d ಅನುಸರಿಸಯೆರ್ · %2$d ದುಂಬೇ ಅನುಸರಿಸಯೆರ್ · %3$d ಲಭ್ಯ ಇಜ್ಜಿ</string>
@@ -381,13 +382,13 @@
     <string name="brink_onboarding_screenshot_no_matches">ಒವ್ವೆ ಶೋಲಾ ಸರಿ ಆಯಿಜಿ. ಪೂರ್ತಿ ಶೋದ ಪುದರ್ ಲೆನ್ ತೋಜಾವುನ ಸ್ಕ್ರೀನ್ ಶಾಟ್ ಲೆನ್ ಪ್ರಯತ್ನಿಸಲೆ.</string>
     <string name="brink_onboarding_screenshot_read_as">%1$s ಪಂಡ್ದ್ ಓದುಲೆ</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink ಆ ಸ್ಕ್ರೀನ್ ಶಾಟ್ ಲೆನ್ ಓದರೆ ಸಾಧ್ಯ ಆಯಿಜಿ. ಬೇತೆ ಬೇತೆ ಚಿತ್ರೊಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ ಬೊಕ್ಕ ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
-    <string name="brink_onboarding_screenshot_review">ಪಂದ್ಯೊಲೆನ್ ಪರಿಶೀಲಿಸಲೆ</string>
+    <string name="brink_onboarding_screenshot_review">ಹೊಂದಾಣಿಕೆಲೆನ್ ಪರಿಶೀಲಿಸಲೆ</string>
     <string name="brink_onboarding_screenshot_review_detail">ಈರ್ ಅನುಸರಿಸೊಡಾಪುನ ಕಾರ್ಯಕ್ರಮೊಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_onboarding_screenshot_scanning">ಪಾಡ್ಕಾಸ್ಟ್ ಪುದರ್ ಲೆನ್ ತೂವೊಂದುಲ್ಲೆ...</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts ಡ್, ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ತೆರೆಲೆ, ಮೂಜಿ-ಬಿಂದುಲೆನ ಮೆನುನ್ ಟ್ಯಾಪ್ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಲೇಔಟ್ ದ ಕೆಳ್ಗ್ ಪಟ್ಟಿನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_onboarding_screenshot_tip_names">ಶೋದ ಪುದರ್ ಲೆನ್ ಪೂರ್ತಿ ತೋಜುನಂಚ ದೀಲೆ. ಈರ್ 10 ಸ್ಕ್ರೀನ್ ಶಾಟ್ ಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪೊಲಿ.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink ಈ ಸಾಧನೊಡು ಉಪ್ಪುನ ಚಿತ್ರೊಲೆನ್ ಓದುಂಡು ಬೊಕ್ಕ ಡೈರೆಕ್ಟರಿ ಸರ್ಚ್ ಗ್ ಲೈಕ್ಲಿ ಶೋ ನೇಮ್ ಲೆನ್ ಬಳಕೆ ಮಲ್ಪುಂಡು.</string>
-    <string name="brink_onboarding_screenshot_tip_review">ಪಂದ್ಯೊಲೆನ್ ಪರಿಶೀಲಿಸಲೆ ಬೊಕ್ಕ ಅನುಸರಿಸೊಡಾಪುನ ಶೋಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_onboarding_screenshot_tip_review">ಹೊಂದಾಣಿಕೆಲೆನ್ ಪರಿಶೀಲಿಸಲೆ ಬೊಕ್ಕ ಅನುಸರಿಸೊಡಾಪುನ ಶೋಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_onboarding_screenshot_title">ಸ್ಕ್ರೀನ್ ಶಾಟ್ ಲೆನ್ ಅಪ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_onboarding_screenshot_unavailable">ಪಾಡ್ಕಾಸ್ಟ್ ಸರ್ಚ್ ಲಭ್ಯ ಇಜ್ಜಿ. ಪುನರ್ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ ಬೊಕ್ಕ ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_onboarding_search">ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಸರ್ಚ್ ಮಲ್ಪುಲೆ</string>
@@ -398,13 +399,15 @@
     <string name="brink_onboarding_start">ಕೇನ್ರೆ ಸುರು ಮಲ್ಪುಲೆ</string>
     <string name="brink_onboarding_suggestions">ಅನುಸರಿಸರೆ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_onboarding_suggestions_detail">ಸುರು ಮಲ್ಪರೆ ಒಂಜಿ ರಡ್ಡ್ ಶೋಲೆನ್ ಅನುಸರಿಸಲೆ. ನಿಕ್ಲೆನ ಫೀಡ್ ಅಕ್ಲೆನ ಸುತ್ತಲ ಬುಲೆಪುಂಡು.</string>
+    <string name="brink_onboarding_follow_requirement">Brink ಸೆಟಪ್ ಮುಗಿಪರೆ ಕನಿಷ್ಠ %1$d ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಅನುಸರಿಸಲೆ.</string>
+    <string name="brink_onboarding_follow_progress">%2$d ಡ್ %1$d ಪಾಡ್ಕಾಸ್ಟ್</string>
     <string name="brink_onboarding_tap_to_continue">ಮುಂದುವರಿಸರೆ ಎಲ್ಲಿಲಾ ಒತ್ತುಲೆ</string>
-    <string name="brink_onboarding_top_chart">%1$s ಡ್ ಮಿತ್ತ್ ಉಂಡು</string>
+    <string name="brink_onboarding_top_chart">%1$s ಡ್ ಅಗ್ರಸ್ಥಾನ</string>
     <string name="brink_onboarding_topics">ನಿಕುಲು ದಾದ ಇಷ್ಟ ಪಡ್ಪೆರ್ ಪನ್ಪಿನೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_onboarding_topics_detail">ನಿಕ್ಲೆನಲೆಕ ಉಪ್ಪುನ ವಿಷಯೊಲೆನ್ ಟ್ಯಾಪ್ ಮಲ್ಪುಲೆ. Brink ಈರ್ ಕೇನ್ನಗ ಕಲ್ಪುನ ಮುಂದುವರಿಸವುಂಡು.</string>
     <string name="brink_open_show">ಓಪನ್ ಶೋ</string>
     <string name="brink_playback_audio">ವೇಗ ಬೊಕ್ಕ ಶಬ್ದ</string>
-    <string name="brink_playback_autoplay">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನಂತರ ಆಟ ಆಡೊಡು</string>
+    <string name="brink_playback_autoplay">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬೊಕ್ಕಲಾ ಪ್ಲೇ ಮಲ್ತೊಂದು ಇಪ್ಪುಲೆ</string>
     <string name="brink_playback_custom_audio">ವೇಗ ಬೊಕ್ಕ ಶಬ್ದೊನು ಕಸ್ಟಮೈಸ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_playback_custom_skip">ಸ್ಕಿಪ್ ಬಟನ್ ಲೆನ್ ಕಸ್ಟಮೈಸ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_playback_defaults_summary">ಅಪ್ಲಿಕೇಶನ್ ಡಿಫಾಲ್ಟ್ ಲೆನ್ ಅನುಸರಿಸವುನ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆಡ್ ಬಳಕೆ ಆಪುಂಡು.</string>
@@ -425,10 +428,10 @@
     <string name="brink_player_episode_notes">ಕಂತುದ ಟಿಪ್ಪಣಿಲು</string>
     <string name="brink_player_episode_video">ಕಂತುದ ವಿಡಿಯೋ</string>
     <string name="brink_player_move_earlier">%1$s ನ್ ದುಂಬು ಮಲ್ಪುಲೆ</string>
-    <string name="brink_player_move_later">%1$s ನ್ ನನೊಂಜಿ ಸರ್ತಿ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_player_move_later">%1$s ನ್ ಪಿರತ್ತ ಜಾಗೆಗ್ ಸರಿಸಲೆ</string>
     <string name="brink_player_move_to_top_of_more">%1$s ನ್ ಜಾಸ್ತಿದ ಮಿತ್ತ್ ಮುಟ್ಟ ಮಲ್ಪುಲೆ</string>
     <string name="brink_player_position">ಪ್ಲೇಬ್ಯಾಕ್ ಸ್ಥಾನ</string>
-    <string name="brink_player_prioritize_more_actions">ಜಾಸ್ತಿ ಕ್ರಮೊಕುಲೆಗ್ ಪ್ರಾಧಾನ್ಯತೆ ಕೊರ್ಲೆ</string>
+    <string name="brink_player_prioritize_more_actions">\"ಜಾಸ್ತಿ\" ಕ್ರಿಯೆಲೆಗ್ ಪ್ರಾಧಾನ್ಯತೆ ಕೊರ್ಲೆ</string>
     <string name="brink_player_prioritize_more_actions_hint">ಮಸ್ತ್ ಡ್ ಸುರುಕು ಯಾವ ಶಾರ್ಟ್ ಕಟ್ ಲು ತೋಜುಂಡು ಪನ್ಪಿನೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_player_speed_description">ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ, %1$s ಬಾರಿ</string>
     <string name="brink_player_strip">ಪ್ಲೇಯರ್ ಸ್ಟ್ರಿಪ್</string>
@@ -445,11 +448,11 @@
     <string name="brink_podcast_settings_pin_summary">ನಿಕ್ಲೆನ ಮುಖ್ಯ ಪರದೆಡ್ದ್ ಈ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ತೆರೆಲೆ</string>
     <string name="brink_podcast_settings_playback_summary">ವೇಗ, ಶಬ್ದ ಬೊಕ್ಕ ಸ್ಕಿಪ್ಪಿಂಗ್</string>
     <string name="brink_podcast_settings_playlists_summary">ಈ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ಸ್ಮಾರ್ಟ್ ಪ್ಲೇಲಿಸ್ಟ್ ಡ್ ಸೇರಾವೊಡು</string>
-    <string name="brink_podcast_settings_priority">ಇಲ್ಲ್ ಗ್ ಆದ್ಯತೆ ಕೊರ್ಲೆ</string>
+    <string name="brink_podcast_settings_priority">ಮುಖಪುಟೊಡು ಆದ್ಯತೆ ಕೊರ್ಲೆ</string>
     <string name="brink_podcast_settings_queue_summary">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಗ್ ಪೊಸ ಕಂತುಲೆನ್ ಸೇರಾವೊಡು</string>
     <string name="brink_podcast_settings_sort_group">ವಿಂಗಡಣೆ ಬೊಕ್ಕ ಗುಂಪು</string>
     <string name="brink_podcast_settings_title">ಪಾಡ್ಕಾಸ್ಟ್ ಸೆಟ್ಟಿಂಗ್ಸ್</string>
-    <string name="brink_preview_show">ಪೂರ್ವವೀಕ್ಷಣೆ ತೋಜಾಲೆ</string>
+    <string name="brink_preview_show">ಶೋದ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
     <string name="brink_profile_choose_photo">ಫೋಟೋನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_profile_edit_photo">ಪ್ರೊಫೈಲ್ ಫೋಟೋನ್ ಎಡಿಟ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_profile_listened_for">ಈರ್ ಕೇನ್ದ್ ಉಲ್ಲರ್</string>
@@ -457,6 +460,7 @@
     <string name="brink_profile_photo_picker_failed">ಫೋಟೋ ಪಿಕ್ಕರ್ ತೆರೆಯೆರೆ ಸಾಧ್ಯ ಆಯಿಜಿ. ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_profile_remove_photo">ಫೋಟೋನ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ</string>
     <string name="brink_profile_system_notifications">ಸಿಸ್ಟಮ್ ಅಧಿಸೂಚನೆಲು</string>
+    <string name="brink_profile_backup_account_detail">ಬ್ಯಾಕಪ್ ಲೆನ್ ನಿರ್ವಹಿಸಲೆ ಬುಕ್ಕ ಉಳಿತಾಯ ಆಯಿನ ಆವೃತ್ತಿಲೆನ್ ತೂಲೆ.</string>
     <string name="brink_profile_theme">ಬೊಲ್ಪು ಬೊಕ್ಕ ಕಪ್ಪು ಮೋಡ್</string>
     <string name="brink_profile_view_stats">ಕೇನ್ಪುನ ಅಂಕಿ ಅಂಶೊಲೆನ್ ತೂಲೆ</string>
     <string name="brink_publisher_ad_skip">ಪ್ರಕಾಶಕೆರ್ ಗುರುತು ಪಾಡ್ದಿನ ಜಾಹೀರಾತುನ್ ಬುಡ್ಲೆ</string>
@@ -468,14 +472,14 @@
     <string name="brink_queue_history_replace_title">ನಿಕ್ಲೆನ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಕ್ಯೂನ್ ಬದಲಾವೊಡು?</string>
     <string name="brink_queue_open_inbox">ಇನ್ಬಾಕ್ಸ್ ನ್ ತೆರೆಲೆ</string>
     <string name="brink_queue_play_time">ಪ್ಲೇ · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s ಎಡ</string>
+    <string name="brink_queue_row_time_left">%1$s ಬಾಕಿ</string>
     <string name="brink_queue_search">ದುಂಬುಗು ಸರ್ಚ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_queue_search_count">%1$d ದ %2$d ಕಂತುಲು ಸರಿ ಆಪುಂಡು</string>
-    <string name="brink_queue_search_failed">ದುಂಬುಗು ಸರ್ಚ್ ಮಲ್ಪೆರೆ ಸಾಧ್ಯ ಆಯಿಜಿ</string>
+    <string name="brink_queue_search_failed">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ ನಾಡೆರೆ ಸಾಧ್ಯ ಆಯಿಜಿ</string>
     <string name="brink_queue_search_hint">ತೋಜಾಲೆ, ಕಂತ್, ಅತ್ತ್ಂಡ ಟಿಪ್ಪಣಿ</string>
-    <string name="brink_queue_searching">ದುಂಬುಗು ಸರ್ಚ್ ಮಲ್ತೊಂದುಲ್ಲೆ...</string>
+    <string name="brink_queue_searching">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ ನಾಡೊಂದುಲ್ಲೆ…</string>
     <string name="brink_queue_time_known">%1$s · %2$s ಗೊತ್ತುಂಡು</string>
-    <string name="brink_queue_time_left">%1$s · %2$s ಎಡ</string>
+    <string name="brink_queue_time_left">%1$s · %2$s ಬಾಕಿ</string>
     <string name="brink_search_bookmarks">ಬುಕ್ಮಾರ್ಕ್ ಲೆನ್ ಸರ್ಚ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_search_collection">ಕಂತುಲೆನ್ ತೂಲೆ</string>
     <string name="brink_search_downloads">ಡೌನ್ ಲೋಡ್ ಲೆನ್ ಸರ್ಚ್ ಮಲ್ಪುಲೆ</string>
@@ -484,7 +488,7 @@
     <string name="brink_select_shown">ತೋಜಾದ್ ಉಪ್ಪುನವು ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_settings_home_sections">ಮುಖಪುಟ ವಿಭಾಗೊಲು</string>
     <string name="brink_settings_update_preferences">ಆದ್ಯತೆಲೆನ್ ಅಪ್ಡೇಟ್ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_show_listened">%1$s ದ %2$s ಕೇನ್ಯೆರ್</string>
+    <string name="brink_show_listened">%2$s ಡ್ದ್ %1$s ಕೇನ್ಯೆರ್</string>
     <string name="brink_show_listened_unknown_duration">%1$s ಕೇನ್ಯೆರ್</string>
     <string name="brink_sleep_timer_notification">Brink ನಿದ್ರೆದ ಟೈಮರ್</string>
     <string name="brink_sleep_timer_remaining">ಉಳಿಯಿನ ಸಮಯ</string>
@@ -500,7 +504,12 @@
     <string name="brink_strip_timer_off">ಟೈಮರ್ ಆಫ್</string>
     <string name="brink_strip_timer_on">ಟೈಮರ್ ಆನ್</string>
     <string name="brink_sync_checking">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿಗ್ Google Drive ನ್ ತೂವೊಂದುಲ್ಲೆ...</string>
-    <string name="brink_sync_continue_offline">ಸಿಂಕ್ ಬಾಕಿ ಉಪ್ಪುನಗ ಮುಂದುವರಿಸಲೆ</string>
+    <string name="brink_sync_continue_offline">Brink ತೂವೊಂದು ಉಪ್ಪುನಗ ಮುಂದುವರಿಸಲೆ</string>
+    <string name="brink_sync_recovery_waiting">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿ ಪುನಃಸ್ಥಾಪನೆಗ್ ಸಿದ್ಧ ಆಪಿನವರೆಗ್ ಕಾಪೊಂದುಂಡು</string>
+    <string name="brink_sync_recovery_review">ಈ ಗೂಗಲ್ ಖಾತೆಡ್ ಒಂಜಿ ಬ್ಯಾಕಪ್ ತಿಕ್ಕ್ಂಡ್</string>
+    <string name="brink_sync_recovery_permission">ನಿಕ್ಲೆನ Brink ಬ್ಯಾಕಪ್ ನಾಡರೆ ಗೂಗಲ್ ಡ್ರೈವ್ ಪ್ರವೇಶೊಗು ಅನುಮತಿ ಕೊರ್ಲೆ</string>
+    <string name="brink_sync_recovery_failed">Brink ಬ್ಯಾಕಪ್ ನಾಡರೆ ಆಯಿಜಿ. ನಿಕ್ಲೆನ ಲೈಬ್ರರಿ ಈ ಫೋನ್ ಡ್ ಸುರಕ್ಷಿತವಾದ್ ಉಂಡು.</string>
+    <string name="brink_sync_recovery_retry">ಬ್ಯಾಕಪ್ ನಾಡ್ಲೆ</string>
     <string name="brink_sync_failed">ಗೂಗಲ್ ಸಿಂಕ್ ಮುಗಿಯೆರೆ ಆಯಿಜಿ. ನಿಕ್ಲೆನ ಸ್ಥಳೀಯ ಗ್ರಂಥಾಲಯ ಈ ಫೋನ್ ಡ್ ಉಳಿತಾಯ ಆತ್ಂಡ್.</string>
     <string name="brink_sync_no_backup">ಈ ಗೂಗಲ್ ಖಾತೆಡ್ ಇತ್ತೆ ಉಳಿತಾಯ ಆಯಿನ ಲೈಬ್ರರಿ ಇಜ್ಜಿ</string>
     <string name="brink_sync_now">ಇತ್ತೆ ಸಿಂಕ್ ಮಲ್ಪುಲೆ</string>
@@ -517,7 +526,7 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ತಪಾಸಣೆ ಮಲ್ಪುನಗ ಒಂಜಿ ಶಾಂತ ಅಧಿಸೂಚನೆ. ಅಧಿಸೂಚನೆಲೆನ್ ಅನುಮತಿಸೊಡು ಪನ್ಪಿನ ಅಗತ್ಯ ಉಂಡು.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">ಒಂಜಿ ಶೋ ಒಂಜಿ ಫೋಲ್ಡರ್ ಡ್ ಉಪ್ಪೊಲಿ.</string>
     <string name="brink_ui_about_4efca0" formatted="false">ಬಗ್ಗೆ</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">ಆಟಗಾರೆನ ಉಳಿಯಿನ ಸಮಯೊಡು ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗೊಗು ಲೆಕ್ಕ ಪಾಡ್ಲೆ</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">ಪ್ಲೇಯರ್ ದ ಉಳಿಯಿನ ಸಮಯೊಡು ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗೊನು ಲೆಕ್ಕೊಗು ದೆತೊನ್ಲೆ</string>
     <string name="brink_ui_actions_ff8059" formatted="false">ಕ್ರಿಯೆಲು</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">ಅಯಿತ ನಿಖರ ಟೈಮ್ ಸ್ಟ್ಯಾಂಪ್ ಗ್ ಪಿರ ಬರೊಡಾಂಡ ಅತ್ತಂದೆ ಒಂಜಿ ಟಿಪ್ಪಣಿನ್ ಉಳಾಯೆರೆ ಒಂಜಿ ಬುಕ್ಮಾರ್ಕ್ ನ್ ಸೇರಾವೊಡು.</string>
     <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">ಅಕ್ಲೆನ ಮೆನುಡ್ದ್ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಗ್ ಎಪಿಸೋಡ್ ಲೆನ್ ಸೇರಾವೊಡು.</string>
@@ -556,15 +565,15 @@
     <string name="brink_ui_apply_31e392" formatted="false">ಮುಟ್ಟಾವುನು</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">ಗ್ ಬದಲಾವಣೆಲೆನ್ ಅನ್ವಯಿಸಲೆ</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">ಇತ್ತಿನ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆಗ್ ಅನ್ವಯಿಸಲೆ</string>
-    <string name="brink_ui_archive_534112" formatted="false">ಸಂಗ್ರಹ…</string>
+    <string name="brink_ui_archive_534112" formatted="false">ಸಂಗ್ರಹೊಗು ಪಾಡ್ಲೆ…</string>
     <string name="brink_ui_archive_66f480" formatted="false">ಸಂಗ್ರಹ</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">ಪ್ಲೇ ಆಯಿನ ಮಾತಾ ಕಂತುಲೆನ್ ಆರ್ಕೈವ್ ಮಲ್ಪುಲೆ...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">ಆರ್ಕೈವ್ ಬೊಕ್ಕ ರಿಟೆನ್ಶನ್</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">ಆರ್ಕೈವ್ ಎಪಿಸೋಡ್?</string>
-    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">ಆರ್ಕೈವ್ ಕಂತುಲೆನ್ ಮುಚ್ಚುಂಡು ಬೊಕ್ಕ ಆಫ್ಲೈನ್ ​​ಪ್ರತಿಲೆನ್ ತೆಗೆತ್ ಪಾಡುಂಡು. ಕೇನ್ಪಿನ ಇತಿಹಾಸ ಬೊಕ್ಕ ಉಳಿತಾಯ ಆಯಿನ ಕ್ಷಣೊಲು ಉಪ್ಪುಂಡು.</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">ಆರ್ಕೈವ್ ಕಂತುಲೆನ್ ಮುಚ್ಚುಂಡು ಬೊಕ್ಕ ಆಫ್ಲೈನ್ ಪ್ರತಿಲೆನ್ ತೆಗೆತ್ ಪಾಡುಂಡು. ಕೇನ್ಪಿನ ಇತಿಹಾಸ ಬೊಕ್ಕ ಉಳಿತಾಯ ಆಯಿನ ಕ್ಷಣೊಲು ಉಪ್ಪುಂಡು.</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">ನಿಷ್ಕ್ರಿಯ ಕಂತುಲೆನ್ ಆರ್ಕೈವ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">ಆರ್ಕೈವ್ ಡ್ ಪ್ಲೇ ಆಯಿನ ಕಂತುಲು</string>
-    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">ಆರ್ಕೈವ್ ಮಲ್ತಿನ ಕಂತುಲು ನಿಕ್ಲೆನ ಫೀಡ್ ಡ್ದ್ ಮುಚ್ಚಿದ್ ಉಂಡು. ಆಫ್ಲೈನ್ ​​ಪ್ರತಿಲು ಬೊಕ್ಕ ಬಾಕಿ ಉಪ್ಪುನ ಕ್ಯೂ ಎಂಟ್ರಿಲೆನ್ ತೆಗೆತ್ ದ್ ದೀಪೆರ್; ಕೇನ್ಪಿನ ಇತಿಹಾಸ, ಇಷ್ಟೊಲು ಬೊಕ್ಕ ಬುಕ್ಮಾರ್ಕ್ಸ್ ಉಳಿತಾಯ ಆಪುಂಡು.</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">ಆರ್ಕೈವ್ ಮಲ್ತಿನ ಕಂತುಲು ನಿಕ್ಲೆನ ಫೀಡ್ ಡ್ದ್ ಮುಚ್ಚಿದ್ ಉಂಡು. ಆಫ್ಲೈನ್ ಪ್ರತಿಲು ಬೊಕ್ಕ ಬಾಕಿ ಉಪ್ಪುನ ಕ್ಯೂ ಎಂಟ್ರಿಲೆನ್ ತೆಗೆತ್ ದ್ ದೀಪೆರ್; ಕೇನ್ಪಿನ ಇತಿಹಾಸ, ಇಷ್ಟೊಲು ಬೊಕ್ಕ ಬುಕ್ಮಾರ್ಕ್ಸ್ ಉಳಿತಾಯ ಆಪುಂಡು.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">ಪ್ಲೇಯಿಂಗ್ ಎಪಿಸೋಡ್ ನ್ ಆರ್ಕೈವ್ ಮಲ್ಪುಂಡು ಬೊಕ್ಕ ದುಂಬುದ ಒಂಜಿ ಪ್ಲೇ ಮಲ್ಪುಂಡು</string>
     <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">ಕಸ್ಟಮ್ ಆರ್ಡರ್ ಏರ್ಪಾಡ್ ಮಲ್ಪುಲೆ...</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">ಕಲಾಕೃತಿ ಬೊಕ್ಕ ಪ್ಲೇಬ್ಯಾಕ್ ನಿಯಂತ್ರಣೊಲು</string>
@@ -586,14 +595,14 @@
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">ಸ್ವಯಂಚಾಲಿತ ಪ್ಲೇಲಿಸ್ಟ್ ಡೌನ್ ಲೋಡ್ ಲು</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">ಸ್ವಯಂಚಾಲಿತ ಕ್ಯೂ ಸೆಟ್ಟಿಂಗ್ ಲು ಲೋಡ್ ಆವರೆ ಸಾಧ್ಯ ಆಯಿಜಿ.</string>
     <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">ಸ್ವಯಂಚಾಲಿತ ನಿಯಮೊಲು ಇತ್ತೆದ ಕಂತ್ ನ್, ಅಪ್ ನೆಕ್ಸ್ಟ್ ನ್ ಬೊಕ್ಕ ಬುಕ್ ಮಾರ್ಕ್ ಲೆನ್ ದೀಪುಂಡು. ಮಿತ್ತ್ ಸಕ್ರಿಯ ಆಯಿಜಿಂಡ ಇಷ್ಟ ಆಯಿನ ಕಂತ್ ಲೆನ್ ದೀಪೆರ್. ಅನ್ಆರ್ಕೈವಿಂಗ್ ಮಲ್ಪುನವು ಪುನರ್ ಡೌನ್ಲೋಡ್ ಮಲ್ಪಂದೆ ಗೋಚರತೆನ್ ಪುನಃಸ್ಥಾಪಿಸವುಂಡು.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ಸ್ವಯಂಚಾಲಿತ ಅಪ್ ಮುಂದೆ</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ಸ್ವಯಂಚಾಲಿತ ಅಪ್ ನೆಕ್ಸ್ಟ್</string>
     <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">ಸ್ವಯಂಚಾಲಿತ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಪಾಡ್ಕಾಸ್ಟ್ ಲು</string>
-    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">ಸ್ವಯಂಚಾಲಿತ ಕೆಲಸ ಸಾಕಷ್ಟು ಬ್ಯಾಟರಿ ಬೊಕ್ಕ ಸಂಗ್ರಹೊಗು ಕಾತೊಂದುಂಡು. Android ಅಯಿನ್ ತಡಮಾಡೊಲಿ. ಸ್ಟ್ರೀಮಿಂಗ್ ಕ್ಯಾಶ್ ತಾತ್ಕಾಲಿಕ; ಉಳಿತಾಯ ಆಯಿನ ಆಫ್ಲೈನ್ ​​ಪ್ರತಿಗ್ ಡೌನ್ಲೋಡ್ ನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">ಸ್ವಯಂಚಾಲಿತ ಕೆಲಸ ಸಾಕಷ್ಟು ಬ್ಯಾಟರಿ ಬೊಕ್ಕ ಸಂಗ್ರಹೊಗು ಕಾತೊಂದುಂಡು. Android ಅಯಿನ್ ತಡಮಾಡೊಲಿ. ಸ್ಟ್ರೀಮಿಂಗ್ ಕ್ಯಾಶ್ ತಾತ್ಕಾಲಿಕ; ಉಳಿತಾಯ ಆಯಿನ ಆಫ್ಲೈನ್ ಪ್ರತಿಗ್ ಡೌನ್ಲೋಡ್ ನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">ಈರ್ ಒಂಜಿ ಕಂತ್ ನ್ ಪ್ಲೇ ಮಲ್ಪುನಗ ಒಂಜಿ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ಸ್ವಯಂಚಾಲಿತವಾದ್ ಅನುಸರಿಸೊಡು</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">ಸ್ವಯಂಪ್ಲೇ</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">ಈರ್ ಅನುಸರಿಸವುನ ಕಾರ್ಯಕ್ರಮೊಲೆಡ್ದ್ ಲಭ್ಯವಿರುವ ಬಿಡುಗಡೆಲು.</string>
     <string name="brink_ui_back_76900f" formatted="false">ಪಿರ</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">ಆಟಗಾರೆಗ್ ಪಿರ ಬಲೆ</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">ಪ್ಲೇಯರ್ ಗ್ ಪಿರ ಬಲೆ</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">ಪ್ಲೇಲಿಸ್ಟ್ ಲೆಗ್ ಪಿರ ಬಲೆ</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">ಕ್ಯೂ ಇತಿಹಾಸೊಗು ಪಿರ ಬಲೆ</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">ಸೆಟ್ಟಿಂಗ್ ಲೆಗ್ ಪಿರ ಬಲೆ</string>
@@ -628,11 +637,11 @@
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">ಒಂಜಿ ಪೂರ್ವನಿರ್ಧರಿತೊನು ಆಯ್ಕೆ ಮಲ್ಪುಲೆ ಅತ್ತಂದೆ ಒಂಜಿ ಕಸ್ಟಮ್ ಕೌಂಟ್ಡೌನ್ ನ್ ಸೆಟ್ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">ಫೋಲ್ಡರ್ ನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">ನಿದ್ರೆದ ಸಮಯ ಎಂಚ ಸುರು ಆಪುಂಡು ಪನ್ಪಿನೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">ಆಟಗಾರೆ ಎಂಚ ದೂರ ಪಿರ ಬೊಕ್ಕ ದುಂಬು ಜಂಪ್ ಮಲ್ಪುವೆರ್ ಪನ್ಪಿನೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">ಪ್ಲೇಯರ್ ಎಂಚ ದೂರ ಪಿರ ಬೊಕ್ಕ ದುಂಬು ಜಂಪ್ ಮಲ್ಪುಂಡು ಪನ್ಪಿನೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">ಈ ಪಾಡ್ಕಾಸ್ಟ್ ಗ್ ಮಧ್ಯಂತರೊಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML ಫೈಲ್ ನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">ಶಾರ್ಟ್ ಕಟ್ ಲೆನ್ ಬೊಕ್ಕ ಅಯಿಕ್ಲೆನ ಕ್ರಮೊನು ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಬೇತೆ ಜನ ಮೋರ್ ದ ಕೆಳ್ಗ್ ಉಪ್ಪುವೆರ್.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">ಶಾರ್ಟ್ ಕಟ್ ಲೆನ್ ಬೊಕ್ಕ ಅಯಿಕ್ಲೆನ ಕ್ರಮೊನು ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಬೇತೆನವು \"ಜಾಸ್ತಿ\" ದ ಅಡಿಟ್ ಉಪ್ಪುಂಡು.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">ಪ್ರದರ್ಶನೊಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">ಅಕ್ಲೆನ ಶೋ ಸೆಟ್ಟಿಂಗ್ ಡ್ದ್ ಶೋಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಈ ಮಿತಿ ಬದಲಾನಗ ಇತ್ತಿನ ಡೌನ್ ಲೋಡ್ ಲೆನ್ ದೀಪೆರ್.</string>
     <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">ಮುಖ್ಯ ಸಾಲು ಬಟನ್ ಬೊಕ್ಕ ಸುರುತ ಕ್ಯೂ ಸ್ವೈಪ್ ನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಸ್ಪಷ್ಟವಾದ್ ಪ್ಲೇ ಬೊಕ್ಕ ಕ್ಯೂ ಕ್ರಿಯೆಲು ಜಾಸ್ತಿಡ್ ಉಪ್ಪುಂಡು.</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">ಈ ಪಾಡ್ಕಾಸ್ಟ್ ಡ್ದ್ ಭವಿಷ್ಯದ ಬಿಡುಗಡೆಲು ಎಲ್ಲಿ ತೋಜುಂಡು ಪನ್ಪಿನೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">ಈ ಕಾರ್ಯಕ್ರಮೊದ ಕಂತುಲೆನ್ ಯಾವ ಸ್ಮಾರ್ಟ್ ಪ್ಲೇಲಿಸ್ಟ್ ಡ್ ಸೇರಾವೊಲಿ ಪನ್ಪಿನೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">ಪ್ಲೇ ಆಯಿನ ಸ್ವಯಂಚಾಲಿತ ಡೌನ್ ಲೋಡ್ ಲೆನ್ ಸ್ವಚ್ಛ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">ಸ್ಪಷ್ಟ</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">ತೆರಿಪಾಲೆ</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">ಮಾತ ತೆರಿಪಾಲೆ</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">ಕಲಾಕೃತಿಲೆನ ಕ್ಯಾಶ್ ನ್ ತೆರಿಪಾಲೆ</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">ಬುಕ್ಮಾರ್ಕ್ ಸರ್ಚ್ ನ್ ತೆರಿಪಾಲೆ</string>
@@ -654,13 +663,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">ಸರ್ಚ್ ನ್ ತೆರಿಪಾಲೆ</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">ಸ್ಟ್ರೀಮಿಂಗ್ ಕ್ಯಾಶ್ ನ್ ತೆರಿಪಾಲೆ</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">ಟ್ರಾನ್ಸ್ಕ್ರಿಪ್ಟ್ ಸರ್ಚ್ ನ್ ತೆರಿಪಾಲೆ</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">ದುಂಬುಗು ತೆರಿಪಾಲೆ</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">ದುಂಬುಗು ತೆರಿಪಾಲೆ?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ತೆರಿಪಾಲೆ</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ತೆರಿಪೊಡೆ?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">ಬುಕ್ಮಾರ್ಕ್ ಲೆನ್ ಮುಚ್ಚುಲೆ</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">ಆಟಗಾರನ್ ಮುಚ್ಚುಲೆ</string>
     <string name="brink_ui_close_search_55656b" formatted="false">ಸರ್ಚ್ ನ್ ಮುಚ್ಚುಲೆ</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">ಆಯ್ಕೆನ್ ಮುಚ್ಚುಲೆ</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">ಬುಕ್ಮಾರ್ಕ್ ಲೆನ್ ತೋಜಾವುನ ಮುಚ್ಚುಲೆ</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">ಶೋದ ಬುಕ್ಮಾರ್ಕ್ ಲೆನ್ ಮುಚ್ಚುಲೆ</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">ಬಣ್ಣ</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">ಕಾಂಪ್ಯಾಕ್ಟ್ ಪ್ಲೇಯರ್ ವಿಜೆಟ್</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ Google Drive</string>
@@ -694,7 +703,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">ಡಿಸ್ಕನೆಕ್ಟ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">ಡಿಸ್ಕನೆಕ್ಟ್ ಮಲ್ಪುಲೆ Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Google Drive ನ್ ಡಿಸ್ಕನೆಕ್ಟ್ ಮಲ್ಪುಲೆ?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">ಪ್ರದೇಶೊನು ಕಂಡುಕೊನ್ಲೆ ಬೊಕ್ಕ ಸರ್ಚ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">ಅನ್ವೇಷಣೆ ಬೊಕ್ಕ ನಾಡುನ ಪ್ರದೇಶ</string>
     <string name="brink_ui_display_34e108" formatted="false">ಪ್ರದರ್ಶನ</string>
     <string name="brink_ui_done_11a676" formatted="false">ಮಲ್ತೆ</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">ಮಾತಾ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ...</string>
@@ -705,14 +714,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">ಇತ್ತೆ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ · ಮೊಬೈಲ್ ಡೇಟಾನ್ ಅನುಮತಿಸಲೆ</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">ಪ್ಲೇಲಿಸ್ಟ್ ಲೆನ್ ಸ್ವಯಂಚಾಲಿತವಾದ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">ಪಾಡ್ಕಾಸ್ಟ್ ಬೊಕ್ಕ ಎಪಿಸೋಡ್ ಕಲಾಕೃತಿನ್ ಮತ್ತೆ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">ಸ್ವಯಂಚಾಲಿತವಾದ್ ಮುಂದೆ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">ದುಂಬುಗು ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನ್ ಸ್ವಯಂಚಾಲಿತವಾದ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">ಫಾಲೋ ಮಲ್ಪುನಗ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುನವು</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">ಮೊಬೈಲ್ ಡೇಟಾಡ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುನವು</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುನ ಶಾರ್ಟ್ ಕಟ್</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">ಸಮಯ</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">ಅವಧಿ ಆದೇಶೊಲು ದುಂಬೇ ಕೇನ್ದ್ ಉಪ್ಪುನ ಸಮಯೊಗು ಕಾರಣ ಆಪುಂಡು.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">ಅವಧಿದ ಕ್ರಮೊಲು ದುಂಬೇ ಕೇನ್ದ್ ಉಪ್ಪುನ ಸಮಯೊನುಲಾ ಲೆಕ್ಕೊಗು ದೆತೊನುಂಡು.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">ಪುದರ್ ಸಂಪಾದನೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">ಪ್ಲೇಬ್ಯಾಕ್ ನ್ ಮುಗಿಪಾಲೆ</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">ಕಂತುದ ಕ್ರಿಯೆಲು</string>
@@ -744,20 +753,20 @@
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">ಡೌನ್ ಲೋಡ್ ಲೆನ್ ಸರಿ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">ಫೋಲ್ಡರ್ ಪುದರ್</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">ಫೋಲ್ಡರ್ ಲು</string>
-    <string name="brink_ui_follow_641d1e" formatted="false">ಬೆಂಬಲಿಸುನು</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">ಅನುಸರಿಸಲೆ</string>
     <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">ನಿಕ್ಲೆನ ಇನ್ಬಾಕ್ಸ್ ಡ್ ಅಯಿತ ಬಿಡುಗಡೆಲೆನ್ ತೂಯೆರೆ ಒಂಜಿ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ಅನುಸರಿಸಲೆ.</string>
     <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">ಈ ಫೋಲ್ಡರ್ ಗ್ ಸೇರಾವುನಗ ಒಂಜಿ ಶೋನ್ ಅನುಸರಿಸಲೆ.</string>
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">ಒಂಜಿ RSS ಫೀಡ್ ನ್ ಅನುಸರಿಸಲೆ</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">ರಫ್ತು ಮಲ್ತಿನ ಸಬ್ಸ್ಕ್ರಿಪ್ಶನ್ ಫೈಲ್ ಡ್ ಪ್ರತಿಯೊಂಜಿ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ಅನುಸರಿಸಲೆ</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">ಪ್ಲೇಬ್ಯಾಕ್ ನ್ ಅನುಸರಿಸಲೆ</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">ಈರ್ ಆಡೊಂದಿತ್ತಿನ ಶೋಲೆನ್ ಅನುಸರಿಸಲೆ</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">ಫಾಲೋ ಮಲ್ತಿನ ಶೋಲು, ಇಷ್ಟೊಲು, ಅಪ್ ನೆಕ್ಸ್ಟ್, ಪ್ಲೇಲಿಸ್ಟ್ ಲು, ಬುಕ್ ಮಾರ್ಕ್ ಲು, ಕೇನ್ಪಿನ ಪ್ರಗತಿ, ಪ್ರೊಫೈಲ್, ಬೊಕ್ಕ ಆದ್ಯತೆಲು. ಆಡಿಯೋ ಡೌನ್ ಲೋಡ್ ಲು ಬೊಕ್ಕ ಆಮದು ಮಲ್ತಿನ ಆಡಿಯೋ ಫೈಲ್ ಲು ನಿಕ್ಲೆನ ಫೋನ್ ಡ್ ಉಪ್ಪುಂಡು. ಬ್ಯಾಕಪ್ ಲು ನಿಕ್ಲೆನ Google Drive ಡ್ ಖಾಸಗಿ ಅಪ್ಲಿಕೇಶನ್ ಡೇಟಾ ಆದುಂಡು; ಅವು ಐಕ್ಲೌಡ್ ಡ್ ಸಿಂಕ್ ಆಪುಜಿ ಅತ್ತಂದೆ ಸಾಧನೊಲೆನ ನಡುಟು ಬದಲಾವಣೆಲೆನ್ ವಿಲೀನ ಮಲ್ಪುಜಿ.</string>
-    <string name="brink_ui_following_344b42" formatted="false">ಅಯಿಡ್ದ್ ಬೊಕ್ಕ</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">ಈರ್ ಪ್ಲೇ ಮಲ್ಪುನ ಶೋಲೆನ್ ಅನುಸರಿಸಲೆ</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">ಫಾಲೋ ಮಲ್ತಿನ ಶೋಲು, ಇಷ್ಟೊಲು, ಅಪ್ ನೆಕ್ಸ್ಟ್, ಪ್ಲೇಲಿಸ್ಟ್ ಲು, ಬುಕ್ ಮಾರ್ಕ್ ಲು, ಕೇನ್ಪಿನ ಪ್ರಗತಿ, ಪ್ರೊಫೈಲ್, ಬೊಕ್ಕ ಆದ್ಯತೆಲು. ಆಡಿಯೋ ಡೌನ್ ಲೋಡ್ ಲು ಬೊಕ್ಕ ಆಮದು ಮಲ್ತಿನ ಆಡಿಯೋ ಫೈಲ್ ಲು ನಿಕ್ಲೆನ ಫೋನ್ ಡ್ ಉಪ್ಪುಂಡು. ಬ್ಯಾಕಪ್ ಲು ನಿಕ್ಲೆನ Google Drive ಡ್ ಖಾಸಗಿ ಅಪ್ಲಿಕೇಶನ್ ಡೇಟಾ ಆದುಂಡು; ಅವು iCloud ಡ್ ಸಿಂಕ್ ಆಪುಜಿ ಅತ್ತಂದೆ ಸಾಧನೊಲೆನ ನಡುಟು ಬದಲಾವಣೆಲೆನ್ ವಿಲೀನ ಮಲ್ಪುಜಿ.</string>
+    <string name="brink_ui_following_344b42" formatted="false">ಫಾಲೋ ಮಲ್ತಿನವು</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">ಈ ಶೋ ಒಂಜಿ ಎಪಿಸೋಡ್ ಬಿಡುಗಡೆ ಆನಗ ಎಚ್ಚರಿಕೆ ದೆತೊನ್ಲೆ</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">ತೋಜಾವುನಗ ಪೋಲೆ</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">ಶೋಗು ಪೋಲೆ</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive ಬ್ಯಾಕಪ್ ಲು ಬೊಕ್ಕ ಪೋರ್ಟಬಲ್ ರಿಕವರಿ ಫೈಲ್ ಲು</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">ಗುಂಪು ಕಂತುಲು</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ಒಂಜಿ ವಿಭಾಗೊನು ಪಾಲ್ ಮಲ್ಪುನ ಗುಂಪು ಅನ್ಫೈಲ್ಡ್ ತೋಜುಂಡು. ಈರ್ ಒಂಜಿ ಫೋಲ್ಡರ್ ನ್ ರಚನೆ ಮಲ್ಪುನ ಮುಟ್ಟ ದಾಲ ಬದಲಾವಣೆ ಆಪುಜಿ.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">ಕಂತುಲೆನ್ ಗುಂಪು ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ಒಂಜಿ ವಿಭಾಗೊನು ಪಾಲ್ ಮಲ್ಪುನ ಫೈಲ್ ಆಯಂದಿನ ಶೋಲೆನ್ ಗುಂಪು ಮಲ್ಪುಲೆ. ಈರ್ ಒಂಜಿ ಫೋಲ್ಡರ್ ನ್ ರಚನೆ ಮಲ್ಪುನ ಮುಟ್ಟ ದಾಲ ಬದಲಾವಣೆ ಆಪುಜಿ.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">ಮಾರ್ಗದರ್ಶಿಲು ಬೊಕ್ಕ ಸಂಪರ್ಕ ವಿವರೊಲು</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">ಹ್ಯಾಪ್ಟಿಕ್ ಪ್ರತಿಕ್ರಿಯೆ</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">ತೊಂದರೆ ಆವೊಂದುಂಡು?</string>
@@ -765,11 +774,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">ಸಹಾಯೊ</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">ವೆಬ್ ಡ್ ಸಹಾಯ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">ವಿರಾಮ ಮಲ್ಪುನಗ ಅಧಿಸೂಚನೆನ್ ಮರೆಮಾಚೊಡು</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">ಆಯ್ಕೆ ಮಲ್ತಿನ ಕಂತುಲೆನ್ ಮುಚ್ಚಿದ್, ಅಯಿಕ್ಲೆನ ಆಫ್ಲೈನ್ ​​ಪ್ರತಿಲೆನ್ ತೆಗೆತ್ ದ್ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ದ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ. ಇತ್ತೆದ ಕಂತುನ್ ದೀದ್ ದೀತೆರ್. ಇಷ್ಟೊಲು, ಬುಕ್ಮಾರ್ಕ್ಸ್ ಬೊಕ್ಕ ಕೇನ್ಪಿನ ಇತಿಹಾಸ ಉಳಿತಾಯ ಆಪುಂಡು. ಅನ್ ಆರ್ಕೈವಿಂಗ್ ಮತ್ತೆ ಡೌನ್ ಲೋಡ್ ಆಪುಜಿ.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">ಆಯ್ಕೆ ಮಲ್ತಿನ ಕಂತುಲೆನ್ ಮುಚ್ಚಿದ್, ಅಯಿಕ್ಲೆನ ಆಫ್ಲೈನ್ ಪ್ರತಿಲೆನ್ ತೆಗೆತ್ ದ್ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ದ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ. ಇತ್ತೆದ ಕಂತುನ್ ದೀದ್ ದೀತೆರ್. ಇಷ್ಟೊಲು, ಬುಕ್ಮಾರ್ಕ್ಸ್ ಬೊಕ್ಕ ಕೇನ್ಪಿನ ಇತಿಹಾಸ ಉಳಿತಾಯ ಆಪುಂಡು. ಅನ್ ಆರ್ಕೈವಿಂಗ್ ಮತ್ತೆ ಡೌನ್ ಲೋಡ್ ಆಪುಜಿ.</string>
     <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">ಈ ಎಪಿಸೋಡ್ ನ್ ಮುಚ್ಚಿದ್ ಅಯಿತ ಡೌನ್ ಲೋಡ್ ಬೊಕ್ಕ ಪೆಂಡಿಂಗ್ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಎಂಟ್ರಿನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ. ಕೇನ್ಪಿನ ಸ್ಥಿತಿ, ಇಷ್ಟೊಲು ಬೊಕ್ಕ ಬುಕ್ಮಾರ್ಕ್ಸ್ ಉಳಿತಾಯ ಆಪುಂಡು. ಇತ್ತೆದ ಕಂತುನ್ ದೀದ್ ದೀತೆರ್.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">ಈ ಎಪಿಸೋಡ್ ನ್ ಮುಚ್ಚಿದ್, ಅಯಿತ ಆಫ್ಲೈನ್ ​​ಪ್ರತಿನ್ ತೆಗೆತ್ ದ್ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ದ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ. ಇತ್ತೆದ ಕಂತುನ್ ದೀದ್ ದೀತೆರ್. ಇಷ್ಟೊಲು, ಬುಕ್ಮಾರ್ಕ್ಸ್ ಬೊಕ್ಕ ಕೇನ್ಪಿನ ಇತಿಹಾಸ ಉಳಿತಾಯ ಆಪುಂಡು.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">ಈ ಎಪಿಸೋಡ್ ನ್ ಮುಚ್ಚಿದ್, ಅಯಿತ ಆಫ್ಲೈನ್ ಪ್ರತಿನ್ ತೆಗೆತ್ ದ್ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ದ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ. ಇತ್ತೆದ ಕಂತುನ್ ದೀದ್ ದೀತೆರ್. ಇಷ್ಟೊಲು, ಬುಕ್ಮಾರ್ಕ್ಸ್ ಬೊಕ್ಕ ಕೇನ್ಪಿನ ಇತಿಹಾಸ ಉಳಿತಾಯ ಆಪುಂಡು.</string>
     <string name="brink_ui_history_0e7696" formatted="false">ಚರಿತ್ರೆ</string>
-    <string name="brink_ui_home_3a7869" formatted="false">ಇಲ್ಲ್</string>
+    <string name="brink_ui_home_3a7869" formatted="false">ಮುಖಪುಟ</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">ಮುಖ್ಯ ಪರದೆ</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brink ನಿಕ್ಲೆನ ಮಾಹಿತಿನ್ ಎಂಚ ನಿಯಂತ್ರಣ ಮಲ್ಪುಂಡು</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -788,7 +797,7 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">ಡೀಫಾಲ್ಟ್ ವಿಂಗಡಣೆ ಕ್ರಮ ಬೊಕ್ಕ ಗುಂಪು ಮಲ್ಪುನವು ಆನುವಂಶಿಕವಾದ್</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">ಬುದ್ಧಿವಂತ ಪ್ಲೇಬ್ಯಾಕ್ ಪುನರಾರಂಭ</string>
     <string name="brink_ui_interests_756aae" formatted="false">ಆಸಕ್ತಿಲು</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">ಪರಿಚಯ, ಸುರುತ ಬೊಕ್ಕ ಪುನರಾರಂಭ</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">ಪರಿಚಯ, ಔಟ್ರೊ ಬೊಕ್ಕ ಮುಂದುವರಿಕೆ</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">ಇತ್ತೆದ ಕಂತುದ ಪ್ರತಿನ್ ಬೊಕ್ಕ ಅಪ್ ನೆಕ್ಸ್ಟ್ ನ್ ಪ್ಲೇಲಿಸ್ಟ್ ಆದ್ ದೀಲೆ. ಅಪ್ ನೆಕ್ಸ್ಟ್ ಸ್ವತಃ ಬದಲಾವಣೆ ಆಪುಜಿ.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">ಒಂಜಿ ಫೈಲ್ ನಕಲುನ್ ದೀಲೆ</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">ಇತ್ತೆದ ಕಂತುಲೆನ್ ದೀಲೆ</string>
@@ -805,14 +814,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">ಲೈಬ್ರೆರಿ</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brink ಡ್ ಸೇರ್ದ್ ಉಪ್ಪುನ ಓಪನ್-ಸೋರ್ಸ್ ಸಾಫ್ಟ್ ವೇರ್ ಗ್ ಲೈಸೆನ್ಸ್ ಬೊಕ್ಕ ನೋಟಿಸ್ ಲು. ಸೇರ್ಪಾದ್ ಉಪ್ಪುನ ಮೂಲ ಕಡತೊಲು ಕೆಳಕ್ ಲಭ್ಯ ಉಂಡು.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">ಪರವಾನಗಿಲು ಬೊಕ್ಕ ಮೂಲ ಒಪ್ಪಿಗೆಲು</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">ಆಯ್ಕೆ ಆಯಿನಲೆಕ</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">ಆಯ್ಕೆ ಮಲ್ತಿನವುನು ಇಷ್ಟ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">ಇಷ್ಟ ಆಯಿನ ಕಂತುಲು ಮಾತ್ರ</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">ಪ್ರತಿ ಪ್ರದರ್ಶನೊಗು ಮಿತಿ</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">ಪಟ್ಟಿದ ಪುದರ್</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">ಒಂಜಿ ರಡ್ಡ್ ಎಪಿಸೋಡ್ ಲೆನ್ ಕೇನ್ಲೆ ಬೊಕ್ಕ ನಿಕ್ಲೆನ ಟಾಪ್ ಶೋಲು ಮುಲ್ಪ ತೋಜುಂಡು.</string>
     <string name="brink_ui_listened_320591" formatted="false">ಕೇನ್ಯೆರ್</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">ಕೇನ್ಪಿನ ನೆನಪುದ ಸಮಯ</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">ಕೇನ್ಪಿನ ಸಮಯೊಡು ಈ ಫೋನ್ ದ ಕೇನ್ಪಿನ ಇತಿಹಾಸಲಾ ಸೇರ್ದ್ ಉಪ್ಪುಂಡು. ಉಳಿತಾಯ ಆಯಿನ ಸಮಯೊನು ಅಂಕಿಅಂಶೊಲು ಸುರು ಆಯಿನ ಪೊರ್ತುಡ್ದ್ ಲೆಕ್ಕ ಮಲ್ಪುವೆರ್. ಅಂಕಿ ಅಂಶೊಲು ಬ್ಯಾಕಪ್ ಲೆನ ಭಾಗ ಅತ್ತ್.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">ಕೇನ್ಪಿನ ಸಮಯೊಡು ಈ ಫೋನ್ ದ ಕೇನ್ಪಿನ ಇತಿಹಾಸಲಾ ಸೇರ್ದ್ ಉಪ್ಪುಂಡು. ಉಳಿತಾಯ ಆಯಿನ ಸಮಯೊನು ಅಂಕಿಅಂಶೊಲು ಸುರು ಆಯಿನ ಪೊರ್ತುಡ್ದ್ ಲೆಕ್ಕ ಮಲ್ಪುವೆರ್. ಅಂಕಿಅಂಶೊಲು ಬ್ಯಾಕಪ್ ಲೆಡ್ ಸೇರ್ದ್ ಉಪ್ಪುಂಡು; ಒಂಜಿ ಬ್ಯಾಕಪ್ ನ್ ಪುನಃಸ್ಥಾಪನೆ ಮಲ್ತ್ಂಡ ಈ ಫೋನ್ ದ ಅಂಕಿಅಂಶೊಲೆನ್ ಬದಲಾಪುಂಡು.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">ಕೇನ್ಪಿನ ಒಟ್ಟು, ಉಳಿತಾಯ ಆಯಿನ ಸಮಯ ಬೊಕ್ಕ ನಿಕ್ಲೆನ ವಾರ್ಷಿಕ ರೀಕ್ಯಾಪ್ ಶೂನ್ಯೊಡ್ದ್ ಸುರು ಆಪುಂಡು. ಕೇನ್ಪಿನ ಇತಿಹಾಸೊನು ದೀಪೆರ್.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">ಜಾಸ್ತಿ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">ಅಧ್ಯಾಯೊಲೆನ್ ಲೋಡ್ ಮಲ್ತೊಂದುಲ್ಲೆರ್...</string>
@@ -823,12 +832,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">ಡೌನ್ ಲೋಡ್ ಲೆನ್ ನಿರ್ವಹಣೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">ಕೈಯಿಡ್ ಮಲ್ಪುನ ಸ್ವಚ್ಛತೆ</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">ಕೈಯಿಡ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುನಗ ಮಿತ್ತ್ ದ ಮೊಬೈಲ್-ಡೇಟಾ ಸೆಟ್ಟಿಂಗ್ ನ್ ಬಳಕೆ ಮಲ್ಪುವೆರ್</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">ಕೈಯಿಡ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುನಗ ಸಂಗ್ರಹಣೆ ಬೊಕ್ಕ ಡೇಟಾ ಬಳಕೆಡ್ ಮೊಬೈಲ್-ಡೇಟಾ ಸೆಟ್ಟಿಂಗ್ ನ್ ಬಳಸುವೆರ್</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">ಕೈಯಿಡ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುನಗ ಸಂಗ್ರಹಣೆ ಬೊಕ್ಕ ಡೇಟಾಡ್ ಮೊಬೈಲ್-ಡೇಟಾ ಸೆಟ್ಟಿಂಗ್ ನ್ ಬಳಸುವೆರ್</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">ಆಟ ಆಯಿನಲೆಕ ಗುರುತು ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">ಮಾರ್ಕ್ ಆಟ ಆಡೊಂದಿತ್ತೆರ್</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">ಮಾರ್ಕ್ ಅನ್ ಪ್ಲೇಡ್</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">ಕೇಂಡಿನ ಪನ್ಪಿನ ಗುರ್ತ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">ಕೇನಂದಿನ ಪನ್ಪಿನ ಗುರ್ತ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">ಗರಿಷ್ಠ ನಿಮಿಷೊಲು</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">ಮಾಧ್ಯಮ ಕ್ರಮ ಆದೇಶ</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">ಮಾಧ್ಯಮ ಕ್ರಿಯೆಲೆನ ಕ್ರಮ</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">ನಿಮಿಷ ನಿಮಿಷೊಲು</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">ಜಾಸ್ತಿ ಕ್ರಮೊಕುಲು</string>
     <string name="brink_ui_more_d47d7c" formatted="false">ಜಾಸ್ತಿ</string>
@@ -838,10 +847,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">ದುಂಬು ಪೋಲೆ</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">ಇತ್ತಿನ ಡೌನ್ ಲೋಡ್ ಲೆನ್ ಮೂವ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">ನನೊಂಜಿ ಸರ್ತಿ ಪೋಲೆ</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">ಚಲನೆ ಮಿತ್ತ್ ಅತ್ತ್ಂಡ ಕೆಳಗ್ ತೋಜುಂಡು. ಪೊಸ ಶೋಲು ಅಂತ್ಯೊಗು ಸೇರುಂಡು.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">ಶೋಲೆನ್ ಮಿತ್ತ್ ಅತ್ತ್ಂಡ ತಿರ್ತ್ ಸರಿಸಲೆ. ಪೊಸ ಶೋಲು ಅಂತ್ಯೊಗು ಸೇರುಂಡು.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">ಒಂಜಿ ಶೋನ್ ಮುಲ್ಪ ಮೂವ್ ಮಲ್ಪುನಗ ಅಯಿನ್ ದುಂಬುದ ಫೋಲ್ಡರ್ ಡ್ದ್ ದೆತ್ತ್ ಪಾಡುಂಡು.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">ಪುದರ್</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">ಸ್ಥಳೀಯ ಸಾಮಗ್ರಿ 3 ಅಭಿವ್ಯಕ್ತಿಶೀಲ · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">ಸ್ಥಳೀಯ Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">ಪೊಸ ಕಂತುದ ಕ್ರಿಯೆಲು</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">ಪೊಸ ಕಂತುಲು</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">ಪೊಸ ಫೋಲ್ಡರ್</string>
@@ -865,10 +874,10 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">ಇತ್ತೆ ಇಲ್ಲಡ್ ದಾಲ ಇಜ್ಜಿ</string>
     <string name="brink_ui_notifications_788011" formatted="false">ಅಧಿಸೂಚನೆಲು</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">ಅಧಿಸೂಚನೆಲು ಬೊಕ್ಕ ಮಾಧ್ಯಮ ನಿಯಂತ್ರಣೊಲು</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">ಇತ್ತೆ ಆಟ ಆಡೊಂದುಲ್ಲೆ</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">ಇತ್ತೆ ಪ್ಲೇ ಆವೊಂದುಂಡು</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">ಕೇನ್ಪಿನ</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">ನಿಕುಲು ಇಷ್ಟ ಆಯಿನ ಕಂತುಲೆನ ಡೌನ್ ಲೋಡ್ ನ್ ಆಫ್ ದೀಪುಂಡು</string>
-    <string name="brink_ui_offline_listening_5f59e9" formatted="false">ಆಫ್ಲೈನ್ ​​ಕೇನ್ಪುನವು</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">ಆಫ್ ಆಂಡ, ನಿಕುಲು ಇಷ್ಟ ಆಯಿನ ಕಂತುಲೆನ ಡೌನ್ ಲೋಡ್ ಲೆನ್ ದೀಪುಂಡು</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">ಆಫ್ಲೈನ್ ಕೇನ್ಪುನವು</string>
     <string name="brink_ui_older_03281c" formatted="false">ಪಿರಾಕ್ದ</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">ಆನ್ ಲೈನ್ ಫಲಿತಾಂಶೊಲು ಲಭ್ಯ ಇಜ್ಜಿ</string>
     <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Wi-Fi ಡ್ ಮಾತ್ರ</string>
@@ -879,22 +888,22 @@
     <string name="brink_ui_open_player" formatted="false">ಪ್ಲೇಯರ್ ನ್ ತೆರೆಲೆ</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">ಪ್ಲೇಬ್ಯಾಕ್ ಸುರು ಆನಗ ಪ್ಲೇಯರ್ ನ್ ತೆರೆಲೆ</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">ಓಪನ್ ಸೋರ್ಸ್ ಲೈಸೆನ್ಸ್</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">ದುಂಬುಗು ತೆರೆಲೆ</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">ಸುರುತ ಕಂತ್…</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ತೆರೆಲೆ</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">ಎಪಿಸೋಡ್ ತೆರೆವೊಂದುಂಡು…</string>
     <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink ಡ್ ಈ ಕ್ಷಣೊಡು ತೆರೆಪುಂಡು</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">ಇಚ್ಛೆದ. Brink ಗ್ ಸರ್ವರ್ ಇಜ್ಜಿ: ನಿಕ್ಲೆನ ಖಾತೆ ಈ ಫೋನ್ ಡ್ ಉಪ್ಪುಂಡು, ಬೊಕ್ಕ ಬ್ಯಾಕಪ್ ಲು ನಿಕ್ಲೆನ ಡ್ರೈವ್ ಡ್ ಒಂಜಿ ಖಾಸಗಿ ಫೋಲ್ಡರ್ ಗ್ ಮಾತ್ರ ಪೋಪುಂಡು.</string>
     <string name="brink_ui_order_6be090" formatted="false">ಕ್ರಮ</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">ಒಂಜಿ OPML ಫೈಲ್ ನ್ ಸರ್ವ್ ಮಲ್ಪುನ ಒಂಜಿ ವೆಬ್ ವಿಳಾಸೊನು ಅಂಟಿಸೊಡು</string>
     <string name="brink_ui_pause_858e4b" formatted="false">ವಿರಾಮ</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">ಮತ್ತೆ ವೈಯಕ್ತಿಕ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_play_436e61" formatted="false">ಆಟ</string>
+    <string name="brink_ui_play_436e61" formatted="false">ಪ್ಲೇ</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">ಒಂಜಿ ಹೆಡ್ಫೋನ್ ಬುಕ್ಮಾರ್ಕ್ ಉಳಿತಾಯ ಆನಗ ಒಂಜಿ ಸಣ್ಣ ಟೋನ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">ಕಂತ್ ನ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_play_last_2b8d5b" formatted="false">ಕಡೆತ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">ಇತ್ತೆದ ಪ್ಲೇ</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">ದುಂಬುಗು ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">ಅಧಿಸೂಚನೆಲೆನ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">ಟ್ಯಾಪ್ ಡ್ ಮುಂದೆ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">ಪೊಸತ್ತ್ ನ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">ಉಂದೆತ ಬೊಕ್ಕ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">ಅಧಿಸೂಚನೆಲು ಬತ್ತ್ಂಡಲಾ ಪ್ಲೇ ಮಲ್ತೊಂದು ಇಪ್ಪುಲೆ</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">ಟ್ಯಾಪ್ ಮಲ್ತ್ಂಡ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">ವಿಡಿಯೋನ್ ಆಡಿಯೋ ಆದ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_playback_2db1db" formatted="false">ಪ್ಲೇಬ್ಯಾಕ್</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">ಪ್ಲೇಬ್ಯಾಕ್ ಬದಲಾತ್ಂಡ್. ಈ ಕ್ರಿಯೆಲೆನ್ ಪುನರ್ ತೆರೆಯೆರೆ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
@@ -905,7 +914,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">ಈ ಟೈಮರ್ ಮುಗಿನಗ ಪ್ಲೇಬ್ಯಾಕ್ ಸ್ವಯಂಚಾಲಿತವಾದ್ ನಿಂತುಂಡು.</string>
     <string name="brink_ui_played_900b1e" formatted="false">ಆಡೊಂಡು</string>
-    <string name="brink_ui_player_64aee8" formatted="false">ಆಟಗಾರೆ</string>
+    <string name="brink_ui_player_64aee8" formatted="false">ಪ್ಲೇಯರ್</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">ಪ್ಲೇಯರ್ ಶಾರ್ಟ್ ಕಟ್ ಲು</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">ಪ್ಲೇಲಿಸ್ಟ್ ಪುದರ್</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">ಪ್ಲೇಲಿಸ್ಟ್ ಲು</string>
@@ -915,7 +924,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">ಹೆಡ್ ಫೋನ್ ಲೆಡ್, ಕಾರ್ ಲೆಡ್ ಬೊಕ್ಕ Bluetooth ಸಾಧನೊಲೆಡ್ ದುಂಬುದ ಬೊಕ್ಕ ದುಂಬುದ ಬಟನ್ ಲು</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">ದುಂಬುದ ಬೊಕ್ಕ ದುಂಬುದ ಆಜ್ಞೆಲು Bluetooth ಸಾಧನೊಲೆನ್ ಸೇರಾದ್ ಪ್ರತಿಯೊಂಜಿ ಪಾಡ್ಕಾಸ್ಟ್ ಗ್ ಅನ್ವಯ ಆಪುಂಡು.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">ದುಂಬುದ ಬಟನ್</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">ನಿಖರತೆನ್ ತೂಯೆರೆ ಪ್ರಾಧಾನ್ಯತೆ ಕೊರ್ಲೆ</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">ಸೀಕ್ ನಿಖರತೆಗ್ ಪ್ರಾಧಾನ್ಯತೆ ಕೊರ್ಲೆ</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">ಆದ್ಯತೆದ ಪ್ರದರ್ಶನ</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">ಖಾಸಗಿ</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">ಗೌಪ್ಯತಾ ನೀತಿ</string>
@@ -944,7 +953,7 @@
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">ಡೌನ್ ಲೋಡ್ ಲೆನ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ</string>
     <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">ಡೌನ್ ಲೋಡ್ ಲೆನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ...</string>
     <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">ಕಾತೊಂದುಪ್ಪುನ ಪ್ರತಿಯೊಂಜಿ ಕಂತ್ ನ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ. ಪ್ಲೇ ಆಪಿನ ಕಂತ್ ಉಪ್ಪುಂಡು, ಬೊಕ್ಕ ಕ್ಯೂ ಇತಿಹಾಸ ಒಂಜಿ ಪ್ರತಿನ್ ದೀಪುಂಡು.</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">ದುಂಬುಡ್ದ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಡ್ದ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ</string>
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">ಆಮದು ಆಯಿನ ಆಡಿಯೋನ್ ಒಂಜಿ ಸರ್ತಿ ಅಯಿನ್ ಕೊನೆತ ಮುಟ್ಟ ಪ್ಲೇ ಮಲ್ತ್ ಂಡ ಅಯಿನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">ಆಯ್ಕೆ ಮಲ್ತಿನ ಡೌನ್ ಲೋಡ್ ಲೆನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ?</string>
     <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">ಪ್ಲೇಬ್ಯಾಕ್ ಸ್ಥಗಿತ ಆನಗ ಮಾಧ್ಯಮ ಅಧಿಸೂಚನೆನ್ ತೆಗೆತ್ ಪಾಡ್ಲೆ</string>
@@ -966,8 +975,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿನ್ ಪುನಃಸ್ಥಾಪಿಸಲೆ</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿನ್ ಪುನಃಸ್ಥಾಪಿಸೊಂದುಲ್ಲೆ...</string>
     <string name="brink_ui_resume_listening" formatted="false">ಕೇನ್ರೆ ಸುರು ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">ಕೇನ್ಪುನ ಶಾರ್ಟ್ ಕಟ್ ನ್ ಪುನರಾರಂಭ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">ರಿವಾಯಿಂಡ್ ನ್ ಪುನರಾರಂಭ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">ಕೇನ್ಪುನೆನ್ ಮುಂದುವರಿಪುನ ಶಾರ್ಟ್ ಕಟ್</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">ಮುಂದುವರಿಪುನಗ ರಿವಾಯಿಂಡ್</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">ಕಟ್ಟುನು</string>
     <string name="brink_ui_retry_942087" formatted="false">ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">ಕಂತುದ ವಿವರೊಲೆನ್ ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ</string>
@@ -977,12 +986,12 @@
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">೫ ನಿಮಿಷದ ವಿರಾಮದ ನಂತರ ೧೦ ಸೆಕೆಂಡ್, ಒಂಜಿ ಗಂಟೆದ ನಂತರ ೧೫ ಬೊಕ್ಕ ಒಂಜಿ ದಿನದ ನಂತರ ೩೦ ಸೆಕೆಂಡ್ ರಿವೈಂಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">ಸೆಕೆಂಡ್ ಡ್ದ್ ಜಾಸ್ತಿ ವಿರಾಮ ಮಲ್ತ್ ದ್ 5 ಸೆಕೆಂಡ್ ರಿವೈಂಡ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS ಫೀಡ್</string>
-    <string name="brink_ui_save_1509f5" formatted="false">ಬಚಾವು</string>
+    <string name="brink_ui_save_1509f5" formatted="false">ಉಳಿಸಲೆ</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">ಒಂಜಿ ಪ್ರತಿನ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">ಪ್ಲೇಲಿಸ್ಟ್ ಆದ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">ಪೊಸ ಡೌನ್ ಲೋಡ್ ಲೆನ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">ಪೊಸ ಬಿಡುಗಡೆಲೆನ್ ಸ್ವಯಂಚಾಲಿತವಾದ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ. ಇತ್ತಿನ ಕಂತುಲು ಅವು ಇತ್ತಿಲೆಕನೆ ಉಪ್ಪುಂಡು.</string>
-    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">ಆಫ್ಲೈನ್ ​​ಕೇನ್ರೆ ಕ್ಯೂಡ್ ಉಪ್ಪುನ ಕಂತುಲೆನ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">ಆಫ್ಲೈನ್ ಕೇನ್ರೆ ಕ್ಯೂಡ್ ಉಪ್ಪುನ ಕಂತುಲೆನ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">ಈರ್ ಒಂಜಿ ಕಾರ್ಯಕ್ರಮೊನು ಅನುಸರಿಸನಗ ಇತ್ತೆದ ಕಂತ್ ನ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">ಈರ್ ಒಂಜಿ ಕಾರ್ಯಕ್ರಮೊನು ಅನುಸರಿಸನಗ ಪೊಸ ಕಂತ್ ನ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">ಸುಗಮವಾದ್ ಕೇನ್ರೆ ಸ್ಟ್ರೀಮ್ ಮಲ್ತಿನ ಕಂತುದ ಉಳಿಕೆನ್ ಟೆಂಪರರಿ ಸ್ಟೋರೇಜ್ ಗ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ. ಮೊಬೈಲ್-ಡೇಟಾ ಡೌನ್ ಲೋಡ್ ಲು ಆನ್ ಆಯಿಜಿಂಡ Wi-Fi ನ್ ಬಳಕೆ ಮಲ್ಪುಂಡು.</string>
@@ -1029,7 +1038,7 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">ಗೂಗಲ್ ಡ್ ಸೈನ್ ಇನ್ ಆಯೆರ್</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">ಪಿರ ಬುಡ್ಲೆ</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">ಗುಂಡಿಲೆನ್ ಬುಡ್ಲೆ</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">ನಿಯಂತ್ರಣೊಲೆನ್ ಬುಡ್ಲೆ</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">ಸ್ಕಿಪ್ ನಿಯಂತ್ರಣೊಲು</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">ಡೇಟಾ ಬೊಕ್ಕ ಬ್ಯಾಟರಿನ್ ಉಳಾಯೆರೆ ವಿಡಿಯೋ ಪಾಡ್ಕಾಸ್ಟ್ ಡ್ ಡಿಕೋಡಿಂಗ್ ವಿಡಿಯೋನ್ ಬುಡ್ಲೆ</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">ದುಂಬು ಪೋಲೆ</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">ಪರಿಚಯೊನು ಬುಡ್ಲೆ</string>
@@ -1044,7 +1053,7 @@
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">ವೇಗ ಬೊಕ್ಕ ಆಡಿಯೋ ಪರಿಣಾಮೊಲು</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">ಪ್ರತಿಯೊಂಜಿ ಪಾಡ್ಕಾಸ್ಟ್ ಗ್ ವೇಗ ಬೊಕ್ಕ ಆಡಿಯೋ ಪರಿಣಾಮೊಲೆನ್ ಕಸ್ಟಮೈಸ್ ಮಲ್ಪೊಲಿ.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">ವೇಗ ಬೊಕ್ಕ ಪರಿಣಾಮೊಲು</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">ಚೌಕ, ಕತೆ ಅತ್ತಂದೆ ಭೂದೃಶ್ಯದ ಚಿತ್ರ</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">ಚೌಕ, ಸ್ಟೋರಿ ಅತ್ತಂದೆ ಭೂದೃಶ್ಯದ ಚಿತ್ರ</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">ಇತ್ತೆದ ಸ್ಥಾನೊಡ್ದ್ ಸುರು ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">ಕೇನ್ರೆ ಸುರು ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts ಬೊಕ್ಕ ಬೇತೆಕ್ಲೆನ ಕ್ರಮೊಕುಲು</string>
@@ -1083,15 +1092,15 @@
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">ಮಾತಾ ಕಂತುಲೆನ್ ಅನ್ ಆರ್ಕೈವ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">ಅನ್ ಆರ್ಕೈವ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">ಫೈಲ್ ಆಯಿಜಿ</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">ಆಯ್ಕೆ ಮಲ್ತಿನಲೆಕ ಅತ್ತ್</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">ಆಯ್ಕೆ ಮಲ್ತಿನವುಲೆನ ಇಷ್ಟನ್ ದೆಪ್ಪುಲೆ</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">ಆಡಂದಿನ</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">ದುಂಬುಗು</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">ದುಂಬುಗು</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">ಮಿತ್ತ್ ದುಂಬುದ ಆದೇಶ</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">ಮಿತ್ತ್ ದುಂಬುದ ಸ್ವೈಪ್</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಕ್ರಮ</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಸ್ವೈಪ್</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">ಆಡಿಯೋ, ವಿಡಿಯೋ, ಕಾರ್ಡ್ ಅತ್ತ್ಂಡ ಲಿಂಕ್ ಆದ್ ಐನ್ ನಿಮಿಷ ಮುಟ್ಟ</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">ಒಂಜಿ ಲಿಂಕ್ ನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">ಗರಿಷ್ಠ ಕನಿಷ್ಠ ಗರಿಷ್ಠ ಮಟ್ಟೊಗು ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">ಕನಿಷ್ಠೊಡ್ದ್ ಕಮ್ಮಿ ಆವಂದಿನ ಗರಿಷ್ಠೊನು ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">ಅಪ್ಲಿಕೇಶನ್ ಡಿಫಾಲ್ಟ್ ಲೆನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">ಈ ಕಾರ್ಯಕ್ರಮೊಗು ಅಪ್ಲಿಕೇಶನ್ ಡಿಫಾಲ್ಟ್ ಲೆನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ ಅತ್ತಂದೆ ನಿಯಮೊಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">ಈ ಪಾಡ್ಕಾಸ್ಟ್ ಗ್ ಬೇತೆ ಬೇತೆ ವೇಗ ಬೊಕ್ಕ ಪರಿಣಾಮೊಲೆನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ</string>
@@ -1105,7 +1114,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">ದಾದ ಉಳಿತಾಯ ಆಪುಂಡು</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">ದಾದ ಎಡ್ಡೆ ಆಂಡ್?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">ಮಿತಿ ಮುಟ್ಟುನಗ</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಮುಗಿನಗ, ಈರ್ ಕಡೆತ ಸರ್ತಿ ಪ್ಲೇ ಮಲ್ತಿನ ಶೋ, ಪ್ಲೇಲಿಸ್ಟ್, ಡೌನ್ಲೋಡ್ಸ್ ಅತ್ತಂದೆ ಲೈಕ್ಡ್ ಲಿಸ್ಟ್ ಡ್ದ್ ದುಂಬುದ ಪ್ಲೇಡ್ ಆಯಿನ ಎಪಿಸೋಡ್ ನ್ ಪ್ಲೇ ಮಲ್ತೊಂದು ಇಪ್ಪುಲೆ</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಮುಗಿನಗ, ಈರ್ ಕಡೆತ ಸರ್ತಿ ಪ್ಲೇ ಮಲ್ತಿನ ಶೋ, ಪ್ಲೇಲಿಸ್ಟ್, ಡೌನ್ಲೋಡ್ಸ್ ಅತ್ತಂದೆ ಇಷ್ಟ ಆಯಿನ ಪಟ್ಟಿಡ್ದ್ ಬೊಕ್ಕದ ಪ್ಲೇ ಆವಂದಿನ ಎಪಿಸೋಡ್ ನ್ ಪ್ಲೇ ಮಲ್ತೊಂದು ಇಪ್ಪುಲೆ</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">ಆಡಿಯೋ ಪ್ಲೇ ಆವೊಂದುಪ್ಪುನಗ ಬೊಕ್ಕ Brink ತೆರೆದಿತ್ತ್ಂಡ್</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi ಮಾತ್ರ</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">ವೈಡ್ ಪ್ಲೇಯರ್ ವಿಜೆಟ್</string>
@@ -1121,18 +1130,18 @@
     <string name="brink_ui_your_inbox_a114f6" formatted="false">ನಿಕ್ಲೆನ ಇನ್ಬಾಕ್ಸ್</string>
     <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿ ಲೋಡ್ ಆವರೆ ಆಯಿಜಿ. ನಿಕ್ಲೆನ ಉಳಿತಾಯ ಆಯಿನ ಕ್ಷಣೊಲು ಉಂಡು.</string>
     <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿ ಈ ಸಾಧನೊಡು ಸಂಗ್ರಹ ಆತ್ಂಡ್. ಬೇತೆ Android ಫೋನ್ ಡ್ ಮರುಪಡೆಯೆರೆ Google Drive ಡ್ ಒಂಜಿ ಬ್ಯಾಕಪ್ ನ್ ಉಳಿತಾಯ ಮಲ್ಪುಲೆ.</string>
-    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿ ಆಫ್ಲೈನ್ ​​ಡ್ ಬೇಲೆ ಮಲ್ಪುಂಡು. ಬೇತೆ Android ಫೋನ್ ಗ್ ರಿಕವರಿ ಕಾಪಿನ್ ಉಳಾಯೆರೆ ಲೈಬ್ರರಿ ಬ್ಯಾಕಪ್ ಡ್ Google Drive ನ್ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿ ಆಫ್ಲೈನ್ ಡ್ ಬೇಲೆ ಮಲ್ಪುಂಡು. ಬೇತೆ Android ಫೋನ್ ಗ್ ರಿಕವರಿ ಕಾಪಿನ್ ಉಳಾಯೆರೆ ಲೈಬ್ರರಿ ಬ್ಯಾಕಪ್ ಡ್ Google Drive ನ್ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_your_name_2c6b2e" formatted="false">ನಿಕ್ಲೆನ ಪುದರ್</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">ನಿಕ್ಲೆನ ದುಂಬುದ ಎಡ್ಡೆ ಕೇನ್ಪುನವು ಮುಲ್ಪ ಸುರು ಆಪುಂಡು</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">ಎಪಿಸೋಡ್ ಲೆನ್ ತೆಗೆತ್ ದ್, ತೆರಿಪಾದ್, ವಿಂಗಡಣೆ ಮಲ್ತ್ ದ್ ಅತ್ತಂಡ ಬದಲಾವಣೆ ಮಲ್ತ್ ದ್ ನಿಕ್ಲೆನ ದುಂಬುದ ಕ್ಯೂ ಮುಲ್ಪ ತೋಜುಂಡು.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">ನಿಕ್ಲೆನ ಕ್ಯೂ ಸ್ಪಷ್ಟ ಆತ್ಂಡ್</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">ನಿಕ್ಲೆನ ಕ್ಯೂ ಖಾಲಿ ಉಂಡು</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">ನಿಕ್ಲೆನ ಉಳಿತಾಯ ಆಯಿನ ಕಂತುಲು ಮುಲ್ಪ ತೋಜುಂಡು.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">ಈ ಫೋನ್ ಡ್ ನಿಕ್ಲೆನ ಸರ್ಚ್ ಹಿಸ್ಟರಿನ್ ತೆಗೆತ್ ಪಾಡುವೆರ್.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">ನಿಕ್ಲೆನ ಟಾಪ್ ಶೋಲು</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">ನಿಕ್ಲೆನ ವಿಷಯೊಲು</string>
     <string name="brink_youtube_empty">ಈ ಮೂಲೊಗು ಪರಿಶೀಲಿಸಾಯಿನ ವೀಡಿಯೊಲು ಲಭ್ಯ ಇಜ್ಜಿ.</string>
     <string name="brink_youtube_link_label">YouTube ಚಾನೆಲ್, ಪ್ಲೇಲಿಸ್ಟ್, ಅತ್ತಂದೆ ವಿಡಿಯೋ ಲಿಂಕ್</string>
-    <string name="brink_youtube_lookup">ಮಿತ್ತ್ ತೂಲೆ</string>
+    <string name="brink_youtube_lookup">ನಾಡುದು ತೂಲೆ</string>
     <string name="brink_youtube_open">YouTube ಡ್ ತೆರೆಲೆ</string>
     <string name="brink_youtube_open_link">ಒಂಜಿ YouTube ಲಿಂಕ್ ನ್ ತೆರೆಲೆ</string>
     <string name="brink_youtube_podcasts">YouTube ಡ್ ಪಾಡ್ಕಾಸ್ಟ್ ಲು</string>

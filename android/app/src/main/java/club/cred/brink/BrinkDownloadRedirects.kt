@@ -12,8 +12,9 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.net.HttpURLConnection
@@ -22,9 +23,9 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 internal object BrinkDownloadEvents {
-    private val updates = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val changed = updates.asSharedFlow()
-    fun publish() { updates.tryEmit(Unit) }
+    private val updates = MutableStateFlow(0L)
+    val revision = updates.asStateFlow()
+    fun publish() { updates.update { it + 1 } }
 }
 
 internal object BrinkDownloadRedirects {

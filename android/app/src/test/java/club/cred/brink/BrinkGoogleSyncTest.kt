@@ -41,6 +41,22 @@ class BrinkGoogleSyncTest {
         assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = false, metered = true, explicitlyRequested = false))
     }
 
+    @Test fun signInRecoveryStaysWithTheSelectedAccountAndDoesNotConnectRecurringDriveBackup() = runBlocking {
+        val listener = BrinkGoogleAccount("listener@example.invalid", "Listener", "Listener", null)
+        BrinkGoogleAccounts.save(context, listener)
+        BrinkGoogleSync.checkOnSignIn(context, listener.email)
+        val drive = BrinkDriveBackup.prefs(context)
+        assertEquals(listener.email, BrinkGoogleSync.recoveryAccount(context))
+        assertNull(drive.getString("account", null))
+        assertFalse(drive.getBoolean("automatic", false))
+
+        val other = listener.copy(email = "other@example.invalid")
+        BrinkGoogleAccounts.save(context, other)
+        assertNull(BrinkGoogleSync.recoveryAccount(context))
+        assertTrue(runCatching { BrinkGoogleSync.checkOnSignIn(context, listener.email) }.isFailure)
+        assertNull(BrinkGoogleSync.recoveryAccount(context))
+    }
+
     @Test fun syncReceiptTracksDurableEditsAndRollsBackWithLibrary() {
         val owner = "usr_example"
         val email = "listener@example.invalid"

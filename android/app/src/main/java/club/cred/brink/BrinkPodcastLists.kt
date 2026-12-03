@@ -1,6 +1,7 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 import android.content.Intent
@@ -31,11 +32,16 @@ internal fun BrinkPodcastListShareSheet(shows: List<Show>, initialTitle: String,
         item { OutlinedTextField(title, { title = it.take(80) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.brink_ui_list_name_6c1247)) }, singleLine = true) }
         item { Text(stringResource(R.string.brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756), style = MaterialTheme.typography.bodyMedium) }
         item { OutlinedTextField(query, { query = it.take(200) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.brink_ui_find_podcasts_6701cc)) }, singleLine = true) }
-        item { ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
-            overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
-            clickableItem(onClick = { selected = matches.take(100).map { it.id }.toSet() }, label = "Select first ${minOf(100, matches.size)}", weight = 1f)
-            clickableItem(onClick = { selected = emptySet() }, label = "Clear", weight = 1f)
-        } }
+        item {
+            val firstCount = minOf(100, matches.size)
+            val selectFirstLabel = pluralStringResource(R.plurals.brink_ui_select_first_548874, firstCount, firstCount)
+            val clearLabel = stringResource(R.string.brink_ui_clear_83b12c)
+            ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
+                overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
+                clickableItem(onClick = { selected = matches.take(100).map { it.id }.toSet() }, label = selectFirstLabel, weight = 1f)
+                clickableItem(onClick = { selected = emptySet() }, label = clearLabel, weight = 1f)
+            }
+        }
         items(matches.take(limit), key = { it.id }) { show ->
             ListItem(onClick = { selected = if (show.id in selected) selected - show.id else if (selected.size < 100) selected + show.id else selected },
                 content = { Text(show.title) }, supportingContent = { Text(show.publisher, maxLines = 1) },
@@ -43,7 +49,7 @@ internal fun BrinkPodcastListShareSheet(shows: List<Show>, initialTitle: String,
                     selected = if (!checked) selected - show.id else if (selected.size < 100) selected + show.id else selected
                 }, enabled = show.id in selected || selected.size < 100) })
         }
-        if (matches.size > limit) item { TextButton(onClick = { limit += 80 }) { Text(stringResource(R.string.brink_ui_load_more_podcasts_1e4816)) } }
+        if (matches.size > limit) item { TextButton(onClick = { limit += 80 }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_load_more_podcasts_1e4816)) } }
         item { Button(onClick = { model.sharePodcastList(shows.filter { it.id in selected }.map { it.id }, title.trim()); dismiss() },
             enabled = selected.isNotEmpty() && title.isNotBlank() && state.loaded && !state.restoring && !state.sharing,
             modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_label_share_podcasts, selected.size)) } }
@@ -63,20 +69,22 @@ internal object BrinkIncomingPodcastLists {
 @Composable
 internal fun BrinkIncomingPodcastList(uri: Uri, state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
     val context = LocalContext.current.applicationContext
+    val resources = androidx.compose.ui.platform.LocalResources.current
     var error by remember(uri) { mutableStateOf<String?>(null) }
     val feeds by produceState<List<String>?>(null, uri) {
         try { value = withContext(Dispatchers.IO) {
             val task = currentCoroutineContext()
             val file = context.contentResolver.openInputStream(uri)?.use { BrinkImportFiles.copy(context, it) { task.ensureActive() } }
-                ?: error("The podcast list could not be opened")
-            try { BrinkImportFiles.opml(file).also { require(it.isNotEmpty()) { "This list has no podcast feeds" } } }
+                ?: brinkFail(R.string.brink_ui2_podcast_list_unopened)
+            try { BrinkImportFiles.opml(file).also { brinkRequire(it.isNotEmpty(), R.string.brink_ui2_podcast_list_no_feeds) } }
             finally { file.delete() }
         } } catch (cancelled: CancellationException) { throw cancelled }
-        catch (failure: Exception) { error = failure.message?.take(160) ?: "This podcast list could not load." }
+        catch (failure: Exception) { error = failure.userMessage(context)?.take(160) ?: resources.getString(R.string.brink_ui_this_podcast_list_could_not_load_568fe8) }
     }
     BrinkAlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.brink_ui_import_podcast_list_c8ef5c)) },
         text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(error ?: feeds?.let { "Follow ${it.size} podcasts from this file? Your existing library and listening history are kept." } ?: "Reading podcast list…")
+            Text(error ?: feeds?.let { pluralStringResource(R.plurals.brink_ui_follow_podcasts_from_this_file_your_exis_13566b, it.size, it.size) }
+                ?: stringResource(R.string.brink_ui_reading_podcast_list_c573de))
             if (feeds?.size?.let { it > 100 } == true) Text(stringResource(R.string.brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9))
         } },
         confirmButton = { TextButton(onClick = { feeds?.let { model.importSubscriptionList(it); onDismiss() } },

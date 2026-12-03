@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">ཁྱེད་ཀྱི་ལྟེ་བའི་ཤོག་ངོས་ལ་མཚོན་རྟགས་གསར་པ་སྟོན་པར་ཡུན་ཅུང་ཟད་དགོས་སྲིད།</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ཡིག་ཆ་འདེམས་ཆས་ཁ་ཕྱེ་མ་ཐུབ། ཡང་བསྐྱར་ཕྱིར་འདྲེན་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">ཚོགས་རིམ་གཞན་སྦ་བའི་སྔོན་དུ་ཚོགས་རིམ་གཅིག་ཕྱིར་སྟོན་བྱེད།</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">ཉན་ཟིན་པར་ཟུར་འཁོད་བྱས།</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">ཉན་ཐོ་བརྗེས་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">ཡུན་ཚན་མཐའ་མ་ནང་འཇུག་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">བསྐྱར་གཏོང་གི་རེ་བ་འདི་མཇུག་མ་སྒྲིལ། འཚོལ་བཤེར་བྱེད་པའམ་ཡུན་ཚན་ཅིག་འདེམས།</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">བསྐྱར་གཏོང་འབྲེལ་མཐུད་ཐུབ་མ་སོང་། Brink ཡང་བསྐྱར་ཕྱེས་ནས་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">ཁྱེད་ཀྱི་འགྱུར་བ་ཉར་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">ཉན་རིམ་ཉར་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">ཁྱེད་ཀྱི་ཉར་ཟིན་པའི་ཉན་རིམ་ཀློག་ཐུབ་མ་སོང་། སླར་གསོའི་ཆེད་དུ་ཉར་ཡོད།</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">ཡིག་མཛོད་དུ་འཇུག་རུང་བའི་ཡུན་ཚན་མེད།</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">ཡིག་སྒམ་ཡིག་མཛོད་ཀྱི་བྱ་སྤྱོད་མཇུག་མ་སྒྲིལ།</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">ཡིག་སྒམ་གྱི་འགྱུར་བ་ཉར་ཟིན། ཐོ་གསར་བརྗེ་འགྱོ་ངེས།</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">ཡིག་མཛོད་ཀྱི་བྱ་སྤྱོད་འདི་མཇུག་མ་སྒྲིལ། མཇུག་སྒྲིལ་ཟིན་པའི་འགྱུར་བ་ཉར་ཡོད།</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">ཕབ་ལེན་དོ་དམ་མཇུག་མ་སྒྲིལ། མཇུག་སྒྲིལ་ཟིན་པའི་འགྱུར་བ་ཉར་ཡོད།</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">ཕབ་ལེན་སྤོ་བ་མཇུག་མ་སྒྲིལ། སྤོས་ཟིན་པའི་ཕབ་ལེན་ཉར་ཡོད།</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">འདི་མཉམ་སྤྱོད་བྱེད་པའི་བཀོལ་ཆས་མེད།</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">ཁྱེད་ཀྱི་བརྙན་ཆུང་བཟོ་བཞིན་པ…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">ཁྱེད་ཀྱི་བརྙན་ཆུང་བཟོ་བཞིན་པ…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">ཉན་རིམ་གྱི་ཡིག་ཆ་བསྐྱར་སྒྲིག་བྱས།</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">ཡུན་ཚན་འདི་བསྐྱར་འགོ་འཛུགས་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">གནས་ཡུལ་དེ་ནས་བསྐྱར་གཏོང་འགོ་འཛུགས་ཐུབ་མ་སོང་། བསྐྱར་གཏོང་ལ་ཡང་བསྐྱར་མནན།</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">རྗེས་མ་བརྗེས་སོང་། བསྐྱར་གཏོང་ལ་ཡང་བསྐྱར་མནན།</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">རྗེས་མ་ཉར་བཞིན་པའི་སྐབས་བསྐྱར་གཏོང་འགོ་འཛུགས་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">ཉན་འགོ་འཛུགས་པར་ཡུན་ཚན་ཅིག་འདེམས།</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">དཔེ་མཛོད་ཀྱི་འགྱུར་བ་དེ་ཉར་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">པར་རིས་ཁ་ཕྱེ་ཚེ་གསར་བརྗེ་འགྱོ་ངེས།</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">པར་རིས་གསར་བརྗེ་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">བསྐྱར་གཏོང་བརྗེས་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">རྗེས་མ་བསལ་ཟིན། ཐོ་གཞིའི་ལོ་རྒྱུསཔ་ནས་སླར་གསོ་བྱེད།</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">བསྐྱར་གཏོང་མཇུག་བསྡུ་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">གཏོང་བའི་བསྒྲགས་གཏམ་ལེའུ་འདི་བདེ་འཇགས་ངང་མཆོངས་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">བསྐྱར་གཏོང་བརྗེས་སོང་། ཡུན་ཚན་གྱི་བྱ་སྤྱོད་ཡང་བསྐྱར་ཁ་ཕྱེ།</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">ཡུན་ཚན་གྱི་བྱ་སྤྱོད་མཇུག་མ་སྒྲིལ། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">སྒྲིག་ཐོ་བརྗེས་སོང་། འོན་ཀྱང་ཕྱིར་འཐེན་ལོ་རྒྱུས་ཉར་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">རྗེས་མ་གོ་རིམ་སྒྲིག་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">སྒྲིག་ཐོའི་ལོ་རྒྱུས་འདི་དཔེ་མཛོད་རྙིང་པ་ཞིག་གི་ཡིན།</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">སྒྲིག་ཐོའི་ལོ་རྒྱུས་སླར་གསོ་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_removed_from_up_next_410e02">རྗེས་མ་ནས་བསལ་ཟིན།</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">སྒྲིག་ཐོ་བཟོ་བཅོས་མ་བྱས་གོང་ལ་བསྐྱར་གཏོང་བརྗེས་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">ཚིག་རྐང་དེ་དེབ་རྟགས་བྱེད་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">དེབ་རྟགས་ཀྱི་ཡིག་སྒམ་བསུབ་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">ཉན་ཟིན་པའི་ལོ་རྒྱུས་བསལ་ཟིན།</string>
+    <string name="brink_msg_download_added_cb2f53">ཕབ་ལེན་སྣོན་ཟིན།</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">ཕབ་ལེན་འདི་བེད་སྤྱོད་བཞིན་པའམ་རྗེས་མར་ཡོད། ཐོག་མར་རྗེས་མ་ནས་བསལ་ཡང་ན་བསྐྱར་གཏོང་མཇུག་བསྡུ།</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">ཉུང་ཤོས་ཀྱི་ཆ་ལེའུ་གཅིག་འདེམས་ཐོལ།</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">ལེའུ་འདེམས་པ་ཉར་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">ཚོགས་སྡེ་འདིའི་ཆེད་དུ་ཆ་ཚང་ཅན་གྱི་མིང་དང་ཚོགས་རིམ་འདེམས།</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">ཡིག་སྒམ་འདི་བེད་སྤྱོད་བྱེད་པའི་ཉན་ཐོ་ཐབས་ཤེས་ཅན་ཐོག་མར་བཟོ་བཅོས་བྱ།</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">འདེམས་པའི་ཡུན་ཚན་ནང་འཇུག་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">དཔེ་མཛོད་འདིའི་ནང་ཡོད་པའི་ཡུན་ཚན་འདེམས།</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">ཚོགས་མཐུན་གྱི་བྱ་སྤྱོད་མཇུག་མ་སྒྲིལ། མཇུག་སྒྲིལ་ཟིན་པའི་འགྱུར་བ་ཉར་ཡོད།</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">རྗེས་མ་སྟོང་པ་ཡིན།</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">ཉན་ཐོའི་གོ་རིམ་ཉར་ཐུབ་མ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">དཔེ་མཛོད་ཀྱི་གྲབས་ཉར་ཕྱིར་འདྲེན་བྱས། ནང་འདྲེན་བྱས་པའི་སྒྲ་ཡིག་ཆ་ཆས་འདིའི་ཐོག་ཉར།</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">ཁྱེད་ཀྱི་དཔེ་མཛོད་ Android གྲབས་ཉར་ནས་སླར་གསོ་བྱས།</string>
+    <string name="brink_msg_file_renamed_1610cf">ཡིག་ཆའི་མིང་བརྗེས་སོང་།</string>
+    <string name="brink_msg_artwork_updated_42b4cb">པར་རིས་གསར་བརྗེ་བྱས།</string>
+    <string name="brink_msg_audio_imported_d1d5e5">སྒྲ་ཡིག་ནང་འདྲེན་བྱས།</string>
+    <string name="brink_msg_nothing_to_change_b0929a">བརྗེ་རྒྱུ་མེད།</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">འདི་དག་ནས་གང་ཡང་ཡིག་མཛོད་དུ་མ་བཅུག</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">འདི་དག་ནས་གང་ཡང་རྗེས་མར་མེད།</string>
+    <string name="brink_msg_these_were_already_played_de8420">འདི་དག་ཉན་ཟིན་པ་ཡིན།</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">འདི་དག་ནས་གང་ཡང་ཉན་པའི་ཐོག་མ་བྱས།</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">འདི་དག་ལ་དགའ་པོ་བྱུང་ཟིན།</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">འདི་དག་ནས་གང་ཡང་དགའ་པོ་མ་བྱུང་།</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">འདི་དག་ཕབ་ལེན་བྱས་ཟིན།</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">འདི་དག་ནས་གང་ཡང་བསལ་རྒྱུའི་ཕབ་ལེན་མེད།</string>
+    <string name="brink_msg_episode_archived_e0ad04">ཡུན་ཚན་ཡིག་མཛོད་དུ་བཅུག་ཟིན།</string>
+    <string name="brink_msg_episode_unarchived_62130a">ཡུན་ཚན་ཡིག་མཛོད་ནས་བཏོན་ཟིན།</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">ཡིག་མཛོད་དུ་འཇུག་རྒྱུའི་ཡུན་ཚན་མེད།</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">ཚོགས་རིམ་འདིའི་ནང་ཡིག་མཛོད་དུ་བཅུག་པའི་ཡུན་ཚན་མེད།</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">སྲུང་སྐྱོབ་ཅན་ནམ་ཐོབ་མི་ཐུབ་པའི་ཕབ་ལེན་ཉར་ཡོད།</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">ཕབ་ལེན་ཚང་མ་ཡོད་ཟིན།</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ཕབ་ལེན་གསར་པ་ SD བྱང་བུར་ཉར་ངེས།</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ཕབ་ལེན་གསར་པ་ཁ་པར་གྱི་ཉར་ཚགས་སུ་ཉར་ངེས།</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s ཐོག་བསྐྱར་གཏོང་བཞིན་པ།</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s ཐོག་བསྐྱར་གཏོང་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">སྒྲ་སྐད་འདྲེན་ཆས་ཀྱིས་ལན་མ་བཏབ།</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">པོཌ་ཀཱསཊ་ཐོ་བཟོ་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">བྱང་བུ་བཟོ་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR ཨང་རྟགས་བཟོ་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">བརྙན་ཆུང་བཟོ་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">བརྙན་ཆུང་བཟོ་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">ཁྱེད་ཀྱི་བསྡུས་དོན་བཟོ་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">བརྟག་དཔྱད་བཟོ་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">རྒྱུན་འཕྲོའི་གནས་སྐབས་ཉར་ཚགས་བསལ་ཟིན།</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">གནས་སྐབས་ཉར་ཚགས་ཀྱི་སྒྲ་ཁ་ཤས་བེད་སྤྱོད་བཞིན་པས་ཉར་ཡོད།</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">ཕབ་ལེན་སྣོན་ཟིན། དགོས་ན་ཁ་པར་གཞི་གྲངས་བེད་སྤྱོད་བྱེད།</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">ཕབ་ལེན་འདི་ད་ལྟ་འགོ་འཛུགས་ཐུབ་མ་སོང་། Wi-Fi དང་ Android Data Saver སྒྲིག་སྟངས་ལྟ།</string>
+    <string name="brink_msg_playing_next_b23445">རྗེས་མར་བསྐྱར་གཏོང་བྱེད།</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">རྗེས་མའི་མཇུག་ཏུ་སྤོས་ཟིན།</string>
+    <string name="brink_msg_added_to_up_next_a2f639">རྗེས་མར་སྣོན་ཟིན།</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">རྗེས་མ་འདི་གོ་རིམ་འདི་ལྟར་ཡིན་ཟིན།</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">སྒྲིག་ཐོ་གོ་རིམ་སྒྲིག་ཟིན། ཉར་ཚགས་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">སྒྲིག་ཐོ་གོ་རིམ་སྒྲིག་ཟིན། ཕྱིར་འཐེན་ལོ་རྒྱུས་ཉར་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">སྒྲིག་ཐོ་གོ་རིམ་སྒྲིག་ཟིན། · ཕྱིར་འཐེན་ལོ་རྒྱུས་ནང་ཕྱིར་འཐེན།</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">སྒྲིག་ཐོ་བརྗེས་སོང་། སྒྲིག་ཐོའི་ལོ་རྒྱུས་ཡང་བསྐྱར་ཁ་ཕྱེ་ནས་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_up_next_restored_4bc669">རྗེས་མ་སླར་གསོ་བྱས།</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">སྣོན་རྒྱུའི་ཡུན་ཚན་མེད།</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">ཕྱིར་འཐེན་ལོ་རྒྱུས་ཉར་ཐུབ་མ་སོང་།</string>
+    <string name="brink_msg_passage_bookmarked_70066d">ཚིག་རྐང་དེབ་རྟགས་བྱས།</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">དུས་ཚོད་འདི་དེབ་རྟགས་བྱས་ཟིན།</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">ཡུན་ཚན་ཚང་མ་ཉན་ཟིན་པ་ཡིན།</string>
+    <string name="brink_msg_download_removed_9f4bbd">ཕབ་ལེན་བསལ་ཟིན།</string>
+    <string name="brink_msg_download_cancelled_ba5475">ཕབ་ལེན་འདོར་ཟིན།</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">ནོར་འཁྲུལ་ཅིག་བྱུང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_no_new_episodes_8116fb">ཡུན་ཚན་གསར་པ་མེད།</string>
+    <string name="brink_msg_following_772802">%1$s རྗེས་འབྲང་བྱེད་བཞིན་པ།</string>
+    <string name="brink_msg_already_in_2ba27c">%1$s ནང་ཡོད་ཟིན།</string>
+    <string name="brink_msg_the_playlist_0bed1e">ཉན་ཐོ</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">སྤེལ་སྒྲིག་ཁ་ཕྱེ། རྗེས་མ་ནས་ངེས་མེད་ཀྱི་ཡུན་ཚན་ཅིག་ཐོག་མར་གཏོང་།</string>
+    <string name="brink_msg_shuffle_off_e59f97">སྤེལ་སྒྲིག་ཁ་བརྒྱབ།</string>
+    <string name="brink_msg_added_to_b5883c">%1$s ལ་སྣོན་ཟིན།</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google དཔེ་མཛོད་སླར་གསོ་བྱས།</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone དཔེ་མཛོད་ནང་འདྲེན་བྱས། %1$s, %2$s དང་ %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">སྔོན་མའི་དཔེ་མཛོད་སླར་གསོ་བྱས།</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">གྲབས་ཉར་སླར་གསོ་བྱས། སྔོན་མའི་དཔེ་མཛོད་དཔེ་མཛོད་གྲབས་ཉར་ནས་སླར་གསོ་ཐུབ།</string>
+    <string name="brink_msg_file_deleted_80bb63">ཡིག་ཆ་བསུབས་ཟིན།</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">ཁྱེད་ཀྱི་འཇུག་སྣོན་བཟོ་བར་ཚོགས་རིམ་ལ་རྗེས་འབྲང་བྱ།</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">ཁྱེད་ཀྱི་ཚོགས་རིམ་ཚང་མ་དུས་མཐུན་ཡིན།</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">མི་ཐོབ་པའི་ཚོགས་རིམ་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">རྗེས་འབྲང་ཐོ་ཕྱིར་འདྲེན་ཐུབ་མ་སོང་། ཡིག་ཆ་ཡང་བསྐྱར་ཉར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s རྗེས་འབྲང་བཅད་ཟིན།</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">Brink པར་གཞི་རྙིང་པ་ཞིག</string>
+    <string name="brink_msg_recover_previous_library_c1b200">སྔོན་མའི་དཔེ་མཛོད་སླར་གསོ་བྱེད་དམ།</string>
+    <string name="brink_msg_replace_this_library_cf0d81">དཔེ་མཛོད་འདི་བརྗེ་བའམ།</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">འདིས་ཁྱེད་ཀྱིས་མཇུག་མའི་སླར་གསོ་མ་བྱས་གོང་གི་དཔེ་མཛོད་ཕྱིར་ལེན་བྱེད། ཁྱེད་ཀྱི་ད་ལྟའི་དཔེ་མཛོད་སླར་གསོའི་འདྲ་བཤུས་སུ་ཉར་ཡོད།</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s ནས་ཀྱི་གྲབས་ཉར་ནང་ %2$s, %3$s དང་ %4$s ཡོད་པ་དང་། ཁྱེད་ཀྱི་ཉན་རིམ་ཡང་ཡོད། ཡུན་ཚན་ཐོ་ཚོགས་རིམ་རེ་རེའི་ཐོག་ནས་ཡང་བསྐྱར་འཇུག་ངེས། འདིས་ཁྱེད་ཀྱི་དཔེ་མཛོད། ངོ་སྤྲོད་དང་དགའ་གཅེས་ཚང་མ་བརྗེ་ངེས། ཁྱེད་ཀྱི་ད་ལྟའི་དཔེ་མཛོད་སླར་གསོའི་འདྲ་བཤུས་སུ་ཉར་ཡོད། སྒྲ་ཡིག་ཆ་ཁ་པར་འདིའི་ཐོག་ཉར།</string>
+    <string name="brink_msg_recover_4addbf">སླར་གསོ།</string>
+    <string name="brink_msg_replace_library_d569e7">དཔེ་མཛོད་བརྗེ།</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">ཡུན་ཚན་ %1$d ཡིག་མཛོད་དུ་བཅུག་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">ཡུན་ཚན་ %1$d ཡིག་མཛོད་ནས་བཏོན་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">ཡུན་ཚན་ %1$d རྗེས་མར་གཏོང་།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">ཡུན་ཚན་ %1$d རྗེས་མར་སྣོན་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">ཡུན་ཚན་ %1$d རྗེས་མ་ནས་བསལ་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">ཡུན་ཚན་ %1$d ཉན་ཟིན་པར་ཟུར་འཁོད་བྱས།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">ཡུན་ཚན་ %1$d མ་ཉན་པར་ཟུར་འཁོད་བྱས།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">ཡུན་ཚན་ %1$d ལ་དགའ་པོ་བྱུང་།</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">ཡུན་ཚན་ %1$d གྱི་དགའ་པོ་བཏོན།</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">ཕབ་ལེན་ %1$d སྣོན་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">ཕབ་ལེན་ %1$d བསལ་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d བསྐྱར་གཏོང་གི་ཆེད་དུ་ཉར།</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">ཕབ་ལེན་ %1$d གསར་སྒྱུར་བྱས།</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">ཕབ་ལེན་ %1$d སྤོས་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d གནས་ཡུལ་ཐོག་མར་ཡོད།</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">རྗེས་མར་ %1$d སྣོན་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">མི་ཐོབ་པའི་ཡུན་ཚན་ %1$d མཆོངས་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">ཡུན་ཚན་གསར་པ་ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d མཆོངས་པའམ་མི་ཐོབ།</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">%2$s ལ་ཡུན་ཚན་ %1$d སྣོན་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">“%2$s” ལ་ཡུན་ཚན་ %1$d ཉར་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">ཚོགས་རིམ་ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">ཉན་ཐོ་ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">དེབ་རྟགས་ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">པོཌ་ཀཱསཊ་ %1$d རྗེས་འབྲང་བྱས།</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d རྗེས་འབྲང་བྱས་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d མི་ཐོབ།</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">ཡིག་ཆ་ %1$d བསུབས་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">ཚོགས་རིམ་ %2$d ནས་ %1$d གསར་སྒྱུར་བྱས།</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d གསར་བརྗེ་བཞིན་པ།</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d ལ་སྤེལ་མཁན་གྱི་འཇུག་སྣོན་མེད།</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">པོཌ་ཀཱསཊ་རྗེས་འབྲང་ %1$d ཕྱིར་འདྲེན་བྱས།</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">རྗེས་འབྲང་བྱས་པའི་པོཌ་ཀཱསཊ་ %1$d</item>
+    </plurals>
+</resources>

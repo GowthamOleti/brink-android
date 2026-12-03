@@ -23,12 +23,12 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     var refresh by remember { mutableIntStateOf(0) }
     var pending by remember { mutableStateOf(false) }
-    var failure by remember { mutableStateOf<String?>(null) }
+    var failure by remember { mutableStateOf<Int?>(null) }
     val session by produceState<BrinkDownloadRepairState?>(null, refresh) {
         do {
             try { value = withContext(Dispatchers.IO) { BrinkDownloadRepair.state(context) } }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (_: Exception) { failure = "The last check could not be read. Start a new check to try again." }
+            catch (_: Exception) { failure = R.string.brink_ui2_repair_read_failed }
             if (value?.status != BrinkDownloadRepairStatus.Running) break
             delay(700)
         } while (isActive)
@@ -39,7 +39,7 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
         scope.launch {
             try { withContext(Dispatchers.IO) { BrinkDownloadRepair.start(context).get() }; refresh++ }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (_: Exception) { failure = "The file check could not start. Your downloads were kept." }
+            catch (_: Exception) { failure = R.string.brink_ui2_repair_start_failed }
             finally { pending = false }
         }
     }
@@ -49,7 +49,7 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
         scope.launch {
             try { withContext(Dispatchers.IO) { BrinkDownloadRepair.cancel(context, id).get() }; refresh++ }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (_: Exception) { failure = "The check could not stop yet. Try again." }
+            catch (_: Exception) { failure = R.string.brink_ui2_repair_stop_failed }
             finally { pending = false }
         }
     }
@@ -58,37 +58,38 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
             modifier = Modifier.padding(bottom = 16.dp), style = MaterialTheme.typography.bodyMedium) }
         val current = session
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_file_check_78d6ed)) {
-            Text(when (current?.status) {
-                null -> "Ready to check"
-                BrinkDownloadRepairStatus.Running -> if (current.total == 0) "Preparing file inventory…" else "Checking saved episodes…"
-                BrinkDownloadRepairStatus.Completed -> "Check complete"
-                BrinkDownloadRepairStatus.Cancelled -> "Check stopped"
-                BrinkDownloadRepairStatus.Invalidated -> "Your library changed. Start a new check."
-                BrinkDownloadRepairStatus.Failed -> "The check stopped before finishing. Files were kept."
-            }, Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(when (current?.status) {
+                null -> R.string.brink_ui2_repair_ready
+                BrinkDownloadRepairStatus.Running -> if (current.total == 0) R.string.brink_ui2_repair_preparing else R.string.brink_ui2_repair_checking
+                BrinkDownloadRepairStatus.Completed -> R.string.brink_ui2_repair_complete
+                BrinkDownloadRepairStatus.Cancelled -> R.string.brink_ui2_repair_stopped
+                BrinkDownloadRepairStatus.Invalidated -> R.string.brink_ui2_repair_invalidated
+                BrinkDownloadRepairStatus.Failed -> R.string.brink_ui2_repair_failed
+            }), Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
             if (current?.status == BrinkDownloadRepairStatus.Running) {
                 BrinkLinearProgress(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                     if (current.total > 0) ({ current.offset.toFloat() / current.total }) else null)
                 Text(stringResource(R.string.brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
             }
             if (current != null) {
-                RepairCount("Episode records checked", current.offset)
-                RepairCount("Offline links restored", current.counts.repaired)
-                RepairCount("Already available", current.counts.available)
-                RepairCount("Missing files", current.counts.missing)
-                RepairCount("Files needing review", current.counts.unverified)
-                RepairCount("Active or changed entries kept", current.counts.skipped)
+                RepairCount(stringResource(R.string.brink_ui2_repair_records_checked), current.offset)
+                RepairCount(stringResource(R.string.brink_ui2_repair_links_restored), current.counts.repaired)
+                RepairCount(stringResource(R.string.brink_ui2_repair_already_available), current.counts.available)
+                RepairCount(stringResource(R.string.brink_ui2_repair_missing_files), current.counts.missing)
+                RepairCount(stringResource(R.string.brink_ui2_repair_needs_review), current.counts.unverified)
+                RepairCount(stringResource(R.string.brink_ui2_repair_kept), current.counts.skipped)
             }
         } }
         if ((current?.counts?.unverified ?: 0) > 0) item {
             Text(stringResource(R.string.brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c), Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.bodySmall)
         }
-        failure?.let { message -> item { Text(message, Modifier.padding(vertical = 16.dp)) } }
+        failure?.let { message -> item { Text(stringResource(message), Modifier.padding(vertical = 16.dp)) } }
         item {
             FilledTonalButton(enabled = enabled && !pending, onClick = {
                 if (current?.status == BrinkDownloadRepairStatus.Running) cancel(current.id) else start()
             }, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), shapes = ButtonDefaults.shapes()) {
-                Text(if (pending) "Please wait…" else if (current?.status == BrinkDownloadRepairStatus.Running) "Stop check" else if (current == null) "Check files" else "Check again")
+                Text(stringResource(if (pending) R.string.brink_ui2_please_wait else if (current?.status == BrinkDownloadRepairStatus.Running) R.string.brink_ui2_repair_stop
+                    else if (current == null) R.string.brink_ui2_repair_check_files else R.string.brink_ui2_repair_check_again))
             }
         }
     }

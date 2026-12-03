@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">ꯁ꯭ꯄꯤꯗ, ꯁꯥꯎꯟꯗ ꯑꯃꯁꯨꯡ ꯁ꯭ꯀꯤꯞ</string>
+    <string name="brink_settings_category_general_summary">ꯇꯣꯉꯥꯅꯕ ꯁ꯭ꯄꯤꯗ, ꯑꯣꯗꯤꯑꯣ ꯏꯐꯦꯛꯇ ꯑꯃꯁꯨꯡ ꯁ꯭ꯀꯤꯞ ꯕꯇꯟꯁꯤꯡ</string>
+    <string name="brink_settings_category_playback">ꯄ꯭ꯂꯦꯕꯦꯛ ꯑꯃꯁꯨꯡ ꯕꯦꯗꯇꯥꯏꯝ</string>
+    <string name="brink_settings_category_playback_summary">ꯑꯣꯇꯣꯄ꯭ꯂꯦ, ꯍꯧꯖꯤꯛꯀꯤ ꯃꯐꯝꯗꯒꯤ ꯍꯧꯕ, ꯇꯥꯏꯃꯔꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯄ꯭ꯂꯦꯌꯔ ꯎꯍꯟꯕ</string>
+    <string name="brink_settings_category_up_next_summary">ꯇ꯭ꯌꯥꯞ ꯇꯧꯕ, ꯁꯐꯜ ꯑꯃꯁꯨꯡ ꯀꯤꯎ ꯁ꯭ꯕꯥꯏꯞ ꯇꯧꯕ</string>
+    <string name="brink_settings_category_home_sections_summary">Continue Listening ꯁꯦꯜꯐ ꯎꯍꯟꯕ ꯅꯠꯇ꯭ꯔꯒꯥ ꯂꯣꯟꯅꯍꯟꯕ</string>
+    <string name="brink_settings_category_notifications_summary">ꯃꯤꯗꯤꯌꯥ ꯀꯟꯠ꯭ꯔꯣꯜ, ꯂꯣꯛ ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ</string>
+    <string name="brink_settings_category_appearance">Look and Feel</string>
+    <string name="brink_settings_category_appearance_summary">ꯊꯤꯝ, ꯑꯥꯔꯇꯋꯔꯛ, ꯋꯤꯖꯦꯠ ꯑꯃꯁꯨꯡ ꯁꯣꯔꯇꯀꯠꯁꯤꯡ</string>
+    <string name="brink_settings_category_inbox">ꯑꯦꯄꯤꯁꯣꯗ ꯂꯤꯁ꯭ꯇꯁꯤꯡ</string>
+    <string name="brink_settings_category_inbox_summary">ꯑꯦꯄꯤꯁꯣꯗ ꯕꯇꯟ, ꯔꯤꯂꯤꯖ ꯃꯇꯝ, ꯒ꯭ꯔꯨꯞ ꯑꯃꯁꯨꯡ ꯐꯤꯜꯇꯔꯁꯤꯡ</string>
+    <string name="brink_settings_category_storage">ꯁ꯭ꯇꯣꯔꯦꯖ ꯑꯃꯁꯨꯡ ꯗꯦꯇꯥ</string>
+    <string name="brink_settings_category_storage_summary">ꯁꯤꯖꯤꯟꯅꯕ, ꯁꯦꯡꯗꯣꯛꯄ, ꯃꯐꯝ ꯑꯃꯁꯨꯡ ꯃꯣꯕꯥꯏꯜ ꯗꯦꯇꯥ</string>
+    <string name="brink_settings_category_auto_archive">ꯑꯣꯇꯣ ꯑꯥꯔꯀꯥꯏꯚ</string>
+    <string name="brink_settings_category_auto_archive_summary">ꯇꯥꯕꯥ ꯑꯃꯁꯨꯡ ꯀꯨꯗꯣꯡ ꯃꯆꯤꯟꯅꯕ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯥꯔꯀꯥꯏꯚ ꯇꯧꯃꯨ</string>
+    <string name="brink_settings_category_auto_download_summary">Up Next, ꯑꯅꯧꯕ ꯑꯦꯄꯤꯁꯣꯗ, ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇ ꯑꯃꯁꯨꯡ ꯂꯤꯃꯤꯠ</string>
+    <string name="brink_settings_category_auto_add">ꯑꯣꯇꯣ Up Nextꯗꯥ ꯌꯥꯎꯕ</string>
+    <string name="brink_settings_category_auto_add_summary">ꯈꯅꯕ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡꯒꯤ ꯑꯅꯧꯕ ꯔꯤꯂꯤꯖ ꯌꯥꯎꯃꯨ</string>
+    <string name="brink_settings_category_headphones_summary">ꯃꯃꯥꯡꯒꯤ ꯑꯃꯁꯨꯡ ꯃꯇꯨꯡꯒꯤ ꯕꯇꯟ, ꯕꯨꯀꯃꯥꯔꯛꯀꯤ ꯁꯥꯎꯟꯗ</string>
+    <string name="brink_settings_category_import_export">ꯏꯝꯄꯣꯔꯇ ꯑꯃꯁꯨꯡ ꯏꯛꯁꯄꯣꯔꯇ</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ꯑꯇꯣꯞꯄ ꯑꯦꯄꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯕꯦꯀꯑꯄꯁꯤꯡ</string>
+    <string name="brink_settings_category_privacy_summary">Brink-ꯅꯥ ꯀꯔꯤ ꯊꯃꯒꯗꯒꯦ ꯑꯃꯁꯨꯡ ꯀꯗꯥꯏꯗꯒꯦ</string>
+    <string name="brink_settings_category_advanced_summary">ꯁꯤꯛ ꯑꯦꯀꯌꯨꯔꯦꯁꯤ ꯑꯃꯁꯨꯡ ꯀꯌꯥꯁꯤꯡ</string>
+    <string name="brink_settings_category_help">ꯍꯦꯜꯞ ꯑꯃꯁꯨꯡ ꯐꯤꯗꯕꯦꯛ</string>
+    <string name="brink_settings_category_help_summary">ꯄ꯭ꯂꯦꯕꯦꯛꯀꯤ ꯀꯤꯡꯗꯕꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯗꯥꯏꯑꯒ꯭ꯅꯣꯁ꯭ꯇꯤꯛ</string>
+    <string name="brink_settings_category_about_summary">Brink ꯔꯦꯠ ꯇꯧꯕꯤꯌꯨ, ꯂꯥꯏꯁꯦꯟꯁ ꯑꯃꯁꯨꯡ ꯚꯔꯁꯟ</string>
+    <string name="brink_settings_group_general">ꯖꯦꯅꯔꯦꯜ</string>
+    <string name="brink_settings_group_queue">ꯅꯍꯥꯛꯀꯤ ꯀꯌꯨ</string>
+    <string name="brink_settings_group_storage">ꯗꯥꯎꯅꯂꯣꯗ ꯑꯃꯁꯨꯡ ꯁ꯭ꯇꯣꯔꯦꯖ</string>
+    <string name="brink_settings_group_privacy">ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ ꯑꯃꯁꯨꯡ ꯑꯣꯢꯕ ꯀꯨꯝꯕ</string>
+    <string name="brink_settings_group_help">ꯍꯦꯜꯞ ꯑꯃꯁꯨꯡ ꯁꯄꯣꯔꯇ</string>
+</resources>

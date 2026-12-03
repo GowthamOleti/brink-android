@@ -9,7 +9,7 @@
     <string name="brink_ui_all_a52ace" formatted="false">Все</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Все подкасты</string>
     <string name="brink_ui_appearance_3907fa" formatted="false">Внешний вид</string>
-    <string name="brink_ui_archive_66f480" formatted="false">Архив</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Архивировать</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">Архивировать выпуск?</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Архивировать неактивные выпуски</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Архивировать прослушанные выпуски</string>
@@ -64,20 +64,20 @@
     <string name="brink_ui_more_d47d7c" formatted="false">Больше</string>
     <string name="brink_ui_move_6ecc3d" formatted="false">Переместить</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Название</string>
-    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Следующие выпуски</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Новые выпуски</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Новая папка</string>
     <string name="brink_ui_new_playlist_b5db70" formatted="false">Новый плейлист</string>
     <string name="brink_ui_next_episode_a38c4e" formatted="false">Следующий выпуск</string>
     <string name="brink_ui_no_results_a43619" formatted="false">Нет результатов</string>
-    <string name="brink_ui_none_dc937b" formatted="false">Пусто</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Нет</string>
     <string name="brink_ui_not_now_a0e63d" formatted="false">Не сейчас</string>
     <string name="brink_ui_notifications_788011" formatted="false">Уведомления</string>
     <string name="brink_ui_older_03281c" formatted="false">Предыдущие</string>
     <string name="brink_ui_play_436e61" formatted="false">Воспроизвести</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Воспроизвести выпуск</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Воспроизвести последний</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Воспроизвести последним</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Воспроизвести следующий</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Воспроизводить другие уведомления</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Продолжать воспроизведение поверх уведомлений</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Воспроизведение</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Скорость воспроизведения</string>
     <string name="brink_ui_played_900b1e" formatted="false">Воспроизводился</string>
@@ -90,7 +90,7 @@
     <string name="brink_ui_qr_code_2c24d3" formatted="false">QR-код</string>
     <string name="brink_ui_recent_searches_228c84" formatted="false">Недавние запросы поиска</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Обновить сейчас</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Удалить из следующих</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Удалить из «Далее»</string>
     <string name="brink_ui_retry_942087" formatted="false">Повторить попытку</string>
     <string name="brink_ui_save_1509f5" formatted="false">Сохранить</string>
     <string name="brink_ui_select_2a7802" formatted="false">Выбор</string>
@@ -99,8 +99,8 @@
     <string name="brink_ui_share_episode_5a0321" formatted="false">Поделиться выпуском</string>
     <string name="brink_ui_show_archived_e9de9f" formatted="false">Показать архивированные</string>
     <string name="brink_ui_sign_out_48f0d3" formatted="false">Выйти</string>
-    <string name="brink_ui_skip_back_2876c1" formatted="false">Перейти назад</string>
-    <string name="brink_ui_skip_forward_328404" formatted="false">Перейти дальше</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Перемотать назад</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Перемотать вперёд</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Умные плейлисты</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Упорядочить выпуски</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Хранилище</string>
@@ -112,7 +112,7 @@
     <string name="brink_ui_transcript_721164" formatted="false">Расшифровка</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Из архива</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Не воспроизводился</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Смахнуть следующий</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Свайп в «Далее»</string>
     <string name="brink_ui_website_b5a229" formatted="false">Веб-сайт</string>
     <string name="brink_ui_following_344b42" formatted="false">Подписка</string>
     <string name="brink_ui_history_0e7696" formatted="false">История</string>

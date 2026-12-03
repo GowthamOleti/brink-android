@@ -35,15 +35,14 @@ internal object BrinkGoogleSyncClient {
     val available: Boolean get() = BuildConfig.GOOGLE_SYNC_CLIENT_ID.isNotEmpty()
 
     suspend fun signIn(activity: Context): BrinkVerifiedGoogleSignIn {
-        check(available) { "Sign in with Google is unavailable in this build." }
+        brinkCheck(available, R.string.brink_ui2_sync_unavailable_build)
         val nonce = request("POST", "/v1/auth/google/challenge").getString("nonce")
         val option = GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_SYNC_CLIENT_ID)
             .setNonce(nonce).build()
         val credential = CredentialManager.create(activity).getCredential(activity,
             GetCredentialRequest.Builder().addCredentialOption(option).build()).credential
-        require(credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-            "Google did not return a sign-in credential"
-        }
+        brinkRequire(credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL,
+            R.string.brink_ui2_sync_no_credential)
         val google = GoogleIdTokenCredential.createFrom(credential.data)
 
         val device = withContext(Dispatchers.IO) { BrinkGoogleSyncSessionStore.deviceId(activity) }

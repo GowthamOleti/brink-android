@@ -156,7 +156,7 @@
     <string name="brink_empty_inbox_yesterday">Nizan khan release a awm lo</string>
     <string name="brink_empty_internet_settings">Internet settings a awm bawk</string>
     <string name="brink_empty_liked">Episode duhthusam a awm lo</string>
-    <string name="brink_empty_liked_support">Hetah hian episode pakhat ang maiin i hmu thei ang.</string>
+    <string name="brink_empty_liked_support">Episode pakhat like la, hetah i hmu ang.</string>
     <string name="brink_empty_offline">Internet connection a awm lo</string>
     <string name="brink_empty_offline_chapters">He episode atana chapter marker load tur hian internet connect rawh.</string>
     <string name="brink_empty_offline_inbox">I followed podcasts te episode thar awm leh awm loh en turin connect rawh.</string>
@@ -172,8 +172,8 @@
     <string name="brink_empty_playlist">He playlist hi a khar vek tawh</string>
     <string name="brink_empty_playlist_support">He playlist-ah hian episode pakhat menu hmang la.</string>
     <string name="brink_empty_playlists">Playlist a la awm lo</string>
-    <string name="brink_empty_queue">Up Next chu a khar tawh</string>
-    <string name="brink_empty_queue_search">Up Next-ah hian episode matching a awm lo</string>
+    <string name="brink_empty_queue">Up Next ah engmah a awm lo</string>
+    <string name="brink_empty_queue_search">Up Next-ah hian episode inmil a awm lo</string>
     <string name="brink_empty_recent_listening">Tun hnaia ngaihthlak a awm lo</string>
     <string name="brink_empty_recent_listening_support">Ni 30 kalta chhunga activity en duh tan episode pakhat chu hetah hian ngaithla rawh.</string>
     <string name="brink_empty_search_support">Search dang zawng la, search field kha clear rawh.</string>
@@ -188,7 +188,7 @@
     <string name="brink_episode_play_from">%1$s atang khan play rawh.</string>
     <string name="brink_episode_season_number">Season %1$d a ni.</string>
     <string name="brink_history_empty_detail">Hetah hian episode i ngaihthlak tan hnuah a rawn lang thin.</string>
-    <string name="brink_history_episodes">Historic-a episode hrang hrang</string>
+    <string name="brink_history_episodes">Ngaihthlak tawhte zinga episode</string>
     <string name="brink_history_more">Load more · %1$d atanga %2$d</string>
     <string name="brink_history_no_episodes">Ngaithla tawhna history a la awm lo</string>
     <string name="brink_history_search_empty">Episode title emaw podcast hming emaw chu han en teh.</string>
@@ -196,7 +196,7 @@
     <string name="brink_history_undated">Ngaithla hun hriat loh</string>
     <string name="brink_history_yesterday">Nimin</string>
     <string name="brink_home_filter_priority">Ngaih pawimawh</string>
-    <string name="brink_home_filter_releases">Filter tihchhuah a ni</string>
+    <string name="brink_home_filter_releases">Tihchhuah thar filter rawh</string>
     <string name="brink_home_filter_this_week">Tun kar chhung hian</string>
     <string name="brink_home_filter_yesterday">Nimin</string>
     <string name="brink_inbox_expected_empty">Vawiin leh naktuk hian tihchhuah beisei a ni lo.</string>
@@ -224,13 +224,14 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Subscription zawh tawhte chu vawng reng a ni. File chu import leh la, retry rawh; existing follows te chu skip a ni.</string>
     <string name="brink_label_customize_inbox">Inbox chu a duh angin siam rawh</string>
     <string name="brink_label_delete">%1$s tihbo rawh?</string>
+    <string name="brink_bookmark_delete_title">He bookmark hi ti reh i duh em?</string>
     <string name="brink_label_downloaded">%1$d tih download a ni</string>
     <string name="brink_label_episode_artwork">Episode-a thil siam chhuah: %1$s.</string>
     <string name="brink_label_episodes">%1$d episode hrang hrangah a awm</string>
     <string name="brink_label_episodes_2">%1$s episode hrang hrangah a awm</string>
     <string name="brink_label_filters">Filter hrang hrang a awm</string>
     <string name="brink_label_group">Pawl</string>
-    <string name="brink_label_hide_played">Hide khelh a ni</string>
+    <string name="brink_label_hide_played">Play tawhte thup rawh</string>
     <string name="brink_label_hide_show_from_inbox">Inbox atang hian show hide rawh</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s hi download a ni lo. Streaming ah hian mobile data hman a ni.</string>
     <string name="brink_label_length_genre_filters">A sei zawng &amp; genre filter te</string>
@@ -247,7 +248,7 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Thusawitu Sonos an hmu lo. He phone hi a inang reng tih enfiah rawh Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d zinga %1$d checked · %3$d followed · %4$d a awm lo</string>
     <string name="brink_label_page">Phek %1$d tih a ni.</string>
-    <string name="brink_label_played_inactive">A khelh tawh: %1$s · Inactive loh: %2$s</string>
+    <string name="brink_label_played_inactive">Play tawh: %1$s · Inactive: %2$s</string>
     <string name="brink_label_podcast_import">Podcast atanga lakluh a ni</string>
     <string name="brink_label_preview_of_the_first_episodes">Episode hmasa ber %1$d te chu a hmasa ber atan</string>
     <string name="brink_label_releases_from">Releases atanga lo chhuak</string>
@@ -264,12 +265,12 @@
     <string name="brink_label_selected">%1$d thlan a ni</string>
     <string name="brink_label_share_podcasts">Podcast %1$d te chu share ve rawh</string>
     <string name="brink_label_show">Lantir</string>
-    <string name="brink_label_shuffle_up_next">Shuffle Up A dawt leh</string>
+    <string name="brink_label_shuffle_up_next">Up Next shuffle rawh</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos chuan a chhuahtu audio chu direct-in a stream a ni. Silence trimming leh volume boost hi he phone-ah chauh hman theih a ni.</string>
     <string name="brink_label_sort">Thliar</string>
     <string name="brink_label_speaker_controls">Speaker control a ni</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Hemi chungchanga thusawitute Wi-Fi.</string>
-    <string name="brink_label_stop_and_continue_on_phone">Phone hmangin ding la, chhunzawm rawh</string>
+    <string name="brink_label_speakers_on_this_wi_fi">He Wi-Fi-a speaker-te</string>
+    <string name="brink_label_stop_and_continue_on_phone">Ding la, phone-ah chhunzawm rawh</string>
     <string name="brink_label_stop_import">Import kha titawp rawh</string>
     <string name="brink_label_unhide">Unhide rawh</string>
     <string name="brink_label_use_mobile_data">Mobile data hmang rawh</string>
@@ -291,10 +292,10 @@
     <string name="brink_library_empty_folder">He folder ah hian show a awm lo</string>
     <string name="brink_library_find_follows">I Library siam tan nan podcast zawng rawh.</string>
     <string name="brink_library_folder_actions">Folder-a thil tih dan tur</string>
-    <string name="brink_library_folder_selected_count">· %1$d thlan a ni tih a lantir</string>
+    <string name="brink_library_folder_selected_count">Show · %1$d thlan a ni</string>
     <string name="brink_library_hide_played">Played Shows te chu thup rawh</string>
     <string name="brink_library_large_grid">Grid lian</string>
-    <string name="brink_library_liked">Liked a ni</string>
+    <string name="brink_library_liked">Liked</string>
     <string name="brink_library_move_down">%1$s hnuai lam pan rawh</string>
     <string name="brink_library_move_to_top">%1$s chu a chung lamah sawn rawh</string>
     <string name="brink_library_move_up">%1$s chunglam pan rawh</string>
@@ -325,11 +326,11 @@
     <string name="brink_link_verify_apple">Apple sign-in kha check la</string>
     <string name="brink_local_network_allow">Local network hman phalsak rawh</string>
     <string name="brink_local_network_description">Sonos speaker leh podcast i Wi-Fi-a host-te nen connect rawh.</string>
-    <string name="brink_nav_inbox">Inbox ah a awm</string>
+    <string name="brink_nav_inbox">Inbox</string>
     <string name="brink_notification_refresh_channel">Podcast tih thar lehna</string>
     <string name="brink_notification_refresh_progress">%1$d of %2$d chuan a tarlang</string>
-    <string name="brink_notification_refreshing">Podcast thar tak tak te</string>
-    <string name="brink_notification_reminder_body">I podcast leh Up Next te chu i awm hunah a inpeih tawh.</string>
+    <string name="brink_notification_refreshing">Podcast te tihthar mek</string>
+    <string name="brink_notification_reminder_body">I inpeih hunah i podcast leh Up Next te chu a inpeih reng.</string>
     <string name="brink_notification_reminder_channel">Ngaithla in hriat nawn tirna</string>
     <string name="brink_notification_reminder_title">Ngaithla tha tak neih hun</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -347,7 +348,7 @@
     <string name="brink_onboarding_google">Google hmangin chhunzawm leh rawh</string>
     <string name="brink_onboarding_guest">Khualzin angin chhunzawm zel rawh</string>
     <string name="brink_onboarding_import_action">Lakluh</string>
-    <string name="brink_onboarding_import_detail">Pocket Casts atanga i follow tawh podcast te kha rawn keng rawh.</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts leh podcast app dangah i follow tawh podcast te kha rawn keng rawh.</string>
     <string name="brink_onboarding_import_progress">%1$d of %2$d chu enfiah a ni</string>
     <string name="brink_onboarding_import_skip">Tunah chuan skip rawh</string>
     <string name="brink_onboarding_import_summary">%1$d chuan a zui · %2$d chuan a zui tawh · %3$d a awm lo</string>
@@ -381,13 +382,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Show match a awm lo. Show hming kimchang hmuh theihin screenshot hi han en teh.</string>
     <string name="brink_onboarding_screenshot_read_as">%1$s tih ang hian chhiar rawh.</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink chuan chu screenshot te chu a chhiar thei lo. Image hrang hrang thlang la, han try leh teh.</string>
-    <string name="brink_onboarding_screenshot_review">Inthlauhna thlirletna</string>
+    <string name="brink_onboarding_screenshot_review">Inmil te enfiah rawh</string>
     <string name="brink_onboarding_screenshot_review_detail">Show i zawm duh te chu thlang rawh.</string>
     <string name="brink_onboarding_screenshot_scanning">Podcast hming zawng mek...</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts ah chuan Podcasts hawng la, dot thum awmna menu kha tap la, Layout hnuaiah List kha thlang rawh.</string>
     <string name="brink_onboarding_screenshot_tip_names">Show hmingte chu a taka hmuh theih turin dah rawh. Screenshot 10 thleng i thlang thei.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink hian he device-a thlalak te hi a chhiar a, directory zawn nan likely show names a hmang thin.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Match te enfiah la, eng show nge zawm tur tih chu thlang rawh.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Inmil te enfiah la, eng show nge zawm tur tih thlang rawh.</string>
     <string name="brink_onboarding_screenshot_title">Screenshot te upload rawh</string>
     <string name="brink_onboarding_screenshot_unavailable">Podcast zawn theih a ni lo. Reconnect leh la, han try leh teh.</string>
     <string name="brink_onboarding_search">Podcast zawng rawh</string>
@@ -398,14 +399,16 @@
     <string name="brink_onboarding_start">Ngaithla tan rawh</string>
     <string name="brink_onboarding_suggestions">Podcast zawm tur thlang rawh</string>
     <string name="brink_onboarding_suggestions_detail">Show tlemte zawm la, i tan tir thei ang. I feed chu an chhehvelah a thang lian thin.</string>
+    <string name="brink_onboarding_follow_requirement">Brink siam fel turin a tlem berah podcast %1$d zawm rawh.</string>
+    <string name="brink_onboarding_follow_progress">Podcast %2$d zinga %1$d</string>
     <string name="brink_onboarding_tap_to_continue">Khawi hmunah pawh tap la, chhunzawm rawh</string>
-    <string name="brink_onboarding_top_chart">Top in %1$s a ni.</string>
+    <string name="brink_onboarding_top_chart">%1$s-a top</string>
     <string name="brink_onboarding_topics">I duhzawng chu thlang rawh</string>
     <string name="brink_onboarding_topics_detail">I duh ang thupui ri chu tap rawh. Brink chuan i ngaihthlak angin a zir chhunzawm zel a ni.</string>
     <string name="brink_open_show">Open show a ni</string>
-    <string name="brink_playback_audio">Speed ​​&amp; sound a ni</string>
-    <string name="brink_playback_autoplay">Up Next hnuah pawh khelh chhunzawm zel rawh</string>
-    <string name="brink_playback_custom_audio">Speed ​​&amp; sound chu a duh angin a siam thei</string>
+    <string name="brink_playback_audio">Speed &amp; sound a ni</string>
+    <string name="brink_playback_autoplay">Up Next zawh hnuah pawh play chhunzawm zel rawh</string>
+    <string name="brink_playback_custom_audio">Speed &amp; sound chu a duh angin a siam thei</string>
     <string name="brink_playback_custom_skip">Skip buttons te chu a duh angin i siam thei</string>
     <string name="brink_playback_defaults_summary">App defaults zawm podcast te hman thin.</string>
     <string name="brink_playback_episode_boundaries">Episode tin chhungah</string>
@@ -425,13 +428,13 @@
     <string name="brink_player_episode_notes">Episode notes te pawh a awm</string>
     <string name="brink_player_episode_video">Episode video a ni ang</string>
     <string name="brink_player_move_earlier">%1$s hmain sawn rawh</string>
-    <string name="brink_player_move_later">%1$s hnuah sawn rawh</string>
-    <string name="brink_player_move_to_top_of_more">%1$s chu More chung lamah kal rawh</string>
+    <string name="brink_player_move_later">%1$s chu hnulamah sawn rawh</string>
+    <string name="brink_player_move_to_top_of_more">%1$s chu \"Belh\" chung berah sawn rawh</string>
     <string name="brink_player_position">Playback awmna tur hmun</string>
-    <string name="brink_player_prioritize_more_actions">Prioritize Thiltih tam zawk</string>
+    <string name="brink_player_prioritize_more_actions">\"Belh\" thiltihte dah hmasa rawh</string>
     <string name="brink_player_prioritize_more_actions_hint">More ah hian eng shortcut nge lang hmasa ber tih thlang rawh.</string>
     <string name="brink_player_speed_description">Playback speed, vawi %1$s a ni</string>
-    <string name="brink_player_strip">Player Strip a ni</string>
+    <string name="brink_player_strip">Player Strip</string>
     <string name="brink_player_strip_description">Navigation bar hnuaiah hian compact portrait layout-ah docked a ni.</string>
     <string name="brink_podcast_settings_alerts">Episode thar alert a awm</string>
     <string name="brink_podcast_settings_archive_rules">Eng episode nge archive tur</string>
@@ -449,7 +452,7 @@
     <string name="brink_podcast_settings_queue_summary">Up Next ah hian episode thar dah belh rawh</string>
     <string name="brink_podcast_settings_sort_group">Sorting &amp; group hrang hranga siam</string>
     <string name="brink_podcast_settings_title">Podcast settings a awm bawk</string>
-    <string name="brink_preview_show">Preview entir a ni</string>
+    <string name="brink_preview_show">Show en lawk rawh</string>
     <string name="brink_profile_choose_photo">Thlalak thlang rawh</string>
     <string name="brink_profile_edit_photo">Profile thlalak edit rawh</string>
     <string name="brink_profile_listened_for">I’n ngaithla tawh a ni</string>
@@ -457,6 +460,7 @@
     <string name="brink_profile_photo_picker_failed">Photo picker chuan a hawng thei lo. Ti leh teh.</string>
     <string name="brink_profile_remove_photo">Thlalak chu paih chhuak rawh</string>
     <string name="brink_profile_system_notifications">System hriattirna a awm</string>
+    <string name="brink_profile_backup_account_detail">Backup te enkawl la, version save tawhte en rawh.</string>
     <string name="brink_profile_theme">Light &amp; dark mode a ni</string>
     <string name="brink_profile_view_stats">Ngaithla stats en rawh</string>
     <string name="brink_publisher_ad_skip">Publisher-in a chhinchhiahna ad chu skip rawh</string>
@@ -465,23 +469,23 @@
     <string name="brink_queue_history_add_missing">Episode awm lo te pawh dah tel bawk ang che</string>
     <string name="brink_queue_history_replace">Replace Up Next a ni</string>
     <string name="brink_queue_history_replace_description">Saved episode te hian waiting episode te chu a thlak dawn a ni. I playing episode chu a awmna hmunah a awm reng.</string>
-    <string name="brink_queue_history_replace_title">Up Next queue kha thlak leh rawh?</string>
+    <string name="brink_queue_history_replace_title">I Up Next queue thlak dawn em?</string>
     <string name="brink_queue_open_inbox">Inbox hawng rawh</string>
     <string name="brink_queue_play_time">Play · %1$s tih a ni.</string>
-    <string name="brink_queue_row_time_left">%1$s a awm ta</string>
+    <string name="brink_queue_row_time_left">%1$s a la bang</string>
     <string name="brink_queue_search">Search Up Next ah hian a awm</string>
     <string name="brink_queue_search_count">Episode %2$d zinga %1$d chu a inmil a ni</string>
-    <string name="brink_queue_search_failed">Up Next chu a zawng thei lo</string>
+    <string name="brink_queue_search_failed">Up Next zawn theih a ni lo</string>
     <string name="brink_queue_search_hint">Show, episode, emaw note emaw a ni</string>
-    <string name="brink_queue_searching">Searching Up Next ah chuan...</string>
+    <string name="brink_queue_searching">Up Next-ah zawng mek…</string>
     <string name="brink_queue_time_known">%1$s · %2$s tih hriat a ni</string>
-    <string name="brink_queue_time_left">%1$s · %2$s a awm ta</string>
+    <string name="brink_queue_time_left">%1$s · %2$s a la bang</string>
     <string name="brink_search_bookmarks">Bookmark zawng rawh</string>
     <string name="brink_search_collection">Episode zawng rawh</string>
     <string name="brink_search_downloads">Download tih zawng zawng</string>
     <string name="brink_search_languages">Ṭawng zawng rawh</string>
     <string name="brink_search_settings">Settings zawng rawh</string>
-    <string name="brink_select_shown">Select tih a ni</string>
+    <string name="brink_select_shown">A lang te thlang rawh</string>
     <string name="brink_settings_home_sections">Home Section hrang hrangah</string>
     <string name="brink_settings_update_preferences">Update duhthlan tur</string>
     <string name="brink_show_listened">%2$s zinga %1$s chuan an ngaithla a</string>
@@ -494,13 +498,18 @@
     <string name="brink_stats_this_year">Kumin hian</string>
     <string name="brink_strip_loading">Playback load mek a ni</string>
     <string name="brink_strip_more_actions">Playback action tam zawk a awm</string>
-    <string name="brink_strip_open_player">Open player tan %1$s a ni.</string>
+    <string name="brink_strip_open_player">%1$s tan player hawng rawh</string>
     <string name="brink_strip_skip_back">Hnunglam %1$d seconds a ni</string>
     <string name="brink_strip_skip_forward">Hmalam pan tur %1$d seconds</string>
     <string name="brink_strip_timer_off">Timer off a ni</string>
     <string name="brink_strip_timer_on">Timer on a ni</string>
     <string name="brink_sync_checking">I library atana Google Drive i check lai hian...</string>
-    <string name="brink_sync_continue_offline">Sync a pending lai hian chhunzawm rawh</string>
+    <string name="brink_sync_continue_offline">Brink in a check lai hian chhunzawm rawh</string>
+    <string name="brink_sync_recovery_waiting">I library restore tura a inpeih hun nghak mek</string>
+    <string name="brink_sync_recovery_review">He Google account ah hian backup hmuh a ni</string>
+    <string name="brink_sync_recovery_permission">I Brink backup zawn turin Google Drive hman phalna pe rawh</string>
+    <string name="brink_sync_recovery_failed">Brink in backup a zawng thei lo. I library chu he phone ah hian a himin a awm.</string>
+    <string name="brink_sync_recovery_retry">Backup zawng rawh</string>
     <string name="brink_sync_failed">Google sync chu a zo thei lo. I local library chu he phone ah hian save a ni.</string>
     <string name="brink_sync_no_backup">He Google account ah hian library saved a la awm lo</string>
     <string name="brink_sync_now">Tunah hian sync rawh</string>
@@ -517,7 +526,7 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink chuan podcast a check laiin notification ngawi reng. Notification phalsak a ngai.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Show pakhat chu folder khatah a awm thei.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Lam</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Player hun la awm chhunga playback speed account</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Player hun la bang-ah playback speed chhiar tel rawh</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Thiltih</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Bookmark chu a timestamp dik takah kir leh emaw, note save emaw turin add rawh.</string>
     <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">An menu atang hian Up Next ah episode hrang hrang add rawh.</string>
@@ -540,7 +549,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Background download dan tur phalsak rawh</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Brink hmang tawh em? I library kha siam that leh rawh</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Default i thlak dawnin custom episode list settings pawh reset bawk ang che</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Up Next hi rawng dum hmangin a lantir fo thin</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Up Next hi rawng dum hmangin lantir reng rawh</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Selection empty chuan show zawm zawng zawng a huam vek.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">He phone-ah hian optional reminder pakhat; delivery chu Android battery controls vangin a tlai thei.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Folder eng pawh</string>
@@ -556,8 +565,8 @@
     <string name="brink_ui_apply_31e392" formatted="false">Dil</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Hrilhfiahnate chu apply rawh</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Podcast awm tawhah apply rawh</string>
-    <string name="brink_ui_archive_534112" formatted="false">Dahthatna…</string>
-    <string name="brink_ui_archive_66f480" formatted="false">Dahthatna</string>
+    <string name="brink_ui_archive_534112" formatted="false">Archive rawh…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Archive rawh</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Episode khelh tawh zawng zawng chu archive vek rawh...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archive leh vawn reng a ni</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">Archive episode a awm em?</string>
@@ -586,8 +595,8 @@
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Playlist chu automatic-a download theih a ni</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Automatic queue settings a load thei lo.</string>
     <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatic rules hian episode awm mek, Up Next leh bookmark te chu a vawng reng a ni. Liked episode te hi a chunga enabled a nih loh chuan kan vawng reng thin. Unarchive hian download leh lovin visibility a siam tha leh thin.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatic Up A hnuaia mi ang hian</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatic Up Podcast lo awm tur</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatic Up Next</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatic Up Next podcast-te</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Automatic work hian battery leh storage tling tak a nghak thin. Android chuan a tikhawtlai thei. Cache streaming hi hun eng emaw chen atan a ni a; offline copy saved atan Download hmang rawh.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Podcast pakhat chu a episode pakhat i play chuan automatic in i follow thin</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay a ni</string>
@@ -606,7 +615,7 @@
     <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">I library a load emaw a restore emaw lai hian mut hmaa control a awm lo.</string>
     <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Bookmark tih nemnghehna sound</string>
     <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Bookmark tih hi a ni</string>
-    <string name="brink_ui_bookmarks_96316f" formatted="false">Bookmarks te pawh a awm</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Bookmarks</string>
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink chuan episode saved apiang chu hmun tharah a download leh a, copy hlui chu a paih chhuak leh thin. Episode te chu an copy thar a zawh thlengin an stream thin.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink tan Android a ni.</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink hian account, ads, analytics leh tracking a nei lo. I library, listening history leh stats te chu he phone ah hian a awm reng a;</string>
@@ -621,21 +630,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Timer thlak rawh</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">He podcast-ah hian inthlak danglamna a awm</string>
     <string name="brink_ui_chapters_983137" formatted="false">Bung hrang hrang</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Alert, automatic Up Next leh downloads te chu episode thar a awm leh awm loh en rawh. Show hawn hian a refresh fo thin.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Alert, automatic Up Next leh downloads atan episode thar a awm leh awm loh en rawh. Show hawn hian a refresh reng thin.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android backup pakhat thlang rawh</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Library atang hian collection pakhat thlang rawh.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Duration emaw ending thar emaw thlang rawh</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Preset thlang la, custom countdown set rawh.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Folder thlang rawh</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Bedtime a tan leh dan tur thlang rawh.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Player chu hnunglam leh hmalam panna tur hmun thlang rawh.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Player-in hnunglam leh hmalam a zuan dan tur hla zawng thlang rawh.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">He podcast atan hian interval thlang rawh</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML file chu thlang rawh</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Podcasts thlang rawh</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Shortcut leh a order te thlang rawh. Midang erawh chu More hnuaiah an awm thung.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Shortcut leh a order te thlang rawh. Midang erawh chu \"Belh\" hnuaiah an awm thung.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Shows thlang rawh</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">An show setting atang hian show te chu thlang rawh. He limit hi a inthlak chuan download awmsa te chu dah vek a ni.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Main row button kha thlang la, queue swipe hmasa ber kha thlang rawh. Explicit Play leh queue action te chu More ah a awm reng.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Main row button kha thlang la, queue swipe hmasa ber kha thlang rawh. Explicit Play leh queue action te chu \"Belh\" ah a awm reng.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Episode thar sound leh vibration chu Android settings ah thlang rawh</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Discovery chu personalize turin topics thlang rawh</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Podcast 100 thleng thlang rawh. Recipient-te chuan he OPML file hi an import thei a; feed link a awm a, listening history a awm lo.</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">He podcast atanga nakin lawka release turte awmna tur hmun thlang rawh.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Eng smart playlist-ah nge he show aṭanga episode awmte chu thlang rawh.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Played automatic downloads te chu tifai rawh</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Fiah</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Tifai rawh</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Tifai vek rawh</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Artwork cache chu tifai rawh</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Bookmark search tihfai rawh</string>
@@ -654,13 +663,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">Clear search rawh</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Streaming cache chu tifai rawh</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Transcript zawn chiang rawh</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Clear Up A dawt leh</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Clear Up A dawt leh?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Up Next tifai rawh</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Up Next tifai ang em?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">Bookmarks te kha khar rawh</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">Player hnai tak a ni</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Close search rawh</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Selection kha khar rawh</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Bookmarks te chu khar rawh</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Show bookmark te khar rawh</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Rawng</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Player widget compact tak a ni</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Google Drive chu inzawm rawh.</string>
@@ -677,7 +686,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Tuna episode awm mek</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Tuna timer hman mek</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Custom media thiltih dan</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Custom order a ni</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Custom order</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Custom playback a ni</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Custom skip interval hrang hrang a awm</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Nitin ngaithla tura hriattirna</string>
@@ -705,14 +714,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Tunah hian download rawh · mobile data phalsak</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Playlists te chu automatic in download rawh</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Podcast leh episode artwork download leh rawh</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Up Next chu download nghal rawh</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Download Up Next a ni</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Up Next chu a mahniin download rawh</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Up Next download rawh</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">I follow hunah download rawh</string>
-    <string name="brink_ui_downloads_d5fdc1" formatted="false">Downloads te pawh a awm</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Downloads</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Mobile data-a download theih a ni</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Downloads shortcut a ni</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Rei zawng</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Duration order hian hun ngaihthlak tawh a account.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Duration order hian hun ngaihthlak tawh a chhiar tel.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Hming chu edit rawh</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Playback tihtawp a ni</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Episode thiltih te</string>
@@ -750,14 +759,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS feed pakhat zawm rawh</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Podcast zawng zawng chu exported subscription file-ah follow vek rawh</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Playback chu zawm rawh</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Follow hian i khelh dan a entir</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">I play show te zui rawh</string>
     <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Followed show, like, Up Next, playlist, bookmark, ngaihthlak hmasawnna, profile, leh duhzawng te. Audio download leh imported audio file te chu i phone ah a awm reng thin. Backups hi i Google Drive-a private app data a ni a; iCloud nen an sync lo va, device hrang hrang inkara inthlak danglamna pawh an merge lo.</string>
     <string name="brink_ui_following_344b42" formatted="false">Zui</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">He show hian episode a tihchhuah hunah alert dawng rawh</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Show turin kal rawh</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Show-ah kal rawh</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive backup leh portable recovery file te a awm bawk</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Group episode hrang hrangah</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Group unfiled hian category pakhat a share tih a tarlang. Folder i siam hma chuan engmah a danglam lo.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Episode te group rawh</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Category inang nei unfiled show-te chu group rawh. Folder i siam hma chuan engmah a danglam lo.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Guide leh contact details te a awm bawk</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptic feedback a awm bawk</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Harsatna i nei em?</string>
@@ -768,8 +777,8 @@
     <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Episode thlan bikte chu thup la, an offline copy te chu paih chhuakin Up Next atangin paih chhuak rawh. Tuna episode awm mek hi vawng reng a ni. Like, bookmark leh listening history te chu save a ni. Unarchive a download leh tawh lo.</string>
     <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">He episode hi hide la, a download leh pending Up Next entry chu paih chhuak rawh. Listening status, like leh bookmark te chu save reng a ni. Tuna episode awm mek hi vawng reng a ni.</string>
     <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">He episode hi hide la, a offline copy kha paih la, Up Next atang hian remove rawh. Tuna episode awm mek hi vawng reng a ni. Like, bookmark leh listening history te chu save a ni.</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Hmanlai hun zirna</string>
-    <string name="brink_ui_home_3a7869" formatted="false">In</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Ngaihthlak tawhte</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Home</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Home screen ah a awm</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brink hian i thu hriatte a enkawl dan</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://… a ni.</string>
@@ -788,7 +797,7 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Default sort order leh grouping chu inherit rawh</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligent taka playback tan leh theih a ni</string>
     <string name="brink_ui_interests_756aae" formatted="false">Thil ngaihven zawng zawng</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro leh resume te a ni</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro leh chhunzawmna</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Tuna episode awm mek copy leh Up Next chu playlist atan dah la. Up Next ngei pawh hi a danglam lo.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">File copy pakhat dah la</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Episode thar ber berte chu vawng reng rawh</string>
@@ -805,14 +814,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Library</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brink-a tel open-source software atana license leh hriattirna. Source file telh te chu a hnuaia mi ang hian a awm.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">License leh source hriatpuina te</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Like thlan a ni</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Thlan te like rawh</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Liked episodes chauh a ni</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Show khatah limit awm rawh</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Hming list rawh</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Episode tlemte ngaithla la, i top show te chu hetah hian a rawn lang ang.</string>
     <string name="brink_ui_listened_320591" formatted="false">Ngaithla a</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Ngaithla hriattirna hun</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Listening time ah hian he phone listening history hi a tel a ni. Time saved hi stats tan tirh atanga chhiar a ni. Stats hi backup-ah a tel lo.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Listening time ah hian he phone listening history hi a tel a ni. Time saved hi stats tan tirh atanga chhiar a ni. Stats hi backup-ah a tel a; backup pakhat i restore chuan he phone stats hi a thlak ang.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Listening totals, time saved leh kum tin i recap te chu zero atang hian a intan leh thin. Ngaithlana history hi vawng reng a ni.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Podcast dang load leh rawh</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Bung hrang hrang load mek...</string>
@@ -823,12 +832,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Downloads te enkawl rawh</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manual hmanga tihfai</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Manual download-ah chuan a chunga mobile-data setting hi hman a ni</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manual download-ah chuan Storage &amp; data use-ah mobile-data setting hman a ni</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manual download-ah chuan Dahthatna leh Data-ah mobile-data setting hman a ni</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Mark angin a khel</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark a khel a</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark chuan a khel lo</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Ngaihthlak tawh angin chhinchhiah rawh</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Ngaihthlak loh angin chhinchhiah rawh</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max minutes a ni</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Media hmalakna tur thupek</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Media action order</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minute tlemte chhungin</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Thiltih tam zawk</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Belh</string>
@@ -838,10 +847,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Hma deuhin insawn rawh</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Download awmsa te chu sawn rawh</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Nakinah insawn rawh</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Move hian a chung emaw a hnuai emaw a lantir thin. Show thar pawhin a tawpna a zawm ve bawk.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Show te chung lam emaw hnuai lam emaw sawn rawh. Show thar te chu a tawpah an tel thin.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Hetah hian show pakhat sawn chuan a folder hmasa atang khan a paih chhuak thin.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Hming</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Hrilhfiahna · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Episode thar action te</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Episode thar a awm</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Folder thar a ni</string>
@@ -865,7 +874,7 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Hetah hian engmah a la awm lo</string>
     <string name="brink_ui_notifications_788011" formatted="false">Hriattirna</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notification leh media control te a ni</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Tunah chuan a khel ta</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Tuna play mek</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">ngaihthlak a ni</string>
     <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off hian episode i duh zawng download a vawng reng thin</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offline-a ngaihthlak a ni</string>
@@ -876,25 +885,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Charge lai chauh</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">He device-a save episode te hawng rawh</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Library hawng rawh</string>
-    <string name="brink_ui_open_player" formatted="false">Open player a ni</string>
+    <string name="brink_ui_open_player" formatted="false">Player hawng rawh</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Playback a tan hunah player hawng rawh</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Open source licenses te pawh a awm bawk</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Open Up Next ah a awm</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Episode hawnna atan...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Hetih lai hian Brink ah hawn a ni.</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Up Next hawng rawh</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Episode hawn mek…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink-ah hemi hun bik atang hian a inhawng ang</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Duh zawk thlang. Brink hian server a nei lo: i account hi he phone-ah hian a awm reng a, backup te chu i Drive-a private folder-ah chauh a kal thin.</string>
     <string name="brink_ui_order_6be090" formatted="false">Thupek</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML file service tu web address chu paste rawh</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Chawl</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">Personalize leh rawh</string>
-    <string name="brink_ui_play_436e61" formatted="false">Inkhel</string>
+    <string name="brink_ui_play_436e61" formatted="false">Play</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Headphone bookmark save a nih chuan tone tawi tak play rawh</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Episode play rawh</string>
     <string name="brink_ui_play_last_2b8d5b" formatted="false">Play hnuhnung ber</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Play latest</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Play leh rawh</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Notifications te chu play over rawh</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Play Up Next tih kha tap la</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">A thar ber play rawh</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">A dawtah play rawh</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Notification lai pawhin play reng rawh</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">I tap hian Up Next play rawh</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Video chu audio angin play rawh</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Playback a ni</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Playback a danglam ta. Heng thiltih te hi hawn leh tum ang che.</string>
@@ -905,7 +914,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Playback chakna a ni</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">He timer hi a zawh chuan playback chu a tawp nghal vek.</string>
     <string name="brink_ui_played_900b1e" formatted="false">A khel ta</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Player a ni</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Player</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Player shortcut te a awm bawk</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Playlist hming a ni</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Playlist hrang hrang a awm</string>
@@ -915,7 +924,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Headphone, car leh Bluetooth device-a button hmasa leh lo awm tur</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Command hmasa leh lo awm tawhte chu podcast tinah hman a ni a, Bluetooth device-ah pawh hman a ni.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">A hmaa button</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioritize zawng dikna zawng rawh</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Zuan dikna dah pawimawh ber rawh</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Priority show a ni</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Mimal zalenna</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Thuruk humhalh dan tur</string>
@@ -937,7 +946,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Artwork zawng zawng refresh vek rawh</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Tunah hian refresh rawh</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Background ah podcast te chu refresh rawh</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Refresh show a ni</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Show refresh rawh</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Refresh tih a ni</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">He account hi saved Brink library te enfiah turin refresh rawh.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Hriat nawn tirna hun</string>
@@ -966,8 +975,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">I library kha siam that leh rawh</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">I library siamthat lehna...</string>
     <string name="brink_ui_resume_listening" formatted="false">Ngaithla leh rawh</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ngaithla leh tur shortcut</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Rewind chu chhunzawm leh rawh</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ngaihthlak chhunzawmna shortcut</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Chhunzawm hunah rewind</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Hriatrengna</string>
     <string name="brink_ui_retry_942087" formatted="false">Ti leh rawh</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Episode details hi han en leh teh</string>
@@ -977,7 +986,7 @@
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Minute 5 chawlh hnuah second 10, darkar khat hnuah second 15 leh ni khat hnuah second 30 rewind leh rawh</string>
     <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Second 30 aia rei chawlh hnuah second 5 chhung rewind leh rawh</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS chaw pek a ni</string>
-    <string name="brink_ui_save_1509f5" formatted="false">Humhim</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Save rawh</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Copy pakhat chu save rawh</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Playlist angin save rawh</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Download thar te chu save rawh</string>
@@ -1000,7 +1009,7 @@
     <string name="brink_ui_select_2a7802" formatted="false">Thlang</string>
     <string name="brink_ui_select_episode_1060cc" formatted="false">Episode thlang rawh</string>
     <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Select entir (100 thleng) .</string>
-    <string name="brink_ui_settings_74a883" formatted="false">Settings te pawh a awm</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Settings</string>
     <string name="brink_ui_share_29887a" formatted="false">Intawm</string>
     <string name="brink_ui_share_audio_f3a243" formatted="false">Audio chu share ve rawh</string>
     <string name="brink_ui_share_card_61f132" formatted="false">Share card a ni</string>
@@ -1029,22 +1038,22 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google hmangin sign in a ni</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Skip leh rawh</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Skip button te chu a awm</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Controls te chu skip rawh</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Skip control-te</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Video podcast-a video decode chu skip la, data leh battery save rawh</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Hmalam pan rawh</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Intro chu skip rawh</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">Outro chu skip rawh</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Ngawi renga awm chu skip rawh</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">File thenkhat MP3 ah chuan zawn slow zawk mahse dik zawk. Episode load leh tur ah a hman theih.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">File thenkhat MP3 ah chuan zuan a muang zawk a, mahse a dik zawk. Episode load leh tur ah a hman theih ang.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Playlist fing tak tak te</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Queue inthlak hmaa snapshot save te. Restoring hian Up Next a thlak a, episode awm mek leh a playback state chu a vawng reng bawk.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">File thenkhat chu a kim tih finfiah theih a ni lo. Danglam lovin an awmtir a.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Episode hrang hrang sort rawh</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Aw leh vibration</string>
-    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Speed ​​leh audio effects a awm bawk</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Speed leh audio effects a awm bawk</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Podcast tin atan hian speed leh audio effects te chu a duh angin a siam theih a ni.</string>
-    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Speed ​​leh effects te</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Square, thawnthu emaw landscape image emaw a ni</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Speed leh effects te</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Square, story emaw landscape image</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Tuna a awmna atang hian tan rawh</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Ngaithla tan rawh</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts leh a dangte tan step hrang hrang</string>
@@ -1073,7 +1082,7 @@
     <string name="brink_ui_today_2b065c" formatted="false">Vawiin</string>
     <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Kumin hian top show-ah a langsar hle</string>
     <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">He device-a hun saved, nitin ngaihthlak leh top show te track rawh. Saved progress leh stats awmsa te chu a vawng reng thin.</string>
-    <string name="brink_ui_transcript_721164" formatted="false">Transcript tihchhuah a ni</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transcript</string>
     <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Transcript a load thei lo</string>
     <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Transcript atanga lak chhuah a ni</string>
     <string name="brink_ui_trim_silence_f521df" formatted="false">Trim silence chu</string>
@@ -1081,14 +1090,14 @@
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Episode details hawn nan off rawh. Mode pahnih ah pawh reorder turin row pakhat chu vawn tlat ang che.</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Podcast-a artwork entir nan off rawh</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Episode zawng zawng unarchive vek rawh</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">Unarchive tih loh tur</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Filed loh a ni</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Selected ang lo takin</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Archive atangin la chhuak rawh</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Filed loh</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Thlan te like paih rawh</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">A khelh loh</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Up next ah a rawn lang leh ta</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up A hnuaia order</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up A dawt leh swipe</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Next order</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up Next swipe</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Audio, video, card emaw link emaw angin minute nga thleng a awm thei</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Link hmang rawh</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Maximum chu a tlem ber ang zat tal hmang rawh.</string>
@@ -1125,7 +1134,7 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">I hming</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">I ngaihthlak tha leh tur chu hetah hian a intan ang</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">I queue hmasa kha hetah hian episodes i remove, clear, sorting emaw replace hnuah a rawn lang thin.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">I queue a chiang tawh</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">I queue ah engmah a awm lo</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">I saved episode te chu hetah hian a rawn lang ang.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">He phone a i search history kha a bo vek ang.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">I top show te chu</string>

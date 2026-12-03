@@ -75,9 +75,9 @@
     <string name="brink_ui_older_03281c" formatted="false">较旧</string>
     <string name="brink_ui_play_436e61" formatted="false">播放</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">播放剧集</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">播放最后一个</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">播放下一个</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">收到通知时播放</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">最后播放</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">插播</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">通知时继续播放</string>
     <string name="brink_ui_playback_2db1db" formatted="false">播放</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">播放速度</string>
     <string name="brink_ui_played_900b1e" formatted="false">已播放</string>
@@ -117,7 +117,7 @@
     <string name="brink_ui_following_344b42" formatted="false">已关注</string>
     <string name="brink_ui_history_0e7696" formatted="false">历史记录</string>
     <string name="brink_ui_home_3a7869" formatted="false">主页</string>
-    <string name="brink_ui_library_dc20b3" formatted="false">媒体库</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">资料库</string>
     <string name="brink_ui_pause_858e4b" formatted="false">暂停</string>
     <string name="brink_ui_profile_d696a3" formatted="false">个人资料</string>
     <string name="brink_ui_search_49c266" formatted="false">搜索</string>

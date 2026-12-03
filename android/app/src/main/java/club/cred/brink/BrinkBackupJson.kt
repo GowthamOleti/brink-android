@@ -28,7 +28,7 @@ internal object BrinkBackupJson {
     val MAX_METADATA_CHARS: Int = MAX_ENTITY_CHARS * 2
     private val MAX_NODES: Int = (heap / 1024).coerceIn(100_000L, 1_000_000L).toInt()
     class Budget(var remaining: Int = MAX_ENTITY_CHARS, var nodes: Int = MAX_NODES) {
-        fun take(count: Int) { remaining -= count; nodes--; require(remaining >= 0 && nodes >= 0) { "A backup record is too large to restore safely. Your current library has not changed." } }
+        fun take(count: Int) { remaining -= count; nodes--; brinkRequire(remaining >= 0 && nodes >= 0, R.string.brink_ui2_backup_record_too_large_kept) }
     }
 
     /**
@@ -36,7 +36,7 @@ internal object BrinkBackupJson {
      * can restore. Numbers count a little extra: their written form can differ slightly from [Any.toString].
      */
     fun measure(value: Any?, budget: Budget, depth: Int = 0) {
-        if (depth > 32) throw TooLarge("Backup data is nested too deeply")
+        if (depth > 32) throw TooLarge(R.string.brink_ui2_backup_data_nested)
         budget.take(1)
         when (value) {
             is JSONObject -> value.keys().forEach { key -> budget.take(key.length); measure(value.get(key), budget, depth + 1) }
@@ -47,14 +47,14 @@ internal object BrinkBackupJson {
     }
     fun reader(input: InputStream): JsonReader = JsonReader(TokenGuardReader(InputStreamReader(input, Charsets.UTF_8))).apply { isLenient = false }
     fun readValue(reader: JsonReader, budget: Budget = Budget(), depth: Int = 0): Any {
-        require(depth <= 32) { "Backup JSON is nested too deeply" }
+        brinkRequire(depth <= 32, R.string.brink_ui2_backup_json_nested)
         budget.take(1)
         return when (reader.peek()) {
             JsonToken.BEGIN_OBJECT -> JSONObject().apply {
                 reader.beginObject()
                 while (reader.hasNext()) {
                     val name = reader.nextName(); budget.take(name.length)
-                    require(!has(name)) { "Backup contains duplicate JSON fields" }
+                    brinkRequire(!has(name), R.string.brink_ui2_backup_duplicate_fields)
                     put(name, readValue(reader, budget, depth + 1))
                 }
                 reader.endObject()
@@ -66,7 +66,7 @@ internal object BrinkBackupJson {
             JsonToken.NUMBER -> reader.nextString().let { raw -> budget.take(raw.length); BigDecimal(raw) }
             JsonToken.BOOLEAN -> reader.nextBoolean()
             JsonToken.NULL -> { reader.nextNull(); JSONObject.NULL }
-            else -> error("Invalid backup JSON")
+            else -> brinkFail(R.string.brink_ui2_backup_invalid_json)
         }
     }
     fun writeValue(writer: JsonWriter, value: Any?) {
@@ -85,18 +85,18 @@ internal object BrinkBackupJson {
         JsonWriter(text).use { writeValue(it, value) }
         return text.toString()
     }
-    internal fun tooLarge(maximum: Long) =
-        "This transfer exceeds its ${maximum / (1024 * 1024)} MiB limit. Your saved library has not changed."
+    internal fun tooLarge(maximum: Long) = BrinkNotice.text(R.string.brink_ui2_backup_transfer_limit, maximum / (1024 * 1024))
 
     /** A size limit, not a fault: retrying the same library soon cannot succeed, so automatic backup backs off. */
-    open class TooLarge(message: String, cause: Throwable? = null) : IllegalArgumentException(message, cause) {
+    open class TooLarge(override val notice: BrinkNotice, cause: Throwable? = null) :
+        IllegalArgumentException(null as String?, cause), BrinkLocalizedFailure {
         constructor(maximum: Long) : this(tooLarge(maximum))
+        constructor(@androidx.annotation.StringRes text: Int, cause: Throwable? = null) : this(BrinkNotice.text(text), cause)
     }
-    class OutOfSpace : TooLarge("Not enough free storage on this phone to prepare the backup. Free up some space and try again. " +
-        "Your saved library has not changed.")
+    class OutOfSpace : TooLarge(R.string.brink_ui2_backup_out_of_space)
 
     /** A writer-side size check: the library is fine, it is only too large to back up here. */
-    inline fun requireFits(fits: Boolean, message: () -> String) { if (!fits) throw TooLarge(message()) }
+    fun requireFits(fits: Boolean, @androidx.annotation.StringRes text: Int) { if (!fits) throw TooLarge(text) }
 
     /** Fails before a write would leave less than [RESERVED_FREE_BYTES] free on [directory]'s volume. */
     fun requireSpace(directory: File, incoming: Long = 0) {
@@ -176,7 +176,7 @@ internal object BrinkBackupJson {
      */
     private class CharLimitWriter(private val maximum: Int) : Writer() {
         private val text = StringBuilder()
-        private fun take(count: Int) { require(text.length + count <= maximum) { "A backup record is too large to restore safely" } }
+        private fun take(count: Int) { brinkRequire(text.length + count <= maximum, R.string.brink_ui2_backup_record_too_large) }
         override fun write(buffer: CharArray, offset: Int, length: Int) { take(length); text.appendRange(buffer, offset, offset + length) }
         override fun write(value: String, offset: Int, length: Int) { take(length); text.append(value, offset, offset + length) }
         override fun write(value: Int) { take(1); text.append(value.toChar()) }
@@ -194,18 +194,18 @@ internal object BrinkBackupJson {
                 val char = buffer[index]
                 if (quoted) {
                     token++
-                    require(token <= 3_000_000) { "A backup text field is too large to restore safely" }
+                    brinkRequire(token <= 3_000_000, R.string.brink_ui2_backup_text_too_large)
                     if (escaped) escaped = false else if (char == '\\') escaped = true else if (char == '"') { quoted = false; token = 0 }
                 } else if (char == '"') { quoted = true; token = 0 }
                 else if (char.isWhitespace() || char in ",:{}[]") {
                     token = 0
                     if (char == '{' || char == '[') {
-                        require(++depth <= 64) { "Backup JSON is nested too deeply" }
+                        brinkRequire(++depth <= 64, R.string.brink_ui2_backup_json_nested)
                     } else if (char == '}' || char == ']') {
                         depth--
                     }
                 }
-                else { token++; require(token <= 128) { "Invalid backup number or literal" } }
+                else { token++; brinkRequire(token <= 128, R.string.brink_ui2_backup_invalid_literal) }
             }
             return count
         }

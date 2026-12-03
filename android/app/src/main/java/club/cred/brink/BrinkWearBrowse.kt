@@ -7,7 +7,7 @@ import club.cred.brink.wear.protocol.*
 internal object BrinkWearBrowseReader {
     private val branches = setOf("upnext", "podcasts", "playlists", "library", "folder", "show", "manual", "smart", "downloads", "liked", "history", "continue", "files", "search")
     fun page(context: Context, request: BrinkWearBrowseRequest): BrinkWearBrowsePage = BrinkStorage.transaction(context) {
-        if (BrinkStorage.restoring) return@transaction BrinkWearBrowsePage(request, emptyList(), error = "Your phone library is being restored. Try again shortly.")
+        if (BrinkStorage.restoring) return@transaction BrinkWearBrowsePage(request, emptyList(), error = context.getString(R.string.brink_ui2_wear_library_restoring))
         require(request.parentId == BrinkAutoBrowseRepository.ROOT || BrinkAutoBrowseRepository.parse(request.parentId)?.kind in branches)
         val rows = BrinkAutoBrowseRepository(context).children(request.parentId, includePlayed = true)
         val window = rows.drop(request.offset).take(BrinkWearProtocol.BROWSE_PAGE_SIZE)

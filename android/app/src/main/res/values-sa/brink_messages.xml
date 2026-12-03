@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">नूतनं चिह्नं दर्शयितुं भवतः लॉन्चरस्य किञ्चित् कालः अपेक्ष्यते</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">फाइल-पिकरं उद्घाटयितुं न शक्तम्। कृपया पुनः निर्यातं प्रयतध्वम्।</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">अन्यं शो गोपयितुं पूर्वं किञ्चित् शो प्रकटयत।</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">श्रुतम् इति चिह्नितम्</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">प्लेलिस्ट् परिवर्तिता। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">नवीनतमः एपिसोडः भारयितुं न शक्तः।</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">एतत् प्लेबैक-निवेदनं पूर्णं कर्तुं न शक्तम्। अन्वेषणं प्रयतध्वम् अथवा एपिसोडं चिनुत।</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">प्लेबैक संयोजयितुं न शक्तम्। पुनः प्रयतितुं Brink पुनः उद्घाटयत।</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">भवतः परिवर्तनं रक्षितुं न शक्तम्। कृपया पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">श्रवण-प्रगतिः रक्षितुं न शक्ता। कृपया पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">भवतः रक्षिता श्रवण-प्रगतिः पठितुं न शक्ता। सा पुनःप्राप्त्यर्थं स्थापिता।</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">कोऽपि एपिसोडः अभिलेखागारे स्थापयितुं न शक्तः।</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">इनबॉक्स-अभिलेख-क्रिया समाप्तुं न शक्ता।</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">इनबॉक्स-परिवर्तनानि रक्षितानि। सूची शीघ्रं पुनर्नवीकरिष्यते।</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">एषा अभिलेख-क्रिया समाप्तुं न शक्ता। पूर्णानि परिवर्तनानि स्थापितानि।</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">डाउनलोड-प्रबन्धनं समाप्तुं न शक्तम्। पूर्णानि परिवर्तनानि स्थापितानि।</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">डाउनलोड्स्-स्थानान्तरणं समाप्तुं न शक्तम्। पूर्वं स्थानान्तरितानि डाउनलोड्स् स्थापितानि।</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">कोऽपि एप् एतत् साझाकर्तुं न शक्नोति।</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">भवतः क्लिप् निर्मीयते…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">भवतः वीडियो-क्लिप् निर्मीयते…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">श्रवण-आँकडाः पुनःस्थापिताः</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">एषः एपिसोडः पुनः आरब्धुं न शक्तः। कृपया पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">तस्मात् स्थानात् प्लेबैक आरब्धुं न शक्तम्। वादयतु इत्यत्र पुनः टैप् कुरुत।</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">आगामिसूची परिवर्तिता। वादयतु इत्यत्र पुनः टैप् कुरुत।</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">आगामिसूचीं रक्षन् प्लेबैक आरब्धुं न शक्तम्। कृपया पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">श्रवणम् आरब्धुम् एपिसोडं चिनुत।</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">पुस्तकालयस्य तत् परिवर्तनं रक्षितुं न शक्तम्।</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">आर्टवर्क् दृश्यमाने सति पुनर्नवीकरिष्यते</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">आर्टवर्क् पुनर्नवीकर्तुं न शक्तम्। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">प्लेबैक परिवर्तितम्। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">आगामिसूची रिक्तीकृता। तां पङ्क्ति-इतिहासात् पुनःस्थापयत।</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">प्लेबैक समापयितुं न शक्तम्। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">एषः विज्ञापन-अध्यायः सुरक्षितरूपेण स्किप् कर्तुं न शक्तः।</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">प्लेबैक परिवर्तितम्। एपिसोड-क्रियाः पुनः उद्घाटयत।</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">एपिसोड-क्रियाः समाप्तुं न शक्ताः। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">पङ्क्तिः परिवर्तिता, परन्तु तस्याः अनडू-इतिहासः रक्षितुं न शक्तः।</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">आगामिसूची क्रमबद्धुं न शक्ता। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">एषः पङ्क्ति-इतिहासः पुरातनस्य पुस्तकालयस्य अस्ति।</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">पङ्क्ति-इतिहासः पुनःस्थापयितुं न शक्तः। कृपया पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_removed_from_up_next_410e02">आगामिसूचीतः निष्कासितम्</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">पङ्क्ति-सम्पादनात् पूर्वं प्लेबैक परिवर्तितम्। कृपया पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">अंशः बुकमार्क् कर्तुं न शक्तः।</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">बुकमार्क्-सञ्चिकाधानी विलोपयितुं न शक्ता। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">श्रवण-इतिहासः शोधितः</string>
+    <string name="brink_msg_download_added_cb2f53">डाउनलोड् योजितम्</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">एतत् डाउनलोड् उपयोगे अस्ति आगामिसूच्यां वा अस्ति। एतत् आगामिसूचीतः निष्कासयत अथवा प्रथमं प्लेबैक समापयत।</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">न्यूनातिन्यूनम् एकम् अध्यायं चितं स्थापयत।</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">अध्याय-चयनं रक्षितुं न शक्तम्।</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">अस्य सङ्ग्रहस्य कृते वैधं नाम शो च चिनुत।</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">एतां सञ्चिकाधानीम् उपयुञ्जानाः स्मार्ट-प्लेलिस्ट् विलोपनात् पूर्वं सम्पादयत।</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">चिताः एपिसोडाः भारयितुं न शक्ताः।</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">अस्मिन् पुस्तकालये उपलब्धान् एपिसोडान् चिनुत।</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">बल्क-क्रिया समाप्तुं न शक्ता। भवतः पूर्णानि परिवर्तनानि स्थापितानि।</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">आगामिसूची रिक्ता अस्ति।</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">प्लेलिस्ट्-क्रमः रक्षितुं न शक्तः। पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">पुस्तकालय-बैकअप् निर्यातितम्। आयातिताः ऑडियो-सञ्चिकाः अस्मिन् उपकरणे एव तिष्ठन्ति।</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">भवतः पुस्तकालयः भवतः Android बैकअप्-तः पुनःस्थापितः।</string>
+    <string name="brink_msg_file_renamed_1610cf">सञ्चिकायाः नाम परिवर्तितम्</string>
+    <string name="brink_msg_artwork_updated_42b4cb">आर्टवर्क् नवीकृतम्</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ऑडियो आयातितम्</string>
+    <string name="brink_msg_nothing_to_change_b0929a">परिवर्तनीयं किमपि नास्ति</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">एतेषु कोऽपि अभिलेखागारे न स्थापितः</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">एतेषु कोऽपि आगामिसूच्यां नासीत्</string>
+    <string name="brink_msg_these_were_already_played_de8420">एते पूर्वमेव श्रुताः</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">एतेषु कोऽपि श्रुतः इति न चिह्नितः</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">एते पूर्वमेव पसन्दिताः</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">एतेषु कोऽपि न पसन्दितः</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">एतानि पूर्वमेव डाउनलोड्कृतानि</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">एतेषु केषामपि निष्कासनीयं डाउनलोड् नासीत्</string>
+    <string name="brink_msg_episode_archived_e0ad04">एपिसोडः अभिलेखागारे स्थापितः</string>
+    <string name="brink_msg_episode_unarchived_62130a">एपिसोडः अभिलेखागारात् निष्कासितः</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">अभिलेखागारे स्थापनीयः कोऽपि एपिसोडः नास्ति</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">अस्मिन् शो-मध्ये अभिलेखागारे स्थापितः कोऽपि एपिसोडः नास्ति</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">संरक्षितानि अनुपलब्धानि वा डाउनलोड्स् स्थापितानि</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">सर्वाणि डाउनलोड्स् पूर्वमेव सन्ति</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">नूतनानि डाउनलोड्स् SD कार्ड्-मध्ये रक्षिष्यन्ते</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">नूतनानि डाउनलोड्स् फोन्-संग्रहे रक्षिष्यन्ते</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s इत्यत्र वाद्यते</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s इत्यत्र वादयितुं न शक्तम्</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">वक्ता न प्रत्युत्तरितवान्</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">पॉडकास्ट्-सूची निर्मातुं न शक्ता।</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">कार्ड् निर्मातुं न शक्तम्।</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR-सङ्केतः निर्मातुं न शक्तः।</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">क्लिप् निर्मातुं न शक्ता।</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">वीडियो-क्लिप् निर्मातुं न शक्ता।</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">भवतः सारांशः निर्मातुं न शक्तः।</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">निदानानि निर्मातुं न शक्तानि।</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">स्ट्रीमिङ्ग्-कैश् शोधितम्</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">किञ्चित् कैश्कृतं ऑडियो उपयोगे अस्ति अतः स्थापितम्</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">आवश्यकतायां मोबाइल-दत्तांशेन डाउनलोड् योजितम्</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">एतत् डाउनलोड् इदानीम् आरब्धुं न शक्तम्। Wi-Fi Android दत्तांश-रक्षक-सेटिंग्स् च परीक्षत।</string>
+    <string name="brink_msg_playing_next_b23445">अनन्तरं वादयिष्यते</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">आगामिसूच्याः अन्ते नीतम्</string>
+    <string name="brink_msg_added_to_up_next_a2f639">आगामिसूच्यां योजितम्</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">आगामिसूची पूर्वमेव अस्मिन् क्रमे अस्ति</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">पङ्क्तिः क्रमबद्धा। रक्षणं पुनः प्रयतिष्यते।</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">पङ्क्तिः क्रमबद्धा। अनडू-इतिहासः रक्षितुं न शक्तः।</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">पङ्क्तिः क्रमबद्धा · पङ्क्ति-इतिहासे अनडू कुरुत</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">पङ्क्तिः परिवर्तिता। पङ्क्ति-इतिहासं पुनः उद्घाट्य प्रयतध्वम्।</string>
+    <string name="brink_msg_up_next_restored_4bc669">आगामिसूची पुनःस्थापिता</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">योजनीयः कोऽपि एपिसोडः नास्ति</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">अनडू-इतिहासः रक्षितुं न शक्तः</string>
+    <string name="brink_msg_passage_bookmarked_70066d">अंशः बुकमार्क्कृतः</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">अयं क्षणः पूर्वमेव बुकमार्क्कृतः</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">प्रत्येकः एपिसोडः पूर्वमेव श्रुतः</string>
+    <string name="brink_msg_download_removed_9f4bbd">डाउनलोड् निष्कासितम्</string>
+    <string name="brink_msg_download_cancelled_ba5475">डाउनलोड् निरस्तम्</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">किमपि विपरीतं जातम्। कृपया पुनः प्रयतध्वम्।</string>
+    <string name="brink_msg_no_new_episodes_8116fb">नूतनः कोऽपि एपिसोडः नास्ति</string>
+    <string name="brink_msg_following_772802">%1$s अनुसृतम्</string>
+    <string name="brink_msg_already_in_2ba27c">पूर्वमेव %1$s इत्यत्र अस्ति</string>
+    <string name="brink_msg_the_playlist_0bed1e">प्लेलिस्ट्</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">शफलः प्रवृत्तः। आगामिसूचीतः यादृच्छिकः एपिसोडः अनन्तरं वादयिष्यते।</string>
+    <string name="brink_msg_shuffle_off_e59f97">शफलः निवृत्तः</string>
+    <string name="brink_msg_added_to_b5883c">%1$s इत्यत्र योजितम्</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google-पुस्तकालयः पुनःस्थापितः</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone-पुस्तकालयः आयातितः: %1$s, %2$s, %3$s च</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">पूर्वपुस्तकालयः पुनःप्राप्तः</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">बैकअप् पुनःस्थापितम्। भवतः पूर्वपुस्तकालयः पुस्तकालय-बैकअप्-तः पुनःप्राप्तुं शक्यते।</string>
+    <string name="brink_msg_file_deleted_80bb63">सञ्चिका विलोपिता</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">स्वस्य फीडं निर्मातुं शो अनुसरत</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">भवतः शो-समूहः नवीनतमः अस्ति</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">अनुपलब्धान् शो पुनः प्रयतध्वम्</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">सदस्यताः निर्यातितुं न शक्ताः। सञ्चिकां पुनः रक्षितुं प्रयतध्वम्।</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s अननुसृतम्</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">Brink इत्यस्य पुरातनं संस्करणम्</string>
+    <string name="brink_msg_recover_previous_library_c1b200">पूर्वपुस्तकालयं पुनःप्राप्स्यथ वा?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">इमं पुस्तकालयं प्रतिस्थापयथ वा?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">एतत् भवतः अन्तिम-पुनःस्थापनात् पूर्वतनं पुस्तकालयं पुनः आनेष्यति। भवतः वर्तमानः पुस्तकालयः पुनःप्राप्ति-प्रतिरूपरूपेण स्थापयिष्यते।</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s इत्यस्य बैकअप्-मध्ये भवतः श्रवण-प्रगत्या सह %2$s, %3$s, %4$s च सन्ति। एपिसोड-सूचयः प्रत्येकस्य शो-फीडात् पुनः भार्यन्ते। एतत् भवतः पुस्तकालयं, प्रोफाइलं, प्राधान्यानि च प्रतिस्थापयिष्यति। भवतः वर्तमानः पुस्तकालयः पुनःप्राप्ति-प्रतिरूपरूपेण स्थापयिष्यते। ऑडियो-सञ्चिकाः अस्मिन् फोन्-मध्ये एव तिष्ठन्ति।</string>
+    <string name="brink_msg_recover_4addbf">पुनःप्राप्नुत</string>
+    <string name="brink_msg_replace_library_d569e7">पुस्तकालयं प्रतिस्थापयत</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">%1$d एपिसोडः अभिलेखागारे स्थापितः</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">%1$d एपिसोडः अभिलेखागारात् निष्कासितः</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">%1$d एपिसोडः अनन्तरं वादयिष्यते</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">%1$d एपिसोडः आगामिसूच्यां योजितः</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">%1$d एपिसोडः आगामिसूचीतः निष्कासितः</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">%1$d एपिसोडः श्रुतः इति चिह्नितः</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">%1$d एपिसोडः अश्रुतः इति चिह्नितः</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">%1$d एपिसोडः पसन्दितः</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">%1$d एपिसोडस्य पसन्दनं निवर्तितम्</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">%1$d डाउनलोड् योजितम्</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">%1$d डाउनलोड् निष्कासितम्</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d प्लेबैक-कृते स्थापितम्</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">%1$d डाउनलोड् नवीकृतम्</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">%1$d डाउनलोड् स्थानान्तरितम्</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d स्वमूलस्थाने एव स्थितम्</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">आगामिसूच्यां %1$d योजितम्</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">%1$d अनुपलब्धः एपिसोडः त्यक्तः</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">%1$d नूतनः एपिसोडः</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d त्यक्तम् अनुपलब्धं वा</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">%2$s इत्यत्र %1$d एपिसोडः योजितः</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">%1$d एपिसोडः “%2$s” इत्यत्र रक्षितः</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">%1$d शो</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">%1$d प्लेलिस्ट्</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">%1$d बुकमार्क्</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">%1$d पॉडकास्ट् अनुसृतम्</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d पूर्वमेव अनुसृतम्</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d अनुपलब्धम्</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">%1$d सञ्चिका विलोपिता</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">%2$d मध्ये %1$d शो नवीकृतः</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d पूर्वमेव पुनर्नवीक्रियते</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d इत्यस्य प्रकाशक-फीड् नास्ति</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">%1$d पॉडकास्ट्-सदस्यता निर्यातिता।</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">%1$d अनुसृतं पॉडकास्ट्</item>
+    </plurals>
+</resources>

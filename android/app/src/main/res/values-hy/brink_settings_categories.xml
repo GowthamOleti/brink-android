@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Արագություն, ձայն և բաց թողնում</string>
+    <string name="brink_settings_category_general_summary">Լսելու կանխադրված արագություն, ձայնային էֆեկտներ և բաց թողնելու կոճակներ</string>
+    <string name="brink_settings_category_playback">Նվագարկում և Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Ավտոնվագարկում, շարունակում, ժամանակաչափեր և նվագարկիչի տեսք</string>
+    <string name="brink_settings_category_up_next_summary">Հպման գործողություն, խառնում և հերթի սահեցման գործողություններ</string>
+    <string name="brink_settings_category_home_sections_summary">Ցուցադրել կամ թաքցնել «Շարունակել լսել» շարքը</string>
+    <string name="brink_settings_category_notifications_summary">Մեդիայի կառավարում, կողպէկրան և նոր դրվագներ</string>
+    <string name="brink_settings_category_appearance">Տեսք և զգացողություն</string>
+    <string name="brink_settings_category_appearance_summary">Թեմա, շապիկներ, վիջեթներ և դյուրանցումներ</string>
+    <string name="brink_settings_category_inbox">Դրվագների ցանկեր</string>
+    <string name="brink_settings_category_inbox_summary">Դրվագների կոճակներ, թողարկման պատուհաններ, խմբավորում և ֆիլտրեր</string>
+    <string name="brink_settings_category_storage">Պահոց և տվյալներ</string>
+    <string name="brink_settings_category_storage_summary">Օգտագործում, մաքրում, վայր և բջջային տվյալներ</string>
+    <string name="brink_settings_category_auto_archive">Ավտոարխիվ</string>
+    <string name="brink_settings_category_auto_archive_summary">Արխիվացնել լսված և ոչ ակտիվ դրվագները</string>
+    <string name="brink_settings_category_auto_download_summary">Հաջորդը, նոր դրվագներ, նվագացանկեր և սահմանաչափեր</string>
+    <string name="brink_settings_category_auto_add">Ավտոմատ ավելացում «Հաջորդը» ցանկում</string>
+    <string name="brink_settings_category_auto_add_summary">Ավելացնել ընտրված փոդքասթների նոր թողարկումները</string>
+    <string name="brink_settings_category_headphones_summary">Նախորդ և հաջորդ կոճակներ, էջանիշի ձայն</string>
+    <string name="brink_settings_category_import_export">Ներմուծում և արտահանում</string>
+    <string name="brink_settings_category_import_export_summary">OPML, այլ հավելվածներ և պահուստային պատճեններ</string>
+    <string name="brink_settings_category_privacy_summary">Ինչ և որտեղ է պահում Brink-ը</string>
+    <string name="brink_settings_category_advanced_summary">Որոնման ճշգրտություն և քեշավորում</string>
+    <string name="brink_settings_category_help">Օգնություն և հետադարձ կապ</string>
+    <string name="brink_settings_category_help_summary">Նվագարկման խնդիրներ և ախտորոշում</string>
+    <string name="brink_settings_category_about_summary">Գնահատել Brink-ը, լիցենզիաներ և տարբերակ</string>
+    <string name="brink_settings_group_general">Ընդհանուր</string>
+    <string name="brink_settings_group_queue">Քո հերթը</string>
+    <string name="brink_settings_group_storage">Ներբեռնումներ և պահոց</string>
+    <string name="brink_settings_group_privacy">Գաղտնիություն և ընդլայնված</string>
+    <string name="brink_settings_group_help">Օգնություն և աջակցություն</string>
+</resources>

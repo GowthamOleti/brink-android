@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">Aún no hay ninguna biblioteca guardada en esta cuenta de Google</string>
     <string name="brink_sync_reconnect">Vuelve a iniciar sesión para reanudar la sincronización con Google</string>
     <string name="brink_sync_failed">La sincronización con Google no se ha podido completar. Tu biblioteca local está guardada en este teléfono.</string>
-    <string name="brink_sync_continue_offline">Continuar mientras la sincronización está pendiente</string>
+    <string name="brink_sync_continue_offline">Continuar mientras Brink comprueba</string>
+    <string name="brink_sync_recovery_waiting">Esperando a que tu biblioteca esté lista para restaurarse</string>
+    <string name="brink_sync_recovery_review">Se ha encontrado una copia de seguridad en esta cuenta de Google</string>
+    <string name="brink_sync_recovery_permission">Permite el acceso a Google Drive para buscar tu copia de seguridad de Brink</string>
+    <string name="brink_sync_recovery_failed">Brink no ha podido buscar una copia de seguridad. Tu biblioteca está a salvo en este teléfono.</string>
+    <string name="brink_sync_recovery_retry">Buscar una copia de seguridad</string>
     <string name="brink_backup_cloud_included">Google Drive guarda copias privadas de los pódcast que sigues, tus Me gusta, tu cola, listas, marcadores, progreso y estadísticas de escucha, perfil y preferencias. Tras una restauración, las notas de los episodios se recuperan del feed de cada pódcast y puedes volver a descargar los episodios. Activa la copia de seguridad del audio importado para guardar tus propios archivos.</string>
     <string name="brink_link_title">Sincronizar con iPhone</string>
     <string name="brink_link_accounts">Vincular las cuentas de Apple y Google</string>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">नव आइकन देखाबऽ मे अहाँक लॉन्चर केँ किछु समय लागि सकैत अछि</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">फाइल पिकर नहि खुलि सकल। कृपया फेर एक्सपोर्ट करबाक प्रयास करू।</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">दोसर शो नुकाबऽ सँ पहिने एकटा शो फेर देखाउ।</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">सुनल गेल रूप मे चिह्नित कएल गेल</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">प्लेलिस्ट बदलि गेल। फेर प्रयास करू।</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">नवीनतम एपिसोड लोड नहि भऽ सकल।</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">ई प्लेबैक अनुरोध पूरा नहि भऽ सकल। खोज आजमाउ वा कोनो एपिसोड चुनू।</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">प्लेबैक जुड़ि नहि सकल। फेर प्रयास करबाक लेल Brink फेर खोलू।</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">अहाँक बदलाव सहेजल नहि जा सकल। कृपया फेर प्रयास करू।</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">सुनबाक प्रगति सहेजल नहि जा सकल। कृपया फेर प्रयास करू।</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">सहेजल सुनबाक प्रगति पढ़ल नहि जा सकल। एकरा पुनर्प्राप्तिक लेल राखल गेल अछि।</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">कोनो एपिसोड संग्रहित नहि कएल जा सकल।</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">इनबॉक्स संग्रह कार्य पूरा नहि भऽ सकल।</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">इनबॉक्सक बदलाव सहेजल गेल। सूची कनिए काल मे रिफ्रेश होयत।</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">ई संग्रह कार्य पूरा नहि भऽ सकल। पूरा भेल बदलाव राखल गेल।</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">डाउनलोड प्रबंधन पूरा नहि भऽ सकल। पूरा भेल बदलाव राखल गेल।</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">डाउनलोड सरकायब पूरा नहि भऽ सकल। पहिनहि सरकाओल गेल डाउनलोड राखल गेल।</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">कोनो ऐप एकरा साझा नहि कऽ सकैत अछि।</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">अहाँक क्लिप बनाओल जा रहल अछि…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">अहाँक वीडियो क्लिप बनाओल जा रहल अछि…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">सुनबाक आँकड़ा रीसेट भेल</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">ई एपिसोड फेर शुरू नहि भऽ सकल। कृपया फेर प्रयास करू।</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">प्लेबैक ओहि स्थान सँ शुरू नहि भऽ सकल। फेर बजाउ पर टैप करू।</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">अप नेक्स्ट बदलि गेल। फेर बजाउ पर टैप करू।</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">अप नेक्स्ट बचबैत प्लेबैक शुरू नहि भऽ सकल। कृपया फेर प्रयास करू।</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">सुनब शुरू करबाक लेल कोनो एपिसोड चुनू।</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">ओ पुस्तकालयक बदलाव सहेजल नहि जा सकल।</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">आर्टवर्क जेना-जेना देखाइत अछि तहिना रिफ्रेश होयत</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">आर्टवर्क रिफ्रेश नहि भऽ सकल। फेर प्रयास करू।</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">प्लेबैक बदलि गेल। फेर प्रयास करू।</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">अप नेक्स्ट खाली कएल गेल। क्यू इतिहास सँ पुनर्स्थापित करू।</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">प्लेबैक समाप्त नहि भऽ सकल। फेर प्रयास करू।</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">ई विज्ञापन अध्याय सुरक्षित रूप सँ स्किप नहि कएल जा सकल।</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">प्लेबैक बदलि गेल। एपिसोडक कार्य फेर खोलू।</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">एपिसोडक कार्य पूरा नहि भऽ सकल। फेर प्रयास करू।</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">क्यू बदलि गेल, मुदा एकर पूर्ववत इतिहास सहेजल नहि जा सकल।</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">अप नेक्स्ट क्रमबद्ध नहि भऽ सकल। फेर प्रयास करू।</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">ई क्यू इतिहास एकटा पुरान पुस्तकालयक अछि।</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">क्यू इतिहास पुनर्स्थापित नहि भऽ सकल। कृपया फेर प्रयास करू।</string>
+    <string name="brink_msg_removed_from_up_next_410e02">अप नेक्स्ट सँ हटाओल गेल</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">क्यू संपादन सँ पहिने प्लेबैक बदलि गेल। कृपया फेर प्रयास करू।</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">ओ अंश बुकमार्क नहि कएल जा सकल।</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">बुकमार्क फोल्डर हटाओल नहि जा सकल। फेर प्रयास करू।</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">सुनबाक इतिहास साफ कएल गेल</string>
+    <string name="brink_msg_download_added_cb2f53">डाउनलोड जोड़ल गेल</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">ई डाउनलोड उपयोग मे अछि वा अप नेक्स्ट मे अछि। एकरा अप नेक्स्ट सँ हटाउ वा पहिने प्लेबैक रोकू।</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">कम सँ कम एकटा अध्याय चुनल राखू।</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">अध्यायक चयन सहेजल नहि जा सकल।</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">एहि संग्रहक लेल वैध नाम आ शो चुनू।</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">एहि फोल्डरक उपयोग करऽ वला स्मार्ट प्लेलिस्ट हटाबऽ सँ पहिने संपादित करू।</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">चुनल एपिसोड लोड नहि भऽ सकल।</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">एहि पुस्तकालय मे उपलब्ध एपिसोड चुनू।</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">बल्क कार्य पूरा नहि भऽ सकल। पूरा भेल बदलाव राखल गेल।</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">अप नेक्स्ट खाली अछि।</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">प्लेलिस्टक क्रम सहेजल नहि जा सकल। फेर प्रयास करू।</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">पुस्तकालय बैकअप एक्सपोर्ट भेल। इम्पोर्ट कएल ऑडियो फाइल एहि डिवाइस पर रहत।</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">अहाँक पुस्तकालय अहाँक Android बैकअप सँ पुनर्स्थापित कएल गेल।</string>
+    <string name="brink_msg_file_renamed_1610cf">फाइलक नाम बदलल गेल</string>
+    <string name="brink_msg_artwork_updated_42b4cb">आर्टवर्क अपडेट भेल</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ऑडियो इम्पोर्ट भेल</string>
+    <string name="brink_msg_nothing_to_change_b0929a">बदलबाक लेल किछु नहि</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">एहि मे सँ कोनो संग्रहित नहि भेल</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">एहि मे सँ कोनो अप नेक्स्ट मे नहि छल</string>
+    <string name="brink_msg_these_were_already_played_de8420">ई सभ पहिनहि सुनल जा चुकल अछि</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">एहि मे सँ कोनो सुनल नहि गेल</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">ई सभ पहिनहि पसिन कएल जा चुकल अछि</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">एहि मे सँ कोनो पसिन नहि कएल गेल</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">ई सभ पहिनहि डाउनलोड भऽ चुकल अछि</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">एहि मे सँ कोनो मे हटाबऽ लेल डाउनलोड नहि छल</string>
+    <string name="brink_msg_episode_archived_e0ad04">एपिसोड संग्रहित कएल गेल</string>
+    <string name="brink_msg_episode_unarchived_62130a">एपिसोड संग्रह सँ हटाओल गेल</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">संग्रहित करबाक लेल कोनो एपिसोड नहि</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">एहि शो मे कोनो संग्रहित एपिसोड नहि</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">सुरक्षित वा अनुपलब्ध डाउनलोड राखल गेल</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">सभ डाउनलोड पहिनहि अछि</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">नव डाउनलोड SD कार्ड मे सहेजल जायत</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">नव डाउनलोड फोनक स्टोरेज मे सहेजल जायत</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s पर बाजि रहल अछि</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s पर बजाओल नहि जा सकल</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">स्पीकर जवाब नहि देलक</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">पॉडकास्ट सूची बनाओल नहि जा सकल।</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">कार्ड बनाओल नहि जा सकल।</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR कोड बनाओल नहि जा सकल।</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">क्लिप बनाओल नहि जा सकल।</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">वीडियो क्लिप बनाओल नहि जा सकल।</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">अहाँक रीकैप बनाओल नहि जा सकल।</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">डायग्नोस्टिक्स बनाओल नहि जा सकल।</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">स्ट्रीमिंग कैश साफ कएल गेल</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">किछु कैश कएल ऑडियो उपयोग मे अछि तेँ राखल गेल</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">डाउनलोड जोड़ल गेल, जँ जरूरी होयत तँ मोबाइल डेटा सँ</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">एखन ई डाउनलोड शुरू नहि भऽ सकल। Wi-Fi आ Android डेटा सेवरक सेटिंग्स जाँचू।</string>
+    <string name="brink_msg_playing_next_b23445">अगिला मे बाजत</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">अप नेक्स्टक अंत मे सरकाओल गेल</string>
+    <string name="brink_msg_added_to_up_next_a2f639">अप नेक्स्ट मे जोड़ल गेल</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">अप नेक्स्ट पहिनहि एही क्रम मे अछि</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">क्यू क्रमबद्ध कएल गेल। सहेजब फेर प्रयास करत।</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">क्यू क्रमबद्ध कएल गेल। पूर्ववत इतिहास सहेजल नहि जा सकल।</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">क्यू क्रमबद्ध कएल गेल · क्यू इतिहास मे पूर्ववत करू</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">क्यू बदलि गेल। क्यू इतिहास फेर खोलि कऽ प्रयास करू।</string>
+    <string name="brink_msg_up_next_restored_4bc669">अप नेक्स्ट पुनर्स्थापित कएल गेल</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">जोड़बाक लेल कोनो एपिसोड नहि</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">पूर्ववत इतिहास सहेजल नहि जा सकल</string>
+    <string name="brink_msg_passage_bookmarked_70066d">अंश बुकमार्क कएल गेल</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">ई पल पहिनहि बुकमार्क कएल गेल अछि</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">सभ एपिसोड पहिनहि सुनल जा चुकल अछि</string>
+    <string name="brink_msg_download_removed_9f4bbd">डाउनलोड हटाओल गेल</string>
+    <string name="brink_msg_download_cancelled_ba5475">डाउनलोड रद्द कएल गेल</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">किछु गड़बड़ भऽ गेल। कृपया फेर प्रयास करू।</string>
+    <string name="brink_msg_no_new_episodes_8116fb">कोनो नव एपिसोड नहि</string>
+    <string name="brink_msg_following_772802">%1$s केँ फॉलो कऽ रहल छी</string>
+    <string name="brink_msg_already_in_2ba27c">पहिनहि %1$s मे अछि</string>
+    <string name="brink_msg_the_playlist_0bed1e">प्लेलिस्ट</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">शफल चालू। अप नेक्स्ट सँ कोनो यादृच्छिक एपिसोड अगिला मे बाजत।</string>
+    <string name="brink_msg_shuffle_off_e59f97">शफल बंद</string>
+    <string name="brink_msg_added_to_b5883c">%1$s मे जोड़ल गेल</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google पुस्तकालय पुनर्स्थापित कएल गेल</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone पुस्तकालय इम्पोर्ट कएल गेल: %1$s, %2$s आ %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">पूर्वक पुस्तकालय पुनर्प्राप्त कएल गेल</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">बैकअप पुनर्स्थापित कएल गेल। अहाँक पूर्वक पुस्तकालय पुस्तकालय बैकअप सँ पुनर्प्राप्त कएल जा सकैत अछि।</string>
+    <string name="brink_msg_file_deleted_80bb63">फाइल हटाओल गेल</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">अपन फीड बनाबऽ लेल शो फॉलो करू</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">अहाँक शो अद्यतन अछि</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">अनुपलब्ध शो फेर प्रयास करू</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">सदस्यता एक्सपोर्ट नहि कएल जा सकल। फाइल फेर सहेजबाक प्रयास करू।</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s केँ अनफॉलो कएल गेल</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">एकटा पुरान Brink संस्करण</string>
+    <string name="brink_msg_recover_previous_library_c1b200">पूर्वक पुस्तकालय पुनर्प्राप्त करी?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">एहि पुस्तकालय केँ बदलि दी?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">ई अहाँक अंतिम पुनर्स्थापन सँ पहिनुका पुस्तकालय घुरा आनत। अहाँक वर्तमान पुस्तकालय पुनर्प्राप्ति प्रतिक रूप मे राखल जायत।</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s क बैकअप मे %2$s, %3$s आ %4$s अहाँक सुनबाक प्रगतिक संग अछि। एपिसोड सूची प्रत्येक शोक फीड सँ फेर लोड होयत। ई अहाँक पुस्तकालय, प्रोफाइल आ प्राथमिकता केँ बदलि देत। अहाँक वर्तमान पुस्तकालय पुनर्प्राप्ति प्रतिक रूप मे राखल जायत। ऑडियो फाइल एहि फोन पर रहत।</string>
+    <string name="brink_msg_recover_4addbf">पुनर्प्राप्त करू</string>
+    <string name="brink_msg_replace_library_d569e7">पुस्तकालय बदलू</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">%1$d एपिसोड संग्रहित कएल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">%1$d एपिसोड संग्रह सँ हटाओल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">%1$d एपिसोड अगिला मे बाजत</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">%1$d एपिसोड अप नेक्स्ट मे जोड़ल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">%1$d एपिसोड अप नेक्स्ट सँ हटाओल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">%1$d एपिसोड सुनल गेल रूप मे चिह्नित कएल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">%1$d एपिसोड बिना सुनल रूप मे चिह्नित कएल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">%1$d एपिसोड पसिन कएल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">%1$d एपिसोडक पसिन हटाओल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">%1$d डाउनलोड जोड़ल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">%1$d डाउनलोड हटाओल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d प्लेबैकक लेल राखल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">%1$d डाउनलोड अपडेट भेल</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">%1$d डाउनलोड सरकाओल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d अपन मूल स्थान पर रहि गेल</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">अप नेक्स्ट मे %1$d जोड़ल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">%1$d अनुपलब्ध एपिसोड छोड़ल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">%1$d नव एपिसोड</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d छोड़ल गेल वा अनुपलब्ध</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">%2$s मे %1$d एपिसोड जोड़ल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">“%2$s” मे %1$d एपिसोड सहेजल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">%1$d शो</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">%1$d प्लेलिस्ट</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">%1$d बुकमार्क</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">%1$d पॉडकास्ट फॉलो कएल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d पहिनहि फॉलो कएल गेल अछि</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d अनुपलब्ध</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">%1$d फाइल हटाओल गेल</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">%2$d शो मे सँ %1$d अपडेट भेल</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d पहिनहि रिफ्रेश भऽ रहल अछि</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d केँ कोनो प्रकाशक फीड नहि अछि</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">%1$d पॉडकास्ट सदस्यता एक्सपोर्ट कएल गेल।</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">%1$d फॉलो कएल पॉडकास्ट</item>
+    </plurals>
+</resources>

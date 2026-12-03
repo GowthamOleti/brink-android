@@ -2,9 +2,6 @@
 package club.cred.brink
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -47,19 +44,19 @@ internal fun BrinkLibraryHeader(
     val feedback = LocalBrinkFeedback.current
     val actions = buildList {
             if (presentation == BrinkLibraryPresentation.Folders) {
-                add(BrinkIconAction(Icons.Default.Add, stringResource(R.string.brink_ui_new_folder_cf28f4), !state.restoring) {
+                add(BrinkIconAction(BrinkSymbols.Add, stringResource(R.string.brink_ui_new_folder_cf28f4), !state.restoring) {
                     feedback(BrinkHaptic.Press)
                     onCreate()
                 })
             }
-            add(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_library_display_options)) { menu = LibraryMenu.Main })
+            add(BrinkIconAction(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_library_display_options)) { menu = LibraryMenu.Main })
         }
     val controls: @Composable () -> Unit = {
             DropdownMenu(expanded = menu != null, onDismissRequest = { menu = null }) {
                 val current = menu
                 if (current != null && current != LibraryMenu.Main) {
                     DropdownMenuItem(text = { Text(stringResource(current.title)) },
-                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }, onClick = { menu = LibraryMenu.Main })
+                        leadingIcon = { Icon(BrinkSymbols.ArrowBack, null) }, onClick = { menu = LibraryMenu.Main })
                     HorizontalDivider()
                 }
                 when (current) {
@@ -136,7 +133,7 @@ internal fun BrinkLibraryFolderHeader(
     Row(Modifier.fillMaxWidth().padding(bottom = 20.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilledTonalIconButton(onClick = back, shapes = IconButtonDefaults.shapes()) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
+            Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(folder.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized,
@@ -145,9 +142,9 @@ internal fun BrinkLibraryFolderHeader(
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val actions = buildList {
-            if (folder.canEdit) add(BrinkIconAction(Icons.Default.Edit, stringResource(R.string.brink_library_edit_folder), !state.restoring, edit))
+            if (folder.canEdit) add(BrinkIconAction(BrinkSymbols.Edit, stringResource(R.string.brink_library_edit_folder), !state.restoring, edit))
             if (saved != null || folder.shows.isNotEmpty()) {
-                add(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_library_folder_actions)) { menu = true })
+                add(BrinkIconAction(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_library_folder_actions)) { menu = true })
             }
         }
         if (actions.isNotEmpty()) BrinkIconActionGroup(actions) {
@@ -180,7 +177,7 @@ internal fun BrinkLibraryFolderHeader(
 private fun LibraryMenuOption(label: String, checked: Boolean, onClick: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     DropdownMenuItem(text = { Text(label) }, onClick = { feedback(BrinkHaptic.Selection); onClick() },
-        trailingIcon = { if (checked) Icon(Icons.Default.Check, stringResource(R.string.brink_library_selected)) })
+        trailingIcon = { if (checked) Icon(BrinkSymbols.Check, stringResource(R.string.brink_library_selected)) })
 }
 
 @Composable
@@ -219,10 +216,10 @@ internal fun BrinkLibraryFolderOrderSheet(folders: List<BrinkFolder>, model: Bri
 private fun LibraryOrderRow(name: String, position: Int, lastIndex: Int, moveToTop: Boolean = false, onMove: (Int) -> Unit) {
     ListItem(trailingContent = {
             BrinkIconActionGroup(buildList {
-                if (moveToTop) add(BrinkIconAction(Icons.Default.VerticalAlignTop,
+                if (moveToTop) add(BrinkIconAction(BrinkSymbols.VerticalAlignTop,
                     stringResource(R.string.brink_library_move_to_top, name), position > 0) { onMove(-position) })
-                add(BrinkIconAction(Icons.Default.KeyboardArrowUp, stringResource(R.string.brink_library_move_up, name), position > 0) { onMove(-1) })
-                add(BrinkIconAction(Icons.Default.KeyboardArrowDown, stringResource(R.string.brink_library_move_down, name), position < lastIndex) { onMove(1) })
+                add(BrinkIconAction(BrinkSymbols.KeyboardArrowUp, stringResource(R.string.brink_library_move_up, name), position > 0) { onMove(-1) })
+                add(BrinkIconAction(BrinkSymbols.KeyboardArrowDown, stringResource(R.string.brink_library_move_down, name), position < lastIndex) { onMove(1) })
             })
         }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Text(name, maxLines = 2, overflow = TextOverflow.Ellipsis)

@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">Ainda não há uma biblioteca salva nesta Conta do Google</string>
     <string name="brink_sync_reconnect">Faça login novamente para retomar a sincronização com o Google</string>
     <string name="brink_sync_failed">Não foi possível concluir a sincronização com o Google. Sua biblioteca local está salva neste telefone.</string>
-    <string name="brink_sync_continue_offline">Continuar enquanto a sincronização está pendente</string>
+    <string name="brink_sync_continue_offline">Continuar enquanto o Brink verifica</string>
+    <string name="brink_sync_recovery_waiting">Aguardando a biblioteca ficar pronta para restaurar</string>
+    <string name="brink_sync_recovery_review">Encontramos um backup nesta Conta do Google</string>
+    <string name="brink_sync_recovery_permission">Permita o acesso ao Google Drive para procurar seu backup do Brink</string>
+    <string name="brink_sync_recovery_failed">O Brink não conseguiu procurar um backup. Sua biblioteca está segura neste telefone.</string>
+    <string name="brink_sync_recovery_retry">Procurar backup</string>
     <string name="brink_backup_cloud_included">O Google Drive mantém cópias privadas dos podcasts que você segue, das curtidas, da fila de reprodução, das playlists, dos marcadores, do progresso e das estatísticas de escuta, do perfil e das preferências. Após a restauração, as notas dos episódios são recuperadas do feed de cada podcast, e você pode baixar os episódios novamente. Ative o backup do áudio importado para salvar seus próprios arquivos.</string>
     <string name="brink_link_title">Sincronizar com o iPhone</string>
     <string name="brink_link_accounts">Vincular contas da Apple e do Google</string>

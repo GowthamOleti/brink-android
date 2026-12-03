@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0. Adapted from Automattic/pocket-casts-android 154161cf16c31208406043d6fcf6c0188cb13bc8. Pocket Casts contributors. Modifications copyright (c) 2026 Gowtham Oleti. Exact adapted source is bundled with the app. -->
 <resources>
     <string name="brink_ui_about_4efca0" formatted="false">アプリについて</string>
-    <string name="brink_ui_actions_ff8059" formatted="false">処理</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">アクション</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">プレイリストに追加</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">残り時間を調整</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">上級者向け</string>
@@ -18,7 +18,7 @@
     <string name="brink_ui_autoplay_892aea" formatted="false">自動再生</string>
     <string name="brink_ui_back_76900f" formatted="false">戻る</string>
     <string name="brink_ui_badges_185d8e" formatted="false">バッジ</string>
-    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">確認音声をブックマーク</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">ブックマークの確認音</string>
     <string name="brink_ui_bookmarks_96316f" formatted="false">ブックマーク</string>
     <string name="brink_ui_cancel_19766e" formatted="false">キャンセル</string>
     <string name="brink_ui_chapters_983137" formatted="false">チャプター</string>
@@ -26,16 +26,16 @@
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">ポッドキャストを選択</string>
     <string name="brink_ui_clear_83b12c" formatted="false">クリア</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">すべてクリア</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">次のエピソードをクリア</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">「次に再生」をクリア</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">プレーヤーを閉じる</string>
     <string name="brink_ui_close_search_55656b" formatted="false">検索を閉じる</string>
     <string name="brink_ui_continue_31fbef" formatted="false">次へ</string>
     <string name="brink_ui_continue_listening_7d9d58" formatted="false">聴き続ける</string>
     <string name="brink_ui_create_clip_6cc23f" formatted="false">クリップを作成</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">カスタムオーダー</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">カスタム順</string>
     <string name="brink_ui_delete_e2d0a5" formatted="false">削除</string>
     <string name="brink_ui_delete_folder_39f35f" formatted="false">フォルダーを削除</string>
-    <string name="brink_ui_done_11a676" formatted="false">終了</string>
+    <string name="brink_ui_done_11a676" formatted="false">完了</string>
     <string name="brink_ui_download_d6eafe" formatted="false">ダウンロード</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">ダウンロード</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">期間</string>
@@ -90,7 +90,7 @@
     <string name="brink_ui_qr_code_2c24d3" formatted="false">QR コード</string>
     <string name="brink_ui_recent_searches_228c84" formatted="false">最近の検索</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">今すぐ再読み込み</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">次のエピソードから削除</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">「次に再生」から削除</string>
     <string name="brink_ui_retry_942087" formatted="false">再試行</string>
     <string name="brink_ui_save_1509f5" formatted="false">保存</string>
     <string name="brink_ui_select_2a7802" formatted="false">選択</string>
@@ -112,14 +112,14 @@
     <string name="brink_ui_transcript_721164" formatted="false">トランスクリプト</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">アーカイブを解除</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">未再生</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">次のエピソードのスワイプ</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">「次に再生」のスワイプ</string>
     <string name="brink_ui_website_b5a229" formatted="false">サイト</string>
     <string name="brink_ui_following_344b42" formatted="false">フォロー中</string>
-    <string name="brink_ui_history_0e7696" formatted="false">歴史</string>
+    <string name="brink_ui_history_0e7696" formatted="false">履歴</string>
     <string name="brink_ui_home_3a7869" formatted="false">ホーム</string>
     <string name="brink_ui_library_dc20b3" formatted="false">ライブラリ</string>
     <string name="brink_ui_pause_858e4b" formatted="false">一時停止</string>
     <string name="brink_ui_profile_d696a3" formatted="false">プロフィール</string>
     <string name="brink_ui_search_49c266" formatted="false">検索</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">次のエピソード</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">次に再生</string>
 </resources>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">新しいアイコンが表示されるまで、ランチャーに少し時間がかかる場合があります</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ファイルピッカーを開けませんでした。もう一度書き出してください。</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">別の番組を非表示にする前に、非表示の番組を表示に戻してください。</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">再生済みにしました</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">プレイリストが変更されました。もう一度お試しください。</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">最新のエピソードを読み込めませんでした。</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">この再生リクエストを完了できませんでした。検索を試すか、エピソードを選んでください。</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">再生に接続できませんでした。Brink を開き直して再試行してください。</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">変更を保存できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">再生の進捗を保存できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">保存済みの再生の進捗を読み取れませんでした。復元用に保持されています。</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">アーカイブできるエピソードはありませんでした。</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">受信ボックスのアーカイブ操作を完了できませんでした。</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">受信ボックスの変更を保存しました。リストはまもなく更新されます。</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">このアーカイブ操作を完了できませんでした。完了した変更は保持されています。</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">ダウンロードの管理を完了できませんでした。完了した変更は保持されています。</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">ダウンロードの移動を完了できませんでした。移動済みのダウンロードは保持されています。</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">これを共有できるアプリがありません。</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">クリップを作成中…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">ビデオクリップを作成中…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">再生統計をリセットしました</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">このエピソードを再開できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">その位置から再生を開始できませんでした。もう一度「再生」をタップしてください。</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">次に再生が変更されました。もう一度「再生」をタップしてください。</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">次に再生を保持したまま再生を開始できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">エピソードを選んで聴き始めましょう。</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">そのライブラリの変更を保存できませんでした。</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">アートワークは表示されると更新されます</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">アートワークを更新できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">再生状態が変更されました。もう一度お試しください。</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">次に再生を消去しました。キュー履歴から復元できます。</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">再生を終了できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">この広告チャプターを安全にスキップできませんでした。</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">再生状態が変更されました。エピソード操作をもう一度開いてください。</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">エピソード操作を完了できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">キューは変更されましたが、取り消し履歴を保存できませんでした。</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">次に再生を並べ替えられませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">このキュー履歴は以前のライブラリのものです。</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">キュー履歴を復元できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_removed_from_up_next_410e02">次に再生から削除しました</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">キューの編集前に再生状態が変更されました。もう一度お試しください。</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">この箇所をブックマークできませんでした。</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">ブックマークフォルダを削除できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">再生履歴を消去しました</string>
+    <string name="brink_msg_download_added_cb2f53">ダウンロードを追加しました</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">このダウンロードは使用中か次に再生に入っています。次に再生から削除するか、再生を終了してください。</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">チャプターを1つ以上選択したままにしてください。</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">チャプターの選択を保存できませんでした。</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">このコレクションに有効な名前と番組を選択してください。</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">このフォルダを使用しているスマートプレイリストを編集してから削除してください。</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">選択したエピソードを読み込めませんでした。</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">このライブラリで利用できるエピソードを選択してください。</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">一括操作を完了できませんでした。完了した変更は保持されています。</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">次に再生は空です。</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">プレイリストの順序を保存できませんでした。もう一度お試しください。</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">ライブラリのバックアップを書き出しました。読み込んだオーディオファイルはこのデバイスに残ります。</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Android のバックアップからライブラリを復元しました。</string>
+    <string name="brink_msg_file_renamed_1610cf">ファイル名を変更しました</string>
+    <string name="brink_msg_artwork_updated_42b4cb">アートワークを更新しました</string>
+    <string name="brink_msg_audio_imported_d1d5e5">オーディオを読み込みました</string>
+    <string name="brink_msg_nothing_to_change_b0929a">変更するものはありません</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">アーカイブされたものはありません</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">次に再生に入っていたものはありません</string>
+    <string name="brink_msg_these_were_already_played_de8420">すでに再生済みです</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">再生済みにしたものはありません</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">すでにお気に入りです</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">お気に入りにしたものはありません</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">すでにダウンロード済みです</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">削除できるダウンロードはありませんでした</string>
+    <string name="brink_msg_episode_archived_e0ad04">エピソードをアーカイブしました</string>
+    <string name="brink_msg_episode_unarchived_62130a">エピソードのアーカイブを解除しました</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">アーカイブするエピソードはありません</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">この番組にアーカイブ済みのエピソードはありません</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">保護されている、または利用できないダウンロードを保持</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">すべてのダウンロードはすでに揃っています</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">新しいダウンロードは SD カードに保存されます</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">新しいダウンロードは本体ストレージに保存されます</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s で再生中</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s で再生できませんでした</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">スピーカーが応答しませんでした</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">ポッドキャストリストを作成できませんでした。</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">カードを作成できませんでした。</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR コードを作成できませんでした。</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">クリップを作成できませんでした。</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">ビデオクリップを作成できませんでした。</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">まとめを作成できませんでした。</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">診断情報を作成できませんでした。</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">ストリーミングキャッシュを消去しました</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">使用中のキャッシュ済みオーディオがあるため、一部は保持されました</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">必要に応じてモバイルデータでダウンロードを追加しました</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">今はこのダウンロードを開始できませんでした。Wi-Fi と Android のデータセーバー設定を確認してください。</string>
+    <string name="brink_msg_playing_next_b23445">次に再生します</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">次に再生の最後に移動しました</string>
+    <string name="brink_msg_added_to_up_next_a2f639">次に再生に追加しました</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">次に再生はすでにこの順序です</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">キューを並べ替えました。保存は再試行されます。</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">キューを並べ替えました。取り消し履歴を保存できませんでした。</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">キューを並べ替えました · キュー履歴から取り消せます</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">キューが変更されました。キュー履歴を開き直してもう一度お試しください。</string>
+    <string name="brink_msg_up_next_restored_4bc669">次に再生を復元しました</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">追加するエピソードはありません</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">取り消し履歴を保存できませんでした</string>
+    <string name="brink_msg_passage_bookmarked_70066d">この箇所をブックマークしました</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">この場面はすでにブックマークされています</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">すべてのエピソードが再生済みです</string>
+    <string name="brink_msg_download_removed_9f4bbd">ダウンロードを削除しました</string>
+    <string name="brink_msg_download_cancelled_ba5475">ダウンロードをキャンセルしました</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">問題が発生しました。もう一度お試しください。</string>
+    <string name="brink_msg_no_new_episodes_8116fb">新着エピソードはありません</string>
+    <string name="brink_msg_following_772802">%1$s をフォロー中</string>
+    <string name="brink_msg_already_in_2ba27c">すでに %1$s に入っています</string>
+    <string name="brink_msg_the_playlist_0bed1e">プレイリスト</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">シャッフルオン。次に再生からランダムなエピソードが再生されます。</string>
+    <string name="brink_msg_shuffle_off_e59f97">シャッフルオフ</string>
+    <string name="brink_msg_added_to_b5883c">%1$s に追加しました</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google のライブラリを復元しました</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone のライブラリを読み込みました：%1$s、%2$s、%3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">以前のライブラリを復旧しました</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">バックアップを復元しました。以前のライブラリは「ライブラリのバックアップ」から復旧できます。</string>
+    <string name="brink_msg_file_deleted_80bb63">ファイルを削除しました</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">番組をフォローしてフィードを作りましょう</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">番組はすべて最新です</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">利用できない番組を再試行</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">登録番組を書き出せませんでした。もう一度ファイルを保存してください。</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s のフォローを解除しました</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">以前の Brink バージョン</string>
+    <string name="brink_msg_recover_previous_library_c1b200">以前のライブラリを復旧しますか？</string>
+    <string name="brink_msg_replace_this_library_cf0d81">このライブラリを置き換えますか？</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">直前の復元より前のライブラリを元に戻します。現在のライブラリは復旧用コピーとして保持されます。</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s のバックアップには、%2$s、%3$s、%4$s と再生の進捗が含まれています。エピソードリストは各番組のフィードから再読み込みされます。ライブラリ、プロフィール、設定が置き換えられます。現在のライブラリは復旧用コピーとして保持されます。オーディオファイルはこの端末に残ります。</string>
+    <string name="brink_msg_recover_4addbf">復旧</string>
+    <string name="brink_msg_replace_library_d569e7">ライブラリを置き換える</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">%1$d 件のエピソードをアーカイブしました</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">%1$d 件のエピソードのアーカイブを解除しました</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">%1$d 件のエピソードを次に再生します</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">%1$d 件のエピソードを次に再生に追加しました</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">%1$d 件のエピソードを次に再生から削除しました</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">%1$d 件のエピソードを再生済みにしました</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">%1$d 件のエピソードを未再生にしました</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">%1$d 件のエピソードをお気に入りにしました</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">%1$d 件のエピソードのお気に入りを解除しました</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">%1$d 件のダウンロードを追加しました</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">%1$d 件のダウンロードを削除しました</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d 件を再生用に保持しました</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">%1$d 件のダウンロードを更新しました</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">%1$d 件のダウンロードを移動しました</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d 件は元の場所に残りました</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">%1$d 件を次に再生に追加しました</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">利用できないエピソード %1$d 件をスキップしました</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">新着エピソード %1$d 件</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d 件がスキップまたは利用不可</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">%1$d 件のエピソードを %2$s に追加しました</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">%1$d 件のエピソードを「%2$s」に保存しました</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">番組 %1$d 件</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">プレイリスト %1$d 件</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">ブックマーク %1$d 件</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">ポッドキャスト %1$d 件をフォローしました</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d 件はフォロー済み</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d 件は利用不可</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">%1$d 件のファイルを削除しました</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">%2$d 件中 %1$d 件の番組を更新しました</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d 件は更新中</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d 件には配信元フィードがありません</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">ポッドキャストの登録 %1$d 件を書き出しました。</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">フォロー中のポッドキャスト %1$d 件</item>
+    </plurals>
+</resources>

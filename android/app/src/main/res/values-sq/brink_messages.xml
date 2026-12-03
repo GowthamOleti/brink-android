@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Mund të duhet pak kohë që ikona e re të shfaqet te nisësi</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Përzgjedhësi i skedarëve nuk u hap. Provo ta eksportosh përsëri.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Shfaq një emision para se të fshehësh një tjetër.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">U shënua si i dëgjuar</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Lista e luajtjes ndryshoi. Provo përsëri.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Episodi më i fundit nuk u ngarkua.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Kjo kërkesë riprodhimi nuk u përfundua. Provo Kërkimin ose zgjidh një episod.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Riprodhimi nuk u lidh. Hap përsëri Brink për të provuar sërish.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Ndryshimi yt nuk u ruajt. Provo përsëri.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Ecuria e dëgjimit nuk u ruajt. Provo përsëri.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Ecuria e ruajtur e dëgjimit nuk u lexua. U mbajt për rikuperim.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Asnjë episod nuk u arkivua.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Veprimi i arkivimit të Inbox nuk përfundoi.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Ndryshimet në Inbox u ruajtën. Lista do të rifreskohet së shpejti.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Ky veprim arkivimi nuk përfundoi. Ndryshimet e kryera u mbajtën.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Menaxhimi i shkarkimeve nuk përfundoi. Ndryshimet e kryera u mbajtën.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Zhvendosja e shkarkimeve nuk përfundoi. Shkarkimet e zhvendosura tashmë u mbajtën.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Asnjë aplikacion nuk mund ta ndajë këtë.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Po krijohet klipi yt…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Po krijohet videoklipi yt…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Statistikat e dëgjimit u rivendosën</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Ky episod nuk u rinis. Provo përsëri.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Riprodhimi nuk filloi në atë pozicion. Prek përsëri Luaj.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Në vazhdim ndryshoi. Prek përsëri Luaj.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Riprodhimi nuk filloi duke ruajtur Në vazhdim. Provo përsëri.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Zgjidh një episod për të nisur dëgjimin.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Ndryshimi i bibliotekës nuk u ruajt.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Kopertinat do të rifreskohen sapo të shfaqen</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Kopertinat nuk u rifreskuan. Provo përsëri.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Riprodhimi ndryshoi. Provo përsëri.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Në vazhdim u pastrua. Rikthe nga historiku i radhës.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Riprodhimi nuk u ndal. Provo përsëri.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Ky kapitull reklamash nuk u kapërcye në mënyrë të sigurt.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Riprodhimi ndryshoi. Hap përsëri veprimet e episodit.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Veprimet e episodit nuk përfunduan. Provo përsëri.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Radha ndryshoi, por historiku i anulimit nuk u ruajt.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Në vazhdim nuk u renditur. Provo përsëri.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Ky historik radhe i përket një biblioteke më të vjetër.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Historiku i radhës nuk u rikthye. Provo përsëri.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">U hoq nga Në vazhdim</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Riprodhimi ndryshoi para redaktimit të radhës. Provo përsëri.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Fragmenti nuk u shtua te faqerojtësit.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Dosja e faqerojtësve nuk u fshi. Provo përsëri.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Historiku i dëgjimit u pastrua</string>
+    <string name="brink_msg_download_added_cb2f53">Shkarkimi u shtua</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Ky shkarkim është në përdorim ose te Në vazhdim. Hiqe nga Në vazhdim ose ndal më parë riprodhimin.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Mbaj të zgjedhur të paktën një kapitull.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Zgjedhja e kapitullit nuk u ruajt.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Zgjidh një emër të vlefshëm dhe emisione për këtë koleksion.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Redakto listat e zgjuara të luajtjes që e përdorin këtë dosje para se ta fshish.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Episodet e zgjedhura nuk u ngarkuan.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Zgjidh episode të disponueshme në këtë bibliotekë.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Veprimi në grup nuk përfundoi. Ndryshimet e kryera u mbajtën.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Në vazhdim është bosh.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Renditja e listës së luajtjes nuk u ruajt. Provo përsëri.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Kopjeruajtja e bibliotekës u eksportua. Skedarët audio të importuar mbeten në këtë pajisje.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Biblioteka jote u rikthye nga kopjeruajtja e Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">Skedari u riemërtua</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Kopertina u përditësua</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Audioja u importua</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Nuk ka çfarë të ndryshohet</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Asnjë prej këtyre nuk u arkivua</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Asnjë prej këtyre nuk ishte te Në vazhdim</string>
+    <string name="brink_msg_these_were_already_played_de8420">Këto janë dëgjuar tashmë</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Asnjë prej këtyre nuk u shënua si i dëgjuar</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Këto të kanë pëlqyer tashmë</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Asnjë prej këtyre nuk të pëlqeu</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Këto janë shkarkuar tashmë</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Asnjë prej këtyre nuk kishte shkarkim për t\'u hequr</string>
+    <string name="brink_msg_episode_archived_e0ad04">Episodi u arkivua</string>
+    <string name="brink_msg_episode_unarchived_62130a">Episodi u nxor nga arkivi</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Nuk ka episode për t\'u arkivuar</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Nuk ka episode të arkivuara në këtë emision</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">shkarkime të mbrojtura ose të padisponueshme u mbajtën</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Të gjitha shkarkimet janë tashmë aty</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Shkarkimet e reja do të ruhen në kartën SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Shkarkimet e reja do të ruhen në hapësirën e telefonit</string>
+    <string name="brink_msg_playing_on_a1b4b9">Po luhet në %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Nuk luhet dot në %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Altoparlanti nuk u përgjigj</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Lista e podcast-eve nuk u krijua.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Karta nuk u krijua.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Kodi QR nuk u krijua.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Klipi nuk u krijua.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Videoklipi nuk u krijua.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Përmbledhja jote nuk u krijua.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostikimi nuk u krijua.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Memoria e përkohshme e transmetimit u pastrua</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Një pjesë e audios së ruajtur është në përdorim dhe u mbajt</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Shkarkimi u shtua me të dhëna celulare nëse nevojitet</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Ky shkarkim nuk nisi dot tani. Kontrollo Wi-Fi dhe cilësimet e Android Data Saver.</string>
+    <string name="brink_msg_playing_next_b23445">Luhet më pas</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">U zhvendos në fund të Në vazhdim</string>
+    <string name="brink_msg_added_to_up_next_a2f639">U shtua te Në vazhdim</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Në vazhdim është tashmë në këtë renditje</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Radha u renditur. Ruajtja do të provohet përsëri.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Radha u renditur. Historiku i anulimit nuk u ruajt.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Radha u renditur · Anulo te historiku i radhës</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Radha ndryshoi. Hap përsëri historikun e radhës dhe provo përsëri.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Në vazhdim u rikthye</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Nuk ka episode për t\'u shtuar</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Historiku i anulimit nuk u ruajt</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Fragmenti u shtua te faqerojtësit</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Ky moment është tashmë te faqerojtësit</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Çdo episod është dëgjuar tashmë</string>
+    <string name="brink_msg_download_removed_9f4bbd">Shkarkimi u hoq</string>
+    <string name="brink_msg_download_cancelled_ba5475">Shkarkimi u anulua</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Diçka shkoi keq. Provo përsëri.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Nuk ka episode të reja</string>
+    <string name="brink_msg_following_772802">Po ndiqet %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Tashmë te %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">lista e luajtjes</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Përzierja është aktive. Një episod i rastësishëm nga Në vazhdim luhet më pas.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Përzierja është joaktive</string>
+    <string name="brink_msg_added_to_b5883c">U shtua te %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Biblioteka e Google u rikthye</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Biblioteka e iPhone u importua: %1$s, %2$s dhe %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Biblioteka e mëparshme u rikuperua</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Kopjeruajtja u rikthye. Biblioteka jote e mëparshme mund të rikuperohet nga Kopjeruajtja e bibliotekës.</string>
+    <string name="brink_msg_file_deleted_80bb63">Skedari u fshi</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Ndiq emisione për të ndërtuar burimin tënd</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Emisionet e tua janë të përditësuara</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Provo përsëri emisionet e padisponueshme</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Abonimet nuk u eksportuan. Provo ta ruash përsëri skedarin.</string>
+    <string name="brink_msg_unfollowed_ca1081">U ndalua ndjekja e %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">një version më i vjetër i Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Të rikuperohet biblioteka e mëparshme?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Të zëvendësohet kjo bibliotekë?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Kjo do të kthejë bibliotekën nga para rikthimit tënd të fundit. Biblioteka jote aktuale do të mbahet si kopje rikuperimi.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Kopjeruajtja nga %1$s përmban %2$s, %3$s dhe %4$s, me ecurinë tënde të dëgjimit. Listat e episodeve ngarkohen përsëri nga burimi i secilit emision. Do të zëvendësojë bibliotekën, profilin dhe preferencat e tua. Biblioteka jote aktuale do të mbahet si kopje rikuperimi. Skedarët audio mbeten në këtë telefon.</string>
+    <string name="brink_msg_recover_4addbf">Rikupero</string>
+    <string name="brink_msg_replace_library_d569e7">Zëvendëso bibliotekën</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d episod u arkivua</item>
+        <item quantity="other">%1$d episode u arkivuan</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d episod u nxor nga arkivi</item>
+        <item quantity="other">%1$d episode u nxorën nga arkivi</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d episod luhet më pas</item>
+        <item quantity="other">%1$d episode luhen më pas</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d episod u shtua te Në vazhdim</item>
+        <item quantity="other">%1$d episode u shtuan te Në vazhdim</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d episod u hoq nga Në vazhdim</item>
+        <item quantity="other">%1$d episode u hoqën nga Në vazhdim</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d episod u shënua si i dëgjuar</item>
+        <item quantity="other">%1$d episode u shënuan si të dëgjuara</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d episod u shënua si i padëgjuar</item>
+        <item quantity="other">%1$d episode u shënuan si të padëgjuara</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d episod u pëlqye</item>
+        <item quantity="other">%1$d episode u pëlqyen</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d episod nuk pëlqehet më</item>
+        <item quantity="other">%1$d episode nuk pëlqehen më</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d shkarkim u shtua</item>
+        <item quantity="other">%1$d shkarkime u shtuan</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d shkarkim u hoq</item>
+        <item quantity="other">%1$d shkarkime u hoqën</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d u mbajt për riprodhim</item>
+        <item quantity="other">%1$d u mbajtën për riprodhim</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d shkarkim u përditësua</item>
+        <item quantity="other">%1$d shkarkime u përditësuan</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">U zhvendos %1$d shkarkim</item>
+        <item quantity="other">U zhvendosën %1$d shkarkime</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d mbeti në vendndodhjen origjinale</item>
+        <item quantity="other">%1$d mbetën në vendndodhjen origjinale</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">U shtua %1$d te Në vazhdim</item>
+        <item quantity="other">U shtuan %1$d te Në vazhdim</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d episod i padisponueshëm u kapërcye</item>
+        <item quantity="other">%1$d episode të padisponueshme u kapërcyen</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d episod i ri</item>
+        <item quantity="other">%1$d episode të reja</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d u kapërcye ose është i padisponueshëm</item>
+        <item quantity="other">%1$d u kapërcyen ose janë të padisponueshëm</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">U shtua %1$d episod te %2$s</item>
+        <item quantity="other">U shtuan %1$d episode te %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">U ruajt %1$d episod te “%2$s”</item>
+        <item quantity="other">U ruajtën %1$d episode te “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d emision</item>
+        <item quantity="other">%1$d emisione</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d listë luajtjeje</item>
+        <item quantity="other">%1$d lista luajtjeje</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d faqerojtës</item>
+        <item quantity="other">%1$d faqerojtës</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">U ndoq %1$d podcast</item>
+        <item quantity="other">U ndoqën %1$d podcast-e</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d tashmë i ndjekur</item>
+        <item quantity="other">%1$d tashmë të ndjekura</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d i padisponueshëm</item>
+        <item quantity="other">%1$d të padisponueshëm</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d skedar u fshi</item>
+        <item quantity="other">%1$d skedarë u fshinë</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">U përditësua %1$d nga %2$d emision</item>
+        <item quantity="other">U përditësuan %1$d nga %2$d emisione</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d po rifreskohet tashmë</item>
+        <item quantity="other">%1$d po rifreskohen tashmë</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d nuk ka burim botuesi</item>
+        <item quantity="other">%1$d nuk kanë burim botuesi</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">U eksportua %1$d abonim podcast-i.</item>
+        <item quantity="other">U eksportuan %1$d abonime podcast-i.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcast i ndjekur</item>
+        <item quantity="other">%1$d podcast-e të ndjekur</item>
+    </plurals>
+</resources>

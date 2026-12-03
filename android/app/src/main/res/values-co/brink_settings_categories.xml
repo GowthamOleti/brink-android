@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Velocità, sonu è saltu</string>
+    <string name="brink_settings_category_general_summary">Velocità d’ascolta predefinita, effetti audio è buttoni di saltu</string>
+    <string name="brink_settings_category_playback">Riproduzione è Ora di dorme</string>
+    <string name="brink_settings_category_playback_summary">Riproduzione automatica, ripresa, timer è affissà di u lettore</string>
+    <string name="brink_settings_category_up_next_summary">Azzione à u toccu, casuale è azzioni di scorrimentu di a fila</string>
+    <string name="brink_settings_category_home_sections_summary">Mostra o piatta a sezzione Cuntinuà à ascoltà</string>
+    <string name="brink_settings_category_notifications_summary">Cuntrolli media, schermu di bloccu è episodii novi</string>
+    <string name="brink_settings_category_appearance">Apparizione</string>
+    <string name="brink_settings_category_appearance_summary">Tema, copertine, widget è scurciatoie</string>
+    <string name="brink_settings_category_inbox">Liste d’episodii</string>
+    <string name="brink_settings_category_inbox_summary">Buttoni d’episodiu, finestre d’uscita, raggruppamentu è filtri</string>
+    <string name="brink_settings_category_storage">Almacenamentu è dati</string>
+    <string name="brink_settings_category_storage_summary">Usu, pulizia, pusizione è dati mobili</string>
+    <string name="brink_settings_category_auto_archive">Archiviu automaticu</string>
+    <string name="brink_settings_category_auto_archive_summary">Archivià l’episodii ascultati è inattivi</string>
+    <string name="brink_settings_category_auto_download_summary">In fila, episodii novi, playlist è limiti</string>
+    <string name="brink_settings_category_auto_add">Aghjunghje autumaticamente à In fila</string>
+    <string name="brink_settings_category_auto_add_summary">Aghjunghje e novità di i podcast sceltu</string>
+    <string name="brink_settings_category_headphones_summary">Buttoni precedente è seguente, sonu di i segnalibri</string>
+    <string name="brink_settings_category_import_export">Impurtà è esportà</string>
+    <string name="brink_settings_category_import_export_summary">OPML, altre app è copie di salvezza</string>
+    <string name="brink_settings_category_privacy_summary">Ciò chì Brink guarda è induve</string>
+    <string name="brink_settings_category_advanced_summary">Precisione di ricerca è cache</string>
+    <string name="brink_settings_category_help">Aiutu è cummenti</string>
+    <string name="brink_settings_category_help_summary">Prublemi di riproduzione è diagnostichi</string>
+    <string name="brink_settings_category_about_summary">Valuta Brink, licenze è versione</string>
+    <string name="brink_settings_group_general">Generale</string>
+    <string name="brink_settings_group_queue">A to fila</string>
+    <string name="brink_settings_group_storage">Scaricamenti è almacenamentu</string>
+    <string name="brink_settings_group_privacy">Privatezza è avanzatu</string>
+    <string name="brink_settings_group_help">Aiutu è assistenza</string>
+</resources>

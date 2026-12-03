@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Dibe ku destpêkerê demekê bigire da ku îkona nû nîşan bide</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Hilbijêrê pelan venebû. Ji kerema xwe dîsa exportê biceribîne.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Berî ku yeke din veşêrî, podcastekî ji nû ve nîşan bide.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Wekî guhdarkirî hate nîşankirin</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Lîsteya lêdanê guherî. Dîsa biceribîne.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Beşa herî dawî nehat barkirin.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Vê daxwaza lêdanê nehat temamkirin. Lêgerînê bikar bîne an beşekê hilbijêre.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Lêdan negihîşt girêdanê. Ji bo ceribandina dîsa Brink ji nû ve veke.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Guhertina te nehat tomarkirin. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Pêşketina guhdarkirinê nehat tomarkirin. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Pêşketina guhdarkirinê ya tomarkirî nehat xwendin. Ji bo vegerandinê hate parastin.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Tu beş nehat arşîvkirin.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Çalakiya arşîvkirina qutiya hatiyan temam nebû.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Guhertinên qutiya hatiyan hatin tomarkirin. Lîste nêzîk de tê nûkirin.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Vê çalakiya arşîvkirinê temam nebû. Guhertinên temamkirî hatin parastin.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Rêvebirina daxistinan temam nebû. Guhertinên temamkirî hatin parastin.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Livandina daxistinan temam nebû. Daxistinên ku jixwe hatibûn livandin hatin parastin.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Tu sepan nikare vê parve bike.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Klîp tê çêkirin…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Klîpa vîdyoyê tê çêkirin…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Amarên guhdarkirinê hatin sifirkirin</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Ev beş nehat ji nû ve destpêkirin. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Lêdan di wê cihê de nehat destpêkirin. Dîsa Lê bide bitikîne.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Rêza Lêdanê guherî. Dîsa Lê bide bitikîne.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Lêdan di dema parastina Rêza Lêdanê de nehat destpêkirin. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Beşekê hilbijêre da ku guhdarkirinê dest pê bikî.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Guhertina pirtûkxaneyê nehat tomarkirin.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Bergên wê bi dîtina wan werin nûkirin</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Berg nehat nûkirin. Dîsa biceribîne.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Lêdan guherî. Dîsa biceribîne.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Rêza Lêdanê hate paqijkirin. Ji dîroka rêzê vegerîne.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Lêdan nehat bidawîkirin. Dîsa biceribîne.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Ev beşa reklamê bi ewlehî nehat derbaskirin.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Lêdan guherî. Çalakiyên beşê dîsa veke.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Çalakiyên beşê temam nebûn. Dîsa biceribîne.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Rêz guherî, lê dîroka wê ya betalkirinê nehat tomarkirin.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Rêza Lêdanê nehat rêzkirin. Dîsa biceribîne.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Ev dîroka rêzê aîdî pirtûkxaneyeke kevin e.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Dîroka rêzê nehat vegerandin. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Ji Rêza Lêdanê hate derxistin</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Lêdan berî guherandina rêzê guherî. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Beş nehat nîşankirin.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Peldanka nîşangiran nehat jêbirin. Dîsa biceribîne.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Dîroka guhdarkirinê hate paqijkirin</string>
+    <string name="brink_msg_download_added_cb2f53">Daxistin hate zêdekirin</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Ev daxistin tê bikaranîn an di Rêza Lêdanê de ye. Wê ji Rêza Lêdanê derxe an pêşî lêdanê biqedîne.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Herî kêm yek beş hilbijartî bihêle.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Hilbijartina beşê nehat tomarkirin.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Ji bo vê berhevokê nav û podcastên derbasdar hilbijêre.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Berî jêbirina vê peldankê lîsteyên lêdanê yên jîr ên ku wê bikar tînin biguherîne.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Beşên hilbijartî nehatin barkirin.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Beşên di vê pirtûkxaneyê de hene hilbijêre.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Çalakiya girseyî temam nebû. Guhertinên te yên temamkirî hatin parastin.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Rêza Lêdanê vala ye.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Rêza lîsteya lêdanê nehat tomarkirin. Dîsa biceribîne.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Paşvekişandina pirtûkxaneyê hate export kirin. Pelên dengê yên import kirî li ser vê cîhazê dimînin.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Pirtûkxaneya te ji paşvekişandina Android hate vegerandin.</string>
+    <string name="brink_msg_file_renamed_1610cf">Navê pelê hate guhertin</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Berg hate nûkirin</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Deng hate import kirin</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Tiştek tune ku were guhertin</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Yek ji wan jî nehat arşîvkirin</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Yek ji wan jî ne di Rêza Lêdanê de bû</string>
+    <string name="brink_msg_these_were_already_played_de8420">Ev jixwe hatine guhdarkirin</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Yek ji wan jî wekî guhdarkirî nehat nîşankirin</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Ev jixwe hatine ecibandin</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Yek ji wan jî nehat ecibandin</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Ev jixwe hatine daxistin</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Yek ji wan daxistinek ji bo jêbirinê nebû</string>
+    <string name="brink_msg_episode_archived_e0ad04">Beş hate arşîvkirin</string>
+    <string name="brink_msg_episode_unarchived_62130a">Beş ji arşîvê hate derxistin</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Beşek tune ku were arşîvkirin</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Di vê podcastê de beşek arşîvkirî tune</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">daxistinên parastî an negihîştî hatin hiştin</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Hemû daxistin jixwe li vir in</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Daxistinên nû dê li karta SD werin tomarkirin</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Daxistinên nû dê li bîra têlefonê werin tomarkirin</string>
+    <string name="brink_msg_playing_on_a1b4b9">Li ser %1$s tê lêdan</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Li ser %1$s lê neda</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Bilindgo bersiv neda</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Lîsteya podcastan nehat çêkirin.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kart nehat çêkirin.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Koda QR nehat çêkirin.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Klîp nehat çêkirin.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Klîpa vîdyoyê nehat çêkirin.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Kurteya te nehat çêkirin.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Teşxîs nehat çêkirin.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Cache ya lêdana zindî hate paqijkirin</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Hin dengên di cache de tên bikaranîn û hatin hiştin</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Daxistin hate zêdekirin, heke hewce be bi daneya mobîl</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Ev daxistin niha nehat destpêkirin. Mîhengên Wi-Fi û Tomarkirina Daneya Android kontrol bike.</string>
+    <string name="brink_msg_playing_next_b23445">Ya din tê lêdan</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Çû dawiya Rêza Lêdanê</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Li Rêza Lêdanê hate zêdekirin</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Rêza Lêdanê jixwe bi vî rêzî ye</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Rêz hate rêzkirin. Tomarkirin dê dîsa were ceribandin.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Rêz hate rêzkirin. Dîroka betalkirinê nehat tomarkirin.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Rêz hate rêzkirin · Di dîroka rêzê de betal bike</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Rêz guherî. Dîroka rêzê dîsa veke û biceribîne.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Rêza Lêdanê hate vegerandin</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Beşek tune ku were zêdekirin</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Dîroka betalkirinê nehat tomarkirin</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Beş hate nîşankirin</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Ev kêliya jixwe hatiye nîşankirin</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Hemû beş jixwe hatine guhdarkirin</string>
+    <string name="brink_msg_download_removed_9f4bbd">Daxistin hate rakirin</string>
+    <string name="brink_msg_download_cancelled_ba5475">Daxistin hate betalkirin</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Tiştek xelet çû. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Beşa nû tune</string>
+    <string name="brink_msg_following_772802">%1$s tê şopandin</string>
+    <string name="brink_msg_already_in_2ba27c">Jixwe di %1$s de ye</string>
+    <string name="brink_msg_the_playlist_0bed1e">lîsteya lêdanê</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Tevlihevkirin vekirî ye. Beşeke rasthatî ji Rêza Lêdanê tê lêdan.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Tevlihevkirin girtî ye</string>
+    <string name="brink_msg_added_to_b5883c">Li %1$s hate zêdekirin</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Pirtûkxaneya Google hate vegerandin</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Pirtûkxaneya iPhone hate import kirin: %1$s, %2$s û %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Pirtûkxaneya berê hate vegerandin</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Paşvekişandin hate vegerandin. Pirtûkxaneya te ya berê dikare ji Paşvekişandina Pirtûkxaneyê were vegerandin.</string>
+    <string name="brink_msg_file_deleted_80bb63">Pel hate jêbirin</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Podcastan bişopîne da ku herikîna xwe ava bikî</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Podcastên te nûjen in</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Podcastên negihîştî dîsa biceribîne</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Aboneyî nehatin export kirin. Pelê dîsa tomar bike.</string>
+    <string name="brink_msg_unfollowed_ca1081">Şopandina %1$s hate rawestandin</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">guhertoyeke kevintir a Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Pirtûkxaneya berê were vegerandin?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Ev pirtûkxane were guhertin?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Ev ê pirtûkxaneya berî vegerandina te ya dawî vegerîne. Pirtûkxaneya te ya heyî wekî kopiyeke vegerandinê dê were parastin.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Paşvekişandina ji %1$s %2$s, %3$s û %4$s dihewîne, bi pêşketina te ya guhdarkirinê re. Lîsteyên beşan ji herikîna her podcastê ji nû ve têne barkirin. Ew ê pirtûkxane, profîl û tercîhên te biguherîne. Pirtûkxaneya te ya heyî wekî kopiyeke vegerandinê dê were parastin. Pelên dengê li ser vê têlefonê dimînin.</string>
+    <string name="brink_msg_recover_4addbf">Vegerîne</string>
+    <string name="brink_msg_replace_library_d569e7">Pirtûkxaneyê biguherîne</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d beş hate arşîvkirin</item>
+        <item quantity="other">%1$d beş hate arşîvkirin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d beş ji arşîvê hate derxistin</item>
+        <item quantity="other">%1$d beş ji arşîvê hate derxistin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d beş wekî ya din tê lêdan</item>
+        <item quantity="other">%1$d beş wekî ya din tê lêdan</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d beş li Rêza Lêdanê hate zêdekirin</item>
+        <item quantity="other">%1$d beş li Rêza Lêdanê hate zêdekirin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d beş ji Rêza Lêdanê hate derxistin</item>
+        <item quantity="other">%1$d beş ji Rêza Lêdanê hate derxistin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d beş wekî guhdarkirî hate nîşankirin</item>
+        <item quantity="other">%1$d beş wekî guhdarkirî hate nîşankirin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d beş wekî nehatiye guhdarkirin hate nîşankirin</item>
+        <item quantity="other">%1$d beş wekî nehatiye guhdarkirin hate nîşankirin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d beş hate ecibandin</item>
+        <item quantity="other">%1$d beş hate ecibandin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d beş ji ecibandinê hate derxistin</item>
+        <item quantity="other">%1$d beş ji ecibandinê hate derxistin</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d daxistin hate zêdekirin</item>
+        <item quantity="other">%1$d daxistin hate zêdekirin</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d daxistin hate rakirin</item>
+        <item quantity="other">%1$d daxistin hate rakirin</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d ji bo lêdanê hate hiştin</item>
+        <item quantity="other">%1$d ji bo lêdanê hate hiştin</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d daxistin hate nûkirin</item>
+        <item quantity="other">%1$d daxistin hate nûkirin</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d daxistin hate livandin</item>
+        <item quantity="other">%1$d daxistin hate livandin</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d li cihê xwe yê eslî ma</item>
+        <item quantity="other">%1$d li cihê xwe yê eslî ma</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d li Rêza Lêdanê hate zêdekirin</item>
+        <item quantity="other">%1$d li Rêza Lêdanê hate zêdekirin</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d beşa negihîştî hate derbaskirin</item>
+        <item quantity="other">%1$d beşa negihîştî hate derbaskirin</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d beşa nû</item>
+        <item quantity="other">%1$d beşa nû</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d hate derbaskirin an negihîştî ye</item>
+        <item quantity="other">%1$d hate derbaskirin an negihîştî ye</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d beş li %2$s hate zêdekirin</item>
+        <item quantity="other">%1$d beş li %2$s hate zêdekirin</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d beş li “%2$s” hate tomarkirin</item>
+        <item quantity="other">%1$d beş li “%2$s” hate tomarkirin</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podcast</item>
+        <item quantity="other">%1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d lîsteya lêdanê</item>
+        <item quantity="other">%1$d lîsteya lêdanê</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d nîşangir</item>
+        <item quantity="other">%1$d nîşangir</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d podcast hate şopandin</item>
+        <item quantity="other">%1$d podcast hate şopandin</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d jixwe tê şopandin</item>
+        <item quantity="other">%1$d jixwe tê şopandin</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d negihîştî ye</item>
+        <item quantity="other">%1$d negihîştî ye</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d pel hate jêbirin</item>
+        <item quantity="other">%1$d pel hate jêbirin</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d ji %2$d podcastan hate nûkirin</item>
+        <item quantity="other">%1$d ji %2$d podcastan hate nûkirin</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d jixwe tê nûkirin</item>
+        <item quantity="other">%1$d jixwe tê nûkirin</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d herikîna weşanger tune</item>
+        <item quantity="other">%1$d herikîna weşanger tune</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d aboneya podcastê hate export kirin.</item>
+        <item quantity="other">%1$d aboneya podcastê hate export kirin.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcasta tê şopandin</item>
+        <item quantity="other">%1$d podcasta tê şopandin</item>
+    </plurals>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">स्पीड, आवाज आणि स्किप</string>
+    <string name="brink_settings_category_general_summary">ऐकण्याचा डिफॉल्ट वेग, ऑडिओ इफेक्ट आणि स्किप बटणे</string>
+    <string name="brink_settings_category_playback">प्लेबॅक आणि बेडटाइम</string>
+    <string name="brink_settings_category_playback_summary">ऑटोप्ले, पुन्हा सुरू करणे, टायमर आणि प्लेअर डिस्प्ले</string>
+    <string name="brink_settings_category_up_next_summary">टॅप अॅक्शन, शफल आणि रांगेचे स्वाइप अॅक्शन</string>
+    <string name="brink_settings_category_home_sections_summary">ऐकणे सुरू ठेवा शेल्फ दाखवा किंवा लपवा</string>
+    <string name="brink_settings_category_notifications_summary">मीडिया नियंत्रणे, लॉक स्क्रीन आणि नवीन भाग</string>
+    <string name="brink_settings_category_appearance">लूक आणि फील</string>
+    <string name="brink_settings_category_appearance_summary">थीम, आर्टवर्क, विजेट आणि शॉर्टकट</string>
+    <string name="brink_settings_category_inbox">भागांच्या याद्या</string>
+    <string name="brink_settings_category_inbox_summary">भाग बटणे, रिलीज विंडो, गटबद्धता आणि फिल्टर</string>
+    <string name="brink_settings_category_storage">स्टोरेज आणि डेटा</string>
+    <string name="brink_settings_category_storage_summary">वापर, स्वच्छता, ठिकाण आणि मोबाइल डेटा</string>
+    <string name="brink_settings_category_auto_archive">ऑटो आर्काइव्ह</string>
+    <string name="brink_settings_category_auto_archive_summary">ऐकलेले आणि निष्क्रिय भाग संग्रहित करा</string>
+    <string name="brink_settings_category_auto_download_summary">अप नेक्स्ट, नवीन भाग, प्लेलिस्ट आणि मर्यादा</string>
+    <string name="brink_settings_category_auto_add">अप नेक्स्टमध्ये आपोआप जोडा</string>
+    <string name="brink_settings_category_auto_add_summary">निवडलेल्या पॉडकास्टचे नवीन भाग जोडा</string>
+    <string name="brink_settings_category_headphones_summary">मागील आणि पुढील बटणे, बुकमार्क आवाज</string>
+    <string name="brink_settings_category_import_export">इंपोर्ट आणि एक्सपोर्ट</string>
+    <string name="brink_settings_category_import_export_summary">OPML, इतर अॅप्स आणि बॅकअप</string>
+    <string name="brink_settings_category_privacy_summary">Brink काय ठेवते आणि कुठे</string>
+    <string name="brink_settings_category_advanced_summary">सीकची अचूकता आणि कॅशिंग</string>
+    <string name="brink_settings_category_help">मदत आणि अभिप्राय</string>
+    <string name="brink_settings_category_help_summary">प्लेबॅक समस्या आणि डायग्नोस्टिक्स</string>
+    <string name="brink_settings_category_about_summary">Brink ला रेट करा, परवाने आणि आवृत्ती</string>
+    <string name="brink_settings_group_general">सामान्य</string>
+    <string name="brink_settings_group_queue">तुमची रांग</string>
+    <string name="brink_settings_group_storage">डाउनलोड आणि स्टोरेज</string>
+    <string name="brink_settings_group_privacy">गोपनीयता आणि प्रगत</string>
+    <string name="brink_settings_group_help">मदत आणि सपोर्ट</string>
+</resources>

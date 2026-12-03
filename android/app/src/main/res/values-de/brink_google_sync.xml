@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">In diesem Google-Konto ist noch keine Mediathek gespeichert</string>
     <string name="brink_sync_reconnect">Melde dich erneut an, um die Google-Synchronisierung fortzusetzen</string>
     <string name="brink_sync_failed">Die Google-Synchronisierung konnte nicht abgeschlossen werden. Deine lokale Mediathek ist auf diesem Smartphone gespeichert.</string>
-    <string name="brink_sync_continue_offline">Fortfahren, während die Synchronisierung aussteht</string>
+    <string name="brink_sync_continue_offline">Fortfahren, während Brink prüft</string>
+    <string name="brink_sync_recovery_waiting">Warten, bis die Mediathek zur Wiederherstellung bereit ist</string>
+    <string name="brink_sync_recovery_review">In diesem Google-Konto wurde ein Backup gefunden</string>
+    <string name="brink_sync_recovery_permission">Erlaube Zugriff auf Google Drive, um nach deinem Brink-Backup zu suchen</string>
+    <string name="brink_sync_recovery_failed">Brink konnte nicht nach einem Backup suchen. Deine Mediathek ist auf diesem Smartphone sicher gespeichert.</string>
+    <string name="brink_sync_recovery_retry">Nach Backup suchen</string>
     <string name="brink_backup_cloud_included">Google Drive speichert private Kopien deiner abonnierten Podcasts, Likes, Warteschlange, Playlists, Lesezeichen, deines Hörfortschritts, deiner Hörstatistiken, deines Profils und deiner Einstellungen. Nach der Wiederherstellung werden die Folgenbeschreibungen aus dem jeweiligen Podcast-Feed geladen. Du kannst Folgen erneut herunterladen. Aktiviere die Sicherung importierter Audiodateien, um deine eigenen Dateien zu sichern.</string>
     <string name="brink_link_title">Mit dem iPhone synchronisieren</string>
     <string name="brink_link_accounts">Apple- und Google-Konten verknüpfen</string>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">வேகம், ஒலி &amp; தவிர்த்தல்</string>
+    <string name="brink_settings_category_general_summary">இயல்புநிலை கேட்கும் வேகம், ஆடியோ விளைவுகள், தவிர்க்கும் பொத்தான்கள்</string>
+    <string name="brink_settings_category_playback">பிளேபேக் &amp; பெட்டைம்</string>
+    <string name="brink_settings_category_playback_summary">தானியங்கு இயக்கம், தொடர்தல், டைமர்கள், பிளேயர் காட்சி</string>
+    <string name="brink_settings_category_up_next_summary">தட்டும் செயல், ஷஃபிள், வரிசை ஸ்வைப் செயல்கள்</string>
+    <string name="brink_settings_category_home_sections_summary">தொடர்ந்து கேளுங்கள் அடுக்கைக் காட்டு அல்லது மறை</string>
+    <string name="brink_settings_category_notifications_summary">மீடியா கட்டுப்பாடுகள், பூட்டுத் திரை, புதிய எபிசோடுகள்</string>
+    <string name="brink_settings_category_appearance">தோற்றமும் உணர்வும்</string>
+    <string name="brink_settings_category_appearance_summary">தீம், ஆர்ட்வொர்க், விட்ஜெட்கள், ஷார்ட்கட்கள்</string>
+    <string name="brink_settings_category_inbox">எபிசோடு பட்டியல்கள்</string>
+    <string name="brink_settings_category_inbox_summary">எபிசோடு பொத்தான்கள், வெளியீட்டு கால அளவுகள், குழுவாக்கம், வடிப்பான்கள்</string>
+    <string name="brink_settings_category_storage">சேமிப்பகம் &amp; தரவு</string>
+    <string name="brink_settings_category_storage_summary">பயன்பாடு, சுத்தம் செய்தல், இடம், மொபைல் தரவு</string>
+    <string name="brink_settings_category_auto_archive">தானியங்கு காப்பகம்</string>
+    <string name="brink_settings_category_auto_archive_summary">இயக்கிய மற்றும் செயலற்ற எபிசோடுகளைக் காப்பகப்படுத்தவும்</string>
+    <string name="brink_settings_category_auto_download_summary">அடுத்தது, புதிய எபிசோடுகள், பிளேலிஸ்ட்கள், வரம்புகள்</string>
+    <string name="brink_settings_category_auto_add">அடுத்ததில் தானாகச் சேர்</string>
+    <string name="brink_settings_category_auto_add_summary">தேர்ந்தெடுத்த பாட்காஸ்ட்களின் புதிய வெளியீடுகளைச் சேர்க்கவும்</string>
+    <string name="brink_settings_category_headphones_summary">முந்தைய, அடுத்த பொத்தான்கள், புக்மார்க் ஒலி</string>
+    <string name="brink_settings_category_import_export">இறக்குமதி &amp; ஏற்றுமதி</string>
+    <string name="brink_settings_category_import_export_summary">OPML, பிற ஆப்ஸ், காப்புப் பிரதிகள்</string>
+    <string name="brink_settings_category_privacy_summary">Brink எதைச் சேமிக்கிறது, எங்கே</string>
+    <string name="brink_settings_category_advanced_summary">சீக் துல்லியம், கேச்சிங்</string>
+    <string name="brink_settings_category_help">உதவி &amp; கருத்து</string>
+    <string name="brink_settings_category_help_summary">பிளேபேக் சிக்கல்கள், கண்டறிதல்கள்</string>
+    <string name="brink_settings_category_about_summary">Brink-ஐ மதிப்பிடுங்கள், உரிமங்கள், பதிப்பு</string>
+    <string name="brink_settings_group_general">பொது</string>
+    <string name="brink_settings_group_queue">உங்கள் வரிசை</string>
+    <string name="brink_settings_group_storage">பதிவிறக்கங்கள் &amp; சேமிப்பகம்</string>
+    <string name="brink_settings_group_privacy">தனியுரிமை &amp; மேம்பட்டவை</string>
+    <string name="brink_settings_group_help">உதவி &amp; ஆதரவு</string>
+</resources>

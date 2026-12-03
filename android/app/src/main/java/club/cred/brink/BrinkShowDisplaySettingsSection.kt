@@ -45,11 +45,11 @@ internal fun BrinkShowDisplaySettingsSection(model: BrinkViewModel, version: Lon
     val effective = effectiveRead?.takeIf { it.first.first == showId }?.second
     LaunchedEffect(effectiveRead) { if (effectiveRead?.first == requestKey) draft = null }
     var applyToExisting by remember { mutableStateOf(false) }
-    BrinkSettingsSection(if (showId == null) "Episode list defaults" else stringResource(R.string.brink_podcast_settings_sort_group),
-        if (showId == null) "Sort and group podcasts that use app defaults" else null) {
+    BrinkSettingsSection(if (showId == null) stringResource(R.string.brink_ui_episode_list_defaults_89a029) else stringResource(R.string.brink_podcast_settings_sort_group),
+        if (showId == null) stringResource(R.string.brink_ui_sort_and_group_podcasts_that_use_app_def_d7ffb4) else null) {
         val current = draft ?: effective
         if (current == null || failure) {
-            Text(if (failure) "Display settings could not load. Reopen settings to try again." else "Loading display settings…")
+            Text(stringResource(if (failure) R.string.brink_ui2_display_settings_failed else R.string.brink_ui2_display_settings_loading))
         } else {
             if (showId == null) BrinkSettingsSwitch(stringResource(R.string.brink_ui_apply_to_existing_podcasts_2d6c96), stringResource(R.string.brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93),
                 applyToExisting, enabled) { applyToExisting = it }

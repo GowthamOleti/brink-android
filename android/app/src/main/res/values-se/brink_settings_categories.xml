@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Johtolat, jietna &amp; hilgun</string>
+    <string name="brink_settings_category_general_summary">Standárda gullanjohtolat, jietnaeffeavttat ja hilgunoahpit</string>
+    <string name="brink_settings_category_playback">Čuojaheapmi &amp; Oađđináigi</string>
+    <string name="brink_settings_category_playback_summary">Automáhtalaš čuojaheapmi, joatkkin, áigemihttárat ja čuojaheaddji čájáhus</string>
+    <string name="brink_settings_category_up_next_summary">Coahkkinbargu, sihkkarastin ja geassinbarggut Boahtte-listtus</string>
+    <string name="brink_settings_category_home_sections_summary">Čájet dahje čeahpit Joatkke gullat-hilddu</string>
+    <string name="brink_settings_category_notifications_summary">Mediastivremat, lákkastuvvon ruođus ja ođđa oasážat</string>
+    <string name="brink_settings_category_appearance">Hápmi ja dovdu</string>
+    <string name="brink_settings_category_appearance_summary">Fáddá, govat, vidgettat ja oanehis geaidnut</string>
+    <string name="brink_settings_category_inbox">Oasážlisttut</string>
+    <string name="brink_settings_category_inbox_summary">Oasážoahpit, almmuhanbottut, joavkkut ja filtarat</string>
+    <string name="brink_settings_category_storage">Vurkem &amp; Dieđut</string>
+    <string name="brink_settings_category_storage_summary">Geavaheapmi, buhtten, báiki ja mobiladieđut</string>
+    <string name="brink_settings_category_auto_archive">Automáhtalaš arkiiva</string>
+    <string name="brink_settings_category_auto_archive_summary">Bija čuvvojuvvon ja eahpeaktiivvalaš oasážiid arkiivii</string>
+    <string name="brink_settings_category_auto_download_summary">Boahtte, ođđa oasážat, čuojaheamilisttut ja rájit</string>
+    <string name="brink_settings_category_auto_add">Lasit automáhtalaččat Boahttái</string>
+    <string name="brink_settings_category_auto_add_summary">Lasit ođđa oasážiid válljejuvvon podkásttain</string>
+    <string name="brink_settings_category_headphones_summary">Ovddit- ja boahtte-oahpit, girjemearkajietna</string>
+    <string name="brink_settings_category_import_export">Dolvun &amp; Ovdanbuktin</string>
+    <string name="brink_settings_category_import_export_summary">OPML, eará ohppiin ja dihtorgáhppálagat</string>
+    <string name="brink_settings_category_privacy_summary">Maid Brink vurke ja gokko</string>
+    <string name="brink_settings_category_advanced_summary">Čiekŋalis gaskkusteapmi ja gaskabeassi</string>
+    <string name="brink_settings_category_help">Veahkki &amp; máhcahat</string>
+    <string name="brink_settings_category_help_summary">Čuojaheami váttisvuođat ja diagnostihkka</string>
+    <string name="brink_settings_category_about_summary">Árvvoštala Brink, lisensiijat ja veršuvdna</string>
+    <string name="brink_settings_group_general">Dábálaš</string>
+    <string name="brink_settings_group_queue">Du lásta</string>
+    <string name="brink_settings_group_storage">Laddamat &amp; Vurkem</string>
+    <string name="brink_settings_group_privacy">Diehtosuodji &amp; Čiekŋudeaddji</string>
+    <string name="brink_settings_group_help">Veahkki &amp; Doarjja</string>
+</resources>

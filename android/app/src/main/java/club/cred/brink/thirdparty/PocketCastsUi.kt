@@ -98,15 +98,15 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
             else -> Color.Transparent
         })) {
         ListItem(onClick = onClick, enabled = enabled, onLongClick = onLongClick,
-            onLongClickLabel = if (onLongClick != null) "Select episode" else null,
+            onLongClickLabel = if (onLongClick != null) stringResource(R.string.brink_ui_select_episode_1060cc) else null,
             content = { Text(title, style = MaterialTheme.typography.titleMedium,
                 maxLines = 2, overflow = TextOverflow.Ellipsis) },
             overlineContent = { Text(header, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             supportingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (inQueue) Icon(Icons.AutoMirrored.Filled.QueueMusic, "In Up Next", Modifier.size(16.dp))
-                    if (downloaded) Icon(Icons.Default.Check, "Downloaded", Modifier.size(16.dp))
-                    if (completed) Icon(Icons.Default.CheckCircle, "Played", Modifier.size(16.dp))
+                    if (inQueue) Icon(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.brink_ui_in_up_next_102205), Modifier.size(16.dp))
+                    if (downloaded) Icon(Icons.Default.Check, stringResource(R.string.brink_ui_downloaded_c61970), Modifier.size(16.dp))
+                    if (completed) Icon(Icons.Default.CheckCircle, stringResource(R.string.brink_ui_played_900b1e), Modifier.size(16.dp))
                     Text(status, maxLines = statusLines, overflow = TextOverflow.Ellipsis)
                 }
             },
@@ -149,15 +149,15 @@ internal fun PocketPlayerControls(playing: Boolean, buffering: Boolean, enabled:
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
         leadingAction?.invoke()
         IconButton(onClick = onSkipBack, enabled = enabled, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
-            Icon(Icons.Default.Replay30, "Back 30 seconds", Modifier.size(34.dp))
+            Icon(Icons.Default.Replay30, stringResource(R.string.brink_strip_skip_back, 30), Modifier.size(34.dp))
         }
         FilledIconButton(onClick = onPlayPause, enabled = enabled, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(80.dp)) {
             if (buffering) CircularProgressIndicator(Modifier.size(32.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
             else Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-                if (playing) "Pause" else "Play", Modifier.size(42.dp))
+                stringResource(if (playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_436e61), Modifier.size(42.dp))
         }
         IconButton(onClick = onSkipForward, enabled = enabled, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
-            Icon(Icons.Default.Forward30, "Forward 30 seconds", Modifier.size(34.dp))
+            Icon(Icons.Default.Forward30, stringResource(R.string.brink_strip_skip_forward, 30), Modifier.size(34.dp))
         }
         trailingAction?.invoke()
     }
@@ -172,6 +172,7 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
     onOpen: () -> Unit, onPlayPause: () -> Unit, onSkipForward: () -> Unit, onQueue: () -> Unit,
     onLongPress: (() -> Unit)? = null, zoomAnchor: Modifier = Modifier) {
     val tint = MaterialTheme.colorScheme.surfaceContainerHigh
+    val moreActions = stringResource(R.string.brink_strip_more_actions)
     HorizontalFloatingToolbar(expanded = true,
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
             toolbarContainerColor = brinkFloatingContainerColor(tint), toolbarContentColor = MaterialTheme.colorScheme.onSurface),
@@ -182,7 +183,7 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
             .shadow(6.dp, FloatingToolbarDefaults.ContainerShape, clip = false)
             .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, tint)
             .combinedClickable(enabled = enabled, role = Role.Button, onClick = onOpen,
-                onLongClick = onLongPress, onLongClickLabel = if (onLongPress != null) "More playback actions" else null)) {
+                onLongClick = onLongPress, onLongClickLabel = if (onLongPress != null) moreActions else null)) {
         if (compact) {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(start = 17.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(30.dp)) { artwork() }
@@ -216,8 +217,8 @@ private fun PocketMiniTransportGroup(playing: Boolean, buffering: Boolean, queue
     val sources = remember(count) { List(count) { MutableInteractionSource() } }
     val queueLabel = stringResource(R.string.brink_ui_open_up_next_560237)
     val episodeCount = pluralStringResource(R.plurals.brink_queue_episodes, queueCount, queueCount)
-    val labels = listOf(if (buffering) "Loading playback" else if (playing) "Pause" else "Play",
-        "Forward $skipForwardSeconds seconds", "$queueLabel, $episodeCount")
+    val labels = listOf(stringResource(if (buffering) R.string.brink_strip_loading else if (playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_436e61),
+        stringResource(R.string.brink_strip_skip_forward, skipForwardSeconds), "$queueLabel, $episodeCount")
     val callbacks = listOf(onPlayPause, onSkipForward, onQueue)
     ButtonGroup(modifier = Modifier.width(if (compact) 98.dp else 148.dp),
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) },
@@ -291,7 +292,7 @@ internal fun PocketShowHeader(title: String, author: String, category: String, d
                 Spacer(Modifier.height(16.dp))
                 Text(description, maxLines = 4, overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = "Read full description") { showDescription = true })
+                    modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = stringResource(R.string.brink_ui_read_full_description_f1a188)) { showDescription = true })
             }
         }
     }

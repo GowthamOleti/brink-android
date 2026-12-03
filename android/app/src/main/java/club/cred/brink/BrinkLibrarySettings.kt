@@ -32,7 +32,7 @@ data class BrinkReminderSettings(val enabled: Boolean = false, val hour: Int = 8
  * bounded; this is not read on the playback path.
  */
 data class BrinkLibrarySettings(
-    val layout: BrinkLibraryLayout = BrinkLibraryLayout.LargeGrid,
+    val layout: BrinkLibraryLayout = BrinkLibraryLayout.SmallGrid,
     val sort: BrinkLibrarySort = BrinkLibrarySort.LatestRelease,
     val badge: BrinkLibraryBadge = BrinkLibraryBadge.Unfinished,
     val customOrder: List<String> = emptyList(),
@@ -138,7 +138,7 @@ internal object BrinkLibrarySettingsCodec {
             BrinkReminderSettings(if (!row.has("enabled")) false else row.opt("enabled") as? Boolean ?: throw IllegalArgumentException("Invalid reminder switch"),
                 integer("hour", 8), integer("minute", 0)).validated()
         }
-        return BrinkLibrarySettings(BrinkLibraryLayout.valueOf(text("layout", BrinkLibraryLayout.LargeGrid.name)),
+        return BrinkLibrarySettings(BrinkLibraryLayout.valueOf(text("layout", BrinkLibraryLayout.SmallGrid.name)),
             BrinkLibrarySort.valueOf(text("sort", BrinkLibrarySort.LatestRelease.name)), BrinkLibraryBadge.valueOf(text("badge", BrinkLibraryBadge.Unfinished.name)),
             array("customOrder").filter(knownShow).distinct(), sorts, followed, flag("showArchived", false), artwork,
             BrinkThemeMode.valueOf(text("theme", BrinkThemeMode.System.name)), flag("darkUpNext", false), text("region", ""),

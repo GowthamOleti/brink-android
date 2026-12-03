@@ -9,11 +9,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
-import androidx.compose.material.icons.filled.*
 import android.app.DownloadManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -35,8 +30,8 @@ private fun CreatePlaylistDialog(onDismiss: () -> Unit, onCreate: (String) -> Un
     val haptic = LocalBrinkHaptic.current
     BrinkAlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.brink_ui_new_playlist_b5db70)) },
         text = { OutlinedTextField(value = name, onValueChange = { name = it.take(80) }, label = { Text(stringResource(R.string.brink_ui_playlist_name_159728)) }, singleLine = true) },
-        confirmButton = { TextButton(onClick = { haptic(true); onCreate(name) }, enabled = name.isNotBlank()) { Text(stringResource(R.string.brink_ui_create_475949)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(onClick = { haptic(true); onCreate(name) }, enabled = name.isNotBlank(), shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_create_475949)) } },
+        dismissButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable
@@ -49,13 +44,13 @@ internal fun PlaylistPicker(state: BrinkState, model: BrinkViewModel, onClose: (
                 Modifier.padding(horizontal = BrinkSpacing.large))
         }
         item {
-            PrimaryAction(stringResource(R.string.brink_ui_new_playlist_b5db70), Icons.Default.Add,
+            PrimaryAction(stringResource(R.string.brink_ui_new_playlist_b5db70), BrinkSymbols.Add,
                 Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small)) { creating = true }
         }
         items(state.playlists, key = { it.id }) { playlist ->
             val count = playlist.episodeIds.size
             PlaylistListRow(playlist.name, pluralStringResource(R.plurals.brink_queue_episodes, count, count),
-                Icons.AutoMirrored.Filled.QueueMusic) {
+                BrinkSymbols.QueueMusic) {
                 haptic(true)
                 model.addToPlaylist(playlist.id)
             }
@@ -225,35 +220,35 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 if (manual != null) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.brink_playlist_add_episodes)) },
-                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null) },
+                        leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) },
                         onClick = { detailMenu = false; addingEpisodes = true })
                     DropdownMenuItem(
                         text = { Text(stringResource(if (state.queue.size > 100) R.string.brink_playlist_add_first_queue else R.string.brink_playlist_add_current_queue)) },
-                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.QueueMusic, null) },
+                        leadingIcon = { Icon(BrinkSymbols.QueueMusic, null) },
                         enabled = state.queue.isNotEmpty(),
                         onClick = { detailMenu = false; model.bulkAddToPlaylist(state.queue, manual.id) })
                 }
                 DropdownMenuItem(
                     text = { Text(stringResource(if (smart != null) R.string.brink_playlist_edit_rules else R.string.brink_ui_rename_playlist_b89f2c)) },
-                    leadingIcon = { Icon(Icons.Default.Edit, null) }, onClick = {
+                    leadingIcon = { Icon(BrinkSymbols.Edit, null) }, onClick = {
                         detailMenu = false
                         if (smart != null) editingSmart = true else { rename = name; renaming = true }
                     })
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.brink_ui_colour_3a9dfa)) },
-                    leadingIcon = { Icon(Icons.Default.Palette, null) },
+                    leadingIcon = { Icon(BrinkSymbols.Palette, null) },
                     onClick = { detailMenu = false; choosingFolderColor = true },
                 )
                 if (!loading && rows.isNotEmpty()) DropdownMenuItem(
                     text = { Text(stringResource(R.string.brink_ui_select_2a7802)) },
-                    leadingIcon = { Icon(Icons.Default.Checklist, null) }, onClick = {
+                    leadingIcon = { Icon(BrinkSymbols.Checklist, null) }, onClick = {
                         detailMenu = false
                         feedback(BrinkHaptic.Selection)
                         selection.start()
                     })
                 HorizontalDivider()
                 DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) },
-                    leadingIcon = { Icon(Icons.Default.DeleteOutline, null) },
+                    leadingIcon = { Icon(BrinkSymbols.DeleteOutline, null) },
                     onClick = { detailMenu = false; deleting = true })
             }
         }
@@ -283,7 +278,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                                     requestPlayback(PlaylistPlaybackRequest(result.ids, name, result.totalCount,
                                         BrinkAutoPlaySource.Smart(smart.id)))
                             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-                            catch (_: Exception) { model.message("The playlist changed. Try again.") }
+                            catch (_: Exception) { model.message(R.string.brink_msg_the_playlist_changed_try_again_b5bb2d) }
                             finally { preparingPlayback = false }
                         }
                     }
@@ -293,29 +288,28 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     category = stringResource(if (smart == null) R.string.brink_playlist_saved else R.string.brink_playlist_smart),
                     summary = pluralStringResource(R.plurals.brink_queue_episodes, total, total),
                     artwork = rows.take(8),
-                    icon = if (smart == null) Icons.AutoMirrored.Filled.QueueMusic else Icons.Default.AutoAwesome,
+                    icon = if (smart == null) BrinkSymbols.QueueMusic else BrinkSymbols.AutoAwesome,
                     playLabel = stringResource(if (total > 100) R.string.brink_collection_play_first else R.string.brink_collection_play_all),
                     enabled = state.connected && !preparingPlayback && !state.bulkWorking,
                     onPlay = onPlay,
                     onPlayLater = if (queueIds.isEmpty()) null else ({ model.bulkEpisodes(queueIds, BrinkBulkAction.PlayLast) }),
-                    queueIsLimited = total > queueIds.size,
                 )
             }
             if (loading) item(key = "playlist-loading") { BrinkRowSkeletons(episode = true) }
             if (!loading && rows.isEmpty() && detailQuery.isNotEmpty()) item(key = "playlist-search-empty") {
                 EmptyCollection(stringResource(R.string.brink_ui_no_episodes_match_0af2cf), "",
-                    Icons.Default.Search, BrinkEmptyStyle.Search) {
+                    BrinkSymbols.Search, BrinkEmptyStyle.Search) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { detailSearch = "" }
                 }
             }
             if (!loading && rows.isEmpty() && detailQuery.isEmpty()) item(key = "playlist-empty") {
                 EmptyCollection(stringResource(if (smart != null) R.string.brink_empty_smart_playlist else R.string.brink_empty_playlist),
                     stringResource(if (smart != null) R.string.brink_empty_smart_playlist_support else R.string.brink_empty_playlist_support),
-                    Icons.AutoMirrored.Filled.QueueMusic) {
+                    BrinkSymbols.QueueMusic) {
                     if (writable) {
-                        if (smart != null) BrinkEmptyAction(stringResource(R.string.brink_playlist_edit_rules), Icons.Default.Edit) {
+                        if (smart != null) BrinkEmptyAction(stringResource(R.string.brink_playlist_edit_rules), BrinkSymbols.Edit) {
                             editingSmart = true
-                        } else BrinkEmptyAction(stringResource(R.string.brink_playlist_add_episodes), Icons.AutoMirrored.Filled.PlaylistAdd) {
+                        } else BrinkEmptyAction(stringResource(R.string.brink_playlist_add_episodes), BrinkSymbols.PlaylistAdd) {
                             addingEpisodes = true
                         }
                     }
@@ -332,14 +326,14 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                         val index = manualPage?.positions?.get(episode.id) ?: -1
                         if (detailQuery.isEmpty()) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_move_earlier_736612)) },
-                                leadingIcon = { Icon(Icons.Default.ArrowUpward, null) }, enabled = index > 0,
+                                leadingIcon = { Icon(BrinkSymbols.ArrowUpward, null) }, enabled = index > 0,
                                 onClick = { dismiss(); model.movePlaylistEpisode(manual.id, episode.id, -1) })
                             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_move_later_d6e856)) },
-                                leadingIcon = { Icon(Icons.Default.ArrowDownward, null) }, enabled = index in 0 until manual.episodeIds.lastIndex,
+                                leadingIcon = { Icon(BrinkSymbols.ArrowDownward, null) }, enabled = index in 0 until manual.episodeIds.lastIndex,
                                 onClick = { dismiss(); model.movePlaylistEpisode(manual.id, episode.id, 1) })
                         }
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_remove_from, manual.name)) },
-                            leadingIcon = { Icon(Icons.Default.RemoveCircleOutline, null) },
+                            leadingIcon = { Icon(BrinkSymbols.RemoveCircleOutline, null) },
                             onClick = { dismiss(); model.removeFromPlaylist(manual.id, episode.id) })
                     })
             }
@@ -350,7 +344,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 }
             }
             if (!loading && total > BrinkSmartPlaylistEngine.MAX_RESULTS && visibleCount >= BrinkSmartPlaylistEngine.MAX_RESULTS) item {
-                Text("Showing the first ${BrinkSmartPlaylistEngine.MAX_RESULTS} of $total episodes${if (smart != null) ". Narrow the rules to find other matches." else "."}",
+                Text(pluralStringResource(if (smart != null) R.plurals.brink_ui_showing_the_first_of_episodes_narrow_the_fbbf5f
+                    else R.plurals.brink_ui_showing_the_first_of_episodes_4fa154, total, BrinkSmartPlaylistEngine.MAX_RESULTS, total),
                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(BrinkSpacing.large))
             }
         }
@@ -396,8 +391,9 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         BrinkAlertDialog(onDismissRequest = { pendingPlayback = null }, title = { Text(stringResource(R.string.brink_ui_replace_up_next_59007e)) },
             text = {
                 val count = pluralStringResource(R.plurals.brink_queue_episodes, request.ids.size, request.ids.size)
-                val matches = if (request.matchingCount > request.ids.size) " from its ${request.matchingCount} matches" else ""
-                Text("Start ${request.name} with $count$matches and replace the current queue?")
+                Text(if (request.matchingCount > request.ids.size) pluralStringResource(R.plurals.brink_ui_start_with_from_its_matches_and_replace_c1adb3,
+                    request.matchingCount, request.name, count, request.matchingCount)
+                    else stringResource(R.string.brink_ui_start_with_and_replace_the_current_queue_2ba1e6, request.name, count))
             },
             confirmButton = { TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.playEpisodeBatch(request.ids, request.source); pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_play_436e61)) } },
             dismissButton = { TextButton(onClick = { pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
@@ -408,7 +404,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
 private fun PlaylistListRow(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit) {
     ListItem(onClick = onClick, content = { Text(title, style = MaterialTheme.typography.titleMediumEmphasized) },
         supportingContent = { Text(subtitle) }, leadingContent = { Icon(icon, null) },
-        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+        trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent))
     HorizontalDivider(Modifier.padding(start = 56.dp, end = BrinkSpacing.large),
         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
@@ -455,7 +451,7 @@ private fun BrinkAddEpisodesSheet(playlist: Playlist, state: BrinkState, model: 
                 BrinkInlineLoadingIndicator(size = 24.dp)
             }
         } else if (matches.isEmpty()) item {
-            EmptyCollection(stringResource(R.string.brink_ui_no_episodes_match_0af2cf), "", Icons.Default.Search,
+            EmptyCollection(stringResource(R.string.brink_ui_no_episodes_match_0af2cf), "", BrinkSymbols.Search,
                 BrinkEmptyStyle.Search, compact = true)
         }
         items(matches, key = { it.id }) { episode ->

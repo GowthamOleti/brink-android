@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">سرعت، صدا و پرش</string>
+    <string name="brink_settings_category_general_summary">سرعت پیش‌فرض گوش دادن، جلوه‌های صوتی و دکمه‌های پرش</string>
+    <string name="brink_settings_category_playback">پخش و زمان خواب</string>
+    <string name="brink_settings_category_playback_summary">پخش خودکار، ادامه پخش، زمان‌سنج‌ها و نمایش پخش‌کننده</string>
+    <string name="brink_settings_category_up_next_summary">عمل ضربه، پخش تصادفی و کشیدن در صف پخش</string>
+    <string name="brink_settings_category_home_sections_summary">نمایش یا پنهان کردن بخش ادامه گوش دادن</string>
+    <string name="brink_settings_category_notifications_summary">کنترل‌های رسانه، صفحه قفل و قسمت‌های جدید</string>
+    <string name="brink_settings_category_appearance">ظاهر و حس</string>
+    <string name="brink_settings_category_appearance_summary">پوسته، تصویر جلد، ویجت‌ها و میان‌برها</string>
+    <string name="brink_settings_category_inbox">فهرست قسمت‌ها</string>
+    <string name="brink_settings_category_inbox_summary">دکمه‌های قسمت، بازه انتشار، گروه‌بندی و فیلترها</string>
+    <string name="brink_settings_category_storage">فضای ذخیره‌سازی و داده</string>
+    <string name="brink_settings_category_storage_summary">مصرف، پاک‌سازی، محل ذخیره و داده تلفن همراه</string>
+    <string name="brink_settings_category_auto_archive">بایگانی خودکار</string>
+    <string name="brink_settings_category_auto_archive_summary">بایگانی قسمت‌های پخش‌شده و غیرفعال</string>
+    <string name="brink_settings_category_auto_download_summary">صف پخش، قسمت‌های جدید، فهرست‌های پخش و محدودیت‌ها</string>
+    <string name="brink_settings_category_auto_add">افزودن خودکار به صف پخش</string>
+    <string name="brink_settings_category_auto_add_summary">افزودن انتشارهای جدید پادکست‌های انتخاب‌شده</string>
+    <string name="brink_settings_category_headphones_summary">دکمه‌های قبلی و بعدی، صدای نشانک</string>
+    <string name="brink_settings_category_import_export">درون‌ریزی و برون‌بری</string>
+    <string name="brink_settings_category_import_export_summary">OPML، برنامه‌های دیگر و پشتیبان‌ها</string>
+    <string name="brink_settings_category_privacy_summary">Brink چه چیزی و کجا نگه می‌دارد</string>
+    <string name="brink_settings_category_advanced_summary">دقت جست‌وجو و حافظه پنهان</string>
+    <string name="brink_settings_category_help">راهنما و بازخورد</string>
+    <string name="brink_settings_category_help_summary">مشکلات پخش و عیب‌یابی</string>
+    <string name="brink_settings_category_about_summary">امتیاز دادن به Brink، مجوزها و نسخه</string>
+    <string name="brink_settings_group_general">عمومی</string>
+    <string name="brink_settings_group_queue">صف شما</string>
+    <string name="brink_settings_group_storage">دانلودها و فضای ذخیره‌سازی</string>
+    <string name="brink_settings_group_privacy">حریم خصوصی و پیشرفته</string>
+    <string name="brink_settings_group_help">راهنما و پشتیبانی</string>
+</resources>

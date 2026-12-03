@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Astar, fuaim agus leum</string>
+    <string name="brink_settings_category_general_summary">Astar èisteachd bunaiteach, buaidhean fuaime agus putanan leum</string>
+    <string name="brink_settings_category_playback">Ath-chluich agus Àm cadail</string>
+    <string name="brink_settings_category_playback_summary">Fèin-chluich, tòiseachadh às ùr, tìmearan agus sealladh a\' chluicheadair</string>
+    <string name="brink_settings_category_up_next_summary">Gnìomh thapadh, measgachadh agus gnìomhan grad-shlaighdidh sa chiudha</string>
+    <string name="brink_settings_category_home_sections_summary">Seall no cuir am falach sgeilp Lean ort ag èisteachd</string>
+    <string name="brink_settings_category_notifications_summary">Smachdan mheadhanan, sgrìon glasaidh agus episodan ùra</string>
+    <string name="brink_settings_category_appearance">Coltas is Faireachdainn</string>
+    <string name="brink_settings_category_appearance_summary">Cuspair, obair-ealain, widgets agus ath-ghoiridean</string>
+    <string name="brink_settings_category_inbox">Liostaichean Episod</string>
+    <string name="brink_settings_category_inbox_summary">Putanan episod, uinneagan sgaoilidh, buidhnean agus criathragan</string>
+    <string name="brink_settings_category_storage">Stòras is Dàta</string>
+    <string name="brink_settings_category_storage_summary">Cleachdadh, glanadh, ionad agus dàta mobile</string>
+    <string name="brink_settings_category_auto_archive">Fèin-thasglann</string>
+    <string name="brink_settings_category_auto_archive_summary">Cuir san tasglann episodan a chaidh a chluich agus feadhainn neo-ghnìomhach</string>
+    <string name="brink_settings_category_auto_download_summary">Ri thighinn, episodan ùra, clàran-cluiche agus crìochan</string>
+    <string name="brink_settings_category_auto_add">Cuir ri Ri thighinn gu fèin-obrachail</string>
+    <string name="brink_settings_category_auto_add_summary">Cuir episodan ùra ris o phodcastan taghte</string>
+    <string name="brink_settings_category_headphones_summary">Putanan roimhe is air adhart, fuaim comharra-leabhair</string>
+    <string name="brink_settings_category_import_export">Ion-phortadh is Às-phortadh</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aplacaidean eile agus lethbhric-chùil</string>
+    <string name="brink_settings_category_privacy_summary">Dè a chumas Brink agus càit</string>
+    <string name="brink_settings_category_advanced_summary">Cruinneas lorg agus tasgadh</string>
+    <string name="brink_settings_category_help">Cobhair is fios air ais</string>
+    <string name="brink_settings_category_help_summary">Duilgheadasan ath-chluiche agus diagnosachd</string>
+    <string name="brink_settings_category_about_summary">Rangaich Brink, ceadan-cleachdaidh agus tionndadh</string>
+    <string name="brink_settings_group_general">Coitcheann</string>
+    <string name="brink_settings_group_queue">An Ciudha agad</string>
+    <string name="brink_settings_group_storage">Luchdaidhean sìos is Stòras</string>
+    <string name="brink_settings_group_privacy">Prìobhaideachd is Adhartach</string>
+    <string name="brink_settings_group_help">Cobhair is Taic</string>
+</resources>

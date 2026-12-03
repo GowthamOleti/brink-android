@@ -8,8 +8,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
@@ -82,10 +80,10 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
         Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                ActionIcon(Icons.Default.Close, stringResource(R.string.brink_ui_close_selection_737c4e), enabled = enabled) { selection.clear() }
+                ActionIcon(BrinkSymbols.Close, stringResource(R.string.brink_ui_close_selection_737c4e), enabled = enabled) { selection.clear() }
                 // Selection stops at the batch limit; a further checkbox did nothing and nothing said why.
-                Text(stringResource(R.string.brink_label_selected, selection.ids.size) +
-                    if (selection.ids.size >= PocketCastsSelectionPolicy.LIMIT) " · the most at once" else "",
+                val selected = stringResource(R.string.brink_label_selected, selection.ids.size)
+                Text(if (selection.ids.size >= PocketCastsSelectionPolicy.LIMIT) stringResource(R.string.brink_ui2_selected_at_limit, selected) else selected,
                     Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (state.bulkWorking) BrinkInlineLoadingIndicator()
             }
@@ -93,15 +91,16 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
                 verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.selectShown(shownIds) }, enabled = enabled && shownIds.isNotEmpty(),
-                        contentPadding = PaddingValues(horizontal = BrinkSpacing.small)) {
+                        contentPadding = PaddingValues(horizontal = BrinkSpacing.small),
+                        shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_select_shown))
                     }
                 }
                 BrinkIconActionGroup(listOf(
-                    BrinkIconAction(Icons.Default.PlaylistPlay, "Play selected next", hasSelection && state.connected) { act(BrinkBulkAction.PlayNext) },
-                    if (onInboxArchive == null) BrinkIconAction(Icons.Default.Download, "Download selected", hasSelection) { act(BrinkBulkAction.Download) }
-                    else BrinkIconAction(Icons.Default.Archive, "Archive selected", hasSelection) { onInboxArchive(selection.ids) },
-                    BrinkIconAction(Icons.Default.MoreVert, "More selection actions", hasSelection) { feedback(BrinkHaptic.Press); menu = true },
+                    BrinkIconAction(BrinkSymbols.PlaylistPlay, "Play selected next", hasSelection && state.connected) { act(BrinkBulkAction.PlayNext) },
+                    if (onInboxArchive == null) BrinkIconAction(BrinkSymbols.Download, "Download selected", hasSelection) { act(BrinkBulkAction.Download) }
+                    else BrinkIconAction(BrinkSymbols.Archive, "Archive selected", hasSelection) { onInboxArchive(selection.ids) },
+                    BrinkIconAction(BrinkSymbols.MoreVert, "More selection actions", hasSelection) { feedback(BrinkHaptic.Press); menu = true },
                 )) {
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_end_of_up_next_3b4447)) }, enabled = state.connected, onClick = { act(BrinkBulkAction.PlayLast) })
@@ -126,7 +125,7 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
             }
         }
     }
-    if (playlistPicker) BrinkBottomSheet("Add ${brinkCount(selection.ids.size, "episode")} to playlist", { playlistPicker = false }) { dismiss ->
+    if (playlistPicker) BrinkBottomSheet(pluralStringResource(R.plurals.brink_ui_add_episodes_to_playlist_28f29c, selection.ids.size, selection.ids.size), { playlistPicker = false }) { dismiss ->
         if (state.playlists.isEmpty()) Text(stringResource(R.string.brink_ui_create_a_manual_playlist_in_library_first_868dda))
         else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
             items(state.playlists, key = { it.id }) { playlist ->
@@ -134,7 +133,7 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
                 ListItem(content = { Text(playlist.name) }, supportingContent = { Text(pluralStringResource(R.plurals.brink_queue_episodes, count, count)) },
                     onClick = { feedback(BrinkHaptic.Confirm); model.bulkAddToPlaylist(selection.ids.toList(), playlist.id); dismiss() },
                     enabled = hasSelection,
-                    leadingContent = { Icon(Icons.Default.QueueMusic, null) },
+                    leadingContent = { Icon(BrinkSymbols.QueueMusic, null) },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
             }
         }
@@ -142,6 +141,6 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
     if (removeConfirmation) BrinkAlertDialog(onDismissRequest = { removeConfirmation = false },
         title = { Text(stringResource(R.string.brink_ui_remove_selected_downloads_b2c997)) },
         text = { Text(stringResource(R.string.brink_label_remove_offline_copies_for_up_to_selected_episodes_copi, selection.ids.size)) },
-        confirmButton = { TextButton(enabled = hasSelection, onClick = { removeConfirmation = false; act(BrinkBulkAction.RemoveDownloads) }) { Text(stringResource(R.string.brink_ui_remove_downloads_6ea41d)) } },
-        dismissButton = { TextButton(onClick = { removeConfirmation = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(enabled = hasSelection, onClick = { removeConfirmation = false; act(BrinkBulkAction.RemoveDownloads) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_remove_downloads_6ea41d)) } },
+        dismissButton = { TextButton(onClick = { removeConfirmation = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

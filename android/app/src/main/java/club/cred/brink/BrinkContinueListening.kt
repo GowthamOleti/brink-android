@@ -9,9 +9,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -40,12 +37,14 @@ internal fun rememberBrinkContinueListening(state: BrinkState, model: BrinkViewM
 }
 
 @Composable
-internal fun BrinkContinueListeningHeading(onOpen: () -> Unit, smallLibrary: Boolean) {
-    TextButton(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
-        top = if (smallLibrary) 0.dp else BrinkSpacing.section), contentPadding = PaddingValues(0.dp)) {
-        Text(stringResource(R.string.brink_ui_continue_listening_7d9d58), Modifier.weight(1f),
-            style = MaterialTheme.typography.titleLargeEmphasized, color = MaterialTheme.colorScheme.onSurface)
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurface)
+internal fun BrinkContinueListeningHeading(onOpen: () -> Unit, afterCarousel: Boolean) {
+    TextButton(onClick = onOpen, modifier = Modifier.padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
+        top = if (afterCarousel) BrinkSpacing.section else BrinkSpacing.medium), contentPadding = PaddingValues(0.dp),
+        shapes = ButtonDefaults.shapes()) {
+        Text(stringResource(R.string.brink_ui_continue_listening_7d9d58), Modifier.weight(1f, fill = false),
+            style = MaterialTheme.typography.headlineSmallEmphasized, color = MaterialTheme.colorScheme.onSurface)
+        Spacer(Modifier.width(BrinkSpacing.small))
+        Icon(BrinkSymbols.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -63,7 +62,10 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
                 val position = state.resumes[episode.id]?.positionMs ?: 0
                 val duration = BrinkQueueListeningTime.duration(episode.durationSeconds)
                 val progress = if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
-                BrinkContinueCard(episode, cover = BrinkShapes.ContinueCovers[index.mod(BrinkShapes.ContinueCovers.size)],
+                val showArtwork = remember(state.shows, episode.showId) {
+                    state.shows.firstOrNull { it.id == episode.showId }?.artworkUrl.orEmpty()
+                }
+                BrinkContinueCard(episode, showArtwork, cover = BrinkShapes.ContinueCovers[index.mod(BrinkShapes.ContinueCovers.size)],
                     progress = progress, timeLeft = if (duration > position) brinkDuration(duration - position) else null,
                     canResume = canResume, resume = resume, showMenu = { menu = true }, show = { show(episode.showId) },
                     modifier = Modifier.width(width)) {
@@ -79,26 +81,28 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
  * saturated accent kept for the play button and its progress ring.
  */
 @Composable
-private fun BrinkContinueCard(episode: Episode, cover: androidx.graphics.shapes.RoundedPolygon, progress: Float, timeLeft: String?,
+private fun BrinkContinueCard(episode: Episode, showArtwork: String, cover: androidx.graphics.shapes.RoundedPolygon, progress: Float, timeLeft: String?,
     canResume: Boolean, resume: () -> Unit, showMenu: () -> Unit, show: () -> Unit, modifier: Modifier = Modifier,
     menu: @Composable () -> Unit) {
-    val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home)
-    val palette = rememberCarouselColors(episode.artwork, url)
+    val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home).ifBlank { showArtwork }
+    val fallback = showArtwork.takeUnless { it == url }.orEmpty()
+    val palette = rememberArtworkCardColors(episode.artwork, url, fallback)
     val wavy = rememberBrinkDeviceProfile().decorativeEffects
     MaterialTheme(colorScheme = palette) {
         Surface(modifier, shape = RoundedCornerShape(28.dp), color = palette.background, contentColor = palette.onSurface) {
-            Row(Modifier.fillMaxWidth().combinedClickable(enabled = canResume, onClickLabel = "Resume",
-                onLongClickLabel = "Episode actions", onClick = resume, onLongClick = showMenu)
+            Row(Modifier.fillMaxWidth().combinedClickable(enabled = canResume, onClickLabel = stringResource(R.string.brink_ui_resume_b3bd0b),
+                onLongClickLabel = stringResource(R.string.brink_ui_episode_actions_5fdaa4), onClick = resume, onLongClick = showMenu)
                 .padding(start = BrinkSpacing.medium + BrinkSpacing.small, top = BrinkSpacing.medium + BrinkSpacing.small,
                     bottom = BrinkSpacing.medium + BrinkSpacing.small, end = BrinkSpacing.medium),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium + BrinkSpacing.small), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(68.dp).clip(cover.toShape())) {
-                    Cover(episode.artwork, size = 68.dp, artworkUrl = url, cornerRadius = 0.dp, onClick = show, sampleColorsFromImage = true)
+                    Cover(episode.artwork, size = 68.dp, artworkUrl = url, fallbackArtworkUrl = fallback,
+                        cornerRadius = 0.dp, onClick = show, sampleColorsFromImage = true)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(episode.showTitle.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
                         style = MaterialTheme.typography.labelSmall, color = palette.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(episode.title, style = MaterialTheme.typography.titleSmallEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(episode.title, style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if (timeLeft != null) Text(stringResource(R.string.brink_queue_row_time_left, timeLeft),
                         style = MaterialTheme.typography.labelMedium, color = palette.onSurfaceVariant, maxLines = 1)
                 }
@@ -110,8 +114,8 @@ private fun BrinkContinueCard(episode: Episode, cover: androidx.graphics.shapes.
                     else CircularProgressIndicator(progress = { progress }, Modifier.size(56.dp), color = palette.primary,
                         trackColor = track, strokeWidth = 3.dp)
                     FilledIconButton(onClick = resume, enabled = canResume, shapes = IconButtonDefaults.shapes(),
-                        modifier = Modifier.size(40.dp)) {
-                        Icon(Icons.Default.PlayArrow, "Resume ${episode.title}", Modifier.size(22.dp))
+                        modifier = Modifier.size(44.dp)) {
+                        Icon(BrinkSymbols.PlayArrow, stringResource(R.string.brink_ui_resume_83da73, episode.title), Modifier.size(22.dp))
                     }
                     menu()
                 }
@@ -143,21 +147,21 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
             BrinkFeedSkeleton(compact = false)
         } else if (episodes.isEmpty()) item("empty") {
             EmptyCollection(stringResource(R.string.brink_continue_empty), stringResource(R.string.brink_continue_empty_support),
-                icon = Icons.Default.PauseCircleOutline)
+                icon = BrinkSymbols.PauseCircleOutline, modifier = Modifier.fillParentMaxHeight(.8f))
         }
         if (episodes != null) items(count, key = { episodes[it].id }, contentType = { "resume" }) {
             val episode = episodes[it]
             var menu by remember { mutableStateOf(false) }
             BrinkFeedEpisodeCard(episode, state, BrinkArtworkSurface.Home, onOpen = { open(episode.id) },
-                onShow = { show(episode.showId) }, modifier = Modifier.padding(horizontal = BrinkSpacing.large),
+                onShow = { show(episode.showId) }, modifier = Modifier.padding(horizontal = BrinkSpacing.large), pastelArtwork = true,
                 trailing = {
                     Box {
-                        FilledTonalIconButton(onClick = { menu = true }, shapes = IconButtonDefaults.shapes()) {
-                            Icon(Icons.Default.MoreHoriz, "Options for ${episode.title}")
-                        }
+                        BrinkEpisodeMoreButton(episode.id, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title),
+                            BrinkSymbols.MoreHoriz, MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer,
+                            onClick = { menu = true })
                         BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)
                     }
-                }, footer = { BrinkEpisodeButtons(episode, state, model, { play(episode) }, playLabel = "Resume", showQueue = false, height = 48.dp) })
+                }, footer = { BrinkEpisodeButtons(episode, state, model, { play(episode) }, playLabel = stringResource(R.string.brink_ui_resume_b3bd0b), showQueue = false, height = 48.dp) })
         }
     }
 }
@@ -168,9 +172,9 @@ private fun BrinkContinueEpisodeMenu(expanded: Boolean, close: () -> Unit, episo
     val editable = state.loaded && !state.loadFailed && !state.restoring && !state.bulkWorking
     DropdownMenu(expanded, onDismissRequest = close) {
         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) }, enabled = editable && state.connected,
-            leadingIcon = { Icon(Icons.Default.PlaylistPlay, null) }, onClick = { close(); model.enqueue(episode, true) })
+            leadingIcon = { Icon(BrinkSymbols.PlaylistPlay, null) }, onClick = { close(); model.enqueue(episode, true) })
         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) }, enabled = editable && state.connected,
-            leadingIcon = { Icon(Icons.Default.PlaylistAdd, null) }, onClick = { close(); model.enqueue(episode) })
+            leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) }, onClick = { close(); model.enqueue(episode) })
         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) }, enabled = editable,
             onClick = { close(); model.requestPlaylist(episode.id) })
         DropdownMenuItem(text = { Text(brinkUiLabel("Mark played")) }, enabled = editable, onClick = { close(); model.markCompleted(episode.id) })
@@ -179,6 +183,6 @@ private fun BrinkContinueEpisodeMenu(expanded: Boolean, close: () -> Unit, episo
         DropdownMenuItem(text = { Text(brinkUiLabel("Episode info")) }, onClick = { close(); open(episode.id) })
         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) }, onClick = { close(); show(episode.showId) })
         DropdownMenuItem(text = { Text(stringResource(R.string.brink_continue_remove)) }, enabled = editable,
-            leadingIcon = { Icon(Icons.Default.RemoveCircleOutline, null) }, onClick = { close(); model.removeFromContinueListening(episode.id) })
+            leadingIcon = { Icon(BrinkSymbols.RemoveCircleOutline, null) }, onClick = { close(); model.removeFromContinueListening(episode.id) })
     }
 }

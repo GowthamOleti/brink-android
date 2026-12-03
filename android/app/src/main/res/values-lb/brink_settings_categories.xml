@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Geschwindegkeet, Toun &amp; Iwwersprangen</string>
+    <string name="brink_settings_category_general_summary">Standard-Lauschtergeschwindegkeet, Audioeffekter a Knäppercher fir ze iwwerspringen</string>
+    <string name="brink_settings_category_playback">Playback &amp; Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Autoplay, weiderféieren, Timer an Playeranzeig</string>
+    <string name="brink_settings_category_up_next_summary">Tipp-Aktioun, Zoufallsreiefolleg a Wëschaktioune fir Up Next</string>
+    <string name="brink_settings_category_home_sections_summary">D\'Regal Weiderlauschteren uweisen oder verstoppen</string>
+    <string name="brink_settings_category_notifications_summary">Mediekontrollen, Spärbildschierm an nei Episoden</string>
+    <string name="brink_settings_category_appearance">Ausgesinn a Gefill</string>
+    <string name="brink_settings_category_appearance_summary">Thema, Cover, Widgeten a Ofkierzungen</string>
+    <string name="brink_settings_category_inbox">Episodelëschten</string>
+    <string name="brink_settings_category_inbox_summary">Episodeknäppercher, Verëffentlechungszäitraim, Gruppéierung a Filteren</string>
+    <string name="brink_settings_category_storage">Späicher &amp; Daten</string>
+    <string name="brink_settings_category_storage_summary">Notzung, Opraumen, Plaz a mobil Daten</string>
+    <string name="brink_settings_category_auto_archive">Auto Archiv</string>
+    <string name="brink_settings_category_auto_archive_summary">Gespillt an inaktiv Episoden archivéieren</string>
+    <string name="brink_settings_category_auto_download_summary">Up Next, nei Episoden, Playlëschten a Limiten</string>
+    <string name="brink_settings_category_auto_add">Automatesch bei Up Next derbäisetzen</string>
+    <string name="brink_settings_category_auto_add_summary">Nei Episoden vun ausgewielte Podcasten derbäisetzen</string>
+    <string name="brink_settings_category_headphones_summary">Virdrun- an Nächst-Knäppercher, Lieszeechentoun</string>
+    <string name="brink_settings_category_import_export">Import &amp; Export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aner Apps a Backuppen</string>
+    <string name="brink_settings_category_privacy_summary">Wat Brink späichert a wou</string>
+    <string name="brink_settings_category_advanced_summary">Sichgenauegkeet a Caching</string>
+    <string name="brink_settings_category_help">Hëllef &amp; Feedback</string>
+    <string name="brink_settings_category_help_summary">Playback-Problemer an Diagnos</string>
+    <string name="brink_settings_category_about_summary">Brink bewäerten, Lizenzen a Versioun</string>
+    <string name="brink_settings_group_general">Allgemeng</string>
+    <string name="brink_settings_group_queue">Deng Warteschlaang</string>
+    <string name="brink_settings_group_storage">Downloads &amp; Späicher</string>
+    <string name="brink_settings_group_privacy">Privatsphär &amp; Fortgeschratt</string>
+    <string name="brink_settings_group_help">Hëllef &amp; Support</string>
+</resources>

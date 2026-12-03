@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Sebesség, hang és ugrás</string>
+    <string name="brink_settings_category_general_summary">Alapértelmezett hallgatási sebesség, hanghatások és ugrás gombok</string>
+    <string name="brink_settings_category_playback">Lejátszás és Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Automatikus lejátszás, folytatás, időzítők és a lejátszó megjelenése</string>
+    <string name="brink_settings_category_up_next_summary">Koppintási művelet, keverés és a sor elhúzásos műveletei</string>
+    <string name="brink_settings_category_home_sections_summary">A Hallgatás folytatása sáv megjelenítése vagy elrejtése</string>
+    <string name="brink_settings_category_notifications_summary">Médiavezérlők, zárolt képernyő és új epizódok</string>
+    <string name="brink_settings_category_appearance">Megjelenés és hangulat</string>
+    <string name="brink_settings_category_appearance_summary">Téma, borítók, widgetek és gyorsparancsok</string>
+    <string name="brink_settings_category_inbox">Epizódlisták</string>
+    <string name="brink_settings_category_inbox_summary">Epizódgombok, megjelenési időablakok, csoportosítás és szűrők</string>
+    <string name="brink_settings_category_storage">Tárhely és adatok</string>
+    <string name="brink_settings_category_storage_summary">Használat, takarítás, hely és mobiladat</string>
+    <string name="brink_settings_category_auto_archive">Automatikus archiválás</string>
+    <string name="brink_settings_category_auto_archive_summary">Meghallgatott és inaktív epizódok archiválása</string>
+    <string name="brink_settings_category_auto_download_summary">Következők, új epizódok, lejátszási listák és korlátok</string>
+    <string name="brink_settings_category_auto_add">Automatikus hozzáadás a Következőkhöz</string>
+    <string name="brink_settings_category_auto_add_summary">Új megjelenések hozzáadása a kiválasztott podcastokból</string>
+    <string name="brink_settings_category_headphones_summary">Előző és következő gombok, könyvjelző hangja</string>
+    <string name="brink_settings_category_import_export">Importálás és exportálás</string>
+    <string name="brink_settings_category_import_export_summary">OPML, más alkalmazások és biztonsági mentések</string>
+    <string name="brink_settings_category_privacy_summary">Mit őriz meg a Brink, és hol</string>
+    <string name="brink_settings_category_advanced_summary">Keresési pontosság és gyorsítótárazás</string>
+    <string name="brink_settings_category_help">Súgó és visszajelzés</string>
+    <string name="brink_settings_category_help_summary">Lejátszási problémák és diagnosztika</string>
+    <string name="brink_settings_category_about_summary">A Brink értékelése, licencek és verzió</string>
+    <string name="brink_settings_group_general">Általános</string>
+    <string name="brink_settings_group_queue">A te sorod</string>
+    <string name="brink_settings_group_storage">Letöltések és tárhely</string>
+    <string name="brink_settings_group_privacy">Adatvédelem és speciális</string>
+    <string name="brink_settings_group_help">Súgó és támogatás</string>
+</resources>

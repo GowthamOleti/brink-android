@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.ui.res.stringResource
@@ -40,7 +42,7 @@ internal fun BrinkShowNotes(episode: Episode, onSeek: (Long) -> Unit) {
             NotesDetailState.Loading -> BrinkTextSkeleton(paragraphs = 2)
             NotesDetailState.Failed -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 Text(stringResource(R.string.brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2))
-                TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                TextButton(onClick = { attempt++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }
             is NotesDetailState.Ready -> EpisodeNotes(ready.episode, onSeek)
         }

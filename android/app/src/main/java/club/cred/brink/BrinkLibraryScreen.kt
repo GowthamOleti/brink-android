@@ -11,9 +11,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -174,6 +171,7 @@ internal fun LibraryScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val gutter = BrinkSpacing.large
         val available = (maxWidth - gutter * 2).coerceAtLeast(0.dp)
+        val emptyHeight = maxHeight * .64f
         val folderColumns = if (fontScale >= 1.5f) 1 else ((available + 16.dp) / 150.dp).toInt().coerceIn(1, 5)
         LazyVerticalGrid(
             columns = cells,
@@ -190,7 +188,8 @@ internal fun LibraryScreen(
                 }
                 if (detailShows.isEmpty()) fullLineItem("empty-folder") {
                     val detail = if (openFolder.saved != null) R.string.brink_library_add_shows else R.string.brink_library_caught_up_detail
-                    EmptyCollection(stringResource(R.string.brink_library_empty_folder), stringResource(detail), Icons.Default.Folder) {
+                    EmptyCollection(stringResource(R.string.brink_library_empty_folder), stringResource(detail), BrinkSymbols.Folder,
+                        modifier = Modifier.heightIn(min = emptyHeight)) {
                         if (openFolder.canEdit) BrinkEmptyAction(stringResource(R.string.brink_library_edit_folder)) { editFolder(openFolder) }
                     }
                 } else libraryShowTiles(detailShows, compact = false, showBadge, openShow)
@@ -243,13 +242,14 @@ internal fun LibraryScreen(
                 }
                 when {
                     followed.isEmpty() -> fullLineItem("no-follows") {
-                        EmptyCollection(stringResource(R.string.brink_library_no_follows), stringResource(R.string.brink_library_find_follows), Icons.Default.LibraryMusic) {
-                            BrinkEmptyAction(stringResource(R.string.brink_ui_find_podcasts_6701cc), Icons.Default.Search, discover)
+                        EmptyCollection(stringResource(R.string.brink_library_no_follows), stringResource(R.string.brink_library_find_follows), BrinkSymbols.LibraryMusic,
+                            modifier = Modifier.heightIn(min = emptyHeight)) {
+                            BrinkEmptyAction(stringResource(R.string.brink_ui_find_podcasts_6701cc), BrinkSymbols.Search, discover)
                         }
                     }
                     !searching && matchingShows.isEmpty() && hidden.isNotEmpty() -> fullLineItem("caught-up") {
                         EmptyCollection(stringResource(R.string.brink_library_caught_up),
-                            stringResource(R.string.brink_library_caught_up_detail), Icons.Default.CheckCircle) {
+                            stringResource(R.string.brink_library_caught_up_detail), BrinkSymbols.CheckCircle) {
                             BrinkEmptyAction(stringResource(R.string.brink_library_show_played)) {
                                 model.updateLibrarySettings { it.copy(hidePlayedPodcasts = false) }
                             }
@@ -279,7 +279,7 @@ internal fun LibraryScreen(
                     }
                     else -> fullLineItem("no-matches") {
                         EmptyCollection(stringResource(R.string.brink_library_no_matches),
-                            stringResource(R.string.brink_library_search_empty, trimmedQuery), Icons.Default.Search, BrinkEmptyStyle.Search) {
+                            stringResource(R.string.brink_library_search_empty, trimmedQuery), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
                             BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
                         }
                     }
@@ -397,7 +397,7 @@ private fun LibraryPodcastRow(podcast: Show, badge: @Composable (Show, Modifier)
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 badge(podcast, Modifier)
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(BrinkSymbols.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.background))
     HorizontalDivider(Modifier.padding(start = 84.dp), color = MaterialTheme.colorScheme.outlineVariant)

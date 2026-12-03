@@ -6,11 +6,6 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings as AndroidSettings
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Settings as SettingsIcon
-import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,13 +34,14 @@ internal enum class BrinkEmptyStyle(val pastel: Int) {
 internal fun EmptyCollection(
     title: String,
     message: String,
-    icon: ImageVector = Icons.Default.Headphones,
+    icon: ImageVector = BrinkSymbols.Headphones,
     style: BrinkEmptyStyle = BrinkEmptyStyle.Collection,
     compact: Boolean = false,
+    modifier: Modifier = Modifier,
     action: (@Composable () -> Unit)? = null,
 ) {
     val (container, ink) = brinkPastelPair(style.pastel)
-    Box(Modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else BrinkSpacing.gutter,
+    Box(modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else BrinkSpacing.gutter,
         vertical = BrinkSpacing.medium), contentAlignment = Alignment.Center) {
         Surface(Modifier.widthIn(max = 480.dp).fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -110,10 +106,10 @@ internal fun BrinkOfflineState(message: String, hasContent: Boolean = false, com
         }
     }
     if (hasContent) {
-        BrinkCollectionStatus(title, message, Icons.Default.WifiOff, BrinkEmptyStyle.Offline,
-            Icons.Default.SettingsIcon, label, openSettings)
+        BrinkCollectionStatus(title, message, BrinkSymbols.WifiOff, BrinkEmptyStyle.Offline,
+            BrinkSymbols.SettingsIcon, label, openSettings)
     } else {
-        EmptyCollection(title, message, Icons.Default.WifiOff, BrinkEmptyStyle.Offline, compact) {
+        EmptyCollection(title, message, BrinkSymbols.WifiOff, BrinkEmptyStyle.Offline, compact) {
             BrinkEmptyAction(label, onClick = openSettings)
         }
     }

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Kagancangan, sora &amp; luncat</string>
+    <string name="brink_settings_category_general_summary">Kagancangan ngadengekeun biasa, éfék audio, jeung tombol luncat</string>
+    <string name="brink_settings_category_playback">Playback &amp; Waktu Sare</string>
+    <string name="brink_settings_category_playback_summary">Puter otomatis, neruskeun, timer, jeung témbong pamuter</string>
+    <string name="brink_settings_category_up_next_summary">Aksi toél, acak, jeung aksi gésér antrian</string>
+    <string name="brink_settings_category_home_sections_summary">Témbongkeun atawa sumputkeun rak Teruskeun Ngadengekeun</string>
+    <string name="brink_settings_category_notifications_summary">Kontrol média, layar konci, jeung épisode anyar</string>
+    <string name="brink_settings_category_appearance">Tampilan &amp; Rasa</string>
+    <string name="brink_settings_category_appearance_summary">Téma, sampul, widget, jeung jalan pondok</string>
+    <string name="brink_settings_category_inbox">Daptar Épisode</string>
+    <string name="brink_settings_category_inbox_summary">Tombol épisode, jandéla rilis, pengelompokan, jeung saringan</string>
+    <string name="brink_settings_category_storage">Panyimpenan &amp; Data</string>
+    <string name="brink_settings_category_storage_summary">Pamakéan, beberesih, lokasi, jeung data sélulér</string>
+    <string name="brink_settings_category_auto_archive">Arsip Otomatis</string>
+    <string name="brink_settings_category_auto_archive_summary">Arsipkeun épisode nu geus diputer jeung nu teu aktif</string>
+    <string name="brink_settings_category_auto_download_summary">Salajengna, épisode anyar, playlist, jeung wates</string>
+    <string name="brink_settings_category_auto_add">Tambah Otomatis ka Salajengna</string>
+    <string name="brink_settings_category_auto_add_summary">Tambahkeun rilis anyar tina podcast pilihan</string>
+    <string name="brink_settings_category_headphones_summary">Tombol saacanna jeung salajengna, sora tetengger</string>
+    <string name="brink_settings_category_import_export">Impor &amp; Ékspor</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aplikasi séjén, jeung cadangan</string>
+    <string name="brink_settings_category_privacy_summary">Naon nu disimpen ku Brink jeung di mana</string>
+    <string name="brink_settings_category_advanced_summary">Akurasi seek jeung cache</string>
+    <string name="brink_settings_category_help">Bantuan &amp; pamanggih</string>
+    <string name="brink_settings_category_help_summary">Masalah playback jeung diagnostik</string>
+    <string name="brink_settings_category_about_summary">Pasihan peunteun Brink, lisénsi, jeung vérsi</string>
+    <string name="brink_settings_group_general">Umum</string>
+    <string name="brink_settings_group_queue">Antrian Anjeun</string>
+    <string name="brink_settings_group_storage">Undeuran &amp; Panyimpenan</string>
+    <string name="brink_settings_group_privacy">Privasi &amp; Maju</string>
+    <string name="brink_settings_group_help">Bantuan &amp; Rojongan</string>
+</resources>

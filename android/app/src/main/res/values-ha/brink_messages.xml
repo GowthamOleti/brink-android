@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Mai ƙaddamar da manhajarka na iya ɗaukar ɗan lokaci kafin ya nuna sabon alama</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Ba a iya buɗe mai zaɓar fayil ba. Da fatan a sake gwada fitarwa.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Cire ɓoyewar wani shiri kafin a ɓoye wani.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">An yi alama a matsayin an kunna</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Jerin waƙoƙi ya canza. Sake gwadawa.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Ba a iya loda sabon kashi ba.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Ba a iya kammala wannan buƙatar kunnawa ba. Gwada Bincika ko zaɓi kashi.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Kunnawa ya kasa haɗuwa. Sake buɗe Brink don sake gwadawa.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Ba a iya adana canjinka ba. Da fatan a sake gwadawa.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Ba a iya adana ci gaban sauraro ba. Da fatan a sake gwadawa.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Ba a iya karanta ci gaban sauraron da aka adana ba. An riƙe shi don dawo da shi.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Ba a iya ajiye wani kashi a taska ba.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Ba a iya kammala aikin ajiye Akwati mai shiga a taska ba.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">An adana canje-canjen Akwati mai shiga. Jerin zai wartsake nan ba da jimawa ba.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Ba a iya kammala wannan aikin ajiyewa a taska ba. An riƙe canje-canjen da aka kammala.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Ba a iya kammala sarrafa zazzagewa ba. An riƙe canje-canjen da aka kammala.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Ba a iya kammala mayar da zazzagewa ba. An riƙe waɗanda aka riga aka mayar.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Babu manhajar da za ta iya raba wannan.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Ana yin shirin ka…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Ana yin shirin bidiyonka…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">An sake saita ƙididdigar sauraro</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Ba a iya sake fara wannan kashi ba. Da fatan a sake gwadawa.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Kunnawa ya kasa farawa a wannan wurin. Sake taɓa Kunna.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Jerin Na Gaba ya canza. Sake taɓa Kunna.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Kunnawa ya kasa farawa yayin kiyaye Jerin Na Gaba. Da fatan a sake gwadawa.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Zaɓi kashi don fara sauraro.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Ba a iya adana wannan canjin laburare ba.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Zane-zane za su wartsake yayin da suke bayyana</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Ba a iya wartsake zane-zane ba. Sake gwadawa.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Sake kunnawa ya canza. Sake gwadawa.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">An share Jerin Na Gaba. Dawo da shi daga tarihin jerin.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Ba a iya kawo ƙarshen kunnawa ba. Sake gwadawa.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Ba a iya tsallake wannan sashen talla lafiya ba.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Sake kunnawa ya canza. Sake buɗe ayyukan kashi.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Ba a iya kammala ayyukan kashi ba. Sake gwadawa.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Jerin ya canza, amma ba a iya adana tarihin sokewarsa ba.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Ba a iya jera Jerin Na Gaba ba. Sake gwadawa.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Wannan tarihin jerin na tsohon laburare ne.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Ba a iya dawo da tarihin jerin ba. Da fatan a sake gwadawa.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">An cire daga Jerin Na Gaba</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Sake kunnawa ya canza kafin gyaran jerin. Da fatan a sake gwadawa.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Ba a iya sanya alama a wannan sashe ba.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Ba a iya share babban fayil ɗin alamomi ba. Sake gwadawa.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">An share tarihin sauraro</string>
+    <string name="brink_msg_download_added_cb2f53">An ƙara zazzagewa</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Ana amfani da wannan zazzagewar ko tana cikin Jerin Na Gaba. Cire ta daga Jerin Na Gaba ko ka kawo ƙarshen kunnawa tukuna.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">A bar aƙalla babi ɗaya a zaɓe.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Ba a iya adana zaɓin babi ba.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Zaɓi suna mai inganci da shirye-shirye don wannan tarin.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Gyara jerin waƙoƙi masu wayo da ke amfani da wannan babban fayil kafin a share shi.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Ba a iya loda kashi da aka zaɓa ba.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Zaɓi kashi da ake da su a wannan laburare.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Ba a iya kammala aikin gamayya ba. An riƙe canje-canjen da aka kammala.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Jerin Na Gaba ba komai.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Ba a iya adana tsarin jerin waƙoƙi ba. Sake gwadawa.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">An fitar da kwafin ajiyar laburare. Fayilolin sauti da aka shigo da su suna nan a wannan na\'ura.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">An dawo da laburarenka daga kwafin ajiyar Android ɗinka.</string>
+    <string name="brink_msg_file_renamed_1610cf">An sake sunan fayil</string>
+    <string name="brink_msg_artwork_updated_42b4cb">An sabunta zane</string>
+    <string name="brink_msg_audio_imported_d1d5e5">An shigo da sauti</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Babu abin da za a canza</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Babu ɗaya daga cikin waɗannan da aka ajiye a taska</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Babu ɗaya daga cikin waɗannan da ke cikin Jerin Na Gaba</string>
+    <string name="brink_msg_these_were_already_played_de8420">An riga an kunna waɗannan</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Babu ɗaya daga cikin waɗannan da aka kunna</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">An riga an so waɗannan</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Babu ɗaya daga cikin waɗannan da aka so</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">An riga an zazzage waɗannan</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Babu ɗaya daga cikin waɗannan da ke da zazzagewar da za a cire</string>
+    <string name="brink_msg_episode_archived_e0ad04">An ajiye kashi a taska</string>
+    <string name="brink_msg_episode_unarchived_62130a">An cire kashi daga taska</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Babu kashi da za a ajiye a taska</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Babu kashi da aka ajiye a taska a wannan shirin</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">zazzagewa masu kariya ko marasa samuwa an riƙe su</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Duk zazzagewar tana nan</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Sababbin zazzagewa za su adana a katin SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Sababbin zazzagewa za su adana a ma\'ajiyar waya</string>
+    <string name="brink_msg_playing_on_a1b4b9">Ana kunnawa a %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Ba a iya kunnawa a %1$s ba</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Lasifikar ba ta amsa ba</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Ba a iya ƙirƙirar jerin podcast ɗin ba.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Ba a iya ƙirƙirar katin ba.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Ba a iya ƙirƙirar lambar QR ba.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Ba a iya ƙirƙirar shirin ba.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Ba a iya ƙirƙirar shirin bidiyon ba.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Ba a iya ƙirƙirar taƙaitaccen bayaninka ba.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Ba a iya ƙirƙirar bincike ba.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">An share ma\'ajiyar wucin gadi ta tsallakewa</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Wasu sautunan ma\'ajiyar wucin gadi suna amfani kuma an riƙe su</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">An ƙara zazzagewa ta amfani da bayanan wayar hannu idan an buƙata</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Ba a iya fara wannan zazzagewar yanzu ba. Duba saitunan Wi-Fi da Android Data Saver.</string>
+    <string name="brink_msg_playing_next_b23445">Ana kunnawa na gaba</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">An mayar zuwa ƙarshen Jerin Na Gaba</string>
+    <string name="brink_msg_added_to_up_next_a2f639">An ƙara zuwa Jerin Na Gaba</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Jerin Na Gaba yana wannan tsari tuni</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">An jera jerin. Za a sake gwada adanawa.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">An jera jerin. Ba a iya adana tarihin sokewa ba.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">An jera jerin · Soke a tarihin jerin</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Jerin ya canza. Sake buɗe tarihin jerin ka sake gwadawa.</string>
+    <string name="brink_msg_up_next_restored_4bc669">An dawo da Jerin Na Gaba</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Babu kashi da za a ƙara</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Ba a iya adana tarihin sokewa ba</string>
+    <string name="brink_msg_passage_bookmarked_70066d">An sanya alama a sashen</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">An riga an sanya alama a wannan lokacin</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">An riga an kunna kowane kashi</string>
+    <string name="brink_msg_download_removed_9f4bbd">An cire zazzagewa</string>
+    <string name="brink_msg_download_cancelled_ba5475">An soke zazzagewa</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Wani abu ya faru. Da fatan a sake gwadawa.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Babu sababbin kashi</string>
+    <string name="brink_msg_following_772802">Ana bin %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">An riga an saka a %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">jerin waƙoƙin</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Gauraya a kunne. Za a kunna kashi bazuwar daga Jerin Na Gaba na gaba.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Gauraya a kashe</string>
+    <string name="brink_msg_added_to_b5883c">An ƙara zuwa %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">An dawo da laburaren Google</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">An shigo da laburaren iPhone: %1$s, %2$s da %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">An dawo da laburaren da ya gabata</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">An dawo da kwafin ajiya. Za a iya dawo da laburarenka na baya daga Kwafin Ajiyar Laburare.</string>
+    <string name="brink_msg_file_deleted_80bb63">An share fayil</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Bi shirye-shirye don gina rafinka</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Shirye-shirenka sun sabunta</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Sake gwada shirye-shiryen da ba su samu ba</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Ba a iya fitar da biyan kuɗi ba. Gwada adana fayil ɗin kuma.</string>
+    <string name="brink_msg_unfollowed_ca1081">An daina bin %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">tsohuwar sigar Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Dawo da laburaren da ya gabata?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Maye gurbin wannan laburare?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Wannan zai dawo da laburaren da ke kafin dawo da ka na ƙarshe. Za a riƙe laburarenka na yanzu a matsayin kwafin dawowa.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Kwafin ajiya daga %1$s yana ɗauke da %2$s, %3$s da %4$s, tare da ci gaban sauraronka. Jerin kashi suna sake lodawa daga rafin kowane shiri. Zai maye gurbin laburarenka, bayanan martaba da abubuwan da ka zaɓa. Za a riƙe laburarenka na yanzu a matsayin kwafin dawowa. Fayilolin sauti suna nan a wannan waya.</string>
+    <string name="brink_msg_recover_4addbf">Dawo da</string>
+    <string name="brink_msg_replace_library_d569e7">Maye gurbin laburare</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">An ajiye kashi %1$d a taska</item>
+        <item quantity="other">An ajiye kashi %1$d a taska</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">An cire kashi %1$d daga taska</item>
+        <item quantity="other">An cire kashi %1$d daga taska</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">Ana kunna kashi %1$d na gaba</item>
+        <item quantity="other">Ana kunna kashi %1$d na gaba</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">An ƙara kashi %1$d zuwa Jerin Na Gaba</item>
+        <item quantity="other">An ƙara kashi %1$d zuwa Jerin Na Gaba</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">An cire kashi %1$d daga Jerin Na Gaba</item>
+        <item quantity="other">An cire kashi %1$d daga Jerin Na Gaba</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">An yi alamar kashi %1$d a matsayin an kunna</item>
+        <item quantity="other">An yi alamar kashi %1$d a matsayin an kunna</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">An yi alamar kashi %1$d a matsayin ba a kunna ba</item>
+        <item quantity="other">An yi alamar kashi %1$d a matsayin ba a kunna ba</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">An so kashi %1$d</item>
+        <item quantity="other">An so kashi %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">An daina son kashi %1$d</item>
+        <item quantity="other">An daina son kashi %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">An ƙara zazzagewa %1$d</item>
+        <item quantity="other">An ƙara zazzagewa %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">An cire zazzagewa %1$d</item>
+        <item quantity="other">An cire zazzagewa %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d an riƙe don kunnawa</item>
+        <item quantity="other">%1$d an riƙe don kunnawa</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">An sabunta zazzagewa %1$d</item>
+        <item quantity="other">An sabunta zazzagewa %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">An mayar da zazzagewa %1$d</item>
+        <item quantity="other">An mayar da zazzagewa %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d ya tsaya a wurinsa na asali</item>
+        <item quantity="other">%1$d sun tsaya a wurinsu na asali</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">An ƙara %1$d zuwa Jerin Na Gaba</item>
+        <item quantity="other">An ƙara %1$d zuwa Jerin Na Gaba</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">An tsallake kashi %1$d wanda babu</item>
+        <item quantity="other">An tsallake kashi %1$d waɗanda babu</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">Sabon kashi %1$d</item>
+        <item quantity="other">Sabbin kashi %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d an tsallake ko babu</item>
+        <item quantity="other">%1$d an tsallake ko babu</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">An ƙara kashi %1$d zuwa %2$s</item>
+        <item quantity="other">An ƙara kashi %1$d zuwa %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">An adana kashi %1$d a “%2$s”</item>
+        <item quantity="other">An adana kashi %1$d a “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">Shiri %1$d</item>
+        <item quantity="other">Shirye-shirye %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">Jerin waƙa %1$d</item>
+        <item quantity="other">Jerin waƙoƙi %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">Alama %1$d</item>
+        <item quantity="other">Alamomi %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">An bi podcast %1$d</item>
+        <item quantity="other">An bi podcast %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d an riga an bi</item>
+        <item quantity="other">%1$d an riga an bi</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d babu</item>
+        <item quantity="other">%1$d babu</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">An share fayil %1$d</item>
+        <item quantity="other">An share fayiloli %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">An sabunta %1$d cikin shiri %2$d</item>
+        <item quantity="other">An sabunta %1$d cikin shirye-shirye %2$d</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d yana wartsakewa tuni</item>
+        <item quantity="other">%1$d yana wartsakewa tuni</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d ba shi da rafin mawallafi</item>
+        <item quantity="other">%1$d ba su da rafin mawallafi</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">An fitar da biyan kuɗin podcast %1$d.</item>
+        <item quantity="other">An fitar da biyan kuɗin podcast %1$d.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">Podcast %1$d da ake bi</item>
+        <item quantity="other">Podcast %1$d da ake bi</item>
+    </plurals>
+</resources>

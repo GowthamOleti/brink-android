@@ -75,9 +75,9 @@
     <string name="brink_ui_older_03281c" formatted="false">이전</string>
     <string name="brink_ui_play_436e61" formatted="false">재생</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">에피소드 재생</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">마지막 재생</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">마지막에 재생</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">다음 재생</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">연속 재생 알림</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">알림이 울려도 계속 재생</string>
     <string name="brink_ui_playback_2db1db" formatted="false">재생</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">재생 속도</string>
     <string name="brink_ui_played_900b1e" formatted="false">재생됨</string>
@@ -115,7 +115,7 @@
     <string name="brink_ui_up_next_swipe_4ee858" formatted="false">다음 차례 살짝 밀기</string>
     <string name="brink_ui_website_b5a229" formatted="false">웹사이트</string>
     <string name="brink_ui_following_344b42" formatted="false">팔로우 중</string>
-    <string name="brink_ui_history_0e7696" formatted="false">역사</string>
+    <string name="brink_ui_history_0e7696" formatted="false">기록</string>
     <string name="brink_ui_home_3a7869" formatted="false">홈</string>
     <string name="brink_ui_library_dc20b3" formatted="false">라이브러리</string>
     <string name="brink_ui_pause_858e4b" formatted="false">일시 중지</string>

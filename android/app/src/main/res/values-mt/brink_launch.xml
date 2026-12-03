@@ -101,7 +101,7 @@
     <string name="brink_assistant_playback_channel">Talbiet ta\' daqq</string>
     <string name="brink_assistant_playback_message">Tektek in-notifika Brink biex tiftaħ l-episodju, imbagħad agħfas Play.</string>
     <string name="brink_assistant_playback_title">Iftaħ episodju fi Brink</string>
-    <string name="brink_backup_cloud_included">Google Drive iżomm kopji privati ​​ta\' wirjiet li ssegwi, likes, Up Next, playlists, bookmarks, progress tas-smigħ u stats, profil tiegħek, u preferenzi. In-noti tal-ispettaklu tal-episodji jerġgħu lura mill-għalf ta’ kull podcast wara restawr, u tista’ terġa’ tniżżel episodji. Ixgħel backups awdjo importati biex issalva l-fajls tiegħek stess.</string>
+    <string name="brink_backup_cloud_included">Google Drive iżomm kopji privati ta\' wirjiet li ssegwi, likes, Up Next, playlists, bookmarks, progress tas-smigħ u stats, profil tiegħek, u preferenzi. In-noti tal-ispettaklu tal-episodji jerġgħu lura mill-għalf ta’ kull podcast wara restawr, u tista’ terġa’ tniżżel episodji. Ixgħel backups awdjo importati biex issalva l-fajls tiegħek stess.</string>
     <string name="brink_backup_google_drive">Google Drive</string>
     <string name="brink_backup_include_audio">Agħmel backup awdjo importat</string>
     <string name="brink_backup_include_audio_detail">Tella l-fajls li timporta fil-ħażna privata tiegħek Google Drive. Verżjonijiet tal-backup eżistenti jżommu l-kopji tagħhom jekk itfi dan.</string>
@@ -200,7 +200,7 @@
     <string name="brink_empty_inbox_yesterday">L-ebda ħruġ ilbieraħ</string>
     <string name="brink_empty_internet_settings">Issettjar tal-Internet</string>
     <string name="brink_empty_liked">Ebda episodji gustado</string>
-    <string name="brink_empty_liked_support">Bħal episodju biex issibha hawn.</string>
+    <string name="brink_empty_liked_support">Immarka episodju bħala Għoġobni biex issibu hawn.</string>
     <string name="brink_empty_offline">Ebda konnessjoni tal-internet</string>
     <string name="brink_empty_offline_chapters">Qabbad mal-internet biex tagħbija markaturi tal-kapitoli għal dan l-episodju.</string>
     <string name="brink_empty_offline_inbox">Qabbad biex tiċċekkja l-podcasts segwiti tiegħek għal episodji ġodda.</string>
@@ -240,7 +240,7 @@
     <string name="brink_history_undated">Data tas-smigħ mhux magħrufa</string>
     <string name="brink_history_yesterday">Ilbieraħ</string>
     <string name="brink_home_filter_priority">Prijorità</string>
-    <string name="brink_home_filter_releases">Filtru rilaxxi</string>
+    <string name="brink_home_filter_releases">Iffiltra l-ħarġiet</string>
     <string name="brink_home_filter_this_week">Din il-ġimgħa</string>
     <string name="brink_home_filter_yesterday">Ilbieraħ</string>
     <string name="brink_inbox_expected_empty">L-ebda ħruġ mhu mistenni llum jew għada.</string>
@@ -265,16 +265,17 @@
     <string name="brink_label_archive_these_and_older">Arkivja dawn u aktar antiki (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d episodji disponibbli</string>
     <string name="brink_label_brink_action">Brink azzjoni</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Abbonamenti kompluti jinżammu. Importa l-fajl mill-ġdid biex terġa \'tipprova; is-segwenti eżistenti jinqabżu.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Abbonamenti kompluti jinżammu. Importa l-fajl mill-ġdid biex terġa\' tipprova; il-programmi li diġà ssegwi jinqabżu.</string>
     <string name="brink_label_customize_inbox">Ippersonalizza Inbox</string>
     <string name="brink_label_delete">Ħassar %1$s?</string>
+    <string name="brink_bookmark_delete_title">Tħassar dan il-bookmark?</string>
     <string name="brink_label_downloaded">%1$d imniżżel</string>
     <string name="brink_label_episode_artwork">Xogħol artistiku tal-episodju: %1$s</string>
     <string name="brink_label_episodes">%1$d episodji</string>
     <string name="brink_label_episodes_2">%1$s episodji</string>
     <string name="brink_label_filters">Filtri</string>
     <string name="brink_label_group">Grupp</string>
-    <string name="brink_label_hide_played">Hide lagħbu</string>
+    <string name="brink_label_hide_played">Aħbi dawk li ndaqqu</string>
     <string name="brink_label_hide_show_from_inbox">Aħbi l-ispettaklu mill-Inbox</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s mhux imniżżel. L-istreaming juża data mobbli.</string>
     <string name="brink_label_length_genre_filters">Filtri tat-tul u tal-ġeneri</string>
@@ -291,13 +292,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">L-ebda Sonos kelliema ma nstab. Kun żgur li dan it-telefon ikun fuq l-istess Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d minn %2$d iċċekkjati · %3$d segwiti · %4$d mhux disponibbli</string>
     <string name="brink_label_page">Paġna %1$d</string>
-    <string name="brink_label_played_inactive">Lagħbu: %1$s · Inattiv: %2$s</string>
+    <string name="brink_label_played_inactive">Indaqqu: %1$s · Inattiv: %2$s</string>
     <string name="brink_label_podcast_import">Importazzjoni tal-podcast</string>
     <string name="brink_label_preview_of_the_first_episodes">Preview tal-ewwel %1$d episodji</string>
     <string name="brink_label_releases_from">Rilaxxi minn</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Neħħi %1$s u l-awdjo tiegħu minn dan l-apparat. Dan ma jistax jitneħħa.</string>
     <string name="brink_label_remove_from">Neħħi minn %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Neħħi kopji offline għal sa %1$d episodji magħżula. Il-kopji li qed jintlaqgħu bħalissa jew f\'Up Next jinżammu. Episodji u mumenti salvati jibqgħu fil-librerija tiegħek.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Neħħi kopji offline għal sa %1$d episodji magħżula. Il-kopji li qed jindaqqu bħalissa jew f\'Up Next jinżammu. Episodji u mumenti salvati jibqgħu fil-librerija tiegħek.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Neħħi %1$d episodji ta\' stennija. L-episodju tal-logħob jibqa\' jilgħab, u tista\' tirrestawra l-lista mill-istorja tal-kju.</string>
     <string name="brink_label_rows">Ringieli</string>
     <string name="brink_label_saved_at">Salvat fi %1$s</string>
@@ -308,11 +309,11 @@
     <string name="brink_label_selected">%1$d magħżula</string>
     <string name="brink_label_share_podcasts">Aqsam %1$d podcasts</string>
     <string name="brink_label_show">Uri</string>
-    <string name="brink_label_shuffle_up_next">Shuffle Up Li jmiss</string>
+    <string name="brink_label_shuffle_up_next">Ħawwad Up Next</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos tixxandar l-awdjo tal-pubblikatur direttament. It-tirqim tas-silenzju u t-tisħiħ tal-volum japplikaw biss fuq dan it-telefon.</string>
     <string name="brink_label_sort">Issortja</string>
     <string name="brink_label_speaker_controls">Kontrolli tal-ispeaker</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Kelliema dwar dan Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Altoparlanti fuq dan il-Wi-Fi</string>
     <string name="brink_label_stop_and_continue_on_phone">Waqqaf u kompli fuq it-telefon</string>
     <string name="brink_label_stop_import">Waqqaf l-importazzjoni</string>
     <string name="brink_label_unhide">Ħabi</string>
@@ -335,7 +336,7 @@
     <string name="brink_library_empty_folder">L-ebda wirja f\'dan il-folder</string>
     <string name="brink_library_find_follows">Sib podcasts biex tibda tibni l-Librerija tiegħek.</string>
     <string name="brink_library_folder_actions">Azzjonijiet tal-folders</string>
-    <string name="brink_library_folder_selected_count">Wiri · %1$d magħżula</string>
+    <string name="brink_library_folder_selected_count">Programmi · %1$d magħżula</string>
     <string name="brink_library_hide_played">Aħbi Wirjiet Lagħbu</string>
     <string name="brink_library_large_grid">Grilja kbira</string>
     <string name="brink_library_liked">Għoġobni</string>
@@ -353,7 +354,7 @@
     <string name="brink_library_share_shows">Aqsam Wirjiet</string>
     <string name="brink_library_show_played">Uri Wirjiet Lagħbu</string>
     <string name="brink_library_sort_by">Sort By</string>
-    <string name="brink_library_suggestions_empty">Is-suġġerimenti jidhru meta wirjiet mhux ippreżentati jaqsmu kategorija.</string>
+    <string name="brink_library_suggestions_empty">Is-suġġerimenti jidhru meta programmi mhux f\'folder ikollhom l-istess kategorija.</string>
     <string name="brink_library_your_podcasts">Il-podcasts tiegħek</string>
     <string name="brink_link_accounts">Link kontijiet Apple u Google</string>
     <string name="brink_link_already_linked">Wieħed minn dawn il-kontijiet diġà għandu link għal librerija. Skonnettja dik il-link qabel ma tagħżel kont ieħor.</string>
@@ -372,8 +373,8 @@
     <string name="brink_nav_inbox">Inbox</string>
     <string name="brink_notification_refresh_channel">Aġġorna l-podcast</string>
     <string name="brink_notification_refresh_progress">%1$d ta’ %2$d juri</string>
-    <string name="brink_notification_refreshing">Podcasts iġjeniċi</string>
-    <string name="brink_notification_reminder_body">Il-podcasts tiegħek u Up Next huma lesti meta tkun int.</string>
+    <string name="brink_notification_refreshing">Qed jiġġeddu l-podcasts</string>
+    <string name="brink_notification_reminder_body">Il-podcasts tiegħek u Up Next huma lesti meta tkun lest int.</string>
     <string name="brink_notification_reminder_channel">Tfakkiriet tas-smigħ</string>
     <string name="brink_notification_reminder_title">Ħin għal smigħ tajjeb</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -387,11 +388,11 @@
     <string name="brink_onboarding_dismiss">Tkeċċi</string>
     <string name="brink_onboarding_done">Magħmul</string>
     <string name="brink_onboarding_error">Xi ħaġa marret ħażin. Erġa\' pprova.</string>
-    <string name="brink_onboarding_following">Wara</string>
+    <string name="brink_onboarding_following">Segwiti</string>
     <string name="brink_onboarding_google">Kompli bil-Google</string>
     <string name="brink_onboarding_guest">Kompli bħala mistieden</string>
     <string name="brink_onboarding_import_action">Importazzjoni</string>
-    <string name="brink_onboarding_import_detail">Ġib fuq il-podcasts li diġà ssegwi minn Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Ġib il-podcasts li diġà ssegwi f’Pocket Casts u f’apps oħra tal-podcasts.</string>
     <string name="brink_onboarding_import_progress">%1$d ta’ %2$d iċċekkjat</string>
     <string name="brink_onboarding_import_skip">Aqbeż għalissa</string>
     <string name="brink_onboarding_import_summary">%1$d segwit · %2$d diġà segwit · %3$d mhux disponibbli</string>
@@ -402,7 +403,7 @@
     <string name="brink_onboarding_no_feeds_saved">Xi podcasts ma setgħux jiġu segwiti. Erġa\' pprova jew agħżel wirjiet oħra.</string>
     <string name="brink_onboarding_opml_card_detail">Agħżel fajl ta\' abbonamenti esportat minn Pocket Casts.</string>
     <string name="brink_onboarding_opml_help">Kif nista\' nikseb fajl OPML?</string>
-    <string name="brink_onboarding_opml_help_footnote">Fajl OPML iġib fuq il-wirjiet segwiti tiegħek. L-episodji milgħuba u l-pożizzjonijiet tas-smigħ ma jgħaddux.</string>
+    <string name="brink_onboarding_opml_help_footnote">Fajl OPML iġib il-programmi li ssegwi. L-episodji li ndaqqu u l-pożizzjonijiet tas-smigħ ma jgħaddux.</string>
     <string name="brink_onboarding_opml_help_title">Esporta fajl OPML.</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">Tektek Import &amp; Export OPML.</string>
@@ -425,13 +426,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Ebda wirjiet imqabbla. Ipprova screenshots bl-ismijiet sħaħ juru viżibbli.</string>
     <string name="brink_onboarding_screenshot_read_as">Aqra bħala %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink ma setgħetx jaqra dawk il-screenshots. Agħżel immaġini differenti u erġa\' pprova.</string>
-    <string name="brink_onboarding_screenshot_review">Irrevedi logħbiet</string>
+    <string name="brink_onboarding_screenshot_review">Irrevedi r-riżultati</string>
     <string name="brink_onboarding_screenshot_review_detail">Agħżel il-wirjiet li trid issegwi.</string>
     <string name="brink_onboarding_screenshot_scanning">Qed tfittex ismijiet tal-podcasts...</string>
     <string name="brink_onboarding_screenshot_tip_library">F\'Pocket Casts, iftaħ Podcasts, tektek il-menu bi tliet tikek, imbagħad agħżel Lista taħt Layout.</string>
     <string name="brink_onboarding_screenshot_tip_names">Żomm l-ismijiet tal-ispettakli kompletament viżibbli. Tista\' tagħżel sa 10 screenshots.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink jaqra l-immaġini fuq dan l-apparat u juża l-ismijiet tal-wiri probabbli għat-tfittxija fid-direttorju.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Irrevedi l-logħbiet u agħżel liema turi li ssegwi.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Irrevedi r-riżultati li jaqblu u agħżel liema programmi ssegwi.</string>
     <string name="brink_onboarding_screenshot_title">Itella screenshots</string>
     <string name="brink_onboarding_screenshot_unavailable">It-tfittxija tal-podcast mhix disponibbli. Erġa\' qabbad u erġa\' pprova.</string>
     <string name="brink_onboarding_search">Fittex podcasts</string>
@@ -441,14 +442,16 @@
     <string name="brink_onboarding_signing_in">Iffirmar...</string>
     <string name="brink_onboarding_start">Ibda tisma</string>
     <string name="brink_onboarding_suggestions">Agħżel podcasts li ssegwi</string>
-    <string name="brink_onboarding_suggestions_detail">Segwi ftit wirjiet biex tibda. L-għalf tiegħek jikber madwarhom.</string>
+    <string name="brink_onboarding_suggestions_detail">Segwi ftit programmi biex tibda. Il-feed tiegħek jikber madwarhom.</string>
+    <string name="brink_onboarding_follow_requirement">Segwi mill-inqas %1$d podcasts biex tlesti s-setup ta’ Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d minn %2$d podcasts</string>
     <string name="brink_onboarding_tap_to_continue">Tektek kullimkien biex tkompli</string>
-    <string name="brink_onboarding_top_chart">Fuq fi %1$s</string>
+    <string name="brink_onboarding_top_chart">L-aqwa f\'%1$s</string>
     <string name="brink_onboarding_topics">Agħżel dak li tħobb</string>
     <string name="brink_onboarding_topics_detail">Tektek is-suġġetti li jħossu bħalek. Brink ikompli titgħallem hekk kif tisma’.</string>
     <string name="brink_open_show">Wirja miftuħa</string>
     <string name="brink_playback_audio">Veloċità u ħoss</string>
-    <string name="brink_playback_autoplay">Kompli tilgħab wara Up Next</string>
+    <string name="brink_playback_autoplay">Kompli doqq wara Up Next</string>
     <string name="brink_playback_custom_audio">Ippersonalizza l-veloċità u l-ħoss</string>
     <string name="brink_playback_custom_skip">Ippersonalizza l-buttuni ta\' skip</string>
     <string name="brink_playback_defaults_summary">Użat minn podcasts li jsegwu l-inadempjenzi tal-app.</string>
@@ -470,9 +473,9 @@
     <string name="brink_player_episode_video">Episodju video</string>
     <string name="brink_player_move_earlier">Mexxi %1$s aktar kmieni</string>
     <string name="brink_player_move_later">Mexxi %1$s aktar tard</string>
-    <string name="brink_player_move_to_top_of_more">Mexxi %1$s fil-quċċata ta \'Aktar</string>
+    <string name="brink_player_move_to_top_of_more">Mexxi %1$s fil-quċċata ta\' Aktar</string>
     <string name="brink_player_position">Pożizzjoni tal-qari</string>
-    <string name="brink_player_prioritize_more_actions">Prijoritizza Aktar azzjonijiet</string>
+    <string name="brink_player_prioritize_more_actions">Prijoritizza l-azzjonijiet f\'Aktar</string>
     <string name="brink_player_prioritize_more_actions_hint">Agħżel liema shortcuts jidhru l-ewwel f\'Aktar.</string>
     <string name="brink_player_speed_description">Veloċità tal-qari, %1$s darbiet</string>
     <string name="brink_player_strip">Strixxa tal-Plejer</string>
@@ -489,11 +492,11 @@
     <string name="brink_podcast_settings_pin_summary">Iftaħ dan il-podcast mill-iskrin tad-dar tiegħek</string>
     <string name="brink_podcast_settings_playback_summary">Veloċità, ħoss u qbiż</string>
     <string name="brink_podcast_settings_playlists_summary">Inkludi dan il-podcast fil-playlists intelliġenti</string>
-    <string name="brink_podcast_settings_priority">Prijoritizza fuq id-Dar</string>
+    <string name="brink_podcast_settings_priority">Prijoritizza fil-Paġna ewlenija</string>
     <string name="brink_podcast_settings_queue_summary">Żid episodji ġodda għal Up Next</string>
     <string name="brink_podcast_settings_sort_group">Issortjar u raggruppament</string>
     <string name="brink_podcast_settings_title">Settings tal-podcast</string>
-    <string name="brink_preview_show">Preview show</string>
+    <string name="brink_preview_show">Ara l-programm minn qabel</string>
     <string name="brink_profile_choose_photo">Agħżel ir-ritratt</string>
     <string name="brink_profile_edit_photo">Editja ritratt tal-profil</string>
     <string name="brink_profile_listened_for">Int smajt għalih</string>
@@ -501,6 +504,7 @@
     <string name="brink_profile_photo_picker_failed">Il-picker tar-ritratti ma setax jiftaħ. Erġa\' pprova.</string>
     <string name="brink_profile_remove_photo">Neħħi r-ritratt</string>
     <string name="brink_profile_system_notifications">Notifiki tas-sistema</string>
+    <string name="brink_profile_backup_account_detail">Immaniġġja l-backups u ara l-verżjonijiet issejvjati.</string>
     <string name="brink_profile_theme">Modalità tad-dawl u dlam</string>
     <string name="brink_profile_view_stats">Ara l-istatistiċi tas-smigħ</string>
     <string name="brink_publisher_ad_skip">Aqbeż reklam immarkat mill-pubblikatur</string>
@@ -508,18 +512,18 @@
     <string name="brink_queue_hide_search">Aħbi t-tfittxija</string>
     <string name="brink_queue_history_add_missing">Żid episodji nieqsa</string>
     <string name="brink_queue_history_replace">Ibdel Up Next</string>
-    <string name="brink_queue_history_replace_description">L-episodji salvati se jieħdu post l-episodji ta\' stennija. L-episodju tal-logħob tiegħek jibqa\' fejn hu.</string>
+    <string name="brink_queue_history_replace_description">L-episodji salvati se jieħdu post l-episodji li qed jistennew. L-episodju li qed idoqq jibqa\' fejn hu.</string>
     <string name="brink_queue_history_replace_title">Ibdel il-kju Up Next tiegħek?</string>
     <string name="brink_queue_open_inbox">Iftaħ Inbox</string>
     <string name="brink_queue_play_time">Ilgħab · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s telaq</string>
+    <string name="brink_queue_row_time_left">Fadal %1$s</string>
     <string name="brink_queue_search">Fittex Up Next</string>
     <string name="brink_queue_search_count">%1$d ta\' %2$d episodji jaqblu</string>
     <string name="brink_queue_search_failed">Up Next ma setax jiġi mfittex</string>
     <string name="brink_queue_search_hint">Uri, episodju, jew nota</string>
-    <string name="brink_queue_searching">Qed Infittex Li Jmiss...</string>
+    <string name="brink_queue_searching">Qed infittex f\'Up Next…</string>
     <string name="brink_queue_time_known">%1$s · %2$s magħrufa</string>
-    <string name="brink_queue_time_left">%1$s · %2$s xellug</string>
+    <string name="brink_queue_time_left">%1$s · fadal %2$s</string>
     <string name="brink_search_bookmarks">Fittex bookmarks</string>
     <string name="brink_search_collection">Fittex episodji</string>
     <string name="brink_search_downloads">Fittex downloads</string>
@@ -528,8 +532,8 @@
     <string name="brink_select_shown">Agħżel murija</string>
     <string name="brink_settings_home_sections">Sezzjonijiet tad-Dar</string>
     <string name="brink_settings_update_preferences">Aġġorna l-Preferenzi</string>
-    <string name="brink_show_listened">%1$s ta’ %2$s sema’</string>
-    <string name="brink_show_listened_unknown_duration">%1$s sema’</string>
+    <string name="brink_show_listened">Instemgħu %1$s minn %2$s</string>
+    <string name="brink_show_listened_unknown_duration">Instemgħu %1$s</string>
     <string name="brink_sleep_timer_notification">Brink sleep timer</string>
     <string name="brink_sleep_timer_remaining">Ħin li fadal</string>
     <string name="brink_stats_all_time">Il-ħin kollu</string>
@@ -538,13 +542,18 @@
     <string name="brink_stats_this_year">Din is-sena</string>
     <string name="brink_strip_loading">Daqq tat-tagħbija</string>
     <string name="brink_strip_more_actions">Aktar azzjonijiet ta\' daqq</string>
-    <string name="brink_strip_open_player">Plejer miftuħ għal %1$s</string>
+    <string name="brink_strip_open_player">Iftaħ il-plejer għal %1$s</string>
     <string name="brink_strip_skip_back">Lura %1$d sekondi</string>
     <string name="brink_strip_skip_forward">Quddiem %1$d sekondi</string>
     <string name="brink_strip_timer_off">Timer mitfi</string>
     <string name="brink_strip_timer_on">Timer mixgħul</string>
     <string name="brink_sync_checking">Tiċċekkja Google Drive għal-librerija tiegħek...</string>
-    <string name="brink_sync_continue_offline">Kompli waqt li s-sinkronizzazzjoni tkun pendenti</string>
+    <string name="brink_sync_continue_offline">Kompli waqt li Brink jiċċekkja</string>
+    <string name="brink_sync_recovery_waiting">Qed nistennew sakemm il-librerija tiegħek tkun lesta biex tiġi rrestawrata</string>
+    <string name="brink_sync_recovery_review">Instab backup f’dan il-kont Google</string>
+    <string name="brink_sync_recovery_permission">Ippermetti l-aċċess għal Google Drive biex tiċċekkja l-backup tiegħek ta’ Brink</string>
+    <string name="brink_sync_recovery_failed">Brink ma setax jiċċekkja għal backup. Il-librerija tiegħek hija sigura fuq dan it-telefon.</string>
+    <string name="brink_sync_recovery_retry">Iċċekkja għal backup</string>
     <string name="brink_sync_failed">Google sync ma setgħetx tispiċċa. Il-librerija lokali tiegħek hija ssejvjata fuq dan it-telefon.</string>
     <string name="brink_sync_no_backup">Għad m\'hemm l-ebda librerija ssejvjata f\'dan il-kont Google</string>
     <string name="brink_sync_now">Issinkronizza issa</string>
@@ -600,7 +609,7 @@
     <string name="brink_ui_apply_31e392" formatted="false">Applika</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Applika bidliet għal</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Applika għal podcasts eżistenti</string>
-    <string name="brink_ui_archive_534112" formatted="false">Arkivju...</string>
+    <string name="brink_ui_archive_534112" formatted="false">Arkivja…</string>
     <string name="brink_ui_archive_66f480" formatted="false">Arkivju</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Arkivja l-episodji kollha milgħuba...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arkivju u żamma</string>
@@ -610,7 +619,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Arkivju lagħbu episodji</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">L-episodji arkivjati huma moħbija mill-għalf tiegħek. Kopji offline u entrati pendenti fil-kju jitneħħew; storja tas-smigħ, likes u bookmarks jibqgħu salvati.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Arkivji l-episodju li qed jilgħab u jilgħab dak li jmiss</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Irranġa ordni apposta...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Irranġa sekwenza personalizzata…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Xogħol artistiku u kontrolli daqq</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Xogħol artistiku fuq lock screen</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Staqsi qabel tilgħab episodju li ma jkunx jitniżżel</string>
@@ -629,9 +638,9 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Il-backups Awtomatiċi tas-Drive se jieqfu fuq dan it-telefon. Il-librerija tiegħek hawn u l-backups tiegħek f\'Google Drive jinżammu.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Downloads awtomatiċi tal-playlist</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Is-settings tal-kju awtomatiċi ma setgħux jitgħabbew.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Regoli awtomatiċi jżommu l-episodju attwali, Up Next u bookmarks. L-episodji li għoġbu jinżammu sakemm ma jkunux attivati ​​hawn fuq. L-unarkivjar jerġa\' jġib il-viżibilità mingħajr ma jerġa\' tniżżel.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Awtomatiku Sa Jmiss</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcasts Awtomatiċi Up Next</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Regoli awtomatiċi jżommu l-episodju attwali, Up Next u bookmarks. L-episodji li għoġbu jinżammu sakemm ma jkunux attivati hawn fuq. L-unarkivjar jerġa\' jġib il-viżibilità mingħajr ma jerġa\' tniżżel.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Up Next awtomatiku</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcasts għal Up Next awtomatiku</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Ix-xogħol awtomatiku jistenna għal batterija u ħażna adegwati. Android jista’ jdewwemha. L-istreaming cache huwa temporanju; uża Niżżel għal kopja offline salvata.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Segwi podcast awtomatikament meta tilgħab wieħed mill-episodji tiegħu</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Awtomatiku</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink jerġa\' jniżżel kull episodju salvat fil-post il-ġdid u jneħħi l-kopja l-antika. L-episodji jinxtraw sakemm tintemm il-kopja l-ġdida tagħhom.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink għal Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink m\'għandha l-ebda kontijiet, reklami, analitiċi jew traċċar. Il-librerija, l-istorja tas-smigħ u l-istatistiċi tiegħek jibqgħu fuq dan it-telefon;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink jibqa iswed, abjad u griż; xogħol ta\' l-arti jipprovdi l-kulur.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink jibqa\' iswed, abjad u griż; l-immaġni tal-qoxra tipprovdi l-kulur.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink websajt</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache episodju kollu waqt streaming</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Ikkanċella</string>
@@ -665,7 +674,7 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Ibdel it-tajmer</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Il-bidliet japplikaw għal dan il-podcast</string>
     <string name="brink_ui_chapters_983137" formatted="false">Kapitli</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Iċċekkja għal episodji ġodda għal twissijiet, Up Next awtomatiku u downloads. Il-ftuħ ta’ spettaklu dejjem jġedded.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Iċċekkja għal episodji ġodda għal twissijiet, Up Next awtomatiku u downloads. Il-ftuħ ta\' programm dejjem jaġġornah.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Agħżel backup Brink Android.</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Agħżel kollezzjoni mil-Librerija.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Agħżel tul jew tmiem ġdid</string>
@@ -676,10 +685,10 @@
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Agħżel intervalli għal dan il-podcast</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Agħżel OPML fajl</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Agħżel podcasts</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Agħżel shortcuts u l-ordni tagħhom. Oħrajn jibqgħu taħt More.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Agħżel shortcuts u l-ordni tagħhom. Oħrajn jibqgħu taħt Aktar.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Agħżel wirjiet</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Agħżel wirjiet mis-settings tal-ispettaklu tagħhom. It-tniżżil eżistenti jinżammu meta jinbidel dan il-limitu.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Agħżel il-buttuna tar-ringiela prinċipali u l-ewwel swipe fil-kju. Il-logħob espliċitu u l-azzjonijiet fil-kju jibqgħu f\'Aktar.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Agħżel il-buttuna tar-ringiela prinċipali u l-ewwel swipe fil-kju. L-azzjonijiet espliċiti Play u tal-kju jibqgħu f\'Aktar.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Agħżel il-ħoss u l-vibrazzjoni tal-episodju l-ġdid f\'settings Android.</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Agħżel suġġetti biex tippersonalizza l-iskoperta</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Agħżel sa 100 podcasts. Ir-riċevituri jistgħu jimportaw dan il-fajl OPML; fih links tal-għalf u l-ebda storja tas-smigħ.</string>
@@ -687,8 +696,8 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Agħżel fejn jidhru r-rilaxxi futuri minn dan il-podcast.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Agħżel liema playlists intelliġenti jinkludu episodji minn dan l-ispettaklu.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Naddaf lagħbu downloads awtomatiċi</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Ċara</string>
-    <string name="brink_ui_clear_all_29a390" formatted="false">Ċara kollox</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Naddaf</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Naddaf kollox</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Cache ċara ta\' l-arti</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Tiftix ċar fil-bookmarks</string>
     <string name="brink_ui_clear_history_496121" formatted="false">Storja ċara</string>
@@ -698,13 +707,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">Tiftix ċar</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Ċar il-cache tal-istreaming</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Tfittxija ċara tat-traskrizzjoni</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Clear Up Next</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Iċċara Li jmiss?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Naddaf Up Next</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Tnaddaf Up Next?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">Agħlaq il-bookmarks</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">Agħlaq plejer</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Agħlaq it-tfittxija</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Agħlaq l-għażla</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Agħlaq turi bookmarks</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Agħlaq il-bookmarks tal-programm</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Kulur</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widget tal-plejer kompatt</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Qabbad Google Drive</string>
@@ -721,7 +730,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Episodju kurrenti</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Timer kurrenti</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Azzjonijiet tal-midja personalizzati</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Ordni tad-dwana</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Sekwenza personalizzata</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Daqq personalizzat</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Intervalli ta\' skip personalizzati</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Tfakkira ta \'smigħ ta\' kuljum</string>
@@ -738,7 +747,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Skonnettja</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Skonnettja Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Skonnettja Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Skopri u fittex ir-reġjun</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Reġjun għal Skopri u Fittex</string>
     <string name="brink_ui_display_34e108" formatted="false">Wiri</string>
     <string name="brink_ui_done_11a676" formatted="false">Magħmul</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Niżżel kollha...</string>
@@ -756,7 +765,7 @@
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Downloads fuq data mobbli</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Shortcut tat-tniżżil</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Tul ta\' żmien</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ordnijiet ta\' tul ta\' żmien jammontaw għal ħin li diġà smajt.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Is-sekwenzi skont it-tul iqisu l-ħin li diġà smajt.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Editja l-isem</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Tmiem daqq</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Azzjonijiet tal-episodju</string>
@@ -794,14 +803,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Segwi għalf RSS.</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Segwi kull podcast f\'fajl ta\' abbonament esportat</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Segwi l-plejbek</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Segwi wirjiet li tilgħab</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Wirjiet segwiti, likes, Up Next, playlists, bookmarks, progress tas-smigħ, profil, u preferenzi. It-tniżżil tal-awdjo u l-fajls tal-awdjo importati jibqgħu fuq it-telefon tiegħek. Il-backups huma dejta tal-app privata fil-Google Drive tiegħek; ma jissinkronizzawx ma \'iCloud jew jingħaqdu bidliet bejn apparati.</string>
-    <string name="brink_ui_following_344b42" formatted="false">Wara</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Segwi programmi li ddoqq</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Programmi segwiti, likes, Up Next, playlists, bookmarks, progress tas-smigħ, profil, u preferenzi. It-tniżżil tal-awdjo u l-fajls tal-awdjo importati jibqgħu fuq it-telefon tiegħek. Il-backups huma dejta privata tal-app fil-Google Drive tiegħek; ma jissinkronizzawx ma\' iCloud u ma jgħaqqdux bidliet bejn apparati.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Segwiti</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Ikseb twissija meta dan l-ispettaklu joħroġ episodju</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Mur turi</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Mur għall-programm</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive backups u fajls ta\' rkupru portabbli</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Episodji tal-grupp</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Grupp mhux ippreżentat juri li jaqsmu kategorija. Xejn ma jinbidel sakemm toħloq folder.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Iġbor l-episodji fi gruppi</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Iġbor fi gruppi l-programmi mhux f\'folder li għandhom l-istess kategorija. Xejn ma jinbidel sakemm toħloq folder.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Gwidi u dettalji ta\' kuntatt</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Feedback haptic</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Jkollok problemi?</string>
@@ -809,11 +818,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">Għajnuna</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Għajnuna fuq il-web</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Aħbi n-notifika meta titwaqqaf</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Aħbi l-episodji magħżula, neħħi l-kopji offline tagħhom u neħħihom minn Up Next. L-episodju attwali jinżamm. Likes, bookmarks u l-istorja tas-smigħ jibqgħu salvati. L-unarkivjar ma jerġax tniżżel.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Aħbi l-episodji magħżula, neħħi l-kopji offline tagħhom u neħħihom minn Up Next. L-episodju attwali jinżamm. Likes, bookmarks u l-istorja tas-smigħ jibqgħu salvati. Il-ħruġ mill-arkivju ma jniżżilx mill-ġdid.</string>
     <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Aħbi dan l-episodju u neħħi t-tniżżil tiegħu u d-dħul pendenti Up Next. L-istatus tas-smigħ, il-likes u l-bookmarks jibqgħu salvati. L-episodju attwali jinżamm.</string>
     <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Aħbi dan l-episodju, neħħi l-kopja offline tiegħu u neħħiha minn Up Next. L-episodju attwali jinżamm. Likes, bookmarks u l-istorja tas-smigħ jibqgħu salvati.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Storja</string>
-    <string name="brink_ui_home_3a7869" formatted="false">Dar</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Paġna ewlenija</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Skrin tad-dar</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Kif Brink timmaniġġja l-informazzjoni tiegħek</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -832,7 +841,7 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Jiret l-ordni ta\' għażla u r-raggruppament default</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Tkomplija tal-plejbek intelliġenti</string>
     <string name="brink_ui_interests_756aae" formatted="false">Interessi</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, tmiem u jerġa</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Bidu, tmiem u tkomplija</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Żomm kopja tal-episodju attwali u Up Next bħala playlist. Up Next innifsu ma jinbidilx.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Żomm kopja tal-fajl</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Żomm l-aħħar episodji</string>
@@ -849,14 +858,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Librerija</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Liċenzji u avviżi għal softwer open-source inklużi f\'Brink. Fajls tas-sors inklużi huma disponibbli hawn taħt.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Liċenzji u rikonoxximenti tas-sors</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Bħal magħżula</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Immarka l-magħżula bħala Għoġobni</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Episodji Għoġobni biss</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limitu għal kull wirja</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Isem tal-lista</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Isma \'ftit episodji u l-aqwa wirjiet tiegħek se jidhru hawn.</string>
     <string name="brink_ui_listened_320591" formatted="false">Smajt</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Ħin tat-tfakkira tas-smigħ</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Il-ħin tas-smigħ jinkludi l-istorja tas-smigħ ta\' dan it-telefon. Il-ħin iffrankat jingħadd minn meta bdiet l-istatistiċi. L-istatistiċi mhumiex parti mill-backups.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Il-ħin tas-smigħ jinkludi l-istorja tas-smigħ ta\' dan it-telefon. Il-ħin iffrankat jingħadd minn meta bdew l-istatistiċi. L-istatistiċi huma inklużi fil-backups; ir-restawr ta\' backup jissostitwixxi l-istatistiċi ta\' dan it-telefon.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">It-totali tas-smigħ, il-ħin iffrankat u r-recap annwali tiegħek jerġgħu jibdew minn żero. L-istorja tas-smigħ tinżamm.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Tagħbija aktar podcasts</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Tagħbija l-kapitoli...</string>
@@ -867,12 +876,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Immaniġġja downloads</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Tindif manwali</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">It-tniżżil manwali juża l-issettjar tad-dejta mobbli hawn fuq</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">It-tniżżil manwali juża l-issettjar tad-dejta mobbli fil-Ħażna u l-użu tad-dejta</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">It-tniżżil manwali juża l-issettjar tad-dejta mobbli f’Ħażna u Dejta</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Immarka kif lagħbu</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark lagħab</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark mhux lagħab</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Immarka bħala mismugħ</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Immarka bħala mhux mismugħ</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max minuti</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Ordni ta\' azzjoni tal-midja</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Sekwenza tal-azzjonijiet tal-midja</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minuti</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Aktar azzjonijiet</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Aktar</string>
@@ -882,10 +891,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Imxi qabel</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Ċaqlaq downloads eżistenti</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Imxi aktar tard</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Ċaqlaq juri \'l fuq jew \'l isfel. Wirjiet ġodda jingħaqdu mat-tmiem.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Ċaqlaq il-programmi \'l fuq jew \'l isfel. Programmi ġodda jiżdiedu fit-tmiem.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Meta tiċċaqlaq spettaklu hawn tneħħiha mill-folder preċedenti tagħha.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Isem</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Materjal Nattiv 3 Espressiv · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Material 3 Expressive nattiv · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Azzjonijiet ta\' episodji ġodda</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Episodji ġodda</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Folder ġdid</string>
@@ -909,9 +918,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">S\'issa xejn hawn</string>
     <string name="brink_ui_notifications_788011" formatted="false">Notifiki</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notifiki u kontrolli tal-midja</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Issa qed jilgħab</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Issa qed idoqq</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">tas-smigħ</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off iżomm downloads ta\' episodji li għoġbok</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Meta mitfi, jinżammu d-downloads tal-episodji li għoġbuk</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Smigħ offline</string>
     <string name="brink_ui_older_03281c" formatted="false">Anzjani</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Riżultati onlajn mhux disponibbli</string>
@@ -920,12 +929,12 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Biss waqt l-iċċarġjar</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Iftaħ episodji salvati fuq dan it-tagħmir</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Librerija Miftuħa</string>
-    <string name="brink_ui_open_player" formatted="false">Plejer miftuħ</string>
+    <string name="brink_ui_open_player" formatted="false">Iftaħ il-plejer</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Iftaħ il-plejer meta jibda l-plejbek</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Liċenzji ta\' sors miftuħ</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Iftaħ Li jmiss</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Episodju tal-ftuħ...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Jiftaħ f\'dan il-mument fi Brink</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Iftaħ Up Next</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Qed jinfetaħ l-episodju…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Jiftaħ f\'dan il-punt fi Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Fakultattiv. Brink m\'għandux servers: il-kont tiegħek jibqa\' fuq dan it-telefon, u l-backups imorru biss f\'folder privat fid-Drive tiegħek.</string>
     <string name="brink_ui_order_6be090" formatted="false">Ordni</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Paste indirizz tal-web li jservi fajl OPML.</string>
@@ -934,11 +943,11 @@
     <string name="brink_ui_play_436e61" formatted="false">Play</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Ilgħab ton qasir meta bookmark tal-headphones jiġi ffrankat</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Ilgħab episodju</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Ilgħab l-aħħar</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Play l-aktar tard</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Ilgħab li jmiss</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Play over notifiki</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Play Up Next fuq il-vit</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Doqq l-aħħar</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Doqq l-aktar riċenti</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Doqq li jmiss</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Kompli doqq fuq in-notifiki</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Doqq Up Next meta tmiss</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Ilgħab vidjo bħala awdjo</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Daqq</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Daqq inbidel. Ipprova erġa\' tiftaħ dawn l-azzjonijiet.</string>
@@ -959,7 +968,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Buttuni preċedenti u li jmiss fuq headphones, karozzi u tagħmir Bluetooth.</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Kmandi preċedenti u li jmiss japplikaw għal kull podcast, inkluż tagħmir Bluetooth.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Buttuna ta\' qabel</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Ipprijoritizza fittex l-eżattezza</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Ipprijoritizza l-preċiżjoni meta taqbeż fl-awdjo</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Wirja ta\' prijorità</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Privatezza</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Politika ta\' privatezza</string>
@@ -981,7 +990,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Aġġorna l-arti kollha</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Aġġorna issa</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Aġġorna podcasts fl-isfond</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Aġġorna l-ispettaklu</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Aġġorna l-programm</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Aġġorna wirjiet</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Aġġorna biex tiċċekkja dan il-kont għal libreriji Brink salvati.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Ħin ta’ tfakkira</string>
@@ -1010,8 +1019,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Irrestawra l-librerija tiegħek</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Irrestawra l-librerija tiegħek...</string>
     <string name="brink_ui_resume_listening" formatted="false">Ibda smigħ</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ibda smigħ shortcut</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Ibda r-rewind</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Shortcut biex tkompli tisma\'</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Erġa\' lura meta tkompli</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Żamma</string>
     <string name="brink_ui_retry_942087" formatted="false">Ipprova mill-ġdid</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Erġa\' pprova d-dettalji tal-episodju</string>
@@ -1021,7 +1030,7 @@
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Rewind 10 sekondi wara pawsa ta’ 5 minuti, 15 wara siegħa u 30 wara ġurnata</string>
     <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Rewind 5 sekondi wara pawsa itwal minn 30 sekonda</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS għalf</string>
-    <string name="brink_ui_save_1509f5" formatted="false">Ħlief</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Issejvja</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Issejvja kopja</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Ħlief bħala playlist</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Issejvja downloads ġodda fuq</string>
@@ -1068,18 +1077,18 @@
     <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Uri l-progress tal-aġġornament</string>
     <string name="brink_ui_show_settings_1be61d" formatted="false">Uri s-settings</string>
     <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Uri skip lura u \'l quddiem. Itfi biex turi l-episodju preċedenti u li jmiss minflok.</string>
-    <string name="brink_ui_sign_out_48f0d3" formatted="false">Iffirma</string>
-    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Ħolqien minn Google?</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Oħroġ</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Toħroġ minn Google?</string>
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Iffirmat ma\' Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Aqbeż lura</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Aqbeż il-buttuni</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Aqbeż il-kontrolli</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Kontrolli tal-qbiż</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Aqbeż id-dekodifikazzjoni tal-vidjo fil-podcasts tal-vidjo biex tiffranka d-dejta u l-batterija</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Aqbeż \'il quddiem</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Aqbeż l-introduzzjoni</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">Aqbeż l-outro</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Aqbeż is-silenzju</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Tfittix aktar bil-mod iżda eżatt f\'xi MP3 fajls. Japplika għall-episodju li jmiss mgħobbi.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Qbiż aktar bil-mod iżda eżatt f\'xi fajls MP3. Japplika għall-episodju li jmiss li jitgħabba.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Playlists intelliġenti</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snapshots salvati qabel ma jinbidel fil-kju. Ir-restawr jissostitwixxi Up Next filwaqt li jżomm l-episodju attwali u l-istat ta\' daqq tiegħu.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Xi fajls ma setgħux jiġu vverifikati bħala kompluti. Inżammu mhux mibdula.</string>
@@ -1088,11 +1097,11 @@
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Veloċità u effetti awdjo</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">L-effetti tal-veloċità u tal-awdjo jistgħu jiġu personalizzati għal kull podcast.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Veloċità u effetti</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Kwadru, storja jew immaġni tal-pajsaġġ</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Immaġni kwadra, story jew orizzontali</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Ibda fil-pożizzjoni attwali</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Ibda tisma</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Passi għal Apple Podcasts, Spotify, Pocket Casts u oħrajn</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Waqqaf u agħlaq dan l-episodju. Up Li jmiss soġġorni.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Waqqaf u agħlaq dan l-episodju. Up Next jibqa\'.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Waqqaf f\'waqfa naturali minflok f\'ħin stabbilit.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Ħażna</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Nixxiegħa</string>
@@ -1125,14 +1134,14 @@
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Itfi biex tiftaħ id-dettalji tal-episodju. Żomm ringiela biex terġa\' tordna fi kwalunkwe mod.</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Itfi biex turi l-arti tal-podcast minflok</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Unarkivja l-episodji kollha</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">Unarchive</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Mhux ippreżentat</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">B\'differenza magħżula</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Neħħi mill-arkivju</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Mhux f\'folder</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Neħħi Għoġobni mill-magħżula</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Unplayed</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Sa jmiss</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Ordni li jmiss</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up Li jmiss swipe</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Sekwenza ta\' Up Next</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Swipe f\'Up Next</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Sa ħames minuti bħala awdjo, vidjo, karta jew link</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Uża link</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Uża massimu mill-inqas twil daqs il-minimu.</string>
@@ -1149,7 +1158,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Dak li hu salvat</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">X\'spikka?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Meta jintlaħaq il-limitu</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Meta jintemm Up Next, kompli tilgħab l-episodju li jmiss li ma ntlagħabx mill-ispettaklu, il-playlist, id-Downloads jew il-lista Liked li lgħajt l-aħħar minnha</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Meta jintemm Up Next, kompli doqq l-episodju li jmiss li ma ndaqqx mill-programm, il-playlist, Downloads jew il-lista Għoġobni li dqaqt minnha l-aħħar</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Waqt li qed jindaqq l-awdjo u Brink ikun miftuħ</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi biss</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget tal-plejer wiesa\'</string>
@@ -1169,14 +1178,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">ismek</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Is-smigħ tajjeb li jmiss tiegħek jibda minn hawn</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Il-kju preċedenti tiegħek jidher hawn wara li tneħħi, tneħħi, issortja jew tissostitwixxi episodji.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Il-kju tiegħek huwa ċar</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Il-kju tiegħek huwa vojt</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">L-episodji salvati tiegħek se jidhru hawn.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">L-istorja tat-tfittxija tiegħek fuq dan it-telefon se titneħħa.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">L-aqwa wirjiet tiegħek</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Is-suġġetti tiegħek</string>
     <string name="brink_youtube_empty">L-ebda vidjow verifikat mhu disponibbli għal dan is-sors.</string>
     <string name="brink_youtube_link_label">YouTube kanal, playlist, jew link tal-vidjo</string>
-    <string name="brink_youtube_lookup">Ħares \'il fuq</string>
+    <string name="brink_youtube_lookup">Fittex</string>
     <string name="brink_youtube_open">Miftuħa fi YouTube</string>
     <string name="brink_youtube_open_link">Iftaħ link YouTube.</string>
     <string name="brink_youtube_podcasts">Podcasts fuq YouTube</string>

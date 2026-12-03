@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">رفتار، آواز ۽ اسڪپ</string>
+    <string name="brink_settings_category_general_summary">ٻڌڻ جي ڊفالٽ رفتار، آڊيو اثرات ۽ اسڪپ بٽڻ</string>
+    <string name="brink_settings_category_playback">پلئه بیک ۽ بيڊ ٽائيم</string>
+    <string name="brink_settings_category_playback_summary">آٽو پلي، ٻيهر شروع ڪرڻ، ٽائمر ۽ پليئر ڊسپلي</string>
+    <string name="brink_settings_category_up_next_summary">ٽيپ ڪارروائي، شفل ۽ قطار سوائپ ڪارروايون</string>
+    <string name="brink_settings_category_home_sections_summary">ٻڌڻ جاري رکو شيلف ڏيکاريو يا لڪايو</string>
+    <string name="brink_settings_category_notifications_summary">ميڊيا ڪنٽرول، لاڪ اسڪرين ۽ نوان ايپيسوڊ</string>
+    <string name="brink_settings_category_appearance">روپ ۽ احساس</string>
+    <string name="brink_settings_category_appearance_summary">ٿيم، آرٽ ورڪ، وجيٽ ۽ شارٽ ڪٽ</string>
+    <string name="brink_settings_category_inbox">ايپيسوڊ لسٽون</string>
+    <string name="brink_settings_category_inbox_summary">ايپيسوڊ بٽڻ، رليز جي مدي، گروپ ۽ فلٽر</string>
+    <string name="brink_settings_category_storage">اسٽوريج ۽ ڊيٽا</string>
+    <string name="brink_settings_category_storage_summary">استعمال، صفائي، جڳهه ۽ موبائل ڊيٽا</string>
+    <string name="brink_settings_category_auto_archive">آٽو آرڪائيو</string>
+    <string name="brink_settings_category_auto_archive_summary">ٻڌل ۽ غير فعال ايپيسوڊ آرڪائيو ڪريو</string>
+    <string name="brink_settings_category_auto_download_summary">ايندڙ قطار، نوان ايپيسوڊ، پلي لسٽون ۽ حدون</string>
+    <string name="brink_settings_category_auto_add">ايندڙ قطار ۾ پاڻ ئي شامل ڪريو</string>
+    <string name="brink_settings_category_auto_add_summary">چونڊيل پوڊڪاسٽ جا نوان رليز شامل ڪريو</string>
+    <string name="brink_settings_category_headphones_summary">اڳيون ۽ ايندڙ بٽڻ، بک مارڪ جو آواز</string>
+    <string name="brink_settings_category_import_export">امپورٽ ۽ ايڪسپورٽ</string>
+    <string name="brink_settings_category_import_export_summary">OPML، ٻيون ايپس ۽ بيڪ اپ</string>
+    <string name="brink_settings_category_privacy_summary">Brink ڇا رکي ٿو ۽ ڪٿي</string>
+    <string name="brink_settings_category_advanced_summary">سيڪ جي درستي ۽ ڪيشنگ</string>
+    <string name="brink_settings_category_help">مدد ۽ راءِ</string>
+    <string name="brink_settings_category_help_summary">پلئه بیک جون مسئلا ۽ تشخيص</string>
+    <string name="brink_settings_category_about_summary">Brink کي ريٽنگ ڏيو، لائسنس ۽ ورجن</string>
+    <string name="brink_settings_group_general">عام</string>
+    <string name="brink_settings_group_queue">توهان جي قطار</string>
+    <string name="brink_settings_group_storage">ڊائون لوڊ ۽ اسٽوريج</string>
+    <string name="brink_settings_group_privacy">رازداري ۽ ترقي يافته</string>
+    <string name="brink_settings_group_help">مدد ۽ سهائتا</string>
+</resources>

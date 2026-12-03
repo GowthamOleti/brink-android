@@ -115,7 +115,7 @@ internal fun BrinkBottomPlayerLayout(strip: (@Composable () -> Unit)?, onNavigat
 @Composable
 internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkViewModel,
     playColor: Color, artworkUrl: String, fallbackArtworkUrl: String, zoomAnchor: Modifier,
-    onOpen: () -> Unit, onMore: () -> Unit) {
+    revealedEpisodeId: String?, onRevealed: (String) -> Unit, onOpen: () -> Unit, onMore: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     var bedtime by rememberSaveable { mutableStateOf(false) }
     val enabled = state.loaded && !state.restoring && !state.loadFailed
@@ -123,7 +123,8 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
     val openLabel = stringResource(R.string.brink_strip_open_player, episode.title)
     val moreLabel = stringResource(R.string.brink_strip_more_actions)
     val timerLabel = stringResource(if (state.sleepTimer.active) R.string.brink_strip_timer_on else R.string.brink_strip_timer_off)
-    val motion = rememberBrinkPlayerStripMotion(BrinkStripArtwork(episode.id, episode.artwork, artworkUrl, fallbackArtworkUrl))
+    val motion = rememberBrinkPlayerStripMotion(BrinkStripArtwork(episode.id, episode.artwork, artworkUrl, fallbackArtworkUrl),
+        state.playbackRequested || state.playing, revealedEpisodeId, onRevealed)
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val plateColor = Color.Black
     Surface(Modifier.fillMaxWidth().then(zoomAnchor).brinkStripPlateCorners(plateColor),
@@ -147,7 +148,9 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
                     key(cover.episodeId) { Cover(cover.resource, modifier = sheen, size = 44.dp, cornerRadius = cornerRadius, artworkUrl = cover.url,
                         fallbackArtworkUrl = cover.fallbackUrl, holdPreviousArtwork = true) }
                 }
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                // Rewind, play and forward follow the timeline, so they keep left-to-right order in Arabic and Hebrew.
+                Box(Modifier.weight(1f).then(motion.controlsLayer()), contentAlignment = Alignment.Center) {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     BrinkStripTransport(playing = state.playing, buffering = state.buffering,
                         durationMs = state.durationMs.takeIf { it > 0 } ?: BrinkQueueListeningTime.duration(episode.durationSeconds),
                         skipBack = state.skipBackSeconds, skipForward = state.skipForwardSeconds,
@@ -156,9 +159,11 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
                         onBack = { feedback(BrinkHaptic.Press); model.skip(-state.skipBackSeconds) },
                         onPlay = { feedback(BrinkHaptic.Press); model.togglePlayback() },
                         onForward = { feedback(BrinkHaptic.Press); model.skip(state.skipForwardSeconds) })
+                    }
                 }
                 FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); bedtime = true }, enabled = enabled,
-                    modifier = Modifier.size(48.dp).semantics { stateDescription = timerLabel }, shapes = IconButtonDefaults.shapes(),
+                    modifier = Modifier.size(48.dp).then(motion.controlsLayer()).semantics { stateDescription = timerLabel },
+                    shapes = IconButtonDefaults.shapes(),
                     colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = secondary.fill,
                         contentColor = secondary.ink)) {
                     Icon(if (state.sleepTimer.active) Icons.Default.Bedtime else Icons.Default.BedtimeOff,

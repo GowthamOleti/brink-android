@@ -20,6 +20,25 @@ internal object BrinkArtworkTones {
         return (high + .05f) / (low + .05f)
     }
     fun ink(surface: Color): Color = if (surface.luminance() > .179f) Color.Black else Color.White
+
+    /**
+     * A tonal control on a tinted card needs a visible edge: warm covers made both the same peach (1.04:1, the buttons
+     * vanished). Deepens [control] toward [accent] (same artwork family), then toward black, until it reaches [minimum]
+     * contrast with [surface]. Material's own tonal buttons sit near 1.24:1 on their surface.
+     */
+    fun separated(control: Color, surface: Color, accent: Color, minimum: Float = 1.2f): Color {
+        if (contrast(control, surface) >= minimum) return control
+        val deeper = if (accent.luminance() < surface.luminance()) accent else Color.Black
+        for (step in 1..20) {
+            val candidate = lerp(control, deeper, step * .05f)
+            if (contrast(candidate, surface) >= minimum) return candidate
+        }
+        for (step in 1..20) {
+            val candidate = lerp(control, Color.Black, step * .02f)
+            if (contrast(candidate, surface) >= minimum) return candidate
+        }
+        return lerp(control, Color.Black, .4f)
+    }
     private fun chroma(color: Color): Float =
         maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue)
 

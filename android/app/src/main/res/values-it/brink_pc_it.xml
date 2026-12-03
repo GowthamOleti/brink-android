@@ -26,7 +26,7 @@
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Scegli i podcast</string>
     <string name="brink_ui_clear_83b12c" formatted="false">Cancella</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Cancella tutto</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Cancella Prossimo</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Svuota la coda</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">Chiudi lettore</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Chiudi ricerca</string>
     <string name="brink_ui_continue_31fbef" formatted="false">Continua</string>
@@ -57,8 +57,8 @@
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Tieni lo schermo attivo</string>
     <string name="brink_ui_layout_a51190" formatted="false">Layout</string>
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Gestisci i download</string>
-    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Aggiungi a Riprodotto</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Aggiungi a Riprodotto</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Segna come riprodotto</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Segna come riprodotto</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Contrassegna non riprodotto</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Altre azioni</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Altro</string>
@@ -75,8 +75,8 @@
     <string name="brink_ui_older_03281c" formatted="false">Più vecchi</string>
     <string name="brink_ui_play_436e61" formatted="false">Riproduci</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Riproduci episodio</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Riproduci ultimo</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Riproduci prossimo</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Riproduci per ultimo</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Riproduci subito dopo</string>
     <string name="brink_ui_play_over_notifications_91001f" formatted="false">Continua a riprodurre sulle notifiche</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Riproduzione</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Velocità di riproduzione</string>
@@ -90,7 +90,7 @@
     <string name="brink_ui_qr_code_2c24d3" formatted="false">Codice QR</string>
     <string name="brink_ui_recent_searches_228c84" formatted="false">Ricerche recenti</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Aggiorna ora</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Rimuovi da Prossimo</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Rimuovi dalla coda</string>
     <string name="brink_ui_retry_942087" formatted="false">Riprova</string>
     <string name="brink_ui_save_1509f5" formatted="false">Salva</string>
     <string name="brink_ui_select_2a7802" formatted="false">Seleziona</string>
@@ -104,7 +104,7 @@
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Playlist intelligenti</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Ordina episodi</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Archiviazione</string>
-    <string name="brink_ui_stream_1eec30" formatted="false">Trasmetti</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Riproduci in streaming</string>
     <string name="brink_ui_support_be9194" formatted="false">Supporto</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
     <string name="brink_ui_title_7e8cd2" formatted="false">Titolo</string>
@@ -112,7 +112,7 @@
     <string name="brink_ui_transcript_721164" formatted="false">Trascrizione</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Annulla archiviazione</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Non riprodotti</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Passa al prossimo</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Scorrimento nella coda</string>
     <string name="brink_ui_website_b5a229" formatted="false">Sito web</string>
     <string name="brink_ui_following_344b42" formatted="false">Stai seguendo</string>
     <string name="brink_ui_history_0e7696" formatted="false">Cronologia</string>
@@ -121,5 +121,5 @@
     <string name="brink_ui_pause_858e4b" formatted="false">Pausa</string>
     <string name="brink_ui_profile_d696a3" formatted="false">Profilo</string>
     <string name="brink_ui_search_49c266" formatted="false">Ricerca</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">Prossimo</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">In coda</string>
 </resources>

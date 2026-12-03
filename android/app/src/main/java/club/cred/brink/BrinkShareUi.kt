@@ -1,11 +1,11 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -27,7 +27,8 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
     var page by rememberSaveable(episode.id) { mutableStateOf("menu") }
     val position = remember(episode.id, page, current) { if (current) live.value else 0L }
     val feedback = LocalBrinkFeedback.current
-    BrinkPlaybackModalSheet(when (page) { "card" -> "Share card"; "qr" -> "QR code"; "clip" -> "Create clip"; else -> "Share episode" }, onDismiss) { dismiss ->
+    BrinkPlaybackModalSheet(stringResource(when (page) { "card" -> R.string.brink_ui_share_card_61f132; "qr" -> R.string.brink_ui_qr_code_2c24d3
+        "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss) { dismiss ->
         when (page) {
             "card" -> item { BrinkShareCardEditor(BrinkCardContent(episode), state.sharing) { format, caption, style ->
                 model.shareCard(episode, format, caption, style = style); dismiss()
@@ -44,29 +45,32 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Box(Modifier.size(260.dp), contentAlignment = Alignment.Center) {
                         when {
-                            bitmap != null -> Image(bitmap.asImageBitmap(), "QR code for ${episode.title}", Modifier.fillMaxSize())
+                            bitmap != null -> Image(bitmap.asImageBitmap(), stringResource(R.string.brink_ui2_qr_code_for, episode.title), Modifier.fillMaxSize())
                             qr == null -> BrinkSkeletonBlock(Modifier.fillMaxSize().brinkLoadingSemantics(), MaterialTheme.shapes.large, artwork = true)
                             else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(stringResource(R.string.brink_onboarding_error))
-                                TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                                TextButton(onClick = { retry++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                             }
                         }
                     }
-                    Text(if (link.startsWith("brink://")) "Scan with a phone that has Brink to open this episode${if (position > 0) " at ${BrinkShareLinks.clock(position)}" else ""}."
-                        else "Scan to open the publisher's episode link.", style = MaterialTheme.typography.bodyMedium)
+                    Text(when {
+                        !link.startsWith("brink://") -> stringResource(R.string.brink_ui2_qr_scan_publisher)
+                        position > 0 -> stringResource(R.string.brink_ui2_qr_scan_brink_at, BrinkShareLinks.clock(position))
+                        else -> stringResource(R.string.brink_ui2_qr_scan_brink)
+                    }, style = MaterialTheme.typography.bodyMedium)
                     FilledTonalButton(onClick = { model.shareQr(episode, position.takeIf { it > 0 }); dismiss() }, enabled = bitmap != null && !state.sharing,
                         shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_share_qr_code_6423eb)) }
                 }
             }
             "clip" -> item { BrinkClipEditor(episode, state, model, dismiss) }
             else -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_share_29887a)) {
-                BrinkSettingsAction(stringResource(R.string.brink_ui_episode_link_e94fca), stringResource(R.string.brink_ui_publisher_link_and_a_brink_link_9893c8), Icons.Default.Link, true) { model.shareEpisode(episode, null); dismiss() }
-                if (current && position > 0) BrinkSettingsAction(stringResource(R.string.brink_label_link_at, BrinkShareLinks.clock(position)), stringResource(R.string.brink_ui_opens_at_this_moment_in_brink_2b17ab), Icons.Default.Schedule, true) {
+                BrinkSettingsAction(stringResource(R.string.brink_ui_episode_link_e94fca), stringResource(R.string.brink_ui_publisher_link_and_a_brink_link_9893c8), BrinkSymbols.Link, true) { model.shareEpisode(episode, null); dismiss() }
+                if (current && position > 0) BrinkSettingsAction(stringResource(R.string.brink_label_link_at, BrinkShareLinks.clock(position)), stringResource(R.string.brink_ui_opens_at_this_moment_in_brink_2b17ab), BrinkSymbols.Schedule, true) {
                     model.shareEpisode(episode, position); dismiss() }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_share_card_61f132), stringResource(R.string.brink_ui_square_story_or_landscape_image_571258), Icons.Default.Image, !state.sharing) { page = "card" }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_qr_code_2c24d3), stringResource(R.string.brink_ui_let_someone_scan_this_episode_6ffb83), Icons.Default.QrCode2, true) { page = "qr" }
+                BrinkSettingsAction(stringResource(R.string.brink_ui_share_card_61f132), stringResource(R.string.brink_ui_square_story_or_landscape_image_571258), BrinkSymbols.Image, !state.sharing) { page = "card" }
+                BrinkSettingsAction(stringResource(R.string.brink_ui_qr_code_2c24d3), stringResource(R.string.brink_ui_let_someone_scan_this_episode_6ffb83), BrinkSymbols.QrCode2, true) { page = "qr" }
                 if (episode.audio.startsWith("https://") || state.downloads[episode.id]?.localUri != null)
-                    BrinkSettingsAction(stringResource(R.string.brink_ui_create_clip_6cc23f), stringResource(R.string.brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2), Icons.Default.ContentCut, !state.sharing) { page = "clip" }
+                    BrinkSettingsAction(stringResource(R.string.brink_ui_create_clip_6cc23f), stringResource(R.string.brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2), BrinkSymbols.ContentCut, !state.sharing) { page = "clip" }
             } }
         }
     }
@@ -132,14 +136,16 @@ private fun BrinkClipEditor(episode: Episode, state: BrinkState, model: BrinkVie
         @Composable fun Adjust(label: String, onChange: (Long) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, Modifier.weight(1f))
             listOf(-10_000L, -1_000L, 1_000L, 10_000L).forEach { delta ->
-                TextButton(onClick = { onChange(delta) }) { Text((if (delta > 0) "+" else "−") + "${kotlin.math.abs(delta) / 1000}s") }
+                TextButton(onClick = { onChange(delta) }) {
+                    Text(stringResource(if (delta > 0) R.string.brink_ui2_seconds_later else R.string.brink_ui2_seconds_earlier, kotlin.math.abs(delta) / 1000))
+                }
             }
         }
-        Adjust("Start") { set(start + it, end) }
-        Adjust("End") { set(start, end + it) }
+        Adjust(stringResource(R.string.brink_ui2_clip_start)) { set(start + it, end) }
+        Adjust(stringResource(R.string.brink_ui2_clip_end)) { set(start, end + it) }
         if (state.current?.id == episode.id) TextButton(onClick = { val now = live.value; set(now, now + (end - start)) }) { Text(stringResource(R.string.brink_ui_start_at_current_position_58cf3d)) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { model.previewClip(episode, start, end) }, enabled = state.connected) { Icon(Icons.Default.PlayArrow, null); Text(stringResource(R.string.brink_ui_preview_324b13)) }
+            OutlinedButton(onClick = { model.previewClip(episode, start, end) }, enabled = state.connected) { Icon(BrinkSymbols.PlayArrow, null); Text(stringResource(R.string.brink_ui_preview_324b13)) }
             FilledTonalButton(onClick = { model.exportClip(episode, start, end); dismiss() }, enabled = !state.sharing, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_share_audio_f3a243)) }
         }
         Text(stringResource(R.string.brink_ui_card_and_video_format_a46170), style = MaterialTheme.typography.labelLarge)

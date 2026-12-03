@@ -55,14 +55,15 @@ internal object BrinkShareLinks {
         val audio = episode.audio.takeIf { it.startsWith("https://", true) } ?: return ""
         return if (startMs != null && startMs > 0) "$audio#t=${startMs / 1000}" else audio
     }
-    fun shareText(episode: Episode, startMs: Long? = null, endMs: Long? = null, quote: String? = null): String = buildString {
+    fun shareText(context: Context, episode: Episode, startMs: Long? = null, endMs: Long? = null, quote: String? = null): String = buildString {
         quote?.let(::excerpt)?.takeIf { it.isNotEmpty() }?.let { append('“').append(it.take(500)).append("”\n\n") }
         append(episode.title).append(" — ").append(episode.showTitle)
         if (startMs != null && startMs > 0) {
-            append("\n").append(if (endMs != null && endMs > startMs) "${clock(startMs)}–${clock(endMs)}" else "From ${clock(startMs)}")
+            append("\n").append(if (endMs != null && endMs > startMs) "${clock(startMs)}–${clock(endMs)}"
+                else context.getString(R.string.brink_ui2_share_from_time, clock(startMs)))
         }
         publisherLink(episode, startMs).takeIf { it.isNotEmpty() }?.let { append("\n").append(it) }
-        link(episode, startMs, endMs)?.let { append("\nOpen in Brink: ").append(it) }
+        link(episode, startMs, endMs)?.let { append("\n").append(context.getString(R.string.brink_ui2_share_open_in_brink, it.toString())) }
     }
     fun uri(request: Request): Uri = Uri.Builder().scheme(SCHEME).authority(HOST).appendQueryParameter("feed", request.feedUrl).apply {
         if (request.guid.isNotEmpty()) appendQueryParameter("guid", request.guid)
@@ -95,9 +96,9 @@ internal object BrinkBookmarkSharing {
         }.getOrDefault(false) }
 
     /** A saved note stays private; only the explicitly saved transcript passage is shared. */
-    fun text(episode: Episode, bookmark: Bookmark): String? {
+    fun text(context: Context, episode: Episode, bookmark: Bookmark): String? {
         if (bookmark.episodeId != episode.id || !canShare(episode)) return null
-        return BrinkShareLinks.shareText(episode, bookmark.positionMs.coerceAtLeast(0),
+        return BrinkShareLinks.shareText(context, episode, bookmark.positionMs.coerceAtLeast(0),
             quote = bookmark.excerpt.takeIf { it.isNotBlank() })
     }
 }
@@ -224,7 +225,7 @@ internal object BrinkShareCards {
         return Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
             type = mime; putExtra(Intent.EXTRA_STREAM, uri); text?.let { putExtra(Intent.EXTRA_TEXT, it) }
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }, "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }, context.getString(R.string.brink_ui_share_29887a)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
     fun shareDirectory(context: Context): File = File(context.cacheDir, "shares").apply {
         mkdirs()

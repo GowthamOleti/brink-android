@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Speed, sound &amp; skip</string>
+    <string name="brink_settings_category_general_summary">Default listening speed, audio effects and skip buttons</string>
+    <string name="brink_settings_category_playback">Playback &amp; Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Autoplay, resuming, timers and player display</string>
+    <string name="brink_settings_category_up_next_summary">Tap action, shuffle and queue swipe actions</string>
+    <string name="brink_settings_category_home_sections_summary">Show or hide the Continue Listening shelf</string>
+    <string name="brink_settings_category_notifications_summary">Media controls, lock screen and new episodes</string>
+    <string name="brink_settings_category_appearance">Look and Feel</string>
+    <string name="brink_settings_category_appearance_summary">Theme, artwork, widgets and shortcuts</string>
+    <string name="brink_settings_category_inbox">Episode Lists</string>
+    <string name="brink_settings_category_inbox_summary">Episode buttons, release windows, grouping and filters</string>
+    <string name="brink_settings_category_storage">Storage &amp; Data</string>
+    <string name="brink_settings_category_storage_summary">Usage, cleanup, location and mobile data</string>
+    <string name="brink_settings_category_auto_archive">Auto Archive</string>
+    <string name="brink_settings_category_auto_archive_summary">Archive played and inactive episodes</string>
+    <string name="brink_settings_category_auto_download_summary">Up Next, new episodes, playlists and limits</string>
+    <string name="brink_settings_category_auto_add">Auto Add to Up Next</string>
+    <string name="brink_settings_category_auto_add_summary">Add new releases from chosen podcasts</string>
+    <string name="brink_settings_category_headphones_summary">Previous and next buttons, bookmark sound</string>
+    <string name="brink_settings_category_import_export">Import &amp; Export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, other apps and backups</string>
+    <string name="brink_settings_category_privacy_summary">What Brink keeps and where</string>
+    <string name="brink_settings_category_advanced_summary">Seek accuracy and caching</string>
+    <string name="brink_settings_category_help">Help &amp; feedback</string>
+    <string name="brink_settings_category_help_summary">Playback problems and diagnostics</string>
+    <string name="brink_settings_category_about_summary">Rate Brink, licenses and version</string>
+    <string name="brink_settings_group_general">General</string>
+    <string name="brink_settings_group_queue">Your Queue</string>
+    <string name="brink_settings_group_storage">Downloads &amp; Storage</string>
+    <string name="brink_settings_group_privacy">Privacy &amp; Advanced</string>
+    <string name="brink_settings_group_help">Help &amp; Support</string>
+</resources>

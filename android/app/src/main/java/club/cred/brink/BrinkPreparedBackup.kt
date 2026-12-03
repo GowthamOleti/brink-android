@@ -15,7 +15,7 @@ import java.io.OutputStream
 internal class BrinkPreparedBackup private constructor(val file: File, private val directory: File,
     private val staged: SQLiteDatabase, val metadata: JSONObject, val preview: RestorePreview, val checksum: String) : Closeable {
     val bytes: Long get() = file.length()
-    fun verify() { check(file.length() > 0 && BrinkBackupJson.md5(file) == checksum) { "The prepared backup changed. Select it again before restoring." } }
+    fun verify() { brinkCheck(file.length() > 0 && BrinkBackupJson.md5(file) == checksum, R.string.brink_ui2_backup_prepared_changed) }
 
     /** The gzip copy Brink uploads to Google Drive; built once and deleted with this backup. */
     data class Compressed(val file: File, val bytes: Long, val checksum: String)
@@ -202,7 +202,7 @@ internal class BrinkPreparedBackup private constructor(val file: File, private v
             var database: SQLiteDatabase? = null
             try {
                 BrinkBackupJson.SpaceGuardOutputStream(file.outputStream(), directory).buffered().use(write)
-                require(file.length() > 0) { "The selected backup is empty" }
+                brinkRequire(file.length() > 0, R.string.brink_ui2_backup_selected_empty)
                 val staged = SQLiteDatabase.openOrCreateDatabase(File(directory, "catalog.db"), null)
                 database = staged
                 staged.execSQL("CREATE TABLE shows (slot INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, payload TEXT NOT NULL)")
@@ -224,12 +224,12 @@ internal class BrinkPreparedBackup private constructor(val file: File, private v
                             require(seen.add(key)) { "Backup contains duplicate top-level fields" }
                             if (key != "catalog") {
                                 metadataBudget -= key.length
-                                require(metadataBudget >= 0) { "Backup preferences are too large to restore safely" }
+                                brinkRequire(metadataBudget >= 0, R.string.brink_ui2_backup_preferences_too_large)
                                 val budget = BrinkBackupJson.Budget(minOf(BrinkBackupJson.MAX_ENTITY_CHARS, metadataBudget))
                                 val before = budget.remaining
                                 metadata.put(key, BrinkBackupJson.readValue(reader, budget))
                                 metadataBudget -= before - budget.remaining
-                                require(metadataBudget >= 0) { "Backup preferences are too large to restore safely" }
+                                brinkRequire(metadataBudget >= 0, R.string.brink_ui2_backup_preferences_too_large)
                                 continue
                             }
                             reader.beginArray()
@@ -280,7 +280,7 @@ internal class BrinkPreparedBackup private constructor(val file: File, private v
                         }
                         reader.endObject()
                         require(reader.peek() == JsonToken.END_DOCUMENT) { "Backup contains trailing JSON data" }
-                        require("catalog" in seen) { "Backup catalog is missing" }
+                        brinkRequire("catalog" in seen, R.string.brink_ui2_backup_catalog_missing)
                     } }
                     metadata.put("catalog", JSONArray())
                     fun exists(table: String, id: String) = staged.rawQuery("SELECT 1 FROM $table WHERE id = ? LIMIT 1", arrayOf(id)).use { it.moveToFirst() }
@@ -290,7 +290,9 @@ internal class BrinkPreparedBackup private constructor(val file: File, private v
                     staged.setTransactionSuccessful()
                 } finally { staged.endTransaction() }
                 return BrinkPreparedBackup(file, directory, staged, metadata,
-                    RestorePreview(shows, episodeCount, metadata.getJSONArray("bookmarks").length(), metadata.getJSONArray("playlists").length(), metadata.optLong("createdAt"),
+                    // Smart playlists are kept apart from saved ones; the summary counted only the saved ones.
+                    RestorePreview(shows, episodeCount, metadata.getJSONArray("bookmarks").length(),
+                        metadata.getJSONArray("playlists").length() + (metadata.optJSONArray("smartPlaylists")?.length() ?: 0), metadata.optLong("createdAt"),
                         followed = metadata.optJSONArray("followed")?.length() ?: -1),
                     BrinkBackupJson.md5(file))
             } catch (failure: Throwable) {

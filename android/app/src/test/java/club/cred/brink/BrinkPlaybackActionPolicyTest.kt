@@ -26,7 +26,7 @@ class BrinkPlaybackActionPolicyTest {
     @Test fun playbackErrorsDescribeRecoverableSourceFailuresWithoutExposingRawProviderErrors() {
         val network = BrinkPlaybackActionPolicy.errorMessage(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
         val missing = BrinkPlaybackActionPolicy.errorMessage(PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND)
-        assertTrue(network.contains("connection")); assertTrue(missing.contains("download or stream"))
+        assertEquals(R.string.brink_ui2_playback_error_network, network); assertEquals(R.string.brink_ui2_playback_error_missing, missing)
         assertNotEquals(network, missing)
     }
     @Test fun anInterruptedEpisodeStaysInUpNextOnlyWhenItIsGenuinelyHalfListened() {

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Ferð, ljóð &amp; leyp um</string>
+    <string name="brink_settings_category_general_summary">Sjálvgjørd lurtiferð, ljóðbrellur og knappar at leypa um</string>
+    <string name="brink_settings_category_playback">Avspæling &amp; Háttatíð</string>
+    <string name="brink_settings_category_playback_summary">Sjálvvirkandi spæling, framhald, tíðartellarar og spælaraskíggjan</string>
+    <string name="brink_settings_category_up_next_summary">Trýstiatgerð, blanda og strikuatgerðir fyri bíðirøðina</string>
+    <string name="brink_settings_category_home_sections_summary">Vís ella fjal hillina Hald fram at lurta</string>
+    <string name="brink_settings_category_notifications_summary">Miðlastýring, læsiskíggi og nýggjar tættir</string>
+    <string name="brink_settings_category_appearance">Útsjónd og kensla</string>
+    <string name="brink_settings_category_appearance_summary">Tema, myndir, widgets og snarvegir</string>
+    <string name="brink_settings_category_inbox">Táttalistar</string>
+    <string name="brink_settings_category_inbox_summary">Táttaknappar, útgávugluggar, bólking og síur</string>
+    <string name="brink_settings_category_storage">Goymsla &amp; Data</string>
+    <string name="brink_settings_category_storage_summary">Nýtsla, upprudding, støði og fartelefondata</string>
+    <string name="brink_settings_category_auto_archive">Sjálvvirkandi goymsla</string>
+    <string name="brink_settings_category_auto_archive_summary">Legg spældar og óvirknar tættir í skjalasavn</string>
+    <string name="brink_settings_category_auto_download_summary">Bíðirøð, nýggjar tættir, spælilistar og mørk</string>
+    <string name="brink_settings_category_auto_add">Legg sjálvvirkandi í Bíðirøð</string>
+    <string name="brink_settings_category_auto_add_summary">Legg nýggjar tættir frá valdum podcasts afturat</string>
+    <string name="brink_settings_category_headphones_summary">Fyrri og næsti knappar, bókamerkisljóð</string>
+    <string name="brink_settings_category_import_export">Innflutningur &amp; Útflutningur</string>
+    <string name="brink_settings_category_import_export_summary">OPML, onnur forrit og trygdaravrit</string>
+    <string name="brink_settings_category_privacy_summary">Hvat Brink goymir og hvar</string>
+    <string name="brink_settings_category_advanced_summary">Nágreiniligheit við spolan og kassi</string>
+    <string name="brink_settings_category_help">Hjálp &amp; afturmelding</string>
+    <string name="brink_settings_category_help_summary">Spælingartrupulleikar og greining</string>
+    <string name="brink_settings_category_about_summary">Døm Brink, loyvi og útgáva</string>
+    <string name="brink_settings_group_general">Almennt</string>
+    <string name="brink_settings_group_queue">Tín bíðirøð</string>
+    <string name="brink_settings_group_storage">Niðurtøkur &amp; Goymsla</string>
+    <string name="brink_settings_group_privacy">Einvera &amp; Framkomin</string>
+    <string name="brink_settings_group_help">Hjálp &amp; Stuðul</string>
+</resources>

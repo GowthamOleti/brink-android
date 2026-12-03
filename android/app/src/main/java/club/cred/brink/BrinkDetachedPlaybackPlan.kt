@@ -7,7 +7,7 @@ internal object BrinkDetachedPlaybackPlan {
         for (id in ids) {
             checkActive()
             if (id == selectedId) continue
-            result += requireNotNull(resolve(id)) { "An Up Next episode is unavailable. Remove it before starting playback." }
+            result += resolve(id) ?: throw BrinkUserArgumentFailure(R.string.brink_ui2_up_next_episode_unavailable)
         }
         return result
     }

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Cyflymder, sain a sgipio</string>
+    <string name="brink_settings_category_general_summary">Cyflymder gwrando rhagosodedig, effeithiau sain a botymau sgipio</string>
+    <string name="brink_settings_category_playback">Chwarae yn ôl ac Amser gwely</string>
+    <string name="brink_settings_category_playback_summary">Chwarae awtomatig, ailddechrau, amseryddion ac arddangosiad y chwaraewr</string>
+    <string name="brink_settings_category_up_next_summary">Gweithred tapio, cymysgu a gweithredoedd llusgo\'r ciw</string>
+    <string name="brink_settings_category_home_sections_summary">Dangos neu guddio\'r silff Parhau i wrando</string>
+    <string name="brink_settings_category_notifications_summary">Rheolyddion cyfryngau, sgrin clo a phenodau newydd</string>
+    <string name="brink_settings_category_appearance">Golwg a Theimlad</string>
+    <string name="brink_settings_category_appearance_summary">Thema, gwaith celf, teclynnau a llwybrau byr</string>
+    <string name="brink_settings_category_inbox">Rhestrau Penodau</string>
+    <string name="brink_settings_category_inbox_summary">Botymau penodau, ffenestri rhyddhau, grwpio a hidlwyr</string>
+    <string name="brink_settings_category_storage">Storio a Data</string>
+    <string name="brink_settings_category_storage_summary">Defnydd, glanhau, lleoliad a data symudol</string>
+    <string name="brink_settings_category_auto_archive">Archifo Awtomatig</string>
+    <string name="brink_settings_category_auto_archive_summary">Archifo penodau a chwaraewyd a rhai anweithredol</string>
+    <string name="brink_settings_category_auto_download_summary">Nesaf, penodau newydd, rhestrau chwarae a therfynau</string>
+    <string name="brink_settings_category_auto_add">Ychwanegu\'n Awtomatig at Nesaf</string>
+    <string name="brink_settings_category_auto_add_summary">Ychwanegu penodau newydd o\'r podlediadau a ddewiswyd</string>
+    <string name="brink_settings_category_headphones_summary">Botymau blaenorol a nesaf, sain nod tudalen</string>
+    <string name="brink_settings_category_import_export">Mewnforio ac Allforio</string>
+    <string name="brink_settings_category_import_export_summary">OPML, apiau eraill a chopïau wrth gefn</string>
+    <string name="brink_settings_category_privacy_summary">Beth mae Brink yn ei gadw a ble</string>
+    <string name="brink_settings_category_advanced_summary">Cywirdeb chwilio a storio dros dro</string>
+    <string name="brink_settings_category_help">Cymorth ac adborth</string>
+    <string name="brink_settings_category_help_summary">Problemau chwarae a diagnosteg</string>
+    <string name="brink_settings_category_about_summary">Graddio Brink, trwyddedau a fersiwn</string>
+    <string name="brink_settings_group_general">Cyffredinol</string>
+    <string name="brink_settings_group_queue">Eich Ciw</string>
+    <string name="brink_settings_group_storage">Lawrlwythiadau a Storio</string>
+    <string name="brink_settings_group_privacy">Preifatrwydd ac Uwch</string>
+    <string name="brink_settings_group_help">Cymorth a Chefnogaeth</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Ātrums, skaņa i izlaišona</string>
+    <string name="brink_settings_category_general_summary">Nūklusiejuma klauseišonys ātrums, audio efekti i izlaišonys pogys</string>
+    <string name="brink_settings_category_playback">Atskaņuošona i gulšonys taimers</string>
+    <string name="brink_settings_category_playback_summary">Automatiska atskaņuošona, atsuokšona, taimeri i atskaņuotuoja izskots</string>
+    <string name="brink_settings_category_up_next_summary">Pīskaršonys darbeiba, jaukšona i vilkšonys darbeibys sarokstā Nuokamī</string>
+    <string name="brink_settings_category_home_sections_summary">Ruodeit voi suslēpt plauktu Tuoluok klausītīs</string>
+    <string name="brink_settings_category_notifications_summary">Medeju vadeiba, bloķēšonys ekrans i jaunys epizodes</string>
+    <string name="brink_settings_category_appearance">Izskots i darbeiba</string>
+    <string name="brink_settings_category_appearance_summary">Motivs, vuoki, logrīki i saiss</string>
+    <string name="brink_settings_category_inbox">Epizožu sarokstes</string>
+    <string name="brink_settings_category_inbox_summary">Epizožu pogys, izdūšonys lūgi, grupēšona i filtri</string>
+    <string name="brink_settings_category_storage">Globuošona i dati</string>
+    <string name="brink_settings_category_storage_summary">Izmontuošona, teireišona, vīta i mobilī dati</string>
+    <string name="brink_settings_category_auto_archive">Autoarhivs</string>
+    <string name="brink_settings_category_auto_archive_summary">Arhivēt nūklausytys i neaktivys epizodes</string>
+    <string name="brink_settings_category_auto_download_summary">Nuokamī, jaunys epizodes, atskaņuošonys sarokstes i īrobežuojumi</string>
+    <string name="brink_settings_category_auto_add">Auto pīvīnuot Nuokamī</string>
+    <string name="brink_settings_category_auto_add_summary">Jaunu epizožu pīvīnuošona nu izavālātu podkastu</string>
+    <string name="brink_settings_category_headphones_summary">Īprīkšejuos i nuokamuos pogys, gruomotzeimis skaņa</string>
+    <string name="brink_settings_category_import_export">Imports i eksports</string>
+    <string name="brink_settings_category_import_export_summary">OPML, cytys aplikacejis i dublējumi</string>
+    <string name="brink_settings_category_privacy_summary">Kū Brink globa i kur</string>
+    <string name="brink_settings_category_advanced_summary">Tīšuos pōrtīšonys precizitate i keša</string>
+    <string name="brink_settings_category_help">Paleidzeiba i atsauksmes</string>
+    <string name="brink_settings_category_help_summary">Atskaņuošonys problemys i diagnostika</string>
+    <string name="brink_settings_category_about_summary">Īvārtējit Brink, licencis i versija</string>
+    <string name="brink_settings_group_general">Vysspārejī</string>
+    <string name="brink_settings_group_queue">Tovs reids</string>
+    <string name="brink_settings_group_storage">Lejupluodiešonys i globuošona</string>
+    <string name="brink_settings_group_privacy">Privatums i uzlobuots</string>
+    <string name="brink_settings_group_help">Paleidzeiba i atbolsts</string>
+</resources>

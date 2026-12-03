@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">एप्पल साइन - इन अभी नहीं है । कृपया फिर से प्रयास करें ।</string>
     <string name="brink_apple_sign_in_waiting">अपने ब्राउज़र में एप्पल के साथ साइन इन करना समाप्त करें , फिर Brink पर वापस आएं ।</string>
     <string name="brink_apple_signed_in">एप्पल के साथ साइन इन करें</string>
-    <string name="brink_assistant_description">एपिसोड खोजो Brink , मैनेज करो अप नेक्स्ट , सेव करो डाउनलोड बे बुकमार्क , कंट्रोल प्लेबैक , बे सेट करो स्लीप टाइमर</string>
+    <string name="brink_assistant_description">Brink मंज़ एपिसोड छांडिव, अप नेक्स्ट मुनज़्ज़म करिव, डाउनलोड तॖ बुकमार्क्स महफ़ूज़ करिव, प्लेबैक कंट्रोल करिव, तॖ स्लीप टाइमर सेट करिव।</string>
     <string name="brink_assistant_playback_channel">प्लेबैक अनुरोध</string>
     <string name="brink_assistant_playback_message">एपिसोड ओपन करने खातिर Brink नोटिफिकेशन दबाएं , फिर प्ले दबाएं ।</string>
     <string name="brink_assistant_playback_title">ओपन एपिसोड इन Brink</string>
@@ -102,13 +102,13 @@
     <string name="brink_bedtime_shake_unavailable">शेक रिस्टार्ट छू अथ डिवाइस पेठ अनुपलब्ध .</string>
     <string name="brink_bedtime_start">टाइमर शुरू करो</string>
     <string name="brink_bedtime_timer_running">टाइमर रन</string>
-    <string name="brink_bedtime_turn_off">बंद करो ।</string>
+    <string name="brink_bedtime_turn_off">बंद करो</string>
     <string name="brink_bedtime_update">टाइमर अपडेट करो</string>
     <string name="brink_bottom_player">बॉटम नेविगेशन</string>
     <string name="brink_car_download_episode">एपिसोड डाउनलोड करें</string>
-    <string name="brink_car_queue_last">आगे की तरफ अंत करने के लिए जोड़ें</string>
+    <string name="brink_car_queue_last">अप नेक्स्टस किस आख़रस मंज़ शॉमिल करिव</string>
     <string name="brink_car_queue_next">आगे खेलो</string>
-    <string name="brink_card_cover">कवर करें</string>
+    <string name="brink_card_cover">कवर</string>
     <string name="brink_card_editorial">मुख पृष्ठ \"</string>
     <string name="brink_card_format">बनावट बनावट</string>
     <string name="brink_card_minimal">न्यूनतम</string>
@@ -127,11 +127,11 @@
     <string name="brink_design_discover_podcasts">पॉडकास्ट खोजो</string>
     <string name="brink_design_listening_time">सुनना टाइम</string>
     <string name="brink_design_open_show_details">ओपन शो डिटेल्स</string>
-    <string name="brink_design_retry_artwork">आर्टवर्क करने की कोशिश करें ।</string>
+    <string name="brink_design_retry_artwork">आर्टवर्क करने की कोशिश करें</string>
     <string name="brink_design_search_options">खोज विकल्प</string>
     <string name="brink_design_search_placeholder">पॉडकास्ट या एपिसोड खोजें</string>
     <string name="brink_design_search_shows">शो करे</string>
-    <string name="brink_design_waiting">इंतज़ार करना ।</string>
+    <string name="brink_design_waiting">इंतज़ार करना</string>
     <string name="brink_design_welcome">स्वागत छ Brink</string>
     <string name="brink_design_welcome_detail">पॉडकास्ट खोजो युस अहां पसंद करों , पानीं फेवरिट शो साथ रहो , बे बनाओ हर आँख सुनन पाणिं .</string>
     <string name="brink_empty_archived">नो आर्काइव एपिसोड</string>
@@ -167,7 +167,7 @@
     <string name="brink_empty_inbox_yesterday">कल कोई रिलीज़ नहीं</string>
     <string name="brink_empty_internet_settings">इंटरनेट सेटिंग्ज</string>
     <string name="brink_empty_liked">नो लाइक एपिसोड</string>
-    <string name="brink_empty_liked_support">एपिसोड की तरह ये यहाँ मिल जाये</string>
+    <string name="brink_empty_liked_support">अथ यति छांडनॖ ख़ॉतरॖ करिव अख एपिसोड पसंद।</string>
     <string name="brink_empty_offline">नेट कनेक्शन छीनने</string>
     <string name="brink_empty_offline_chapters">इंटरनेट कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन कुन</string>
     <string name="brink_empty_offline_inbox">नव एपिसोड खातिर फॉलो करने वाले पॉडकास्ट चेक करने खातिर कनेक्ट करें ।</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">ये प्लेलिस्ट खाली है</string>
     <string name="brink_empty_playlist_support">एपिसोड मेनून इस्तेमाल करुन ताकि ये प्ले लिस्ट मंज़ शामिल करे .</string>
     <string name="brink_empty_playlists">नो प्लेलिस्ट्स वोन</string>
-    <string name="brink_empty_queue">अगला खाली है</string>
-    <string name="brink_empty_queue_search">नो मैचिंग एपिसोड इन अप नेक्स्ट</string>
+    <string name="brink_empty_queue">अप नेक्स्ट छु ख़ॉली</string>
+    <string name="brink_empty_queue_search">अप नेक्स्टस मंज़ छुनॖ कांह मेल खेवान एपिसोड</string>
     <string name="brink_empty_recent_listening">नो हाल ही मंज़ लिसनिंग</string>
     <string name="brink_empty_recent_listening_support">आखरी 30 दुह हिंज गतिविधि वुचने खातिर अख एपिसोड सुनें .</string>
     <string name="brink_empty_search_support">अलग खोज कोशिश करो या खोज फ़ील्ड साफ़ करो ।</string>
@@ -199,7 +199,7 @@
     <string name="brink_episode_play_from">प्ले फ्रॉम %1$s</string>
     <string name="brink_episode_season_number">सीज़न %1$d</string>
     <string name="brink_history_empty_detail">एपिसोड छू अथ मंज़ एवं येल तुम सुन शुरू करो .</string>
-    <string name="brink_history_episodes">हिस्ट्री आउटलाइन ऑफ़ हिस्ट्री</string>
+    <string name="brink_history_episodes">हिस्ट्री मंज़ एपिसोड</string>
     <string name="brink_history_more">लोड मोर · %1$d ऑफ़ %2$d</string>
     <string name="brink_history_no_episodes">हिस्ट्री छान आय न</string>
     <string name="brink_history_search_empty">एपिसोड टाइटल या पॉडकास्ट नेम आज़माएं ।</string>
@@ -207,8 +207,8 @@
     <string name="brink_history_undated">अननोन्स लिसनिंग डेट</string>
     <string name="brink_history_yesterday">कल आये ये दिन</string>
     <string name="brink_home_filter_priority">प्रायोरिटी</string>
-    <string name="brink_home_filter_releases">छडनुक छडनुक</string>
-    <string name="brink_home_filter_this_week">ये हफ्ता तौ यौं ई बीत जांगे ।</string>
+    <string name="brink_home_filter_releases">रिलीज़ फ़िल्टर करिव</string>
+    <string name="brink_home_filter_this_week">ये हफ्ता तौ यौं ई बीत जांगे</string>
     <string name="brink_home_filter_yesterday">कल आये ये दिन</string>
     <string name="brink_inbox_expected_empty">आज या कल छान रिलीज गासन</string>
     <string name="brink_inbox_expected_explanation">युस एस्टीमेट छी एम् छी इस्तेमाल कारन हालिया रिलीज़ हिस्ट्री हैज़ शो युस तुम फॉलो करो</string>
@@ -222,7 +222,7 @@
     <string name="brink_iphone_backup_import">आयात iPhone बैकअप</string>
     <string name="brink_iphone_backup_reading">रीडिंग iPhone बैकअप . . .</string>
     <string name="brink_iphone_backup_summary">अथ बैकअपस मंज़ %1$d शो, %2$d एपिसोड, %3$d प्लेलिस्ट ते %4$d बुकमार्क छि। इम्पोर्ट करनावन आइटम तुहांदिस मौजूदा लाइब्रेरी मंज़ जोड़ने यिन। ऑडियो फाइल दुबारा डाउनलोड करिथ हेकिव।</string>
-    <string name="brink_iphone_transfer_check">iPhone लाइब्रेरी खातिर चेक करो ।</string>
+    <string name="brink_iphone_transfer_check">iPhone लाइब्रेरी खातिर चेक करो</string>
     <string name="brink_iphone_transfer_import">आयातः iPhone</string>
     <string name="brink_iphone_transfer_missing">पनुनिस iPhone पेठ मुचरिव App Settings → Import &amp; Export → Move to Android लाइब्रेरी फ़ाइल सेव करनु खातरु। फ़ाइल करिव यथ फ़ोनस पेठ कॉपी, पतु चॊरिव येति।</string>
     <string name="brink_iphone_transfer_unavailable">Brink हैक न चेक करिथ तुम iPhone लाइब्रेरी . कोशिश करो बार बार येल तुम ऑनलाइन हो</string>
@@ -232,16 +232,17 @@
     <string name="brink_label_archive_these_and_older">आर्काइव्ज ये ते ओल्ड ( %1$s )</string>
     <string name="brink_label_available_episodes">%1$d उपलब्ध एपिसोड</string>
     <string name="brink_label_brink_action">Brink एक्शन</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">कम्प्लीट सब्स्क्रिप्शन छी एवं रखने . इम्पोर्ट करा फाइल रेट्राई करने खातर ; मौजूदा फॉलोव छी स्किप्ड</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">मुकम्मल सब्सक्रिप्शन छि थावनॖ यिवान। दुबारॖ कोशिश करनॖ ख़ॉतरॖ करिव फ़ाइल ब्येयि दरआमद; गॊडॖय फ़ॉलो करनॖ आमॖत्य शोज़ छि त्रावनॖ यिवान।</string>
     <string name="brink_label_customize_inbox">कस्टमाइज करे इनबॉक्स</string>
     <string name="brink_label_delete">हटाओ %1$s ?</string>
+    <string name="brink_bookmark_delete_title">यि बुकमार्क डिलीट करुन?</string>
     <string name="brink_label_downloaded">%1$d डाउनलोड</string>
     <string name="brink_label_episode_artwork">एपिसोड आर्टवर्कः %1$s</string>
     <string name="brink_label_episodes">%1$d एपिसोड</string>
     <string name="brink_label_episodes_2">%1$s एपिसोड</string>
     <string name="brink_label_filters">फिल्टर</string>
     <string name="brink_label_group">ग्रुप - ग्रुप</string>
-    <string name="brink_label_hide_played">छुप कर खेल</string>
+    <string name="brink_label_hide_played">प्ले करनॖ आमॖत्य एपिसोड छुपॉविव</string>
     <string name="brink_label_hide_show_from_inbox">इनबॉक्स से छुपाओ</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s छान डाउनलोड . स्ट्रीमिंग मंज़ छू मोबाईल डाटा इस्तिमाल असा .</string>
     <string name="brink_label_length_genre_filters">लंबाई &amp; शैली फिल्टर</string>
@@ -258,7 +259,7 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">नो Sonos स्पीकर लूत . ये फ़ोन अस अस अस अस अस अस अस अस अस Wi-Fi</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ऑफ़ %2$d चेक करा · %3$d फॉलो क्र · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठ %1$d</string>
-    <string name="brink_label_played_inactive">प्लेडः %1$s · इनएक्टिवः %2$s</string>
+    <string name="brink_label_played_inactive">प्ले करनॖ आमुत: %1$s · ग़ैर फ़आल: %2$s</string>
     <string name="brink_label_podcast_import">पॉडकास्ट इम्पोर्ट</string>
     <string name="brink_label_preview_of_the_first_episodes">प्रीव्यू ऑफ़ फर्स्ट %1$d एपिसोड</string>
     <string name="brink_label_releases_from">रिलीज करने की आस</string>
@@ -275,15 +276,15 @@
     <string name="brink_label_selected">%1$d चुनें</string>
     <string name="brink_label_share_podcasts">शेयर करो %1$d पॉडकास्ट</string>
     <string name="brink_label_show">दिखाये</string>
-    <string name="brink_label_shuffle_up_next">आगे बढ़ाओ</string>
+    <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफ़ल करिव</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos पब्लिशर ऑडियो डायरेक्टली स्ट्रीम करा . साइलेंस ट्रिमिंग ते वॉल्यूम बूस्ट छू सिर्फ अथ फोनस पेठ लागू .</string>
     <string name="brink_label_sort">छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम</string>
     <string name="brink_label_speaker_controls">स्पीकर कंट्रोल्स</string>
-    <string name="brink_label_speakers_on_this_wi_fi">स्पीकर इस पेठ Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">रुक कर फ़ोन पे फ़ोन करना जारी रखे</string>
-    <string name="brink_label_stop_import">आयात बंद करो ।</string>
+    <string name="brink_label_speakers_on_this_wi_fi">अथ Wi-Fi पेठ स्पीकर</string>
+    <string name="brink_label_stop_and_continue_on_phone">रोकिव तॖ फ़ोनस पेठ जॉरी थॉविव</string>
+    <string name="brink_label_stop_import">आयात बंद करो</string>
     <string name="brink_label_unhide">छुप जाये</string>
-    <string name="brink_label_use_mobile_data">मोबाइल डाटा इस्तेमाल करो ।</string>
+    <string name="brink_label_use_mobile_data">मोबाइल डाटा इस्तेमाल करो</string>
     <string name="brink_library_add_shows">फ़ोल्डर बनाओ ताकि ये चुनूं की कुस पॉडकास्टस छू ये .</string>
     <string name="brink_library_add_suggested">सुझाए गए फ़ोल्डर जोड़ें</string>
     <string name="brink_library_badge_latest">नई एपिसोड</string>
@@ -302,10 +303,10 @@
     <string name="brink_library_empty_folder">इस फ़ोल्डर में कोई शो नहीं</string>
     <string name="brink_library_find_follows">पॉडकास्ट खोजो ताकि तुम तुम लाइब्रेरी बनाओ</string>
     <string name="brink_library_folder_actions">फ़ोल्डर एक्शन</string>
-    <string name="brink_library_folder_selected_count">शो · %1$d सेलेक्ट</string>
+    <string name="brink_library_folder_selected_count">शोज़ · %1$d मुंतख़ब</string>
     <string name="brink_library_hide_played">छुपाये गये शो</string>
     <string name="brink_library_large_grid">बड़ी ग्रिड</string>
-    <string name="brink_library_liked">पसंद आये ।</string>
+    <string name="brink_library_liked">पसंद</string>
     <string name="brink_library_move_down">%1$s डाउन करो</string>
     <string name="brink_library_move_to_top">%1$s टॉप पेठ</string>
     <string name="brink_library_move_up">मूव %1$s अप</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">शेयर करे</string>
     <string name="brink_library_show_played">प्लेड शो बनाओ</string>
     <string name="brink_library_sort_by">छँटवाओ</string>
-    <string name="brink_library_suggestions_empty">सुब्जेक्टस छी एवं वुचने यिल अनफ़ाइलड शो छी शेयर कारन कैटेगरी</string>
+    <string name="brink_library_suggestions_empty">येलि फ़ोल्डरॖ बग़ैर शोज़न हुंद ज़मरॖ अकॖय आसि, तेलि छि तजावीज़ ज़ॉहिर गछान।</string>
     <string name="brink_library_your_podcasts">तेरे पॉडकास्ट</string>
     <string name="brink_link_accounts">एप्पल ते गूगल अकाउंट लिंक करा .</string>
     <string name="brink_link_already_linked">यिमन मंज़ अख अकाउंटस मंज़ छी लाइब्रेरी लिंक . कुन कुन अकाउंट छी चुनन पात छी डिस्कनेक्ट करा</string>
@@ -336,11 +337,11 @@
     <string name="brink_link_verify_apple">एप्पल साइन - इन चेक करे</string>
     <string name="brink_local_network_allow">लोकल नेटवर्क एक्सेस करे</string>
     <string name="brink_local_network_description">अपने वाई - फाई पर होस्ट किए गए सोनोस स्पीकर ते पॉडकास्ट्स से कनेक्ट करें ।</string>
-    <string name="brink_nav_inbox">बॉक्स बॉक्स</string>
+    <string name="brink_nav_inbox">इनबॉक्स</string>
     <string name="brink_notification_refresh_channel">पॉडकास्ट रिफ्रेश</string>
     <string name="brink_notification_refresh_progress">%1$d ऑफ़ %2$d शो</string>
-    <string name="brink_notification_refreshing">पॉडकास्ट रिफ्रेशिंग</string>
-    <string name="brink_notification_reminder_body">तेरे पॉडकास्ट बे अप नेक्स्ट छू तैयार येल तुम आस</string>
+    <string name="brink_notification_refreshing">पॉडकास्ट छि रिफ्रेश गछान</string>
+    <string name="brink_notification_reminder_body">येलि तुहि तयार आसिव, तेलि छि तुहुंद पॉडकास्ट तॖ अप नेक्स्ट तयार।</string>
     <string name="brink_notification_reminder_channel">सुनें याद दिलाना</string>
     <string name="brink_notification_reminder_title">अच्छी सुनें खातिर टाइम</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -352,15 +353,15 @@
     <string name="brink_onboarding_continue_empty">बिना फॉलो करे</string>
     <string name="brink_onboarding_continue_library">मौजूदा लाइब्रेरी जारी रखे</string>
     <string name="brink_onboarding_dismiss">डिसमिस</string>
-    <string name="brink_onboarding_done">कर दी ।</string>
+    <string name="brink_onboarding_done">कर दी</string>
     <string name="brink_onboarding_error">कहीं गलत तो कहीं गलत तो कहीं कोशिश करो ।</string>
-    <string name="brink_onboarding_following">ये आस</string>
+    <string name="brink_onboarding_following">फ़ॉलो करान</string>
     <string name="brink_onboarding_google">गूगल साथ काम करना जारी रखे</string>
-    <string name="brink_onboarding_guest">मेहमान बने रहो ।</string>
+    <string name="brink_onboarding_guest">मेहमान बने रहो</string>
     <string name="brink_onboarding_import_action">आयात निर्यात मा .</string>
-    <string name="brink_onboarding_import_detail">पॉकेट कास्ट्स मंज़ आय पॉडकास्ट्स युस फॉलो करा</string>
+    <string name="brink_onboarding_import_detail">पॉकेट कास्ट्स तु बाकी पॉडकास्ट ऐप्स मंज़ युस पॉडकास्ट्स तोहि फॉलो करान छिव, तिम अन्यिव।</string>
     <string name="brink_onboarding_import_progress">%1$d ऑफ़ %2$d चेक</string>
-    <string name="brink_onboarding_import_skip">अभी के लिए छूटें</string>
+    <string name="brink_onboarding_import_skip">वुनि खॉतरु त्रॉविव</string>
     <string name="brink_onboarding_import_summary">%1$d फॉलो %2$d प्री - फॉलो %3$d अनुपलब्ध</string>
     <string name="brink_onboarding_import_title">ब्रदर योर शोस Brink</string>
     <string name="brink_onboarding_importing">पॉडकास्ट इम्पोर्ट करना . . .</string>
@@ -369,7 +370,7 @@
     <string name="brink_onboarding_no_feeds_saved">कह पॉडकास्ट हैक न फॉलो करिथ . कोशिश करो या चुन दोयम शो</string>
     <string name="brink_onboarding_opml_card_detail">Pocket Casts मंज़ एक्सपोर्ट करन वालिस सब्स्क्रिप्शन फाइल चुनन .</string>
     <string name="brink_onboarding_opml_help">मैं OPML फाइल कैसे प्राप्त करूँ ?</string>
-    <string name="brink_onboarding_opml_help_footnote">अख OPML फाइल छू तवहां हिन्द फॉलो करने वाले शोस पेठ तावान . प्लेड एपिसोड ते लिसनिंग पोजीशन छुं ओवर करा .</string>
+    <string name="brink_onboarding_opml_help_footnote">अख OPML फ़ाइल छि तुहिंद्य फ़ॉलो करनॖ आमॖत्य शोज़ अनान। प्ले करनॖ आमॖत्य एपिसोड तॖ बोज़नॖच पोज़ीशन छिनॖ मुंतक़िल गछान।</string>
     <string name="brink_onboarding_opml_help_title">एक्सपोर्ट a OPML फाइल</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">इम्पोर्ट &amp; एक्सपोर्ट OPML</string>
@@ -392,13 +393,13 @@
     <string name="brink_onboarding_screenshot_no_matches">कहीं शो मिलो . स्क्रीनशॉट्स आज़माओ फुल शो नेम साथ</string>
     <string name="brink_onboarding_screenshot_read_as">पाठः %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink हैक न तेम स्क्रीनशॉट्स वुछिथ . अलग अलग इमेजेस चुनें ते दुयबर कोशिश करुन .</string>
-    <string name="brink_onboarding_screenshot_review">मैच रिव्यू</string>
+    <string name="brink_onboarding_screenshot_review">मेलान शोज़ वुछिव</string>
     <string name="brink_onboarding_screenshot_review_detail">यिम शो तुम फॉलो करना चाहते हो , ते चुनें ।</string>
     <string name="brink_onboarding_screenshot_scanning">पॉडकास्ट नाव खोजो . . .</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts मंज़ , पोडकास्ट ओपन करा , थ्री - डॉट मेनू छू टैप करा , ते ले आउट तहत लिस्ट चुनें .</string>
     <string name="brink_onboarding_screenshot_tip_names">शो नाव छू फुल्ली विसिबल . तुम हक़ चुनन 10 स्क्रीनशॉट्स</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink छू इमेजेस डिवाइस पेठ ते छू इस्तिमाल करा प्रोपेसिबल शो नेम डायरेक्टरी खोज खातिर .</string>
-    <string name="brink_onboarding_screenshot_tip_review">मैच वुछिथ त चुनथ कि कुस शोस मंज़ छे ये वुछिथ ।</string>
+    <string name="brink_onboarding_screenshot_tip_review">मेलान शोज़ वुछिव तॖ च़ॉरिव कुस कुस शो फ़ॉलो करुन।</string>
     <string name="brink_onboarding_screenshot_title">स्क्रीन शॉट अपलोड करें</string>
     <string name="brink_onboarding_screenshot_unavailable">पॉडकास्ट खोज छ न मिल । रीकनेक्ट करो त बै कोशिश करो ।</string>
     <string name="brink_onboarding_search">खोज पॉडकास्ट</string>
@@ -406,16 +407,18 @@
     <string name="brink_onboarding_see_all">तमाम देखूं</string>
     <string name="brink_onboarding_setup">पॉडकास्ट बनाओ</string>
     <string name="brink_onboarding_signing_in">साइन इन करे . .</string>
-    <string name="brink_onboarding_start">सुनना शुरू करो ।</string>
+    <string name="brink_onboarding_start">सुनना शुरू करो</string>
     <string name="brink_onboarding_suggestions">पॉडकास्ट चुनें ताकि फॉलो करे</string>
-    <string name="brink_onboarding_suggestions_detail">शुरू करने खातिर केह शो फॉलो करो . तुमो छू फ़ीड बढ़वान .</string>
-    <string name="brink_onboarding_tap_to_continue">जारी रखने के लिए कहीं भी टैप करें ।</string>
-    <string name="brink_onboarding_top_chart">टॉप इन %1$s</string>
+    <string name="brink_onboarding_suggestions_detail">शुरू करनॖ ख़ॉतरॖ करिव केंह शोज़ फ़ॉलो। तुहुंद फ़ीड छु तिमन अंदॖ पॊकॖ बडान।</string>
+    <string name="brink_onboarding_follow_requirement">Brink सेटअप मुकम्मल करनु बापथ कम अज़ कम %1$d पॉडकास्ट फॉलो करिव।</string>
+    <string name="brink_onboarding_follow_progress">%2$d मंज़ %1$d पॉडकास्ट</string>
+    <string name="brink_onboarding_tap_to_continue">जारी रखने के लिए कहीं भी टैप करें</string>
+    <string name="brink_onboarding_top_chart">%1$s मंज़ टॉप</string>
     <string name="brink_onboarding_topics">अहांसे यि पसंद छे</string>
     <string name="brink_onboarding_topics_detail">तुमस जैसे आवाज़ वाले टॉपिक्स छू टैप करा . Brink ज़न तुम सुनना छी तेम रोज़न .</string>
     <string name="brink_open_show">ओपन शो</string>
     <string name="brink_playback_audio">आवाज़ ते तेज़</string>
-    <string name="brink_playback_autoplay">आगे बढ़ें बाद खेलते रहें ।</string>
+    <string name="brink_playback_autoplay">अप नेक्स्ट ख़तम गछनॖ पतॖ ति प्ले जॉरी थॉविव</string>
     <string name="brink_playback_custom_audio">आवाज़ ते स्पीड कस्टमाइज करा</string>
     <string name="brink_playback_custom_skip">स्किप बटन कस्टमाइज करे</string>
     <string name="brink_playback_defaults_summary">पॉडकास्ट्स युस फॉलो छी कारन ऐप डिफॉल्ट्स</string>
@@ -436,10 +439,10 @@
     <string name="brink_player_episode_notes">एपिसोड नोट्स</string>
     <string name="brink_player_episode_video">एपिसोड वीडियो</string>
     <string name="brink_player_move_earlier">मूव %1$s प्रीअर</string>
-    <string name="brink_player_move_later">बाद में स्थानांतरित करें %1$s</string>
-    <string name="brink_player_move_to_top_of_more">मूव %1$s टू द टॉप ऑफ़ मोर</string>
+    <string name="brink_player_move_later">%1$s पतॖ कुन मुंतक़िल करिव</string>
+    <string name="brink_player_move_to_top_of_more">%1$s \'मज़ीद\' मेन्यूहस मंज़ सरस पेठ मुंतक़िल करिव</string>
     <string name="brink_player_position">प्लेबैक पोजीशन</string>
-    <string name="brink_player_prioritize_more_actions">ज़याद एक्शन प्राथमिकता दें</string>
+    <string name="brink_player_prioritize_more_actions">\'मज़ीद\' कारवॉयियन तरजीह दियिव</string>
     <string name="brink_player_prioritize_more_actions_hint">चुनूं की कुन शॉर्टकट छी एवं ज़याद मंज़</string>
     <string name="brink_player_speed_description">प्लेबैक स्पीड , %1$s टाइम्स</string>
     <string name="brink_player_strip">प्लेयर स्ट्रिप</string>
@@ -456,11 +459,11 @@
     <string name="brink_podcast_settings_pin_summary">होम स्क्रीन से ये पॉडकास्ट खोलें</string>
     <string name="brink_podcast_settings_playback_summary">आवाज़ , आवाज़ , आवाज़</string>
     <string name="brink_podcast_settings_playlists_summary">ये पॉडकास्ट स्मार्ट प्लेलिस्ट्स मंज़ शामिल करो</string>
-    <string name="brink_podcast_settings_priority">घर पे जाये प्राथमिकता</string>
+    <string name="brink_podcast_settings_priority">होमस पेठ तरजीह दियिव</string>
     <string name="brink_podcast_settings_queue_summary">नव एपिसोड जोड़ें</string>
     <string name="brink_podcast_settings_sort_group">छुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछामछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुमछुम</string>
     <string name="brink_podcast_settings_title">पॉडकास्ट सेटिंग्ज</string>
-    <string name="brink_preview_show">प्रीव्यू शो</string>
+    <string name="brink_preview_show">शो प्रीव्यू करिव</string>
     <string name="brink_profile_choose_photo">फोटो चुनें</string>
     <string name="brink_profile_edit_photo">प्रोफाइल फोटो संपादित करें</string>
     <string name="brink_profile_listened_for">सुन ले तू</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">फोटो पिकर्स हैक ना ओपन करिथ</string>
     <string name="brink_profile_remove_photo">फोटो हटाओ</string>
     <string name="brink_profile_system_notifications">सिस्टम नोटिफिकेशन्स</string>
+    <string name="brink_profile_backup_account_detail">बैकअप संभालिव तु सेव कॅरिमत्य वर्ज़न वुछिव।</string>
     <string name="brink_profile_theme">लाइट एंड डार्क मोड</string>
     <string name="brink_profile_view_stats">सुनना आँकड़े देखें</string>
     <string name="brink_publisher_ad_skip">पब्लिशर मार्केड विज्ञापन छोड़ें</string>
@@ -475,28 +479,28 @@
     <string name="brink_queue_hide_search">खोज छुपाइये</string>
     <string name="brink_queue_history_add_missing">मिस्ड एपिसोड जोड़ें</string>
     <string name="brink_queue_history_replace">अगली जगह बनाओ</string>
-    <string name="brink_queue_history_replace_description">सेव्ड एपिसोड गसा वेटिंग एपिसोड बदलन . तुम प्लेइंग एपिसोड छी रोज़न यथ पेठ ये छू</string>
-    <string name="brink_queue_history_replace_title">अगली कतार बदलो ?</string>
+    <string name="brink_queue_history_replace_description">महफ़ूज़ करनॖ आमॖत्य एपिसोड निन अप नेक्स्टस मंज़ इंतिज़ार करान एपिसोडन हुंज़ जाय। युस एपिसोड वुन्य प्ले गछान छु, सु रोज़ि पननिस जायि।</string>
+    <string name="brink_queue_history_replace_title">पनुन अप नेक्स्ट क्यू बदलॉविव?</string>
     <string name="brink_queue_open_inbox">इनबॉक्स खोलें</string>
     <string name="brink_queue_play_time">प्ले · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s लेफ्ट</string>
+    <string name="brink_queue_row_time_left">%1$s बाकी</string>
     <string name="brink_queue_search">खोज करो आगे</string>
     <string name="brink_queue_search_count">%1$d ऑफ़ %2$d एपिसोड मैच</string>
-    <string name="brink_queue_search_failed">अप नेक्स्ट हैक न सर्च</string>
+    <string name="brink_queue_search_failed">अप नेक्स्ट ह्योक नॖ छांडनॖ यिथ</string>
     <string name="brink_queue_search_hint">शो , एपिसोड या नोट</string>
-    <string name="brink_queue_searching">खोज करो आगे . .</string>
+    <string name="brink_queue_searching">अप नेक्स्ट छांडान…</string>
     <string name="brink_queue_time_known">%1$s · %2$s ज्ञात</string>
-    <string name="brink_queue_time_left">%1$s · %2$s लेफ्ट</string>
+    <string name="brink_queue_time_left">%1$s · %2$s बाकी</string>
     <string name="brink_search_bookmarks">बुकमार्क खोजो</string>
     <string name="brink_search_collection">खोज एपिसोड</string>
     <string name="brink_search_downloads">खोज डाउनलोड</string>
     <string name="brink_search_languages">खोज लें लैंग्वेज</string>
     <string name="brink_search_settings">खोज सेटिंग</string>
-    <string name="brink_select_shown">चुनें</string>
+    <string name="brink_select_shown">हावनॖ आमॖत्य मुंतख़ब करिव</string>
     <string name="brink_settings_home_sections">होमपेज मुख पृष्ठ</string>
     <string name="brink_settings_update_preferences">वरीयताएँ अद्यतन करें</string>
-    <string name="brink_show_listened">%1$s ऑफ़ %2$s श्रव</string>
-    <string name="brink_show_listened_unknown_duration">%1$s सुनें</string>
+    <string name="brink_show_listened">%2$s मंज़ %1$s बोज़नॖ आमुत</string>
+    <string name="brink_show_listened_unknown_duration">%1$s बोज़नॖ आमुत</string>
     <string name="brink_sleep_timer_notification">Brink स्लीप टाइमर</string>
     <string name="brink_sleep_timer_remaining">टाइम बाकी</string>
     <string name="brink_stats_all_time">ऑल टाइम</string>
@@ -505,13 +509,18 @@
     <string name="brink_stats_this_year">ये साल ये बरस</string>
     <string name="brink_strip_loading">प्लेबैक लोड करना</string>
     <string name="brink_strip_more_actions">ज़्यादा प्लेबैक एक्शन</string>
-    <string name="brink_strip_open_player">ओपन प्लेयर्स फॉर %1$s</string>
+    <string name="brink_strip_open_player">%1$s ख़ॉतरॖ प्लेयर खोलिव</string>
     <string name="brink_strip_skip_back">बैक %1$d सेकंड</string>
     <string name="brink_strip_skip_forward">फॉरवर्ड %1$d सेकंड</string>
     <string name="brink_strip_timer_off">टाइमर बंद करो</string>
     <string name="brink_strip_timer_on">टाइमर ऑन</string>
     <string name="brink_sync_checking">चेक करा Google Drive लाइब्रेरी खातिर . . .</string>
-    <string name="brink_sync_continue_offline">सिंक पेन्डिंग छ त जारी राख</string>
+    <string name="brink_sync_continue_offline">Brink चेक करान छु त जारी राख</string>
+    <string name="brink_sync_recovery_waiting">तुहुंज लाइब्रेरी बहाल करनु बापथ तयार गछनुक इंतज़ार</string>
+    <string name="brink_sync_recovery_review">यथ गूगल अकाउंटस मंज़ लोब अख बैकअप</string>
+    <string name="brink_sync_recovery_permission">पनुन Brink बैकअप छांडनु बापथ गूगल ड्राइव ऐक्सेसुक इजाज़त दियिव</string>
+    <string name="brink_sync_recovery_failed">Brink ह्योक न बैकअप छांडिथ। तुहुंज लाइब्रेरी छि यथ फोनस मंज़ महफ़ूज़।</string>
+    <string name="brink_sync_recovery_retry">बैकअप छांडिव</string>
     <string name="brink_sync_failed">गूगल सिंक हैक न खत्म करिथ . तवहांज लोकल लाइब्रेरी छी सेव्ड कारन इस फ़ोन मंज़</string>
     <string name="brink_sync_no_backup">गूगल अकाउंट मंज़ छ न सेव्ड लाइब्रेरी</string>
     <string name="brink_sync_now">अब सिंक करो</string>
@@ -528,22 +537,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">ज़न Brink पॉडकास्ट चेक करे , अख शांत नोटिफिकेशन . नोटिफिकेशंस मंज़ छी इजाज़त</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">अख शो हेक अख फोल्डर मंज़ .</string>
     <string name="brink_ui_about_4efca0" formatted="false">आस पास</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">प्लेयर्स टाइम रिलैक्शंस मंज़ प्लेबैक स्पीड खातिर अकाउंट</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">प्लेयरॖकिस बाकी वक़्तस मंज़ प्लेबैक स्पीड हिसाबस मंज़ अनिव</string>
     <string name="brink_ui_actions_ff8059" formatted="false">एक्शन</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">अख बुकमार्क बनाओ ताकि अख सही टाइमस्टैम्पस पेठ वापस जाये या नोट सेव करे .</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">एमूक मेनूस मंज़ छी अप नेक्स्ट मंज़ एपिसोड एड करा</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">पननेन मेन्यूहन मंज़ॖ करिव एपिसोड अप नेक्स्टस मंज़ शॉमिल।</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">चुन पॉडकास्ट्स मंज़ फ्यूचर रिलीज ते एड करा . मौजूदा एपिसोड छान एड करने येल तुम रूल इनेबल करो .</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">आयातित फाइलें जोड़ें</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">दरआमद करनॖ आमॖत्य फ़ाइल करिव अप नेक्स्टस मंज़ शॉमिल</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">नई एपिसोड जोड़ें</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">प्लेबैक कंट्रोल्स ते डायरेक्ट रूट्स अस लाइब्रेरी मंज़</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">होम स्क्रीन पर शो जोड़ें</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">आगे की तरफ अंत करने के लिए जोड़ें</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">अप नेक्स्टस किस आख़रस मंज़ शॉमिल करिव</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">प्लेलिस्ट मंज़ शामिल करो</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">कतार मंज़ शामिल करो</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">बाकी टाइम समायोजित करें</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">उन्नत</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 घंटे बाद . कीप मैनुअल कॉपी , लाइक , बुकमार्क ते अप नेक्स्ट .</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 घंटे बाद । कीप मैन्युअल डाउनलोड , लाइक , बुकमार्क ते एपिसोड अप नेक्स्ट मंज़ .</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 गंटन पतॖ। दस्ती कॉपी, लाइक्स, बुकमार्क्स तॖ अप नेक्स्ट छि थावनॖ यिवान।</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 गंटन पतॖ। दस्ती डाउनलोड, लाइक्स, बुकमार्क्स तॖ अप नेक्स्टस मंज़ एपिसोड छि थावनॖ यिवान।</string>
     <string name="brink_ui_all_a52ace" formatted="false">तमाम</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">तमाम फॉलोएड शो</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">तमाम पॉडकास्ट</string>
@@ -551,7 +560,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">पृष्ठभूमि डाउनलोड करने के नियम बनाएँ</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">प्रीएस्ट यूज़ Brink ? रीस्टोर योर लाइब्रेरी</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">कस्टम एपिसोड लिस्ट सेटिंग्स रीसेट करो जब डिफॉल्ट बदलो</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">हमेशा डार्क कलर में आगे दिखाइये</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">अप नेक्स्ट हमेशॖ गाढ़ रंगन मंज़ हॉविव</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">अख खाली सिलेक्शन मंज़ छू सलीम फॉलो करने वाजने वाजने वाजने वाजने वाले शो शामिल .</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">आँख वैकल्पिक रिमाइंडर इस फ़ोन पर ; डिलीवरी हैक बिल्ट बाय एंड्रॉइड बैटरी कंट्रोल्स</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">कहीं भी फ़ोल्डर</string>
@@ -567,8 +576,8 @@
     <string name="brink_ui_apply_31e392" formatted="false">आवेदन करे</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">बदलाव करे आवेदन</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">मौजूदा पॉडकास्ट्स पर आवेदन करें</string>
-    <string name="brink_ui_archive_534112" formatted="false">आर्काइव्ज . .</string>
-    <string name="brink_ui_archive_66f480" formatted="false">आर्काइव्ज बनाये</string>
+    <string name="brink_ui_archive_534112" formatted="false">आर्काइव करिव…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">आर्काइव</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">आर्काइव्ज मंज़ छी एवं तमाम प्ले एपिसोड</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">आर्काइव्ज अँड करन्सीज ,</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">आर्काइव एपिसोड ?</string>
@@ -577,17 +586,17 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">आर्काइव प्ले एपिसोड</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">आर्काइव्ड एपिसोड छी लुकन तेरे फ़ीड मंज़ . ऑफ़लाइन कॉपीज त बै पेंडिंग क्यू एंट्रीज छी हटावने ; लिसनिंग हिस्ट्री , लाइक त बै बुकमार्क छी रोज़न सेव</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">प्लेइंग एपिसोड आर्काइव्ज ते प्ले करे नेक्स्ट वन</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">कस्टम ऑर्डर बनाओ ।</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">हसबि ज़रूरत तरतीब तयार करिव…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">आर्टवर्क ते प्लेबेक कंट्रोल</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">लॉक स्क्रीन पर आर्टवर्क</string>
-    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">ऐसे एपिसोड प्ले करने से पहले पूछें जो डाउनलोड न हो ।</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">ऐसे एपिसोड प्ले करने से पहले पूछें जो डाउनलोड न हो</string>
     <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">ऑडियो ते वीडियो क्लिप्स छू एम फोन पेठ बनवनी ते छू स्ट्रिम एपिसोड खातिर अख पल लेथ .</string>
     <string name="brink_ui_audio_effects_6f8bfb" formatted="false">ऑडियो इफेक्ट्स</string>
     <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">आखरी 5 सेकंड मंज़ ऑडियो धीरे धीरे ख़राब हो जाये</string>
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">ऑटो - ऐड लिमिट</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">ऑटो आर्काइव्ज</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">ऑटो डाउनलोड करें</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">ऑटोमेटिक आर्काइव छू प्रेजेंट एपिसोड , अप नेक्स्ट ते बुकमार्कस . रिस्टोर एपिसोड छू एपिसोड लिमिट निष् प्रोटेक्टेड .</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">ऑटोमैटिक आर्काइव छु मोजूदॖ एपिसोड, अप नेक्स्ट तॖ बुकमार्क्स थावान। बहाल करनॖ आमॖत्य एपिसोड छि एपिसोड हदि निश महफ़ूज़।</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">ऑटोमेटिक बैकअप छी इस्तेमाल कारन अनमीटर कनेक्शन</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">ऑटोमेटिक बैकअप बंद गसिथ । तवहांज क्लाउड बैकअप त लोकल लाइब्रेरी रोज़िथ ।</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">ऑटोमेटिक डाउनलोड लिमिट प्रति शो</string>
@@ -596,15 +605,15 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">ऑटोमेटिक ड्राइव बैकअप गसिथ स्टाप इस फ़ोनस पेठ . युज़ लाइब्रेरी अथ ते युज़ बैकअप Google Drive मंज़ छी आसान</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">स्वचालित प्लेलिस्ट डाउनलोड करें</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">ऑटोमेटिक क्यू सेटिंग्ज हैक लोड न करिथ</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">ऑटोमेटिक रूल छी रोज़न करंट एपिसोड , अप नेक्स्ट त बै बुकमार्क . लाइक एपिसोड छी एवं रोज़ने अगर अस ने इनबल करिथ</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ऑटोमेटिक अप अगला</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">ऑटोमैटिक क़वायद छि मोजूदॖ एपिसोड, अप नेक्स्ट तॖ बुकमार्क्स थावान। पसंद करनॖ आमॖत्य एपिसोड छि थावनॖ यिवान योताम नॖ ह्यॆर फ़आल करनॖ यियन। अन-आर्काइव करनॖ सीत्य छु दुबारॖ डाउनलोड करनॖ बग़ैर नज़र यिन बहाल गछान।</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ऑटोमैटिक अप नेक्स्ट</string>
     <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">ऑटोमेटिक अप नेक्स्ट पॉडकास्ट</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">ऑटोमेटिक काम छी वैटेड खातर पुरे बैटरी बे स्टोरेज . Android हक़ ये लेट कारन . स्ट्रीमिंग कैश छी अस्थायी ; इस्तेमाल करो डाउनलोड खातर सेव ऑफ़लाइन कॉपी</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">पॉडकास्टस मंज़ अख एपिसोड प्ले करनस पेठ छू ऑटोमेटिकली फॉलो करा .</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">ऑटोप्ले</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">युस ये शो तुम फॉलो करो तुम छू ये छू रिलीज़ कारन</string>
-    <string name="brink_ui_back_76900f" formatted="false">पीठ पे पीछे</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">प्लेयर पर वापस जाये</string>
+    <string name="brink_ui_back_76900f" formatted="false">वापस</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">प्लेयरस कुन वापस</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">प्ले लिस्ट्स पे जाये</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">बैक टू क्यू हिस्ट्री</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">सेटिंग्स पे वापस जाये</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink छू प्रेथ सेव्ड एपिसोड नू लोकेशन मंज़ डाउनलोड करा ते पुरानी कॉपी हटा दें . एपिसोड छू नई कॉपी खत्म गचन ताम स्ट्रीम करा .</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink खातिर Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink छुन अकॉउंट , एड , एनालिटिक्स या ट्रैकिंग . तवहंद लाइब्रेरी , लिसनिंग हिस्ट्री त स्टैटिस छी रोज़न अथ फ़ोनस पेठ ;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink छू ब्लैक , व्हाइट ते ग्रे ; आर्टवर्क छू कलर सपलाइ करा .</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink छु सियाह, सफ़ेद तॖ सुरमयी रोज़ान; आर्टवर्क छु रंग फ़राहम करान।</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink वेबसाइट</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">पूरे एपिसोड को कैश करें जबकि स्ट्रीमिंग</string>
     <string name="brink_ui_cancel_19766e" formatted="false">रद्द करो</string>
@@ -632,21 +641,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">टाइमर बदलो</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">बदलाव छू ये पॉडकास्ट</string>
     <string name="brink_ui_chapters_983137" formatted="false">पाठ पाठ</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">नए एपिसोड चेक करो ताकि अलर्ट , ऑटोमेटिक अप नेक्स्ट ते डाउनलोड करे . शो ओपन करने सेत छू हमेशा रिफ्रेस गासन .</string>
-    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android बैकअप चुनें ।</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">अलर्ट, ऑटोमैटिक अप नेक्स्ट तॖ डाउनलोड ख़ॉतरॖ करिव नव एपिसोड चेक। शो खोलनॖ सीत्य छु सु हमेशॖ रिफ्रेश गछान।</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android बैकअप चुनें</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">लाइब्रेरी मंज़ अख कलेक्शन चुनें ।</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">नई अवधि चुनें या खत्म करें</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">प्रीसेट चुनें या कस्टम काउंटडाउन सेट करें ।</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">फ़ोल्डर चुनें</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">चुनें कि बेडटाइम किथ पइठ छू शुरू गासन .</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">चुनें की खिलाड़ी छू वरिये दूर कूदथ बैकवर्ड ते फॉरवर्ड .</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">च़ॉरिव ज़ि प्लेयर कोताह पथ तॖ ब्रोंह कुन जंप करि।</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">इस पॉडकास्ट खातिर इंटरवल चुनें</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML फ़ाइल चुनें</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">पॉडकास्ट चुनें</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">शॉर्टकट ते तेम सिंद ऑर्डर चुनें . बाकियां रोज़न मोर तहत .</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">शॉर्टकट तॖ तिहुंज़ तरतीब च़ॉरिव। बाकी रोज़न \'मज़ीद\' मंज़।</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">शो चुनें</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">शो सेटिंस मंज़ चुन शो . मौजूदा डाउनलोड छी एवं रखने यिल ये लिमिट बदलन</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">मेन रो बटन चुनें ते गुडनुक क्यू स्वाइप . एक्सप्लिसिट प्ले ते क्यू एक्शन छू मोर मंज़ .</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">क़तारॖच मेन बटन तॖ क्यूवॖच गॊडनिच स्वाइप च़ॉरिव। वाज़ेह प्ले तॖ क्यू एक्शन रोज़न \'मज़ीद\' मंज़।</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android सेटिंग मंज़ चुनें नई - एपिसोड साउंड ते वाइब्रेशन</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">खोज करने खातिर चुनें टॉपिक</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">100 पॉडकास्ट्स चुनें . रेसीपीएंट हैक इम्पोर्ट करिथ ये OPML फाइल ; अथ मंज़ छी फ़ीड लिंक्स बे छान सुनन हिस्ट्री</string>
@@ -654,11 +663,11 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">चुनन कि कुस पॉडकास्ट पेठ भविष्य मंज़ रिलीज छू येवा करने .</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">चुनें कि कुस स्मार्ट प्लेलिस्ट मंज़ छू अथ शो मंज़ एपिसोड शामिल .</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">स्वचालित डाउनलोडों को साफ करें</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">साफ़ करो ।</string>
-    <string name="brink_ui_clear_all_29a390" formatted="false">तमाम साफ करो ।</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">साफ़ करो</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">तमाम साफ करो</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">आर्टवर्क कैश साफ़ करो</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">बुकमार्क खोज साफ़ करो</string>
-    <string name="brink_ui_clear_history_496121" formatted="false">हिस्ट्री क्लियर करो ।</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">हिस्ट्री क्लियर करो</string>
     <string name="brink_ui_clear_queue_history_1702de" formatted="false">क्यू हिस्ट्री साफ़ करो</string>
     <string name="brink_ui_clear_queue_history_dc8880" formatted="false">क्यू हिस्ट्री क्लियर करो ?</string>
     <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">हालिया खोजो साफ करो ?</string>
@@ -667,16 +676,16 @@
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">ट्रांसक्रिप्ट खोज साफ़ करो</string>
     <string name="brink_ui_clear_up_next_c7598e" formatted="false">क्लियर करो अगला</string>
     <string name="brink_ui_clear_up_next_d4dec0" formatted="false">क्लियर करो अगली ?</string>
-    <string name="brink_ui_close_bookmarks_da0800" formatted="false">बुकमार्क बंद करो ।</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">बुकमार्क बंद करो</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">प्लेयर बंद करो</string>
     <string name="brink_ui_close_search_55656b" formatted="false">खोज बंद करो</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">बंद करो चयन</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">बुकमार्क बंद करो</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">शोवॖच बुकमार्क्स बंद करिव</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">रंग - बिरंगी</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">कॉम्पैक्ट प्लेयर विजेट</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">जुड़ें Google Drive</string>
-    <string name="brink_ui_continue_31fbef" formatted="false">जारी रखे ।</string>
-    <string name="brink_ui_continue_listening_7d9d58" formatted="false">सुनें जारी रखे ।</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">जारी रखे</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">सुनें जारी रखे</string>
     <string name="brink_ui_continue_your_current_episode_203667" formatted="false">अपनी वर्तमान घटना जारी रखें</string>
     <string name="brink_ui_continuous_playback_75efaf" formatted="false">निरंतर प्लेबैक</string>
     <string name="brink_ui_create_475949" formatted="false">बनाओ</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">वर्तमान एपिसोड</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">वर्तमान टाइमर</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">कस्टम मीडिया एक्शन</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">कस्टम ऑर्डर</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">हसबि ज़रूरत तरतीब</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">कस्टम प्लेबैक</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">कस्टम स्किप इंटरवल</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">रोज़ सुनना याद दिलाना</string>
@@ -697,7 +706,7 @@
     <string name="brink_ui_data_usage_437c5e" formatted="false">डाटा डाटा इस्तेमाल</string>
     <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">डाउनलोड करने की स्थिति को सुनने से हटाएं</string>
     <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">ऐसे डाउनलोड करें जो ऐसे हो</string>
-    <string name="brink_ui_delete_e2d0a5" formatted="false">हटाओ ।</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">हटाओ</string>
     <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">प्ले करन पत फाइल हटाओ</string>
     <string name="brink_ui_delete_folder_39f35f" formatted="false">फोल्डर हटाओ</string>
     <string name="brink_ui_delete_this_file_ee4e10" formatted="false">ये फाइल हटाओ ?</string>
@@ -705,9 +714,9 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">डिस्कनेक्ट करे</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">डिस्कनेक्ट करो Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">डिस्कनेक्ट करो Google Drive ?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">खोज ते खोज क्षेत्र</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">डिस्कवर तॖ तलाश ख़ॉतरॖ इलाक़ॖ</string>
     <string name="brink_ui_display_34e108" formatted="false">प्रदर्शन</string>
-    <string name="brink_ui_done_11a676" formatted="false">कर दी ।</string>
+    <string name="brink_ui_done_11a676" formatted="false">कर दी</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">सब कुछ डाउनलोड करे .</string>
     <string name="brink_ui_download_d6eafe" formatted="false">डाउनलोड करे</string>
     <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">नवीनतम एपिसोड डाउनलोड करें जब ये फॉलो करे</string>
@@ -716,14 +725,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">अब डाउनलोड करें · मोबाइल डाटा मंजूर करें</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">प्लेलिस्ट डाउनलोड करें स्वचालित रूप से</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">पॉडकास्ट ते एपिसोड आर्टवर्क डाउनलोड करा</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">डाउनलोड करे अगली स्वचालित</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">डाउनलोड करे अगला</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">अप नेक्स्ट ख़ुद बख़ुद डाउनलोड करिव</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">अप नेक्स्ट डाउनलोड करिव</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">डाउनलोड करे जब फॉलो करे</string>
-    <string name="brink_ui_downloads_d5fdc1" formatted="false">डाउनलोड करें</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">डाउनलोड</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">मोबाइल डाटा डाउनलोड करे</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">डाउनलोड करे शॉर्टकट</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">अवधि</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">ड्यूरेशन ऑर्डर्स छी टाइम सुनन</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">दौरानियि किस हिसाबॖ तरतीब छि गॊडॖय बोज़नॖ आमतुक वक़्त हिसाबस मंज़ अनान।</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">नाव बनाओ</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">प्लेबैक बंद करो</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">एपिसोड एक्शन</string>
@@ -751,7 +760,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">ट्रांसक्रिप्ट मंज़ खोजो</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">पॉडकास्ट खोजो</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">पॉडकास्ट फाइल छी मिलयामुत त बै रिस्टोर करा ऑफ़लाइन लिंक्स . ऑडियो छी एवं अथ डिवाइस पैठ ; कहीं ते छान डाउनलोड या मिटावने</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">ये एपिसोड खत्म करो और अगला एपिसोड प्ले करो</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">यि एपिसोड ख़तम करिव तॖ अप नेक्स्टस मंज़ अगला एपिसोड प्ले करिव</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">डाउनलोड ठीक करो</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">नावः फ़ोल्डर</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">फ़ोल्डर</string>
@@ -761,14 +770,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">फॉलो करो RSS फ़ीड</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">एक्सपोर्ट सब्स्क्रिप्शन फाइल मंज़ हर पॉडकास्ट फॉलो करो</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">फॉलो प्लेबैक</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">फॉलो करो तुम खेलो शो</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">फॉलो करने वाले शो , लाइक , अप नेक्स्ट , प्लेलिस्ट , बुकमार्क , लिसनिंग प्रोग्रेस , प्रोफाइल , ते प्रिफरेंस . ऑडियो डाउनलोड ते इम्पोर्ट ऑडियो फाइल्स छू तवें फोनस पेठ आसान . बैकअप छू प्राइवेट ऐप डेटा तवें मंज़ Google Drive ; तेम छान सिंक करा आईक्लाउड सेत या मर्जर चेंज डिवाइसेस दरमियान .</string>
-    <string name="brink_ui_following_344b42" formatted="false">ये आस</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">तुहि प्ले करन वॉल्य शो करिव फ़ॉलो</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">फ़ॉलो करनॖ आमॖत्य शो, लाइक्स, अप नेक्स्ट, प्लेलिस्ट, बुकमार्क्स, बोज़नॖच पेश रफ़्त, प्रोफ़ाइल, तॖ तरजीहात। ऑडियो डाउनलोड तॖ दरआमद करनॖ आमॖत्य ऑडियो फ़ाइल रोज़न तुहिंदिस फ़ोनस पेठ। बैकअप छि तुहिंदिस Google Drive मंज़ निजी ऐप डेटा; यिम छिनॖ iCloud सीत्य सिंक गछान तॖ नॖ छि आलन दरमियान तबदीली ज़म करान।</string>
+    <string name="brink_ui_following_344b42" formatted="false">फ़ॉलो करान</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">ये शो एपिसोड रिलीज़ करने पे अलर्ट पाएं</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">शो करने जाये</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">शोवस कुन गछिव</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive बैकअप्स एंड पोर्टेबल रिकवरी फाइल्स</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">ग्रुप एपिसोड</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ग्रुप अनफ़ायल्ड छी हवन की अस छी शेयर करा कैटेगरी . कहीं बदलन ने युत ताम तुम बनाओ फ़ोल्डर</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">एपिसोड ग्रुप करिव</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">फ़ोल्डरॖ बग़ैर शोज़ यिमन हुंद ज़मरॖ अकॖय छु, तिम करिव ग्रुप। योताम नॖ तुहि फ़ोल्डर बनाविव, केंह ति छुनॖ बदलान।</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">गाइड ते कॉन्टैक्ट डिटेल्स</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">हैप्टिक फीडबैक</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">तकलीफ छ ?</string>
@@ -776,11 +785,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">मदद करे</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">वेबएम साथ मदद करे</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">रुकने पे सूचना छुपाओ</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">सेलेक्टेड एपिसोड छी लुकाओ , तमो की ऑफ़लाइन कॉपी हटाओ बे हटाओ अप नेक्स्ट मंज़ . युस करंट एपिसोड छू सु छू रोज़न . लाइक , बुकमार्क बे लिसनिंग हिस्ट्री छी रोज़न सेव . अनआर्काइविंग छान डाउनलोड कारन</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">ये एपिसोड छुपाओ ते हटाओ ये डाउनलोड ते पेंडिंग अप नेक्स्ट एंट्री . सुनन हिंज हालत , पसंद ते बुकमार्क रोज़ सेव . मौजूदा एपिसोड छू रोज़न .</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">ये एपिसोड छुपाओ , ये ऑफ़लाइन कॉपी हटाओ ते अप नेक्स्ट मंज़ हटाओ . मौजूदा एपिसोड छू रोज़न . लाइक , बुकमार्क ते लिसनिंग हिस्ट्री रोज़न सेव .</string>
-    <string name="brink_ui_history_0e7696" formatted="false">हिस्ट्री आउटलाइन</string>
-    <string name="brink_ui_home_3a7869" formatted="false">घर आस</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">मुंतख़ब एपिसोड छुपॉविव, तिहुंज़ॖ ऑफ़लाइन कॉपी हटॉविव तॖ तिम अप नेक्स्टस मंज़ॖ हटॉविव। मोजूदॖ एपिसोड छु थावनॖ यिवान। लाइक्स, बुकमार्क्स तॖ बोज़नॖच हिस्ट्री रोज़न महफ़ूज़। अन-आर्काइव करनॖ सीत्य छुनॖ दुबारॖ डाउनलोड गछान।</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">यि एपिसोड छुपॉविव तॖ अमिक डाउनलोड तॖ अप नेक्स्टस मंज़ इल्तिवा वोल इंदिराज हटॉविव। बोज़नॖच हालथ, लाइक्स तॖ बुकमार्क्स रोज़न महफ़ूज़। मोजूदॖ एपिसोड छु थावनॖ यिवान।</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">यि एपिसोड छुपॉविव, अमिच ऑफ़लाइन कॉपी हटॉविव तॖ यि अप नेक्स्टस मंज़ॖ हटॉविव। मोजूदॖ एपिसोड छु थावनॖ यिवान। लाइक्स, बुकमार्क्स तॖ बोज़नॖच हिस्ट्री रोज़न महफ़ूज़।</string>
+    <string name="brink_ui_history_0e7696" formatted="false">हिस्ट्री</string>
+    <string name="brink_ui_home_3a7869" formatted="false">होम</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">होम स्क्रीन</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brink कीथ पाठ छी एवं इस्तेमाल कारन जानकारी</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -795,18 +804,18 @@
     <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">आर्काइव्ज मंज़ आय एम</string>
     <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">हर शो किस एपिसोड लिस्ट मंज़ छी आर्काइव्ड एपिसोड शामिल करा</string>
     <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">लाइक एपिसोड शामिल करो</string>
-    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">एंड्रॉइड ऑटो या ऑटोमोटिव मंज़ शो के एपिसोड ब्राउज़ करने वक्त प्ले एपिसोड शामिल करें ।</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">एंड्रॉइड ऑटो या ऑटोमोटिव मंज़ शो के एपिसोड ब्राउज़ करने वक्त प्ले एपिसोड शामिल करें</string>
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">इनहेरिट द डिफॉल्ट सॉर्ट ऑर्डर एंड ग्रुपिंग</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">इंटेलीजेंट प्लेबैक रिस्टोर</string>
     <string name="brink_ui_interests_756aae" formatted="false">दिलचस्पी</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">परिचय , आउट्रो &amp; रेज़्यूमे</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">मौजूदा एपिसोड की कॉपी ते अप नेक्स्ट प्लेलिस्ट कि तैर पइठ . अप नेक्स्ट छान बदलन .</string>
-    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">फाइल कॉपी बनाये रखे ।</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">तआरुफ़, आउट्रो तॖ बोज़ुन जॉरी थावुन</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">मोजूदॖ एपिसोडॖच तॖ अप नेक्स्टॖच कॉपी प्लेलिस्टॖ कि तौरस पेठ थॉविव। अप नेक्स्ट पानॖ छुनॖ बदलान।</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">फाइल कॉपी बनाये रखे</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">ताज़ा एपिसोड बनाये रखे</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">स्क्रीन जगाये रखे</string>
     <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">ये एपिसोड सुनें की पोजीशन बनाये रखे</string>
     <string name="brink_ui_keep_this_moment_648c95" formatted="false">ये पल बनाये रखे</string>
-    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">लाइब्रेरी साथ बनाये रखे ।</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">लाइब्रेरी साथ बनाये रखे</string>
     <string name="brink_ui_last_30_days_f8f03f" formatted="false">आखरी 30 दिन</string>
     <string name="brink_ui_last_successful_backup_60d18c" formatted="false">आखरी सफल बैकअप्स</string>
     <string name="brink_ui_layout_a51190" formatted="false">लेआउट</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">लाइब्रेरी</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">ओपन सोर्स सॉफ़्टवेयर खातिर लाइसेंस ते नोटिस युस Brink मंज़ शामिल छू . इनक्लुडे सोर्स फाइल्स छू खाली वजूद .</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">लाइसेंस ते सोर्स रेकग्निशन</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">पसंद की तरह</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">मुंतख़ब एपिसोड पसंद करिव</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">सिर्फ पसंद आये एपिसोड</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">प्रति शो सीमा</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">नाव त बै नाव</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">कह एपिसोड सुनें ते तेरे टॉप शो आये नज़र .</string>
     <string name="brink_ui_listened_320591" formatted="false">सुनें छू</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">सुनना याद करने का समय</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">टाइम लिसनिंग मंज़ छी एवं फोन लिसनिंग हिस्ट्री</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">बोज़नुक वक़्त छु यमि फ़ोनॖच बोज़नॖच हिस्ट्री शॉमिल करान। बचावनॖ आमुत वक़्त छु एदाद व शुमार शुरू गछनॖ पेठॖ शुमार यिवान करनॖ। एदाद व शुमार छि बैकअपन मंज़ शॉमिल; अख बैकअप बहाल करनॖ सीत्य गछन यमि फ़ोनॖक्य एदाद व शुमार तबदील।</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">कुल सुनना , टाइम सेव करना ते साली रीकैप छू जीरो पेठ शुरू गासन . हिस्ट्री सुनन छू येवा करने .</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">पॉडकास्ट्स बनाये</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">पाठ लोड करना . .</string>
@@ -834,25 +843,25 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">डाउनलोड करने की आसान विधि</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">मैन्युअल सफाई</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">मैन्युअल डाउनलोड करो मोबाइल - डेटा सेटिंग इस्तेमाल करो</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">मैनुअल डाउनलोड छी इस्तेमाल कारन मोबाइल - डेटा सेटिंग स्टोरेज &amp; डाटा इस्तेमाल मंज़</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">मैनुअल डाउनलोड छि स्टोरेज तु डेटा मंज़ मोबाइल-डेटा सेटिंग इस्तेमाल करान</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">मार्क अस प्ले</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">मार्क प्ले</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">मार्क अनप्लेड</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">बूज़मुत मार्क करिव</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">नबूज़मुत मार्क करिव</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">अधिकतम मिनट</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">मीडिया एक्शन ऑर्डर</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">मीडिया एक्शनन हुंज़ तरतीब</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">मिनट्स विथ ट्रुथ</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">ज़याद एक्शन</string>
-    <string name="brink_ui_more_d47d7c" formatted="false">कहीं ज्यादा</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">मज़ीद</string>
     <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">एपिसोड इनफार्मेशन खातिर ज़याद जगह</string>
     <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">वारिया पॉडकास्ट ऐप हैक एक्सपोर्ट करिथ OPML फाइल लिस्टिंग कारन शो युस तुम फॉलो करो . Brink फॉलो करो हर शो अथ मंज़</string>
     <string name="brink_ui_move_6ecc3d" formatted="false">जाये जाये</string>
     <string name="brink_ui_move_earlier_736612" formatted="false">आगे बढ़ें</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">मौजूदा डाउनलोड स्थानांतरित करें</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">बाद में जाये</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">मूव छी अप या डाउन , नय शो छी एंड मंज़</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">शोज़ ह्यॆर या बॊन मुंतक़िल करिव। नव्य शोज़ छि आख़रस मंज़ शॉमिल गछान।</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">अख शो येथ पेठ हल करने सेत छू ये इम सिंदिस गुडनिक फोल्डर मंज़ हटान .</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः नावः</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">नेटिव मटेरियल 3 एक्सप्रेसिव · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">नई एपिसोड एक्शन</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">नई एपिसोड</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">नया फ़ोल्डर</string>
@@ -876,9 +885,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">कहीं कहीं कहीं कहीं कहीं कहीं कहीं कहीं</string>
     <string name="brink_ui_notifications_788011" formatted="false">मुख पृष्ठ \" सूचनाएँ</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">मुख पृष्ठ \" मीडिया ते नियंत्रण</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">अब ये खेल</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">वुन्य प्ले गछान</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">सुनना</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">ऑफ़ कीप्स डाउनलोड करे एपिसोड युस आपको पसंद आये</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">ऑफ़ आसनॖ विज़ि छि पसंद करनॖ आमॖत्यन एपिसोडन हुंद डाउनलोड थावनॖ यिवान</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">ऑफ़लाइन सुनना</string>
     <string name="brink_ui_older_03281c" formatted="false">पुरानी आस</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">ऑनलाइन रिजल्ट्स ना मिल जाये</string>
@@ -887,25 +896,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">सिर्फ़ चार्ज करने के दौरान</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">ओपन एपिसोड सेव्ड इन थिस डिवाइस</string>
     <string name="brink_ui_open_library_11e903" formatted="false">खुली लाइब्रेरी</string>
-    <string name="brink_ui_open_player" formatted="false">ओपन प्लेयर्स</string>
+    <string name="brink_ui_open_player" formatted="false">प्लेयर खोलिव</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">प्लेबैक शुरू होने पे प्लेयर खोलें</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">ओपन सोर्स लाइसेंस</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">आगे आँख खोलें</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">एपिसोड शुरू करना . . .</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">ओपन एट थिस मोमेंट इन Brink</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">अप नेक्स्ट खोलिव</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">एपिसोड छु खुलान…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink मंज़ अथ लमहस पेठ छु खुलान</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">वैकल्पिक . Brink अत छान सरवरःयह अकाउंट छी रोज़न अथ फ़ोनस मंज़ , बे बैकअप्स छी गासन सिर्फ प्राइवेट फोल्डरस मंज़</string>
     <string name="brink_ui_order_6be090" formatted="false">ऑर्डर करा</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">वेब पता पेस्ट करो युस OPML फाइल छी</string>
     <string name="brink_ui_pause_858e4b" formatted="false">रुक जाये</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">फिर से व्यक्तिगत बनाओ</string>
     <string name="brink_ui_play_436e61" formatted="false">प्ले करो</string>
-    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">अगर हेडफोन बुकमार्क सेव हो जाये तो छोटा टोन बजाओ ।</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">अगर हेडफोन बुकमार्क सेव हो जाये तो छोटा टोन बजाओ</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">प्ले एपिसोड</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">आखरी बार प्ले करो</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">नवीनतम प्ले करो</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">आगे खेलो</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">प्ले ओवर नोटिफिकेशन्स</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">प्ले अप नेक्स्ट ऑन टेप</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">आख़रस पेठ प्ले करिव</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">ताज़ॖ तरीन प्ले करिव</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">अमि पतॖ प्ले करिव</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">नोटिफ़िकेशनन पेठ ति प्ले करिव</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">टैप करनॖ सीत्य अप नेक्स्ट प्ले करिव</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">ऑडियो के रूप में वीडियो चलाओ</string>
     <string name="brink_ui_playback_2db1db" formatted="false">प्लेबैक</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">प्लेबैक बदल गये . ये एक्शन बार बार खोलने की कोशिश करो ।</string>
@@ -915,8 +924,8 @@
     <string name="brink_ui_playback_settings_b62622" formatted="false">प्लेबैक सेटिंग</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">प्लेबैक स्पीड</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">प्लेबैक बंद छू आटोमेटिक येल ये टाइमर खत्म छू येवा करने .</string>
-    <string name="brink_ui_played_900b1e" formatted="false">खेलती है ।</string>
-    <string name="brink_ui_player_64aee8" formatted="false">प्लेयर ऑफ़ प्लेयर्स</string>
+    <string name="brink_ui_played_900b1e" formatted="false">खेलती है</string>
+    <string name="brink_ui_player_64aee8" formatted="false">प्लेयर</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">प्लेयर शॉर्टकट</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">नावः प्लेलिस्ट</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">प्लेलिस्ट्स</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">हेडफोन्स , कार्स ते Bluetooth डिवाइसेसवर मागील ते नेक्स्ट बटन</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">युस प्रीव त बै नेक्स्ट कमांड छी इ छी अस इस्तेमाल कारन हर पॉडकास्ट पेठ , यथ मंज़ Bluetooth डिवाइस छी</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">पिछला बटन</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">सटीकता की तलाश करने को प्राथमिकता दें ।</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">सीक करनॖच दुरुस्तगी तरजीह दियिव</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">प्रायोरिटी शो</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">गोपनीयता</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">गोपनीयता नीति</string>
@@ -948,23 +957,23 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">ऑल आर्टवर्क रीफ्रेश करो</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">अब ताज़ा करो</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">पृष्ठभूमि में पॉडकास्ट ताज़ा करें</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">रिफ्रेस शो</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">शो रिफ्रेश करिव</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">रिफ्रेस शो</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">सेव्ड Brink लाइब्रेरी खातिर ये अकाउंट चेक करने खातिर रीफ्रेश करा .</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">याद करने का समय</string>
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">डाउनलोड हटाओ</string>
     <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">डाउनलोड हटाओ . .</string>
     <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">प्रेथ वेटिंग एपिसोड हटाओ । प्लेइंग एपिसोड रोज़ , ते क्यू हिस्ट्री छू कॉपी .</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">ऊपर से हटाओ</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">अप नेक्स्ट मंज़ हटाविव</string>
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">इम्पोर्टेड ऑडियो हटाओ यिल ये एंड ताम प्ले गसा</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">चुनें डाउनलोड हटाओ ?</string>
-    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">प्लेबैक रुकने दौरान मीडिया नोटिफिकेशन हटाओ ।</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">प्लेबैक रुकने दौरान मीडिया नोटिफिकेशन हटाओ</string>
     <string name="brink_ui_rename_file_e3526a" formatted="false">फ़ाइल नाम बदलो</string>
     <string name="brink_ui_rename_playlist_b89f2c" formatted="false">प्लेलिस्ट बदलो</string>
     <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">रेअर्डर वेटिंग एपिसोड त बै प्लेबैक स्टेट</string>
-    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">वेलकम एंड टॉपिक सेटअप रिपीट करो ।</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">वेलकम एंड टॉपिक सेटअप रिपीट करो</string>
     <string name="brink_ui_replace_up_next_59007e" formatted="false">अगली जगह बनाओ ?</string>
-    <string name="brink_ui_reset_daee76" formatted="false">रीसाइकल करे</string>
+    <string name="brink_ui_reset_daee76" formatted="false">रीसेट करिव</string>
     <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">सुनन हुन्द आँकड़ा रीसैट करो ?</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">डिफॉल्ट करने के लिए रीसेट करें</string>
     <string name="brink_ui_restart_options_b11f88" formatted="false">विकल्प शुरू करें</string>
@@ -972,23 +981,23 @@
     <string name="brink_ui_restore_a_library_backup_727877" formatted="false">लाइब्रेरी बैकअप बनाये</string>
     <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">बैक - अप फ़ाइल पुनर्स्थापित करें</string>
     <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">ड्राइव से पुनर्स्थापित करें</string>
-    <string name="brink_ui_restore_library_213b17" formatted="false">लाइब्रेरी बनाये</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">लाइब्रेरी बहाल करिव</string>
     <string name="brink_ui_restore_queue_695e62" formatted="false">कतार बहाल करो</string>
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">लाइब्रेरी बनाये</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">लाइब्रेरी बनाये . .</string>
-    <string name="brink_ui_resume_listening" formatted="false">सुनना शुरू करो ।</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">सुनना शुरू करो शॉर्टकट</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">रेसेमुरे रेसेमुरे</string>
+    <string name="brink_ui_resume_listening" formatted="false">सुनना शुरू करो</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">बोज़ुन जॉरी थावनुक शॉर्टकट</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">जॉरी थावनॖ विज़ि रीवाइंड</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">रखरखाव आसान</string>
-    <string name="brink_ui_retry_942087" formatted="false">फिर से कोशिश करो ।</string>
+    <string name="brink_ui_retry_942087" formatted="false">फिर से कोशिश करो</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">एपिसोड डिटेल्स फिर से आज़माएं</string>
     <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">एपिसोड लोड करने की कोशिश करें</string>
     <string name="brink_ui_retry_online_search_9ef373" formatted="false">ऑनलाइन खोज शुरू करो</string>
     <string name="brink_ui_retry_playback_090c88" formatted="false">प्लेबैक करने की कोशिश करें</string>
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">5 मिनट बाद 10 सेकंड , 15 मिनट बाद 30 सेकंड ,</string>
-    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">5 सेकंड बाद आँख बंद करो और 30 सेकंड तक रुक जाओ ।</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">5 सेकंड बाद आँख बंद करो और 30 सेकंड तक रुक जाओ</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS फ़ीड</string>
-    <string name="brink_ui_save_1509f5" formatted="false">बचत करो ।</string>
+    <string name="brink_ui_save_1509f5" formatted="false">सेव करिव</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">कॉपी सेव करे</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">प्लेलिस्ट बनाएँ</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">नव डाउनलोड बनाये</string>
@@ -1000,7 +1009,7 @@
     <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">सेव करो तुम Google Drive बे रिस्टोर करो यिल तुम बदलाव Android फ़ोन . Brink कीपे यूंद थ्री लेटेस्ट बैकअप</string>
     <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">सेव्ड डाउनलोड छी रोज़न अथ डिवाइस पेठ . स्ट्रीमिंग कैश छी अस्थायी</string>
     <string name="brink_ui_saved_moment_e55f78" formatted="false">सेव्ड मोमेंट</string>
-    <string name="brink_ui_search_49c266" formatted="false">खोज करो ।</string>
+    <string name="brink_ui_search_49c266" formatted="false">खोज करो</string>
     <string name="brink_ui_search_folders_b2132d" formatted="false">खोज फ़ोल्डर</string>
     <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">लाइव पॉडकास्ट ते लाइब्रेरी खोजो</string>
     <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">खोज नोट , अंश या एपिसोड</string>
@@ -1023,7 +1032,7 @@
     <string name="brink_ui_share_qr_code_6423eb" formatted="false">शेयर करो QR कोड</string>
     <string name="brink_ui_share_video_401c5c" formatted="false">वीडियो शेयर करे</string>
     <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">रुकें कम करें और आवाज़ें आसान बनाएँ ।</string>
-    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">सुनते वक्त शांत विराम कम करो ।</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">सुनते वक्त शांत विराम कम करो</string>
     <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">प्लेबैक कंट्रोल्स सेथ छी गासन स्पीड ते मार्क</string>
     <string name="brink_ui_show_archived_e9de9f" formatted="false">आर्काइव करा</string>
     <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">आर्काइव्ड एपिसोड दिखाएँ</string>
@@ -1040,26 +1049,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">गूगल साथ साइन इन करे</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">पीछे छूट जाये</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">बटन छडो</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">कंट्रोल्स बंद करो</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">स्किप कंट्रोल</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">वीडियो पॉडकास्ट्स मंज़ डीकोडिंग वीडियो छोड़ें ताकि डाटा ते बैटरी बचाये</string>
-    <string name="brink_ui_skip_forward_328404" formatted="false">आगे बढ़ें ।</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">आगे बढ़ें</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">मुख पृष्ठ \" छूटें \"</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">छूट जाये</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">आउट्रो स्किप करिव</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">चुप रह जाये</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">कहीं MP3 फ़ाइल्स मंज़ छू सुस्त लकिन सही खोज . ये छू नेक्स्ट एपिसोड लोडेड पेठ लागू .</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">केंह MP3 फ़ाइलन मंज़ सुस्त मगर दुरुस्त सीक। यि छु लोड गछन वॉलिस नेक्स्ट एपिसोडस पेठ लागू गछान।</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">स्मार्ट प्लेलिस्ट</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">क्यू चेंज करने पात सेव क्र स्नैपशॉट्स . रिस्टोरिंग छी अप नेक्स्ट रिप्लेस करा त बै करंट एपिसोड त बै प्लेबैक स्टेट</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">क्यू बदलावनॖ ब्रोंह महफ़ूज़ करनॖ आमॖत्य स्नैपशॉट। बहाल करनॖ सीत्य छु अप नेक्स्ट बदलान, मोजूदॖ एपिसोड तॖ अमिच प्लेबैक हालथ छि बरक़रार रोज़ान।</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">कह फाइल हैक न वेरिफाई करिथ कम्पलीट . यमेव आय बदलन</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">एपिसोड छान्न</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">आवाज़ ते वाइब्रेशन</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">स्पीड ते ऑडियो इफेक्ट्स</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">स्पीड ते ऑडियो इफेक्ट्स हेकोख कस्टमाइज़ करने प्रेथ पॉडकास्ट खातिर .</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">स्पीड ते इफेक्ट्स</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">स्क्वायर , स्टोरी या लैंडस्केप इमेज</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">मुरब्बा, स्टोरी या लैंडस्केप तस्वीर</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">मौजूदा पोजीशन शुरू करो</string>
-    <string name="brink_ui_start_listening_4c1510" formatted="false">सुनना शुरू करो ।</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">सुनना शुरू करो</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">स्टेप्स फॉर Apple Podcasts , Spotify , Pocket Casts त बै बाकि</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">ये एपिसोड बंद करो . आगे रहो ।</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">यि एपिसोड रोकिव तॖ बंद करिव। अप नेक्स्ट रोज़ि बरक़रार।</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">सेट टाइम बजाय नेचुरल ब्रेक पे रुकें ।</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">स्टोरेज सिस्टम</string>
     <string name="brink_ui_stream_1eec30" formatted="false">स्ट्रीम</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">ये त अभी</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">एपिसोड हैक न लोड करिथ . तेरी लाइब्रेरी छी बदलन</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">गोड्नुक ज़े एक्शन छू नोटिफ़िकेशन ते लॉक स्क्रीन मंज़ वजूद . Android Auto हेकी ज़याद हवनी .</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">प्लेइंग एपिसोड ते अप नेक्स्ट छू हमेशा येवा रखे .</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">प्ले गछान एपिसोड तॖ अप नेक्स्ट छि हमेशॖ थावनॖ यिवान।</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">पब्लिशर छू ने एपिसोड नोट्स शामिल करने .</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">पब्लिशर्स ट्रांसक्रिप्ट मंज़ छान कहीं रीडबल टेक्स्ट . एपिसोड नोट्स छी वुनिथ</string>
     <string name="brink_ui_theme_efb52e" formatted="false">थीम</string>
@@ -1087,26 +1096,26 @@
     <string name="brink_ui_transcript_721164" formatted="false">ट्रांसक्रिप्ट</string>
     <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">ट्रांसक्रिप्ट हैक लोड न करे</string>
     <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">ट्रांसक्रिप्ट अंश</string>
-    <string name="brink_ui_trim_silence_f521df" formatted="false">चुप रहो ।</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">चुप रहो</string>
     <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">दूय शो , गेस्ट , या टॉपिक आज़माओ ।</string>
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">एपिसोड डिटेल्स ओपन करने खातिर बंद करो . कहीं ते मोड मंज़ रीरॉर्ड करने खातिर रो पकड़ो ।</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">पॉडकास्ट आर्टवर्क खातिर बंद करो</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">तमाम एपिसोड अनआर्किव करो</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">अनअर्किव</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">नुक्ते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छुमते छ</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">चुनने की तुलना में</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">आर्काइव मंज़ कडिव</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">फ़ोल्डरॖ बग़ैर</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">मुंतख़ब एपिसोडन हुंज़ पसंद हटॉविव</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">गैर वाजित</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">आगे बढ़ें</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">आगे बढ़ें</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">अगला ऑर्डर</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">अगला स्वाइप करें</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">अप नेक्स्ट</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">अप नेक्स्टॖच तरतीब</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">अप नेक्स्ट स्वाइप</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">5 मिनट तक ऑडियो , वीडियो , कार्ड या लिंक</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">लिंक इस्तेमाल करो</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">यथ ताम कम से कम कम कम कम से कम कम कम कम से कम कम कम कम से कम कम कम कम से कम कम कम कम से कम कम कम कम से कम कम कम कम से कम कम कम कम से कम कम कम कम कम से कम कम कम कम कम से कम कम कम कम कम से कम कम कम कम कम से कम कम कम कम से कम कम कम कम कम से कम कम कम कम कम से कम कम कम</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">ज़्यादॖ खॊतॖ ज़्यादॖ हद थॉविव कम अज़ कम हदि बराबर या अमि खॊतॖ ज़्यादॖ।</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">ऐप डिफॉल्ट्स इस्तेमाल करे</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">ऐप डिफॉल्ट्स इस्तेमाल करो या अथ शो खातिर रूल्स चुनू ।</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">युस ये पॉडकास्ट छू इ छी इस्तेमाल कारन अलग - अलग स्पीड बे इफेक्ट्स</string>
-    <string name="brink_ui_use_library_order_3b7603" formatted="false">लाइब्रेरी ऑर्डर इस्तेमाल करो</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">लाइब्रेरी तरतीब इस्तेमाल करिव</string>
     <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">आखरी बार सोने का टाइमर इस्तेमाल करे</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">ऑटोमेटिक डाउनलोड नेटवर्क ते बैटरी सेटिंग्ज वापरू .</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">आवाज़ बनाओ</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">क्या छी बचाये</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">कुन छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छ</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">अगर ये हद मिल जाये</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">येल अप नेक्स्ट एंड , प्ले करो नेक्स्ट अनप्लेड एपिसोड उस शो , प्लेलिस्ट , डाउनलोड या लाइक लिस्ट युस तुम आखरी बार प्ले कुर</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">येलि अप नेक्स्ट ख़तम गछि, तेलि रोज़िव तमि शो, प्लेलिस्ट, डाउनलोड्स या पसंद लिस्टि मंज़ॖ अगला नॖ बोज़नॖ आमुत एपिसोड प्ले करान यमि मंज़ॖ तुहि आख़रस प्ले कॊर</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">जबकि ऑडियो चल रहा है और Brink खुला है</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi सिर्फ</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">वाइड प्लेयर विजेट</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">नोटस साथ</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">साथ काम करना Google Drive</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">चेक जारी रहंस ताम तुम ये शीट बंद कर सको ।</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">युस प्रेजेंट प्लेबैक छी , अप नेक्स्ट , डाउनलोड बे लिसनिंग हिस्ट्री छी रोज़न अनकॉन्प्टेड</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">तुहुंद मोजूदॖ प्लेबैक, अप नेक्स्ट, डाउनलोड तॖ बोज़नॖच हिस्ट्री रोज़न बग़ैर तबदीली।</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">तेरे एपिसोड , डाउनलोड , बुकमार्क बे लिसनिंग हिस्ट्री रोज़ लाइब्रेरी मंज़</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">तेरे फॉलो करने वाले शो , एपिसोड ते डाउनलोड छी रोज़न तेरी लाइब्रेरी मंज़ . स्मार्ट प्लेलिस्ट युस इस्तेमाल छू कारन ये फोल्डर छी गासन गुडनिक एडिटेड</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">आपका इनबॉक्स</string>
@@ -1136,16 +1145,16 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">तोह क्या छू नाव ?</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">आपकी अगली अच्छी सुन शुरू यहाँ</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">युस प्रीव क्यू छी इ छी एवं वुचने अप्ना , क्लियर करने , छार्ट करने या एपिसोड्स बदलने पात</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">तेरी कतार साफ है ।</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">तुहुंद क्यू छु ख़ॉली</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">तेरे सेव एपिसोड आये आये नज़र</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">तेरे फ़ोन की खोज हिस्ट्री हटायेगी</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">तेरे टॉप शो</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">तेरे विषय</string>
     <string name="brink_youtube_empty">अथ सोर्स खातिर छुं कह ते वेरिफाइड वीडियोस इस्तिमाल करने .</string>
     <string name="brink_youtube_link_label">YouTube चैनल , प्लेलिस्ट , या वीडियो लिंक</string>
-    <string name="brink_youtube_lookup">आँख उठाये</string>
+    <string name="brink_youtube_lookup">छांडिव</string>
     <string name="brink_youtube_open">ओपन इन YouTube</string>
-    <string name="brink_youtube_open_link">YouTube लिंक खोलें ।</string>
+    <string name="brink_youtube_open_link">YouTube लिंक खोलें</string>
     <string name="brink_youtube_podcasts">पॉडकास्ट्स ऑन YouTube</string>
     <string name="brink_youtube_see_all">तमाम देखूं</string>
     <string name="brink_youtube_show_less">कम दिखाइये</string>

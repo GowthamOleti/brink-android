@@ -75,17 +75,18 @@ class BrinkArtworkTonesTest {
         }
     }
 
-    @Test fun carouselPlayFillAndInkPassContrastAgainstTheActualCard() {
+    @Test fun playFillAndInkPassContrastAgainstCarouselAndPastelCards() {
         for (cover in covers + (0 until 360 step 5).map { Color.hsv(it.toFloat(), .8f, .8f) }) {
             val swatch = sample(cover)
-            val card = BrinkArtworkTones.carouselBackground(swatch)
-            val fill = BrinkArtworkTones.actionFill(card, swatch.accent)
-            assertTrue(BrinkArtworkTones.contrast(card, fill) >= 3f)
-            assertTrue(BrinkArtworkTones.contrast(fill, BrinkArtworkTones.ink(fill)) >= 4.5f)
+            for (card in listOf(swatch.background, BrinkArtworkTones.carouselBackground(swatch))) {
+                val fill = BrinkArtworkTones.actionFill(card, swatch.accent)
+                assertTrue(BrinkArtworkTones.contrast(card, fill) >= 3f)
+                assertTrue(BrinkArtworkTones.contrast(fill, BrinkArtworkTones.ink(fill)) >= 4.5f)
+            }
         }
     }
 
-    @Test fun carouselUsesTheCoverColorWhenWhitePaperDominates() {
+    @Test fun carouselUsesTheArtworkFamilyWhenWhitePaperDominates() {
         val colored = sample(listOf(Color.White, Color.White, Color(0xFFB33A72)))
         assertEquals(colored.background, BrinkArtworkTones.carouselBackground(colored))
         assertTrue(colored.background.red > colored.background.green)
@@ -182,5 +183,19 @@ class BrinkArtworkTonesTest {
                 assertTrue(BrinkArtworkTones.contrast(fill, ink) >= 4.5f)
             }
         }
+    }
+
+    @Test fun cardControlsKeepAVisibleEdgeOnWarmPastelCards() {
+        // Measured on a peach cover: card (254,235,223) and its queue/download buttons (254,230,215), 1.04:1.
+        val card = Color(0xFFFEEBDF)
+        val control = Color(0xFFFEE6D7)
+        val separated = BrinkArtworkTones.separated(control, card, accent = Color(0xFF8D5B3E))
+        assertTrue(BrinkArtworkTones.contrast(separated, card) >= 1.2f)
+        assertTrue("still a light, soft control", separated.luminance() >= .5f)
+        assertTrue(BrinkArtworkTones.contrast(separated, BrinkArtworkTones.ink(separated)) >= 4.5f)
+        // A control that already stands out is left alone, and a light accent falls back to deepening toward black.
+        val distinct = Color(0xFFE0C2AE)
+        assertEquals(distinct, BrinkArtworkTones.separated(distinct, card, accent = Color(0xFF8D5B3E)))
+        assertTrue(BrinkArtworkTones.contrast(BrinkArtworkTones.separated(control, card, accent = Color.White), card) >= 1.2f)
     }
 }

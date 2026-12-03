@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Швидкість, звук і перемотування</string>
+    <string name="brink_settings_category_general_summary">Типова швидкість прослуховування, звукові ефекти та кнопки перемотування</string>
+    <string name="brink_settings_category_playback">Відтворення та режим сну</string>
+    <string name="brink_settings_category_playback_summary">Автовідтворення, відновлення, таймери та вигляд плеєра</string>
+    <string name="brink_settings_category_up_next_summary">Дія за дотиком, перемішування та жести змахування в черзі</string>
+    <string name="brink_settings_category_home_sections_summary">Показати або приховати добірку «Продовжити слухати»</string>
+    <string name="brink_settings_category_notifications_summary">Керування медіа, екран блокування та нові епізоди</string>
+    <string name="brink_settings_category_appearance">Вигляд і поведінка</string>
+    <string name="brink_settings_category_appearance_summary">Тема, обкладинки, віджети та ярлики</string>
+    <string name="brink_settings_category_inbox">Списки епізодів</string>
+    <string name="brink_settings_category_inbox_summary">Кнопки епізодів, вікна випусків, групування та фільтри</string>
+    <string name="brink_settings_category_storage">Сховище й дані</string>
+    <string name="brink_settings_category_storage_summary">Використання, очищення, розташування та мобільний інтернет</string>
+    <string name="brink_settings_category_auto_archive">Автоархів</string>
+    <string name="brink_settings_category_auto_archive_summary">Архівувати прослухані та неактивні епізоди</string>
+    <string name="brink_settings_category_auto_download_summary">Черга, нові епізоди, плейлисти та ліміти</string>
+    <string name="brink_settings_category_auto_add">Автододавання до черги</string>
+    <string name="brink_settings_category_auto_add_summary">Додавати нові випуски з вибраних подкастів</string>
+    <string name="brink_settings_category_headphones_summary">Кнопки «Назад» і «Далі», звук закладки</string>
+    <string name="brink_settings_category_import_export">Імпорт і експорт</string>
+    <string name="brink_settings_category_import_export_summary">OPML, інші застосунки та резервні копії</string>
+    <string name="brink_settings_category_privacy_summary">Що зберігає Brink і де</string>
+    <string name="brink_settings_category_advanced_summary">Точність перемотування та кешування</string>
+    <string name="brink_settings_category_help">Допомога та відгуки</string>
+    <string name="brink_settings_category_help_summary">Проблеми з відтворенням і діагностика</string>
+    <string name="brink_settings_category_about_summary">Оцініть Brink, ліцензії та версія</string>
+    <string name="brink_settings_group_general">Загальні</string>
+    <string name="brink_settings_group_queue">Ваша черга</string>
+    <string name="brink_settings_group_storage">Завантаження й сховище</string>
+    <string name="brink_settings_group_privacy">Конфіденційність і додатково</string>
+    <string name="brink_settings_group_help">Допомога та підтримка</string>
+</resources>

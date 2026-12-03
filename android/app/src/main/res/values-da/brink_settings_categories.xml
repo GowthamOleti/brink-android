@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Hastighed, lyd &amp; spring over</string>
+    <string name="brink_settings_category_general_summary">Standardlyttehastighed, lydeffekter og knapper til at springe over</string>
+    <string name="brink_settings_category_playback">Afspilning &amp; Sengetid</string>
+    <string name="brink_settings_category_playback_summary">Autoafspilning, genoptagelse, timere og afspillervisning</string>
+    <string name="brink_settings_category_up_next_summary">Tryk-handling, bland og stryge-handlinger for køen</string>
+    <string name="brink_settings_category_home_sections_summary">Vis eller skjul hylden Fortsæt med at lytte</string>
+    <string name="brink_settings_category_notifications_summary">Mediekontrol, låseskærm og nye afsnit</string>
+    <string name="brink_settings_category_appearance">Udseende og fornemmelse</string>
+    <string name="brink_settings_category_appearance_summary">Tema, cover, widgets og genveje</string>
+    <string name="brink_settings_category_inbox">Afsnitslister</string>
+    <string name="brink_settings_category_inbox_summary">Afsnitsknapper, udgivelsesvinduer, gruppering og filtre</string>
+    <string name="brink_settings_category_storage">Lager &amp; Data</string>
+    <string name="brink_settings_category_storage_summary">Forbrug, oprydning, placering og mobildata</string>
+    <string name="brink_settings_category_auto_archive">Autoarkiv</string>
+    <string name="brink_settings_category_auto_archive_summary">Arkivér afspillede og inaktive afsnit</string>
+    <string name="brink_settings_category_auto_download_summary">Kø, nye afsnit, playlister og grænser</string>
+    <string name="brink_settings_category_auto_add">Tilføj automatisk til køen</string>
+    <string name="brink_settings_category_auto_add_summary">Tilføj nye afsnit fra valgte podcasts</string>
+    <string name="brink_settings_category_headphones_summary">Forrige- og næste-knapper, bogmærkelyd</string>
+    <string name="brink_settings_category_import_export">Import &amp; Eksport</string>
+    <string name="brink_settings_category_import_export_summary">OPML, andre apps og sikkerhedskopier</string>
+    <string name="brink_settings_category_privacy_summary">Hvad Brink gemmer, og hvor</string>
+    <string name="brink_settings_category_advanced_summary">Præcision ved spoling og caching</string>
+    <string name="brink_settings_category_help">Hjælp &amp; feedback</string>
+    <string name="brink_settings_category_help_summary">Afspilningsproblemer og diagnostik</string>
+    <string name="brink_settings_category_about_summary">Bedøm Brink, licenser og version</string>
+    <string name="brink_settings_group_general">Generelt</string>
+    <string name="brink_settings_group_queue">Din kø</string>
+    <string name="brink_settings_group_storage">Overførsler &amp; Lager</string>
+    <string name="brink_settings_group_privacy">Privatliv &amp; Avanceret</string>
+    <string name="brink_settings_group_help">Hjælp &amp; Support</string>
+</resources>

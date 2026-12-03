@@ -4,15 +4,8 @@ package club.cred.brink
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,9 +24,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
+import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import androidx.graphics.shapes.RoundedPolygon
 
@@ -49,7 +44,7 @@ internal fun BrinkCollectionToolbar(
         Text(title, Modifier.weight(1f).padding(end = BrinkSpacing.small).semantics { heading() },
             style = MaterialTheme.typography.headlineSmallEmphasized)
         actions()
-        if (onClose != null) ActionIcon(Icons.Default.Close, stringResource(R.string.brink_adaptive_close_sheet), onClick = onClose)
+        if (onClose != null) ActionIcon(BrinkSymbols.Close, stringResource(R.string.brink_adaptive_close_sheet), onClick = onClose)
     }
 }
 
@@ -62,7 +57,7 @@ internal fun BrinkCollectionMenu(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box {
-        ActionIcon(Icons.Default.MoreVert, label, enabled = enabled) { onExpandedChange(true) }
+        ActionIcon(BrinkSymbols.MoreVert, label, enabled = enabled) { onExpandedChange(true) }
         DropdownMenu(expanded, onDismissRequest = { onExpandedChange(false) }, content = content)
     }
 }
@@ -88,10 +83,10 @@ internal fun BrinkCollectionSearch(query: String, placeholder: String, requestFo
 internal enum class BrinkLibraryCollection(
     val title: String, val icon: ImageVector, val shape: RoundedPolygon, val accent: Int, val textInset: Float = 0f,
 ) {
-    Downloads("Downloads", Icons.Default.Download, MaterialShapes.Cookie4Sided, 2),
-    Liked("Liked", Icons.Default.Favorite, MaterialShapes.SoftBurst, 3, textInset = .2f),
-    Bookmarks("Bookmarks", Icons.Default.BookmarkBorder, MaterialShapes.Cookie9Sided, 0),
-    Playlists("Playlists", Icons.AutoMirrored.Filled.QueueMusic, MaterialShapes.Clover4Leaf, 4),
+    Downloads("Downloads", BrinkSymbols.Download, MaterialShapes.Cookie4Sided, 2),
+    Liked("Liked", BrinkSymbols.Favorite, MaterialShapes.SoftBurst, 3, textInset = .2f),
+    Bookmarks("Bookmarks", BrinkSymbols.BookmarkBorder, MaterialShapes.Cookie9Sided, 0),
+    Playlists("Playlists", BrinkSymbols.QueueMusic, MaterialShapes.Clover4Leaf, 4),
 }
 
 /** Insets the content horizontally by [fraction] of the available width on each side, never below [minimum]. */
@@ -116,6 +111,10 @@ internal fun BrinkCollectionTopBar(
     }
 }
 
+/**
+ * [accent] is the collection's pastel and its ink, as on its Library card: it fills the shape behind the covers, the
+ * category badge and the Up Next button, while Play keeps the artwork's saturated tint.
+ */
 @Composable
 internal fun BrinkCollectionHero(
     title: String,
@@ -127,9 +126,9 @@ internal fun BrinkCollectionHero(
     enabled: Boolean,
     onPlay: (() -> Unit)?,
     onPlayLater: (() -> Unit)?,
-    queueIsLimited: Boolean = false,
     backdrop: RoundedPolygon = MaterialShapes.SoftBurst,
     backdropColor: Color? = null,
+    accent: Pair<Color, Color>? = null,
     coverSide: Dp = 160.dp,
 ) {
     Column(
@@ -137,71 +136,98 @@ internal fun BrinkCollectionHero(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
     ) {
-        BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = coverSide, backdrop = backdrop, backdropColor = backdropColor)
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(category, style = MaterialTheme.typography.labelMediumEmphasized,
+        BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = coverSide, backdrop = backdrop,
+            backdropColor = backdropColor ?: accent?.first)
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+            if (accent != null) Surface(shape = CircleShape, color = accent.first, contentColor = accent.second) {
+                Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(icon, null, Modifier.size(16.dp))
+                    Text(category, style = MaterialTheme.typography.labelMediumEmphasized, textAlign = TextAlign.Center)
+                }
+            } else Text(category, style = MaterialTheme.typography.labelMediumEmphasized,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             Text(title, Modifier.semantics { heading() },
                 style = MaterialTheme.typography.headlineLargeEmphasized, textAlign = TextAlign.Center)
             Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center)
         }
-        if (onPlay != null) {
-            val feedback = LocalBrinkFeedback.current
-            val surface = MaterialTheme.colorScheme.background
-            val playFill = artwork.firstOrNull()?.let {
-                rememberEpisodePlayTint(it.artwork, brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists), surface)
-            } ?: MaterialTheme.colorScheme.primary
-            val playColors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = BrinkArtworkTones.ink(playFill))
-            val interaction = remember { MutableInteractionSource() }
-            val pressed by interaction.collectIsPressedAsState()
-            val laterLabel = stringResource(if (queueIsLimited) R.string.brink_collection_play_later_limited else R.string.brink_collection_play_later)
-            if (onPlayLater == null || LocalDensity.current.fontScale >= 1.4f) {
-                Button(onClick = { feedback(BrinkHaptic.Press); onPlay() }, enabled = enabled,
-                    modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth().heightIn(min = 56.dp),
-                    colors = playColors, shape = rememberBrinkPlayPauseShape(playing = false, pressed, 56.dp),
-                    interactionSource = interaction) {
-                    Icon(Icons.Default.PlayArrow, null)
-                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(playLabel, style = MaterialTheme.typography.labelLargeEmphasized)
-                }
-                if (onPlayLater != null) FilledTonalButton(onClick = {
-                    feedback(BrinkHaptic.Press)
-                    onPlayLater()
-                }, enabled = enabled, shapes = ButtonDefaults.shapes()) {
-                    Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null)
-                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(laterLabel)
-                }
-            } else {
-                Row(Modifier.widthIn(max = 440.dp).fillMaxWidth().height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Button(
-                        onClick = { feedback(BrinkHaptic.Press); onPlay() },
-                        enabled = enabled,
-                        modifier = Modifier.weight(1.15f).heightIn(min = 56.dp).fillMaxHeight(),
-                        colors = playColors,
-                        shape = rememberBrinkConnectedPlayPauseShape(playing = false, pressed, 56.dp),
-                        interactionSource = interaction,
-                    ) {
-                        Icon(Icons.Default.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
-                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text(playLabel, style = MaterialTheme.typography.labelLargeEmphasized)
-                    }
-                    FilledTonalButton(
-                        onClick = { feedback(BrinkHaptic.Press); onPlayLater() },
-                        enabled = enabled,
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight(),
-                        shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                            pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
-                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text(laterLabel)
-                    }
-                }
-            }
+        if (onPlay != null) BrinkCollectionHeroActions(artwork.firstOrNull(), playLabel, enabled, onPlay, onPlayLater, accent)
+    }
+}
+
+/** Play and Add to Up Next as one connected M3 Expressive group; the pressed button widens and its neighbour gives way. */
+@Composable
+private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enabled: Boolean, onPlay: () -> Unit,
+    onPlayLater: (() -> Unit)?, accent: Pair<Color, Color>?) {
+    val feedback = LocalBrinkFeedback.current
+    val surface = MaterialTheme.colorScheme.background
+    val playFill = lead?.let {
+        rememberEpisodePlayTint(it.artwork, brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists), surface)
+    } ?: MaterialTheme.colorScheme.primary
+    val playColors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = BrinkArtworkTones.ink(playFill))
+    val laterColors = if (accent == null) ButtonDefaults.filledTonalButtonColors()
+        else ButtonDefaults.filledTonalButtonColors(containerColor = accent.first, contentColor = accent.second)
+    val sources = remember { List(2) { MutableInteractionSource() } }
+    val pressed by sources[0].collectIsPressedAsState()
+    val laterLabel = stringResource(R.string.brink_ui_add_to_queue_34b25c)
+    val play = { feedback(BrinkHaptic.Press); onPlay() }
+    val later = { feedback(BrinkHaptic.Press); onPlayLater?.invoke(); Unit }
+    val height = ButtonDefaults.MediumContainerHeight
+    if (onPlayLater == null || LocalDensity.current.fontScale >= 1.4f) {
+        // Large text stacks the two buttons at full width, so neither label is cut short.
+        val shape = rememberBrinkPlayPauseShape(playing = false, pressed, height)
+        Button(onClick = play, enabled = enabled,
+            modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth().heightIn(min = height),
+            colors = playColors, shapes = ButtonDefaults.shapes(shape = shape, pressedShape = shape),
+            interactionSource = sources[0]) {
+            Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+            Text(playLabel, style = MaterialTheme.typography.labelLargeEmphasized)
         }
+        if (onPlayLater != null) FilledTonalButton(onClick = later, enabled = enabled,
+            modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth().heightIn(min = height),
+            colors = laterColors, shapes = ButtonDefaults.shapesFor(height), interactionSource = sources[1]) {
+            Icon(BrinkSymbols.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+            Text(laterLabel, style = MaterialTheme.typography.labelLargeEmphasized)
+        }
+        return
+    }
+    // Small-button padding leaves room for a one-line label in each half of a 360 dp phone; long translations shrink.
+    val padding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight, hasStartIcon = true)
+    val labelStyle = MaterialTheme.typography.labelLargeEmphasized
+    val fit = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = labelStyle.fontSize, stepSize = .5.sp)
+    ButtonGroup(
+        overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) },
+        modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        customItem(buttonGroupContent = {
+            val shape = rememberBrinkConnectedPlayPauseShape(playing = false, pressed, height)
+            Button(onClick = play, enabled = enabled, colors = playColors, contentPadding = padding,
+                shapes = ButtonDefaults.shapes(shape = shape, pressedShape = shape), interactionSource = sources[0],
+                modifier = Modifier.weight(1f).heightIn(min = height).animateWidth(sources[0], 4.dp)) {
+                Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(playLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)
+            }
+        }, menuContent = { menu ->
+            DropdownMenuItem(text = { Text(playLabel) }, enabled = enabled, onClick = { menu.dismiss(); play() })
+        })
+        customItem(buttonGroupContent = {
+            FilledTonalButton(onClick = later, enabled = enabled, colors = laterColors, contentPadding = padding,
+                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[1],
+                modifier = Modifier.weight(1f).heightIn(min = height).animateWidth(sources[1], 4.dp)) {
+                Icon(BrinkSymbols.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(laterLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)
+            }
+        }, menuContent = { menu ->
+            DropdownMenuItem(text = { Text(laterLabel) }, enabled = enabled, onClick = { menu.dismiss(); later() })
+        })
     }
 }
 
@@ -218,8 +244,10 @@ internal fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVecto
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val tile = minOf(side, maxWidth * .65f, maxHeight * .78f)
         if (artwork.isEmpty()) {
-            BrinkShapedIcon(icon, MaterialShapes.Cookie4Sided, MaterialTheme.colorScheme.surfaceContainer,
-                MaterialTheme.colorScheme.onSurfaceVariant, size = tile.coerceAtMost(96.dp))
+            val fill = backdropColor ?: MaterialTheme.colorScheme.surfaceContainer
+            BrinkShapedIcon(icon, if (backdropColor != null) backdrop else MaterialShapes.Cookie4Sided, fill,
+                if (backdropColor != null) BrinkArtworkTones.ink(fill) else MaterialTheme.colorScheme.onSurfaceVariant,
+                size = tile.coerceAtMost(96.dp))
         } else {
             // A coloured backdrop frames the stack, as on the Library cards, so it fills the fan's height.
             if (decorative) BrinkShapedBadge(backdrop, backdropColor ?: MaterialTheme.colorScheme.surfaceContainer,

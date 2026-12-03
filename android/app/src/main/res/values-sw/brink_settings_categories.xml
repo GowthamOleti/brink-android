@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Kasi, sauti na kuruka</string>
+    <string name="brink_settings_category_general_summary">Kasi chaguomsingi ya kusikiliza, athari za sauti na vitufe vya kuruka</string>
+    <string name="brink_settings_category_playback">Uchezaji na Wakati wa Kulala</string>
+    <string name="brink_settings_category_playback_summary">Kucheza kiotomatiki, kuendelea, vipima muda na onyesho la kicheza</string>
+    <string name="brink_settings_category_up_next_summary">Kitendo cha kugusa, kuchanganya na vitendo vya kutelezesha foleni</string>
+    <string name="brink_settings_category_home_sections_summary">Onyesha au ficha safu ya Endelea Kusikiliza</string>
+    <string name="brink_settings_category_notifications_summary">Vidhibiti vya media, skrini iliyofungwa na sehemu mpya</string>
+    <string name="brink_settings_category_appearance">Mwonekano na Hisia</string>
+    <string name="brink_settings_category_appearance_summary">Mandhari, picha za jalada, wijeti na njia za mkato</string>
+    <string name="brink_settings_category_inbox">Orodha za Sehemu</string>
+    <string name="brink_settings_category_inbox_summary">Vitufe vya sehemu, vipindi vya kutolewa, ugawaji na vichujio</string>
+    <string name="brink_settings_category_storage">Hifadhi na Data</string>
+    <string name="brink_settings_category_storage_summary">Matumizi, usafishaji, mahali na data ya simu</string>
+    <string name="brink_settings_category_auto_archive">Weka Kumbukumbuni Kiotomatiki</string>
+    <string name="brink_settings_category_auto_archive_summary">Weka kwenye kumbukumbu sehemu zilizochezwa na zisizotumika</string>
+    <string name="brink_settings_category_auto_download_summary">Foleni ya Kucheza, sehemu mpya, orodha za kucheza na vikomo</string>
+    <string name="brink_settings_category_auto_add">Ongeza Kiotomatiki kwenye Foleni ya Kucheza</string>
+    <string name="brink_settings_category_auto_add_summary">Ongeza sehemu mpya kutoka kwa podikasti ulizochagua</string>
+    <string name="brink_settings_category_headphones_summary">Vitufe vya awali na vinavyofuata, sauti ya alamisho</string>
+    <string name="brink_settings_category_import_export">Leta na Hamisha</string>
+    <string name="brink_settings_category_import_export_summary">OPML, programu zingine na nakala rudufu</string>
+    <string name="brink_settings_category_privacy_summary">Brink huhifadhi nini na wapi</string>
+    <string name="brink_settings_category_advanced_summary">Usahihi wa kutafuta na akiba</string>
+    <string name="brink_settings_category_help">Msaada na maoni</string>
+    <string name="brink_settings_category_help_summary">Matatizo ya uchezaji na uchunguzi</string>
+    <string name="brink_settings_category_about_summary">Kadiria Brink, leseni na toleo</string>
+    <string name="brink_settings_group_general">Jumla</string>
+    <string name="brink_settings_group_queue">Foleni Yako</string>
+    <string name="brink_settings_group_storage">Vipakuliwa na Hifadhi</string>
+    <string name="brink_settings_group_privacy">Faragha na Mipangilio ya Juu</string>
+    <string name="brink_settings_group_help">Msaada na Usaidizi</string>
+</resources>

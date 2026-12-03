@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Xawaare, codka iyo ka booditaanka</string>
+    <string name="brink_settings_category_general_summary">Xawaaraha dhageysiga caadiga ah, saamaynta codka iyo badhamada ka booditaanka</string>
+    <string name="brink_settings_category_playback">Ciyaarta iyo Waqtiga Hurdada</string>
+    <string name="brink_settings_category_playback_summary">Ciyaar toos ah, sii wadid, saacadaha iyo muuqaalka ciyaaryahanka</string>
+    <string name="brink_settings_category_up_next_summary">Ficilka taabashada, isku-dhafka iyo ficilada jiidista safka</string>
+    <string name="brink_settings_category_home_sections_summary">Muuji ama qari shelf-ka Sii Wad Dhageysiga</string>
+    <string name="brink_settings_category_notifications_summary">Xakamaynta warbaahinta, shaashadda xidhan iyo qaybaha cusub</string>
+    <string name="brink_settings_category_appearance">Muuqaal iyo Dareen</string>
+    <string name="brink_settings_category_appearance_summary">Mawduuca, farshaxanka, widget-yada iyo gaagaabyada</string>
+    <string name="brink_settings_category_inbox">Liisaska Qaybaha</string>
+    <string name="brink_settings_category_inbox_summary">Badhamada qaybaha, daaha-qaadista, kooxaynta iyo shaandhooyinka</string>
+    <string name="brink_settings_category_storage">Kaydka iyo Xogta</string>
+    <string name="brink_settings_category_storage_summary">Isticmaalka, nadiifinta, goobta iyo xogta mobilka</string>
+    <string name="brink_settings_category_auto_archive">Kaydinta Toos ah</string>
+    <string name="brink_settings_category_auto_archive_summary">Ku kaydi qaybaha la ciyaaray iyo kuwa aan firfircoonayn</string>
+    <string name="brink_settings_category_auto_download_summary">Safka Dhageysiga, qaybaha cusub, liisaska ciyaarta iyo xadadka</string>
+    <string name="brink_settings_category_auto_add">Ku dar Toos Safka Dhageysiga</string>
+    <string name="brink_settings_category_auto_add_summary">Ku dar qaybaha cusub ee podcast-yada la doortay</string>
+    <string name="brink_settings_category_headphones_summary">Badhamada hore iyo xiga, codka bookmark-ka</string>
+    <string name="brink_settings_category_import_export">Soo Dhoofi iyo Dhoofi</string>
+    <string name="brink_settings_category_import_export_summary">OPML, abka kale iyo kaydinta</string>
+    <string name="brink_settings_category_privacy_summary">Waxa Brink hayo iyo meesha</string>
+    <string name="brink_settings_category_advanced_summary">Saxnaanta raadinta iyo kaydinta ku-meelgaarka ah</string>
+    <string name="brink_settings_category_help">Caawimo iyo jawaab-celin</string>
+    <string name="brink_settings_category_help_summary">Dhibaatooyinka ciyaarta iyo baaritaanka</string>
+    <string name="brink_settings_category_about_summary">Ku qiimee Brink, shatiyada iyo nooca</string>
+    <string name="brink_settings_group_general">Guud</string>
+    <string name="brink_settings_group_queue">Safkaaga</string>
+    <string name="brink_settings_group_storage">Soo Dejinta iyo Kaydka</string>
+    <string name="brink_settings_group_privacy">Qarsoodi iyo Sareeye</string>
+    <string name="brink_settings_group_help">Caawimo iyo Taageero</string>
+</resources>

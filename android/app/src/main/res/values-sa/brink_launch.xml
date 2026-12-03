@@ -40,8 +40,8 @@
     <string name="brink_apple_access_checking">चेकिंग Brink+...</string>
     <string name="brink_apple_access_detail">iPhone इत्यत्र Brink इत्यत्र प्रवेशार्थं यत् Apple खातं उपयुज्यते तस्यैव उपयोगं कुर्वन्तु ।</string>
     <string name="brink_apple_access_no_purchase">अस्य Apple खातस्य कृते Brink+ क्रयः न लब्धः। स्वस्य iPhone इत्यत्र अनेन खातेन प्रविष्टः सन् Brink उद्घाटयतु, Account सेटिङ्ग्स् मध्ये Restore Purchases स्पृशतु च। ततः अत्र पुनः परीक्षताम्।</string>
-    <string name="brink_apple_access_sign_out">Brink तमे वर्षे एप्पल् इत्यस्मात् बहिः प्रवेशं कुर्वन्तु ।</string>
-    <string name="brink_apple_access_title">Brink+ तः iPhone ।</string>
+    <string name="brink_apple_access_sign_out">Brink तमे वर्षे एप्पल् इत्यस्मात् बहिः प्रवेशं कुर्वन्तु</string>
+    <string name="brink_apple_access_title">Brink+ तः iPhone</string>
     <string name="brink_apple_access_reason">किं भवान् iPhone इत्यत्र Brink उपयुक्तवान्? Brink+ रक्षितुं स्वपुस्तकालयम् आनेतुं च Apple द्वारा प्रविशतु।</string>
     <string name="brink_apple_access_unavailable">Brink भवतः क्रयणं परीक्षितुं न शक्तवान् । यदा भवन्तः ऑनलाइन भवन्ति तदा पुनः प्रयासं कुर्वन्तु।</string>
     <string name="brink_apple_check_sign_in">Apple प्रवेशं पश्यन्तु</string>
@@ -53,15 +53,15 @@
     <string name="brink_apple_sign_in_unavailable">एप्पल्-प्रवेशः सम्प्रति अनुपलब्धः अस्ति । कृपया पुनः प्रयासं कुर्वन्तु।</string>
     <string name="brink_apple_sign_in_waiting">ब्राउजर् मध्ये Apple इत्यनेन सह प्रवेशं समाप्तं कुर्वन्तु, ततः Brink इत्यत्र प्रत्यागच्छन्तु ।</string>
     <string name="brink_apple_signed_in">एप्पल् इत्यनेन सह प्रवेशं कृतवान्</string>
-    <string name="brink_assistant_description">Brink इत्यस्मिन् प्रकरणाः अन्वेष्टुम्, Up Next प्रबन्धयन्तु, डाउनलोड्-बुकमार्क् च रक्षन्तु, प्लेबैक् नियन्त्रयन्तु, निद्रा-समयनिर्धारकं च सेट् कुर्वन्तु ।</string>
+    <string name="brink_assistant_description">Brink मध्ये प्रकरणानि अन्विष्यन्तु, आगामिसूचीं प्रबन्धयन्तु, डाउनलोड्स् बुकमार्कान् च रक्षन्तु, वादनं नियन्त्रयन्तु, निद्रा-समयनिर्धारकं च स्थापयन्तु।</string>
     <string name="brink_assistant_playback_channel">प्लेबैक अनुरोधाः</string>
     <string name="brink_assistant_playback_message">प्रकरणं उद्घाटयितुं Brink सूचनां ट्याप् कुर्वन्तु, ततः Play नुदन्तु ।</string>
-    <string name="brink_assistant_playback_title">Brink तमे वर्षे मुक्तः प्रकरणः ।</string>
+    <string name="brink_assistant_playback_title">Brink तमे वर्षे मुक्तः प्रकरणः</string>
     <string name="brink_backup_cloud_included">Google Drive भवता अनुसरणं, पसन्दं, Up Next, प्लेलिस्ट्, बुकमार्क, श्रवणप्रगतिः आँकडा च, भवतः प्रोफाइल, प्राधान्यानि च शो इत्यस्य निजप्रतिलिपानि रक्षति । पुनर्स्थापनानन्तरं प्रत्येकस्य podcast इत्यस्य फीड् तः एपिसोड् शो टिप्पण्याः पुनः आगच्छन्ति, अपि च भवान् एपिसोड् पुनः डाउनलोड् कर्तुं शक्नोति । स्वकीयानां सञ्चिकानां रक्षणार्थं आयातितानि श्रव्यबैकअप्स् चालू कुर्वन्तु ।</string>
     <string name="brink_backup_google_drive">Google Drive २.</string>
     <string name="brink_backup_include_audio">आयातितश्रव्यस्य बैकअपं गृहाण</string>
     <string name="brink_backup_include_audio_detail">भवता आयातिताः सञ्चिकाः स्वस्य निज-Google Drive भण्डारणस्थाने अपलोड् कुर्वन्तु । विद्यमानाः बैकअप-संस्करणाः स्वस्य प्रतिलिपानि रक्षन्ति यदि भवान् एतत् निष्क्रियं करोति ।</string>
-    <string name="brink_backup_restore_section">निर्यत्</string>
+    <string name="brink_backup_restore_section">पुनर्स्थापनम्</string>
     <string name="brink_backup_save_section">बैक अप</string>
     <string name="brink_bedtime_auto_restart">यदा अहं पुनः आरभ्णामि तदा पुनः आरभत</string>
     <string name="brink_bedtime_auto_restart_help">यदा भवन्तः Bedtime समाप्तस्य एकनिमेषस्य अन्तः पुनः प्लेबैक् आरभन्ते तदा पुनः आरभत।</string>
@@ -95,7 +95,7 @@
     <string name="brink_bedtime_update">समयनिर्धारक अद्यतन करें</string>
     <string name="brink_bottom_player">तले नेविगेशन</string>
     <string name="brink_car_download_episode">एपिसोड डाउनलोड करें</string>
-    <string name="brink_car_queue_last">Up Next इत्यस्य अन्ते योजयन्तु</string>
+    <string name="brink_car_queue_last">आगामिसूच्याः अन्ते योजयन्तु</string>
     <string name="brink_car_queue_next">अग्रे क्रीडतु</string>
     <string name="brink_card_cover">आवरणं</string>
     <string name="brink_card_editorial">सम्पादकीय</string>
@@ -104,7 +104,7 @@
     <string name="brink_card_preparing">पूर्वावलोकनस्य सज्जीकरणं...</string>
     <string name="brink_card_preview">कार्ड पूर्वावलोकनं साझां कुर्वन्तु</string>
     <string name="brink_card_retry_preview">पूर्वावलोकनस्य पुनः प्रयासं कुर्वन्तु</string>
-    <string name="brink_card_split">भंज</string>
+    <string name="brink_card_split">विभक्तम्</string>
     <string name="brink_card_style">शैली</string>
     <string name="brink_continue_empty">न किमपि अर्धसमाप्तम्</string>
     <string name="brink_continue_empty_support">भवता आरब्धाः प्रकरणाः एकवारं अन्यत् किमपि प्रति गमनसमये अत्र दृश्यन्ते ।</string>
@@ -121,7 +121,7 @@
     <string name="brink_design_search_placeholder">पॉडकास्ट् अथवा एपिसोड् अन्वेष्टुम्</string>
     <string name="brink_design_search_shows">दर्शयति</string>
     <string name="brink_design_waiting">उपास्ते</string>
-    <string name="brink_design_welcome">Brink इत्यत्र स्वागतम् ।</string>
+    <string name="brink_design_welcome">Brink इत्यत्र स्वागतम्</string>
     <string name="brink_design_welcome_detail">भवन्तः प्रियाः पोड्कास्ट्-आविष्करोतु, भवतः प्रिय-प्रदर्शनानां तालमेलं स्थापयन्तु, प्रत्येकं श्रवणं च स्वकीयं कुर्वन्तु ।</string>
     <string name="brink_empty_archived">संग्रहीतप्रकरणाः नास्ति</string>
     <string name="brink_empty_archived_support">अत्र अन्वेष्टुं तस्य मेनूतः एकं प्रकरणं संग्रहयन्तु ।</string>
@@ -156,7 +156,7 @@
     <string name="brink_empty_inbox_yesterday">कालः कोऽपि विमोचनः नास्ति</string>
     <string name="brink_empty_internet_settings">अन्तर्जालसेटिंग्स्</string>
     <string name="brink_empty_liked">न रोचमानाः प्रकरणाः</string>
-    <string name="brink_empty_liked_support">अत्र अन्वेष्टुं प्रकरणं इव।</string>
+    <string name="brink_empty_liked_support">अत्र प्राप्तुं प्रकरणं पसन्दं कुर्वन्तु।</string>
     <string name="brink_empty_offline">अन्तर्जालसम्पर्कः नास्ति</string>
     <string name="brink_empty_offline_chapters">अस्य प्रकरणस्य अध्यायचिह्नानि लोड् कर्तुं अन्तर्जालसङ्गतिं कुर्वन्तु।</string>
     <string name="brink_empty_offline_inbox">नूतनप्रकरणानाम् कृते स्वस्य अनुसृतानां पॉडकास्ट्-परीक्षणार्थं सम्बद्धतां कुर्वन्तु।</string>
@@ -172,8 +172,8 @@
     <string name="brink_empty_playlist">इयं प्लेलिस्ट् रिक्तम् अस्ति</string>
     <string name="brink_empty_playlist_support">अस्मिन् प्लेलिस्ट् मध्ये योजयितुं एपिसोड् इत्यस्य मेन्यू इत्यस्य उपयोगं कुर्वन्तु ।</string>
     <string name="brink_empty_playlists">अद्यापि कोऽपि प्लेलिस्ट् नास्ति</string>
-    <string name="brink_empty_queue">Up Next रिक्तम् अस्ति</string>
-    <string name="brink_empty_queue_search">Up Next इत्यस्मिन् कोऽपि मेलप्रकरणः नास्ति</string>
+    <string name="brink_empty_queue">आगामिसूची रिक्ता अस्ति</string>
+    <string name="brink_empty_queue_search">आगामिसूच्यां किमपि मेलयुक्तं प्रकरणं नास्ति</string>
     <string name="brink_empty_recent_listening">न अद्यतनं श्रवणम्</string>
     <string name="brink_empty_recent_listening_support">अत्र गत ३० दिवसानां क्रियाकलापं द्रष्टुं एकं प्रकरणं शृणुत।</string>
     <string name="brink_empty_search_support">भिन्नं अन्वेषणं प्रयतस्व अथवा अन्वेषणक्षेत्रं स्वच्छं कुर्वन्तु।</string>
@@ -185,8 +185,8 @@
     <string name="brink_empty_smart_playlist_support">नियमाः सम्पादयन्तु अथवा अधिकानि शो अनुसरणं कुर्वन्तु। मेलप्रकरणाः स्वयमेव दृश्यन्ते ।</string>
     <string name="brink_empty_youtube_unavailable">विडियो लोड् कर्तुं न शक्तवान्</string>
     <string name="brink_episode_listening_progress">प्रकरण श्रवण प्रगति</string>
-    <string name="brink_episode_play_from">%1$s तः क्रीडतु ।</string>
-    <string name="brink_episode_season_number">ऋतुः %1$d ।</string>
+    <string name="brink_episode_play_from">%1$s तः क्रीडतु</string>
+    <string name="brink_episode_season_number">ऋतुः %1$d</string>
     <string name="brink_history_empty_detail">भवता श्रोतुं आरब्धस्य अनन्तरं अत्र प्रकरणाः दृश्यन्ते।</string>
     <string name="brink_history_episodes">इतिहासे प्रकरणाः</string>
     <string name="brink_history_more">अधिकं लोडं कुर्वन्तु · %1$d of %2$d</string>
@@ -196,7 +196,7 @@
     <string name="brink_history_undated">अज्ञात श्रवणतिथि</string>
     <string name="brink_history_yesterday">ह्यः</string>
     <string name="brink_home_filter_priority">पूर्ववर्तिता</string>
-    <string name="brink_home_filter_releases">फ़िल्टर विमोचनं करोति</string>
+    <string name="brink_home_filter_releases">प्रकाशनानि फ़िल्टर कुर्वन्तु</string>
     <string name="brink_home_filter_this_week">अस्मिन् सप्ताहे</string>
     <string name="brink_home_filter_yesterday">ह्यः</string>
     <string name="brink_inbox_expected_empty">अद्य श्वः वा कोऽपि विमोचनः अपेक्षितः नास्ति।</string>
@@ -212,10 +212,10 @@
     <string name="brink_iphone_backup_reading">पठन् iPhone बैकअप...</string>
     <string name="brink_iphone_backup_summary">अस्मिन् बैकअप-मध्ये %1$d शो, %2$d एपिसोड्, %3$d प्लेलिस्ट्, %4$d बुकमार्क् च सन्ति । आयातितानि वस्तूनि भवतः वर्तमानपुस्तकालये योजिताः भविष्यन्ति । श्रव्यसञ्चिकाः पुनः अवतरणं कर्तुं शक्यन्ते ।</string>
     <string name="brink_iphone_transfer_check">iPhone पुस्तकालयं पश्यन्तु</string>
-    <string name="brink_iphone_transfer_import">iPhone तः आयातम् ।</string>
+    <string name="brink_iphone_transfer_import">iPhone तः आयातम्</string>
     <string name="brink_iphone_transfer_missing">पुस्तकालयसञ्चिकां रक्षितुं स्वस्य iPhone इत्यत्र App Settings → Import &amp; Export → Move to Android उद्घाटयतु। ताम् अस्मिन् दूरवाण्यां प्रतिलिख्य अत्र चिनोतु।</string>
     <string name="brink_iphone_transfer_unavailable">Brink भवतः iPhone पुस्तकालयस्य जाँचं कर्तुं न शक्तवान् । यदा भवन्तः ऑनलाइन भवन्ति तदा पुनः प्रयासं कुर्वन्तु।</string>
-    <string name="brink_label_add_at">%1$s इत्यत्र योजयतु ।</string>
+    <string name="brink_label_add_at">%1$s इत्यत्र योजयतु</string>
     <string name="brink_label_archive_all">सर्वाणि संग्रहणीयानि (%1$d)</string>
     <string name="brink_label_archive_episodes">अभिलेखागार %1$d प्रकरणों?</string>
     <string name="brink_label_archive_these_and_older">एतानि प्राचीनानि च संग्रहयन्तु (%1$s)</string>
@@ -224,17 +224,18 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">सम्पन्नसदस्यता रक्षिता भवति। पुनः प्रयासं कर्तुं सञ्चिकां पुनः आयातयन्तु; विद्यमानाः अनुसरणं लङ्घ्यन्ते।</string>
     <string name="brink_label_customize_inbox">इनबॉक्स अनुकूलित करें</string>
     <string name="brink_label_delete">विलोपयतु %1$s?</string>
+    <string name="brink_bookmark_delete_title">एतत् बुकमार्क विलोपयितव्यं किम्?</string>
     <string name="brink_label_downloaded">%1$d डाउनलोड् कृतम्</string>
     <string name="brink_label_episode_artwork">प्रकरण कलाकृतिः %1$s</string>
     <string name="brink_label_episodes">%1$d प्रकरणम्</string>
     <string name="brink_label_episodes_2">%1$s प्रकरणम्</string>
     <string name="brink_label_filters">फ़िल्टर</string>
     <string name="brink_label_group">समूह</string>
-    <string name="brink_label_hide_played">गोपनं क्रीडितम्</string>
+    <string name="brink_label_hide_played">वादितानि गोपयन्तु</string>
     <string name="brink_label_hide_show_from_inbox">Inbox तः show गोपयन्तु</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s न अवतरणं कृतम् अस्ति। स्ट्रीमिंग् इत्यत्र मोबाईल् डाटा इत्यस्य उपयोगः भवति ।</string>
     <string name="brink_label_length_genre_filters">लम्बाई &amp; विधा फ़िल्टर</string>
-    <string name="brink_label_link_at">%1$s इत्यत्र लिङ्क् ।</string>
+    <string name="brink_label_link_at">%1$s इत्यत्र लिङ्क्</string>
     <string name="brink_label_load_more">अधिकं लोडं कुर्वन्तु</string>
     <string name="brink_label_load_more_episodes_of">अधिकानि प्रकरणानि लोडयन्तु · %1$d of %2$d</string>
     <string name="brink_label_load_more_of">अधिकं लोडं कुर्वन्तु · %1$d of %2$d</string>
@@ -247,16 +248,16 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">न Sonos वक्तारः प्राप्ताः । अयं दूरभाषः समाने एव अस्ति इति सुनिश्चितं कुर्वन्तु Wi-Fi ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d of %2$d checked · %3$d अनुसरण · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठहरू %1$d .</string>
-    <string name="brink_label_played_inactive">खेला: %1$s · निष्क्रिय: %2$s</string>
+    <string name="brink_label_played_inactive">वादितम्: %1$s · निष्क्रियम्: %2$s</string>
     <string name="brink_label_podcast_import">पॉडकास्ट आयात</string>
     <string name="brink_label_preview_of_the_first_episodes">प्रथमस्य %1$d प्रकरणस्य पूर्वावलोकनम्</string>
     <string name="brink_label_releases_from">तः विमोचनं करोति</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">अस्मात् यन्त्रात् %1$s तस्य श्रव्यं च निष्कासयन्तु । एतत् अकृतुं न शक्यते।</string>
-    <string name="brink_label_remove_from">%1$s तः निष्कासयतु ।</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">%1$d चयनितप्रकरणपर्यन्तं अफलाइनप्रतियाः निष्कासयन्तु । वर्तमानकाले वा Up Next इत्यत्र वा प्रतिलिपाः स्थाप्यन्ते । प्रकरणाः रक्षिताः क्षणाः च भवतः पुस्तकालये एव तिष्ठन्ति।</string>
+    <string name="brink_label_remove_from">%1$s तः निष्कासयतु</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">%1$d पर्यन्तं चयनितप्रकरणानाम् अफलाइनप्रतिलिपीः निष्कासयन्तु। सम्प्रति वाद्यमानाः आगामिसूच्यां स्थिताः वा प्रतिलिपयः रक्ष्यन्ते। प्रकरणाः रक्षिताः क्षणाः च भवतः पुस्तकालये एव तिष्ठन्ति।</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d प्रतीक्षमाणाः प्रकरणाः निष्कासयन्तु। वादनप्रकरणं वादयति एव, तथा च भवान् पङ्क्ति-इतिहासात् सूचीं पुनः स्थापयितुं शक्नोति ।</string>
     <string name="brink_label_rows">पङ्क्तयः</string>
-    <string name="brink_label_saved_at">%1$s इत्यत्र रक्षितम् ।</string>
+    <string name="brink_label_saved_at">%1$s इत्यत्र रक्षितम्</string>
     <string name="brink_label_saved_moments">%1$d क्षणाः रक्षिताः</string>
     <string name="brink_label_search_again">पुनः अन्वेषणं कुर्वन्तु</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकण्ड</string>
@@ -264,11 +265,11 @@
     <string name="brink_label_selected">%1$d चयनितम्</string>
     <string name="brink_label_share_podcasts">%1$d पॉडकास्ट् साझां कुर्वन्तु</string>
     <string name="brink_label_show">दर्शयतु</string>
-    <string name="brink_label_shuffle_up_next">Shuffle Up अग्रिमम्</string>
+    <string name="brink_label_shuffle_up_next">आगामिसूचीं यादृच्छिकं कुर्वन्तु</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशकस्य श्रव्यं प्रत्यक्षतया प्रवाहयति । सिलेन्स ट्रिमिंग्, वॉल्यूम बूस्ट् च केवलम् अस्मिन् दूरभाषे एव प्रवर्तते ।</string>
     <string name="brink_label_sort">प्रकारं</string>
     <string name="brink_label_speaker_controls">स्पीकर नियन्त्रयति</string>
-    <string name="brink_label_speakers_on_this_wi_fi">अस्मिन् विषये वक्तारः Wi-Fi ।</string>
+    <string name="brink_label_speakers_on_this_wi_fi">अस्मिन् Wi-Fi जाले ध्वनिविस्तारकाः</string>
     <string name="brink_label_stop_and_continue_on_phone">स्थगित्वा दूरभाषेण निरन्तरं कुर्वन्तु</string>
     <string name="brink_label_stop_import">आयातं स्थगयतु</string>
     <string name="brink_label_unhide">अनगोपयतु</string>
@@ -276,12 +277,12 @@
     <string name="brink_library_add_shows">अत्र के के पोड्कास्ट् दृश्यन्ते इति चिन्वन्तु इति पुटं सम्पादयन्तु ।</string>
     <string name="brink_library_add_suggested">सुझातानि पुटं योजयन्तु</string>
     <string name="brink_library_badge_latest">नवीनः प्रकरणः</string>
-    <string name="brink_library_badge_unfinished">असमाप्तप्रकरणाः %1$s ।</string>
-    <string name="brink_library_badge_unplayed">अप्रचलितप्रकरणाः %1$s ।</string>
+    <string name="brink_library_badge_unfinished">असमाप्तप्रकरणाः %1$s</string>
+    <string name="brink_library_badge_unplayed">अप्रचलितप्रकरणाः %1$s</string>
     <string name="brink_library_caught_up">सर्वे गृहीताः</string>
     <string name="brink_library_caught_up_detail">शो यदा नूतनः प्रकरणः भवति तदा पुनः आगच्छन्ति।</string>
     <string name="brink_library_compact_grid">सङ्कुचिता जालिका</string>
-    <string name="brink_library_create_all_folders">सर्वाणि %1$d रचयतु।</string>
+    <string name="brink_library_create_all_folders">सर्वाणि %1$d रचयतु</string>
     <string name="brink_library_create_folder">Folder रचयन्तु</string>
     <string name="brink_library_create_group">स्वस्य अनुसृतानि पोड्कास्ट् एकस्मिन् पुटे समूहयन्तु।</string>
     <string name="brink_library_default_view">पूर्वनिर्धारितदृश्यम्</string>
@@ -291,7 +292,7 @@
     <string name="brink_library_empty_folder">अस्मिन् पुटे कोऽपि दर्शयति</string>
     <string name="brink_library_find_follows">स्वस्य पुस्तकालयस्य निर्माणं आरभ्य पोड्कास्ट् अन्वेष्टुम्।</string>
     <string name="brink_library_folder_actions">फोल्डर क्रियाः</string>
-    <string name="brink_library_folder_selected_count">दर्शयति · %1$d चयनितम्</string>
+    <string name="brink_library_folder_selected_count">शो · %1$d चयनितानि</string>
     <string name="brink_library_hide_played">क्रीडितं शो गोपयतु</string>
     <string name="brink_library_large_grid">बृहती जालिका</string>
     <string name="brink_library_liked">पसन्दं कृतवान्</string>
@@ -309,7 +310,7 @@
     <string name="brink_library_share_shows">शेयर शो</string>
     <string name="brink_library_show_played">Show Played Shows इति दर्शयतु</string>
     <string name="brink_library_sort_by">Sort By</string>
-    <string name="brink_library_suggestions_empty">यदा असञ्चिकाकृताः शोः वर्गं साझां कुर्वन्ति तदा सुझावाः दृश्यन्ते ।</string>
+    <string name="brink_library_suggestions_empty">यदा पुटरहिताः शो एकमेव वर्गं भजन्ते तदा परामर्शाः दृश्यन्ते।</string>
     <string name="brink_library_your_podcasts">भवतः पोड्कास्ट्</string>
     <string name="brink_link_accounts">एप्पल् तथा गूगल खातानां लिङ्क् कुर्वन्तु</string>
     <string name="brink_link_already_linked">एतेषु एकस्मिन् खाते पूर्वमेव पुस्तकालयस्य लिङ्क् अस्ति । अन्यं खातं चिन्वितुं पूर्वं तत् लिङ्क् विच्छेदं कुर्वन्तु ।</string>
@@ -320,7 +321,7 @@
     <string name="brink_link_disconnect_detail">Android तथा iPhone परिवर्तनस्य साझेदारी स्थगयिष्यन्ति । भवतः रक्षिताः पुस्तकालयाः, बैकअपः च उपलब्धाः तिष्ठन्ति ।</string>
     <string name="brink_link_open_iphone">लेखाः सम्बद्धाः। स्वस्य iPhone इत्यत्र Brink खातासेटिंग्स् उद्घाट्य Android इत्यनेन सह समन्वयं चिनोतु ।</string>
     <string name="brink_link_sign_in_both">iPhone इत्यनेन सह स्वस्य Brink पुस्तकालयं साझां कर्तुं Google तथा Apple इत्यनेन सह प्रवेशं कुर्वन्तु ।</string>
-    <string name="brink_link_title">iPhone इत्यनेन सह समन्वयनम् ।</string>
+    <string name="brink_link_title">iPhone इत्यनेन सह समन्वयनम्</string>
     <string name="brink_link_unavailable">Brink भवतः पुस्तकालयस्य लिङ्कं पश्यितुं न शक्तवान् । यदा भवन्तः ऑनलाइन भवन्ति तदा पुनः प्रयासं कुर्वन्तु।</string>
     <string name="brink_link_verify_apple">Apple प्रवेशं पश्यन्तु</string>
     <string name="brink_local_network_allow">स्थानीयजालप्रवेशस्य अनुमतिं ददातु</string>
@@ -328,8 +329,8 @@
     <string name="brink_nav_inbox">इनबॉक्स</string>
     <string name="brink_notification_refresh_channel">पॉडकास्ट ताजगी</string>
     <string name="brink_notification_refresh_progress">%1$d इत्यस्य %2$d दर्शयति</string>
-    <string name="brink_notification_refreshing">ताजगी पॉडकास्ट्</string>
-    <string name="brink_notification_reminder_body">भवतः podcasts Up Next च सज्जाः सन्ति यदा भवतः सन्ति।</string>
+    <string name="brink_notification_refreshing">पॉडकास्ट्स् नवीक्रियन्ते</string>
+    <string name="brink_notification_reminder_body">यदा भवन्तः सज्जाः, तदा भवतः पॉडकास्ट्स् आगामिसूची च सज्जाः।</string>
     <string name="brink_notification_reminder_channel">श्रवण स्मरण</string>
     <string name="brink_notification_reminder_title">उत्तमस्य श्रवणस्य समयः</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -347,18 +348,18 @@
     <string name="brink_onboarding_google">गूगलेन सह अग्रे गच्छन्तु</string>
     <string name="brink_onboarding_guest">अतिथिरूपेण निरन्तरं कुर्वन्तु</string>
     <string name="brink_onboarding_import_action">आयात</string>
-    <string name="brink_onboarding_import_detail">Pocket Casts इत्यस्मात् पूर्वमेव अनुसृताः पोड्कास्ट्-आनयनं कुर्वन्तु ।</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts इत्यस्मिन् अन्येषु पोड्कास्ट्-अनुप्रयोगेषु च पूर्वमेव अनुसृतानां पोड्कास्ट्-आनयनं कुर्वन्तु।</string>
     <string name="brink_onboarding_import_progress">%1$d इत्यस्य %2$d परीक्षितम्</string>
     <string name="brink_onboarding_import_skip">इदानीं कृते त्यजन्तु</string>
     <string name="brink_onboarding_import_summary">%1$d अनुसृतम् · %2$d पूर्वमेव अनुसृतम् · %3$d अनुपलब्धम्</string>
-    <string name="brink_onboarding_import_title">Brink इत्यत्र स्वप्रदर्शनानि आनयन्तु ।</string>
+    <string name="brink_onboarding_import_title">Brink इत्यत्र स्वप्रदर्शनानि आनयन्तु</string>
     <string name="brink_onboarding_importing">पॉडकास्ट् आयातम्...</string>
     <string name="brink_onboarding_intro_detail">Brink भवन्तं उत्तमं श्रोतुं, टिप्पणीभिः सह महत्त्वपूर्णक्षणान् रक्षितुं, भवतः रुचिः आधारीकृत्य अग्रे किं क्रीडितव्यम् इति आविष्कारं कर्तुं च साहाय्यं करोति ।</string>
     <string name="brink_onboarding_intro_title">पोड्कास्ट्, सर्वे एकस्मिन् स्थाने।</string>
     <string name="brink_onboarding_no_feeds_saved">केचन पोड्कास्ट् अनुसरणं कर्तुं न शक्तवन्तः । पुनः प्रयासं कुरुत अन्ये शो वा चिनुत।</string>
     <string name="brink_onboarding_opml_card_detail">Pocket Casts तः निर्यातितं सदस्यतासञ्चिकां चिनोतु ।</string>
     <string name="brink_onboarding_opml_help">अहं OPML सञ्चिकां कथं प्राप्नोमि ?</string>
-    <string name="brink_onboarding_opml_help_footnote">OPML सञ्चिका भवतः अनुसृतं शो उपरि आनयति । क्रीडिताः प्रकरणाः श्रवणस्थानानि च न वहन्ति ।</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML सञ्चिका भवतः अनुसृतान् शो आनयति। वादिताः प्रकरणाः श्रवणस्थानानि च न स्थानान्तरिताः भवन्ति।</string>
     <string name="brink_onboarding_opml_help_title">OPML सञ्चिकां निर्यातयन्तु</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts २.</string>
     <string name="brink_onboarding_pocket_opml">आयात निर्यातं च OPML ट्याप् कुर्वन्तु।</string>
@@ -379,9 +380,9 @@
     <string name="brink_onboarding_screenshot_heading">स्क्रीनशॉट् तः आयातम्</string>
     <string name="brink_onboarding_screenshot_instructions">स्वस्य Pocket Casts पुस्तकालयस्य स्क्रीनशॉट् चिनोतु । Brink पठितुं शक्नोति शो शीर्षकाणि पश्यति ।</string>
     <string name="brink_onboarding_screenshot_no_matches">न कोऽपि शो मेलितः। पूर्णप्रदर्शननामानि दृश्यमानानि स्क्रीनशॉट् प्रयतस्व।</string>
-    <string name="brink_onboarding_screenshot_read_as">%1$s इति पठन्तु ।</string>
+    <string name="brink_onboarding_screenshot_read_as">%1$s इति पठन्तु</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink तानि स्क्रीनशॉट् पठितुं न शक्तवान् । भिन्नानि चित्राणि चित्वा पुनः प्रयासं कुर्वन्तु ।</string>
-    <string name="brink_onboarding_screenshot_review">मेलस्य समीक्षां कुर्वन्तु</string>
+    <string name="brink_onboarding_screenshot_review">मेलनानां समीक्षां कुर्वन्तु</string>
     <string name="brink_onboarding_screenshot_review_detail">भवन्तः ये शो अनुसरणं कर्तुम् इच्छन्ति तान् चिनोतु।</string>
     <string name="brink_onboarding_screenshot_scanning">पॉडकास्ट् नामानि अन्विष्यन्ते...</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts इत्यस्मिन् Podcasts उद्घाट्य त्रिबिन्दुयुक्तं मेन्यू ट्याप् कुर्वन्तु, ततः Layout इत्यस्य अधः List इति चिनोतु ।</string>
@@ -397,14 +398,16 @@
     <string name="brink_onboarding_signing_in">प्रवेशं कुर्वन्...</string>
     <string name="brink_onboarding_start">श्रोतुं आरभत</string>
     <string name="brink_onboarding_suggestions">अनुसरणार्थं पोड्कास्ट् चिनुत</string>
-    <string name="brink_onboarding_suggestions_detail">आरम्भार्थं कतिपयानि शो अनुसरणं कुर्वन्तु। तेषां परितः भवतः आहारः वर्धते।</string>
+    <string name="brink_onboarding_suggestions_detail">आरम्भार्थं कतिपयान् शो अनुसरन्तु। भवतः फीड् तेषां परितः वर्धते।</string>
+    <string name="brink_onboarding_follow_requirement">Brink-सज्जीकरणं समापयितुं न्यूनातिन्यूनं %1$d पोड्कास्ट् अनुसरणं कुर्वन्तु।</string>
+    <string name="brink_onboarding_follow_progress">%2$d मध्ये %1$d पोड्कास्ट्</string>
     <string name="brink_onboarding_tap_to_continue">अग्रे गन्तुं कुत्रापि ट्याप् कुर्वन्तु</string>
-    <string name="brink_onboarding_top_chart">%1$s मध्ये शीर्षस्थाने ।</string>
+    <string name="brink_onboarding_top_chart">%1$s मध्ये शीर्षस्थाः</string>
     <string name="brink_onboarding_topics">यत् भवतः प्रियं तत् चिनुत</string>
     <string name="brink_onboarding_topics_detail">भवतः इव ध्वनितुं ये विषयाः सन्ति तान् ट्याप् कुर्वन्तु। Brink यथा यथा शृणोषि तथा शिक्षते एव।</string>
     <string name="brink_open_show">ओपन शो</string>
     <string name="brink_playback_audio">वेग एवं ध्वनि</string>
-    <string name="brink_playback_autoplay">Up Next इत्यस्य अनन्तरं क्रीडन्तः भवन्तु</string>
+    <string name="brink_playback_autoplay">आगामिसूच्याः अनन्तरम् अपि वादनम् अनुवर्तयन्तु</string>
     <string name="brink_playback_custom_audio">गति &amp; ध्वनि अनुकूलित करें</string>
     <string name="brink_playback_custom_skip">skip बटनं अनुकूलितं कुर्वन्तु</string>
     <string name="brink_playback_defaults_summary">एप् पूर्वनिर्धारितं अनुसरणं कुर्वन्ति पोड्कास्ट्-द्वारा उपयुज्यन्ते ।</string>
@@ -421,18 +424,18 @@
     <string name="brink_playback_using_audio_defaults">एप् इत्यस्य गतिः, मौन-छटाकरणं, स्वर-वर्धनं च उपयुज्यते ।</string>
     <string name="brink_playback_using_skip_defaults">एप् पूर्वनिर्धारितं: पृष्ठतः %1$d सेकण्ड्, अग्रे %2$d सेकण्ड्।</string>
     <string name="brink_player_classic">क्लासिक</string>
-    <string name="brink_player_classic_description">नेविगेशन-पट्टिकायाः ​​उपरि प्लवमानः लघु-क्रीडकः ।</string>
+    <string name="brink_player_classic_description">नेविगेशन-पट्टिकायाः उपरि प्लवमानः लघु-क्रीडकः ।</string>
     <string name="brink_player_episode_notes">प्रकरणस्य टिप्पणी</string>
     <string name="brink_player_episode_video">प्रकरण विडियो</string>
     <string name="brink_player_move_earlier">पूर्वं %1$s गच्छतु</string>
-    <string name="brink_player_move_later">पश्चात् %1$s चालयन्तु</string>
-    <string name="brink_player_move_to_top_of_more">%1$s More इत्यस्य उपरि गच्छन्तु</string>
+    <string name="brink_player_move_later">%1$s क्रमे पश्चात् नयन्तु</string>
+    <string name="brink_player_move_to_top_of_more">%1$s \'अधिकः\' इत्यस्य शीर्षे नयन्तु</string>
     <string name="brink_player_position">प्लेबैक स्थिति</string>
-    <string name="brink_player_prioritize_more_actions">प्राधान्यं ददातु अधिकानि कर्माणि</string>
+    <string name="brink_player_prioritize_more_actions">\'अधिकः\' इत्यस्य कार्याणां प्राधान्यं निर्धारयन्तु</string>
     <string name="brink_player_prioritize_more_actions_hint">More इत्यत्र प्रथमं के शॉर्टकट् दृश्यन्ते इति चिनोतु ।</string>
     <string name="brink_player_speed_description">प्लेबैकवेगः, %1$s गुणाः</string>
-    <string name="brink_player_strip">खिलाडी पट्टी</string>
-    <string name="brink_player_strip_description">संकुचितचित्रविन्यासेषु नेविगेशनपट्टिकायाः ​​अधः डॉक् कृतम् ।</string>
+    <string name="brink_player_strip">प्लेयर-पट्टिका</string>
+    <string name="brink_player_strip_description">संकुचितचित्रविन्यासेषु नेविगेशनपट्टिकायाः अधः डॉक् कृतम् ।</string>
     <string name="brink_podcast_settings_alerts">नवीन प्रकरण अलर्ट</string>
     <string name="brink_podcast_settings_archive_rules">के प्रकरणाः संग्रहणीयम्</string>
     <string name="brink_podcast_settings_archive_summary">क्रीडिताः वा प्राचीनाः प्रकरणाः गोपयन्तु</string>
@@ -449,7 +452,7 @@
     <string name="brink_podcast_settings_queue_summary">Up Next इत्यत्र नूतनानि प्रकरणाः योजयन्तु</string>
     <string name="brink_podcast_settings_sort_group">क्रमबद्धता &amp; समूहीकरणम्</string>
     <string name="brink_podcast_settings_title">पॉडकास्ट् सेटिंग्स्</string>
-    <string name="brink_preview_show">पूर्वावलोकनं दर्शयतु</string>
+    <string name="brink_preview_show">शो पूर्वावलोकनम्</string>
     <string name="brink_profile_choose_photo">फोटो चिनोतु</string>
     <string name="brink_profile_edit_photo">प्रोफाइल फोटो सम्पादयतु</string>
     <string name="brink_profile_listened_for">त्वं श्रुतवान्</string>
@@ -457,6 +460,7 @@
     <string name="brink_profile_photo_picker_failed">फोटो पिकरः उद्घाटयितुं न शक्तवान् । पुनः प्रयासं कुरुत।</string>
     <string name="brink_profile_remove_photo">फोटो निष्कासयन्तु</string>
     <string name="brink_profile_system_notifications">प्रणाली सूचनाएँ</string>
+    <string name="brink_profile_backup_account_detail">बैकअप् प्रबन्धयन्तु, रक्षितानि संस्करणानि च पश्यन्तु।</string>
     <string name="brink_profile_theme">प्रकाश &amp; अन्धकार मोड</string>
     <string name="brink_profile_view_stats">श्रवणस्य आँकडानि पश्यन्तु</string>
     <string name="brink_publisher_ad_skip">प्रकाशक-चिह्नितं विज्ञापनं त्यजन्तु</string>
@@ -464,18 +468,18 @@
     <string name="brink_queue_hide_search">अन्वेषणं गोपयन्तु</string>
     <string name="brink_queue_history_add_missing">अनुपलब्धाः प्रकरणाः योजयन्तु</string>
     <string name="brink_queue_history_replace">Replace Up Next इति</string>
-    <string name="brink_queue_history_replace_description">रक्षिताः प्रकरणाः प्रतीक्षमाणानां प्रकरणानाम् स्थाने स्थास्यन्ति । भवतः क्रीडाप्रकरणं यत्र अस्ति तत्रैव तिष्ठति।</string>
-    <string name="brink_queue_history_replace_title">स्वस्य Up Next कतारं प्रतिस्थापयन्तु?</string>
+    <string name="brink_queue_history_replace_description">रक्षिताः प्रकरणाः प्रतीक्षमाणानां प्रकरणानाम् स्थाने स्थास्यन्ति। वाद्यमानं प्रकरणं यत्र अस्ति तत्रैव तिष्ठति।</string>
+    <string name="brink_queue_history_replace_title">भवतः आगामिसूचीं प्रतिस्थापयन्तु?</string>
     <string name="brink_queue_open_inbox">Inbox उद्घाटयन्तु</string>
     <string name="brink_queue_play_time">प्ले · %1$s २.</string>
-    <string name="brink_queue_row_time_left">%1$s वाम</string>
+    <string name="brink_queue_row_time_left">%1$s अवशिष्टम्</string>
     <string name="brink_queue_search">Search Up अग्रिमम्</string>
     <string name="brink_queue_search_count">%2$d प्रकरणानाम् %1$d मेलनं करोति</string>
-    <string name="brink_queue_search_failed">Up Next इति अन्वेष्टुं न शक्तम्</string>
+    <string name="brink_queue_search_failed">आगामिसूच्याम् अन्वेषणं कर्तुं न शक्तम्</string>
     <string name="brink_queue_search_hint">दर्शयतु, प्रकरणं, टिप्पणीं वा</string>
-    <string name="brink_queue_searching">Searching Up अग्रिमम्...</string>
+    <string name="brink_queue_searching">आगामिसूच्याम् अन्विष्यते…</string>
     <string name="brink_queue_time_known">%1$s · %2$s ज्ञातम्</string>
-    <string name="brink_queue_time_left">%1$s · %2$s वाम</string>
+    <string name="brink_queue_time_left">%1$s · %2$s अवशिष्टम्</string>
     <string name="brink_search_bookmarks">पुस्तकचिह्नानि अन्वेष्टुम्</string>
     <string name="brink_search_collection">प्रकरणं अन्वेष्टुम्</string>
     <string name="brink_search_downloads">डाउनलोड् अन्वेष्टुम्</string>
@@ -484,29 +488,34 @@
     <string name="brink_select_shown">दर्शितं चिनोतु</string>
     <string name="brink_settings_home_sections">गृहखण्डाः</string>
     <string name="brink_settings_update_preferences">प्राधान्यानि अद्यतनं कुर्वन्तु</string>
-    <string name="brink_show_listened">%1$s इत्यस्य %2$s श्रुतवान्</string>
-    <string name="brink_show_listened_unknown_duration">%1$s इति श्रुतवान्</string>
+    <string name="brink_show_listened">%2$s मध्ये %1$s श्रुतम्</string>
+    <string name="brink_show_listened_unknown_duration">%1$s श्रुतम्</string>
     <string name="brink_sleep_timer_notification">Brink निद्रा समयनिर्धारक</string>
     <string name="brink_sleep_timer_remaining">कालः अवशिष्टः</string>
     <string name="brink_stats_all_time">सर्वकालः</string>
     <string name="brink_stats_load_failed">श्रुत्वा आँकडानि लोड् कर्तुं न शक्तवन्तः ।</string>
-    <string name="brink_stats_since">यतः %1$s ।</string>
+    <string name="brink_stats_since">यतः %1$s</string>
     <string name="brink_stats_this_year">अस्मिन् वर्षे</string>
     <string name="brink_strip_loading">प्लेबैकं लोड् भवति</string>
     <string name="brink_strip_more_actions">अधिकानि प्लेबैकक्रियाः</string>
-    <string name="brink_strip_open_player">%1$s कृते मुक्तः खिलाडी ।</string>
+    <string name="brink_strip_open_player">%1$s कृते प्लेयर उद्घाटयन्तु</string>
     <string name="brink_strip_skip_back">पृष्ठतः %1$d सेकण्ड्</string>
     <string name="brink_strip_skip_forward">अग्रे %1$d सेकण्ड्</string>
     <string name="brink_strip_timer_off">समयनिर्धारकः निष्क्रियः</string>
     <string name="brink_strip_timer_on">समयनिर्धारकः चालू</string>
     <string name="brink_sync_checking">भवतः पुस्तकालयस्य कृते Google Drive इत्यस्य जाँचः...</string>
-    <string name="brink_sync_continue_offline">समन्वयनं लम्बितम् अस्ति यावत् निरन्तरं कुर्वन्तु</string>
+    <string name="brink_sync_continue_offline">Brink यावत् परीक्षते तावत् निरन्तरं कुर्वन्तु</string>
+    <string name="brink_sync_recovery_waiting">भवतः पुस्तकालयस्य पुनर्स्थापनसज्जतायै प्रतीक्षा</string>
+    <string name="brink_sync_recovery_review">अस्मिन् गूगल-खाते बैकअपः प्राप्तः</string>
+    <string name="brink_sync_recovery_permission">भवतः Brink-बैकअपम् अन्वेष्टुं Google Drive-प्रवेशम् अनुमन्यन्तु</string>
+    <string name="brink_sync_recovery_failed">Brink बैकअपम् अन्वेष्टुं न शक्तवान्। भवतः पुस्तकालयः अस्मिन् दूरभाषे सुरक्षितः अस्ति।</string>
+    <string name="brink_sync_recovery_retry">बैकअपम् अन्वेषयन्तु</string>
     <string name="brink_sync_failed">गूगल-समन्वयनं समाप्तुं न शक्तवान् । भवतः स्थानीयपुस्तकालयः अस्मिन् दूरभाषे रक्षितः अस्ति।</string>
     <string name="brink_sync_no_backup">अस्मिन् गूगल-खाते अद्यापि कोऽपि रक्षितः पुस्तकालयः नास्ति</string>
     <string name="brink_sync_now">अधुना समन्वयनं कुर्वन्तु</string>
     <string name="brink_sync_off">गूगलपुस्तकालयस्य समन्वयनं निष्क्रियम् अस्ति</string>
     <string name="brink_sync_reconnect">Google sync पुनः आरभ्यतुं पुनः प्रवेशं कुर्वन्तु</string>
-    <string name="brink_sync_restored">पुस्तकालयः Google Drive तः पुनर्स्थापितः ।</string>
+    <string name="brink_sync_restored">पुस्तकालयः Google Drive तः पुनर्स्थापितः</string>
     <string name="brink_sync_saved">पुस्तकालय समन्वयितम्</string>
     <string name="brink_sync_title">गूगल पुस्तकालय समन्वयनम्</string>
     <string name="brink_sync_waiting">समन्वयनार्थं प्रतीक्षमाणाः परिवर्तनाः सन्ति</string>
@@ -517,22 +526,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink पोड्कास्ट्-परीक्षणं कुर्वन् एकः शान्तः सूचना । सूचनानां अनुमतिः आवश्यकी भवति।</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">शो एकस्मिन् पुटे भवितुम् अर्हति ।</string>
     <string name="brink_ui_about_4efca0" formatted="false">विषये</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">क्रीडकस्य अवशिष्टसमये प्लेबैकवेगस्य लेखान्</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">प्लेयर-अवशिष्टसमये वादनवेगं गणयन्तु</string>
     <string name="brink_ui_actions_ff8059" formatted="false">कर्माणि</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">तस्य सटीकसमयमुद्रणं प्रति आगन्तुं वा टिप्पणीं रक्षितुं वा पुस्तकचिह्नं योजयन्तु ।</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">तेषां मेनूतः Up Next इत्यत्र एपिसोड्स् योजयन्तु ।</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">प्रकरणानि तेषां मेनूतः आगामिसूच्यां योजयन्तु।</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">चयनित-पॉडकास्ट्-तः भविष्यत्-विमोचनं योजयन्तु । यदा भवान् नियमं सक्षमं करोति तदा विद्यमानाः प्रकरणाः न योजिताः भवन्ति ।</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Up Next इत्यत्र आयातितानि सञ्चिकानि योजयन्तु</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">आयातिताः सञ्चिकाः आगामिसूच्यां योजयन्तु</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">नवीनाः प्रकरणाः योजयन्तु</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">प्लेबैक् नियन्त्रणानि प्रत्यक्षमार्गाणि च स्वपुस्तकालये योजयन्तु ।</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Home screen मध्ये show योजयन्तु</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Up Next इत्यस्य अन्ते योजयन्तु</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">आगामिसूच्याः अन्ते योजयन्तु</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">प्लेलिस्ट् मध्ये योजयन्तु</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">पङ्क्तौ योजयतु</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">अवशिष्टं समयं समायोजयन्तु</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">उन्नतं</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">२४ घण्टानन्तरं । मैनुअल् प्रतिलिपिः, पसन्दः, बुकमार्कः, Up Next च रक्षति ।</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">२४ घण्टानन्तरं । Up Next इत्यत्र मैनुअल् डाउनलोड्, लाइक्, बुकमार्क्, एपिसोड् च स्थापयति ।</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">२४ घण्टानन्तरम्। मैनुअल् प्रतिलिपीः, पसन्दान्, बुकमार्कान्, आगामिसूचीं च रक्षति।</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">२४ घण्टानन्तरम्। मैनुअल् डाउनलोड्स्, पसन्दान्, बुकमार्कान्, आगामिसूच्यां स्थितानि प्रकरणानि च रक्षति।</string>
     <string name="brink_ui_all_a52ace" formatted="false">सर्वे</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">सर्वे अनुवर्तन्ते शो</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">सर्वे पॉडकास्ट्</string>
@@ -540,7 +549,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">पृष्ठभूमि-अवलोकन-नियमानाम् अनुमतिं ददातु</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">पूर्वमेव Brink उपयुज्यते? स्वस्य पुस्तकालयं पुनः स्थापयतु</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">पूर्वनिर्धारितं परिवर्तयन् कस्टम् एपिसोड् सूचीसेटिंग्स् अपि पुनः सेट् कुर्वन्तु</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Up Next इत्येतत् सर्वदा कृष्णवर्णेषु दर्शयतु</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">आगामिसूचीं सर्वदा गाढवर्णेषु दर्शयतु</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">रिक्तचयनं सर्वाणि अनुसृतानि शोणि समाविष्टानि सन्ति ।</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">अस्मिन् दूरभाषे वैकल्पिकं स्मारकम्; Android बैटरीनियन्त्रणैः प्रसवः विलम्बितः भवितुम् अर्हति ।</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">कोऽपि पुटः</string>
@@ -556,8 +565,8 @@
     <string name="brink_ui_apply_31e392" formatted="false">आचरतु</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">परिवर्तनं प्रयोजयन्तु</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">विद्यमान-पॉडकास्ट्-मध्ये आवेदनं कुर्वन्तु</string>
-    <string name="brink_ui_archive_534112" formatted="false">लेखागार…</string>
-    <string name="brink_ui_archive_66f480" formatted="false">लेखागार</string>
+    <string name="brink_ui_archive_534112" formatted="false">अभिलेखागारे स्थापयन्तु…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">अभिलेखागारे स्थापयन्तु</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">सर्वेषां वादितप्रकरणानाम् संग्रहणं...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">संग्रहणं धारणं च</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">अभिलेखागारः प्रकरणः?</string>
@@ -566,7 +575,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">अभिलेखागारः प्रकरणाः वादयति स्म</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">संग्रहीताः प्रकरणाः भवतः फीड् तः गुप्ताः सन्ति । अफलाइनप्रतियाः लम्बितपङ्क्तिप्रविष्टयः च निष्कासिताः भवन्ति; श्रवण इतिहासः, पसन्दः, बुकमार्कः च रक्षिताः तिष्ठन्ति।</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">वादनप्रकरणं संग्रहयति, अग्रिमम् अपि वादयति</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">कस्टम् आदेशस्य व्यवस्थां कुर्वन्तु...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">स्वनिर्धारितक्रमं व्यवस्थापयन्तु…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">कलाकृतिः प्लेबैकनियन्त्रणानि च</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">लॉक स्क्रीन इत्यत्र कलाकृतिः</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">यत् प्रकरणं डाउनलोड् न भवति तत् वादयितुं पूर्वं पृच्छन्तु</string>
@@ -576,7 +585,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">स्वतः सीमां योजयन्तु</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">स्वतः संग्रहण</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">स्वतः डाउनलोड्</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">स्वचालितं संग्रहणं वर्तमानप्रकरणं, Up Next तथा ​​बुकमार्कं रक्षति । पुनर्स्थापिताः प्रकरणाः प्रकरणसीमातः रक्षिताः भवन्ति ।</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">स्वचालितम् अभिलेखनं वर्तमानप्रकरणम्, आगामिसूचीं, बुकमार्कान् च रक्षति। पुनर्स्थापिताः प्रकरणाः प्रकरणसीमातः रक्षिताः भवन्ति।</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">स्वचालितं बैकअपं अमीटर् कृतं संयोजनं उपयुञ्जते</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">स्वचालितं बैकअपं स्थगितम् भविष्यति। भवतः विद्यमानाः क्लाउड् बैकअप्स् तथा स्थानीयपुस्तकालयः स्थापितः भविष्यति ।</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">प्रतिप्रदर्शनं स्वचालितं डाउनलोड् सीमा</string>
@@ -585,15 +594,15 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">अस्मिन् दूरभाषे Automatic Drive backups स्थगितम् भविष्यति। अत्र भवतः पुस्तकालयः Google Drive मध्ये भवतः बैकअपः च स्थापिताः सन्ति ।</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">स्वचालितं प्लेलिस्ट् डाउनलोड् भवति</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">स्वचालितपङ्क्तिसेटिंग्स् लोड् कर्तुं न शक्तवन्तः ।</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">स्वचालितनियमाः वर्तमानप्रकरणं, Up Next, बुकमार्कं च रक्षन्ति । उपरि सक्षमः न भवति तावत् पसन्दः प्रकरणाः स्थापिताः भवन्ति । Unarchiving पुनः डाउनलोड् विना दृश्यतां पुनः स्थापयति ।</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatic Up अग्रिमम्</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">स्वचालित अप अग्रिम पॉडकास्ट्</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">स्वचालितनियमाः वर्तमानप्रकरणम्, आगामिसूचीं, बुकमार्कान् च रक्षन्ति। उपरि सक्षमं न क्रियते चेत् पसन्दीकृताः प्रकरणाः रक्ष्यन्ते। अभिलेखागारात् निष्कासनं पुनः डाउनलोड् विना दृश्यतां पुनःस्थापयति।</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">स्वचालिता आगामिसूची</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">स्वचालित-आगामिसूच्याः पॉडकास्ट्स्</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">स्वचालितं कार्यं पर्याप्तबैटरी-भण्डारणस्य प्रतीक्षां करोति । Android तस्य विलम्बं कर्तुं शक्नोति। स्ट्रीमिंग् कैश अस्थायी अस्ति; रक्षितस्य अफलाइनप्रतिलिप्याः कृते Download इति उपयोगं कुर्वन्तु ।</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">यदा भवन्तः तस्य एकं प्रकरणं वादयन्ति तदा स्वयमेव पोड्कास्ट् अनुसरणं कुर्वन्तु</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">स्वतः क्रीडा</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">भवन्तः अनुसरणं कुर्वन्ति शोभ्यः उपलब्धानि विमोचनानि।</string>
-    <string name="brink_ui_back_76900f" formatted="false">पृष्ठभागः</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">पुनः खिलाडी</string>
+    <string name="brink_ui_back_76900f" formatted="false">प्रत्यागच्छन्तु</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">प्लेयर प्रति प्रत्यागच्छन्तु</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">प्लेलिस्ट् प्रति पुनः</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">कतार-इतिहासं प्रति पुनः</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">सेटिंग्स् प्रति पुनः</string>
@@ -608,7 +617,7 @@
     <string name="brink_ui_bookmark_note_cefaf2" formatted="false">बुकमार्क टिप्पणी</string>
     <string name="brink_ui_bookmarks_96316f" formatted="false">बुकमार्क्स</string>
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink प्रत्येकं रक्षितं प्रकरणं पुनः नूतनस्थाने डाउनलोड् कृत्वा पुरातनप्रतिं निष्कासयति । यावत् तेषां नूतना प्रतिलिपिः समाप्तः न भवति तावत् प्रकरणाः प्रवाहिताः भवन्ति।</string>
-    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink कृते Android ।</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink कृते Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink इत्यस्य खाताः, विज्ञापनाः, विश्लेषणं, अनुसरणं वा नास्ति । भवतः पुस्तकालयः, श्रवण-इतिहासः, आँकडानि च अस्मिन् दूरभाषे एव तिष्ठन्ति;</string>
     <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink कृष्णः, श्वेतः, धूसरः च तिष्ठति; कलाकृतिः वर्णस्य आपूर्तिं करोति।</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink जालपुटम्</string>
@@ -621,21 +630,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">समयनिर्धारकं परिवर्तयन्तु</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">अस्मिन् पोड्कास्ट् मध्ये परिवर्तनं प्रवर्तते</string>
     <string name="brink_ui_chapters_983137" formatted="false">अध्यायाः</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">अलर्ट्स्, स्वचालितं Up Next तथा ​​डाउनलोड् कृते नूतनानां प्रकरणानाम् अवलोकनं कुर्वन्तु। शो उद्घाट्य सर्वदा तस्य ताजगी भवति।</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">सूचनाः, स्वचालिता आगामिसूची, डाउनलोड्स् च इत्येतेषां कृते नूतनप्रकरणानि परीक्षन्ताम्। शो उद्घाटनेन सः सर्वदा नवीक्रियते।</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android बैकअपं चिनोतु</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">पुस्तकालयात् संग्रहं चिनुत।</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">नूतनं अवधिं वा अन्तं वा चिनुत</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">पूर्वनिर्धारितं चिनोतु अथवा कस्टम् उल्टागणनां सेट् कुर्वन्तु ।</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">फोल्डर् चिनोतु</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">पुनः Bedtime कथं आरभ्यते इति चिनोतु।</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">खिलाडी कियत् दूरं पृष्ठतः अग्रे च कूर्दति इति चिनोतु।</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">प्लेयर कियत् दूरं पृष्ठतः अग्रे च कूर्दति इति चिनोतु।</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">अस्य पोड्कास्ट् कृते अन्तरालाः चिनोतु</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML सञ्चिकां चिनोतु</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">पोड्कास्ट् चिनुत</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">शॉर्टकट् तथा तेषां क्रमः चिनोतु । अन्ये मोरे इत्यस्य अधः तिष्ठन्ति।</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">शॉर्टकट्स् तेषां क्रमं च चिनोतु। अन्ये \'अधिकः\' इत्यस्य अधः तिष्ठन्ति।</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">शो चिनोतु</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">तेषां शो सेटिंग्स् तः शो चिनोतु । यदा एषा सीमा परिवर्तते तदा विद्यमानाः अवतरणं स्थाप्यन्ते ।</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">मुख्यपङ्क्तिबटनं प्रथमं कतारस्वाइप् च चिनोतु । स्पष्टं Play तथा queue क्रियाः More इत्यत्र एव तिष्ठन्ति ।</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">मुख्यपङ्क्तिबटनं प्रथमं कतारस्वाइप् च चिनोतु। स्पष्टाः \'वादयतु\' कतारक्रियाः च \'अधिकः\' इत्यत्र एव तिष्ठन्ति।</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android सेटिङ्ग्स् मध्ये नूतन-प्रकरणस्य ध्वनिं स्पन्दनं च चिनोतु</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">आविष्कारं व्यक्तिगतं कर्तुं विषयान् चिनुत</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">१०० यावत् पोड्कास्ट् यावत् चयनं कुर्वन्तु। प्राप्तकर्ताः एतां OPML सञ्चिकां आयातयितुं शक्नुवन्ति; अस्मिन् फीड् लिङ्क्स् सन्ति तथा च श्रवण-इतिहासः नास्ति ।</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">अस्मात् पोड्कास्ट् तः भविष्यत् विमोचनं कुत्र दृश्यते इति चिनोतु ।</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">अस्य शो इत्यस्य प्रकरणाः केषु स्मार्ट-प्लेलिस्ट्-मध्ये समाविष्टाः सन्ति इति चिनोतु ।</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">वादितं स्वचालितं डाउनलोड् स्वच्छं कुर्वन्तु</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">स्पष्टः</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">स्वच्छं कुर्वन्तु</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">सर्वाणि स्वच्छानि कुर्वन्तु</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">कलाकृतिसञ्चयम् स्वच्छं कुर्वन्तु</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">बुकमार्क अन्वेषणं स्वच्छं कुर्वन्तु</string>
@@ -654,13 +663,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">अन्वेषणं स्पष्टं कुरुत</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">स्ट्रीमिंग कैशं स्वच्छं कुर्वन्तु</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">प्रतिलिपि अन्वेषणं स्पष्टं कुर्वन्तु</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Clear Up अग्रिमम्</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">अग्रिमम् स्वच्छं कुर्वन्तु</string>
     <string name="brink_ui_clear_up_next_d4dec0" formatted="false">अग्रिमम् स्वच्छं कुरुत?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">पुस्तकचिह्नानि बन्दं कुर्वन्तु</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">निमील्य खिलाडी</string>
     <string name="brink_ui_close_search_55656b" formatted="false">अन्वेषणं पिधाय</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">चयनं बन्दं कुर्वन्तु</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">बुकमार्कं दर्शयतु बन्दं कुर्वन्तु</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">शो बुकमार्कान् पिदधतु</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">वर्ण</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">संकुचित खिलाड़ी विजेट</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">संयोजयन्तु Google Drive .</string>
@@ -677,7 +686,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">वर्तमान प्रकरण</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">वर्तमान समयनिर्धारक</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">कस्टम् मीडिया क्रियाः</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">कस्टम आदेश</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">स्वनिर्धारितक्रमः</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">कस्टम प्लेबैक</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">कस्टम skip अन्तराल</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">नित्यं श्रवणस्मरणम्</string>
@@ -686,15 +695,15 @@
     <string name="brink_ui_data_usage_437c5e" formatted="false">दत्तांशप्रयोगः</string>
     <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">श्रवणस्थितिं कृत्वा डाउनलोड् विलोपयन्तु</string>
     <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">ये डाउनलोड्स् अपास्यन्ति ये सन्ति</string>
-    <string name="brink_ui_delete_e2d0a5" formatted="false">लुप्</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">विलोपयन्तु</string>
     <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">क्रीडनस्य अनन्तरं सञ्चिकाः विलोपयन्तु</string>
     <string name="brink_ui_delete_folder_39f35f" formatted="false">पुटं विलोपयन्तु</string>
     <string name="brink_ui_delete_this_file_ee4e10" formatted="false">एतां सञ्चिकां विलोपयतु?</string>
     <string name="brink_ui_device_language_1dd661" formatted="false">यन्त्रभाषा</string>
     <string name="brink_ui_disconnect_acfc5b" formatted="false">विच्छेदं कुर्वन्तु</string>
-    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">विच्छेदं Google Drive ।</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">विच्छेदं Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">विच्छेदं Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">क्षेत्रं अन्वेष्य अन्वेषणं कुर्वन्तु</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">आविष्कारस्य अन्वेषणस्य च क्षेत्रम्</string>
     <string name="brink_ui_display_34e108" formatted="false">प्रदर्शन</string>
     <string name="brink_ui_done_11a676" formatted="false">कृतम्‌</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">सर्वाणि डाउनलोड् कुर्वन्तु...</string>
@@ -705,14 +714,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">अधुना डाउनलोड् कुर्वन्तु · मोबाईल डाटा इत्यस्य अनुमतिं ददातु</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">स्वयमेव प्लेलिस्ट् डाउनलोड् कुर्वन्तु</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">पुनः पॉडकास्ट् तथा एपिसोड् कलाकृतिं डाउनलोड् कुर्वन्तु</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Up Next स्वयमेव डाउनलोड् कुर्वन्तु</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Download Up अग्रिमम्</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">आगामिसूचीं स्वयमेव डाउनलोड् कुर्वन्तु</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">आगामिसूचीं डाउनलोड् कुर्वन्तु</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">अनुसरणं कुर्वन् डाउनलोड् कुर्वन्तु</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">डाउनलोड्स्</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">मोबाईल डाटा इत्यत्र डाउनलोड् भवति</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">डाउनलोड्स् शॉर्टकट्</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">अवधि</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">अवधिक्रमाः पूर्वमेव श्रुतस्य समयस्य लेखान् कुर्वन्ति।</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">अवधि-आधारितक्रमाः पूर्वमेव श्रुतं समयं गणयन्ति।</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">नाम सम्पादयतु</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">प्लेबैकं समाप्तं कुर्वन्तु</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">प्रकरण क्रियाएँ</string>
@@ -740,24 +749,24 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">प्रतिलेखे अन्वेष्टुम्</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">पॉडकास्ट् अन्वेष्टुम्</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">सम्पूर्णानि podcast सञ्चिकाः अन्विष्य तेषां अफलाइनलिङ्कानि पुनः स्थापयति । अस्मिन् यन्त्रे श्रव्यं स्थापितं भवति; किमपि अवतरणं वा विलोपनं वा न भवति।</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">एतत् प्रकरणं समाप्तं कृत्वा अग्रिमम् अप नेक्स्ट् इत्यत्र वादयन्तु</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">एतत् प्रकरणं समाप्य आगामिसूच्याः अग्रिमं प्रकरणं वादयन्तु</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">डाउनलोड् निश्चयं कुर्वन्तु</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">पुटस्य नाम</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">पुटम्</string>
-    <string name="brink_ui_follow_641d1e" formatted="false">अनुशीलनं</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">अनुसरन्तु</string>
     <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">स्वस्य Inbox मध्ये तस्य विमोचनं द्रष्टुं podcast अनुसरणं कुर्वन्तु।</string>
     <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">अस्मिन् पुटे योजयितुं एकं शो अनुसरणं कुर्वन्तु ।</string>
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">एकं RSS फीड् अनुसरणं कुर्वन्तु</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">निर्यातितसदस्यतासञ्चिकायां प्रत्येकं podcast अनुसरणं कुर्वन्तु</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">प्लेबैकस्य अनुसरणं कुर्वन्तु</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">अनुसरणं भवन्तः क्रीडन्ति इति दर्शयति</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">अनुसृतं दर्शयति, पसन्दं, Up Next, प्लेलिस्ट्, बुकमार्क, श्रवणप्रगतिः, प्रोफाइल, प्राधान्यानि च । श्रव्य-अवलोकनं आयातितानि श्रव्यसञ्चिकाः च भवतः दूरभाषे एव तिष्ठन्ति । बैकअप्स भवतः Google Drive इत्यस्मिन् निजी एप्लिकेशनदत्तांशः अस्ति; ते iCloud इत्यनेन सह समन्वयं न कुर्वन्ति अथवा उपकरणानां मध्ये परिवर्तनं न विलीनयन्ति ।</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">भवता वादितान् शो अनुसरन्तु</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">अनुसृताः शो, पसन्दाः, आगामिसूची, प्लेलिस्ट्स्, बुकमार्काः, श्रवणप्रगतिः, प्रोफाइल, प्राधान्यानि च। श्रव्य-डाउनलोड्स् आयातिताः श्रव्यसञ्चिकाः च भवतः दूरभाषे एव तिष्ठन्ति। बैकअप्स् भवतः Google Drive मध्ये निजी एप्-दत्तांशः सन्ति; ते iCloud इत्यनेन सह समन्वयं न कुर्वन्ति, उपकरणानां मध्ये परिवर्तनानि अपि न विलीनयन्ति।</string>
     <string name="brink_ui_following_344b42" formatted="false">अनुसरण</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">यदा अयं शो कश्चन प्रकरणः विमोचयति तदा अलर्टं प्राप्नुवन्तु</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">दर्शयितुं गच्छतु</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">शो प्रति गच्छतु</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive बैकअप्स तथा पोर्टेबल रिकवरी सञ्चिकाः</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">समूहप्रकरणम्</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">समूहः अदाखिलः दर्शयति यत् एकं वर्गं साझां करोति । यावत् भवन्तः पुटं न निर्मान्ति तावत् किमपि परिवर्तनं न भवति ।</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">प्रकरणानि समूहयन्तु</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">एकमेव वर्गं भजमानान् पुटरहितान् शो समूहयन्तु। यावत् भवन्तः पुटं न निर्मान्ति तावत् किमपि न परिवर्तते।</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">मार्गदर्शकाः सम्पर्कविवरणं च</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">हप्टिक प्रतिक्रिया</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">कष्टं भवति ?</string>
@@ -765,9 +774,9 @@
     <string name="brink_ui_help_b79cac" formatted="false">साहाय्यम्‌</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">जालपुटे सहायतां कुर्वन्तु</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">विरामं कृत्वा सूचनां गोपयन्तु</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">चयनितप्रकरणं गोपयन्तु, तेषां अफलाइनप्रतिलिपानि निष्कास्य Up Next तः निष्कासयन्तु । वर्तमानः प्रकरणः स्थापितः अस्ति। पसन्दः, बुकमार्कः, श्रवण-इतिहासः च रक्षितः तिष्ठति । Unarchive पुनः डाउनलोड् न भवति ।</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">एतत् प्रकरणं गोपयन्तु तस्य डाउनलोड् अपि च लम्बितं Up Next प्रविष्टिं निष्कासयन्तु। श्रवणस्य स्थितिः, पसन्दः, बुकमार्कः च रक्षिताः एव तिष्ठन्ति । वर्तमानः प्रकरणः स्थापितः अस्ति।</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">एतत् प्रकरणं गोपयन्तु, तस्य अफलाइनप्रतिलिपिं निष्कास्य Up Next इत्यस्मात् निष्कासयन्तु। वर्तमानः प्रकरणः स्थापितः अस्ति। पसन्दः, बुकमार्कः, श्रवण-इतिहासः च रक्षितः तिष्ठति ।</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">चयनितप्रकरणानि गोपयन्तु, तेषाम् अफलाइनप्रतिलिपीः निष्कासयन्तु, तानि आगामिसूचीतः च निष्कासयन्तु। वर्तमानप्रकरणं रक्ष्यते। पसन्दाः, बुकमार्काः, श्रवण-इतिहासः च रक्षिताः तिष्ठन्ति। अभिलेखागारात् निष्कासनेन पुनः डाउनलोड् न भवति।</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">एतत् प्रकरणं गोपयन्तु, तस्य डाउनलोड् लम्बितां आगामिसूची-प्रविष्टिं च निष्कासयन्तु। श्रवणस्थितिः, पसन्दाः, बुकमार्काः च रक्षिताः तिष्ठन्ति। वर्तमानप्रकरणं रक्ष्यते।</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">एतत् प्रकरणं गोपयन्तु, तस्य अफलाइनप्रतिलिपिं निष्कासयन्तु, आगामिसूचीतः च निष्कासयन्तु। वर्तमानप्रकरणं रक्ष्यते। पसन्दाः, बुकमार्काः, श्रवण-इतिहासः च रक्षिताः तिष्ठन्ति।</string>
     <string name="brink_ui_history_0e7696" formatted="false">इतिहास</string>
     <string name="brink_ui_home_3a7869" formatted="false">गृहम्‌</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">मुखपृष्ठम्</string>
@@ -788,8 +797,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">पूर्वनिर्धारितं क्रमणं समूहीकरणं च उत्तराधिकारं प्राप्नुवन्तु</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">बुद्धिमान् प्लेबैक पुनः आरम्भ</string>
     <string name="brink_ui_interests_756aae" formatted="false">रुचिः</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">परिचय, आउट्रो &amp; रिज्यूमे</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">वर्तमानप्रकरणस्य प्रतिलिपिं Up Next च प्लेलिस्ट् रूपेण स्थापयन्तु। Up Next स्वयं परिवर्तनं न भवति।</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">परिचयः, समापनम् &amp; अनुवर्तनम्</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">वर्तमानप्रकरणस्य आगामिसूच्याः च प्रतिलिपिं प्लेलिस्ट्-रूपेण रक्षन्तु। आगामिसूची स्वयं न परिवर्तते।</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">सञ्चिकाप्रतिलिपिं स्थापयन्तु</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">नवीनतमाः प्रकरणाः रक्षन्तु</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">स्क्रीन जागृतं कुर्वन्तु</string>
@@ -805,14 +814,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">पुस्तकालय</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brink इत्यस्मिन् समाविष्टस्य मुक्त-स्रोत-सॉफ्टवेयरस्य अनुज्ञापत्राणि सूचनाश्च । समाविष्टाः स्रोतसञ्चिकाः अधः उपलभ्यन्ते ।</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">अनुज्ञापत्राणि स्रोतस्वीकृतिः च</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">यथा चयनितम्</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">चयनितानि पसन्दं कुर्वन्तु</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">केवलं पसन्दं कृतवन्तः प्रकरणाः</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">प्रति शो सीमा</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">सूची नाम</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">कतिपयानि प्रकरणानि शृणुत तर्हि भवतः शीर्षप्रदर्शनानि अत्र दृश्यन्ते।</string>
     <string name="brink_ui_listened_320591" formatted="false">श्रुतवान्</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">श्रवण स्मरणसमय</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">श्रवणसमये अस्य दूरभाषस्य श्रवण-इतिहासः अन्तर्भवति । यदा आँकडा आरब्धा तदा आरभ्य रक्षितः समयः गण्यते । Stats backups इत्यस्य भागः नास्ति ।</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">श्रवणसमये अस्य दूरभाषस्य श्रवण-इतिहासः अन्तर्भवति। रक्षितः समयः सांख्यिकी-आरम्भात् गण्यते। सांख्यिकी बैकअप्स् मध्ये समाविष्टा अस्ति; कस्यचित् बैकअप्-पुनर्स्थापनम् अस्य दूरभाषस्य सांख्यिकीं प्रतिस्थापयति।</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">श्रवणकुलाः, समयः रक्षितः, भवतः वार्षिकपुनरावृत्तिः च पुनः शून्यात् आरभ्यते । श्रवण-इतिहासः रक्षितः अस्ति।</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">अधिकानि पॉडकास्ट् लोड् कुर्वन्तु</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">अध्यायाः लोड् कुर्वन्ति...</string>
@@ -823,12 +832,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">डाउनलोड् प्रबन्धयन्तु</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">मैनुअल सफाई</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">मैनुअल् डाउनलोड्स् उपरि मोबाईल्-डाटा सेटिंग् इत्यस्य उपयोगं कुर्वन्ति</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">मैनुअल् डाउनलोड्स् Storage &amp; data use इत्यस्मिन् mobile-data सेटिंग् इत्यस्य उपयोगं कुर्वन्ति</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">मैनुअल् डाउनलोड्स् संग्रहण &amp; डेटा इत्यस्मिन् मोबाइल-डेटा सेटिंग् इत्यस्य उपयोगं कुर्वन्ति</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">यथा क्रीडितं मार्कं कुर्वन्तु</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">मार्कः क्रीडति स्म</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">मार्क अखेलितः</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">श्रुतम् इति चिह्नयन्तु</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">अश्रुतम् इति चिह्नयन्तु</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">अधिकतमं निमेषाः</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">मीडिया कार्रवाई आदेश</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">मीडिया-क्रियाणां क्रमः</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">न्यूनतम निमेष</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">अधिकानि कर्माणि</string>
     <string name="brink_ui_more_d47d7c" formatted="false">अधिकः</string>
@@ -838,10 +847,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">पूर्वं गच्छतु</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">विद्यमानं डाउनलोड् स्थानान्तरयन्तु</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">पश्चात् गच्छतु</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">चालनं उपरि अधः वा दर्शयति। नवीनाः शोः अन्ते सम्मिलिताः भवन्ति।</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">शो उपरि अधः वा चालयन्तु। नवीनाः शो अन्ते योज्यन्ते।</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">अत्र शो चालयित्वा तस्य पूर्वपुटतः निष्कासितम् अस्ति ।</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">नामः</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">देशी सामग्री ३ अभिव्यञ्जक · ०.१.०</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">नेटिव् Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">नवीन प्रकरण क्रियाएँ</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">नवीन प्रकरण</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">नवीनं पुटम्</string>
@@ -861,40 +870,40 @@
     <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">पठनीयं प्रतिलेखं नास्ति</string>
     <string name="brink_ui_no_results_a43619" formatted="false">न परिणामः</string>
     <string name="brink_ui_none_dc937b" formatted="false">न कश्चित्</string>
-    <string name="brink_ui_not_now_a0e63d" formatted="false">न खलु</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">इदानीं न</string>
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">अत्र अद्यापि किमपि नास्ति</string>
     <string name="brink_ui_notifications_788011" formatted="false">अधिसूचना</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">सूचनाः तथा माध्यमनियन्त्रणानि</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">अधुना क्रीडन्</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">अधुना वाद्यते</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">श्रवणस्य</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off भवतः रोचमानानाम् प्रकरणानाम् डाउनलोड् रक्षति</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">निष्क्रिये सति पसन्दीकृतप्रकरणानां डाउनलोड्स् रक्ष्यन्ते</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">अफलाइन श्रवण</string>
     <string name="brink_ui_older_03281c" formatted="false">प्राचीनः</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">ऑनलाइन परिणाम अनुपलब्ध</string>
-    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">केवलं Wi-Fi इत्यत्र ।</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">केवलं Wi-Fi इत्यत्र</string>
     <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">केवलं रक्षितानि स्नैपशॉट् अपसारयति; भवतः वर्तमानपङ्क्तिः अपरिवर्तिता एव तिष्ठति।</string>
     <string name="brink_ui_only_while_charging_06587d" formatted="false">केवलं चार्जं कुर्वन्</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">अस्मिन् यन्त्रे रक्षिताः प्रकरणाः उद्घाटयन्तु</string>
     <string name="brink_ui_open_library_11e903" formatted="false">पुस्तकालयं उद्घाटयतु</string>
-    <string name="brink_ui_open_player" formatted="false">खुला खिलाडी</string>
+    <string name="brink_ui_open_player" formatted="false">प्लेयर उद्घाटयन्तु</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">यदा प्लेबैक् आरभ्यते तदा प्लेयरं उद्घाटयन्तु</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">मुक्तस्रोतस्य अनुज्ञापत्राणि</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Open Up Next इति</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">उद्घाटनप्रकरणम्...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">अस्मिन् क्षणे Brink मध्ये उद्घाट्यते ।</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">आगामिसूचीम् उद्घाटयन्तु</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">प्रकरणम् उद्घाट्यते…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">अस्मिन् क्षणे Brink मध्ये उद्घाट्यते</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">वैकल्पिक। Brink इत्यस्य सर्वरः नास्ति: भवतः खातं अस्मिन् दूरभाषे एव तिष्ठति, बैकअप च केवलं भवतः Drive इत्यस्मिन् निजपुटं प्रति गच्छति ।</string>
     <string name="brink_ui_order_6be090" formatted="false">आदेशः</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML सञ्चिकां सेवमानं जालसङ्केतं चिनोतु</string>
     <string name="brink_ui_pause_858e4b" formatted="false">विराम</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">पुनः व्यक्तिगतं कुरुत</string>
-    <string name="brink_ui_play_436e61" formatted="false">क्रीडतु</string>
+    <string name="brink_ui_play_436e61" formatted="false">वादयतु</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">यदा हेडफोन-बुकमार्कः रक्षितः भवति तदा लघुस्वरं वादयन्तु</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">प्रकरणं वादयन्तु</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">अन्तिमं क्रीडन्तु</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">नवीनतमं क्रीडन्तु</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">अग्रे क्रीडतु</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">सूचनानां उपरि प्ले कुर्वन्तु</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">ट्याप् इत्यत्र Up Next इति प्ले कुर्वन्तु</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">अन्ते वादयन्तु</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">नवीनतमं वादयन्तु</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">अनन्तरं वादयन्तु</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">सूचनाकाले अपि वादनम् अनुवर्तयन्तु</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">ट्याप्-करणे आगामिसूचीं वादयन्तु</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">श्रव्यरूपेण विडियो प्ले कुर्वन्तु</string>
     <string name="brink_ui_playback_2db1db" formatted="false">प्लेबैक</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">प्लेबैक् परिवर्तनं जातम्। एतानि क्रियाणि पुनः उद्घाटयितुं प्रयतस्व।</string>
@@ -905,7 +914,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">प्लेबैकवेगः</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">यदा एषः समयनिर्धारकः समाप्तः भवति तदा प्लेबैक् स्वयमेव स्थगयति ।</string>
     <string name="brink_ui_played_900b1e" formatted="false">क्रीडितः</string>
-    <string name="brink_ui_player_64aee8" formatted="false">खिलाडी</string>
+    <string name="brink_ui_player_64aee8" formatted="false">प्लेयर</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">खिलाडी शॉर्टकट</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">प्लेलिस्ट् नाम</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">प्लेलिस्ट्</string>
@@ -915,11 +924,11 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">हेडफोन्, कार तथा Bluetooth उपकरणेषु पूर्ववर्ती बटन् च</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">पूर्ववर्ती अग्रिमा च आदेशाः प्रत्येकं पोड्कास्ट् मध्ये प्रवर्तन्ते, Bluetooth उपकरणानि च ।</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">पूर्व बटन</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">प्राधान्यं ददातु सटीकताम् अन्वेष्टुम्</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">स्थान-कूर्दनस्य सटीकतायै प्राधान्यं ददातु</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">प्राथमिकता शो</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">निजता</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">गोपनीयता नीति</string>
-    <string name="brink_ui_profile_d696a3" formatted="false">रूपरेखा</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">प्रोफाइल</string>
     <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">प्रकाशकलिङ्कः तथा एकः Brink लिङ्कः</string>
     <string name="brink_ui_publisher_network_55541f" formatted="false">प्रकाशकजालम्</string>
     <string name="brink_ui_qr_code_2c24d3" formatted="false">QR कोड</string>
@@ -937,7 +946,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">सर्वाणि कलाकृतयः ताजगीं कुर्वन्तु</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">अधुना ताजगीं कुर्वन्तु</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">पृष्ठभूमितः पोड्कास्ट् ताजगीं कुर्वन्तु</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">ताजगी शो</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">शो नवीकुर्वन्तु</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">ताजगी दर्शयति</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">रक्षितानां Brink पुस्तकालयानाम् अस्य खातेः जाँचार्थं ताजगीं कुर्वन्तु ।</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">स्मरणसमयः</string>
@@ -948,12 +957,12 @@
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">आयातितं श्रव्यं एकवारं अन्त्यपर्यन्तं वाद्यमानं कृत्वा निष्कासयन्तु</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">चयनित-अवलोकनानि निष्कासयन्तु?</string>
     <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">प्लेबैक् विरामं कृत्वा मीडिया सूचनां निष्कासयन्तु</string>
-    <string name="brink_ui_rename_file_e3526a" formatted="false">सञ्चिकायाः ​​नाम परिवर्तनं कुर्वन्तु</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">सञ्चिकायाः नाम परिवर्तनं कुर्वन्तु</string>
     <string name="brink_ui_rename_playlist_b89f2c" formatted="false">प्लेलिस्ट् इत्यस्य नामकरणं कुर्वन्तु</string>
     <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">वर्तमानप्रकरणं प्लेबैकस्थितिं च रक्षन् प्रतीक्षमाणानां प्रकरणानाम् पुनः क्रमं करोति । समानानि अज्ञातानि वा मूल्यानि स्वस्य पङ्क्तिक्रमं रक्षन्ति ।</string>
     <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">स्वागतं विषयव्यवस्थापनं च पुनः कुर्वन्तु</string>
     <string name="brink_ui_replace_up_next_59007e" formatted="false">Replace Up अग्रिमम्?</string>
-    <string name="brink_ui_reset_daee76" formatted="false">पुनः सेट् करें</string>
+    <string name="brink_ui_reset_daee76" formatted="false">पुनः सेट् कुर्वन्तु</string>
     <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">श्रवणस्य आँकडा पुनः सेट् कुर्वन्तु?</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">पूर्वनिर्धारितरूपेण पुनः सेट् कुर्वन्तु</string>
     <string name="brink_ui_restart_options_b11f88" formatted="false">विकल्पाः पुनः आरभत</string>
@@ -966,8 +975,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">स्वस्य पुस्तकालयं पुनः स्थापयतु</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">भवतः पुस्तकालयस्य पुनर्स्थापनम्...</string>
     <string name="brink_ui_resume_listening" formatted="false">पुनः श्रवणं आरभत</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">श्रवणस्य शॉर्टकट् पुनः आरभत</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">पुनः रिवाइंड आरभत</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">श्रवण-अनुवर्तन-शॉर्टकट्</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">अनुवर्तनसमये पृष्ठगमनम्</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">धारण</string>
     <string name="brink_ui_retry_942087" formatted="false">पुनः प्रयासं कुर्वन्तु</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">प्रकरणविवरणं पुनः प्रयतस्व</string>
@@ -977,7 +986,7 @@
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">५ निमेषविरामस्य अनन्तरं १० सेकेण्ड्, एकघण्टायाः अनन्तरं १५ सेकेण्ड्, दिवसस्य अनन्तरं ३० सेकेण्ड् च पश्चात्तापं कुर्वन्तु</string>
     <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">३० सेकेण्ड् इत्यस्मात् अधिकं विरामं कृत्वा ५ सेकेण्ड् यावत् पुनः व्यावर्तयन्तु</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS आहारः</string>
-    <string name="brink_ui_save_1509f5" formatted="false">रक्ष्</string>
+    <string name="brink_ui_save_1509f5" formatted="false">रक्षन्तु</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">एकं प्रतिलिपिं रक्षन्तु</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">प्लेलिस्ट् इति रूपेण रक्षन्तु</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">नूतनानि डाउनलोड्स् इत्यत्र रक्षन्तु</string>
@@ -1025,19 +1034,19 @@
     <string name="brink_ui_show_settings_1be61d" formatted="false">सेटिंग्स् दर्शयतु</string>
     <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">अग्रे अग्रे च skip इति दर्शयतु। तस्य स्थाने पूर्ववर्ती अग्रिमप्रकरणं च दर्शयितुं निष्क्रियं कुर्वन्तु।</string>
     <string name="brink_ui_sign_out_48f0d3" formatted="false">साइन आउट् कुर्वन्तु</string>
-    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">गूगलतः बहिः प्रवेशं कुर्वन्तु?</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Google-तः साइन आउट् कुर्वन्तु?</string>
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">गूगलेन सह प्रवेशं कृतवान्</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">पुनः त्यजतु</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">बटनं त्यजन्तु</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">नियन्त्रणानि त्यजन्तु</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">लङ्घन-नियन्त्रणानि</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">आँकडानां बैटरी च रक्षितुं विडियो पोड्कास्ट् मध्ये विडियो डिकोडिंग् त्यजन्तु</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">अग्रे त्यजन्तु</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">परिचयं त्यजन्तु</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">outro त्यजतु</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">समापनं लङ्घयन्तु</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">मौनं त्यजतु</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">केषुचित् MP3 सञ्चिकासु मन्दतरं किन्तु सटीकं अन्वेषणम् । अग्रिमप्रकरणं लोड् कृते प्रवर्तते।</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">केषुचित् MP3 सञ्चिकासु मन्दतरं किन्तु सटीकं स्थान-कूर्दनम्। अग्रिमे लोड्-कृते प्रकरणे प्रवर्तते।</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">स्मार्ट प्लेलिस्ट्</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">कतारपरिवर्तनात् पूर्वं रक्षिताः स्नैपशॉट्। पुनर्स्थापनं वर्तमानप्रकरणं तस्य प्लेबैकस्थितिं च रक्षन् Up Next इत्यस्य स्थाने भवति ।</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">कतारपरिवर्तनात् पूर्वं रक्षिताः स्नैपशॉट्स्। पुनर्स्थापनं वर्तमानप्रकरणं तस्य वादनस्थितिं च रक्षन् आगामिसूचीं प्रतिस्थापयति।</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">केचन सञ्चिकाः पूर्णाः इति सत्यापितुं न शक्तवन्तः । ते अपरिवर्तिताः एव स्थापिताः आसन्।</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">प्रकरणानाम् क्रमणं कुर्वन्तु</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">शब्दः स्पन्दनं च</string>
@@ -1048,7 +1057,7 @@
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">वर्तमानस्थाने आरभत</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">श्रोतुं आरभत</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts इत्यादीनां कृते पदानि</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">एतत् प्रकरणं स्थगयन्तु, पिधाय च। Up अग्रिमः तिष्ठति।</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">एतत् प्रकरणं स्थगयित्वा पिदधतु। आगामिसूची तिष्ठति।</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">निर्धारितसमयस्य स्थाने स्वाभाविकविरामसमये स्थगयन्तु।</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">संग्रहण</string>
     <string name="brink_ui_stream_1eec30" formatted="false">धारा</string>
@@ -1058,7 +1067,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">इदानीं कृते तदेव</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">प्रकरणं लोड् कर्तुं न शक्तवान् । भवतः पुस्तकालयः अपरिवर्तितः अस्ति।</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">प्रथमौ क्रियाद्वयं सूचना-लॉक्-पर्दे दृश्यते । Android Auto अधिकं दर्शयितुं शक्नोति ।</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">वादनप्रकरणं Up Next च सर्वदा स्थापितं भवति।</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">वाद्यमानं प्रकरणम् आगामिसूची च सर्वदा रक्ष्येते।</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">प्रकाशकेन प्रकरणस्य टिप्पणीः न समाविष्टाः।</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">प्रकाशकस्य प्रतिलेखे पठनीयः पाठः नास्ति । अद्यापि प्रकरणस्य टिप्पणीः उपलभ्यन्ते ।</string>
     <string name="brink_ui_theme_efb52e" formatted="false">विषयवस्तु</string>
@@ -1081,17 +1090,17 @@
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">प्रकरणविवरणं उद्घाटयितुं निष्क्रियं कुर्वन्तु। द्वयोः अपि मोडयोः पुनः क्रमणं कर्तुं पङ्क्तिं धारयन्तु ।</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">तस्य स्थाने podcast इत्यस्य कलाकृतिं दर्शयितुं निष्क्रियं कुर्वन्तु</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">सर्वान् प्रकरणान् अनआर्काइव कुर्वन्तु</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">असंग्रहीत</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">अदाखिलम्</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">चयनितस्य विपरीतम्</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">अभिलेखागारात् निष्कासयन्तु</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">पुटरहितम्</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">चयनितानां पसन्दं निष्कासयन्तु</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">अक्रीडितम्</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">अप अग्रिमम्</string>
-    <string name="brink_ui_up_next_f9730e" formatted="false">Up अग्रिमम्</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up अग्रिमः क्रमः</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up अग्रिमः स्वाइप्</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">आगामिसूची</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">आगामिसूच्याः क्रमः</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">आगामिसूची-स्वाइप्</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">पञ्चनिमेषपर्यन्तं श्रव्यरूपेण, भिडियो, कार्डरूपेण वा लिङ्करूपेण वा</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">एकं लिङ्कं उपयुज्यताम्</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">अधिकतमं न्यूनातिन्यूनं न्यूनतमं यावत्कालं यावत् उपयुज्यताम्।</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">न्यूनातिन्यूनं न्यूनतमस्य समं दीर्घम् अधिकतमम् उपयुज्यताम्।</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">एप् पूर्वनिर्धारितस्य उपयोगं कुर्वन्तु</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">एप् पूर्वनिर्धारितस्य उपयोगं कुर्वन्तु अथवा अस्य शो कृते नियमाः चिनोतु।</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">अस्य पोड्कास्ट् कृते भिन्नवेगस्य प्रभावस्य च उपयोगं कुर्वन्तु</string>
@@ -1105,7 +1114,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">किं त्रायते</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">किं विशिष्टम् आसीत् ?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">यदा सीमा प्राप्ता भवति</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">यदा Up Next समाप्तं भवति तदा भवन्तः अन्तिमे समये यस्मात् शो, प्लेलिस्ट्, Downloads अथवा Liked सूचीतः अग्रिमम् अप्रचलितं प्रकरणं वादयन्ति स्म</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">यदा आगामिसूची समाप्यते, तदा भवन्तः अन्तिमवारं यस्मात् शो, प्लेलिस्ट्, \'डाउनलोड्स्\' अथवा \'पसन्दं कृतवान्\' सूचीतः वादितवन्तः, तस्मात् अग्रिमम् अवादितं प्रकरणं वादयन्तः भवन्तु</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">यदा श्रव्यं वाद्यते तथा च Brink उद्घाटितम् अस्ति</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi एव</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">विस्तृत खिलाड़ी विजेट</string>
@@ -1115,7 +1124,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">टिप्पणीभिः सह</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Google Drive इत्यनेन सह कार्यं कुर्वन्...</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">चेकः निरन्तरं भवति तावत् भवन्तः एतत् पत्रं पिधातुं शक्नुवन्ति ।</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">भवतः वर्तमानप्लेबैक्, Up Next, डाउनलोड्, श्रवण-इतिहासः च अपरिवर्तितः तिष्ठति ।</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">भवतः वर्तमानवादनम्, आगामिसूची, डाउनलोड्स्, श्रवण-इतिहासः च अपरिवर्तिताः तिष्ठन्ति।</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">भवतः प्रकरणाः, डाउनलोड्, बुकमार्कः, श्रवण-इतिहासः च पुस्तकालये एव तिष्ठन्ति ।</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">भवतः अनुसृताः शो, एपिसोड्, डाउनलोड् च भवतः पुस्तकालये एव तिष्ठन्ति। एतत् फोल्डर् उपयुज्यमानाः स्मार्ट् प्लेलिस्ट् प्रथमं सम्पादिताः भवेयुः ।</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">भवतः Inbox</string>
@@ -1125,17 +1134,17 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">तव नाम</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">भवतः अग्रिमः उत्तमः श्रवणम् अत्र आरभ्यते</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">भवतः पूर्वपङ्क्तिः प्रकरणानाम् अपसारणं, स्वच्छीकरणं, क्रमणं वा प्रतिस्थापनं वा कृत्वा अत्र दृश्यते ।</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">भवतः पङ्क्तिः स्पष्टा अस्ति</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">भवतः कतारः रिक्तः अस्ति</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">भवतः रक्षिताः प्रकरणाः अत्र दृश्यन्ते।</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">अस्मिन् दूरभाषे भवतः अन्वेषण-इतिहासः निष्कासितः भविष्यति।</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">भवतः शीर्षं दर्शयति</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">भवतः विषयाः</string>
     <string name="brink_youtube_empty">अस्य स्रोतस्य कृते कोऽपि सत्यापितः विडियो उपलब्धः नास्ति ।</string>
     <string name="brink_youtube_link_label">YouTube चैनल्, प्लेलिस्ट्, अथवा विडियो लिङ्क्</string>
-    <string name="brink_youtube_lookup">उपरि पश्यन्तु</string>
-    <string name="brink_youtube_open">YouTube तमे वर्षे उद्घाटितम् ।</string>
+    <string name="brink_youtube_lookup">अन्वेषणं कुर्वन्तु</string>
+    <string name="brink_youtube_open">YouTube तमे वर्षे उद्घाटितम्</string>
     <string name="brink_youtube_open_link">एकं YouTube लिङ्कं उद्घाटयन्तु</string>
-    <string name="brink_youtube_podcasts">YouTube इत्यत्र पोड्कास्ट् ।</string>
+    <string name="brink_youtube_podcasts">YouTube इत्यत्र पोड्कास्ट्</string>
     <string name="brink_youtube_see_all">सर्वाणि पश्यन्तु</string>
     <string name="brink_youtube_show_less">न्यूनं दर्शयतु</string>
     <string name="brink_youtube_unavailable">अधुना विडियो-सूची अनुपलब्धा अस्ति।</string>

@@ -156,7 +156,7 @@
     <string name="brink_empty_inbox_yesterday">ꯉꯔꯥꯡ ꯔꯤꯂꯤꯖ ꯑꯃꯠꯇꯥ ꯂꯩꯈꯤꯗꯦ꯫</string>
     <string name="brink_empty_internet_settings">ꯏꯟꯇꯔꯅꯦꯠ ꯁꯦꯇꯤꯡꯁꯤꯡ꯫</string>
     <string name="brink_empty_liked">ꯂꯥꯏꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫</string>
-    <string name="brink_empty_liked_support">ꯃꯐꯝ ꯑꯁꯤꯗꯥ ꯐꯪꯅꯕꯒꯤꯗꯃꯛ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯒꯨꯝ꯫</string>
+    <string name="brink_empty_liked_support">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯥ ꯂꯥꯏꯛ ꯇꯧꯔꯒꯥ ꯃꯐꯝ ꯑꯁꯤꯗꯥ ꯐꯪꯒꯅꯤ꯫</string>
     <string name="brink_empty_offline">ꯏꯟꯇꯔꯅꯦꯠ ꯀꯅꯦꯛꯁꯟ ꯂꯩꯇꯦ꯫</string>
     <string name="brink_empty_offline_chapters">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤꯒꯤꯗꯃꯛꯇꯥ ꯆꯦꯞꯇꯔ ꯃꯥꯔꯀꯔꯁꯤꯡ ꯂꯣꯗ ꯇꯧꯅꯕꯥ ꯏꯟꯇꯔꯅꯦꯇꯇꯥ ꯀꯅꯦꯛꯇ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_empty_offline_inbox">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡꯒꯤꯗꯃꯛꯇꯥ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯂꯣ-ꯑꯞ ꯇꯧꯔꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯆꯦꯛ ꯇꯧꯅꯕꯥ ꯀꯅꯦꯛꯇ ꯇꯧꯕꯤꯌꯨ꯫</string>
@@ -172,7 +172,7 @@
     <string name="brink_empty_playlist">ꯃꯁꯤꯒꯤ ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯏꯝꯄꯣꯔꯠ ꯇꯧꯏ꯫</string>
     <string name="brink_empty_playlist_support">ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯠ ꯑꯁꯤꯗꯥ ꯍꯥꯄꯆꯤꯟꯅꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯒꯤ ꯃꯦꯅꯨ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
     <string name="brink_empty_playlists">ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕꯥ ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯠ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫</string>
-    <string name="brink_empty_queue">Up Next ꯑꯁꯤ ꯏꯪꯅꯥ ꯂꯩ꯫</string>
+    <string name="brink_empty_queue">Up Next ꯇꯥ ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ</string>
     <string name="brink_empty_queue_search">ꯑꯞ ꯅꯦꯛꯁꯇꯇꯥ ꯃꯦꯆꯤꯡ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫</string>
     <string name="brink_empty_recent_listening">ꯍꯟꯗꯛꯇꯥ ꯇꯥꯕꯥ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫</string>
     <string name="brink_empty_recent_listening_support">ꯍꯧꯈꯤꯕꯥ ꯅꯨꯃꯤꯠ ꯳꯰ꯅꯤꯒꯤ ꯑꯦꯛꯇꯤꯕꯤꯇꯤꯁꯤꯡ ꯌꯦꯡꯅꯕꯒꯤꯗꯃꯛ ꯃꯐꯝ ꯑꯁꯤꯗꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯥ ꯇꯥꯕꯤꯌꯨ꯫</string>
@@ -196,7 +196,7 @@
     <string name="brink_history_undated">ꯇꯥꯕꯒꯤ ꯇꯥꯡ ꯈꯉꯗꯕꯥ꯫</string>
     <string name="brink_history_yesterday">ꯉꯔꯥꯡ</string>
     <string name="brink_home_filter_priority">ꯑꯍꯥꯟꯕ ꯃꯤꯠꯌꯦꯡ ꯊꯝꯕ</string>
-    <string name="brink_home_filter_releases">ꯐꯤꯜꯇꯔ ꯔꯤꯂꯤꯖ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_home_filter_releases">ꯔꯤꯂꯤꯖꯁꯤꯡ ꯐꯤꯜꯇꯔ ꯇꯧꯕꯥ</string>
     <string name="brink_home_filter_this_week">ꯍꯞꯇꯥ ꯑꯁꯤꯒꯤ ꯃꯅꯨꯡꯗꯥ ꯑꯦꯟ.ꯗꯤ.ꯑꯦ</string>
     <string name="brink_home_filter_yesterday">ꯉꯔꯥꯡ</string>
     <string name="brink_inbox_expected_empty">ꯉꯁꯤ ꯅꯠꯔꯒꯥ ꯍꯌꯦꯡ ꯔꯤꯂꯤꯖ ꯑꯃꯠꯇꯥ ꯂꯥꯛꯀꯅꯤ ꯍꯥꯌꯕꯒꯤ ꯊꯥꯖꯕꯥ ꯂꯩꯇꯦ꯫</string>
@@ -221,16 +221,17 @@
     <string name="brink_label_archive_these_and_older">ꯍꯥꯌꯔꯤꯕꯁꯤꯡ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯑꯔꯤꯕꯥ (%1$s) ꯑꯥꯔꯀꯤꯑꯣꯂꯣꯖꯤ</string>
     <string name="brink_label_available_episodes">%1$d ꯐꯪꯂꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ꯫</string>
     <string name="brink_label_brink_action">Brink ꯑꯦꯛꯁꯟ ꯂꯧꯈꯠꯄꯥ ꯌꯥꯏ꯫</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">ꯃꯄꯨꯡ ꯐꯥꯔꯕꯥ ꯁꯕꯁ꯭ꯛꯔꯤꯄꯁꯅꯁꯤꯡ ꯊꯝꯃꯤ꯫ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯅꯕꯥ ꯐꯥꯏꯜ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯏꯝꯄꯣꯔꯠ ꯇꯧ; ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯐꯣꯂꯣꯋꯔꯁꯤꯡ ꯑꯁꯤ ꯊꯥꯗꯣꯀꯏ꯫</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">ꯃꯄꯨꯡ ꯐꯥꯔꯕꯥ ꯁꯕꯁ꯭ꯛꯔꯤꯄꯁꯅꯁꯤꯡ ꯊꯝꯃꯤ꯫ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯅꯕꯥ ꯐꯥꯏꯜ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯏꯝꯄꯣꯔꯠ ꯇꯧ; ꯍꯥꯟꯅꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯔꯕꯥ ꯁꯣꯁꯤꯡ ꯊꯥꯗꯣꯀꯏ꯫</string>
     <string name="brink_label_customize_inbox">ꯏꯅꯕꯛꯁ ꯀꯁ꯭ꯇꯃꯁ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_label_delete">%1$s ꯃꯨꯠꯊꯠꯄꯥ?</string>
+    <string name="brink_bookmark_delete_title">ꯕꯨꯀꯃꯥꯔꯛ ꯑꯁꯤ ꯃꯨꯊꯠꯀꯗ꯭ꯔꯥ?</string>
     <string name="brink_label_downloaded">%1$d ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯈ꯭ꯔꯦ꯫</string>
     <string name="brink_label_episode_artwork">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯥꯔꯇꯋꯥꯔꯛ: %1$s꯫</string>
     <string name="brink_label_episodes">%1$d ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯌꯥꯑꯣꯔꯤ꯫</string>
     <string name="brink_label_episodes_2">%1$s ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯌꯥꯑꯣꯔꯤ꯫</string>
     <string name="brink_label_filters">ꯐꯤꯜꯇꯔꯁꯤꯡ꯫</string>
     <string name="brink_label_group">ꯀꯥꯡꯂꯨꯞ</string>
-    <string name="brink_label_hide_played">ꯍꯥꯏꯗ ꯄ꯭ꯂꯦ ꯇꯧꯈꯤ꯫</string>
+    <string name="brink_label_hide_played">ꯄ꯭ꯂꯦ ꯇꯧꯔꯕꯥ ꯑꯗꯨ ꯂꯣꯠꯁꯤꯜꯂꯨ</string>
     <string name="brink_label_hide_show_from_inbox">ꯏꯅꯕꯛꯁꯇꯒꯤ ꯁꯣ ꯂꯣꯠꯁꯤꯜꯂꯨ꯫</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ꯑꯁꯤ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ ꯌꯥꯗꯦ꯫ ꯁ꯭ꯠꯔꯤꯃꯤꯡꯗꯥ ꯃꯣꯕꯥꯏꯜ ꯗꯦꯇꯥ ꯁꯤꯖꯤꯟꯅꯩ꯫</string>
     <string name="brink_label_length_genre_filters">ꯂꯦꯡꯗꯕꯥ &amp; ꯖꯦꯅꯔꯦꯜ ꯐꯤꯜꯇꯔꯁꯤꯡ꯫</string>
@@ -247,13 +248,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ꯋꯥꯉꯥꯡꯂꯣꯏ ꯑꯃꯠꯇꯥ Sonos ꯐꯪꯈꯤꯗꯦ꯫ ꯐꯣꯟ ꯑꯁꯤ ꯆꯞ ꯃꯥꯟꯅꯕꯥ Wi-Fiꯗꯥ ꯂꯩꯕ꯭ꯔꯥ ꯍꯥꯌꯕꯗꯨ ꯌꯦꯡꯎ꯫</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d ꯒꯤ %1$d ꯆꯦꯛ ꯇꯧꯈꯤ · %3$d ꯇꯨꯡꯗꯥ · %4$d ꯐꯪꯈꯤꯗꯦ꯫</string>
     <string name="brink_label_page">ꯄ꯭ꯔ꯭ꯏꯁ꯭ꯊꯥ %1$d꯫</string>
-    <string name="brink_label_played_inactive">ꯁꯥꯟꯅꯈꯤꯕꯥ: %1$s · ꯏꯅꯑꯦꯛꯇꯤꯕ ꯑꯣꯏꯕꯥ: %2$s</string>
+    <string name="brink_label_played_inactive">ꯄ꯭ꯂꯦ ꯇꯧꯈꯤꯕꯥ: %1$s · ꯏꯅꯑꯦꯛꯇꯤꯕ ꯑꯣꯏꯕꯥ: %2$s</string>
     <string name="brink_label_podcast_import">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯏꯝꯄꯣꯔꯠ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_label_preview_of_the_first_episodes">ꯑꯍꯥꯅꯕꯥ %1$d ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡꯒꯤ ꯄ꯭ꯔꯤꯚꯤꯎ꯫</string>
     <string name="brink_label_releases_from">ꯗꯒꯤ ꯔꯤꯂꯤꯖ ꯇꯧꯈꯤ꯫</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">%1$s ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯑꯣꯗꯤꯑꯣ ꯑꯁꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯂꯧꯊꯣꯀꯎ꯫ ꯃꯁꯤ ꯑꯟꯗꯣꯟ ꯇꯧꯕꯥ ꯌꯥꯔꯣꯏ꯫</string>
     <string name="brink_label_remove_from">%1$s ꯗꯒꯤ ꯂꯧꯊꯣꯀꯄꯥ꯫</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">ꯈꯅꯒꯠꯂꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ %1$d ꯐꯥꯎꯕꯒꯤ ꯑꯣꯐꯂꯥꯏꯟ ꯀꯣꯄꯤꯁꯤꯡ ꯂꯧꯊꯣꯀꯎ꯫ ꯍꯧꯖꯤꯛ ꯁꯥꯟꯅꯔꯤꯕꯥ ꯅꯠꯠꯔꯒꯥ ꯑꯞ ꯅꯦꯛꯁꯇꯥ ꯂꯩꯔꯤꯕꯥ ꯀꯣꯄꯤꯁꯤꯡ ꯊꯝꯃꯤ꯫ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯃꯣꯃꯦꯟꯇꯁꯤꯡ ꯑꯗꯨ ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤꯗꯥ ꯂꯩ꯫</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">ꯈꯅꯒꯠꯂꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ %1$d ꯐꯥꯎꯕꯒꯤ ꯑꯣꯐꯂꯥꯏꯟ ꯀꯣꯄꯤꯁꯤꯡ ꯂꯧꯊꯣꯀꯎ꯫ ꯍꯧꯖꯤꯛ ꯄ꯭ꯂꯦ ꯇꯧꯔꯤꯕꯥ ꯅꯠꯠꯔꯒꯥ ꯑꯞ ꯅꯦꯛꯁꯇꯥ ꯂꯩꯔꯤꯕꯥ ꯀꯣꯄꯤꯁꯤꯡ ꯊꯝꯃꯤ꯫ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯃꯣꯃꯦꯟꯇꯁꯤꯡ ꯑꯗꯨ ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤꯗꯥ ꯂꯩ꯫</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d ꯉꯥꯏꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯂꯧꯊꯣꯀꯎ꯫ ꯄ꯭ꯂꯦꯌꯤꯡ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯗꯨ ꯄ꯭ꯂꯦ ꯇꯧꯗꯨꯅꯥ ꯂꯩꯔꯤ, ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯅꯥ ꯂꯤꯁ꯭ꯠ ꯑꯗꯨ ꯀ꯭ꯌꯨ ꯍꯤꯁ꯭ꯇꯔꯤꯗꯒꯤ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯕꯥ ꯌꯥꯏ꯫</string>
     <string name="brink_label_rows">ꯔꯣꯁꯤꯡ꯫</string>
     <string name="brink_label_saved_at">%1$s ꯗꯥ ꯁꯦꯚ ꯇꯧꯈꯤ꯫</string>
@@ -264,12 +265,12 @@
     <string name="brink_label_selected">%1$d ꯈꯅꯒꯠꯈꯤ꯫</string>
     <string name="brink_label_share_podcasts">%1$d ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯁꯦꯌꯔ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_label_show">ꯎꯠꯄ</string>
-    <string name="brink_label_shuffle_up_next">ꯁꯐꯐꯜ ꯑꯥꯞ ꯅꯦꯛꯁꯇꯥ꯫</string>
+    <string name="brink_label_shuffle_up_next">Up Next ꯁꯥꯐꯜ ꯇꯧ</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ꯅꯥ ꯄꯕ꯭ꯂꯤꯁꯔꯒꯤ ꯑꯣꯗꯤꯑꯣ ꯍꯀꯊꯦꯡꯅꯅꯥ ꯁ꯭ꯠꯔꯤꯝ ꯇꯧꯏ꯫ ꯁꯥꯏꯂꯦꯟꯁ ꯇ꯭ꯔꯤꯃꯤꯡ ꯑꯃꯁꯨꯡ ꯚꯣꯜꯌꯨꯝ ꯕꯨꯁ꯭ꯠ ꯑꯁꯤ ꯐꯣꯟ ꯑꯁꯤ ꯈꯛꯇꯗꯥ ꯆꯠꯅꯩ꯫</string>
     <string name="brink_label_sort">ꯈꯟꯗꯣꯛꯄ</string>
     <string name="brink_label_speaker_controls">ꯁ꯭ꯄꯤꯀꯥꯔ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯏ꯫</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ꯃꯁꯤꯒꯤ ꯃꯇꯥꯡꯗꯥ ꯋꯥ ꯉꯥꯡꯕꯥ Wi-Fi꯫</string>
-    <string name="brink_label_stop_and_continue_on_phone">ꯐꯣꯅꯗꯥ ꯊꯃꯖꯤꯜꯂꯨ ꯑꯃꯁꯨꯡ ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ꯫</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Wi-Fi ꯑꯁꯤꯗꯥ ꯂꯩꯕꯥ ꯁ꯭ꯄꯤꯀꯔꯁꯤꯡ</string>
+    <string name="brink_label_stop_and_continue_on_phone">ꯂꯦꯞꯄꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯐꯣꯅꯗꯥ ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ</string>
     <string name="brink_label_stop_import">ꯏꯝꯄꯣꯔꯠ ꯇꯧꯕꯥ ꯊꯤꯡꯖꯤꯜꯂꯨ꯫</string>
     <string name="brink_label_unhide">ꯑꯅꯍꯥꯏꯗ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_label_use_mobile_data">ꯃꯣꯕꯥꯏꯜ ꯗꯦꯇꯥ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
@@ -291,7 +292,7 @@
     <string name="brink_library_empty_folder">ꯐꯣꯜꯗꯔ ꯑꯁꯤꯗꯥ ꯁꯣ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫</string>
     <string name="brink_library_find_follows">ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯁꯦꯝꯕꯥ ꯍꯧꯅꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯊꯤꯕꯤꯌꯨ꯫</string>
     <string name="brink_library_folder_actions">ꯐꯣꯜꯗꯔ ꯑꯦꯛꯁꯅꯁꯤꯡ꯫</string>
-    <string name="brink_library_folder_selected_count">· %1$d ꯈꯅꯒꯠꯂꯕꯥ ꯎꯠꯂꯤ꯫</string>
+    <string name="brink_library_folder_selected_count">ꯁꯣꯁꯤꯡ · %1$d ꯈꯅꯒꯠꯂꯦ</string>
     <string name="brink_library_hide_played">ꯄ꯭ꯂꯦ ꯇꯧꯔꯕꯥ ꯁꯣꯁꯤꯡ ꯂꯣꯠꯁꯤꯜꯂꯨ꯫</string>
     <string name="brink_library_large_grid">ꯑꯆꯧꯕ ꯒ꯭ꯔꯤꯗ</string>
     <string name="brink_library_liked">ꯂꯥꯏꯛ ꯇꯧꯈꯤ꯫</string>
@@ -325,7 +326,7 @@
     <string name="brink_link_verify_apple">ꯑꯦꯄꯜ ꯁꯥꯏꯟ-ꯏꯟ ꯇꯧꯕꯥ ꯆꯦꯛ ꯇꯧ꯫</string>
     <string name="brink_local_network_allow">ꯂꯣꯀꯦꯜ ꯅꯦꯇꯋꯥꯔꯛ ꯑꯦꯛꯁꯦꯁ ꯇꯧꯕꯥ ꯌꯥꯍꯅꯕꯥ꯫</string>
     <string name="brink_local_network_description">ꯅꯍꯥꯛꯀꯤ Wi-Fiꯗꯥ ꯍꯣꯁ꯭ꯠ ꯇꯧꯕꯥ Sonos ꯁ꯭ꯄꯤꯀꯥꯔ ꯑꯃꯁꯨꯡ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡꯒꯥ ꯁꯝꯅꯕꯤꯌꯨ꯫</string>
-    <string name="brink_nav_inbox">ꯏꯅꯕꯛꯁꯇꯥ ꯌꯥꯑꯣꯔꯤ꯫</string>
+    <string name="brink_nav_inbox">ꯏꯅꯕꯣꯛꯁ</string>
     <string name="brink_notification_refresh_channel">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_notification_refresh_progress">%1$d ꯒꯤ %2$d ꯒꯤ ꯃꯅꯨꯡꯗꯥ ꯎꯠꯂꯤ꯫</string>
     <string name="brink_notification_refreshing">ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ꯫</string>
@@ -347,7 +348,7 @@
     <string name="brink_onboarding_google">ꯒꯨꯒꯂꯒꯥ ꯂꯣꯌꯅꯅꯥ ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ꯫</string>
     <string name="brink_onboarding_guest">ꯒꯦꯁ꯭ꯠ ꯑꯣꯏꯅꯥ ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ꯫</string>
     <string name="brink_onboarding_import_action">ꯃꯤꯔꯝꯗꯒꯤ ꯄꯨꯁꯤꯜꯂꯛꯄ</string>
-    <string name="brink_onboarding_import_detail">Pocket Castsꯗꯒꯤ ꯍꯥꯟꯅꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯔꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯑꯗꯨ ꯄꯨꯔꯀꯎ꯫</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇ ꯑꯦꯄꯁꯤꯡꯗꯒꯤ ꯍꯥꯟꯅꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯔꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯑꯗꯨ ꯄꯨꯔꯀꯎ꯫</string>
     <string name="brink_onboarding_import_progress">%1$dꯒꯤ %2$d ꯆꯦꯛ ꯇꯧꯈꯤ꯫</string>
     <string name="brink_onboarding_import_skip">ꯍꯧꯖꯤꯛꯀꯤ ꯑꯣꯏꯅꯥ ꯆꯠꯂꯨ꯫</string>
     <string name="brink_onboarding_import_summary">%1$d ꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅꯥ · %2$d ꯍꯥꯟꯅꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯈ꯭ꯔꯦ · %3$d ꯐꯪꯗ꯭ꯔꯤ꯫</string>
@@ -358,7 +359,7 @@
     <string name="brink_onboarding_no_feeds_saved">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯈꯔꯗꯤ ꯐꯣꯂꯣ ꯇꯧꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄꯥ ꯁꯣꯁꯤꯡ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_onboarding_opml_card_detail">Pocket Casts ꯗꯒꯤ ꯑꯦꯛꯁꯄꯣꯔꯠ ꯇꯧꯕꯥ ꯁꯕꯁ꯭ꯛꯔꯤꯄꯁꯟ ꯐꯥꯏꯜ ꯑꯃꯥ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_onboarding_opml_help">ꯑꯩꯅꯥ OPML ꯐꯥꯏꯜ ꯑꯃꯥ ꯀꯔꯝꯅꯥ ꯐꯪꯒꯅꯤ?</string>
-    <string name="brink_onboarding_opml_help_footnote">OPML ꯐꯥꯏꯜ ꯑꯃꯅꯥ ꯅꯍꯥꯛꯀꯤ ꯃꯈꯥꯗꯥ ꯄꯤꯔꯤꯕꯥ ꯁꯣꯁꯤꯡ ꯑꯁꯤꯒꯤ ꯃꯊꯛꯇꯥ ꯄꯨꯔꯀꯏ꯫ ꯄ꯭ꯂꯦ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯥꯕꯥ ꯄꯣꯖꯤꯁꯅꯁꯤꯡ ꯑꯁꯤ ꯀꯦꯔꯤꯌꯔ ꯑꯣꯚꯔ ꯇꯧꯗꯦ꯫</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML ꯐꯥꯏꯜ ꯑꯃꯅꯥ ꯅꯍꯥꯛꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯔꯤꯕꯥ ꯁꯣꯁꯤꯡ ꯄꯨꯔꯀꯏ꯫ ꯄ꯭ꯂꯦ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯥꯕꯥ ꯄꯣꯖꯤꯁꯅꯁꯤꯡ ꯄꯨꯔꯛꯇꯦ꯫</string>
     <string name="brink_onboarding_opml_help_title">OPML ꯐꯥꯏꯜ ꯑꯃꯥ ꯑꯦꯛꯁꯄꯣꯔꯠ ꯇꯧꯔꯣ</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts ꯑꯃꯁꯨꯡ ꯑꯦꯟ.</string>
     <string name="brink_onboarding_pocket_opml">ꯏꯝꯄꯣꯔꯠ &amp; ꯑꯦꯛꯁꯄꯣꯔꯠ OPML ꯇꯦꯞ ꯇꯧ꯫</string>
@@ -381,13 +382,13 @@
     <string name="brink_onboarding_screenshot_no_matches">ꯁꯣ ꯑꯃꯠꯇꯥ ꯃꯦꯆ ꯇꯧꯈꯤꯗꯦ꯫ ꯃꯄꯨꯡ ꯐꯥꯕꯥ ꯁꯣꯒꯤ ꯃꯃꯤꯡꯁꯤꯡ ꯎꯕꯥ ꯐꯪꯗꯨꯅꯥ ꯁ꯭ꯛꯔꯤꯅꯁꯠꯁꯤꯡ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫</string>
     <string name="brink_onboarding_screenshot_read_as">%1$s ꯍꯥꯌꯅꯥ ꯄꯥꯕꯤꯌꯨ꯫</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink ꯒꯤ ꯁ꯭ꯛꯔꯤꯅꯁꯇꯁꯤꯡ ꯑꯗꯨ ꯄꯥꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫ ꯇꯣꯉꯥꯟ-ꯇꯣꯉꯥꯅꯕꯥ ꯏꯃꯦꯖꯁꯤꯡ ꯈꯜꯂꯨ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫</string>
-    <string name="brink_onboarding_screenshot_review">ꯃꯦꯆꯁꯤꯡ ꯔꯤꯚꯤꯌꯨ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_onboarding_screenshot_review">ꯃꯥꯟꯅꯕꯁꯤꯡ ꯌꯦꯡꯁꯤꯟꯕꯥ</string>
     <string name="brink_onboarding_screenshot_review_detail">ꯅꯍꯥꯛꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯕꯥ ꯄꯥꯝꯂꯤꯕꯥ ꯁꯣꯁꯤꯡ ꯑꯗꯨ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_onboarding_screenshot_scanning">ꯄꯣꯗꯀꯥꯁ꯭ꯇꯀꯤ ꯃꯃꯤꯡ ꯊꯤꯔꯤ...</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts ꯗꯥ, ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯍꯥꯡꯗꯣꯀꯎ, ꯗꯣꯠ ꯑꯍꯨꯃꯒꯤ ꯃꯦꯅꯨꯗꯥ ꯇꯦꯞ ꯇꯧ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯂꯦꯑꯥꯎꯇꯀꯤ ꯃꯈꯥꯗꯥ ꯂꯤꯁ꯭ꯠ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_onboarding_screenshot_tip_names">ꯁꯣꯒꯤ ꯃꯃꯤꯡꯁꯤꯡ ꯃꯄꯨꯡ ꯐꯥꯅꯥ ꯎꯕꯥ ꯐꯪꯅꯥ ꯊꯝꯃꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯁ꯭ꯛꯔꯤꯅꯁꯠ 10 ꯐꯥꯎꯕꯥ ꯈꯅꯒꯠꯄꯥ ꯌꯥꯏ꯫</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ ꯂꯩꯔꯤꯕꯥ ꯏꯃꯦꯖꯁꯤꯡ ꯑꯁꯤ ꯄꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯗꯥꯏꯔꯦꯛꯇꯣꯔꯤ ꯁꯥꯔꯆꯀꯤꯗꯃꯛꯇꯥ ꯌꯥꯝꯅꯥ ꯊꯨꯅꯥ ꯁꯣ ꯅꯦꯃꯁꯤꯡ ꯁꯤꯖꯤꯟꯅꯩ꯫</string>
-    <string name="brink_onboarding_screenshot_tip_review">ꯃꯦꯆꯁꯤꯡ ꯑꯗꯨ ꯔꯤꯚꯤꯌꯨ ꯇꯧ ꯑꯃꯁꯨꯡ ꯇꯨꯡꯗꯥ ꯂꯥꯛꯀꯗꯕꯥ ꯁꯣꯁꯤꯡ ꯑꯗꯨ ꯈꯜꯂꯨ꯫</string>
+    <string name="brink_onboarding_screenshot_tip_review">ꯃꯥꯟꯅꯕꯁꯤꯡ ꯑꯗꯨ ꯌꯦꯡꯁꯤꯟꯗꯨꯅꯥ ꯇꯨꯡ ꯏꯟꯒꯗꯕꯥ ꯁꯣꯁꯤꯡ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_onboarding_screenshot_title">ꯁ꯭ꯛꯔꯤꯅꯁꯇꯁꯤꯡ ꯑꯄꯂꯣꯗ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_onboarding_screenshot_unavailable">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯁꯥꯔꯆ ꯇꯧꯕꯥ ꯌꯥꯗꯦ꯫ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯀꯅꯦꯛꯇ ꯇꯧ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫</string>
     <string name="brink_onboarding_search">ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯊꯤꯕꯥ꯫</string>
@@ -397,14 +398,16 @@
     <string name="brink_onboarding_signing_in">ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯕꯥ...</string>
     <string name="brink_onboarding_start">ꯇꯥꯕꯥ ꯍꯧꯔꯀꯎ꯫</string>
     <string name="brink_onboarding_suggestions">ꯐꯣꯂꯣ ꯇꯧꯅꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯈꯅꯕꯤꯌꯨ꯫</string>
-    <string name="brink_onboarding_suggestions_detail">ꯍꯧꯗꯣꯛꯅꯕꯒꯤꯗꯃꯛ ꯁꯣ ꯈꯔꯗꯤ ꯐꯣꯂꯣ ꯇꯧꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯀꯤ ꯐꯤꯅꯥ ꯃꯈꯣꯌꯒꯤ ꯑꯀꯣꯌꯕꯗꯥ ꯍꯦꯅꯒꯠꯂꯀꯏ꯫</string>
+    <string name="brink_onboarding_suggestions_detail">ꯍꯧꯗꯣꯛꯅꯕꯒꯤꯗꯃꯛ ꯁꯣ ꯈꯔꯗꯤ ꯐꯣꯂꯣ ꯇꯧꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯀꯤ ꯐꯤꯗꯅꯥ ꯃꯈꯣꯌꯒꯤ ꯑꯀꯣꯌꯕꯗꯥ ꯍꯦꯅꯒꯠꯂꯀꯏ꯫</string>
+    <string name="brink_onboarding_follow_requirement">Brink ꯁꯦꯠꯑꯞ ꯂꯣꯏꯁꯤꯟꯅꯕꯥ ꯈꯋꯥꯏꯗꯒꯤ ꯍꯟꯊꯕꯗꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇ %1$d ꯐꯣꯂꯣ ꯇꯧꯕꯤꯌꯨ꯫</string>
+    <string name="brink_onboarding_follow_progress">ꯄꯣꯗꯀꯥꯁ꯭ꯇ %2$d ꯒꯤ ꯃꯅꯨꯡꯗꯒꯤ %1$d</string>
     <string name="brink_onboarding_tap_to_continue">ꯃꯈꯥ ꯆꯠꯊꯅꯕꯥ ꯃꯐꯝ ꯑꯃꯍꯦꯛꯇꯗꯥ ꯇꯦꯞ ꯇꯧ꯫</string>
     <string name="brink_onboarding_top_chart">%1$sꯗꯥ ꯃꯀꯣꯛ ꯊꯣꯡꯂꯤ꯫</string>
     <string name="brink_onboarding_topics">ꯅꯍꯥꯛꯅꯥ ꯅꯨꯡꯁꯤꯖꯕꯥ ꯑꯗꯨ ꯈꯅꯕꯤꯌꯨ꯫</string>
     <string name="brink_onboarding_topics_detail">ꯑꯗꯣꯃꯒꯨꯝꯅꯥ ꯁꯣꯅꯕꯥ ꯍꯤꯔꯃꯁꯤꯡ ꯑꯗꯨ ꯇꯦꯞ ꯇꯧ꯫ Brink ꯅꯍꯥꯛꯅꯥ ꯇꯥꯕꯥ ꯃꯇꯃꯗꯥ ꯇꯃꯗꯨꯅꯥ ꯂꯩꯔꯤ꯫</string>
     <string name="brink_open_show">ꯑꯣꯄꯟ ꯁꯣ꯫</string>
     <string name="brink_playback_audio">ꯁ꯭ꯄꯤꯗ &amp; ꯁꯥꯎꯟꯗ꯫</string>
-    <string name="brink_playback_autoplay">Up Next ꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯁꯥꯟꯅꯗꯨꯅꯥ ꯂꯩꯌꯨ꯫</string>
+    <string name="brink_playback_autoplay">Up Next ꯂꯣꯏꯔꯕꯥ ꯃꯇꯨꯡꯗꯁꯨ ꯄ꯭ꯂꯦ ꯇꯧꯗꯨꯅꯥ ꯂꯩꯌꯨ</string>
     <string name="brink_playback_custom_audio">ꯁ꯭ꯄꯤꯗ &amp; ꯁꯥꯎꯟꯗ ꯀꯁ꯭ꯇꯃꯁ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_playback_custom_skip">ꯁ꯭ꯀꯤꯞ ꯕꯇꯅꯁꯤꯡ ꯀꯁ꯭ꯇꯃꯁ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_playback_defaults_summary">ꯑꯦꯄꯀꯤ ꯗꯤꯐꯣꯜꯇꯁꯤꯡꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡꯅꯥ ꯁꯤꯖꯤꯟꯅꯩ꯫</string>
@@ -426,9 +429,9 @@
     <string name="brink_player_episode_video">ꯑꯦꯄꯤꯁꯣꯗ ꯚꯤꯗꯤꯑꯣ꯫</string>
     <string name="brink_player_move_earlier">ꯃꯃꯥꯡꯗꯥ %1$s ꯆꯪꯁꯤꯜꯂꯨ꯫</string>
     <string name="brink_player_move_later">%1$s ꯇꯨꯡꯗꯥ ꯆꯪꯁꯤꯜꯂꯨ꯫</string>
-    <string name="brink_player_move_to_top_of_more">%1$s ꯍꯦꯟꯅꯥ ꯃꯊꯛꯇꯥ ꯆꯠꯂꯨ꯫</string>
+    <string name="brink_player_move_to_top_of_more">%1$s \"ꯑꯍꯦꯟꯕ\"ꯒꯤ ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯃꯊꯛꯇꯥ ꯆꯪꯁꯤꯜꯂꯨ</string>
     <string name="brink_player_position">ꯄ꯭ꯂꯦꯕꯦꯛ ꯄꯣꯖꯤꯁꯟ꯫</string>
-    <string name="brink_player_prioritize_more_actions">ꯑꯍꯦꯅꯕꯥ ꯊꯕꯀꯁꯤꯡꯗꯥ ꯃꯔꯨ ꯑꯣꯏꯕꯥ ꯄꯤꯕꯥ꯫</string>
+    <string name="brink_player_prioritize_more_actions">\"ꯑꯍꯦꯟꯕ\" ꯊꯕꯀꯁꯤꯡꯗꯥ ꯃꯔꯨ ꯑꯣꯏꯕꯥ ꯄꯤꯕꯥ</string>
     <string name="brink_player_prioritize_more_actions_hint">More ꯗꯥ ꯑꯍꯥꯅꯕꯥ ꯑꯣꯏꯅꯥ ꯀꯔꯤ ꯁꯣꯔꯇꯀꯇꯁꯤꯡ ꯌꯥꯎꯕꯒꯦ ꯍꯥꯌꯕꯗꯨ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_player_speed_description">ꯄ꯭ꯂꯦꯕꯦꯛ ꯁ꯭ꯄꯤꯗ, %1$s ꯁꯨꯕꯥ ꯑꯣꯏꯅꯥ꯫</string>
     <string name="brink_player_strip">ꯄ꯭ꯂꯦꯌꯥꯔ ꯁ꯭ꯠꯔꯤꯞ꯫</string>
@@ -457,6 +460,7 @@
     <string name="brink_profile_photo_picker_failed">ꯐꯣꯇꯣ ꯄꯤꯀꯔ ꯑꯗꯨ ꯍꯥꯡꯗꯣꯀꯄꯥ ꯉꯃꯈꯤꯗꯦ꯫ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫</string>
     <string name="brink_profile_remove_photo">ꯐꯣꯇꯣ ꯂꯧꯊꯣꯀꯎ꯫</string>
     <string name="brink_profile_system_notifications">ꯁꯤꯁ꯭ꯇꯦꯃꯒꯤ ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯅꯁꯤꯡ꯫</string>
+    <string name="brink_profile_backup_account_detail">ꯕꯦꯀꯑꯞꯁꯤꯡ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯚꯔꯁꯟꯁꯤꯡ ꯌꯦꯡꯕꯤꯌꯨ꯫</string>
     <string name="brink_profile_theme">ꯂꯥꯏꯠ &amp; ꯗꯥꯔꯛ ꯃꯣꯗ꯫</string>
     <string name="brink_profile_view_stats">ꯇꯥꯕꯥ ꯁ꯭ꯇꯦꯇꯁ ꯌꯦꯡꯎ꯫</string>
     <string name="brink_publisher_ad_skip">ꯄꯕ꯭ꯂꯤꯁꯥꯔ-ꯃꯥꯔꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯗ ꯑꯗꯨ ꯊꯥꯗꯣꯀꯎ꯫</string>
@@ -465,17 +469,17 @@
     <string name="brink_queue_history_add_missing">ꯃꯥꯡꯈꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯍꯥꯄꯆꯤꯜꯂꯨ꯫</string>
     <string name="brink_queue_history_replace">ꯔꯤꯞꯂꯦꯁ ꯑꯞ ꯅꯦꯛꯁꯇꯥ꯫</string>
     <string name="brink_queue_history_replace_description">ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯗꯨꯅꯥ ꯉꯥꯏꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡꯒꯤ ꯃꯍꯨꯠ ꯁꯤꯅꯒꯅꯤ꯫ ꯅꯍꯥꯛꯀꯤ ꯄ꯭ꯂꯦꯌꯤꯡ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯗꯨ ꯂꯩꯔꯤꯕꯥ ꯃꯐꯝ ꯑꯗꯨꯗꯥ ꯂꯩꯔꯤ꯫</string>
-    <string name="brink_queue_history_replace_title">ꯅꯍꯥꯛꯀꯤ Up Next ꯀ꯭ꯌꯨ ꯑꯗꯨ ꯍꯣꯡꯗꯣꯀꯄꯥ?</string>
+    <string name="brink_queue_history_replace_title">ꯅꯍꯥꯛꯀꯤ Up Next ꯀ꯭ꯌꯨ ꯑꯗꯨ ꯃꯍꯨꯠ ꯁꯤꯟꯒꯗ꯭ꯔꯥ?</string>
     <string name="brink_queue_open_inbox">ꯏꯅꯕꯛꯁ ꯍꯥꯡꯗꯣꯀꯎ꯫</string>
     <string name="brink_queue_play_time">ꯄ꯭ꯂꯦ · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s ꯊꯥꯗꯣꯀꯈꯤ꯫</string>
+    <string name="brink_queue_row_time_left">%1$s ꯂꯦꯃꯍꯧꯔꯤ</string>
     <string name="brink_queue_search">ꯁꯥꯔꯆ ꯑꯞ ꯅꯦꯛꯁꯇꯥ꯫</string>
     <string name="brink_queue_search_count">%1$dꯒꯤ %2$d ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡꯒꯥ ꯃꯥꯟꯅꯩ꯫</string>
     <string name="brink_queue_search_failed">Up Next ꯑꯁꯤ ꯊꯤꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫</string>
     <string name="brink_queue_search_hint">ꯁꯣ, ꯑꯦꯄꯤꯁꯣꯗ ꯅꯠꯠꯔꯒꯥ ꯅꯣꯠ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_queue_searching">ꯁꯥꯔꯆ ꯇꯧꯕꯥ ꯃꯊꯪꯒꯤ...</string>
+    <string name="brink_queue_searching">Up Next ꯊꯤꯔꯤ…</string>
     <string name="brink_queue_time_known">%1$s · %2$s ꯍꯥꯌꯅꯥ ꯈꯉꯅꯩ꯫</string>
-    <string name="brink_queue_time_left">%1$s · %2$s ꯊꯥꯗꯣꯀꯈꯤ꯫</string>
+    <string name="brink_queue_time_left">%1$s · %2$s ꯂꯦꯃꯍꯧꯔꯤ</string>
     <string name="brink_search_bookmarks">ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯊꯤꯕꯥ꯫</string>
     <string name="brink_search_collection">ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯊꯤꯕꯥ꯫</string>
     <string name="brink_search_downloads">ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ ꯌꯥꯕꯥ ꯁꯥꯔꯆ ꯇꯧꯕꯥ꯫</string>
@@ -484,7 +488,7 @@
     <string name="brink_select_shown">ꯎꯠꯂꯤꯕꯥ ꯑꯗꯨ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_settings_home_sections">ꯍꯣꯝ ꯁꯦꯛꯁꯅꯁꯤꯡ꯫</string>
     <string name="brink_settings_update_preferences">ꯄꯔꯐꯦꯔꯦꯟꯁꯁꯤꯡ ꯑꯄꯗꯦꯠ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_show_listened">%1$s ꯒꯤ %2$s ꯅꯥ ꯇꯥꯈꯤ꯫</string>
+    <string name="brink_show_listened">%2$s ꯒꯤ ꯃꯅꯨꯡꯗꯥ %1$s ꯇꯥꯈ꯭ꯔꯦ</string>
     <string name="brink_show_listened_unknown_duration">%1$s ꯅꯥ ꯇꯥꯈꯤ꯫</string>
     <string name="brink_sleep_timer_notification">Brink ꯁꯨꯕꯒꯤ ꯃꯇꯝ꯫</string>
     <string name="brink_sleep_timer_remaining">ꯃꯇꯝ ꯂꯦꯞꯂꯤ꯫</string>
@@ -494,13 +498,18 @@
     <string name="brink_stats_this_year">ꯆꯍꯤ ꯑꯁꯤꯗꯥ</string>
     <string name="brink_strip_loading">ꯄ꯭ꯂꯦꯕꯦꯛ ꯂꯣꯗ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_strip_more_actions">ꯍꯦꯟꯅꯥ ꯄ꯭ꯂꯦꯕꯦꯛ ꯑꯦꯛꯁꯅꯁꯤꯡ꯫</string>
-    <string name="brink_strip_open_player">%1$sꯒꯤꯗꯃꯛ ꯑꯣꯄꯟ ꯄ꯭ꯂꯦꯌꯥꯔ꯫</string>
+    <string name="brink_strip_open_player">%1$sꯒꯤꯗꯃꯛ ꯄ꯭ꯂꯦꯌꯥꯔ ꯍꯥꯡꯗꯣꯀꯎ</string>
     <string name="brink_strip_skip_back">ꯕꯦꯛ %1$d ꯁꯦꯀꯦꯟꯗꯗꯥ ꯆꯠꯈꯤ꯫</string>
     <string name="brink_strip_skip_forward">ꯃꯃꯥꯡꯂꯣꯃꯗꯥ %1$d ꯁꯦꯀꯦꯟꯗ꯫</string>
     <string name="brink_strip_timer_off">ꯇꯥꯏꯃꯔ ꯑꯣꯐ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_strip_timer_on">ꯇꯥꯏꯃꯔ ꯑꯣꯟ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_sync_checking">ꯑꯗꯣꯃꯒꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤꯒꯤꯗꯃꯛ Google Drive ꯆꯦꯛ ꯇꯧꯔꯤ...</string>
-    <string name="brink_sync_continue_offline">ꯁꯤꯉ꯭ꯛ ꯑꯁꯤ ꯄꯦꯟꯗꯤꯡ ꯇꯧꯔꯤꯉꯩꯗꯥ ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ꯫</string>
+    <string name="brink_sync_continue_offline">Brink ꯅꯥ ꯆꯦꯛ ꯇꯧꯔꯤꯉꯩꯗꯥ ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ</string>
+    <string name="brink_sync_recovery_waiting">ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯅꯕꯥ ꯁꯦꯝ ꯁꯥꯔꯕꯥ ꯐꯥꯑꯣꯕꯥ ꯉꯥꯏꯔꯤ</string>
+    <string name="brink_sync_recovery_review">ꯒꯨꯒꯜ ꯑꯦꯀꯥꯎꯟꯇ ꯑꯁꯤꯗꯥ ꯕꯦꯀꯑꯞ ꯑꯃꯥ ꯐꯪꯂꯦ</string>
+    <string name="brink_sync_recovery_permission">ꯅꯍꯥꯛꯀꯤ Brink ꯕꯦꯀꯑꯞ ꯊꯤꯅꯕꯥ ꯒꯨꯒꯜ ꯗ꯭ꯔꯥꯏꯚ ꯑꯦꯛꯁꯦꯁ ꯌꯥꯕꯤꯌꯨ</string>
+    <string name="brink_sync_recovery_failed">Brink ꯅꯥ ꯕꯦꯀꯑꯞ ꯊꯤꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯐꯣꯟ ꯑꯁꯤꯗꯥ ꯑꯁꯣꯏꯕꯥ ꯌꯥꯎꯗꯅꯥ ꯂꯩꯔꯤ꯫</string>
+    <string name="brink_sync_recovery_retry">ꯕꯦꯀꯑꯞ ꯊꯤꯕꯤꯌꯨ</string>
     <string name="brink_sync_failed">ꯒꯨꯒꯜ ꯁꯤꯉ꯭ꯛ ꯂꯣꯏꯁꯤꯅꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯀꯦꯜ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯑꯗꯨ ꯐꯣꯟ ꯑꯁꯤꯗꯥ ꯁꯦꯚ ꯇꯧꯏ꯫</string>
     <string name="brink_sync_no_backup">ꯒꯨꯒꯜ ꯑꯦꯀꯥꯎꯟꯇ ꯑꯁꯤꯗꯥ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕꯥ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫</string>
     <string name="brink_sync_now">ꯍꯧꯖꯤꯛ ꯁꯤꯉ꯭ꯛ ꯇꯧꯔꯦ꯫</string>
@@ -517,7 +526,7 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯆꯦꯛ ꯇꯧꯔꯤꯉꯩꯗꯥ ꯊꯨꯅꯥ ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ ꯑꯃꯥ꯫ ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯅꯁꯤꯡ ꯑꯌꯥꯕꯥ ꯄꯤꯕꯥ ꯃꯊꯧ ꯇꯥꯏ꯫</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">ꯁꯣ ꯑꯃꯥ ꯐꯣꯜꯗꯔ ꯑꯃꯗꯥ ꯂꯩꯕꯥ ꯌꯥꯏ꯫</string>
     <string name="brink_ui_about_4efca0" formatted="false">ꯃꯔꯝꯗꯤ</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">ꯄ꯭ꯂꯦꯌꯔꯒꯤ ꯂꯦꯃꯍꯧꯔꯤꯕꯥ ꯃꯇꯃꯗꯥ ꯄ꯭ꯂꯦꯕꯦꯛ ꯁ꯭ꯄꯤꯗꯀꯤ ꯑꯦꯀꯥꯎꯟꯇ꯫</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">ꯄ꯭ꯂꯦꯌꯔꯒꯤ ꯂꯦꯃꯍꯧꯔꯤꯕꯥ ꯃꯇꯃꯗꯥ ꯄ꯭ꯂꯦꯕꯦꯛ ꯁ꯭ꯄꯤꯗ ꯃꯤꯠꯌꯦꯡ ꯊꯝꯃꯨ</string>
     <string name="brink_ui_actions_ff8059" formatted="false">ꯑꯦꯛꯁꯅꯁꯤꯡ ꯂꯧꯈꯠꯄꯥ꯫</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">ꯃꯁꯤꯒꯤ ꯑꯀꯛꯅꯕꯥ ꯇꯥꯏꯃꯁ꯭ꯇꯦꯝꯄꯇꯥ ꯍꯜꯂꯛꯅꯕꯥ ꯅꯠꯠꯔꯒꯥ ꯅꯣꯠ ꯑꯃꯥ ꯁꯦꯚ ꯇꯧꯅꯕꯥ ꯕꯨꯀꯃꯥꯔꯛ ꯑꯃꯥ ꯍꯥꯄꯆꯤꯜꯂꯨ꯫</string>
     <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">ꯃꯈꯣꯌꯒꯤ ꯃꯦꯅꯨꯁꯤꯡꯗꯒꯤ Up Next ꯗꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯍꯥꯄꯆꯤꯜꯂꯨ꯫</string>
@@ -576,7 +585,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">ꯑꯣꯇꯣ-ꯑꯦꯗ ꯂꯤꯃꯤꯠ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">ꯑꯣꯇꯣ ꯑꯥꯔꯀꯤꯑꯣꯂꯣꯖꯤ꯫</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">ꯑꯣꯇꯣ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯥꯔꯀꯤꯑꯣꯂꯣꯖꯤꯅꯥ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ, ꯑꯞ ꯅꯦꯛꯁꯠ ꯑꯃꯁꯨꯡ ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯊꯝꯂꯤ꯫ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯁꯤ ꯑꯦꯄꯤꯁꯣꯗ ꯂꯤꯃꯤꯠꯇꯒꯤ ꯉꯥꯀꯊꯣꯀꯏ꯫</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯥꯔꯀꯥꯏꯚꯅꯥ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ, ꯑꯞ ꯅꯦꯛꯁꯠ ꯑꯃꯁꯨꯡ ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯊꯝꯂꯤ꯫ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯁꯤ ꯑꯦꯄꯤꯁꯣꯗ ꯂꯤꯃꯤꯠꯇꯒꯤ ꯉꯥꯀꯊꯣꯀꯏ꯫</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯕꯦꯀꯑꯄꯁꯤꯡꯅꯥ ꯃꯤꯇꯔ ꯇꯧꯗꯕꯥ ꯀꯅꯦꯛꯁꯟ ꯑꯃꯥ ꯁꯤꯖꯤꯟꯅꯩ꯫</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯕꯦꯀꯑꯄꯁꯤꯡ ꯊꯤꯡꯒꯅꯤ꯫ ꯅꯍꯥꯛꯀꯤ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯀ꯭ꯂꯥꯎꯗ ꯕꯦꯀꯑꯄꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯂꯣꯀꯦꯜ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯑꯗꯨ ꯊꯃꯒꯅꯤ꯫</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">ꯁꯣ ꯑꯃꯗꯥ ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯗꯥꯎꯅꯂꯣꯗ ꯂꯤꯃꯤꯠ꯫</string>
@@ -585,9 +594,9 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">ꯐꯣꯟ ꯑꯁꯤꯗꯥ ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯗ꯭ꯔꯥꯏꯚ ꯕꯦꯀꯑꯄꯁꯤꯡ ꯊꯃꯒꯅꯤ꯫ ꯃꯐꯝ ꯑꯁꯤꯗꯥ ꯂꯩꯔꯤꯕꯥ ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯑꯃꯁꯨꯡ Google Drive ꯗꯥ ꯂꯩꯕꯥ ꯅꯍꯥꯛꯀꯤ ꯕꯦꯀꯑꯄꯁꯤꯡ ꯊꯝꯂꯤ꯫</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯠ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯀ꯭ꯌꯨ ꯁꯦꯇꯤꯡꯁꯤꯡ ꯂꯣꯗ ꯇꯧꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯔꯨꯂꯁꯤꯡꯅꯥ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ, ꯑꯞ ꯅꯦꯛꯁꯠ ꯑꯃꯁꯨꯡ ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯊꯝꯂꯤ꯫ ꯃꯊꯛꯇꯥ ꯏꯅꯦꯕꯜ ꯇꯧꯗ꯭ꯔꯕꯗꯤ ꯂꯥꯏꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯊꯝꯃꯤ꯫ ꯑꯅꯑꯥꯔꯀꯤꯑꯣꯂꯣꯖꯤꯅꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯗꯅꯥ ꯚꯤꯖꯤꯕꯤꯂꯤꯇꯤ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯏ꯫</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯥꯞ ꯅꯦꯛꯁꯇꯥ꯫</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯥꯞ ꯃꯊꯪꯒꯤ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ꯫</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯔꯨꯂꯁꯤꯡꯅꯥ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ, ꯑꯞ ꯅꯦꯛꯁꯠ ꯑꯃꯁꯨꯡ ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯊꯝꯂꯤ꯫ ꯃꯊꯛꯇꯥ ꯏꯅꯦꯕꯜ ꯇꯧꯗ꯭ꯔꯕꯗꯤ ꯂꯥꯏꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯊꯝꯃꯤ꯫ ꯑꯅꯑꯥꯔꯀꯥꯏꯚ ꯇꯧꯕꯅꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯗꯅꯥ ꯚꯤꯖꯤꯕꯤꯂꯤꯇꯤ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯏ꯫</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ Up Next</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ Up Next ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯣꯏꯕꯥ ꯊꯕꯛ ꯑꯁꯤꯅꯥ ꯃꯇꯤꯛ ꯆꯥꯕꯥ ꯕꯦꯠꯇꯔꯤ ꯑꯃꯁꯨꯡ ꯁ꯭ꯇꯣꯔꯦꯖ ꯉꯥꯏꯔꯤ꯫ Android ꯑꯁꯤꯅꯥ ꯃꯁꯤ ꯊꯦꯡꯊꯍꯅꯕꯥ ꯌꯥꯏ꯫ ꯁ꯭ꯠꯔꯤꯃꯤꯡ ꯀꯦꯁ ꯑꯁꯤ ꯃꯇꯝ ꯈꯔꯒꯤ ꯑꯣꯏꯕꯥ ꯑꯣꯏ; ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯑꯣꯐꯂꯥꯏꯟ ꯀꯣꯄꯤ ꯑꯃꯒꯤꯗꯃꯛ ꯗꯥꯎꯅꯂꯣꯗ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯃꯥ ꯅꯍꯥꯛꯅꯥ ꯃꯗꯨꯒꯤ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯕꯨ ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ ꯃꯇꯃꯗꯥ ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯣꯏꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">ꯑꯣꯇꯣꯞꯂꯦ ꯇꯧꯕꯥ꯫</string>
@@ -632,10 +641,10 @@
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯁꯤꯒꯤꯗꯃꯛꯇꯥ ꯏꯟꯇꯔꯚꯂꯁꯤꯡ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML ꯐꯥꯏꯜ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯈꯅꯕꯤꯌꯨ꯫</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">ꯁꯣꯔꯇꯀꯇꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯃꯈꯣꯌꯒꯤ ꯑꯣꯔꯗꯔ ꯑꯗꯨ ꯈꯜꯂꯨ꯫ ꯑꯇꯣꯞꯄꯁꯤꯡꯅꯥ ꯃꯣꯔꯦꯒꯤ ꯃꯈꯥꯗꯥ ꯂꯩ꯫</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">ꯁꯣꯔꯇꯀꯇꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯃꯈꯣꯌꯒꯤ ꯑꯣꯔꯗꯔ ꯑꯗꯨ ꯈꯜꯂꯨ꯫ ꯑꯇꯣꯞꯄꯁꯤꯡꯅꯥ \"ꯑꯍꯦꯟꯕ\"ꯒꯤ ꯃꯈꯥꯗꯥ ꯂꯩ꯫</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">ꯁꯣꯁꯤꯡ ꯈꯅꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">ꯃꯈꯣꯌꯒꯤ ꯁꯣ ꯁꯦꯇꯤꯡꯁꯤꯡꯗꯒꯤ ꯁꯣꯁꯤꯡ ꯈꯜꯂꯨ꯫ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯑꯁꯤ ꯂꯤꯃꯤꯠ ꯑꯁꯤ ꯍꯣꯡꯂꯀꯄꯥ ꯃꯇꯃꯗꯥ ꯊꯝꯃꯤ꯫</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">ꯃꯦꯟ ꯔꯣ ꯕꯇꯟ ꯑꯃꯁꯨꯡ ꯑꯍꯥꯅꯕꯥ ꯀ꯭ꯌꯨ ꯁꯣꯏꯞ ꯑꯗꯨ ꯈꯜꯂꯨ꯫ ꯃꯌꯦꯛ ꯁꯦꯡꯕꯥ ꯄ꯭ꯂꯦ ꯑꯃꯁꯨꯡ ꯀ꯭ꯌꯨ ꯑꯦꯛꯁꯅꯁꯤꯡ ꯃꯣꯔꯦꯗꯥ ꯂꯩꯔꯤ꯫</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">ꯃꯦꯟ ꯔꯣ ꯕꯇꯟ ꯑꯃꯁꯨꯡ ꯑꯍꯥꯅꯕꯥ ꯀ꯭ꯌꯨ ꯁꯣꯏꯞ ꯑꯗꯨ ꯈꯜꯂꯨ꯫ ꯃꯌꯦꯛ ꯁꯦꯡꯕꯥ ꯄ꯭ꯂꯦ ꯑꯃꯁꯨꯡ ꯀ꯭ꯌꯨ ꯑꯦꯛꯁꯅꯁꯤꯡ \"ꯑꯍꯦꯟꯕ\"ꯗꯥ ꯂꯩꯔꯤ꯫</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android ꯁꯦꯇꯤꯡꯁꯤꯡꯗꯥ ꯑꯅꯧꯕꯥ-ꯑꯦꯄꯤꯁꯣꯗꯀꯤ ꯁꯥꯎꯟꯗ ꯑꯃꯁꯨꯡ ꯚꯥꯏꯕ꯭ꯔꯦꯁꯟ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">ꯗꯤꯁ꯭ꯀꯣꯚꯔꯤꯕꯨ ꯄꯔꯁꯣꯅꯦꯂꯥꯏꯖ ꯇꯧꯅꯕꯥ ꯍꯤꯔꯃꯁꯤꯡ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯱꯰꯰ ꯐꯥꯑꯣꯕꯥ ꯈꯅꯕꯤꯌꯨ꯫ ꯔꯤꯁꯤꯄꯇꯤꯁꯤꯡꯅꯥ OPML ꯐꯥꯏꯜ ꯑꯁꯤ ꯏꯝꯄꯣꯔꯠ ꯇꯧꯕꯥ ꯌꯥꯏ; ꯃꯁꯤꯗꯥ ꯐꯤꯗ ꯂꯤꯉ꯭ꯀꯁꯤꯡ ꯌꯥꯑꯣꯏ ꯑꯃꯁꯨꯡ ꯇꯥꯕꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯂꯩꯇꯦ꯫</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯁꯤꯗꯒꯤ ꯇꯨꯡꯗꯥ ꯂꯥꯛꯀꯗꯕꯥ ꯔꯤꯂꯤꯖꯁꯤꯡ ꯀꯗꯥꯏꯗꯥ ꯊꯣꯛꯀꯅꯤ ꯍꯥꯌꯕꯗꯨ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">ꯁꯣ ꯑꯁꯤꯒꯤ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯁꯤ ꯀꯔꯝꯕꯥ ꯁ꯭ꯃꯥꯔꯠ ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯁꯤꯡꯗꯥ ꯌꯥꯑꯣꯔꯤꯕꯒꯦ ꯍꯥꯌꯕꯗꯨ ꯈꯜꯂꯨ꯫</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">ꯄ꯭ꯂꯦ ꯇꯧꯔꯕꯥ ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯁꯦꯡꯗꯣꯀꯄꯥ꯫</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">ꯑꯁꯦꯡꯕ</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">ꯁꯦꯡꯗꯣꯛꯄ</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">ꯄꯨꯝꯅꯃꯛ ꯁꯦꯡꯗꯣꯀꯎ꯫</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">ꯑꯥꯔꯇꯋꯥꯔꯛ ꯀꯦꯁ ꯀ꯭ꯂꯤꯌꯔ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">ꯕꯨꯀꯃꯥꯔꯛ ꯁꯥꯔꯆ ꯀ꯭ꯂꯤꯌꯥꯔ ꯇꯧꯕꯥ꯫</string>
@@ -654,13 +663,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">ꯀ꯭ꯂꯤꯌꯥꯔ ꯁꯥꯔꯆ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">ꯁ꯭ꯠꯔꯤꯃꯤꯡ ꯀꯦꯁ ꯀ꯭ꯂꯤꯌꯔ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">ꯀ꯭ꯂꯤꯌꯥꯔ ꯇ꯭ꯔꯥꯟꯁꯛꯔꯤꯄꯁꯟ ꯁꯥꯔꯆ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">ꯀ꯭ꯂꯤꯌꯥꯔ ꯑꯞ ꯅꯦꯛꯁꯇꯥ꯫</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">ꯃꯊꯪꯗꯥ ꯀ꯭ꯂꯤꯌꯥꯔ ꯑꯞ ꯇꯧꯕꯥ?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Up Next ꯁꯦꯡꯗꯣꯛꯄ</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Up Next ꯁꯦꯡꯗꯣꯛꯀꯗ꯭ꯔꯥ?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯊꯤꯡꯖꯤꯜꯂꯨ꯫</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">ꯀ꯭ꯂꯣꯖ ꯄ꯭ꯂꯦꯌꯥꯔ꯫</string>
     <string name="brink_ui_close_search_55656b" formatted="false">ꯊꯤꯖꯤꯅꯕꯥ ꯊꯤꯡꯖꯤꯜꯂꯨ꯫</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">ꯀ꯭ꯂꯣꯖ ꯁꯦꯂꯦꯛꯁꯟ꯫</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">ꯀ꯭ꯂꯣꯖ ꯁꯣ ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ꯫</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">ꯁꯣꯒꯤ ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯊꯤꯡꯖꯤꯜꯂꯨ</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">ꯃꯆꯨ</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">ꯀꯝꯄꯦꯛꯇ ꯄ꯭ꯂꯦꯌꯥꯔ ꯋꯤꯖꯇꯦꯝ꯫</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">ꯀꯅꯦꯛꯇ ꯇꯧꯕꯥ Google Drive꯫</string>
@@ -677,7 +686,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ꯫</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯇꯥꯏꯃꯔ꯫</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">ꯀꯁ꯭ꯇꯝ ꯃꯤꯗꯤꯌꯥ ꯑꯦꯛꯁꯅꯁꯤꯡ꯫</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">ꯀꯁ꯭ꯇꯝ ꯑꯣꯔꯗꯔ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">ꯀꯁ꯭ꯇꯝ ꯑꯣꯔꯗꯔ</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">ꯀꯁ꯭ꯇꯝ ꯄ꯭ꯂꯦꯕꯦꯛ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">ꯀꯁ꯭ꯇꯝ ꯁ꯭ꯀꯤꯞ ꯏꯟꯇꯔꯚꯂꯁꯤꯡ꯫</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯇꯥꯕꯥ ꯅꯤꯡꯁꯤꯡꯕꯥ꯫</string>
@@ -706,13 +715,13 @@
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯁꯤꯡ ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯣꯏꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯃꯁꯨꯡ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯥꯔꯇꯋꯥꯔꯛ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Up Next ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯣꯏꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ꯫</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">ꯃꯊꯪꯒꯤ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Up Next ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">ꯐꯣꯂꯣ ꯇꯧꯕꯥ ꯃꯇꯃꯗꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">ꯃꯣꯕꯥꯏꯜ ꯗꯦꯇꯥꯗꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ ꯁꯣꯔꯇꯀꯥꯠ꯫</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">ꯑꯆꯪꯕ ꯃꯇꯝ</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">ꯗ꯭ꯌꯨꯔꯦꯁꯟ ꯑꯣꯔꯗꯔꯁꯤꯡꯅꯥ ꯍꯥꯟꯅꯅꯥ ꯇꯥꯈꯤꯕꯥ ꯃꯇꯃꯒꯤ ꯑꯦꯀꯥꯎꯟꯇ ꯇꯧꯏ꯫</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">ꯗ꯭ꯌꯨꯔꯦꯁꯟ ꯑꯣꯔꯗꯔꯁꯤꯡꯅꯥ ꯍꯥꯟꯅꯅꯥ ꯇꯥꯈꯤꯕꯥ ꯃꯇꯝ ꯑꯗꯨꯁꯨ ꯃꯤꯠꯌꯦꯡ ꯊꯝꯃꯤ꯫</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">ꯃꯃꯤꯡ ꯑꯦꯗꯤꯠ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">ꯄ꯭ꯂꯦꯕꯦꯛ ꯂꯣꯏꯁꯤꯅꯕꯥ꯫</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯦꯛꯁꯅꯁꯤꯡ꯫</string>
@@ -740,7 +749,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">ꯇ꯭ꯔꯥꯟꯁꯛꯔꯤꯄꯁꯟꯗꯥ ꯐꯪꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯊꯤꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">ꯃꯄꯨꯡ ꯐꯥꯔꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯐꯥꯏꯂꯁꯤꯡ ꯊꯤꯔꯤ ꯑꯃꯁꯨꯡ ꯃꯈꯣꯌꯒꯤ ꯑꯣꯐꯂꯥꯏꯟ ꯂꯤꯉ꯭ꯀꯁꯤꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯁꯦꯃꯒꯠꯂꯤ꯫ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ ꯑꯣꯗꯤꯑꯣ ꯊꯝꯃꯤ; ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯅꯠꯔꯒꯥ ꯗꯤꯂꯤꯠ ꯇꯧꯗꯦ꯫</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯂꯣꯏꯁꯤꯜꯂꯨ ꯑꯃꯁꯨꯡ ꯃꯊꯪꯒꯤ ꯑꯗꯨ ꯑꯞ ꯅꯦꯛꯁꯇꯥ ꯁꯥꯟꯅꯧ꯫</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯂꯣꯏꯁꯤꯜꯂꯨ ꯑꯃꯁꯨꯡ ꯃꯊꯪꯒꯤ ꯑꯗꯨ ꯑꯞ ꯅꯦꯛꯁꯇꯥ ꯄ꯭ꯂꯦ ꯇꯧ꯫</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯐꯤꯛꯁ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">ꯐꯣꯜꯗꯔꯒꯤ ꯃꯃꯤꯡ꯫</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">ꯐꯣꯜꯗꯔꯁꯤꯡ꯫</string>
@@ -750,14 +759,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS ꯐꯤꯗ ꯑꯃꯥ ꯐꯣꯂꯣ ꯇꯧ꯫</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">ꯑꯦꯛꯁꯄꯣꯔꯠ ꯇꯧꯔꯕꯥ ꯁꯕꯁ꯭ꯛꯔꯤꯄꯁꯟ ꯐꯥꯏꯜ ꯑꯃꯗꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯈꯨꯗꯤꯡꯃꯛ ꯐꯣꯂꯣ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">ꯄ꯭ꯂꯦꯕꯦꯛ ꯐꯣꯂꯣ ꯇꯧꯕꯤꯌꯨ꯫</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">ꯐꯣꯂꯣ ꯇꯧꯕꯅꯥ ꯅꯍꯥꯛꯅꯥ ꯁꯥꯟꯅꯔꯤꯕꯥ ꯑꯗꯨ ꯎꯠꯂꯤ꯫</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">ꯐꯣꯂꯣ ꯇꯧꯔꯕꯥ ꯁꯣꯁꯤꯡ, ꯂꯥꯏꯀꯁꯤꯡ, ꯑꯞ ꯅꯦꯛꯁꯠ, ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯁꯤꯡ, ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ, ꯇꯥꯕꯥ ꯄ꯭ꯔꯣꯒ꯭ꯔꯦꯁ, ꯄ꯭ꯔꯣꯐꯥꯏꯜ, ꯑꯃꯁꯨꯡ ꯄꯁꯟꯗꯁꯤꯡ꯫ ꯑꯣꯗꯤꯑꯣ ꯗꯥꯎꯅꯂꯣꯗ ꯑꯃꯁꯨꯡ ꯏꯝꯄꯣꯔꯠ ꯇꯧꯔꯕꯥ ꯑꯣꯗꯤꯑꯣ ꯐꯥꯏꯂꯁꯤꯡ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯅꯗꯥ ꯂꯩ꯫ ꯕꯦꯀꯑꯄꯁꯤꯡ ꯑꯁꯤ ꯅꯍꯥꯛꯀꯤ Google Driveꯗꯥ ꯂꯩꯕꯥ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯑꯦꯞ ꯗꯦꯇꯥꯅꯤ; ꯃꯈꯣꯌꯅꯥ ꯑꯥꯏꯛꯂꯥꯎꯗꯀꯥ ꯁꯤꯉ꯭ꯛ ꯇꯧꯗꯦ ꯅꯠꯠꯔꯒꯥ ꯗꯤꯚꯥꯏꯁꯁꯤꯡꯒꯤ ꯃꯔꯛꯇꯥ ꯑꯍꯣꯡꯕꯥ ꯄꯨꯔꯀꯄꯥ ꯉꯃꯗꯦ꯫</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">ꯅꯍꯥꯛꯅꯥ ꯄ꯭ꯂꯦ ꯇꯧꯔꯤꯕꯥ ꯁꯣꯁꯤꯡ ꯐꯣꯂꯣ ꯇꯧ</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">ꯐꯣꯂꯣ ꯇꯧꯔꯕꯥ ꯁꯣꯁꯤꯡ, ꯂꯥꯏꯀꯁꯤꯡ, ꯑꯞ ꯅꯦꯛꯁꯠ, ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯁꯤꯡ, ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ, ꯇꯥꯕꯥ ꯄ꯭ꯔꯣꯒ꯭ꯔꯦꯁ, ꯄ꯭ꯔꯣꯐꯥꯏꯜ, ꯑꯃꯁꯨꯡ ꯄꯁꯟꯗꯁꯤꯡ꯫ ꯑꯣꯗꯤꯑꯣ ꯗꯥꯎꯅꯂꯣꯗ ꯑꯃꯁꯨꯡ ꯏꯝꯄꯣꯔꯠ ꯇꯧꯔꯕꯥ ꯑꯣꯗꯤꯑꯣ ꯐꯥꯏꯂꯁꯤꯡ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯅꯗꯥ ꯂꯩ꯫ ꯕꯦꯀꯑꯄꯁꯤꯡ ꯑꯁꯤ ꯅꯍꯥꯛꯀꯤ Google Driveꯗꯥ ꯂꯩꯕꯥ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯑꯦꯞ ꯗꯦꯇꯥꯅꯤ; ꯃꯈꯣꯌꯅꯥ iCloud ꯀꯥ ꯁꯤꯉ꯭ꯛ ꯇꯧꯗꯦ ꯅꯠꯠꯔꯒꯥ ꯗꯤꯚꯥꯏꯁꯁꯤꯡꯒꯤ ꯃꯔꯛꯇꯥ ꯑꯍꯣꯡꯕꯥ ꯄꯨꯔꯀꯄꯥ ꯉꯃꯗꯦ꯫</string>
     <string name="brink_ui_following_344b42" formatted="false">ꯇꯨꯡ ꯏꯅꯕ</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">ꯁꯣ ꯑꯁꯤꯅꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯥ ꯔꯤꯂꯤꯖ ꯇꯧꯕꯥ ꯃꯇꯃꯗꯥ ꯑꯦꯂꯔꯠ ꯑꯃꯥ ꯂꯧꯕꯤꯌꯨ꯫</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">ꯎꯠꯅꯕꯥ ꯆꯠꯂꯨ꯫</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">ꯁꯣꯗꯥ ꯆꯠꯂꯨ</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive ꯕꯦꯀꯑꯄꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯄꯣꯔꯇꯦꯕꯜ ꯔꯤꯀꯣꯚꯔꯤ ꯐꯥꯏꯂꯁꯤꯡ꯫</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">ꯒ꯭ꯔꯨꯞ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ꯫</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ꯒ꯭ꯔꯨꯞ ꯑꯅꯐꯥꯏꯜ ꯇꯧꯔꯕꯥ ꯀꯦꯇꯦꯒꯣꯔꯤ ꯑꯃꯥ ꯁꯦꯌꯔ ꯇꯧꯕꯥ ꯎꯠꯂꯤ꯫ ꯐꯣꯜꯗꯔ ꯑꯃꯥ ꯁꯦꯃꯗ꯭ꯔꯤꯐꯥꯑꯣꯕꯥ ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯍꯣꯡꯗꯦ꯫</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯒ꯭ꯔꯨꯞ ꯇꯧ</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ꯀꯦꯇꯦꯒꯣꯔꯤ ꯑꯃꯥ ꯁꯦꯌꯔ ꯇꯧꯕꯥ ꯑꯅꯐꯥꯏꯜ ꯇꯧꯔꯕꯥ ꯁꯣꯁꯤꯡ ꯒ꯭ꯔꯨꯞ ꯇꯧ꯫ ꯐꯣꯜꯗꯔ ꯑꯃꯥ ꯁꯦꯝꯕꯥ ꯐꯥꯑꯣꯕꯥ ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯍꯣꯡꯗꯦ꯫</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">ꯒꯥꯏꯗꯂꯥꯏꯅꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯇꯀꯤ ꯑꯀꯨꯞꯄꯥ ꯃꯔꯣꯂꯁꯤꯡ꯫</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">ꯍ꯭ꯌꯥꯞꯇꯤꯛ ꯐꯤꯗꯕꯦꯛ꯫</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">ꯑꯋꯥꯕꯥ ꯃꯥꯌꯣꯛꯅꯔꯤꯕꯔꯥ?</string>
@@ -765,11 +774,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">ꯇꯦꯡꯕꯥꯡꯕ</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">ꯋꯦꯕꯇꯥ ꯃꯇꯦꯡ ꯄꯥꯡꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">ꯊꯃꯖꯤꯜꯂꯕꯥ ꯃꯇꯃꯗꯥ ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ ꯂꯣꯠꯁꯤꯜꯂꯨ꯫</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">ꯈꯅꯒꯠꯂꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯂꯣꯠꯁꯤꯜꯂꯨ, ꯃꯈꯣꯌꯒꯤ ꯑꯣꯐꯂꯥꯏꯟ ꯀꯣꯄꯤꯁꯤꯡ ꯂꯧꯊꯣꯀꯎ ꯑꯃꯁꯨꯡ ꯃꯈꯣꯌꯕꯨ Up Next ꯗꯒꯤ ꯂꯧꯊꯣꯀꯎ꯫ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯊꯝꯂꯤ꯫ ꯂꯥꯏꯛ, ꯕꯨꯀꯃꯥꯔꯛ ꯑꯃꯁꯨꯡ ꯂꯤꯁ꯭ꯇꯤꯡ ꯍꯤꯁ꯭ꯇꯔꯤ ꯁꯦꯚ ꯇꯧꯗꯨꯅꯥ ꯂꯩ꯫ ꯑꯅꯑꯥꯔꯀꯤꯑꯣꯂꯣꯖꯤꯅꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯗꯦ꯫</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">ꯈꯅꯒꯠꯂꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯂꯣꯠꯁꯤꯜꯂꯨ, ꯃꯈꯣꯌꯒꯤ ꯑꯣꯐꯂꯥꯏꯟ ꯀꯣꯄꯤꯁꯤꯡ ꯂꯧꯊꯣꯀꯎ ꯑꯃꯁꯨꯡ ꯃꯈꯣꯌꯕꯨ Up Next ꯗꯒꯤ ꯂꯧꯊꯣꯀꯎ꯫ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯊꯝꯂꯤ꯫ ꯂꯥꯏꯛ, ꯕꯨꯀꯃꯥꯔꯛ ꯑꯃꯁꯨꯡ ꯂꯤꯁ꯭ꯇꯤꯡ ꯍꯤꯁ꯭ꯇꯔꯤ ꯁꯦꯚ ꯇꯧꯗꯨꯅꯥ ꯂꯩ꯫ ꯑꯅꯑꯥꯔꯀꯥꯏꯚ ꯇꯧꯕꯅꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯗꯦ꯫</string>
     <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯂꯣꯠꯁꯤꯜꯂꯨ ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯗꯥꯎꯅꯂꯣꯗ ꯑꯃꯁꯨꯡ ꯄꯦꯟꯗꯤꯡ ꯇꯧꯔꯕꯥ Up Next ꯑꯦꯟꯠꯔꯤ ꯑꯗꯨ ꯂꯧꯊꯣꯀꯎ꯫ ꯇꯥꯕꯥ ꯁ꯭ꯇꯦꯇꯁ, ꯂꯥꯏꯛ ꯑꯃꯁꯨꯡ ꯕꯨꯀꯃꯥꯔꯀꯁꯤꯡ ꯁꯦꯚ ꯇꯧꯗꯨꯅꯥ ꯂꯩ꯫ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯊꯝꯂꯤ꯫</string>
     <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯂꯣꯠꯁꯤꯜꯂꯨ, ꯃꯁꯤꯒꯤ ꯑꯣꯐꯂꯥꯏꯟ ꯀꯣꯄꯤ ꯑꯁꯤ ꯂꯧꯊꯣꯀꯎ ꯑꯃꯁꯨꯡ ꯃꯁꯤ ꯑꯞ ꯅꯦꯛꯁꯇꯇꯒꯤ ꯂꯧꯊꯣꯀꯎ꯫ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯊꯝꯂꯤ꯫ ꯂꯥꯏꯛ, ꯕꯨꯀꯃꯥꯔꯛ ꯑꯃꯁꯨꯡ ꯂꯤꯁ꯭ꯇꯤꯡ ꯍꯤꯁ꯭ꯇꯔꯤ ꯁꯦꯚ ꯇꯧꯗꯨꯅꯥ ꯂꯩ꯫</string>
     <string name="brink_ui_history_0e7696" formatted="false">ꯄꯨꯋꯥꯔꯤ</string>
-    <string name="brink_ui_home_3a7869" formatted="false">ꯌꯨꯝ</string>
+    <string name="brink_ui_home_3a7869" formatted="false">ꯍꯣꯝ</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">ꯍꯣꯝ ꯁ꯭ꯛꯔꯤꯟ꯫</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brinkꯅꯥ ꯅꯍꯥꯛꯀꯤ ꯏꯅꯐꯣꯔꯃꯦꯁꯟ ꯑꯗꯨ ꯀꯔꯝꯅꯥ ꯍꯦꯟꯗꯜ ꯇꯧꯕꯒꯦ꯫</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://… ꯑꯃꯁꯨꯡ ꯑꯦꯟ.</string>
@@ -788,7 +797,7 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">ꯗꯤꯐꯣꯜꯇ ꯁꯣꯔꯠ ꯑꯣꯔꯗꯔ ꯑꯃꯁꯨꯡ ꯒ꯭ꯔꯨꯄꯤꯡ ꯑꯗꯨ ꯏꯅꯍꯦꯔꯤ ꯇꯧ꯫</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">ꯏꯟꯇꯦꯂꯤꯖꯦꯟꯇ ꯄ꯭ꯂꯦꯕꯦꯛ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯧꯕꯥ꯫</string>
     <string name="brink_ui_interests_756aae" formatted="false">ꯏꯟꯇꯔꯦꯁ꯭ꯇꯁꯤꯡ ꯂꯩ꯫</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">ꯏꯟꯠꯔꯣ, ꯑꯥꯎꯠꯔꯣ ꯑꯃꯁꯨꯡ ꯔꯤꯖ꯭ꯌꯨꯝ꯫</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">ꯏꯟꯠꯔꯣ, ꯑꯥꯎꯠꯔꯣ ꯑꯃꯁꯨꯡ ꯃꯈꯥ ꯆꯠꯊꯕꯥ</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤꯒꯤ ꯀꯣꯄꯤ ꯑꯃꯥ ꯑꯃꯁꯨꯡ Up Next ꯑꯁꯤ ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯠ ꯑꯃꯥ ꯑꯣꯏꯅꯥ ꯊꯝꯃꯨ꯫ ꯑꯞ ꯅꯦꯛꯁꯠ ꯃꯁꯥꯃꯛ ꯍꯣꯡꯗꯦ꯫</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">ꯐꯥꯏꯜ ꯀꯣꯄꯤ ꯑꯃꯥ ꯊꯝꯃꯨ꯫</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯊꯝꯃꯨ꯫</string>
@@ -805,14 +814,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">ꯂꯥꯏꯔꯤꯛ ꯊꯝꯐꯝ</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brinkꯗꯥ ꯌꯥꯎꯔꯤꯕꯥ ꯑꯣꯄꯟ-ꯁꯣꯔꯁ ꯁꯣꯐꯇꯋꯥꯌꯔꯒꯤ ꯂꯥꯏꯁꯦꯟꯁ ꯑꯃꯁꯨꯡ ꯅꯣꯇꯤꯁꯁꯤꯡ꯫ ꯌꯥꯑꯣꯔꯤꯕꯥ ꯁꯣꯔꯁ ꯐꯥꯏꯂꯁꯤꯡ ꯑꯁꯤ ꯃꯈꯥꯗꯥ ꯐꯪꯒꯅꯤ꯫</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">ꯂꯥꯏꯁꯦꯟꯁ ꯑꯃꯁꯨꯡ ꯁꯣꯔꯁ ꯑꯦꯀꯅꯣꯂꯦꯖꯃꯦꯟꯇꯁꯤꯡ꯫</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">ꯈꯅꯒꯠꯂꯕꯥ ꯃꯇꯨꯡ ꯏꯟꯅꯥ꯫</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">ꯈꯅꯒꯠꯂꯕꯁꯤꯡ ꯂꯥꯏꯛ ꯇꯧ</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">ꯂꯥꯏꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯈꯛꯇꯃꯛ꯫</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">ꯁꯣ ꯑꯃꯗꯥ ꯂꯤꯃꯤꯠ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">ꯂꯤꯁ꯭ꯇꯀꯤ ꯃꯃꯤꯡ꯫</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯈꯔꯥ ꯇꯥꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯑꯗꯣꯃꯒꯤ ꯃꯀꯣꯛ ꯊꯣꯡꯕꯥ ꯁꯣꯁꯤꯡ ꯃꯐꯝ ꯑꯁꯤꯗꯥ ꯊꯣꯔꯛꯀꯅꯤ꯫</string>
     <string name="brink_ui_listened_320591" formatted="false">ꯇꯥꯈꯤ꯫</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">ꯇꯥꯕꯥ ꯔꯤꯃꯥꯏꯟꯗꯔ ꯃꯇꯝ꯫</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">ꯇꯥꯕꯥ ꯃꯇꯃꯗꯥ ꯐꯣꯟ ꯑꯁꯤꯒꯤ ꯇꯥꯕꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯌꯥꯑꯣꯔꯤ꯫ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯃꯇꯝ ꯑꯁꯤ ꯁ꯭ꯇꯦꯠꯁ ꯍꯧꯔꯀꯄꯥ ꯃꯇꯃꯗꯒꯤ ꯀꯥꯎꯟꯇ ꯇꯧꯏ꯫ ꯁ꯭ꯇꯦꯠꯁꯤꯡ ꯑꯁꯤ ꯕꯦꯀꯑꯄꯀꯤ ꯁꯔꯨꯛ ꯑꯃꯅꯤ꯫</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">ꯇꯥꯕꯥ ꯃꯇꯃꯗꯥ ꯐꯣꯟ ꯑꯁꯤꯒꯤ ꯇꯥꯕꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯌꯥꯑꯣꯔꯤ꯫ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯃꯇꯝ ꯑꯁꯤ ꯁ꯭ꯇꯦꯠꯁ ꯍꯧꯔꯀꯄꯥ ꯃꯇꯃꯗꯒꯤ ꯀꯥꯎꯟꯇ ꯇꯧꯏ꯫ ꯁ꯭ꯇꯦꯠꯁꯤꯡ ꯑꯁꯤ ꯕꯦꯀꯑꯄꯀꯤ ꯁꯔꯨꯛ ꯑꯃꯅꯤ; ꯕꯦꯀꯑꯞ ꯑꯃꯥ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯕꯅꯥ ꯐꯣꯟ ꯑꯁꯤꯒꯤ ꯁ꯭ꯇꯦꯠꯁꯤꯡꯒꯤ ꯃꯍꯨꯠ ꯁꯤꯜꯂꯤ꯫</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">ꯇꯥꯕꯥ ꯑꯄꯨꯅꯕꯥ, ꯃꯇꯝ ꯀꯅꯕꯥ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯆꯍꯤꯒꯤ ꯑꯣꯏꯕꯥ ꯔꯤꯀꯦꯞ ꯑꯁꯤ ꯖꯤꯔꯣꯗꯒꯤ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯧꯏ꯫ ꯇꯥꯕꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯊꯝꯃꯤ꯫</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">ꯑꯍꯦꯅꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯂꯣꯗ ꯇꯧꯔꯣ꯫</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">ꯆꯦꯞꯇꯔꯁꯤꯡ ꯂꯣꯗ ꯇꯧꯔꯤ...</string>
@@ -823,10 +832,10 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯃꯦꯅꯦꯖ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">ꯃꯦꯅꯨꯑꯦꯜ ꯑꯣꯏꯅꯥ ꯁꯦꯡꯗꯣꯀꯄꯥ꯫</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">ꯃꯦꯅꯨꯑꯦꯜ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯗꯥ ꯃꯊꯛꯇꯥ ꯄꯅꯈ꯭ꯔꯤꯕꯥ ꯃꯣꯕꯥꯏꯜ-ꯗꯦꯇꯥ ꯁꯦꯇꯤꯡ ꯑꯁꯤ ꯁꯤꯖꯤꯟꯅꯩ꯫</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">ꯃꯦꯅꯨꯑꯦꯜ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡꯅꯥ ꯁ꯭ꯇꯣꯔꯦꯖ &amp; ꯗꯦꯇꯥ ꯁꯤꯖꯤꯟꯅꯕꯗꯥ ꯃꯣꯕꯥꯏꯜ-ꯗꯦꯇꯥ ꯁꯦꯇꯤꯡ ꯁꯤꯖꯤꯟꯅꯩ꯫</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">ꯃꯦꯅꯨꯑꯦꯜ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡꯅꯥ ꯊꯝꯐꯝ ꯑꯃꯁꯨꯡ ꯗꯦꯇꯥꯗꯥ ꯃꯣꯕꯥꯏꯜ-ꯗꯦꯇꯥ ꯁꯦꯇꯤꯡ ꯁꯤꯖꯤꯟꯅꯩ꯫</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">ꯁꯥꯟꯅꯈꯤꯕꯥ ꯑꯗꯨꯒꯨꯝꯅꯥ ꯃꯥꯔꯛ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">ꯃꯥꯔꯀꯅꯥ ꯁꯥꯟꯅꯈꯤ꯫</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">ꯃꯥꯔꯛ ꯑꯅꯞꯂꯦ ꯇꯧꯈꯤ꯫</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">ꯇꯥꯈ꯭ꯔꯦ ꯍꯥꯌꯅꯥ ꯃꯥꯔꯛ ꯇꯧꯕ</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">ꯇꯥꯗ꯭ꯔꯤ ꯍꯥꯌꯅꯥ ꯃꯥꯔꯛ ꯇꯧꯕ</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">ꯃꯦꯛꯁ ꯃꯤꯅꯤꯠꯁꯤꯡ꯫</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">ꯃꯤꯗꯤꯌꯥ ꯑꯦꯛꯁꯟ ꯑꯣꯔꯗꯔ꯫</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">ꯃꯤꯅꯠ ꯃꯤꯅꯤꯠ ꯑꯃꯗꯥ꯫</string>
@@ -838,10 +847,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">ꯍꯥꯟꯅꯥ ꯆꯪꯁꯤꯜꯂꯨ꯫</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯂꯧꯊꯣꯀꯎ꯫</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">ꯇꯨꯡꯗꯥ ꯆꯪꯁꯤꯜꯂꯨ꯫</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">ꯃꯨꯚ ꯑꯁꯤ ꯃꯊꯛꯇꯥ ꯅꯠꯠꯔꯒꯥ ꯃꯈꯥꯗꯥ ꯎꯠꯂꯤ꯫ ꯑꯅꯧꯕꯥ ꯁꯣꯁꯤꯡꯅꯥ ꯑꯔꯣꯏꯕꯗꯥ ꯌꯥꯑꯣꯔꯤ꯫</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">ꯁꯣꯁꯤꯡ ꯃꯊꯛꯇꯥ ꯅꯠꯠꯔꯒꯥ ꯃꯈꯥꯗꯥ ꯆꯪꯁꯤꯜꯂꯨ꯫ ꯑꯅꯧꯕꯥ ꯁꯣꯁꯤꯡꯅꯥ ꯑꯔꯣꯏꯕꯗꯥ ꯌꯥꯑꯣꯔꯤ꯫</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">ꯃꯐꯝ ꯑꯁꯤꯗꯥ ꯁꯣ ꯑꯃꯥ ꯂꯧꯊꯣꯀꯄꯅꯥ ꯃꯗꯨ ꯃꯃꯥꯡꯒꯤ ꯐꯣꯜꯗꯔꯗꯒꯤ ꯂꯧꯊꯣꯀꯏ꯫</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">ꯃꯤꯡ</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">ꯅꯦꯇꯤꯕ ꯃꯦꯇꯔꯤꯑꯦꯜ ꯳ ꯑꯦꯛꯁꯞꯔꯦꯁꯤꯕ · ꯰.꯱.꯰</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">ꯅꯦꯇꯤꯕ Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯦꯛꯁꯅꯁꯤꯡ꯫</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ꯫</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">ꯑꯅꯧꯕꯥ ꯐꯣꯜꯗꯔ꯫</string>
@@ -865,7 +874,7 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">ꯃꯐꯝ ꯑꯁꯤꯗꯥ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕꯥ ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫</string>
     <string name="brink_ui_notifications_788011" formatted="false">ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯅꯁꯤꯡ ꯄꯤꯕꯥ꯫</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯅꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯃꯤꯗꯤꯌꯥ ꯀꯟꯠꯔꯣꯂꯁꯤꯡ꯫</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">ꯍꯧꯖꯤꯛ ꯁꯥꯟꯅꯔꯤ꯫</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">ꯍꯧꯖꯤꯛ ꯄ꯭ꯂꯦ ꯇꯧꯔꯤ</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">ꯇꯥꯕꯒꯤ ꯃꯇꯥꯡꯗꯥ꯫</string>
     <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">ꯑꯣꯐꯅꯥ ꯅꯍꯥꯛꯅꯥ ꯄꯥꯝꯂꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡꯒꯤ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯊꯝꯃꯤ꯫</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">ꯑꯣꯐꯂꯥꯏꯟ ꯑꯣꯏꯅꯥ ꯇꯥꯕꯥ꯫</string>
@@ -876,23 +885,23 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">ꯆꯥꯔꯖ ꯇꯧꯕꯥ ꯃꯇꯃꯗꯥ ꯈꯛꯇꯗꯥ꯫</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯑꯣꯄꯟ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ꯫</string>
     <string name="brink_ui_open_library_11e903" formatted="false">ꯑꯣꯄꯟ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ꯫</string>
-    <string name="brink_ui_open_player" formatted="false">ꯑꯣꯄꯟ ꯄ꯭ꯂꯦꯌꯥꯔ꯫</string>
+    <string name="brink_ui_open_player" formatted="false">ꯄ꯭ꯂꯦꯌꯥꯔ ꯍꯥꯡꯗꯣꯀꯎ</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">ꯄ꯭ꯂꯦꯕꯦꯛ ꯍꯧꯔꯀꯄꯥ ꯃꯇꯃꯗꯥ ꯄ꯭ꯂꯦꯌꯥꯔ ꯍꯥꯡꯗꯣꯀꯎ꯫</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">ꯑꯣꯄꯟ ꯁꯣꯔꯁ ꯂꯥꯏꯁꯦꯟꯁꯁꯤꯡ꯫</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">ꯑꯣꯄꯦꯟ ꯑꯥꯞ ꯅꯦꯛꯁꯇꯥ꯫</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">ꯑꯣꯄꯅꯤꯡ ꯑꯦꯄꯤꯁꯣꯗ...</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Up Next ꯍꯥꯡꯗꯣꯀꯎ</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯍꯥꯡꯗꯣꯛꯂꯤ…</string>
     <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink ꯒꯤ ꯃꯤꯀꯨꯞ ꯑꯁꯤꯗꯥ ꯍꯥꯡꯗꯣꯀꯏ꯫</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">ꯈꯟꯕ ꯌꯥꯕ. Brink ꯁꯔꯚꯔ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ: ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯇ ꯑꯗꯨ ꯐꯣꯟ ꯑꯁꯤꯗꯥ ꯂꯩ, ꯑꯃꯁꯨꯡ ꯕꯦꯀꯑꯄꯁꯤꯡ ꯑꯗꯨ ꯅꯍꯥꯛꯀꯤ ꯗ꯭ꯔꯥꯏꯚꯇꯥ ꯂꯩꯕꯥ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯐꯣꯜꯗꯔ ꯑꯃꯈꯛꯇꯗꯥ ꯆꯠꯂꯤ꯫</string>
     <string name="brink_ui_order_6be090" formatted="false">ꯃꯊꯪ ꯃꯅꯥꯎ</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML ꯐꯥꯏꯜ ꯑꯃꯥ ꯁꯦꯕꯥ ꯇꯧꯕꯥ ꯋꯦꯕ ꯑꯦꯗ꯭ꯔꯦꯁ ꯑꯃꯥ ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯣ</string>
     <string name="brink_ui_pause_858e4b" formatted="false">ꯉꯩꯍꯥꯛ ꯂꯦꯞꯄ</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯄꯔꯁꯣꯅꯦꯂꯥꯏꯖ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_play_436e61" formatted="false">ꯁꯥꯟꯅꯕ</string>
+    <string name="brink_ui_play_436e61" formatted="false">ꯄ꯭ꯂꯦ ꯇꯧꯕ</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">ꯍꯦꯗꯐꯣꯟ ꯕꯨꯀꯃꯥꯔꯛ ꯑꯃꯥ ꯁꯦꯚ ꯇꯧꯕꯥ ꯃꯇꯃꯗꯥ ꯁꯣꯔꯠ ꯇꯣꯟ ꯑꯃꯥ ꯄ꯭ꯂꯦ ꯇꯧ꯫</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">ꯑꯔꯣꯏꯕꯥ ꯑꯣꯏꯅꯥ ꯁꯥꯟꯅꯧ꯫</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯅꯧꯕꯥ ꯁꯥꯟꯅꯧ꯫</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">ꯃꯊꯪꯗꯥ ꯁꯥꯟꯅꯧ꯫</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">ꯑꯔꯣꯏꯕꯥ ꯑꯣꯏꯅꯥ ꯄ꯭ꯂꯦ ꯇꯧ</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯅꯧꯕꯥ ꯄ꯭ꯂꯦ ꯇꯧ</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">ꯃꯊꯪꯗꯥ ꯄ꯭ꯂꯦ ꯇꯧ</string>
     <string name="brink_ui_play_over_notifications_91001f" formatted="false">ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯅꯁꯤꯡꯒꯤ ꯃꯊꯛꯇꯥ ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">ꯇꯦꯄꯇꯥ ꯑꯞ ꯅꯦꯛꯁꯠ ꯄ꯭ꯂꯦ ꯇꯧ꯫</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">ꯚꯤꯗꯤꯑꯣ ꯑꯗꯨ ꯑꯣꯗꯤꯑꯣ ꯑꯣꯏꯅꯥ ꯄ꯭ꯂꯦ ꯇꯧ꯫</string>
@@ -905,7 +914,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">ꯄ꯭ꯂꯦꯕꯦꯛ ꯁ꯭ꯄꯤꯗ꯫</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">ꯇꯥꯏꯃꯔ ꯑꯁꯤ ꯂꯣꯏꯔꯕꯥ ꯃꯇꯨꯡꯗꯥ ꯄ꯭ꯂꯦꯕꯦꯛ ꯃꯁꯥ ꯃꯊꯟꯇꯥ ꯂꯦꯄꯆꯩ꯫</string>
     <string name="brink_ui_played_900b1e" formatted="false">ꯁꯥꯟꯅꯈꯤ꯫</string>
-    <string name="brink_ui_player_64aee8" formatted="false">ꯄ꯭ꯂꯦꯌꯥꯔ ꯑꯃꯥ ꯑꯣꯏꯅꯥ꯫</string>
+    <string name="brink_ui_player_64aee8" formatted="false">ꯄ꯭ꯂꯦꯌꯥꯔ</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">ꯄ꯭ꯂꯦꯌꯔꯒꯤ ꯁꯣꯔꯇꯀꯥꯇꯁꯤꯡ꯫</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯀꯤ ꯃꯃꯤꯡ꯫</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯁꯤꯡ꯫</string>
@@ -915,7 +924,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">ꯍꯦꯗꯐꯣꯟ, ꯀꯥ ꯑꯃꯁꯨꯡ Bluetooth ꯗꯤꯚꯥꯏꯁꯁꯤꯡꯗꯥ ꯃꯃꯥꯡꯒꯤ ꯑꯃꯁꯨꯡ ꯃꯊꯪꯒꯤ ꯕꯇꯅꯁꯤꯡ꯫</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">ꯃꯃꯥꯡꯒꯤ ꯑꯃꯁꯨꯡ ꯃꯊꯪꯒꯤ ꯀꯃꯥꯟꯗꯁꯤꯡ ꯑꯁꯤ Bluetooth ꯗꯤꯚꯥꯏꯁꯁꯤꯡ ꯌꯥꯑꯣꯅꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯈꯨꯗꯤꯡꯃꯛꯇꯥ ꯑꯦꯞꯂꯥꯏ ꯇꯧꯏ꯫</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">ꯃꯃꯥꯡꯒꯤ ꯕꯇꯟ꯫</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">ꯄ꯭ꯔꯥꯏꯑꯣꯔꯤꯇꯤ ꯁꯤꯛ ꯑꯦꯛꯌꯨꯔꯦꯁꯤ꯫</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">ꯁꯤꯛ ꯇꯧꯕꯒꯤ ꯑꯦꯛꯌꯨꯔꯦꯁꯤꯗꯥ ꯃꯔꯨ ꯑꯣꯏꯕꯥ ꯄꯤꯕꯥ</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">ꯄ꯭ꯔꯥꯏꯑꯣꯔꯤꯇꯤ ꯁꯣ꯫</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">ꯑꯔꯣꯟꯑꯊꯨꯞ</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ ꯄꯣꯂꯤꯁꯤ꯫</string>
@@ -937,7 +946,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">ꯑꯥꯔꯇꯋꯥꯔꯛ ꯄꯨꯝꯅꯃꯛ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">ꯍꯧꯖꯤꯛ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯤꯌꯨ꯫</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">ꯕꯦꯀꯒ꯭ꯔꯥꯎꯟꯗꯗꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">ꯁꯣ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ ꯎꯠꯂꯤ꯫</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">ꯁꯦꯚ ꯇꯧꯔꯕꯥ Brink ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤꯁꯤꯡꯒꯤꯗꯃꯛ ꯑꯦꯀꯥꯎꯟꯇ ꯑꯁꯤ ꯆꯦꯛ ꯇꯧꯅꯕꯥ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯔꯣ.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">ꯔꯤꯃꯥꯏꯟꯗꯔ ꯇꯧꯕꯒꯤ ꯃꯇꯝ꯫</string>
@@ -966,8 +975,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯁꯦꯃꯒꯠꯂꯨ꯫</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">ꯑꯗꯣꯃꯒꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯁꯦꯃꯒꯠꯄꯥ...</string>
     <string name="brink_ui_resume_listening" formatted="false">ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯇꯥꯕꯥ ꯍꯧꯒꯗꯕꯅꯤ꯫</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">ꯇꯥꯕꯥ ꯁꯣꯔꯇꯀꯠ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯧꯒꯗꯕꯅꯤ꯫</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯔꯤꯋꯥꯏꯟꯗ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">ꯇꯥꯕꯥ ꯃꯈꯥ ꯆꯠꯊꯅꯕꯥ ꯁꯣꯔꯇꯀꯠ</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">ꯃꯈꯥ ꯆꯠꯊꯕꯥ ꯃꯇꯃꯗꯥ ꯔꯤꯋꯥꯏꯟꯗ</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">ꯉꯥꯈꯇꯨꯅ ꯊꯝꯕ</string>
     <string name="brink_ui_retry_942087" formatted="false">ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">ꯑꯦꯄꯤꯁꯣꯗꯀꯤ ꯑꯀꯨꯞꯄꯥ ꯃꯔꯣꯂꯁꯤꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫</string>
@@ -977,7 +986,7 @@
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">ꯃꯤꯅꯠ 5ꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯁꯦꯀꯦꯟꯗ 10, ꯄꯨꯡ ꯑꯃꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯁꯦꯀꯦꯟꯗ 15 ꯑꯃꯁꯨꯡ ꯅꯣꯡꯃꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯁꯦꯀꯦꯟꯗ 30 ꯔꯤꯋꯥꯏꯟꯗ ꯇꯧ꯫</string>
     <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">ꯁꯦꯀꯦꯟꯗ 30ꯗꯒꯤ ꯍꯦꯟꯅꯥ ꯁꯥꯡꯅꯥ ꯊꯃꯖꯤꯜꯂꯕꯥ ꯃꯇꯨꯡꯗꯥ ꯁꯦꯀꯦꯟꯗ 5 ꯔꯤꯋꯥꯏꯟꯗ ꯇꯧ꯫</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS ꯐꯤꯗ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_save_1509f5" formatted="false">ꯀꯟꯕ</string>
+    <string name="brink_ui_save_1509f5" formatted="false">ꯁꯦꯚ ꯇꯧꯕ</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">ꯀꯣꯄꯤ ꯑꯃꯥ ꯁꯦꯚ ꯇꯧ꯫</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯠ ꯑꯣꯏꯅꯥ ꯁꯦꯚ ꯇꯧ꯫</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">ꯑꯅꯧꯕꯥ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯁꯦꯚ ꯇꯧꯕꯥ꯫</string>
@@ -1029,13 +1038,13 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">ꯒꯨꯒꯂꯒꯥ ꯂꯣꯌꯅꯅꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯈ꯭ꯔꯦ꯫</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯂꯥꯞꯅꯥ ꯆꯠꯂꯨ꯫</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">ꯕꯇꯅꯁꯤꯡ ꯊꯥꯗꯣꯀꯎ꯫</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">ꯀꯟꯠꯔꯣꯂꯁꯤꯡ ꯊꯥꯗꯣꯀꯄꯥ꯫</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">ꯁ꯭ꯀꯤꯞ ꯀꯟꯠꯔꯣꯂꯁꯤꯡ</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">ꯗꯦꯇꯥ ꯑꯃꯁꯨꯡ ꯕꯦꯠꯇꯔꯤ ꯁꯦꯚ ꯇꯧꯅꯕꯥ ꯚꯤꯗꯤꯑꯣ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡꯗꯥ ꯚꯤꯗꯤꯑꯣ ꯗꯤꯀꯣꯗ ꯇꯧꯕꯥ ꯊꯥꯗꯣꯀꯎ꯫</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">ꯃꯥꯡꯂꯣꯃꯗꯥ ꯆꯪꯁꯤꯜꯂꯨ꯫</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">ꯏꯟꯠꯔꯣ ꯊꯥꯗꯣꯀꯎ꯫</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">ꯑꯥꯎꯠꯔꯣ ꯊꯥꯗꯣꯀꯄꯥ꯫</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">ꯁꯥꯏꯂꯦꯟꯁ ꯊꯥꯗꯣꯀꯎ꯫</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">ꯇꯞꯅꯥ ꯇꯞꯅꯥ ꯑꯗꯨꯕꯨ ꯑꯀꯛꯅꯕꯥ MP3 ꯐꯥꯏꯜ ꯈꯔꯗꯥ ꯊꯤꯕꯥ꯫ ꯂꯣꯗ ꯇꯧꯔꯕꯥ ꯃꯊꯪꯒꯤ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯗꯨꯗꯥ ꯑꯦꯞꯂꯥꯏ ꯇꯧꯏ꯫</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">MP3 ꯐꯥꯏꯜ ꯈꯔꯗꯥ ꯇꯞꯅꯥ ꯑꯗꯨꯕꯨ ꯆꯞ ꯆꯥꯅꯥ ꯁꯤꯛ ꯇꯧꯏ꯫ ꯂꯣꯗ ꯇꯧꯔꯤꯕꯥ ꯃꯊꯪꯒꯤ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯗꯨꯗꯥ ꯑꯦꯞꯂꯥꯏ ꯇꯧꯏ꯫</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">ꯁ꯭ꯃꯥꯔꯠ ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯁꯤꯡ꯫</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">ꯀ꯭ꯌꯨ ꯍꯣꯡꯗ꯭ꯔꯤꯉꯩꯒꯤ ꯃꯃꯥꯡꯗꯥ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯁ꯭ꯅꯦꯄꯁꯣꯇꯁꯤꯡ꯫ ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯄ꯭ꯂꯦꯕꯦꯛ ꯁ꯭ꯇꯦꯠ ꯑꯗꯨ ꯊꯃꯗꯨꯅꯥ ꯔꯤꯁ꯭ꯇꯣꯔ ꯇꯧꯕꯅꯥ Up Nextꯒꯤ ꯃꯍꯨꯠ ꯁꯤꯜꯂꯤ꯫</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">ꯐꯥꯏꯜ ꯈꯔꯗꯤ ꯃꯄꯨꯡ ꯐꯥꯅꯥ ꯚꯦꯔꯤꯐꯥꯏ ꯇꯧꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫ ꯃꯈꯣꯌꯁꯤꯡ ꯑꯗꯨ ꯍꯣꯡꯗꯣꯛ ꯍꯣꯡꯖꯤꯟ ꯇꯧꯗꯅꯥ ꯊꯃꯈꯤ꯫</string>
@@ -1044,11 +1053,11 @@
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">ꯁ꯭ꯄꯤꯗ ꯑꯃꯁꯨꯡ ꯑꯣꯗꯤꯑꯣ ꯏꯐꯦꯛꯇꯁꯤꯡ꯫</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯑꯣꯏꯅꯥ ꯁ꯭ꯄꯤꯗ ꯑꯃꯁꯨꯡ ꯑꯣꯗꯤꯑꯣ ꯏꯐꯦꯛꯇꯁꯤꯡ ꯀꯁ꯭ꯇꯃꯁ ꯑꯣꯏꯅꯥ ꯁꯦꯝꯕꯥ ꯌꯥꯏ꯫</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">ꯈꯣꯡꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯏꯐꯦꯛꯇꯁꯤꯡ꯫</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">ꯁ꯭ꯛꯕꯥꯔ, ꯋꯥꯔꯤ ꯅꯠꯠꯔꯒꯥ ꯂꯦꯟꯗꯁ꯭ꯀꯦꯞ ꯏꯃꯦꯖ꯫</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">ꯁ꯭ꯛꯕꯥꯔ, ꯁ꯭ꯇꯣꯔꯤ ꯅꯠꯠꯔꯒꯥ ꯂꯦꯟꯗꯁ꯭ꯀꯦꯞ ꯏꯃꯦꯖ</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯄꯣꯖꯤꯁꯟ ꯑꯗꯨꯗꯒꯤ ꯍꯧꯒꯗꯕꯅꯤ꯫</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">ꯇꯥꯕꯥ ꯍꯧꯔꯀꯎ꯫</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts ꯑꯃꯁꯨꯡ ꯑꯇꯩꯒꯤꯗꯃꯛ ꯈꯣꯡꯊꯥꯡꯁꯤꯡ꯫</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯊꯤꯡꯖꯤꯜꯂꯨ ꯑꯃꯁꯨꯡ ꯂꯣꯏꯁꯤꯜꯂꯨ꯫ ꯑꯞ ꯅꯦꯛꯁꯇꯥ ꯂꯩ꯫</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯂꯦꯞꯄꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯊꯤꯡꯖꯤꯜꯂꯨ꯫ Up Next ꯑꯗꯨ ꯂꯩꯔꯤꯒꯅꯤ꯫</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">ꯂꯦꯞꯂꯕꯥ ꯃꯇꯃꯒꯤ ꯃꯍꯨꯠꯇꯥ ꯃꯍꯧꯁꯥꯒꯤ ꯑꯣꯏꯕꯥ ꯕ꯭ꯔꯦꯛ ꯑꯃꯗꯥ ꯂꯦꯄꯀꯅꯨ꯫</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">ꯊꯝꯐꯝ</string>
     <string name="brink_ui_stream_1eec30" formatted="false">ꯇꯨꯔꯦꯜ ꯃꯆꯥ</string>
@@ -1081,14 +1090,14 @@
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">ꯑꯦꯄꯤꯁꯣꯗꯀꯤ ꯑꯀꯨꯞꯄꯥ ꯃꯔꯣꯂꯁꯤꯡ ꯍꯥꯡꯗꯣꯛꯅꯕꯥ ꯑꯣꯐ ꯇꯧ꯫ ꯃꯣꯗ ꯑꯃꯍꯦꯛꯇꯗꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯑꯣꯔꯗꯔ ꯇꯧꯅꯕꯥ ꯔꯣ ꯑꯃꯥ ꯊꯝꯃꯨ꯫</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">ꯃꯗꯨꯒꯤ ꯃꯍꯨꯠꯇꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯀꯤ ꯑꯥꯔꯇꯋꯥꯔꯛ ꯑꯗꯨ ꯎꯠꯅꯕꯥ ꯑꯣꯐ ꯇꯧ꯫</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">ꯑꯦꯄꯤꯁꯣꯗ ꯄꯨꯝꯅꯃꯛ ꯑꯅꯥꯔꯀꯤꯕ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">ꯑꯅꯑꯥꯔꯀꯤꯑꯣꯂꯣꯖꯤ꯫</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">ꯑꯥꯔꯀꯥꯏꯚꯗꯒꯤ ꯂꯧꯊꯣꯛꯄ</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">ꯑꯅꯐꯥꯏꯜ ꯇꯧꯔꯕꯥ꯫</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">ꯈꯅꯒꯠꯂꯕꯥ ꯃꯇꯨꯡ ꯏꯟꯅꯥ꯫</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">ꯈꯅꯒꯠꯂꯕꯁꯤꯡꯒꯤ ꯂꯥꯏꯛ ꯂꯧꯊꯣꯀꯎ</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">ꯑꯅꯞꯂꯦꯗ ꯇꯧꯕꯥ꯫</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">ꯃꯊꯪꯒꯤ ꯃꯊꯛꯇꯥ꯫</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up ꯃꯊꯪꯒꯤ ꯑꯣꯔꯗꯔ ꯇꯧꯕꯥ꯫</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up ꯃꯊꯪꯒꯤ ꯁꯣꯏꯞ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Next ꯑꯣꯔꯗꯔ</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up Next ꯁꯣꯏꯞ</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">ꯑꯣꯗꯤꯑꯣ, ꯚꯤꯗꯤꯑꯣ, ꯀꯥꯔꯗ ꯅꯠꯠꯔꯒꯥ ꯂꯤꯉ꯭ꯛ ꯑꯃꯥ ꯑꯣꯏꯅꯥ ꯃꯤꯅꯤꯠ ꯃꯉꯥ ꯐꯥꯑꯣꯕꯥ꯫</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">ꯂꯤꯉ꯭ꯛ ꯑꯃꯥ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">ꯌꯥꯃꯗ꯭ꯔꯕꯗꯥ ꯃꯤꯅꯤꯃꯝ ꯑꯣꯏꯕꯥ ꯃꯇꯝ ꯑꯗꯨꯒꯥ ꯂꯣꯌꯅꯅꯥ ꯃꯦꯛꯁꯤꯃꯝ ꯑꯃꯥ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
@@ -1125,14 +1134,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">ꯅꯉꯒꯤ ꯃꯤꯡ꯫</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">ꯑꯗꯣꯃꯒꯤ ꯃꯊꯪꯒꯤ ꯑꯐꯕꯥ ꯇꯥꯕꯥ ꯑꯁꯤ ꯃꯐꯝ ꯑꯁꯤꯗꯒꯤ ꯍꯧꯏ꯫</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">ꯅꯍꯥꯛꯀꯤ ꯃꯃꯥꯡꯒꯤ ꯀ꯭ꯌꯨ ꯑꯗꯨ ꯃꯐꯃꯁꯤꯗꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯕꯥ, ꯀ꯭ꯂꯤꯌꯔ ꯇꯧꯔꯕꯥ, ꯁꯣꯔꯠ ꯇꯧꯔꯕꯥ ꯅꯠꯠꯔꯒꯥ ꯃꯍꯨꯠ ꯁꯤꯜꯂꯕꯥ ꯃꯇꯨꯡꯗꯥ ꯊꯣꯔꯀꯏ꯫</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">ꯅꯍꯥꯛꯀꯤ ꯀ꯭ꯌꯨ ꯑꯗꯨ ꯃꯌꯦꯛ ꯁꯦꯡꯂꯦ꯫</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">ꯅꯍꯥꯛꯀꯤ ꯀ꯭ꯌꯨꯗꯥ ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">ꯅꯍꯥꯛꯀꯤ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯗꯨ ꯃꯐꯃꯁꯤꯗꯥ ꯎꯕꯥ ꯐꯪꯒꯅꯤ꯫</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">ꯐꯣꯟ ꯑꯁꯤꯗꯥ ꯂꯩꯔꯤꯕꯥ ꯅꯍꯥꯛꯀꯤ ꯁꯥꯔꯆ ꯍꯤꯁ꯭ꯇꯔꯤ ꯑꯗꯨ ꯂꯧꯊꯣꯛꯀꯅꯤ꯫</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">ꯅꯈꯣꯌꯒꯤ ꯃꯀꯣꯛ ꯊꯣꯡꯕꯥ ꯁꯣꯁꯤꯡ꯫</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">ꯑꯗꯣꯃꯒꯤ ꯍꯤꯔꯃꯁꯤꯡ꯫</string>
     <string name="brink_youtube_empty">ꯁꯣꯔꯁ ꯑꯁꯤꯒꯤꯗꯃꯛꯇꯥ ꯚꯦꯔꯤꯐꯥꯏ ꯇꯧꯔꯕꯥ ꯚꯤꯗꯤꯑꯣ ꯑꯃꯠꯇꯥ ꯐꯪꯗꯦ꯫</string>
     <string name="brink_youtube_link_label">YouTube ꯆꯦꯅꯦꯜ, ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯠ, ꯅꯠꯔꯒꯥ ꯚꯤꯗꯤꯑꯣ ꯂꯤꯉ꯭ꯛ꯫</string>
-    <string name="brink_youtube_lookup">ꯃꯊꯛꯇꯥ ꯌꯦꯡꯎ꯫</string>
+    <string name="brink_youtube_lookup">ꯊꯤꯗꯨꯅꯥ ꯌꯦꯡꯎ</string>
     <string name="brink_youtube_open">YouTube ꯗꯥ ꯍꯥꯡꯗꯣꯀꯈꯤ꯫</string>
     <string name="brink_youtube_open_link">YouTube ꯂꯤꯉ꯭ꯛ ꯑꯃꯥ ꯍꯥꯡꯗꯣꯀꯎ꯫</string>
     <string name="brink_youtube_podcasts">YouTube ꯗꯥ ꯂꯩꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ꯫</string>

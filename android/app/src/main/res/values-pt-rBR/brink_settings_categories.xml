@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Velocidade, som e salto</string>
+    <string name="brink_settings_category_general_summary">Velocidade de reprodução padrão, efeitos de áudio e botões de salto</string>
+    <string name="brink_settings_category_playback">Reprodução e Hora de dormir</string>
+    <string name="brink_settings_category_playback_summary">Reprodução automática, retomada, timers e exibição do reprodutor</string>
+    <string name="brink_settings_category_up_next_summary">Ação ao tocar, aleatório e ações de deslize da fila</string>
+    <string name="brink_settings_category_home_sections_summary">Mostre ou oculte a seção Continuar ouvindo</string>
+    <string name="brink_settings_category_notifications_summary">Controles de mídia, tela de bloqueio e novos episódios</string>
+    <string name="brink_settings_category_appearance">Aparência</string>
+    <string name="brink_settings_category_appearance_summary">Tema, capas, widgets e atalhos</string>
+    <string name="brink_settings_category_inbox">Listas de episódios</string>
+    <string name="brink_settings_category_inbox_summary">Botões de episódio, janelas de lançamento, agrupamento e filtros</string>
+    <string name="brink_settings_category_storage">Armazenamento e dados</string>
+    <string name="brink_settings_category_storage_summary">Uso, limpeza, local e dados móveis</string>
+    <string name="brink_settings_category_auto_archive">Arquivamento automático</string>
+    <string name="brink_settings_category_auto_archive_summary">Arquive episódios ouvidos e inativos</string>
+    <string name="brink_settings_category_auto_download_summary">Próximos, novos episódios, playlists e limites</string>
+    <string name="brink_settings_category_auto_add">Adicionar automaticamente aos Próximos</string>
+    <string name="brink_settings_category_auto_add_summary">Adicione os lançamentos dos podcasts escolhidos</string>
+    <string name="brink_settings_category_headphones_summary">Botões de anterior e próximo, som dos favoritos</string>
+    <string name="brink_settings_category_import_export">Importar e exportar</string>
+    <string name="brink_settings_category_import_export_summary">OPML, outros apps e backups</string>
+    <string name="brink_settings_category_privacy_summary">O que o Brink guarda e onde</string>
+    <string name="brink_settings_category_advanced_summary">Precisão de busca e cache</string>
+    <string name="brink_settings_category_help">Ajuda e feedback</string>
+    <string name="brink_settings_category_help_summary">Problemas de reprodução e diagnóstico</string>
+    <string name="brink_settings_category_about_summary">Avalie o Brink, licenças e versão</string>
+    <string name="brink_settings_group_general">Geral</string>
+    <string name="brink_settings_group_queue">Sua fila</string>
+    <string name="brink_settings_group_storage">Downloads e armazenamento</string>
+    <string name="brink_settings_group_privacy">Privacidade e avançado</string>
+    <string name="brink_settings_group_help">Ajuda e suporte</string>
+</resources>

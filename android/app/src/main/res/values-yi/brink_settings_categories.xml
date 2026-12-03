@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">שנעלקייט, קלאַנג און איבערשפּרינגען</string>
+    <string name="brink_settings_category_general_summary">גרונט־שנעלקייט פֿון הערן, אַודיאָ־עפֿעקטן און איבערשפּרינג־קנעפּלעך</string>
+    <string name="brink_settings_category_playback">שפּילן און שלאָף־צייט</string>
+    <string name="brink_settings_category_playback_summary">אויטאָ־שפּילן, פֿאָרזעצן, טיימערס און פּלייער־אויסשטעלונג</string>
+    <string name="brink_settings_category_up_next_summary">טאַפּ־אַקציע, מישן און שלעפּ־אַקציעס אין דער ריי</string>
+    <string name="brink_settings_category_home_sections_summary">ווײַזן אָדער באַהאַלטן די שורה „פֿאָרזעצן הערן“</string>
+    <string name="brink_settings_category_notifications_summary">מעדיע־קאָנטראָלס, שליסל־עקראַן און נײַע עפּיזאָדן</string>
+    <string name="brink_settings_category_appearance">אויסזען און געפֿיל</string>
+    <string name="brink_settings_category_appearance_summary">טעמע, בילדער, וויזשעטס און קורצוועגן</string>
+    <string name="brink_settings_category_inbox">עפּיזאָד־רשימות</string>
+    <string name="brink_settings_category_inbox_summary">עפּיזאָד־קנעפּלעך, אַרויסגעב־פֿענצטער, גרופּירן און פֿילטערס</string>
+    <string name="brink_settings_category_storage">אָפּהיטונג און דאַטן</string>
+    <string name="brink_settings_category_storage_summary">באַניץ, רייניקן, אָרט און מאָביל־דאַטן</string>
+    <string name="brink_settings_category_auto_archive">אויטאָ־אַרכיוו</string>
+    <string name="brink_settings_category_auto_archive_summary">אַרכיווירן געהערטע און אומאַקטיווע עפּיזאָדן</string>
+    <string name="brink_settings_category_auto_download_summary">הער־ריי, נײַע עפּיזאָדן, פּלײַליסטן און לימיטן</string>
+    <string name="brink_settings_category_auto_add">אויטאָ־צולייגן צו הער־ריי</string>
+    <string name="brink_settings_category_auto_add_summary">צולייגן נײַע אַרויסגאַבעס פֿון אויסגעקליבענע פּאָדקאַסטן</string>
+    <string name="brink_settings_category_headphones_summary">פֿריִערדיקע און קומענדיקע קנעפּלעך, קלעזמער־קלאַנג</string>
+    <string name="brink_settings_category_import_export">אימפּאָרט און עקספּאָרט</string>
+    <string name="brink_settings_category_import_export_summary">OPML, אַנדערע אַפּס און באַקאַפּס</string>
+    <string name="brink_settings_category_privacy_summary">וואָס Brink היט און וווּ</string>
+    <string name="brink_settings_category_advanced_summary">זוך־גענויקייט און קעש</string>
+    <string name="brink_settings_category_help">הילף און קאָמענטאַר</string>
+    <string name="brink_settings_category_help_summary">שפּיל־פּראָבלעמען און דיאַגנאָסטיק</string>
+    <string name="brink_settings_category_about_summary">אָפּשאַצן Brink, ליצענזן און ווערסיע</string>
+    <string name="brink_settings_group_general">אַלגעמיין</string>
+    <string name="brink_settings_group_queue">דײַן ריי</string>
+    <string name="brink_settings_group_storage">דאַונלאָודז און אָפּהיטונג</string>
+    <string name="brink_settings_group_privacy">פּריוואַטקייט און אַוואַנסירטע</string>
+    <string name="brink_settings_group_help">הילף און שטיצע</string>
+</resources>

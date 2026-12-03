@@ -11,9 +11,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,6 +25,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
@@ -147,8 +146,12 @@ internal fun LazyListScope.brinkSearchCharts(
         val shelf = shelves[category.genre]
         if (shelf?.rows?.isNotEmpty() != true && (offline || shelf != null)) continue
         item(key = "chart:$region:${category.genre}") {
-            SectionHeading(stringResource(R.string.brink_onboarding_top_chart, brinkUiLabel(category.name)))
-            BrinkChartShelfHandoff(shelf, ranked = false, openShow = openShow)
+            Column(Modifier.fillMaxWidth().padding(top = BrinkSpacing.section), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                Text(stringResource(R.string.brink_onboarding_top_chart, brinkUiLabel(category.name)),
+                    Modifier.padding(horizontal = BrinkSpacing.large).semantics { heading() },
+                    style = MaterialTheme.typography.headlineSmallEmphasized.brinkDiscoverDisplay())
+                BrinkChartShelfHandoff(shelf, ranked = false, openShow = openShow)
+            }
         }
     }
     if (!offline && categoriesFailed) item(key = "category-charts-unavailable") {
@@ -166,10 +169,10 @@ private fun BrinkTrendingHeading(region: String, selectedRegion: String, onRegio
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(R.string.brink_onboarding_top_chart, BrinkRegions.label(region)), Modifier.weight(1f).semantics { heading() },
-            style = MaterialTheme.typography.headlineSmallEmphasized)
+            style = MaterialTheme.typography.headlineMediumEmphasized.brinkDiscoverDisplay())
         Box {
-            FilledTonalIconButton(onClick = { expanded = true }) {
-                Icon(Icons.Default.ArrowDropDown, stringResource(R.string.brink_ui_discover_and_search_region_7c735e))
+            FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); expanded = true }, shapes = IconButtonDefaults.shapes()) {
+                Icon(BrinkSymbols.ArrowDropDown, stringResource(R.string.brink_ui_discover_and_search_region_7c735e))
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 val countries = remember {
@@ -179,7 +182,7 @@ private fun BrinkTrendingHeading(region: String, selectedRegion: String, onRegio
                 (listOf("") + countries).forEach { code ->
                     DropdownMenuItem(
                         text = { Text(BrinkRegions.label(code)) },
-                        trailingIcon = if (selectedRegion == code) ({ Icon(Icons.Default.Check, null) }) else null,
+                        trailingIcon = if (selectedRegion == code) ({ Icon(BrinkSymbols.Check, null) }) else null,
                         onClick = {
                             expanded = false
                             feedback(BrinkHaptic.Selection)
@@ -194,14 +197,8 @@ private fun BrinkTrendingHeading(region: String, selectedRegion: String, onRegio
 
 @Composable
 private fun BrinkChartStatus(message: Int, retry: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large),
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(message), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        TextButton(onClick = retry) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+    EmptyCollection(stringResource(message), "", style = BrinkEmptyStyle.Search, compact = true) {
+        BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), onClick = retry)
     }
 }
 
@@ -228,14 +225,16 @@ private fun BrinkChartShelf(rows: List<BrinkRankedShow>, ranked: Boolean, openSh
         flingBehavior = rememberSnapFlingBehavior(listState),
         contentPadding = PaddingValues(horizontal = BrinkSpacing.large),
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large),
+        verticalAlignment = Alignment.Bottom,
     ) {
         items(rows, key = { it.show.id }) { row -> BrinkChartTile(row, ranked) { openShow(row.show) } }
     }
 }
 
 private val ChartCoverSize = 152.dp
-private val RankedChartCoverSize = 176.dp
-private val ChartRankSize = 88.dp
+private val FeaturedChartCoverSize = 216.dp
+private val FeaturedChartRankSize = 88.dp
+private val ChartRankSize = 64.dp
 private val ChartRankOverlap = 14.dp
 
 private fun chartRankShape(rank: Int) = BrinkShapes.Ranks.let { it[(rank - 1).mod(it.size)] }
@@ -243,6 +242,7 @@ private fun chartRankShape(rank: Int) = BrinkShapes.Ranks.let { it[(rank - 1).mo
 @Composable
 private fun BrinkChartTile(row: BrinkRankedShow, ranked: Boolean, onClick: () -> Unit) {
     val show = row.show
+    val featured = ranked && row.rank == 1
     val feedback = LocalBrinkFeedback.current
     val rank = if (ranked) {
         val locale = LocalConfiguration.current.locales[0]
@@ -250,44 +250,58 @@ private fun BrinkChartTile(row: BrinkRankedShow, ranked: Boolean, onClick: () ->
     } else null
     BrinkChartArtwork(
         ranked = ranked,
-        modifier = Modifier.clip(RoundedCornerShape(BrinkPodcastTileCornerRadius))
+        featured = featured,
+        modifier = Modifier.clip(MaterialTheme.shapes.extraLarge)
             .clickable(role = Role.Button) { feedback(BrinkHaptic.Selection); onClick() }
             .semantics { contentDescription = if (rank == null) show.title else "$rank, ${show.title}" },
-        badge = { modifier -> if (rank != null) BrinkChartRank(row, rank, modifier) },
+        badge = { modifier, size -> if (rank != null) BrinkChartRank(row, rank, size, modifier) },
+        title = {
+            Text(show.title, Modifier.padding(horizontal = BrinkSpacing.small).semantics { hideFromAccessibility() },
+                style = if (featured) MaterialTheme.typography.titleMediumEmphasized else MaterialTheme.typography.titleSmallEmphasized,
+                minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        },
     ) { modifier ->
         Cover(show.artwork, modifier, artworkUrl = show.artworkUrl,
-            cornerRadius = BrinkPodcastTileCornerRadius, sampleColorsFromImage = ranked)
+            cornerRadius = 24.dp, sampleColorsFromImage = ranked)
     }
 }
 
 @Composable
 private fun BrinkChartArtwork(
     ranked: Boolean,
+    featured: Boolean,
     modifier: Modifier = Modifier,
-    badge: @Composable (Modifier) -> Unit,
+    badge: @Composable (Modifier, Dp) -> Unit,
+    title: @Composable () -> Unit,
     cover: @Composable (Modifier) -> Unit,
 ) {
-    val coverSize = if (ranked) RankedChartCoverSize else ChartCoverSize
-    val rankInset = if (ranked) ChartRankSize - ChartRankOverlap else 0.dp
-    Box(modifier.size(width = coverSize + rankInset, height = coverSize)) {
-        if (ranked) badge(Modifier.align(Alignment.BottomStart))
-        cover(Modifier.align(Alignment.TopEnd).size(coverSize))
+    val coverSize = if (featured) FeaturedChartCoverSize else ChartCoverSize
+    val badgeSize = if (featured) FeaturedChartRankSize else ChartRankSize
+    val rankInset = if (ranked) badgeSize - ChartRankOverlap else 0.dp
+    Column(modifier.width(coverSize + rankInset), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        Box(Modifier.fillMaxWidth().height(coverSize)) {
+            if (ranked) badge(Modifier.align(Alignment.BottomStart), badgeSize)
+            cover(Modifier.align(Alignment.TopEnd).size(coverSize))
+        }
+        title()
     }
 }
 
 @Composable
-private fun BrinkChartRank(row: BrinkRankedShow, rank: String, modifier: Modifier) {
+private fun BrinkChartRank(row: BrinkRankedShow, rank: String, size: Dp, modifier: Modifier) {
     val swatch = rememberCoverSwatch(row.show.artwork, row.show.artworkUrl)
     val pastel = swatch?.background?.takeUnless { it == BrinkArtworkTones.neutral.background }
     val fill = pastel ?: MaterialTheme.colorScheme.surfaceContainerHigh
     val polygon = remember(row.rank) { chartRankShape(row.rank) }
     val density = LocalDensity.current
-    BrinkShapedBadge(polygon, fill, modifier, size = ChartRankSize) {
-        Text(rank, Modifier.semantics { hideFromAccessibility() },
-            style = MaterialTheme.typography.displaySmallEmphasized.copy(
+    val numerals = rank.count(Char::isDigit).coerceAtLeast(1)
+    val fontSize = size * minOf(.60f, 1.36f / numerals)
+    BrinkShapedBadge(polygon, fill, modifier, size = size) {
+        Text(rank, Modifier.padding(end = ChartRankOverlap).semantics { hideFromAccessibility() },
+            style = MaterialTheme.typography.displaySmallEmphasized.brinkDiscoverDisplay().copy(
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             ),
-            fontSize = with(density) { 38.dp.toSp() }, lineHeight = with(density) { 44.dp.toSp() },
+            fontSize = with(density) { fontSize.toSp() }, lineHeight = with(density) { (fontSize * 1.15f).toSp() },
             color = BrinkArtworkTones.ink(fill), maxLines = 1)
     }
 }
@@ -298,13 +312,14 @@ internal fun BrinkChartShelfSkeleton(ranked: Boolean) {
         modifier = Modifier.fillMaxWidth().brinkLoadingSemantics(),
         contentPadding = PaddingValues(horizontal = BrinkSpacing.large),
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large),
+        verticalAlignment = Alignment.Bottom,
         userScrollEnabled = false,
     ) {
         items(if (ranked) 3 else 5) { index ->
-            BrinkChartArtwork(ranked, badge = { modifier ->
+            BrinkChartArtwork(ranked, featured = ranked && index == 0, badge = { modifier, size ->
                 val polygon = remember(index) { chartRankShape(index + 1) }
-                BrinkSkeletonBlock(modifier.size(ChartRankSize), polygon.toShape())
-            }) { modifier ->
+                BrinkSkeletonBlock(modifier.size(size), polygon.toShape())
+            }, title = { BrinkSkeletonBlock(Modifier.fillMaxWidth(.82f).height(32.dp), MaterialTheme.shapes.small) }) { modifier ->
                 BrinkSkeletonBlock(modifier, RoundedCornerShape(BrinkPodcastTileCornerRadius), artwork = true)
             }
         }

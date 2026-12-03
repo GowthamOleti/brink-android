@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">গতি, শব্দ আৰু স্কিপ</string>
+    <string name="brink_settings_category_general_summary">শুনাৰ ডিফল্ট গতি, অডিঅ\' ইফেক্ট আৰু স্কিপ বুটাম</string>
+    <string name="brink_settings_category_playback">প্লেবেক আৰু বেডটাইম</string>
+    <string name="brink_settings_category_playback_summary">অটোপ্লে, পুনৰ আৰম্ভ কৰা, টাইমাৰ আৰু প্লেয়াৰ ডিছপ্লে\'</string>
+    <string name="brink_settings_category_up_next_summary">টেপ কাৰ্য, শ্বাফল আৰু শাৰীৰ স্ৱাইপ কাৰ্য</string>
+    <string name="brink_settings_category_home_sections_summary">শুনা অব্যাহত ৰাখক শেল্ফ দেখুৱাওক বা লুকুৱাওক</string>
+    <string name="brink_settings_category_notifications_summary">মিডিয়া নিয়ন্ত্ৰণ, লক স্ক্ৰীন আৰু নতুন খণ্ড</string>
+    <string name="brink_settings_category_appearance">লুক এণ্ড ফীল</string>
+    <string name="brink_settings_category_appearance_summary">থীম, আৰ্টৱৰ্ক, ৱিজেট আৰু শ্বৰ্টকাট</string>
+    <string name="brink_settings_category_inbox">খণ্ডৰ তালিকা</string>
+    <string name="brink_settings_category_inbox_summary">খণ্ডৰ বুটাম, ৰিলিজ ৱিণ্ড\', গোটবদ্ধকৰণ আৰু ফিল্টাৰ</string>
+    <string name="brink_settings_category_storage">ষ্ট\'ৰেজ আৰু ডেটা</string>
+    <string name="brink_settings_category_storage_summary">ব্যৱহাৰ, পৰিষ্কাৰ, অৱস্থান আৰু মোবাইল ডেটা</string>
+    <string name="brink_settings_category_auto_archive">স্বয়ংক্ৰিয় পুৰালেখ</string>
+    <string name="brink_settings_category_auto_archive_summary">শুনা আৰু নিষ্ক্ৰিয় খণ্ড পুৰালেখ কৰক</string>
+    <string name="brink_settings_category_auto_download_summary">আগন্তুক তালিকা, নতুন খণ্ড, প্লেলিষ্ট আৰু সীমা</string>
+    <string name="brink_settings_category_auto_add">আগন্তুক তালিকাত স্বয়ংক্ৰিয়ভাৱে যোগ কৰক</string>
+    <string name="brink_settings_category_auto_add_summary">বাছনি কৰা পডকাষ্টৰ নতুন খণ্ড যোগ কৰক</string>
+    <string name="brink_settings_category_headphones_summary">আগৰ আৰু পিছৰ বুটাম, বুকমাৰ্কৰ শব্দ</string>
+    <string name="brink_settings_category_import_export">আমদানি আৰু ৰপ্তানি</string>
+    <string name="brink_settings_category_import_export_summary">OPML, অন্য এপ আৰু বেকআপ</string>
+    <string name="brink_settings_category_privacy_summary">Brink-এ কি আৰু কত ৰাখে</string>
+    <string name="brink_settings_category_advanced_summary">সীকৰ নিখুঁততা আৰু কেশ্বিং</string>
+    <string name="brink_settings_category_help">সহায় আৰু মতামত</string>
+    <string name="brink_settings_category_help_summary">প্লেবেকৰ সমস্যা আৰু ডায়গ\'ষ্টিক</string>
+    <string name="brink_settings_category_about_summary">Brink ৰেট কৰক, অনুজ্ঞাপত্ৰ আৰু সংস্কৰণ</string>
+    <string name="brink_settings_group_general">সাধাৰণ</string>
+    <string name="brink_settings_group_queue">আপোনাৰ শাৰী</string>
+    <string name="brink_settings_group_storage">ডাউনলোড আৰু ষ্ট\'ৰেজ</string>
+    <string name="brink_settings_group_privacy">গোপনীয়তা আৰু উন্নত</string>
+    <string name="brink_settings_group_help">সহায় আৰু সমৰ্থন</string>
+</resources>

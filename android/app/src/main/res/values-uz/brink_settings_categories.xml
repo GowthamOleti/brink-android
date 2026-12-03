@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Tezlik, tovush va o‘tkazib yuborish</string>
+    <string name="brink_settings_category_general_summary">Standart tinglash tezligi, audio effektlar va o‘tkazib yuborish tugmalari</string>
+    <string name="brink_settings_category_playback">Ijro va uyqu rejimi</string>
+    <string name="brink_settings_category_playback_summary">Avtoijro, davom ettirish, taymerlar va pleyer ko‘rinishi</string>
+    <string name="brink_settings_category_up_next_summary">Bosish amali, aralashtirish va navbatdagi surish amallari</string>
+    <string name="brink_settings_category_home_sections_summary">“Tinglashni davom ettirish” bo‘limini ko‘rsatish yoki yashirish</string>
+    <string name="brink_settings_category_notifications_summary">Media boshqaruvi, qulflangan ekran va yangi epizodlar</string>
+    <string name="brink_settings_category_appearance">Ko‘rinish va uslub</string>
+    <string name="brink_settings_category_appearance_summary">Mavzu, muqova, vidjetlar va yorliqlar</string>
+    <string name="brink_settings_category_inbox">Epizodlar ro‘yxati</string>
+    <string name="brink_settings_category_inbox_summary">Epizod tugmalari, chiqish muddatlari, guruhlash va filtrlar</string>
+    <string name="brink_settings_category_storage">Xotira va ma’lumotlar</string>
+    <string name="brink_settings_category_storage_summary">Foydalanish, tozalash, joylashuv va mobil internet</string>
+    <string name="brink_settings_category_auto_archive">Avtomatik arxiv</string>
+    <string name="brink_settings_category_auto_archive_summary">Tinglangan va faol bo‘lmagan epizodlarni arxivlash</string>
+    <string name="brink_settings_category_auto_download_summary">Keyingi, yangi epizodlar, pleylistlar va cheklovlar</string>
+    <string name="brink_settings_category_auto_add">Keyingiga avtomatik qo‘shish</string>
+    <string name="brink_settings_category_auto_add_summary">Tanlangan podkastlarning yangi sonlarini qo‘shish</string>
+    <string name="brink_settings_category_headphones_summary">Oldingi va keyingi tugmalar, xatcho‘p tovushi</string>
+    <string name="brink_settings_category_import_export">Import va eksport</string>
+    <string name="brink_settings_category_import_export_summary">OPML, boshqa ilovalar va zaxira nusxalar</string>
+    <string name="brink_settings_category_privacy_summary">Brink nimani va qayerda saqlaydi</string>
+    <string name="brink_settings_category_advanced_summary">Qidiruv aniqligi va keshlash</string>
+    <string name="brink_settings_category_help">Yordam va fikr-mulohaza</string>
+    <string name="brink_settings_category_help_summary">Ijro muammolari va diagnostika</string>
+    <string name="brink_settings_category_about_summary">Brink’ni baholash, litsenziyalar va versiya</string>
+    <string name="brink_settings_group_general">Umumiy</string>
+    <string name="brink_settings_group_queue">Sizning navbatingiz</string>
+    <string name="brink_settings_group_storage">Yuklashlar va xotira</string>
+    <string name="brink_settings_group_privacy">Maxfiylik va murakkab sozlamalar</string>
+    <string name="brink_settings_group_help">Yordam va qo‘llab-quvvatlash</string>
+</resources>

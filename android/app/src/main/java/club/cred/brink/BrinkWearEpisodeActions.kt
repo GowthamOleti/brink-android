@@ -41,7 +41,7 @@ class BrinkWearEpisodeActionReceiver : BroadcastReceiver() {
             finished = true; timeout?.let(main::removeCallbacks)
             MediaController.releaseFuture(future)
             Wearable.getMessageClient(app).sendMessage(node, BrinkWearProtocol.RESULT_PATH,
-                BrinkWearCodec.encodeResult(BrinkWearResult(success, if (success) "" else if (handoff != null) "The phone could not continue this episode. Open Brink on the phone and try again." else "The phone queue changed. Refresh Up Next and try again.")))
+                BrinkWearCodec.encodeResult(BrinkWearResult(success, if (success) "" else app.getString(if (handoff != null) R.string.brink_ui2_wear_handoff_failed else R.string.brink_ui2_wear_queue_changed))))
             lease.close(); pending.finish()
         }
         timeout = Runnable { finish(false) }.also { main.postDelayed(it, 8_000) }

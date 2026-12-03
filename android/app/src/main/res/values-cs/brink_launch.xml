@@ -86,7 +86,7 @@
     <string name="brink_apple_sign_in_unavailable">Přihlášení do Apple je momentálně nedostupné. Zkuste to prosím znovu.</string>
     <string name="brink_apple_sign_in_waiting">Dokončete přihlašování pomocí Apple v prohlížeči a poté se vraťte na Brink.</string>
     <string name="brink_apple_signed_in">Přihlášeno přes Apple</string>
-    <string name="brink_assistant_description">Najděte epizody v Brink, spravujte Up Next, ukládejte stažené soubory a záložky, ovládejte přehrávání a nastavte časovač vypnutí.</string>
+    <string name="brink_assistant_description">Hledejte epizody v Brink, spravujte „Nadcházející“, ukládejte stažené soubory a záložky, ovládejte přehrávání a nastavte časovač vypnutí.</string>
     <string name="brink_assistant_playback_channel">Požadavky na přehrávání</string>
     <string name="brink_assistant_playback_message">Klepnutím na oznámení Brink otevřete epizodu a poté stiskněte Přehrát.</string>
     <string name="brink_assistant_playback_title">Otevřít epizodu v Brink</string>
@@ -128,7 +128,7 @@
     <string name="brink_bedtime_update">Aktualizovat časovač</string>
     <string name="brink_bottom_player">Spodní navigace</string>
     <string name="brink_car_download_episode">Stáhni díl</string>
-    <string name="brink_car_queue_last">Přidat na konec Up Next</string>
+    <string name="brink_car_queue_last">Přidat na konec seznamu „Nadcházející“</string>
     <string name="brink_car_queue_next">Přehraj jako další</string>
     <string name="brink_card_cover">Obal</string>
     <string name="brink_card_editorial">Redakční</string>
@@ -137,7 +137,7 @@
     <string name="brink_card_preparing">Příprava náhledu…</string>
     <string name="brink_card_preview">Sdílet náhled karty</string>
     <string name="brink_card_retry_preview">Znovu zkusit náhled</string>
-    <string name="brink_card_split">Rozdělit</string>
+    <string name="brink_card_split">Rozdělené</string>
     <string name="brink_card_style">Styl</string>
     <string name="brink_continue_empty">Nic rozposlouchaného</string>
     <string name="brink_continue_empty_support">Epizody, které začnete, se zde objeví, jakmile přejdete na něco jiného.</string>
@@ -189,7 +189,7 @@
     <string name="brink_empty_inbox_yesterday">Včera žádná vydání</string>
     <string name="brink_empty_internet_settings">Nastavení internetu</string>
     <string name="brink_empty_liked">Žádné díly se srdíčkem</string>
-    <string name="brink_empty_liked_support">Jako epizodu ji najdete zde.</string>
+    <string name="brink_empty_liked_support">Dejte epizodě srdíčko a najdete ji tady.</string>
     <string name="brink_empty_offline">Žádné připojení k internetu</string>
     <string name="brink_empty_offline_chapters">Chcete-li načíst značky kapitol pro tuto epizodu, připojte se k internetu.</string>
     <string name="brink_empty_offline_inbox">Připojte se a zkontrolujte, zda vaše sledované podcasty neobsahují nové epizody.</string>
@@ -205,8 +205,8 @@
     <string name="brink_empty_playlist">Tento seznam skladeb je prázdný</string>
     <string name="brink_empty_playlist_support">Pomocí nabídky epizody ji přidejte do tohoto seznamu skladeb.</string>
     <string name="brink_empty_playlists">Zatím žádné playlisty</string>
-    <string name="brink_empty_queue">Nahoru Další je prázdné</string>
-    <string name="brink_empty_queue_search">Žádné odpovídající epizody v seznamu Další</string>
+    <string name="brink_empty_queue">Seznam „Nadcházející“ je prázdný</string>
+    <string name="brink_empty_queue_search">Žádné odpovídající epizody v seznamu „Nadcházející“</string>
     <string name="brink_empty_recent_listening">Žádný nedávný poslech</string>
     <string name="brink_empty_recent_listening_support">Poslechněte si epizodu a uvidíte zde aktivitu za posledních 30 dní.</string>
     <string name="brink_empty_search_support">Zkuste jiné vyhledávání nebo vymažte vyhledávací pole.</string>
@@ -229,7 +229,7 @@
     <string name="brink_history_undated">Neznámé datum poslechu</string>
     <string name="brink_history_yesterday">Včera</string>
     <string name="brink_home_filter_priority">Priorita</string>
-    <string name="brink_home_filter_releases">Filtr se uvolní</string>
+    <string name="brink_home_filter_releases">Filtrovat vydání</string>
     <string name="brink_home_filter_this_week">Tento týden</string>
     <string name="brink_home_filter_yesterday">Včera</string>
     <string name="brink_inbox_expected_empty">Dnes ani zítra se neočekává žádné vydání.</string>
@@ -257,6 +257,7 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Dokončená předplatná jsou zachována. Importujte soubor znovu a zkuste to znovu; existující sledování jsou přeskočena.</string>
     <string name="brink_label_customize_inbox">Přizpůsob Inbox</string>
     <string name="brink_label_delete">Smazat %1$s?</string>
+    <string name="brink_bookmark_delete_title">Smazat tuto záložku?</string>
     <string name="brink_label_downloaded">%1$d staženo</string>
     <string name="brink_label_episode_artwork">Artwork epizody: %1$s</string>
     <string name="brink_label_episodes">%1$d epizod</string>
@@ -280,13 +281,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nebyly nalezeny žádné Sonos reproduktory. Ujistěte se, že je tento telefon na stejném Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d z %2$d zkontrolováno · %3$d sledováno · %4$d nedostupné</string>
     <string name="brink_label_page">strana %1$d</string>
-    <string name="brink_label_played_inactive">Hráno: %1$s · Neaktivní: %2$s</string>
+    <string name="brink_label_played_inactive">Přehráno: %1$s · Neaktivní: %2$s</string>
     <string name="brink_label_podcast_import">Import podcastů</string>
     <string name="brink_label_preview_of_the_first_episodes">Náhled prvních %1$d epizod</string>
     <string name="brink_label_releases_from">Vydání z</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Odeberte %1$s a jeho zvuk z tohoto zařízení. Toto nelze vrátit zpět.</string>
     <string name="brink_label_remove_from">Odebrat z %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Odstraňte offline kopie až %1$d vybraných epizod. Aktuálně přehrávané kopie nebo kopie v pořadí Další jsou zachovány. Epizody a uložené momenty zůstanou ve vaší knihovně.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Odstranit offline kopie až %1$d vybraných epizod. Kopie, které se právě přehrávají nebo jsou v seznamu „Nadcházející“, zůstanou zachovány. Epizody a uložené momenty zůstanou ve vaší knihovně.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Odebrat %1$d čekajících epizod. Přehrávaná epizoda se stále přehrává a seznam můžete obnovit z historie fronty.</string>
     <string name="brink_label_rows">Řádky</string>
     <string name="brink_label_saved_at">Uloženo v %1$s</string>
@@ -297,12 +298,12 @@
     <string name="brink_label_selected">%1$d vybráno</string>
     <string name="brink_label_share_podcasts">Sdílejte %1$d podcasty</string>
     <string name="brink_label_show">Pořad</string>
-    <string name="brink_label_shuffle_up_next">Zamíchat Další</string>
+    <string name="brink_label_shuffle_up_next">Zamíchat „Nadcházející“</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamuje zvuk vydavatele přímo. Oříznutí ticha a zvýšení hlasitosti se vztahují pouze na tento telefon.</string>
     <string name="brink_label_sort">Seřaď</string>
     <string name="brink_label_speaker_controls">Ovládání reproduktorů</string>
     <string name="brink_label_speakers_on_this_wi_fi">Reproduktory na tomto Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Zastavte se a pokračujte na telefonu</string>
+    <string name="brink_label_stop_and_continue_on_phone">Zastavit a pokračovat v telefonu</string>
     <string name="brink_label_stop_import">Zastavit import</string>
     <string name="brink_label_unhide">Zobraz</string>
     <string name="brink_label_use_mobile_data">Používejte mobilní data</string>
@@ -324,7 +325,7 @@
     <string name="brink_library_empty_folder">V této složce nejsou žádné pořady</string>
     <string name="brink_library_find_follows">Najděte podcasty a začněte budovat svou knihovnu.</string>
     <string name="brink_library_folder_actions">Akce složky</string>
-    <string name="brink_library_folder_selected_count">Ukazuje · %1$d vybráno</string>
+    <string name="brink_library_folder_selected_count">Pořady · vybráno: %1$d</string>
     <string name="brink_library_hide_played">Skrývat přehrané pořady</string>
     <string name="brink_library_large_grid">Velká mřížka</string>
     <string name="brink_library_liked">Se srdíčkem</string>
@@ -361,8 +362,8 @@
     <string name="brink_nav_inbox">Doručená pošta</string>
     <string name="brink_notification_refresh_channel">Obnovení podcastu</string>
     <string name="brink_notification_refresh_progress">%1$d z %2$d ukazuje</string>
-    <string name="brink_notification_refreshing">Osvěžující podcasty</string>
-    <string name="brink_notification_reminder_body">Vaše podcasty a další jsou připraveny, když jste vy.</string>
+    <string name="brink_notification_refreshing">Obnovování podcastů</string>
+    <string name="brink_notification_reminder_body">Vaše podcasty a „Nadcházející“ jsou připraveny, až budete vy.</string>
     <string name="brink_notification_reminder_channel">Poslech připomenutí</string>
     <string name="brink_notification_reminder_title">Čas na dobrý poslech</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -380,7 +381,7 @@
     <string name="brink_onboarding_google">Pokračujte s Googlem</string>
     <string name="brink_onboarding_guest">Pokračuj bez účtu</string>
     <string name="brink_onboarding_import_action">Importuj</string>
-    <string name="brink_onboarding_import_detail">Přeneste si podcasty, které již sledujete z Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Přeneste si podcasty, které již sledujete v Pocket Casts a dalších podcastových aplikacích.</string>
     <string name="brink_onboarding_import_progress">%1$d z %2$d zkontrolováno</string>
     <string name="brink_onboarding_import_skip">Zatím přeskočte</string>
     <string name="brink_onboarding_import_summary">%1$d sleduje · %2$d již sleduje · %3$d není k dispozici</string>
@@ -414,13 +415,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Žádné odpovídající pořady. Vyzkoušejte snímky obrazovky s viditelnými celými názvy pořadů.</string>
     <string name="brink_onboarding_screenshot_read_as">Číst jako %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink nemohl přečíst tyto snímky obrazovky. Vyberte jiné obrázky a zkuste to znovu.</string>
-    <string name="brink_onboarding_screenshot_review">Zkontrolujte zápasy</string>
+    <string name="brink_onboarding_screenshot_review">Zkontrolovat shody</string>
     <string name="brink_onboarding_screenshot_review_detail">Vyberte pořady, které chcete sledovat.</string>
     <string name="brink_onboarding_screenshot_scanning">Hledání názvů podcastů…</string>
     <string name="brink_onboarding_screenshot_tip_library">V Pocket Casts otevřete Podcasty, klepněte na nabídku se třemi tečkami a v části Rozvržení vyberte Seznam.</string>
     <string name="brink_onboarding_screenshot_tip_names">Udržujte názvy pořadů plně viditelné. Můžete si vybrat až 10 snímků obrazovky.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink čte obrázky na tomto zařízení a pravděpodobně používá názvy show pro hledání v adresáři.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Prohlédněte si zápasy a vyberte, které pořady budete sledovat.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Zkontrolujte nalezené shody a vyberte, které pořady chcete sledovat.</string>
     <string name="brink_onboarding_screenshot_title">Nahraj snímky obrazovky</string>
     <string name="brink_onboarding_screenshot_unavailable">Vyhledávání podcastů není dostupné. Znovu se připojte a zkuste to znovu.</string>
     <string name="brink_onboarding_search">Hledej podcasty</string>
@@ -431,13 +432,15 @@
     <string name="brink_onboarding_start">Začněte poslouchat</string>
     <string name="brink_onboarding_suggestions">Vyber podcasty ke sledování</string>
     <string name="brink_onboarding_suggestions_detail">Na začátek sleduj pár pořadů. Tvůj kanál se kolem nich rozroste.</string>
+    <string name="brink_onboarding_follow_requirement">K dokončení nastavení aplikace Brink je potřeba sledovat alespoň %1$d podcastů.</string>
+    <string name="brink_onboarding_follow_progress">%1$d z %2$d podcastů</string>
     <string name="brink_onboarding_tap_to_continue">Pokračuj klepnutím kamkoli</string>
     <string name="brink_onboarding_top_chart">Nejlepší v %1$s</string>
     <string name="brink_onboarding_topics">Vyber, co tě baví</string>
     <string name="brink_onboarding_topics_detail">Klepni na témata, která ti sedí. Brink se učí dál, jak posloucháš.</string>
     <string name="brink_open_show">Otevři pořad</string>
     <string name="brink_playback_audio">Rychlost a zvuk</string>
-    <string name="brink_playback_autoplay">Pokračujte v hraní po Up Next</string>
+    <string name="brink_playback_autoplay">Pokračovat v přehrávání po „Nadcházející“</string>
     <string name="brink_playback_custom_audio">Přizpůsobte rychlost a zvuk</string>
     <string name="brink_playback_custom_skip">Přizpůsobte tlačítka přeskakování</string>
     <string name="brink_playback_defaults_summary">Používají podcasty, které se řídí výchozím nastavením aplikace.</string>
@@ -461,7 +464,7 @@
     <string name="brink_player_move_later">Přesunout %1$s později</string>
     <string name="brink_player_move_to_top_of_more">Přesuňte %1$s na začátek Více</string>
     <string name="brink_player_position">Pozice přehrávání</string>
-    <string name="brink_player_prioritize_more_actions">Upřednostnit více akcí</string>
+    <string name="brink_player_prioritize_more_actions">Upřednostnit akce z nabídky „Více“</string>
     <string name="brink_player_prioritize_more_actions_hint">Vyberte, které zkratky se v části Více zobrazí jako první.</string>
     <string name="brink_player_speed_description">Rychlost přehrávání %1$skrát</string>
     <string name="brink_player_strip">Pruh přehrávače</string>
@@ -478,7 +481,7 @@
     <string name="brink_podcast_settings_pin_summary">Otevřete tento podcast z domovské obrazovky</string>
     <string name="brink_podcast_settings_playback_summary">Rychlost, zvuk a přeskakování</string>
     <string name="brink_podcast_settings_playlists_summary">Zahrňte tento podcast do chytrých seznamů skladeb</string>
-    <string name="brink_podcast_settings_priority">Upřednostněte domov</string>
+    <string name="brink_podcast_settings_priority">Upřednostnit na stránce „Domů“</string>
     <string name="brink_podcast_settings_queue_summary">Přidávat nové díly do nadcházejících</string>
     <string name="brink_podcast_settings_sort_group">Řazení a seskupování</string>
     <string name="brink_podcast_settings_title">Nastavení podcastu</string>
@@ -490,6 +493,7 @@
     <string name="brink_profile_photo_picker_failed">Výběr fotek se nepodařilo otevřít. Zkuste to znovu.</string>
     <string name="brink_profile_remove_photo">Odebrat fotku</string>
     <string name="brink_profile_system_notifications">Systémová upozornění</string>
+    <string name="brink_profile_backup_account_detail">Správa záloh a procházení uložených verzí.</string>
     <string name="brink_profile_theme">Světlý a tmavý režim</string>
     <string name="brink_profile_view_stats">Zobraz statistiky poslechu</string>
     <string name="brink_publisher_ad_skip">Přeskočit reklamu označenou majitelem stránek</string>
@@ -498,15 +502,15 @@
     <string name="brink_queue_history_add_missing">Přidejte chybějící epizody</string>
     <string name="brink_queue_history_replace">Nahraď nadcházející</string>
     <string name="brink_queue_history_replace_description">Uložené epizody nahradí čekající epizody. Přehrávaná epizoda zůstane tam, kde je.</string>
-    <string name="brink_queue_history_replace_title">Nahradit frontu Další?</string>
+    <string name="brink_queue_history_replace_title">Nahradit frontu „Nadcházející“?</string>
     <string name="brink_queue_open_inbox">Otevři Inbox</string>
     <string name="brink_queue_play_time">Přehrát · %1$s</string>
     <string name="brink_queue_row_time_left">%1$s zbývá</string>
     <string name="brink_queue_search">Hledej v nadcházejících</string>
     <string name="brink_queue_search_count">%1$d z %2$d epizod se shoduje</string>
-    <string name="brink_queue_search_failed">Další se nepodařilo vyhledat</string>
+    <string name="brink_queue_search_failed">Hledání v seznamu „Nadcházející“ se nezdařilo</string>
     <string name="brink_queue_search_hint">Pořad, epizoda nebo poznámka</string>
-    <string name="brink_queue_searching">Vyhledávání dále…</string>
+    <string name="brink_queue_searching">Hledání v seznamu „Nadcházející“…</string>
     <string name="brink_queue_time_known">%1$s · %2$s známé</string>
     <string name="brink_queue_time_left">%1$s · %2$s zbývá</string>
     <string name="brink_search_bookmarks">Hledej záložky</string>
@@ -517,8 +521,8 @@
     <string name="brink_select_shown">Vyberte zobrazeno</string>
     <string name="brink_settings_home_sections">Sekce na Domů</string>
     <string name="brink_settings_update_preferences">Aktualizuj předvolby</string>
-    <string name="brink_show_listened">%1$s z %2$s poslouchalo</string>
-    <string name="brink_show_listened_unknown_duration">%1$s poslouchal</string>
+    <string name="brink_show_listened">Poslechnuto %1$s z %2$s</string>
+    <string name="brink_show_listened_unknown_duration">Poslechnuto %1$s</string>
     <string name="brink_sleep_timer_notification">Brink časovač vypnutí</string>
     <string name="brink_sleep_timer_remaining">Zbývající čas</string>
     <string name="brink_stats_all_time">Za celou dobu</string>
@@ -533,7 +537,12 @@
     <string name="brink_strip_timer_off">Časovač vypnutý</string>
     <string name="brink_strip_timer_on">Časovač zapnutý</string>
     <string name="brink_sync_checking">Kontrola Google Drive pro vaši knihovnu…</string>
-    <string name="brink_sync_continue_offline">Pokračujte, dokud synchronizace čeká</string>
+    <string name="brink_sync_continue_offline">Pokračujte, zatímco Brink kontroluje</string>
+    <string name="brink_sync_recovery_waiting">Čeká se, až bude knihovna připravena k obnovení</string>
+    <string name="brink_sync_recovery_review">V tomto účtu Google byla nalezena záloha</string>
+    <string name="brink_sync_recovery_permission">Povolte přístup ke Google Drive pro kontrolu zálohy Brink</string>
+    <string name="brink_sync_recovery_failed">Aplikaci Brink se nepodařilo vyhledat zálohu. Vaše knihovna je v tomto telefonu v bezpečí.</string>
+    <string name="brink_sync_recovery_retry">Vyhledat zálohu</string>
     <string name="brink_sync_failed">Synchronizaci Google nelze dokončit. Vaše místní knihovna je uložena v tomto telefonu.</string>
     <string name="brink_sync_no_backup">V tomto účtu Google zatím není uložena žádná knihovna</string>
     <string name="brink_sync_now">Synchronizuj</string>
@@ -553,19 +562,19 @@
     <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Zohledněte rychlost přehrávání ve zbývajícím čase přehrávače</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Akce</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Přidáním záložky se vrátíte k jejímu přesnému časovému razítku nebo uložíte poznámku.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Přidejte epizody do Další z jejich nabídek.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Přidávejte epizody do seznamu „Nadcházející“ z jejich nabídek.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Přidejte budoucí vydání z vybraných podcastů. Když povolíte pravidlo, stávající epizody se nepřidají.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Přidat importované soubory do Další</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Přidat importované soubory do seznamu „Nadcházející“</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Přidat nové epizody</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Přidejte ovládací prvky přehrávání a přímé trasy do vaší knihovny.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Přidat pořad na domovskou obrazovku</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Přidat na konec Up Next</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Přidat na konec seznamu „Nadcházející“</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Přidat do seznamu skladeb</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Přidej do fronty</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Upravte zbývající čas</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Pokročilé</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Po 24 hodinách. Uchovává ruční kopie, lajky, záložky a další.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Po 24 hodinách. Uchovává ruční stahování, lajky, záložky a epizody jako další.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Po 24 hodinách. Zachová ruční kopie, srdíčka, záložky a „Nadcházející“.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Po 24 hodinách. Zachová ručně stažené, srdíčka, záložky a epizody v seznamu „Nadcházející“.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Vše</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Všechny následující pořady</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Všechny podcasty</string>
@@ -573,7 +582,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Povolit pravidla stahování na pozadí</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Už používáte Brink? Obnovte svou knihovnu</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Při změně výchozího nastavení také resetujte vlastní nastavení seznamu epizod</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Vždy zobrazit Další v tmavých barvách</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Vždy zobrazovat „Nadcházející“ v tmavých barvách</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Prázdný výběr zahrnuje všechny sledované pořady.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Volitelná upomínka na tomto telefonu; dodání může být zpožděno ovládáním baterie Android.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Libovolná složka</string>
@@ -599,7 +608,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archiv přehraných epizod</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Archivované epizody jsou ve vašem kanálu skryté. Offline kopie a čekající položky fronty jsou odstraněny; historie poslechu, lajky a záložky zůstanou uloženy.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archivuje přehrávanou epizodu a přehraje další</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Domluvte si zakázkovou objednávku…</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Uspořádat vlastní pořadí…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Artwork a ovládání přehrávání</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Kresba na zamykací obrazovce</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Před přehráním epizody, která není stažena, se zeptejte</string>
@@ -609,7 +618,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Limit automatického přidání</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Auto archiv</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Automatické stahování</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatický archiv uchovává aktuální epizodu, další a záložky. Obnovené epizody jsou chráněny před limitem epizod.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatická archivace zachová aktuální epizodu, „Nadcházející“ a záložky. Obnovené epizody jsou chráněny před limitem epizod.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Automatické zálohování používá neměřené připojení</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Automatické zálohování se zastaví. Vaše stávající cloudové zálohy a místní knihovna budou zachovány.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Automatický limit stahování na pořad</string>
@@ -618,9 +627,9 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Automatické zálohování Disku se na tomto telefonu zastaví. Vaše knihovna zde a vaše zálohy v Google Drive jsou uloženy.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Automatické stahování playlistů</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Nastavení automatické fronty se nepodařilo načíst.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatická pravidla uchovávají aktuální epizodu, další a záložky. Oblíbené epizody jsou zachovány, pokud není povoleno výše. Zrušením archivace se obnoví viditelnost bez opětovného stahování.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automaticky Další</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatické další podcasty</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatická pravidla zachovávají aktuální epizodu, „Nadcházející“ a záložky. Epizody se srdíčkem zůstanou zachovány, pokud to není povoleno výše. Zrušením archivace se obnoví viditelnost bez opětovného stahování.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatické „Nadcházející“</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcasty pro automatické „Nadcházející“</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Automatická práce čeká na dostatečnou baterii a úložiště. Android to může zpozdit. Mezipaměť streamování je dočasná; použijte Stáhnout pro uloženou offline kopii.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Automaticky sledovat podcast při přehrávání jedné z jeho epizod</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Automatické přehrávání</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink stáhne každou uloženou epizodu znovu do nového umístění a odstraní starou kopii. Epizody se streamují, dokud nebude dokončena jejich nová kopie.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink pro Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink nemá žádné účty, reklamy, analýzy ani sledování. Vaše knihovna, historie poslechu a statistiky zůstanou v tomto telefonu;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink zůstane černá, bílá a šedá; umělecké dílo dodává barvu.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink zůstává černý, bílý a šedý; barvu dodávají obaly.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink webové stránky</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Uložte celou epizodu do mezipaměti během streamování</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Zrušit</string>
@@ -654,21 +663,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Změnit časovač</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Změny se týkají tohoto podcastu</string>
     <string name="brink_ui_chapters_983137" formatted="false">Kapitoly</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Vyhledejte nové epizody pro upozornění, automatické Up Next a stahování. Otevření představení vždy osvěží.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Kontrolovat nové epizody kvůli upozorněním, automatickému „Nadcházející“ a stahování. Otevření pořadu ho vždy obnoví.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Vyberte zálohu Brink Android</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Vyberte sbírku z knihovny.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Vyberte nové trvání nebo konec</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Vyberte předvolbu nebo nastavte vlastní odpočítávání.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Vyberte složku</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Vyberte, jak znovu začne večerka.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Zvolte, jak daleko hráč skočí dozadu a dopředu.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Zvolte, jak daleko přehrávač skočí dozadu a dopředu.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Vyberte intervaly pro tento podcast</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Vyberte soubor OPML</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Vyberte podcasty</string>
     <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Vyberte zkratky a jejich pořadí. Ostatní zůstávají pod Více.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Vyberte pořady</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Vyberte pořady z jejich nastavení pořadu. Stávající stažené soubory jsou při změně tohoto limitu zachovány.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Zvolte tlačítko hlavního řádku a přejeďte první frontou. Explicitní přehrávání a akce ve frontě zůstávají v části Více.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Zvolte hlavní tlačítko řádku a první přejetí ve frontě. Výslovné akce „Přehraj“ a akce fronty zůstávají v nabídce „Více“.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">V nastavení Android vyberte zvuk a vibrace nové epizody</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Vyberte témata k personalizaci objevování</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Vyberte si až 100 podcastů. Příjemci mohou importovat tento soubor OPML; obsahuje odkazy na kanály a žádnou historii poslechu.</string>
@@ -693,7 +702,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Zavři přehrávač</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Zavři hledání</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Zavřít výběr</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Zavřít zobrazit záložky</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Zavřít záložky pořadu</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Barva</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompaktní widget přehrávače</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Připojit Google Drive</string>
@@ -710,7 +719,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Aktuální díl</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Aktuální časovač</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Vlastní mediální akce</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Vlastní objednávka</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Vlastní pořadí</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Vlastní přehrávání</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Vlastní intervaly přeskakování</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Denní připomenutí poslechu</string>
@@ -727,7 +736,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Odpoj</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Odpojit Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Odpojit Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Objevte a vyhledejte oblast</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Oblast pro objevování a hledání</string>
     <string name="brink_ui_display_34e108" formatted="false">Zobrazit</string>
     <string name="brink_ui_done_11a676" formatted="false">Hotovo</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Stáhnout všechny…</string>
@@ -738,14 +747,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Stáhnout nyní · povolit mobilní data</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Stahujte seznamy skladeb automaticky</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Stáhněte si znovu grafiku podcastu a epizody</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Stáhnout Up Next automaticky</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Stáhnout Nahoru Další</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Automaticky stahovat „Nadcházející“</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Stáhnout „Nadcházející“</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Stáhnout při sledování</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Stažené</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Stahování přes mobilní data</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Zástupce stahování</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Délka</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Trvání příkazů zohledňuje již vyslechnutý čas.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Řazení podle délky zohledňuje již poslechnutý čas.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Upravit jméno</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Ukončete přehrávání</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Akce epizody</string>
@@ -773,7 +782,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Najít v přepisu</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Najděte podcasty</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Vyhledá dokončené soubory podcastů a obnoví jejich offline odkazy. Zvuk je v tomto zařízení uchováván; nic se nestahuje ani nemaže.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Dokončete tuto epizodu a přehrajte si další v Up Next</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Dokončit tuto epizodu a přehrát další ze seznamu „Nadcházející“</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Opravit stahování</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Název složky</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Složky</string>
@@ -783,14 +792,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Sledujte zdroj RSS</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Sledujte každý podcast v exportovaném souboru předplatného</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Sledujte přehrávání</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Sledujte pořady, které hrajete</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Sledované pořady, hodnocení Líbí se mi, Další, seznamy skladeb, záložky, průběh poslechu, profil a předvolby. Stažené zvukové soubory a importované zvukové soubory zůstanou v telefonu. Zálohy jsou soukromá data aplikací ve vašem Google Drive; nesynchronizují se s iCloud ani neslučují změny mezi zařízeními.</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Sledovat pořady, které přehráváte</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Sledované pořady, srdíčka, „Nadcházející“, seznamy skladeb, záložky, průběh poslechu, profil a předvolby. Stažené zvukové soubory a importované zvukové soubory zůstanou v telefonu. Zálohy jsou soukromá data aplikace ve vašem Google Drive; nesynchronizují se s iCloud ani neslučují změny mezi zařízeními.</string>
     <string name="brink_ui_following_344b42" formatted="false">Sleduješ</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Získejte upozornění, když tento pořad vydá epizodu</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Jdi se ukázat</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Přejít na pořad</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive zálohy a přenosné soubory pro obnovu</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Skupinové epizody</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Skupina nezařazených pořadů, které sdílejí kategorii. Dokud nevytvoříte složku, nic se nezmění.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Seskupit epizody</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Seskupit nezařazené pořady, které sdílejí kategorii. Dokud nevytvoříte složku, nic se nezmění.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Průvodci a detaily kontaktu</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptická zpětná vazba</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Máte potíže?</string>
@@ -798,9 +807,9 @@
     <string name="brink_ui_help_b79cac" formatted="false">Pomoc</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Nápověda na webu</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Skrýt oznámení při pozastavení</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Skryjte vybrané epizody, odeberte jejich offline kopie a odeberte je z Další. Aktuální epizoda je zachována. To se mi líbí, záložky a historie poslechu zůstanou uloženy. Při zrušení archivace se znovu nestáhne.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Skryjte tuto epizodu a odstraňte její stažení a čekající položku Up Next. Stav poslechu, lajky a záložky zůstanou uloženy. Aktuální epizoda je zachována.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Skryjte tuto epizodu, odstraňte její offline kopii a odeberte ji z Další. Aktuální epizoda je zachována. To se mi líbí, záložky a historie poslechu zůstanou uloženy.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Skrýt vybrané epizody, odstranit jejich offline kopie a odebrat je ze seznamu „Nadcházející“. Aktuální epizoda zůstane zachována. Srdíčka, záložky a historie poslechu zůstanou uloženy. Zrušení archivace je znovu nestahuje.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Skrýt tuto epizodu a odstranit její stažený soubor a čekající položku v seznamu „Nadcházející“. Stav poslechu, srdíčka a záložky zůstanou uloženy. Aktuální epizoda zůstane zachována.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Skrýt tuto epizodu, odstranit její offline kopii a odebrat ji ze seznamu „Nadcházející“. Aktuální epizoda zůstane zachována. Srdíčka, záložky a historie poslechu zůstanou uloženy.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Historie</string>
     <string name="brink_ui_home_3a7869" formatted="false">Domů</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Domovská obrazovka</string>
@@ -821,8 +830,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Zdědit výchozí pořadí řazení a seskupení</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Inteligentní obnovení přehrávání</string>
     <string name="brink_ui_interests_756aae" formatted="false">Zájmy</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Úvod, konec a životopis</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Ponechte si kopii aktuální epizody a Další jako seznam skladeb. Up Next se sám o sobě nemění.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Úvod, závěr a pokračování</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Uložit kopii aktuální epizody a seznamu „Nadcházející“ jako seznam skladeb. Samotný seznam „Nadcházející“ se nezmění.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Uschovejte si kopii souboru</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Uchovávejte nejnovější epizody</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Udržujte obrazovku vzhůru</string>
@@ -838,14 +847,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Knihovna</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Licence a upozornění na software s otevřeným zdrojovým kódem obsažený v Brink. Zahrnuté zdrojové soubory jsou k dispozici níže.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licence a potvrzení o zdroji</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Jako vybrané</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Dát srdíčko vybraným</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Pouze oblíbené epizody</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limit na představení</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Název seznamu</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Poslechněte si několik epizod a zde se zobrazí vaše nejlepší pořady.</string>
     <string name="brink_ui_listened_320591" formatted="false">Poslechnuté</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Čas připomenutí poslechu</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Doba poslechu zahrnuje historii poslechu tohoto telefonu. Ušetřený čas se počítá od začátku statistik. Statistiky nejsou součástí záloh.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Doba poslechu zahrnuje historii poslechu tohoto telefonu. Ušetřený čas se počítá od začátku statistik. Statistiky jsou součástí záloh; obnovení zálohy nahradí statistiky tohoto telefonu.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Celkový počet poslechů, ušetřený čas a vaše roční rekapitulace začínají znovu od nuly. Historie poslechu je uchovávána.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Načíst další podcasty</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Načítání kapitol…</string>
@@ -856,12 +865,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Správa stahování</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Ruční čištění</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ruční stahování používá nastavení mobilních dat výše</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ruční stahování používá nastavení mobilních dat v části Úložiště a využití dat</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ruční stahování používá nastavení mobilních dat v části Úložiště a data</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Označit jako přehrané</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark hrál</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Označit jako přehrané</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Označit nehrané</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max. minut</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Objednávka mediální akce</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Pořadí mediálních akcí</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min. minut</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Více akcí</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Více</string>
@@ -871,10 +880,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Posuň dřív</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Přesunout stávající stažené soubory</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Posuň později</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Přesunout se zobrazí nahoru nebo dolů. Nové pořady končí.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Přesouvejte pořady nahoru nebo dolů. Nové pořady se přidají na konec.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Přesunutím pořadu sem jej odstraníte z předchozí složky.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Název</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Nativní materiál 3 Expresivní · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Nativní Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Akce nové epizody</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nové epizody</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Nová složka</string>
@@ -900,7 +909,7 @@
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Oznámení a ovládání médií</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">Nyní se hraje</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">poslechu</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Vypnuto zachová stahování epizod, které se vám líbily</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Když je vypnuto, stažené epizody se srdíčkem zůstanou zachovány</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Poslech offline</string>
     <string name="brink_ui_older_03281c" formatted="false">Starší</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Online výsledky nejsou k dispozici</string>
@@ -913,8 +922,8 @@
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Otevřete přehrávač při zahájení přehrávání</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Open source licence</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Otevři seznam Nadcházející</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Úvodní epizoda…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Otevírá v tuto chvíli v Brink</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Otevírání epizody…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Otevře se v tomto okamžiku v Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Volitelný. Brink nemá žádné servery: váš účet zůstane v tomto telefonu a zálohy budou chodit pouze do soukromé složky na vašem Disku.</string>
     <string name="brink_ui_order_6be090" formatted="false">Pořadí</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Vložte webovou adresu, která obsluhuje soubor OPML</string>
@@ -923,11 +932,11 @@
     <string name="brink_ui_play_436e61" formatted="false">Přehraj</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Při uložení záložky sluchátek přehrát krátký tón</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Přehraj díl</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Hrát jako poslední</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Hrát nejnovější</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Přehrát jako poslední</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Přehrát nejnovější</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Přehraj jako další</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Přehrajte si oznámení</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Play Up Next na klepnutí</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Přehrávat přes oznámení</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Přehrát „Nadcházející“ klepnutím</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Přehrát video jako zvuk</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Přehrávání</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Přehrávání změněno. Zkuste tyto akce otevřít znovu.</string>
@@ -948,7 +957,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Předchozí a následující tlačítka na sluchátkách, autech a Bluetooth zařízeních</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Předchozí a následující příkazy platí pro každý podcast, včetně zařízení Bluetooth.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Předchozí tlačítko</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Upřednostněte přesnost vyhledávání</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Upřednostnit přesnost přetáčení</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioritní pořad</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Soukromí</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Zásady ochrany osobních údajů</string>
@@ -970,7 +979,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Aktualizujte všechna umělecká díla</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Obnovte nyní</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Obnovte podcasty na pozadí</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Obnovit show</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Obnovit pořad</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Obnovit pořady</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Obnovte, abyste v tomto účtu zkontrolovali uložené Brink knihovny.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Čas připomenutí</string>
@@ -999,8 +1008,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Obnovte svou knihovnu</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Obnovování vaší knihovny…</string>
     <string name="brink_ui_resume_listening" formatted="false">Pokračujte v poslechu</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Zkratka pro obnovení poslechu</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Pokračovat v přetáčení</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Zkratka „Pokračovat v poslechu“</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Přetočení zpět při pokračování</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Retence</string>
     <string name="brink_ui_retry_942087" formatted="false">Zkus to znovu</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Zkuste znovu podrobnosti o epizodě</string>
@@ -1062,26 +1071,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Přihlášeni pomocí Googlu</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Přeskoč zpět</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Tlačítka přetáčení</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Přeskočit ovládací prvky</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Ovládání přeskakování</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Vynechejte dekódování videa ve video podcastech, abyste ušetřili data a baterii</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Přeskoč vpřed</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Přeskoč úvod</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Přeskočit outro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Přeskočit závěr</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Přeskočte ticho</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Pomalejší, ale přesné vyhledávání v některých souborech MP3. Platí pro další načtenou epizodu.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Pomalejší, ale přesné přetáčení v některých souborech MP3. Platí pro další načtenou epizodu.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Chytré seznamy skladeb</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snímky uložené před změnami fronty. Obnovení nahradí Další, přičemž zachová aktuální epizodu a její stav přehrávání.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snímky uložené před změnami fronty. Obnovení nahradí „Nadcházející“ a zachová aktuální epizodu a stav jejího přehrávání.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Některé soubory se nepodařilo ověřit jako úplné. Byly zachovány beze změny.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Seřaď díly</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Zvuk a vibrace</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Rychlost a zvukové efekty</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Rychlost a zvukové efekty lze přizpůsobit pro každý podcast.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Rychlost a efekty</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Obrázek čtverce, příběhu nebo krajiny</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Čtvercový obrázek, příběh nebo obrázek na šířku</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Začněte na aktuální pozici</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Začněte poslouchat</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Kroky pro Apple Podcasts, Spotify, Pocket Casts a další</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Zastavte a zavřete tuto epizodu. Up Next zůstává.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Zastavit a zavřít tuto epizodu. „Nadcházející“ zůstává.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Zastavte se v přirozené přestávce namísto stanoveného času.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Úložiště</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Online</string>
@@ -1091,7 +1100,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">To je zatím vše</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Epizodu se nepodařilo načíst. Vaše knihovna je nezměněna.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">První dvě akce se zobrazí na obrazovce upozornění a uzamčení. Android Auto může ukázat více.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Přehrávaná epizoda a Další jsou vždy zachovány.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Přehrávaná epizoda a „Nadcházející“ jsou vždy zachovány.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Vydavatel nezahrnul poznámky k epizodě.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Přepis vydavatele neobsahuje žádný čitelný text. Poznámky k epizodě jsou stále k dispozici.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Motiv</string>
@@ -1116,19 +1125,19 @@
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Zrušte archiv všech epizod</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Vrať z archivu</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">Nezařazeno</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Na rozdíl od vybraných</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Odebrat srdíčko vybraným</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Nepřehrané</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Další</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Nadcházející</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Nahoru Další objednávka</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Nahoru Další přejetí</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Pořadí v „Nadcházející“</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Přejetí v „Nadcházející“</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Až pět minut jako zvuk, video, karta nebo odkaz</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Použijte odkaz</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Použijte maximum alespoň tak dlouho, jako je minimum.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Maximum musí být alespoň stejně dlouhé jako minimum.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Použít výchozí nastavení aplikace</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Použijte výchozí nastavení aplikace nebo zvolte pravidla pro tento pořad.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Použijte pro tento podcast různé rychlosti a efekty</string>
-    <string name="brink_ui_use_library_order_3b7603" formatted="false">Použijte knihovní řád</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Použít pořadí knihovny</string>
     <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Použijte svůj poslední časovač večerky</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Používá vaše automatické stahování nastavení sítě a baterie</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">Zesílení hlasu</string>
@@ -1138,7 +1147,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Co je zachráněno</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Co vyniklo?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Když je dosaženo limitu</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Když Up Next skončí, pokračujte v přehrávání další nepřehrané epizody z pořadu, seznamu skladeb, seznamu Stažených souborů nebo Oblíbených, ze kterého jste naposledy hráli</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Když „Nadcházející“ skončí, pokračovat v přehrávání další nepřehrané epizody z pořadu, seznamu skladeb, stažených nebo seznamu „Se srdíčkem“, ze kterého jste naposledy poslouchali</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Při přehrávání zvuku a otevřeném Brink</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Jen Wi-Fi</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Široký widget přehrávače</string>
@@ -1148,7 +1157,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">S poznámkami</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Práce s Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Během kontroly můžete tento list zavřít.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Vaše aktuální přehrávání, Další, stahování a historie poslechu zůstanou nezměněny.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Vaše aktuální přehrávání, „Nadcházející“, stažené soubory a historie poslechu zůstanou beze změny.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Vaše epizody, stažené soubory, záložky a historie poslechu zůstanou v knihovně.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Vaše sledované pořady, epizody a stažené soubory zůstanou ve vaší knihovně. Inteligentní seznamy skladeb používající tuto složku je třeba nejprve upravit.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Tvůj Inbox</string>

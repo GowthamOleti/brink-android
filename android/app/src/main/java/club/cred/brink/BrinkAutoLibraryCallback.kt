@@ -232,7 +232,7 @@ internal class BrinkAutoLibraryCallback(
             try { future.get() }
             catch (failure: Exception) {
                 if (failure.cause is IllegalArgumentException) session.sendError(controller, SessionError(SessionError.ERROR_BAD_VALUE,
-                    if (search) "No matching local podcast or episode. Try a followed show's name." else "This episode is unavailable. Choose another item."))
+                    context.getString(if (search) R.string.brink_ui2_auto_no_search_match else R.string.brink_ui2_auto_episode_unavailable)))
             }
         } }, { it.run() })
         return future

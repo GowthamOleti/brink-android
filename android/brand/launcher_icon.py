@@ -218,6 +218,7 @@ def write(path, text):
 def generate(root):
     root = Path(root)
     segs, bw = bars(MARK_BOX, 54, 54)
+    welcome_segs, welcome_bw = bars(MARK_BOX, 36, 36)
     app_res, wear_res = root / "app/src/main/res", root / "wear/src/main/res"
     note = (f"Brink mark (iOS lattice) on the 108 dp adaptive canvas: {f(MARK_BOX)} dp outline, farthest ink {f(MARK_RADIUS)} dp from"
             " the centre, inside the 66 dp safe zone.")
@@ -226,6 +227,8 @@ def generate(root):
             "Orange gradient across the visible 72 dp: the iOS AppIcon.icon fill, mapped to sRGB.", aapt=True),
         "drawable/ic_launcher_foreground.xml": vd(108, 108, vd_glass_bars(segs, bw),
             note + "\n     A translucent white rim (the iOS glass edge), then each bar white to peach, top to bottom.", aapt=True),
+        "drawable/brink_welcome_mark.xml": vd(72, 72, vd_background(72, 72, 0, 72) + vd_flat_bars(welcome_segs, welcome_bw, WHITE),
+            "Welcome mark on the visible 72 dp canvas with opaque white bars.", aapt=True),
         "drawable/ic_launcher_monochrome.xml": vd(108, 108, vd_flat_bars(segs, bw, WHITE),
             note + "\n     Themed icons (Android 13+) tint this; the Black and Graphite icons draw it as white bars."),
         "drawable/ic_launcher_foreground_ink.xml": vd(108, 108, vd_flat_bars(segs, bw, INK), note + "\n     Ink bars for the White icon."),

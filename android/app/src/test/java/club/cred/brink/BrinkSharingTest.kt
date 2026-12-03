@@ -42,7 +42,7 @@ class BrinkSharingTest {
     }
 
     @Test fun shareTextIncludesQuoteTimeAndBothLinks() {
-        val text = BrinkShareLinks.shareText(episode, 90_000, quote = "  A   memorable\nline ")
+        val text = BrinkShareLinks.shareText(RuntimeEnvironment.getApplication(), episode, 90_000, quote = "  A   memorable\nline ")
         assertTrue(text.startsWith("“A memorable line”"))
         assertTrue(text.contains("From 1:30"))
         assertTrue(text.contains("https://cdn.example.com/e1.mp3#t=90"))
@@ -52,13 +52,13 @@ class BrinkSharingTest {
 
     @Test fun bookmarkSharingIncludesItsSavedTimestampAndPassageButNeverItsPrivateNote() {
         val bookmark = Bookmark(episode.id, 95_000, "Private personal note", "A memorable line")
-        val text = requireNotNull(BrinkBookmarkSharing.text(episode, bookmark))
+        val text = requireNotNull(BrinkBookmarkSharing.text(RuntimeEnvironment.getApplication(), episode, bookmark))
         assertTrue(text.contains("From 1:35"))
         assertTrue(text.contains("A memorable line"))
         assertFalse(text.contains("Private personal note"))
         assertTrue(text.contains("#t=95"))
         assertEquals(95_000L, BrinkShareLinks.parse(Uri.parse(text.substringAfter("Open in Brink: ")))?.startMs)
-        assertNull(BrinkBookmarkSharing.text(episode, bookmark.copy(episodeId = "other")))
+        assertNull(BrinkBookmarkSharing.text(RuntimeEnvironment.getApplication(), episode, bookmark.copy(episodeId = "other")))
         assertFalse(BrinkBookmarkSharing.canShare(null))
         assertFalse(BrinkBookmarkSharing.canShare(episode.copy(showId = "local-files")))
         assertFalse(BrinkBookmarkSharing.canShare(episode.copy(audio = "content://private/audio")))

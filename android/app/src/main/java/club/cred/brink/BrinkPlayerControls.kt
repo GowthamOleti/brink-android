@@ -19,11 +19,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
@@ -204,11 +207,14 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     val playFill = playColor
     val playInk = brinkPlayerPlayInk(playFill)
     val sizing = brinkTransportSizing(compact)
+    val backLabel = stringResource(R.string.brink_strip_skip_back, state.skipBackSeconds)
+    val forwardLabel = stringResource(R.string.brink_strip_skip_forward, state.skipForwardSeconds)
+    val playPauseLabel = stringResource(if (state.playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_436e61)
     val labelFor: (BrinkPlayerButton) -> String = { button ->
         when (button) {
-            BrinkPlayerButton.Back -> "Back ${state.skipBackSeconds} seconds"
-            BrinkPlayerButton.Forward -> "Forward ${state.skipForwardSeconds} seconds"
-            else -> if (state.playing) "Pause" else "Play"
+            BrinkPlayerButton.Back -> backLabel
+            BrinkPlayerButton.Forward -> forwardLabel
+            else -> playPauseLabel
         }
     }
     val perform: (BrinkPlayerButton) -> Unit = { button ->
@@ -224,6 +230,10 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
         { effectsShowId = state.current?.showId; effectsShowTitle = state.current?.showTitle; speedMenu = true },
         { sleepMenu = true },
     )
+    // Playback controls and the progress bar follow the timeline, so they stay left-to-right in Arabic and Hebrew
+    // (Material and Apple bidirectionality guidance); the shortcuts row above still mirrors.
+    val pageDirection = LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     scrubber()
     Box(Modifier.fillMaxWidth().padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
         top = (if (compact) BrinkSpacing.small else BrinkSpacing.medium) + transportOffset), contentAlignment = Alignment.Center) {
@@ -253,8 +263,10 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
                                     BrinkSkipGlyph(seconds, forward, sizing.skipGlyphDp.dp)
                                 }
                             }
-                            if (forward) BrinkPlayerMenuAnchor(state, model, openEpisodeActions, onEpisodeActionsRequestConsumed, skip)
-                            else skip(Modifier)
+                            // The long-press actions menu is page content, so it keeps the page's direction.
+                            if (forward) CompositionLocalProvider(LocalLayoutDirection provides pageDirection) {
+                                BrinkPlayerMenuAnchor(state, model, openEpisodeActions, onEpisodeActionsRequestConsumed, skip)
+                            } else skip(Modifier)
                         }
                     }
                 }, menuContent = { menu ->
@@ -264,6 +276,7 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
                 })
             }
         }
+    }
     }
     if (speedMenu) BrinkPlaybackSettingsSheet(global = state.playbackSettings,
         showId = effectsShowId, showTitle = effectsShowTitle,

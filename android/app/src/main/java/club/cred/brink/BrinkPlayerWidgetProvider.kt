@@ -93,7 +93,7 @@ internal object BrinkPlayerWidgets {
                 val progress = (position.toDouble() / playing.state.durationMs * 1000).toInt()
                 for (id in wide) {
                     if (ticket != revision.get() || BrinkStorage.restoring) return@launch
-                    val tall = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 90) >= 160
+                    val tall = widgetSizeDp(context, manager.getAppWidgetOptions(id)).second >= 160
                     val layout = if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
                     val changes = RemoteViews(context.packageName, layout).apply {
                         setProgressBar(R.id.widget_progress, 1000, progress, false)
@@ -122,7 +122,8 @@ internal object BrinkPlayerWidgets {
                     val latest = live
                     val captured = latest?.state?.copy(positionMs = projectedPosition(latest.state, SystemClock.elapsedRealtime() - latest.at))
                     val state = try { BrinkWidgetStateReader.read(context, captured, blocked).let { if (commandFailed && it.enabled) it.copy(phase = BrinkWidgetPhase.Error) else it } }
-                        catch (_: Exception) { BrinkWidgetState(title = "Open Brink", showTitle = "Your player could not be loaded", phase = BrinkWidgetPhase.Error) }
+                        catch (_: Exception) { BrinkWidgetState(title = context.getString(R.string.brink_ui_open_brink_e18465),
+                            showTitle = context.getString(R.string.brink_ui2_widget_player_unavailable), phase = BrinkWidgetPhase.Error) }
                     val art = if (state.phase == BrinkWidgetPhase.Restoring) null else BrinkSurfaceArtwork.load(context, state.artworkUrl, state.artworkRes, 160)
                     if (epoch != BrinkStorage.restoreEpoch() || ticket != revision.get()) continue
                     compact.forEach { id ->
@@ -131,10 +132,10 @@ internal object BrinkPlayerWidgets {
                         }
                     }
                     wide.forEach { id ->
-                        val options = manager.getAppWidgetOptions(id)
-                        val tall = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 90) >= 160
+                        val (width, height) = widgetSizeDp(context, manager.getAppWidgetOptions(id))
+                        val tall = height >= 160
                         if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) {
-                            val showArt = tall || options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320) >= 300
+                            val showArt = tall || width >= 300
                             updateWidget(manager, id, art.takeIf { showArt }) { bitmap ->
                                 views(context, id, state, bitmap, compact = false, tall = tall).apply {
                                     if (!showArt) setViewVisibility(R.id.widget_art, View.GONE)
@@ -152,6 +153,17 @@ internal object BrinkPlayerWidgets {
                 if (completed != revision.get()) main.post(render)
             }
         }
+    }
+    /**
+     * Launchers report portrait size as MIN_WIDTH × MAX_HEIGHT and landscape as MAX_WIDTH × MIN_HEIGHT. Reading
+     * MIN_HEIGHT alone took the landscape height, so a 3×2 widget on a portrait home screen drew the one-row layout,
+     * centred in empty space, with no cover.
+     */
+    private fun widgetSizeDp(context: Context, options: Bundle): Pair<Int, Int> {
+        val landscape = context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        val width = options.getInt(if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320)
+        val height = options.getInt(if (landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 90)
+        return width to height
     }
     private inline fun updateWidget(manager: AppWidgetManager, id: Int, bitmap: android.graphics.Bitmap?,
         render: (android.graphics.Bitmap?) -> RemoteViews) {
@@ -179,22 +191,23 @@ internal object BrinkPlayerWidgets {
                 }
             }
             setOnClickPendingIntent(R.id.widget_art, open)
-            setContentDescription(R.id.widget_art, if (state.episodeId == null) "Open Brink" else "Open ${state.title}")
+            setContentDescription(R.id.widget_art, if (state.episodeId == null) context.getString(R.string.brink_ui_open_brink_e18465)
+                else context.getString(R.string.brink_ui_open_416b51, state.title))
             if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.ic_launcher_monochrome)
             setImageViewResource(R.id.widget_play, if (state.pause) R.drawable.brink_widget_pause_icon else R.drawable.brink_widget_play_icon)
-            setContentDescription(R.id.widget_play, when {
-                state.phase == BrinkWidgetPhase.Restoring -> "Library restoring"
-                state.episodeId == null -> "Open Brink"
-                state.pause -> "Pause podcast"
-                state.phase == BrinkWidgetPhase.Error -> "Retry playback"
-                else -> "Play podcast"
-            })
+            setContentDescription(R.id.widget_play, context.getString(when {
+                state.phase == BrinkWidgetPhase.Restoring -> R.string.brink_ui_library_restoring_896307
+                state.episodeId == null -> R.string.brink_ui_open_brink_e18465
+                state.pause -> R.string.brink_ui_pause_podcast_c5e314
+                state.phase == BrinkWidgetPhase.Error -> R.string.brink_ui_retry_playback_090c88
+                else -> R.string.brink_ui_play_podcast_94aeb8
+            }))
             setBoolean(R.id.widget_play, "setEnabled", state.phase != BrinkWidgetPhase.Restoring)
             setFloat(R.id.widget_play, "setAlpha", if (state.phase == BrinkWidgetPhase.Restoring) .4f else 1f)
             setOnClickPendingIntent(R.id.widget_play, if (state.episodeId == null) open else BrinkWidgetIntents.action(context, id, BrinkWidgetAction.PlayPause))
             if (!compact) {
-                setTextViewText(R.id.widget_title, state.title)
-                setTextViewText(R.id.widget_detail, state.detail)
+                setTextViewText(R.id.widget_title, state.title(context))
+                setTextViewText(R.id.widget_detail, state.detail(context))
                 setOnClickPendingIntent(R.id.widget_title, open)
                 setOnClickPendingIntent(R.id.widget_detail, open)
                 setProgressBar(R.id.widget_progress, 1000, state.progress, state.phase == BrinkWidgetPhase.Buffering)

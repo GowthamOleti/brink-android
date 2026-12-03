@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Du lávnnchár sáhttá dárbbahit dábálaš áiggi čájehit ođđa govvetnjuolggadusa</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Fiilavállji ii sáhttán rahpasit. Geahččal dolvot fas.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Čájet podkásta fas ovdal go čeahpát eará.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Mearkkašuvvon čuojahuvvon</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Čuojaheamilistu rievdagođii. Geahččal fas.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Ođđaseamos oasáš ii sáhttán viežžojuvvot.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Dát čuojaheapmebivdu ii sáhttán gárvvistuvvot. Geahččal Ohcama dahje vállje oasáža.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Čuojaheapmi ii sáhttán čatnasit. Rahpa Brink fas geahččalit ođđasit.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Du rievdadus ii sáhttán vurkejuvvot. Geahččal fas.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Gullanovdáneapmi ii sáhttán vurkejuvvot. Geahččal fas.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Du vurkejuvvon gullanovdáneapmi ii sáhttán lohkkojuvvot. Dat lea seailluhuvvon ođasmahttimii.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Ii oktage oasáš sáhttán bidjot arkiivii.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Sisaboksa arkiivabargu ii sáhttán gárvvistuvvot.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Sisaboksa rievdadusat vurkejuvvojedje. Listu ođasmuvvá jodánit.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Dát arkiivabargu ii sáhttán gárvvistuvvot. Gárvvistuvvon rievdadusat seailluhuvvojedje.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Laddamiid hálddašeapmi ii sáhttán gárvvistuvvot. Gárvvistuvvon rievdadusat seailluhuvvojedje.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Laddamiid sirdin ii sáhttán gárvvistuvvot. Laddamat main lea jo sirdojuvvon, seailluhuvvojedje.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Ii oktage prográmma sáhttá juogadit dán.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Ráhkada du klippa…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Ráhkada du videoklippa…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Gullanstatistihkka ođđasit biddjojuvvon</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Dát oasáš ii sáhttán álgit ođđasit. Geahččal fas.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Čuojaheapmi ii sáhttán álgit dan sajis. Coahkkal Čuojat fas.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Boahtte lea rievdan. Coahkkal Čuojat fas.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Čuojaheapmi ii sáhttán álgit go Boahtte seailluhuvvui. Geahččal fas.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Vállje oasáža álggahit gullama.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Dat rievdadus girjerádjosis ii sáhttán vurkejuvvot.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Govat ođasmuvvet go čájehuvvojit</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Govva ii sáhttán ođasmuvvot. Geahččal fas.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Čuojaheapmi rievdagođii. Geahččal fas.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Boahtte lea guorus. Ođasmahte dan lásttahistorjjás.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Čuojaheapmi ii sáhttán loahpahuvvot. Geahččal fas.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Dát reklámakapihtal ii sáhttán nohkkahuvvot sihkkarit.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Čuojaheapmi rievdagođii. Rahpa oasážbargguid fas.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Oasážbarggut eai sáhttán gárvvistuvvot. Geahččal fas.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Lásta rievdagođii, muhto fertejuvvon-historjá ii sáhttán vurkejuvvot.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Boahtte ii sáhttán čohkkejuvvot. Geahččal fas.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Dát lásttahistorjá gullá boarráseabbo girjerádjui.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Lásttahistorjá ii sáhttán ođasmahttot. Geahččal fas.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Eret váldojuvvon Boahtte-listtus</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Čuojaheapmi rievdagođii ovdal lásta rievdadeami. Geahččal fas.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Čállosa ii sáhttán girjemearkkain mearkkašuvvot.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Girjemearkkamáhppa ii sáhttán sihkkojuvvot. Geahččal fas.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Gullanhistorjá sihkkojuvvon</string>
+    <string name="brink_msg_download_added_cb2f53">Laddan lasihuvvon</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Dát laddan lea geavahusas dahje Boahtte-listtus. Váldde dan eret Boahtte-listtus dahje loahpaha čuojaheami vuos.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Seailluhte uhcimusat ovtta kapihttala válljejuvvon.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Kapihttalválljen ii sáhttán vurkejuvvot.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Vállje gustovaš nama ja podkásttaid dán čoakkáldahkii.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Rievdat čehppes čuojaheamilisttuid mat geavahit dán máhpa ovdal go sihkkut dan.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Válljejuvvon oasážat eai sáhttán viežžojuvvot.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Vállje oasážiid mat leat olámuttos dán girjerádjosis.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Ollu-bargu ii sáhttán gárvvistuvvot. Du gárvvistuvvon rievdadusat seailluhuvvojedje.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Boahtte lea guorus.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Čuojaheamilistu ortnet ii sáhttán vurkejuvvot. Geahččal fas.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Girjerádju-dihtorgáhppálat ovdanbuktojuvvon. Dolvojuvvon jietnafiillat orrot dán áppáráhtas.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Du girjerádju ođasmahttojuvvui du Android-dihtorgáhppálagas.</string>
+    <string name="brink_msg_file_renamed_1610cf">Fiila nammaduvvui ođđasit</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Govva ođasmuvvon</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Jietna dolvojuvvon</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Ii mihkkege rievdadit</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Ii oktage dáin bijuvvon arkiivii</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Ii oktage dáin lean Boahtte-listtus</string>
+    <string name="brink_msg_these_were_already_played_de8420">Dát ledje jo čuojahuvvon</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Ii oktage dáin mearkkašuvvon čuojahuvvon</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Dáidda lea jo liikon</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Ii oktage dáin liikon</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Dát leat jo laddejuvvon</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Ii oktage dáin lean laddan maid sáhtii eret váldit</string>
+    <string name="brink_msg_episode_archived_e0ad04">Oasáš bijuvvon arkiivii</string>
+    <string name="brink_msg_episode_unarchived_62130a">Oasáš váldojuvvon eret arkiivvas</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Ii oktage oasáš arkiivii bidjat</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Ii oktage arkiivii bijuvvon oasáš dán podkásttas</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">suodjaluvvon dahje eahpeolámuttos laddamat seailluhuvvojedje</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Buot laddamat leat jo doppe</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Ođđa laddamat vurkejuvvojit SD-kortii</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Ođđa laddamat vurkejuvvojit telefovnna vurkemii</string>
+    <string name="brink_msg_playing_on_a1b4b9">Čuojaha %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Ii sáhttán čuojahit %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Hállogovddažat ii vástidan</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Podkásttalistu ii sáhttán ráhkaduvvot.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Čorrot ii sáhttán ráhkaduvvot.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR-koda ii sáhttán ráhkaduvvot.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Klippa ii sáhttán ráhkaduvvot.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Videoklippa ii sáhttán ráhkaduvvot.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Du čoahkkáigeassu ii sáhttán ráhkaduvvot.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostihkka ii sáhttán ráhkaduvvot.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Streama-gaskabeassi guorusin</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Muhtin gaskabeassái vurkejuvvon jietna lea geavahusas ja seailluhuvvui</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Laddan lasihuvvon, mobiladieđuiguin go dárbbahuvvo</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Ii sáhttán álggahit dán laddama dál. Dárkkis Wi-Fi ja Androida Dieđuhealástus-ásahusaid.</string>
+    <string name="brink_msg_playing_next_b23445">Čuojahuvvo boahtte</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Sirdojuvvon Boahtte-listtu loahpas</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Lasihuvvon Boahtte-listui</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Boahtte lea juo dán ortnegis</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Lásta čohkkejuvvon. Vurken geahččaluvvo fas.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Lásta čohkkejuvvon. Fertejuvvon-historjá ii sáhttán vurkejuvvot.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Lásta čohkkejuvvon · Fertet lásttahistorjjás</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Lásta rievdagođii. Rahpa lásttahistorjjá fas ja geahččal ođđasit.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Boahtte ođasmahttojuvvon</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Ii oktage oasáš lasihuvvot</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Fertejuvvon-historjá ii sáhttán vurkejuvvot</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Čálus girjemearkkain mearkkašuvvon</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Dát hápmi lea juo girjemearkkain mearkkašuvvon</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Juohke oasáš lea juo čuojahuvvon</string>
+    <string name="brink_msg_download_removed_9f4bbd">Laddan eret váldojuvvon</string>
+    <string name="brink_msg_download_cancelled_ba5475">Laddan gaskaoatkkuhuvvon</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Juoga mannagođii boastut. Geahččal fas.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Eai leat ođđa oasážat</string>
+    <string name="brink_msg_following_772802">Čuovvu dál %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Juo %1$s siste</string>
+    <string name="brink_msg_the_playlist_0bed1e">čuojaheamilistu</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Sihkkarastin leat ruovttus. Soames oasáš Boahtte-listtus čuojahuvvo boahtte.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Sihkkarastin leat jaskat</string>
+    <string name="brink_msg_added_to_b5883c">Lasihuvvon %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google-girjerádju ođasmahttojuvvon</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone-girjerádju dolvojuvvon: %1$s, %2$s ja %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Ovddit girjerádju ožžojuvvon fas</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Dihtorgáhppálat ođasmahttojuvvon. Du ovddit girjerádju sáhttá ožžojuvvot fas Girjerádju-dihtorgáhppálagas.</string>
+    <string name="brink_msg_file_deleted_80bb63">Fiila sihkkojuvvon</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Čuovvu podkásttaid huksen dihte du feeda</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Du podkásttat leat ođastuvvon</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Geahččal fas eahpeolámuttos podkásttaiguin</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Abonemeantta ii sáhttán ovdanbuktot. Geahččal vurket fiilla fas.</string>
+    <string name="brink_msg_unfollowed_ca1081">Ii šat čuovvu %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">árat Brink-veršuvdna</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Ožžot fas ovddit girjerádju?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Buhtte dán girjerádju?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Dát oažžu fas girjerádju das mii lei ovdal maŋimuš ođasmahttima. Du dálá girjerádju seailluhuvvo ožžonkopiijan.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Dihtorgáhppálat %1$s sisttisdoallá %2$s, %3$s ja %4$s, du gullanovdáneami mielde. Oasážlisttut viežžojuvvojit fas juohke podkásttas feedas. Dat buhtte du girjerádju, profiilla ja ásahusaid. Du dálá girjerádju seailluhuvvo ožžonkopiijan. Jietnafiillat orrot dán telefovnnas.</string>
+    <string name="brink_msg_recover_4addbf">Oaččut fas</string>
+    <string name="brink_msg_replace_library_d569e7">Buhtte girjerádju</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d oasáš bijuvvon arkiivii</item>
+        <item quantity="two">%1$d oasáža bijuvvon arkiivii</item>
+        <item quantity="other">%1$d oasážat bijuvvon arkiivii</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d oasáš váldojuvvon eret arkiivvas</item>
+        <item quantity="two">%1$d oasáža váldojuvvon eret arkiivvas</item>
+        <item quantity="other">%1$d oasážat váldojuvvon eret arkiivvas</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d oasáš čuojahuvvo boahtte</item>
+        <item quantity="two">%1$d oasáža čuojahuvvojit boahtte</item>
+        <item quantity="other">%1$d oasážat čuojahuvvojit boahtte</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d oasáš lasihuvvon Boahtte-listui</item>
+        <item quantity="two">%1$d oasáža lasihuvvon Boahtte-listui</item>
+        <item quantity="other">%1$d oasážat lasihuvvon Boahtte-listui</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d oasáš eret váldojuvvon Boahtte-listtus</item>
+        <item quantity="two">%1$d oasáža eret váldojuvvon Boahtte-listtus</item>
+        <item quantity="other">%1$d oasážat eret váldojuvvon Boahtte-listtus</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d oasáš mearkkašuvvon čuojahuvvon</item>
+        <item quantity="two">%1$d oasáža mearkkašuvvon čuojahuvvon</item>
+        <item quantity="other">%1$d oasážat mearkkašuvvon čuojahuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d oasáš mearkkašuvvon čuojahuhttemis</item>
+        <item quantity="two">%1$d oasáža mearkkašuvvon čuojahuhttemis</item>
+        <item quantity="other">%1$d oasážat mearkkašuvvon čuojahuhttemis</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d oasáš liikon</item>
+        <item quantity="two">%1$d oasáža liikon</item>
+        <item quantity="other">%1$d oasážat liikon</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d oasáš ii šat liikon</item>
+        <item quantity="two">%1$d oasáža ii šat liikon</item>
+        <item quantity="other">%1$d oasážat eai šat liikon</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d laddan lasihuvvon</item>
+        <item quantity="two">%1$d laddama lasihuvvon</item>
+        <item quantity="other">%1$d laddamat lasihuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d laddan eret váldojuvvon</item>
+        <item quantity="two">%1$d laddama eret váldojuvvon</item>
+        <item quantity="other">%1$d laddamat eret váldojuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d seailluhuvvon čuojaheapmái</item>
+        <item quantity="two">%1$d seailluhuvvon čuojaheapmái</item>
+        <item quantity="other">%1$d seailluhuvvon čuojaheapmái</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d laddan ođasmuvvon</item>
+        <item quantity="two">%1$d laddama ođasmuvvon</item>
+        <item quantity="other">%1$d laddamat ođasmuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d laddan sirdojuvvon</item>
+        <item quantity="two">%1$d laddama sirdojuvvon</item>
+        <item quantity="other">%1$d laddamat sirdojuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d orui ovddeš sajis</item>
+        <item quantity="two">%1$d orui ovddeš sajis</item>
+        <item quantity="other">%1$d orro ovddeš sajis</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d lasihuvvon Boahtte-listui</item>
+        <item quantity="two">%1$d lasihuvvon Boahtte-listui</item>
+        <item quantity="other">%1$d lasihuvvon Boahtte-listui</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d eahpeolámuttos oasáš hilgojuvvon</item>
+        <item quantity="two">%1$d eahpeolámuttos oasáža hilgojuvvon</item>
+        <item quantity="other">%1$d eahpeolámuttos oasážat hilgojuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d ođđa oasáš</item>
+        <item quantity="two">%1$d ođđa oasáža</item>
+        <item quantity="other">%1$d ođđa oasážat</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d hilgojuvvon dahje eahpeolámuttos</item>
+        <item quantity="two">%1$d hilgojuvvon dahje eahpeolámuttos</item>
+        <item quantity="other">%1$d hilgojuvvon dahje eahpeolámuttos</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d oasáš lasihuvvon %2$s</item>
+        <item quantity="two">%1$d oasáža lasihuvvon %2$s</item>
+        <item quantity="other">%1$d oasážat lasihuvvon %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d oasáš vurkejuvvon „%2$s“</item>
+        <item quantity="two">%1$d oasáža vurkejuvvon „%2$s“</item>
+        <item quantity="other">%1$d oasážat vurkejuvvon „%2$s“</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podkásta</item>
+        <item quantity="two">%1$d podkásta</item>
+        <item quantity="other">%1$d podkásttat</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d čuojaheamilistu</item>
+        <item quantity="two">%1$d čuojaheamilistu</item>
+        <item quantity="other">%1$d čuojaheamilisttut</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d girjemearka</item>
+        <item quantity="two">%1$d girjemearka</item>
+        <item quantity="other">%1$d girjemearkkat</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d podkásta čuvvojuvvon</item>
+        <item quantity="two">%1$d podkásta čuvvojuvvon</item>
+        <item quantity="other">%1$d podkásttat čuvvojuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d lea juo čuvvojuvvon</item>
+        <item quantity="two">%1$d lea juo čuvvojuvvon</item>
+        <item quantity="other">%1$d leat juo čuvvojuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d eahpeolámuttos</item>
+        <item quantity="two">%1$d eahpeolámuttos</item>
+        <item quantity="other">%1$d eahpeolámuttos</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d fiila sihkkojuvvon</item>
+        <item quantity="two">%1$d fiila sihkkojuvvon</item>
+        <item quantity="other">%1$d fiillat sihkkojuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d %2$d podkásttas ođasmuvvon</item>
+        <item quantity="two">%1$d %2$d podkásttas ođasmuvvon</item>
+        <item quantity="other">%1$d %2$d podkásttas ođasmuvvon</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ođasmuvvá juo</item>
+        <item quantity="two">%1$d ođasmuvvá juo</item>
+        <item quantity="other">%1$d ođasmuvvet juo</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d ii leat almmuheaddjifeed</item>
+        <item quantity="two">%1$d ii leat almmuheaddjifeed</item>
+        <item quantity="other">%1$d eai leat almmuheaddjifeedat</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d podkástaabonemeanta ovdanbuktojuvvon.</item>
+        <item quantity="two">%1$d podkástaabonemeanta ovdanbuktojuvvon.</item>
+        <item quantity="other">%1$d podkástaabonemeanttat ovdanbuktojuvvon.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d čuvvojuvvon podkásta</item>
+        <item quantity="two">%1$d čuvvojuvvon podkásta</item>
+        <item quantity="other">%1$d čuvvojuvvon podkásttat</item>
+    </plurals>
+</resources>

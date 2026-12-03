@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">Δεν υπάρχει ακόμη αποθηκευμένη βιβλιοθήκη σε αυτόν τον Λογαριασμό Google</string>
     <string name="brink_sync_reconnect">Συνδεθείτε ξανά για να συνεχίσετε τον συγχρονισμό με την Google</string>
     <string name="brink_sync_failed">Ο συγχρονισμός με την Google δεν ολοκληρώθηκε. Η τοπική βιβλιοθήκη σας είναι αποθηκευμένη σε αυτό το τηλέφωνο.</string>
-    <string name="brink_sync_continue_offline">Συνέχεια όσο εκκρεμεί ο συγχρονισμός</string>
+    <string name="brink_sync_continue_offline">Συνέχεια όσο το Brink ελέγχει</string>
+    <string name="brink_sync_recovery_waiting">Αναμονή έως ότου η βιβλιοθήκη σας είναι έτοιμη για επαναφορά</string>
+    <string name="brink_sync_recovery_review">Βρέθηκε εφεδρικό αντίγραφο σε αυτόν τον Λογαριασμό Google</string>
+    <string name="brink_sync_recovery_permission">Επιτρέψτε την πρόσβαση στο Google Drive για αναζήτηση του εφεδρικού αντιγράφου Brink</string>
+    <string name="brink_sync_recovery_failed">Το Brink δεν μπόρεσε να αναζητήσει εφεδρικό αντίγραφο. Η βιβλιοθήκη σας είναι ασφαλής σε αυτό το τηλέφωνο.</string>
+    <string name="brink_sync_recovery_retry">Αναζήτηση εφεδρικού αντιγράφου</string>
     <string name="brink_backup_cloud_included">Το Google Drive διατηρεί ιδιωτικά αντίγραφα των podcast που ακολουθείτε, των επισημάνσεων «Μου αρέσει», της ουράς, των λιστών αναπαραγωγής, των σελιδοδεικτών, της προόδου και των στατιστικών ακρόασης, του προφίλ και των προτιμήσεών σας. Μετά την επαναφορά, οι σημειώσεις επεισοδίων ανακτώνται από τη ροή κάθε podcast και μπορείτε να κατεβάσετε ξανά επεισόδια. Ενεργοποιήστε τα αντίγραφα ασφαλείας εισαγόμενου ήχου για να αποθηκεύσετε τα δικά σας αρχεία.</string>
     <string name="brink_link_title">Συγχρονισμός με iPhone</string>
     <string name="brink_link_accounts">Σύνδεση λογαριασμών Apple και Google</string>

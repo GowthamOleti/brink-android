@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">قوزغاتقۇچنىڭ يېڭى سىنبەلگىنى كۆرسىتىشى ئازراق ۋاقىت ئېلىشى مۇمكىن</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ھۆججەت تاللىغۇچ ئېچىلمىدى. ئېكسپورتنى قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">باشقىسىنى يوشۇرۇشتىن بۇرۇن بىر پودكاستنى كۆرسىتىڭ.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">ئاڭلاندى دەپ بەلگىلەندى</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">قويۇش تىزىملىكى ئۆزگەردى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">ئەڭ يېڭى بۆلۈمنى يۈكلىگىلى بولمىدى.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">بۇ قويۇش تەلىپىنى ئورۇندىغىلى بولمىدى. ئىزدەشنى ئىشلىتىڭ ياكى بىر بۆلۈمنى تاللاڭ.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">قويۇش ئۇلانمىدى. قايتا سىناش ئۈچۈن Brink نى قايتا ئېچىڭ.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">ئۆزگەرتىشنى ساقلىغىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">ئاڭلاش ئىلگىرىلىشىنى ساقلىغىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">ساقلانغان ئاڭلاش ئىلگىرىلىشىنى ئوقۇغىلى بولمىدى. ئۇ ئەسلىگە كەلتۈرۈش ئۈچۈن ساقلاندى.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">ھېچقانداق بۆلۈمنى ئارخىپلىغىلى بولمىدى.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">خەت ساندۇقىنى ئارخىپلاش مەشغۇلاتى تاماملانمىدى.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">خەت ساندۇقىدىكى ئۆزگەرتىشلەر ساقلاندى. تىزىملىك ئاز ۋاقىتتىن كېيىن يېڭىلىنىدۇ.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">بۇ ئارخىپلاش مەشغۇلاتى تاماملانمىدى. ئورۇنداپ بولغان ئۆزگەرتىشلەر ساقلاندى.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">چۈشۈرۈشلەرنى باشقۇرۇش تاماملانمىدى. ئورۇنداپ بولغان ئۆزگەرتىشلەر ساقلاندى.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">چۈشۈرۈشلەرنى يۆتكەش تاماملانمىدى. يۆتكەپ بولغان چۈشۈرۈشلەر ساقلاندى.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">بۇنى ھەمبەھىرلىيەلەيدىغان ئەپ يوق.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">قىسقا پارچە ياسىلىۋاتىدۇ…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">سىن قىسقا پارچىسى ياسىلىۋاتىدۇ…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">ئاڭلاش ستاتىستىكىسى قايتا بېكىتىلدى</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">بۇ بۆلۈمنى قايتا باشلىغىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">قويۇش بۇ ئورۇندىن باشلانمىدى. «قويۇش» نى يەنە بېسىڭ.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">كېيىنكى ئۆزگەردى. «قويۇش» نى يەنە بېسىڭ.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">كېيىنكىنى ساقلاپ قويۇشنى باشلىغىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">ئاڭلاشنى باشلاش ئۈچۈن بىر بۆلۈمنى تاللاڭ.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">كۈتۈپخانا ئۆزگەرتىشىنى ساقلىغىلى بولمىدى.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">مۇقاۋىلار كۆرۈنگەنسېرى يېڭىلىنىدۇ</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">مۇقاۋىنى يېڭىلىغىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">قويۇش ئۆزگەردى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">كېيىنكى تازىلاندى. ئۇنى ئۆچىرە تارىخىدىن ئەسلىگە كەلتۈرۈڭ.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">قويۇشنى تاماملىغىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">بۇ ئېلان بابىنى بىخەتەر ئاتلاپ ئۆتكىلى بولمىدى.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">قويۇش ئۆزگەردى. بۆلۈم مەشغۇلاتلىرىنى قايتا ئېچىڭ.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">بۆلۈم مەشغۇلاتلىرى تاماملانمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">ئۆچىرە ئۆزگەردى، ئەمما ئۇنىڭ بىكار قىلىش تارىخىنى ساقلىغىلى بولمىدى.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">كېيىنكىنى تەرتىپلىگىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">بۇ ئۆچىرە تارىخى كۈتۈپخانىنىڭ كونا نەشرىگە تەۋە.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">ئۆچىرە تارىخىنى ئەسلىگە كەلتۈرگىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">كېيىنكىدىن چىقىرىلدى</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">ئۆچىرىنى تەھرىرلەشتىن بۇرۇن قويۇش ئۆزگەردى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">پارچىنى خەتكۈچكە قوشقىلى بولمىدى.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">خەتكۈچ قىسقۇچىنى ئۆچۈرگىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">ئاڭلاش تارىخى تازىلاندى</string>
+    <string name="brink_msg_download_added_cb2f53">چۈشۈرۈش قوشۇلدى</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">بۇ چۈشۈرۈش ئىشلىتىلىۋاتىدۇ ياكى كېيىنكىدە بار. ئۇنى كېيىنكىدىن چىقىرىڭ ياكى ئالدى بىلەن قويۇشنى توختىتىڭ.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">ئاز دېگەندە بىر بابنى تاللانغان ھالەتتە قالدۇرۇڭ.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">باب تاللىشىنى ساقلىغىلى بولمىدى.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">بۇ توپلام ئۈچۈن ئىناۋەتلىك ئات ۋە پودكاستلارنى تاللاڭ.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">بۇ قىسقۇچنى ئۆچۈرۈشتىن بۇرۇن ئۇنى ئىشلىتىۋاتقان ئەقلىي قويۇش تىزىملىكلىرىنى تەھرىرلەڭ.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">تاللانغان بۆلۈملەرنى يۈكلىگىلى بولمىدى.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">بۇ كۈتۈپخانىدا بار بۆلۈملەرنى تاللاڭ.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">ئاممىۋى مەشغۇلات تاماملانمىدى. ئورۇنداپ بولغان ئۆزگەرتىشلەر ساقلاندى.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">كېيىنكى قۇرۇق.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">قويۇش تىزىملىكى تەرتىپىنى ساقلىغىلى بولمىدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">كۈتۈپخانا زاپاس نۇسخىسى ئېكسپورت قىلىندى. ئىمپورت قىلىنغان ئاۋاز ھۆججەتلىرى بۇ ئۈسكۈنىدە قالىدۇ.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">كۈتۈپخانىڭىز Android زاپاس نۇسخىسىدىن ئەسلىگە كەلتۈرۈلدى.</string>
+    <string name="brink_msg_file_renamed_1610cf">ھۆججەت ئىسمى ئۆزگەرتىلدى</string>
+    <string name="brink_msg_artwork_updated_42b4cb">مۇقاۋا يېڭىلاندى</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ئاۋاز ئىمپورت قىلىندى</string>
+    <string name="brink_msg_nothing_to_change_b0929a">ئۆزگەرتىدىغان نەرسە يوق</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">ھېچقايسىسى ئارخىپلانمىدى</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">ھېچقايسىسى كېيىنكىدە يوق ئىدى</string>
+    <string name="brink_msg_these_were_already_played_de8420">بۇلار ئاللىبۇرۇن ئاڭلانغان</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">ھېچقايسىسى ئاڭلاندى دەپ بەلگىلەنمىدى</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">بۇلار ئاللىبۇرۇن ياقتۇرۇلغان</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">ھېچقايسىسى ياقتۇرۇلمىدى</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">بۇلار ئاللىبۇرۇن چۈشۈرۈلگەن</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">ھېچقايسىسىدا ئۆچۈرىدىغان چۈشۈرۈش يوق ئىدى</string>
+    <string name="brink_msg_episode_archived_e0ad04">بۆلۈم ئارخىپلاندى</string>
+    <string name="brink_msg_episode_unarchived_62130a">بۆلۈم ئارخىپتىن چىقىرىلدى</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">ئارخىپلايدىغان بۆلۈم يوق</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">بۇ پودكاستتا ئارخىپلانغان بۆلۈم يوق</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">قوغدالغان ياكى ئىشلەتكىلى بولمايدىغان چۈشۈرۈشلەر ساقلاندى</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">بارلىق چۈشۈرۈشلەر ئاللىبۇرۇن بار</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">يېڭى چۈشۈرۈشلەر SD كارتىغا ساقلىنىدۇ</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">يېڭى چۈشۈرۈشلەر تېلېفون ساقلاش بوشلۇقىغا ساقلىنىدۇ</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s دا قويۇلۇۋاتىدۇ</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s دا قويالمىدى</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">كاناي جاۋاب بەرمىدى</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">پودكاست تىزىملىكىنى ياسىغىلى بولمىدى.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">كارتىنى ياسىغىلى بولمىدى.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR كودىنى ياسىغىلى بولمىدى.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">قىسقا پارچىنى ياسىغىلى بولمىدى.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">سىن قىسقا پارچىسىنى ياسىغىلى بولمىدى.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">يىغىنچاقنى ياسىغىلى بولمىدى.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">دىئاگنوستىكىنى ياسىغىلى بولمىدى.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">ئوقۇملۇق قويۇش غەملىكى تازىلاندى</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">بەزى غەملەنگەن ئاۋازلار ئىشلىتىلىۋاتقاچقا ساقلاندى</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">چۈشۈرۈش قوشۇلدى، لازىم بولسا كۆچمە سانلىق مەلۇمات ئارقىلىق</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">بۇ چۈشۈرۈشنى ھازىر باشلىغىلى بولمىدى. Wi-Fi ۋە Android سانلىق مەلۇمات تېجەش تەڭشەكلىرىنى تەكشۈرۈڭ.</string>
+    <string name="brink_msg_playing_next_b23445">كېيىنكى قويۇلىدۇ</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">كېيىنكىنىڭ ئاخىرىغا يۆتكەلدى</string>
+    <string name="brink_msg_added_to_up_next_a2f639">كېيىنكىگە قوشۇلدى</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">كېيىنكى ئاللىبۇرۇن مۇشۇ تەرتىپتە</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">ئۆچىرە تەرتىپلەندى. ساقلاش قايتا سىنىلىدۇ.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">ئۆچىرە تەرتىپلەندى. بىكار قىلىش تارىخىنى ساقلىغىلى بولمىدى.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">ئۆچىرە تەرتىپلەندى · ئۆچىرە تارىخىدا بىكار قىلىشقا بولىدۇ</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">ئۆچىرە ئۆزگەردى. ئۆچىرە تارىخىنى قايتا ئېچىپ سىناپ بېقىڭ.</string>
+    <string name="brink_msg_up_next_restored_4bc669">كېيىنكى ئەسلىگە كەلتۈرۈلدى</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">قوشىدىغان بۆلۈم يوق</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">بىكار قىلىش تارىخىنى ساقلىغىلى بولمىدى</string>
+    <string name="brink_msg_passage_bookmarked_70066d">پارچە خەتكۈچكە قوشۇلدى</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">بۇ دەقىقە ئاللىبۇرۇن خەتكۈچتە بار</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">بارلىق بۆلۈملەر ئاللىبۇرۇن ئاڭلانغان</string>
+    <string name="brink_msg_download_removed_9f4bbd">چۈشۈرۈش چىقىرىۋېتىلدى</string>
+    <string name="brink_msg_download_cancelled_ba5475">چۈشۈرۈش بىكار قىلىندى</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">بىر نەرسە خاتا بولدى. قايتا سىناپ بېقىڭ.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">يېڭى بۆلۈم يوق</string>
+    <string name="brink_msg_following_772802">%1$s ئەگىشىلىۋاتىدۇ</string>
+    <string name="brink_msg_already_in_2ba27c">ئاللىبۇرۇن %1$s دا بار</string>
+    <string name="brink_msg_the_playlist_0bed1e">قويۇش تىزىملىكى</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">ئارىلاشتۇرۇش ئوچۇق. كېيىنكىدىن تاسادىپىي بىر بۆلۈم قويۇلىدۇ.</string>
+    <string name="brink_msg_shuffle_off_e59f97">ئارىلاشتۇرۇش تاقالدى</string>
+    <string name="brink_msg_added_to_b5883c">%1$s غا قوشۇلدى</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google كۈتۈپخانىسى ئەسلىگە كەلتۈرۈلدى</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone كۈتۈپخانىسى ئىمپورت قىلىندى: %1$s، %2$s ۋە %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">ئالدىنقى كۈتۈپخانا ئەسلىگە كەلتۈرۈلدى</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">زاپاس نۇسخا ئەسلىگە كەلتۈرۈلدى. ئالدىنقى كۈتۈپخانىڭىزنى «كۈتۈپخانا زاپىسى» دىن ئەسلىگە كەلتۈرەلەيسىز.</string>
+    <string name="brink_msg_file_deleted_80bb63">ھۆججەت ئۆچۈرۈلدى</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">تىزمىڭىزنى قۇرۇش ئۈچۈن پودكاستلارغا ئەگىشىڭ</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">پودكاستلىرىڭىز ئەڭ يېڭى</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">ئىشلەتكىلى بولمايدىغان پودكاستلارنى قايتا سىناش</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">مۇشتەرىلىكلەرنى ئېكسپورت قىلغىلى بولمىدى. ھۆججەتنى قايتا ساقلاپ بېقىڭ.</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s غا ئەگىشىش توختىتىلدى</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">Brink نىڭ بىر ئىلگىرىكى نەشرى</string>
+    <string name="brink_msg_recover_previous_library_c1b200">ئالدىنقى كۈتۈپخانا ئەسلىگە كەلتۈرۈلسۇنمۇ؟</string>
+    <string name="brink_msg_replace_this_library_cf0d81">بۇ كۈتۈپخانا ئالماشتۇرۇلسۇنمۇ؟</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">بۇ ئەڭ ئاخىرقى ئەسلىگە كەلتۈرۈشتىن ئىلگىرىكى كۈتۈپخانىنى قايتۇرىدۇ. نۆۋەتتىكى كۈتۈپخانىڭىز ئەسلىگە كەلتۈرۈش نۇسخىسى سۈپىتىدە ساقلىنىدۇ.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s دىكى زاپاس نۇسخىدا ئاڭلاش ئىلگىرىلىشىڭىز بىلەن بىللە %2$s، %3$s ۋە %4$s بار. بۆلۈم تىزىملىكلىرى ھەر بىر پودكاستنىڭ تىزمىسىدىن قايتا يۈكلىنىدۇ. ئۇ كۈتۈپخانىڭىزنى، ئارخىپىڭىزنى ۋە تەڭشەكلىرىڭىزنى ئالماشتۇرىدۇ. نۆۋەتتىكى كۈتۈپخانىڭىز ئەسلىگە كەلتۈرۈش نۇسخىسى سۈپىتىدە ساقلىنىدۇ. ئاۋاز ھۆججەتلىرى بۇ تېلېفوندا قالىدۇ.</string>
+    <string name="brink_msg_recover_4addbf">ئەسلىگە كەلتۈرۈش</string>
+    <string name="brink_msg_replace_library_d569e7">كۈتۈپخانىنى ئالماشتۇرۇش</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d بۆلۈم ئارخىپلاندى</item>
+        <item quantity="other">%1$d بۆلۈم ئارخىپلاندى</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d بۆلۈم ئارخىپتىن چىقىرىلدى</item>
+        <item quantity="other">%1$d بۆلۈم ئارخىپتىن چىقىرىلدى</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d بۆلۈم كېيىنكى بولۇپ قويۇلىدۇ</item>
+        <item quantity="other">%1$d بۆلۈم كېيىنكى بولۇپ قويۇلىدۇ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d بۆلۈم كېيىنكىگە قوشۇلدى</item>
+        <item quantity="other">%1$d بۆلۈم كېيىنكىگە قوشۇلدى</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d بۆلۈم كېيىنكىدىن چىقىرىلدى</item>
+        <item quantity="other">%1$d بۆلۈم كېيىنكىدىن چىقىرىلدى</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d بۆلۈم ئاڭلاندى دەپ بەلگىلەندى</item>
+        <item quantity="other">%1$d بۆلۈم ئاڭلاندى دەپ بەلگىلەندى</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d بۆلۈم ئاڭلانمىدى دەپ بەلگىلەندى</item>
+        <item quantity="other">%1$d بۆلۈم ئاڭلانمىدى دەپ بەلگىلەندى</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d بۆلۈم ياقتۇرۇلدى</item>
+        <item quantity="other">%1$d بۆلۈم ياقتۇرۇلدى</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d بۆلۈمنىڭ ياقتۇرۇلۇشى بىكار قىلىندى</item>
+        <item quantity="other">%1$d بۆلۈمنىڭ ياقتۇرۇلۇشى بىكار قىلىندى</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d چۈشۈرۈش قوشۇلدى</item>
+        <item quantity="other">%1$d چۈشۈرۈش قوشۇلدى</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d چۈشۈرۈش چىقىرىۋېتىلدى</item>
+        <item quantity="other">%1$d چۈشۈرۈش چىقىرىۋېتىلدى</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d قويۇش ئۈچۈن ساقلاندى</item>
+        <item quantity="other">%1$d قويۇش ئۈچۈن ساقلاندى</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d چۈشۈرۈش يېڭىلاندى</item>
+        <item quantity="other">%1$d چۈشۈرۈش يېڭىلاندى</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d چۈشۈرۈش يۆتكەلدى</item>
+        <item quantity="other">%1$d چۈشۈرۈش يۆتكەلدى</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d ئەسلى ئورنىدا قالدى</item>
+        <item quantity="other">%1$d ئەسلى ئورنىدا قالدى</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">كېيىنكىگە %1$d قوشۇلدى</item>
+        <item quantity="other">كېيىنكىگە %1$d قوشۇلدى</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d ئىشلەتكىلى بولمايدىغان بۆلۈم ئاتلاپ ئۆتۈلدى</item>
+        <item quantity="other">%1$d ئىشلەتكىلى بولمايدىغان بۆلۈم ئاتلاپ ئۆتۈلدى</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d يېڭى بۆلۈم</item>
+        <item quantity="other">%1$d يېڭى بۆلۈم</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d ئاتلاپ ئۆتۈلدى ياكى ئىشلەتكىلى بولمايدۇ</item>
+        <item quantity="other">%1$d ئاتلاپ ئۆتۈلدى ياكى ئىشلەتكىلى بولمايدۇ</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$s غا %1$d بۆلۈم قوشۇلدى</item>
+        <item quantity="other">%2$s غا %1$d بۆلۈم قوشۇلدى</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d بۆلۈم «%2$s» غا ساقلاندى</item>
+        <item quantity="other">%1$d بۆلۈم «%2$s» غا ساقلاندى</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d پودكاست</item>
+        <item quantity="other">%1$d پودكاست</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d قويۇش تىزىملىكى</item>
+        <item quantity="other">%1$d قويۇش تىزىملىكى</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d خەتكۈچ</item>
+        <item quantity="other">%1$d خەتكۈچ</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d پودكاستقا ئەگىشىلدى</item>
+        <item quantity="other">%1$d پودكاستقا ئەگىشىلدى</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d ئاللىبۇرۇن ئەگىشىلىۋاتىدۇ</item>
+        <item quantity="other">%1$d ئاللىبۇرۇن ئەگىشىلىۋاتىدۇ</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d ئىشلەتكىلى بولمايدۇ</item>
+        <item quantity="other">%1$d ئىشلەتكىلى بولمايدۇ</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d ھۆججەت ئۆچۈرۈلدى</item>
+        <item quantity="other">%1$d ھۆججەت ئۆچۈرۈلدى</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%2$d پودكاستنىڭ %1$d ى يېڭىلاندى</item>
+        <item quantity="other">%2$d پودكاستنىڭ %1$d ى يېڭىلاندى</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ئاللىبۇرۇن يېڭىلىنىۋاتىدۇ</item>
+        <item quantity="other">%1$d ئاللىبۇرۇن يېڭىلىنىۋاتىدۇ</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d نىڭ ناشىر تىزمىسى يوق</item>
+        <item quantity="other">%1$d نىڭ ناشىر تىزمىسى يوق</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d پودكاست مۇشتەرىلىكى ئېكسپورت قىلىندى.</item>
+        <item quantity="other">%1$d پودكاست مۇشتەرىلىكى ئېكسپورت قىلىندى.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">ئەگىشىلىۋاتقان %1$d پودكاست</item>
+        <item quantity="other">ئەگىشىلىۋاتقان %1$d پودكاست</item>
+    </plurals>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Tizh, son ha lammat</string>
+    <string name="brink_settings_category_general_summary">Tizh selaou dre ziouer, effedoù son ha boutonoù lammat</string>
+    <string name="brink_settings_category_playback">C\'hoari ha Kousket</string>
+    <string name="brink_settings_category_playback_summary">C\'hoari emgefre, adkregiñ, mentoù-amzer ha diskouez al lenner</string>
+    <string name="brink_settings_category_up_next_summary">Obererezh an dornad, meskañ ha fiñvadurioù war-lerc\'h</string>
+    <string name="brink_settings_category_home_sections_summary">Diskouez pe kuzhat ar sellad Kenderc\'hel da selaou</string>
+    <string name="brink_settings_category_notifications_summary">Kontrolloù ar media, skramm prennet ha rannoù nevez</string>
+    <string name="brink_settings_category_appearance">Neuz ha santad</string>
+    <string name="brink_settings_category_appearance_summary">Tem, golo, widjedoù ha berradennoù</string>
+    <string name="brink_settings_category_inbox">Rolloù rannoù</string>
+    <string name="brink_settings_category_inbox_summary">Boutonoù ar rannoù, prantadoù embann, strollañ ha sizhunioù</string>
+    <string name="brink_settings_category_storage">Lec\'h-stokañ ha roadennoù</string>
+    <string name="brink_settings_category_storage_summary">Implij, naetaat, lec\'hiadur ha roadennoù hezoug</string>
+    <string name="brink_settings_category_auto_archive">Diell emgefre</string>
+    <string name="brink_settings_category_auto_archive_summary">Diellaouiñ ar rannoù lennet ha dizoberiant</string>
+    <string name="brink_settings_category_auto_download_summary">War-lerc\'h, rannoù nevez, rolloù-lenn ha bevennoù</string>
+    <string name="brink_settings_category_auto_add">Ouzhpennañ emgefre da War-lerc\'h</string>
+    <string name="brink_settings_category_auto_add_summary">Ouzhpennañ rannoù nevez eus ar podkastoù dibabet</string>
+    <string name="brink_settings_category_headphones_summary">Boutonoù kent ha da heul, son ar sined</string>
+    <string name="brink_settings_category_import_export">Enporzhiañ hag ezporzhiañ</string>
+    <string name="brink_settings_category_import_export_summary">OPML, arloadoù all ha gwaredoù</string>
+    <string name="brink_settings_category_privacy_summary">Ar pezh a virr Brink ha pelec\'h</string>
+    <string name="brink_settings_category_advanced_summary">Resisted an dizoloadur ha krubuilh</string>
+    <string name="brink_settings_category_help">Skoazell ha evezhiadennoù</string>
+    <string name="brink_settings_category_help_summary">Kudennoù c\'hoari ha diagnostik</string>
+    <string name="brink_settings_category_about_summary">Priziit Brink, aotreoù ha stumm</string>
+    <string name="brink_settings_group_general">Hollek</string>
+    <string name="brink_settings_group_queue">Ho renk</string>
+    <string name="brink_settings_group_storage">Pellgargadennoù ha lec\'h-stokañ</string>
+    <string name="brink_settings_group_privacy">Prevezded ha araokaet</string>
+    <string name="brink_settings_group_help">Skoazell ha skor</string>
+</resources>

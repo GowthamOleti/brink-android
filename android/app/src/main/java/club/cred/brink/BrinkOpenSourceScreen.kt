@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.ui.res.stringResource
@@ -26,6 +28,7 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
     val files = remember(sources) { listOf(
         "Notices" to "licenses/pocketcasts/NOTICES.txt", "MPL 2.0" to "licenses/pocketcasts/MPL-2.0.txt",
         "Google Sans Flex" to "licenses/google-sans/OFL.txt",
+        "Material Symbols (Apache 2.0)" to "licenses/material-symbols/LICENSE.txt",
         "Haze (Apache 2.0)" to "licenses/haze/LICENSE.txt",
         "Haze notices" to "licenses/haze/NOTICE.txt",
         "ZXing (Apache 2.0)" to "licenses/zxing/LICENSE.txt", "ZXing notices" to "licenses/zxing/NOTICE.txt") + sources }
@@ -38,7 +41,7 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
     }
     var selected by remember { mutableIntStateOf(0) }
     var document by remember { mutableStateOf<String?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<Int?>(null) }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         val text = document
         if (uri != null && text != null) scope.launch {
@@ -46,14 +49,14 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
                 withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(text) }
                     ?: error("The file could not be opened") }
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { error = "The document could not be exported. Please try again." }
+            catch (_: Exception) { error = R.string.brink_ui2_licence_export_failed }
         }
     }
     LaunchedEffect(selected, files) {
         document = null; error = null
         try { document = withContext(Dispatchers.IO) { context.assets.open(files[selected].second).bufferedReader().use { it.readText() } } }
         catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { error = "This license document could not be loaded." }
+        catch (_: Exception) { error = R.string.brink_ui2_licence_load_failed }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large),
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
@@ -68,8 +71,8 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
                 files.forEachIndexed { index, file -> BrinkSelectionChip(selected = selected == index, onClick = { selected = index }, label = { Text(file.first) }) }
             }
         }
-        item { OutlinedButton(onClick = { feedback(BrinkHaptic.Press); export.launch(files[selected].second.substringAfterLast('/')) }, enabled = document != null) { Text(stringResource(R.string.brink_ui_save_a_copy_2c2a76)) } }
-        error?.let { item { Text(it, color = MaterialTheme.colorScheme.error) } }
+        item { OutlinedButton(onClick = { feedback(BrinkHaptic.Press); export.launch(files[selected].second.substringAfterLast('/')) }, enabled = document != null, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_save_a_copy_2c2a76)) } }
+        error?.let { item { Text(stringResource(it), color = MaterialTheme.colorScheme.error) } }
         item {
             if (document == null && error == null) BrinkTextSkeleton(paragraphs = 3)
             document?.let { SelectionContainer { Text(it, style = MaterialTheme.typography.bodySmall,

@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">Det er ennå ikke lagret et bibliotek på denne Google-kontoen</string>
     <string name="brink_sync_reconnect">Logg på igjen for å fortsette synkroniseringen med Google</string>
     <string name="brink_sync_failed">Synkroniseringen med Google kunne ikke fullføres. Det lokale biblioteket er lagret på denne telefonen.</string>
-    <string name="brink_sync_continue_offline">Fortsett mens synkroniseringen venter</string>
+    <string name="brink_sync_continue_offline">Fortsett mens Brink sjekker</string>
+    <string name="brink_sync_recovery_waiting">Venter til biblioteket ditt er klart for gjenoppretting</string>
+    <string name="brink_sync_recovery_review">Fant en sikkerhetskopi på denne Google-kontoen</string>
+    <string name="brink_sync_recovery_permission">Gi tilgang til Google Drive for å se etter Brink-sikkerhetskopien din</string>
+    <string name="brink_sync_recovery_failed">Brink kunne ikke se etter en sikkerhetskopi. Biblioteket ditt er trygt på denne telefonen.</string>
+    <string name="brink_sync_recovery_retry">Se etter sikkerhetskopi</string>
     <string name="brink_backup_cloud_included">Google Disk lagrer private kopier av podkastene du følger, likerklikk, køen, spillelister, bokmerker, lyttefremdrift og lyttestatistikk, profilen din og innstillingene dine. Etter gjenoppretting hentes episodenotatene fra strømmen til hver podkast, og du kan laste ned episodene igjen. Slå på sikkerhetskopiering av importert lyd for å lagre dine egne filer.</string>
     <string name="brink_link_title">Synkroniser med iPhone</string>
     <string name="brink_link_accounts">Koble sammen Apple- og Google-kontoer</string>

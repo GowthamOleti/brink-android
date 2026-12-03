@@ -4,8 +4,6 @@ import androidx.compose.ui.res.stringResource
 
 import android.content.Context
 import android.net.wifi.WifiManager
-import androidx.compose.material.icons.filled.PhoneAndroid
-import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
@@ -106,7 +104,7 @@ internal object BrinkSonos {
     }
 
     fun play(speaker: BrinkSonosSpeaker, episode: Episode, positionMs: Long) {
-        require(BrinkCast.castable(episode.audio)) { "Only episodes with publisher web audio can play on Sonos" }
+        brinkRequire(BrinkCast.castable(episode.audio), R.string.brink_ui2_sonos_web_audio_only)
         soap(speaker, "SetAVTransportURI", listOf("CurrentURI" to episode.audio, "CurrentURIMetaData" to didl(episode)))
         if (positionMs >= 5_000) runCatching { seek(speaker, positionMs) } // Some streams aren't seekable before playback starts.
         soap(speaker, "Play", listOf("Speed" to "1"))
@@ -155,9 +153,9 @@ internal object BrinkSonos {
         if (head.lineSequence().any { it.startsWith("Transfer-Encoding:", true) && it.contains("chunked", true) }) body = dechunk(body)
         if (status != 200) {
             val code = Regex("<errorCode>(\\d+)</errorCode>").find(body)?.groupValues?.get(1)
-            error(when (code) { "800", "701" -> "Pick the group's main speaker in the Sonos app, or ungroup this speaker"
-                "714", "716" -> "Sonos couldn't play this episode's audio"
-                else -> "The speaker didn't accept the request" })
+            brinkFail(when (code) { "800", "701" -> R.string.brink_ui2_sonos_group_leader
+                "714", "716" -> R.string.brink_ui2_sonos_unplayable
+                else -> R.string.brink_ui2_sonos_rejected })
         }
         return body
     }
@@ -185,16 +183,16 @@ internal fun BrinkSonosSheet(state: BrinkState, model: BrinkViewModel, onDismiss
         value = null
         if (networkAllowed) value = model.discoverSonos()
     }
-    BrinkPlaybackModalSheet(session?.let { "Playing on ${it.speaker.name}" } ?: "Play on Sonos", onDismiss) { dismiss ->
+    BrinkPlaybackModalSheet(session?.let { stringResource(R.string.brink_msg_playing_on_a1b4b9, it.speaker.name) } ?: stringResource(R.string.brink_ui_play_on_sonos_ee7407), onDismiss) { dismiss ->
         val active = session
         if (active != null && networkAllowed) item {
             BrinkSettingsSection(stringResource(R.string.brink_label_speaker_controls), if (active.working) "Updating…" else "") {
                 androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-                    androidx.compose.material3.FilledTonalButton(onClick = { model.sonosSkip(-10_000) }, enabled = !active.working) { androidx.compose.material3.Text("−10s") }
-                    androidx.compose.material3.Button(onClick = { model.sonosToggle() }, enabled = !active.working) { androidx.compose.material3.Text(if (active.playing) "Pause" else "Play") }
-                    androidx.compose.material3.FilledTonalButton(onClick = { model.sonosSkip(30_000) }, enabled = !active.working) { androidx.compose.material3.Text("+30s") }
+                    androidx.compose.material3.FilledTonalButton(onClick = { model.sonosSkip(-10_000) }, enabled = !active.working) { androidx.compose.material3.Text(stringResource(R.string.brink_ui2_seconds_earlier, 10)) }
+                    androidx.compose.material3.Button(onClick = { model.sonosToggle() }, enabled = !active.working) { androidx.compose.material3.Text(stringResource(if (active.playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_436e61)) }
+                    androidx.compose.material3.FilledTonalButton(onClick = { model.sonosSkip(30_000) }, enabled = !active.working) { androidx.compose.material3.Text(stringResource(R.string.brink_ui2_seconds_later, 30)) }
                 }
-                BrinkSettingsAction(stringResource(R.string.brink_label_stop_and_continue_on_phone), "Brink picks up where the speaker stopped", androidx.compose.material.icons.Icons.Default.PhoneAndroid, !active.working) {
+                BrinkSettingsAction(stringResource(R.string.brink_label_stop_and_continue_on_phone), "Brink picks up where the speaker stopped", BrinkSymbols.PhoneAndroid, !active.working) {
                     model.stopSonos(); dismiss()
                 }
             }
@@ -209,8 +207,9 @@ internal fun BrinkSonosSheet(state: BrinkState, model: BrinkViewModel, onDismiss
                     rows == null -> BrinkRowSkeletons(count = 2, artworkSize = 24.dp, trailing = true)
                     rows.isEmpty() -> androidx.compose.material3.Text(stringResource(R.string.brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the), style = androidx.compose.material3.MaterialTheme.typography.bodyMedium)
                     else -> rows.forEach { speaker ->
-                        BrinkSettingsAction(speaker.name, if (active?.speaker == speaker) "Playing now" else speaker.host, androidx.compose.material.icons.Icons.Default.Speaker,
-                            episode != null && BrinkCast.castable(episode.audio) && active?.working != true) { model.playOnSonos(speaker) }
+                        BrinkSettingsAction(speaker.name, if (active?.speaker == speaker) stringResource(R.string.brink_ui_playing_now_885700) else speaker.host,
+                            BrinkSymbols.Speaker, episode != null && BrinkCast.castable(episode.audio) && active?.working != true,
+                            literal = true) { model.playOnSonos(speaker) }
                     }
                 }
                 if (networkAllowed) androidx.compose.material3.TextButton(onClick = { refresh++ }) { androidx.compose.material3.Text(stringResource(R.string.brink_label_search_again)) }

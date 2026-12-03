@@ -29,7 +29,7 @@
     <string name="brink_ui_clear_up_next_c7598e" formatted="false">Esborra la llista «Tot seguit»</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">Tanca el reproductor</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Tanca la cerca</string>
-    <string name="brink_ui_continue_31fbef" formatted="false">Segueix</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Continua</string>
     <string name="brink_ui_continue_listening_7d9d58" formatted="false">Continua escoltant</string>
     <string name="brink_ui_create_clip_6cc23f" formatted="false">Crea un clip</string>
     <string name="brink_ui_custom_order_8c750b" formatted="false">Ordre personalitzat</string>
@@ -112,10 +112,10 @@
     <string name="brink_ui_transcript_721164" formatted="false">Transcripció</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Desarxiva</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">No reproduït</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Desplaçar per a incloure a la llista «Tot seguit»</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Lliscament a «Tot seguit»</string>
     <string name="brink_ui_website_b5a229" formatted="false">Lloc web</string>
     <string name="brink_ui_following_344b42" formatted="false">Seguint</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Història</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Historial</string>
     <string name="brink_ui_home_3a7869" formatted="false">Inici</string>
     <string name="brink_ui_library_dc20b3" formatted="false">Biblioteca</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pausa</string>

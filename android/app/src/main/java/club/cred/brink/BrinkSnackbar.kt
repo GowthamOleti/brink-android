@@ -2,8 +2,6 @@
 package club.cred.brink
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -39,7 +37,7 @@ internal fun BrinkSnackbarHost(state: SnackbarHostState, modifier: Modifier = Mo
             dismissAction = if (data.visuals.withDismissAction) ({
                 IconButton(onClick = data::dismiss, shapes = IconButtonDefaults.shapes(),
                     colors = IconButtonDefaults.iconButtonColors(contentColor = colors.inverseOnSurface)) {
-                    Icon(Icons.Default.Close, stringResource(R.string.brink_onboarding_dismiss))
+                    Icon(BrinkSymbols.Close, stringResource(R.string.brink_onboarding_dismiss))
                 }
             }) else null,
         ) {

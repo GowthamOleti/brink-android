@@ -103,6 +103,13 @@ internal object BrinkDriveBackup {
 }
 
 class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
+    /** A resource-backed problem is stored by name and read in the language in use on the backup screen. */
+    private fun problem(notice: BrinkNotice?, text: String?): String = when {
+        notice != null -> BrinkStoredText.encode(applicationContext, notice)
+        text != null -> text
+        else -> BrinkStoredText.encode(applicationContext, BrinkNotice.text(R.string.brink_ui2_drive_automatic_failed))
+    }
+
     override suspend fun doWork(): Result = BrinkDriveBackup.mutex.withLock {
         val prefs = BrinkDriveBackup.prefs(applicationContext)
         val account = prefs.getString("account", null) ?: return@withLock Result.success()
@@ -115,21 +122,22 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
             val authorization = Identity.getAuthorizationClient(applicationContext)
                 .authorize(BrinkDriveBackup.authorization(account)).await()
             if (authorization.hasResolution() || authorization.accessToken == null) {
-                prefs.edit().putString("problem", "Reconnect Google Drive in Library Backup to resume automatic backups.").apply()
+                prefs.edit().putString("problem", BrinkStoredText.encode(applicationContext, BrinkNotice.text(R.string.brink_ui2_drive_reconnect_automatic))).apply()
                 return@withLock Result.failure()
             }
             val client = BrinkDriveClient(authorization.accessToken!!, BrinkDriveBackup.backupCohort(applicationContext))
-            check(client.accountEmail().equals(account, ignoreCase = true)) { "Reconnect the selected Google account" }
+            brinkCheck(client.accountEmail().equals(account, ignoreCase = true), R.string.brink_ui2_drive_reconnect_account)
             BrinkDriveBackup.upload(applicationContext, client, prefs.getBoolean("importedAudio", false))
             Result.success()
         } catch (cancel: CancellationException) { throw cancel }
         catch (tooLarge: BrinkBackupJson.TooLarge) {
             prefs.edit().putLong(BrinkDriveBackup.TOO_LARGE_AT_KEY, System.currentTimeMillis())
-                .putString("problem", "${tooLarge.message?.take(200).orEmpty()} Automatic backup will try again tomorrow.".trim()).apply()
+                .putString("problem", problem(BrinkNotice.text(R.string.brink_ui2_drive_retry_tomorrow,
+                    tooLarge.brinkNotice()?.parts?.singleOrNull() ?: tooLarge.message?.take(200).orEmpty()), null)).apply()
             Result.success()
         }
         catch (error: Exception) {
-            prefs.edit().putString("problem", error.message?.take(180) ?: "Automatic backup failed. Open Library Backup to retry.").apply()
+            prefs.edit().putString("problem", problem(error.brinkNotice(), error.message?.take(180))).apply()
             if (error is java.io.IOException || error is DriveFailure && (error.status == 429 || error.status >= 500)) Result.retry() else Result.failure()
         }
     }

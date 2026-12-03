@@ -13,11 +13,14 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -26,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
@@ -82,21 +86,35 @@ internal fun BrinkPlaybackGlyph(playing: Boolean, size: Dp = 24.dp) {
     val progress by animateFloatAsState(if (playing) 1f else 0f,
         MaterialTheme.motionScheme.fastEffectsSpec(), label = "Play pause glyph")
     val path = remember { Path() }
-    Canvas(Modifier.size(size)) {
-        val fraction = progress.coerceIn(0f, 1f)
-        path.rewind()
-        for (piece in 0 until 2) {
-            val start = piece * 8
-            path.moveTo(lerp(PlayGlyph[start], PauseGlyph[start], fraction),
-                lerp(PlayGlyph[start + 1], PauseGlyph[start + 1], fraction))
-            for (point in 1 until 4) {
-                val x = start + point * 2
-                path.lineTo(lerp(PlayGlyph[x], PauseGlyph[x], fraction), lerp(PlayGlyph[x + 1], PauseGlyph[x + 1], fraction))
+    val decorative = rememberBrinkDeviceProfile().decorativeEffects
+    Box(Modifier.size(size)) {
+        Canvas(Modifier.matchParentSize()) {
+            val fraction = progress.coerceIn(0f, 1f)
+            path.rewind()
+            for (piece in 0 until 2) {
+                val start = piece * 8
+                path.moveTo(lerp(PlayGlyph[start], PauseGlyph[start], fraction),
+                    lerp(PlayGlyph[start + 1], PauseGlyph[start + 1], fraction))
+                for (point in 1 until 4) {
+                    val x = start + point * 2
+                    path.lineTo(lerp(PlayGlyph[x], PauseGlyph[x], fraction), lerp(PlayGlyph[x + 1], PauseGlyph[x + 1], fraction))
+                }
+                path.close()
             }
-            path.close()
+            scale(this.size.width / 24f, this.size.height / 24f, pivot = Offset.Zero) {
+                drawPath(path, ink)
+            }
         }
-        scale(this.size.width / 24f, this.size.height / 24f, pivot = Offset.Zero) {
-            drawPath(path, ink)
+        if (decorative) {
+            val sparkle = MaterialShapes.SoftBurst.toShape()
+            Box(Modifier.align(Alignment.TopEnd).size(size * .24f).graphicsLayer {
+                val fraction = progress.coerceIn(0f, 1f)
+                val pulse = 4f * fraction * (1f - fraction)
+                alpha = pulse
+                scaleX = pulse
+                scaleY = pulse
+                rotationZ = 30f * fraction
+            }.background(ink, sparkle))
         }
     }
 }

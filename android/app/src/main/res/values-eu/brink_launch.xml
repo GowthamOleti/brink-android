@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Apple-ren saioa ez dago erabilgarri une honetan. Mesedez, saiatu berriro.</string>
     <string name="brink_apple_sign_in_waiting">Amaitu saioa Apple-rekin arakatzailean, eta itzuli Brink helbidera.</string>
     <string name="brink_apple_signed_in">Apple-rekin saioa hasi</string>
-    <string name="brink_assistant_description">Bilatu atalak Brink atalean, kudeatu Up Next, gorde deskargak eta laster-markak, kontrolatu erreprodukzioa eta ezarri lo-tenporizadorea.</string>
+    <string name="brink_assistant_description">Bilatu atalak Brink-en, kudeatu «Hurrengoa», gorde deskargak eta laster-markak, kontrolatu erreprodukzioa eta ezarri lo-tenporizadorea.</string>
     <string name="brink_assistant_playback_channel">Erreproduzitzeko eskaerak</string>
     <string name="brink_assistant_playback_message">Sakatu Brink jakinarazpena atala irekitzeko, eta sakatu Erreproduzitu.</string>
     <string name="brink_assistant_playback_title">Ireki atala Brink</string>
@@ -106,7 +106,7 @@
     <string name="brink_bedtime_update">Eguneratu tenporizadorea</string>
     <string name="brink_bottom_player">Beheko nabigazioa</string>
     <string name="brink_car_download_episode">Deskargatu atala</string>
-    <string name="brink_car_queue_last">Gehitu Up Next-en amaieran</string>
+    <string name="brink_car_queue_last">Gehitu «Hurrengoa» zerrendaren amaieran</string>
     <string name="brink_car_queue_next">Jokatu hurrengoa</string>
     <string name="brink_card_cover">Estalkia</string>
     <string name="brink_card_editorial">Editoriala</string>
@@ -115,7 +115,7 @@
     <string name="brink_card_preparing">Aurrebista prestatzen…</string>
     <string name="brink_card_preview">Partekatu txartelaren aurrebista</string>
     <string name="brink_card_retry_preview">Saiatu berriro aurrebista</string>
-    <string name="brink_card_split">Zatitu</string>
+    <string name="brink_card_split">Zatitua</string>
     <string name="brink_card_style">Estiloa</string>
     <string name="brink_continue_empty">Ezer erdi amaituta</string>
     <string name="brink_continue_empty_support">Hasi dituzun atalak hemen agertuko dira beste zerbaitera pasatzen zarenean.</string>
@@ -167,7 +167,7 @@
     <string name="brink_empty_inbox_yesterday">Atzo kaleratzerik ez</string>
     <string name="brink_empty_internet_settings">Interneteko ezarpenak</string>
     <string name="brink_empty_liked">Ez dago gustuko atalik</string>
-    <string name="brink_empty_liked_support">Atsegin dut pasarte bat hemen aurkitzeko.</string>
+    <string name="brink_empty_liked_support">Eman atal bati «Gustatu» hemen aurkitzeko.</string>
     <string name="brink_empty_offline">Ez dago Interneteko konexiorik</string>
     <string name="brink_empty_offline_chapters">Konektatu Internetera atal honetako kapitulu-markatzaileak kargatzeko.</string>
     <string name="brink_empty_offline_inbox">Konektatu jarraitu dituzun podcastak atal berriak ikusteko.</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">Erreprodukzio-zerrenda hutsik dago</string>
     <string name="brink_empty_playlist_support">Erabili atal baten menua erreprodukzio-zerrenda honetara gehitzeko.</string>
     <string name="brink_empty_playlists">Oraindik ez dago erreprodukzio-zerrendarik</string>
-    <string name="brink_empty_queue">Up Next hutsik dago</string>
-    <string name="brink_empty_queue_search">Ez dago bat datorren atalik Up Next-en</string>
+    <string name="brink_empty_queue">«Hurrengoa» hutsik dago</string>
+    <string name="brink_empty_queue_search">Ez dago bat datorren atalik «Hurrengoa» zerrendan</string>
     <string name="brink_empty_recent_listening">Azken entzuterik ez</string>
     <string name="brink_empty_recent_listening_support">Entzun atal bat azken 30 egunetako jarduera ikusteko hemen.</string>
     <string name="brink_empty_search_support">Saiatu beste bilaketa bat edo garbitu bilaketa-eremua.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Entzuteko data ezezaguna</string>
     <string name="brink_history_yesterday">Atzo</string>
     <string name="brink_home_filter_priority">Lehentasuna</string>
-    <string name="brink_home_filter_releases">Iragazi askapenak</string>
+    <string name="brink_home_filter_releases">Iragazi argitalpenak</string>
     <string name="brink_home_filter_this_week">Aste honetan</string>
     <string name="brink_home_filter_yesterday">Atzo</string>
     <string name="brink_inbox_expected_empty">Ez da kaleratzerik espero gaur edo bihar.</string>
@@ -232,16 +232,17 @@
     <string name="brink_label_archive_these_and_older">Artxibatu hauek eta zaharragoak (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d atal erabilgarri</string>
     <string name="brink_label_brink_action">Brink ekintza</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Osatutako harpidetzak mantentzen dira. Inportatu fitxategia berriro saiatzeko; dauden ondorengoak saltatzen dira.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Osatutako harpidetzak mantentzen dira. Inportatu fitxategia berriro saiatzeko; dagoeneko jarraitzen dituzunak saltatu egiten dira.</string>
     <string name="brink_label_customize_inbox">Pertsonalizatu sarrera-ontzia</string>
     <string name="brink_label_delete">%1$s ezabatu?</string>
+    <string name="brink_bookmark_delete_title">Laster-marka hau ezabatu nahi duzu?</string>
     <string name="brink_label_downloaded">%1$d deskargatu da</string>
     <string name="brink_label_episode_artwork">Atalaren artelana: %1$s</string>
     <string name="brink_label_episodes">%1$d pasarteak</string>
     <string name="brink_label_episodes_2">%1$s pasarteak</string>
     <string name="brink_label_filters">Iragazkiak</string>
     <string name="brink_label_group">Taldea</string>
-    <string name="brink_label_hide_played">Ezkutatu jokatutakoa</string>
+    <string name="brink_label_hide_played">Ezkutatu erreproduzitutakoak</string>
     <string name="brink_label_hide_show_from_inbox">Ezkutatu ikuskizuna Sarrera-ontzitik</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ez da deskargatu. Streaming-ak datu mugikorrak erabiltzen ditu.</string>
     <string name="brink_label_length_genre_filters">Luzera eta genero iragazkiak</string>
@@ -258,13 +259,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ez da Sonos hiztunik aurkitu. Ziurtatu telefono hau Wi-Fi berean dagoela.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d/%2$d egiaztatua · %3$d jarraitua · %4$d ez dago erabilgarri</string>
     <string name="brink_label_page">Orrialdea %1$d</string>
-    <string name="brink_label_played_inactive">Jokatu: %1$s · Inaktibo: %2$s</string>
+    <string name="brink_label_played_inactive">Erreproduzituta: %1$s · Inaktibo: %2$s</string>
     <string name="brink_label_podcast_import">Podcast inportazioa</string>
     <string name="brink_label_preview_of_the_first_episodes">Lehen %1$d atalen aurrebista</string>
     <string name="brink_label_releases_from">Argitalpenak</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Kendu %1$s eta haren audioa gailu honetatik. Hau ezin da desegin.</string>
     <string name="brink_label_remove_from">Kendu %1$stik</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Kendu aukeratutako %1$d atalen lineaz kanpoko kopiak. Erreproduzitzen ari diren edo Up Next atalean dauden kopiak gordetzen dira. Atalak eta gordetako uneak zure liburutegian geratzen dira.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Kendu hautatutako gehienez %1$d atalen lineaz kanpoko kopiak. Erreproduzitzen ari diren edo «Hurrengoa» zerrendan dauden kopiak gordetzen dira. Atalak eta gordetako uneak zure liburutegian geratzen dira.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Kendu zain dauden %1$d pasarteak. Erreproduzitzen ari den atalak erreproduzitzen jarraitzen du, eta ilararen historiatik zerrenda leheneratu dezakezu.</string>
     <string name="brink_label_rows">Errenkadak</string>
     <string name="brink_label_saved_at">%1$s helbidean gordeta</string>
@@ -275,11 +276,11 @@
     <string name="brink_label_selected">%1$d hautatua</string>
     <string name="brink_label_share_podcasts">Partekatu %1$d podcastak</string>
     <string name="brink_label_show">Erakutsi</string>
-    <string name="brink_label_shuffle_up_next">Nahastu hurrengoa</string>
+    <string name="brink_label_shuffle_up_next">Nahastu «Hurrengoa»</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos argitaletxearen audioa zuzenean erreproduzitzen du. Isiltasuna moztea eta bolumena areagotzea telefono honetan soilik aplikatzen dira.</string>
     <string name="brink_label_sort">Ordenatu</string>
     <string name="brink_label_speaker_controls">Bozgorailuaren kontrolak</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Honen inguruko hizlariak Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Wi-Fi honetako bozgorailuak</string>
     <string name="brink_label_stop_and_continue_on_phone">Gelditu eta jarraitu telefonoan</string>
     <string name="brink_label_stop_import">Gelditu inportazioa</string>
     <string name="brink_label_unhide">Erakutsi</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Karpeta honetan ez dago ikuskizunik</string>
     <string name="brink_library_find_follows">Bilatu podcastak zure Liburutegia eraikitzen hasteko.</string>
     <string name="brink_library_folder_actions">Karpeta ekintzak</string>
-    <string name="brink_library_folder_selected_count">Ikuskizunak · %1$d hautatuta</string>
+    <string name="brink_library_folder_selected_count">Saioak · %1$d hautatuta</string>
     <string name="brink_library_hide_played">Ezkutatu erreproduzitutako ikuskizunak</string>
     <string name="brink_library_large_grid">Sareta handia</string>
     <string name="brink_library_liked">Gustatu</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">Partekatu ikuskizunak</string>
     <string name="brink_library_show_played">Erakutsi Jokatutako ikuskizunak</string>
     <string name="brink_library_sort_by">Ordenatu arabera</string>
-    <string name="brink_library_suggestions_empty">Artxibatu gabeko saioek kategoria bat partekatzen dutenean agertzen dira iradokizunak.</string>
+    <string name="brink_library_suggestions_empty">Karpetarik gabeko saioek kategoria bera dutenean agertzen dira iradokizunak.</string>
     <string name="brink_library_your_podcasts">Zure podcastak</string>
     <string name="brink_link_accounts">Lotu Apple eta Google kontuak</string>
     <string name="brink_link_already_linked">Kontu horietako batek liburutegiko esteka bat dauka dagoeneko. Deskonektatu esteka hori beste kontu bat aukeratu aurretik.</string>
@@ -340,7 +341,7 @@
     <string name="brink_notification_refresh_channel">Podcast-a freskatu</string>
     <string name="brink_notification_refresh_progress">%1$d-tik %2$d erakusten du</string>
     <string name="brink_notification_refreshing">Podcastak freskatuz</string>
-    <string name="brink_notification_reminder_body">Zure podcastak eta Up Next prest daude zaudenean.</string>
+    <string name="brink_notification_reminder_body">Zure podcastak eta «Hurrengoa» prest daude zu prest zaudenean.</string>
     <string name="brink_notification_reminder_channel">Entzuteko abisuak</string>
     <string name="brink_notification_reminder_title">Entzuteko garaia</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -354,11 +355,11 @@
     <string name="brink_onboarding_dismiss">Baztertu</string>
     <string name="brink_onboarding_done">Eginda</string>
     <string name="brink_onboarding_error">Zerbait gaizki joan da. Saiatu berriro.</string>
-    <string name="brink_onboarding_following">Jarraian</string>
+    <string name="brink_onboarding_following">Jarraitzen</string>
     <string name="brink_onboarding_google">Jarraitu Google-rekin</string>
     <string name="brink_onboarding_guest">Jarraitu gonbidatu gisa</string>
     <string name="brink_onboarding_import_action">Inportatu</string>
-    <string name="brink_onboarding_import_detail">Ekarri dagoeneko jarraitzen dituzun podcastak Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Ekarri Pocket Casts-en eta beste podcast-aplikazio batzuetan dagoeneko jarraitzen dituzun podcastak.</string>
     <string name="brink_onboarding_import_progress">%1$d-tik %2$d egiaztatua</string>
     <string name="brink_onboarding_import_skip">Saltatu oraingoz</string>
     <string name="brink_onboarding_import_summary">%1$d jarraitu du · %2$d dagoeneko jarraitu du · %3$d ez dago erabilgarri</string>
@@ -369,7 +370,7 @@
     <string name="brink_onboarding_no_feeds_saved">Podcast batzuk ezin izan dira jarraitu. Saiatu berriro edo aukeratu beste ikuskizun batzuk.</string>
     <string name="brink_onboarding_opml_card_detail">Aukeratu Pocket Casts-tik esportatutako harpidetza-fitxategi bat.</string>
     <string name="brink_onboarding_opml_help">Nola lor dezaket OPML fitxategi bat?</string>
-    <string name="brink_onboarding_opml_help_footnote">OPML fitxategi batek jarraitutako saioak ekartzen ditu. Erreproduzitutako pasarteak eta entzuteko posizioak ez dira aurrera egiten.</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML fitxategi batek jarraitutako saioak ekartzen ditu. Erreproduzitutako atalak eta entzuteko posizioak ez dira eramaten.</string>
     <string name="brink_onboarding_opml_help_title">Esportatu OPML fitxategi bat</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">Sakatu Inportatu eta esportatu OPML.</string>
@@ -392,13 +393,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Ez dago bat datorren ikuskizunik. Saiatu pantaila-argazkiak ikuskizunen izen osoak ikusgai dituztenak.</string>
     <string name="brink_onboarding_screenshot_read_as">Irakurri %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink-ek ezin izan ditu pantaila-argazki horiek irakurri. Aukeratu irudi desberdinak eta saiatu berriro.</string>
-    <string name="brink_onboarding_screenshot_review">Berrikusi partidak</string>
+    <string name="brink_onboarding_screenshot_review">Berrikusi bat-etortzeak</string>
     <string name="brink_onboarding_screenshot_review_detail">Hautatu jarraitu nahi dituzun ikuskizunak.</string>
     <string name="brink_onboarding_screenshot_scanning">Podcasten izenak bilatzen...</string>
     <string name="brink_onboarding_screenshot_tip_library">Pocket Casts atalean, ireki Podcastak, ukitu hiru puntuko menua eta, ondoren, aukeratu Diseinuaren azpian Zerrenda.</string>
     <string name="brink_onboarding_screenshot_tip_names">Mantendu ikuskizunen izenak guztiz ikusgai. Gehienez 10 pantaila-argazki hauta ditzakezu.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink-k gailu honetako irudiak irakurtzen ditu eta litekeena den erakusteko izenak erabiltzen ditu direktorioa bilatzeko.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Berrikusi partidak eta aukeratu zein ikuskizun jarraitu.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Berrikusi bat-etortzeak eta aukeratu zein saio jarraitu.</string>
     <string name="brink_onboarding_screenshot_title">Kargatu pantaila-argazkiak</string>
     <string name="brink_onboarding_screenshot_unavailable">Podcasten bilaketa ez dago erabilgarri. Konektatu berriro eta saiatu berriro.</string>
     <string name="brink_onboarding_search">Bilatu podcastak</string>
@@ -408,14 +409,16 @@
     <string name="brink_onboarding_signing_in">Saioa hasten…</string>
     <string name="brink_onboarding_start">Hasi entzuten</string>
     <string name="brink_onboarding_suggestions">Aukeratu podcastak jarraitzeko</string>
-    <string name="brink_onboarding_suggestions_detail">Jarraitu ikuskizun batzuk hasteko. Zure jarioa haien inguruan hazten da.</string>
+    <string name="brink_onboarding_suggestions_detail">Jarraitu saio batzuk hasteko. Zure jarioa haien inguruan hazten da.</string>
+    <string name="brink_onboarding_follow_requirement">Jarraitu gutxienez %1$d podcasti Brink konfiguratzen amaitzeko.</string>
+    <string name="brink_onboarding_follow_progress">%1$d/%2$d podcast</string>
     <string name="brink_onboarding_tap_to_continue">Jarraitzeko, sakatu edozein lekutan</string>
-    <string name="brink_onboarding_top_chart">Goiena %1$s</string>
+    <string name="brink_onboarding_top_chart">Onenak: %1$s</string>
     <string name="brink_onboarding_topics">Aukeratu maite duzuna</string>
     <string name="brink_onboarding_topics_detail">Sakatu zure antza duten gaiak. Brink entzuten duzun bitartean ikasten jarraitzen du.</string>
     <string name="brink_open_show">Ikuskizun irekia</string>
     <string name="brink_playback_audio">Abiadura eta soinua</string>
-    <string name="brink_playback_autoplay">Jarraitu Up Next ondoren jokatzen</string>
+    <string name="brink_playback_autoplay">Jarraitu erreproduzitzen «Hurrengoa» amaitu ondoren</string>
     <string name="brink_playback_custom_audio">Pertsonalizatu abiadura eta soinua</string>
     <string name="brink_playback_custom_skip">Pertsonalizatu saltatzeko botoiak</string>
     <string name="brink_playback_defaults_summary">Aplikazio lehenetsiak jarraitzen dituzten podcastek erabiltzen dute.</string>
@@ -439,10 +442,10 @@
     <string name="brink_player_move_later">Mugitu %1$s geroago</string>
     <string name="brink_player_move_to_top_of_more">Eraman %1$s Gehiagoren goialdera</string>
     <string name="brink_player_position">Erreprodukzio-posizioa</string>
-    <string name="brink_player_prioritize_more_actions">Lehenetsi ekintza gehiago</string>
+    <string name="brink_player_prioritize_more_actions">Lehenetsi Gehiago menuko ekintzak</string>
     <string name="brink_player_prioritize_more_actions_hint">Aukeratu zein lasterbide agertzen diren lehen Gehiago atalean.</string>
     <string name="brink_player_speed_description">Erreprodukzio-abiadura, %1$s aldiz</string>
-    <string name="brink_player_strip">Jokalari Strip</string>
+    <string name="brink_player_strip">Erreproduzigailuaren barra</string>
     <string name="brink_player_strip_description">Nabigazio-barraren azpian akokatuta diseinu erretratu trinkoetan.</string>
     <string name="brink_podcast_settings_alerts">Atal berrien alertak</string>
     <string name="brink_podcast_settings_archive_rules">Zein atal artxibatu</string>
@@ -456,11 +459,11 @@
     <string name="brink_podcast_settings_pin_summary">Ireki podcast hau hasierako pantailatik</string>
     <string name="brink_podcast_settings_playback_summary">Abiadura, soinua eta saltoa</string>
     <string name="brink_podcast_settings_playlists_summary">Sartu podcast hau erreprodukzio-zerrenda adimendunetan</string>
-    <string name="brink_podcast_settings_priority">Lehenetsi etxean</string>
+    <string name="brink_podcast_settings_priority">Lehenetsi Hasieran</string>
     <string name="brink_podcast_settings_queue_summary">Gehitu atal berriak Up Next-en</string>
     <string name="brink_podcast_settings_sort_group">Sailkatzea eta taldekatzea</string>
     <string name="brink_podcast_settings_title">Podcast ezarpenak</string>
-    <string name="brink_preview_show">Aurrebista ikuskizuna</string>
+    <string name="brink_preview_show">Saioaren aurrebista</string>
     <string name="brink_profile_choose_photo">Aukeratu argazkia</string>
     <string name="brink_profile_edit_photo">Editatu profileko argazkia</string>
     <string name="brink_profile_listened_for">Entzun duzu</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Ezin izan da argazki-hautatzailea ireki. Saiatu berriro.</string>
     <string name="brink_profile_remove_photo">Kendu argazkia</string>
     <string name="brink_profile_system_notifications">Sistemaren jakinarazpenak</string>
+    <string name="brink_profile_backup_account_detail">Kudeatu babeskopiak eta arakatu gordetako bertsioak.</string>
     <string name="brink_profile_theme">Argia eta iluna modua</string>
     <string name="brink_profile_view_stats">Ikusi entzuteko estatistikak</string>
     <string name="brink_publisher_ad_skip">Saltatu argitaletxeek markatutako iragarkia</string>
@@ -476,17 +480,17 @@
     <string name="brink_queue_history_add_missing">Gehitu falta diren pasarteak</string>
     <string name="brink_queue_history_replace">Ordeztu Hurrengoa</string>
     <string name="brink_queue_history_replace_description">Gordetako pasarteak itxaroten diren atalak ordezkatuko ditu. Erreproduzitzen duzun atala dagoen lekuan geratzen da.</string>
-    <string name="brink_queue_history_replace_title">Zure Up Next ilara ordeztu nahi duzu?</string>
+    <string name="brink_queue_history_replace_title">«Hurrengoa» ilara ordeztu nahi duzu?</string>
     <string name="brink_queue_open_inbox">Ireki Sarrera-ontzia</string>
     <string name="brink_queue_play_time">Jolastu · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s utzi</string>
+    <string name="brink_queue_row_time_left">%1$s falta dira</string>
     <string name="brink_queue_search">Bilatu hurrengoan</string>
     <string name="brink_queue_search_count">%1$d ataletik %2$d bat datoz</string>
-    <string name="brink_queue_search_failed">Ezin izan da bilatu</string>
+    <string name="brink_queue_search_failed">Ezin izan da «Hurrengoa» zerrendan bilatu</string>
     <string name="brink_queue_search_hint">Ikuskizuna, atala edo oharra</string>
-    <string name="brink_queue_searching">Hurrengoa bilatzen…</string>
+    <string name="brink_queue_searching">«Hurrengoa» zerrendan bilatzen…</string>
     <string name="brink_queue_time_known">%1$s · %2$s ezaguna</string>
-    <string name="brink_queue_time_left">%1$s · %2$s utzi</string>
+    <string name="brink_queue_time_left">%1$s · %2$s falta dira</string>
     <string name="brink_search_bookmarks">Bilatu laster-markak</string>
     <string name="brink_search_collection">Bilatu pasarteak</string>
     <string name="brink_search_downloads">Bilatu deskargak</string>
@@ -495,8 +499,8 @@
     <string name="brink_select_shown">Hautatu erakutsitakoa</string>
     <string name="brink_settings_home_sections">Hasierako Atalak</string>
     <string name="brink_settings_update_preferences">Eguneratu Hobespenak</string>
-    <string name="brink_show_listened">%1$s-tik %2$s entzun zuten</string>
-    <string name="brink_show_listened_unknown_duration">%1$s entzun</string>
+    <string name="brink_show_listened">%2$s-tik %1$s entzunda</string>
+    <string name="brink_show_listened_unknown_duration">%1$s entzunda</string>
     <string name="brink_sleep_timer_notification">Brink lo egiteko tenporizadorea</string>
     <string name="brink_sleep_timer_remaining">Falta den denbora</string>
     <string name="brink_stats_all_time">Denbora guztian</string>
@@ -505,13 +509,18 @@
     <string name="brink_stats_this_year">Aurten</string>
     <string name="brink_strip_loading">Erreprodukzioa kargatzen</string>
     <string name="brink_strip_more_actions">Erreprodukzio ekintza gehiago</string>
-    <string name="brink_strip_open_player">Ireki jokalarirako %1$s</string>
+    <string name="brink_strip_open_player">Ireki erreproduzigailua: %1$s</string>
     <string name="brink_strip_skip_back">Atzera %1$d segundo</string>
     <string name="brink_strip_skip_forward">Aurrera %1$d segundo</string>
     <string name="brink_strip_timer_off">Tenporizadorea itzalita</string>
     <string name="brink_strip_timer_on">Tenporizadorea aktibatuta</string>
     <string name="brink_sync_checking">Google Drive zure liburutegia bilatzen…</string>
-    <string name="brink_sync_continue_offline">Jarraitu sinkronizazioa zain dagoen bitartean</string>
+    <string name="brink_sync_continue_offline">Jarraitu Brink egiaztatzen ari den bitartean</string>
+    <string name="brink_sync_recovery_waiting">Liburutegia berreskuratzeko prest egon arte zain</string>
+    <string name="brink_sync_recovery_review">Babeskopia bat aurkitu da Google kontu honetan</string>
+    <string name="brink_sync_recovery_permission">Eman Google Drive-rako sarbidea zure Brink babeskopia bilatzeko</string>
+    <string name="brink_sync_recovery_failed">Brink-ek ezin izan du babeskopiarik bilatu. Zure liburutegia seguru dago telefono honetan.</string>
+    <string name="brink_sync_recovery_retry">Bilatu babeskopia</string>
     <string name="brink_sync_failed">Google-ren sinkronizazioa ezin izan da amaitu. Zure tokiko liburutegia telefono honetan gordeta dago.</string>
     <string name="brink_sync_no_backup">Oraindik ez dago gordetako liburutegirik Google kontu honetan</string>
     <string name="brink_sync_now">Sinkronizatu orain</string>
@@ -528,22 +537,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Jakinarazpen isil bat Brink podcastak egiaztatzen dituen bitartean. Jakinarazpenak baimenduta egotea eskatzen du.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Ikuskizun bat karpeta batean egon daiteke.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Buruz</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Kontu erreproduzitzeko abiadura erreproduzitzaileari geratzen zaion denboran</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Kontuan hartu erreprodukzio-abiadura erreproduzigailuan geratzen den denboran</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Ekintzak</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Gehitu laster-marka bat denbora-zigilu zehatzera itzultzeko edo ohar bat gordetzeko.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Gehitu atalak Up Next-en beren menuetatik.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Gehitu atalak «Hurrengoa» zerrendara beren menuetatik.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Gehitu aukeratutako podcasten etorkizuneko argitalpenak. Lehendik dauden pasarteak ez dira gehitzen arau bat gaitzen duzunean.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Gehitu inportatutako fitxategiak Up Next-en</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Gehitu inportatutako fitxategiak «Hurrengoa» zerrendara</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Gehitu atal berriak</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Gehitu erreprodukzio-kontrolak eta zuzeneko ibilbideak zure liburutegira.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Gehitu ikuskizuna hasierako pantailan</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Gehitu Up Next-en amaieran</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Gehitu «Hurrengoa» zerrendaren amaieran</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Gehitu erreprodukzio-zerrendan</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Gehitu ilaran</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Egokitu geratzen den denbora</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Aurreratua</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 ordu igaro ondoren. Eskuzko kopiak, gustukoak, laster-markak eta Hurrengoa gordetzen ditu.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 ordu igaro ondoren. Eskuzko deskargak, gustukoak, laster-markak eta pasarteak gordetzen ditu Up Next-en.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 ordu igaro ondoren. Eskuzko kopiak, gustukoak, laster-markak eta «Hurrengoa» gordetzen ditu.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 ordu igaro ondoren. Eskuzko deskargak, gustukoak, laster-markak eta «Hurrengoa» zerrendako atalak gordetzen ditu.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Denak</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Jarraitutako ikuskizun guztiak</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Podcast guztiak</string>
@@ -551,7 +560,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Baimendu atzeko planoan deskargatzeko arauak</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Dagoeneko erabiltzen duzu Brink? Berreskuratu zure liburutegia</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Berrezarri atalen zerrenda pertsonalizatuaren ezarpenak ere lehenetsitako bat aldatzean</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Erakutsi beti Up Next kolore ilunetan</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Erakutsi beti «Hurrengoa» kolore ilunetan</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Hautapen huts batek jarraitutako saio guztiak biltzen ditu.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Telefono honetan aukerako abisua; entrega atzeratu egin daiteke Android bateriaren kontrolak.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Edozein karpeta</string>
@@ -567,8 +576,8 @@
     <string name="brink_ui_apply_31e392" formatted="false">Aplikatu</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Aplikatu aldaketak</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Aplikatu lehendik dauden podcastetan</string>
-    <string name="brink_ui_archive_534112" formatted="false">Artxiboa…</string>
-    <string name="brink_ui_archive_66f480" formatted="false">Artxiboa</string>
+    <string name="brink_ui_archive_534112" formatted="false">Artxibatu…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Artxibatu</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Artxibatu erreproduzitutako atal guztiak...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Artxiboa eta atxikipena</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">Artxibatu atala?</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Erreproduzitutako pasarteak artxibatu</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Artxibatutako pasarteak zure jariotik ezkutatuta daude. Lineaz kanpoko kopiak eta zain dauden ilararen sarrerak kentzen dira; entzuteko historia, gustatu izana eta laster-markak gordeta geratzen dira.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Erreproduzitzen den atala artxibatu eta hurrengoa erreproduzitzen du</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Antolatu eskaera pertsonalizatua…</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Antolatu ordena pertsonalizatua…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Artelanak eta erreprodukzio kontrolak</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Blokeatutako pantailan artelana</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Galdetu deskargatu ez den atal bat erreproduzitu aurretik</string>
@@ -587,7 +596,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Gehitu automatikoki muga</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Artxibo automatikoa</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Deskarga automatikoa</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Artxibo automatikoak uneko atala, Hurrengoa eta laster-markak gordetzen ditu. Berrezartutako pasarteak atalen mugatik babestuta daude.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Artxibatze automatikoak uneko atala, «Hurrengoa» eta laster-markak gordetzen ditu. Leheneratutako atalak atal-mugatik babestuta daude.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Babeskopia automatikoek neurri gabeko konexioa erabiltzen dute</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Babeskopia automatikoak geldituko dira. Hodeiko babeskopiak eta tokiko liburutegia gordeko dira.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Deskarga automatikoko muga ikuskizun bakoitzeko</string>
@@ -596,15 +605,15 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Telefono honetan Drive-ren babeskopia automatikoak geldituko dira. Hemen zure liburutegia eta Google Drive-ko babeskopiak gordetzen dira.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Erreprodukzio-zerrenden deskarga automatikoak</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Ezin izan dira ilararen ezarpen automatikoak kargatu.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Arau automatikoek uneko atala, Hurrengoa eta laster-markak mantentzen dituzte. Gustatu zaizkizuen pasarteak gordetzen dira goian gaitu ezean. Artxiboa kentzeak ikusgarritasuna berreskuratzen du berriro deskargatu gabe.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Hurrengoa automatikoa</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Hurrengo podcast automatikoak</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Arau automatikoek uneko atala, «Hurrengoa» eta laster-markak gordetzen dituzte. Gustuko atalak gorde egiten dira, goian gaitu ezean. Artxibotik ateratzeak ikusgarritasuna berreskuratzen du berriro deskargatu gabe.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">«Hurrengoa» automatikoa</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">«Hurrengoa» automatikoaren podcastak</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Lan automatikoak bateria eta biltegiratze egoki baten zain daude. Android atzeratu egin dezake. Streaming cachea aldi baterakoa da; erabili Deskargatu gordetako konexiorik gabeko kopia baterako.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Jarraitu automatikoki podcast bati bere pasarteren bat erreproduzitzen duzunean</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Erreprodukzio automatikoa</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Jarraitzen dituzun saioen argitalpenak eskuragarri.</string>
     <string name="brink_ui_back_76900f" formatted="false">Itzuli</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Jokalarira itzuli</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Itzuli erreproduzigailura</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Itzuli erreprodukzio zerrendetara</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Itzuli ilararen historiara</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Itzuli ezarpenetara</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink-k gordetako atal bakoitza berriro deskargatzen du kokapen berrira eta kopia zaharra kentzen du. Atalak igortzen dira kopia berria amaitu arte.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink Androidrako</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink-k ez du konturik, iragarkirik, analisirik edo jarraipenik. Zure liburutegia, entzute-historia eta estatistikak telefono honetan geratzen dira;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink beltza, zuria eta grisa geratzen da; artelanek kolorea ematen dute.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink beltza, zuria eta grisa geratzen da; azaletako irudiek ematen dute kolorea.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink webgunea</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Atal osoa gordetzea erreproduzitzean</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Utzi</string>
@@ -632,21 +641,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Aldatu tenporizadorea</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Aldaketak podcast honi aplikatzen zaizkio</string>
     <string name="brink_ui_chapters_983137" formatted="false">Kapituluak</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Egiaztatu atal berrien abisuak, hurrengo automatikoa eta deskargak egiteko. Ikuskizun bat irekitzeak beti freskatzen du.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Bilatu atal berriak abisuetarako, «Hurrengoa» automatikorako eta deskargetarako. Saio bat irekitzeak beti freskatzen du.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Aukeratu Brink Android babeskopia</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Aukeratu liburutegiko bilduma bat.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Aukeratu iraupen edo amaiera berri bat</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Aukeratu aurrez ezarritako bat edo ezarri atzerako kontaketa pertsonalizatu bat.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Aukeratu karpeta</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Aukeratu nola hasten den berriro oheratu ordua.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Aukeratu jokalariak atzera eta aurrera noraino egiten duen jauzi.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Aukeratu erreproduzigailuak atzera eta aurrera noraino egiten duen jauzi.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Aukeratu podcast honetarako tarteak</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Aukeratu OPML fitxategia</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Aukeratu podcastak</string>
     <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Aukeratu lasterbideak eta haien ordena. Beste batzuk Gehiagoren azpian geratzen dira.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Aukeratu ikuskizunak</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Aukeratu ikuskizunak beren ikuskizunen ezarpenetatik. Muga hori aldatzen denean lehendik dauden deskargak mantentzen dira.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Aukeratu errenkada-botoia nagusia eta lehen ilaran hatza. Erreprodukzio esplizituak eta ilara-ekintzak Gehiago atalean geratzen dira.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Aukeratu errenkadako botoi nagusia eta ilarako lehen irristatzea. Erreproduzitu ekintza esplizituak eta ilara-ekintzak Gehiago atalean geratzen dira.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Aukeratu atal berriko soinua eta bibrazioa Android ezarpenetan</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Aukeratu aurkikuntza pertsonalizatzeko gaiak</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Aukeratu gehienez 100 podcast. Hartzaileek OPML fitxategi hau inporta dezakete; jario estekak ditu eta ez du entzute-historiarik.</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Aukeratu podcast honen etorkizuneko argitalpenak non agertuko diren.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Aukeratu zein erreprodukzio-zerrenda adimendun sartzen diren saio honetako pasarteak.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Garbitu erreproduzitutako deskarga automatikoak</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Garbi</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Garbitu</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Garbitu dena</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Garbitu artelanen cachea</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Garbitu laster-marken bilaketa</string>
@@ -671,7 +680,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Jokalari hurbil</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Itxi bilaketa</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Itxi hautaketa</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Itxi erakutsi laster-markak</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Itxi saioaren laster-markak</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Kolorea</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Erreproduzigailu trinkoaren widgeta</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Konektatu Google Drive</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Oraingo atala</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Uneko tenporizadorea</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Hedabideen ekintza pertsonalizatuak</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Eskaera pertsonalizatua</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Ordena pertsonalizatua</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Erreprodukzio pertsonalizatua</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Saltatzeko tarte pertsonalizatuak</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Eguneroko entzutearen abisua</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Deskonektatu</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Deskonektatu Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Deskonektatu Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Ezagutu eta bilatu eskualdea</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Aurkitzeko eta bilatzeko eskualdea</string>
     <string name="brink_ui_display_34e108" formatted="false">Bistaratzea</string>
     <string name="brink_ui_done_11a676" formatted="false">Eginda</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Deskargatu guztiak…</string>
@@ -716,14 +725,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Deskargatu orain · baimendu datu mugikorrak</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Deskargatu erreprodukzio-zerrendak automatikoki</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Deskargatu podcast eta atalen artelanak berriro</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Deskargatu Up Next automatikoki</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Deskargatu Hurrengoa</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Deskargatu «Hurrengoa» automatikoki</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Deskargatu «Hurrengoa»</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Deskargatu jarraitzean</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Deskargak</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Deskargak datu mugikorretan</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Deskargak lasterbidea</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Iraupena</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Iraupen-aginduek dagoeneko entzundako denbora hartzen dute kontuan.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Iraupenaren araberako ordenek dagoeneko entzundako denbora hartzen dute kontuan.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Editatu izena</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Amaitu erreprodukzioa</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Episodioen ekintzak</string>
@@ -751,7 +760,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Bilatu transkripzioan</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Bilatu podcastak</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Osatutako podcast fitxategiak aurkitzen ditu eta haien lineaz kanpoko estekak leheneratzen ditu. Audioa gailu honetan gordetzen da; ez da ezer deskargatzen edo ezabatzen.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Amaitu atal hau eta erreproduzitu hurrengoa Up Next atalean</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Amaitu atal hau eta erreproduzitu «Hurrengoa» zerrendako hurrengoa</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Konpondu deskargak</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Karpeta izena</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Karpetak</string>
@@ -761,14 +770,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Jarraitu RSS jario bati</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Jarraitu podcast bakoitza esportatutako harpidetza-fitxategi batean</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Jarraitu erreprodukzioa</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Jarraitu jolasten dituzun ikuskizunak</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Jarraitutako saioak, gustukoak, Hurrengoa, erreprodukzio-zerrendak, laster-markak, entzutearen aurrerapena, profila eta hobespenak. Audio deskargak eta inportatutako audio fitxategiak zure telefonoan geratzen dira. Babeskopiak zure Google Drive aplikazioko datu pribatuak dira; ez dira iCloud-ekin sinkronizatzen edo gailuen arteko aldaketak bateratzen.</string>
-    <string name="brink_ui_following_344b42" formatted="false">Jarraian</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Jarraitu erreproduzitzen dituzun saioak</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Jarraitutako saioak, gustukoak, «Hurrengoa», erreprodukzio-zerrendak, laster-markak, entzutearen aurrerapena, profila eta hobespenak. Audio deskargak eta inportatutako audio fitxategiak zure telefonoan geratzen dira. Babeskopiak aplikazioaren datu pribatuak dira zure Google Drive-n; ez dira iCloud-ekin sinkronizatzen eta ez dituzte gailuen arteko aldaketak bateratzen.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Jarraitzen</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Jaso alerta bat saio honek atal bat kaleratzen duenean</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Joan erakustera</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Joan saiora</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive babeskopiak eta berreskuratzeko fitxategi eramangarriak</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Taldeko pasarteak</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Artxibatu gabeko taldeak kategoria bat partekatzen duten ikuskizunak. Ez da ezer aldatzen karpeta bat sortu arte.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Taldekatu atalak</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Taldekatu kategoria bera duten karpetarik gabeko saioak. Ez da ezer aldatzen karpeta bat sortu arte.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Gidak eta harremanetarako datuak</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Feedback haptikoa</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Arazoak izatea?</string>
@@ -776,9 +785,9 @@
     <string name="brink_ui_help_b79cac" formatted="false">Laguntza</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Laguntza sarean</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Ezkutatu jakinarazpena pausatuta dagoenean</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Ezkutatu hautatutako pasarteak, kendu haien lineaz kanpoko kopiak eta kendu Up Next-tik. Uneko atala mantentzen da. Atsegin dut, laster-markak eta entzute-historia gordetzen dira. Artxiboa kentzean ez da berriro deskargatzen.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Ezkutatu atal hau eta kendu bere deskarga eta hurrengo sarrera zain dagoen. Entzuteko egoera, gustatu izanak eta laster-markak gordeta geratzen dira. Uneko atala mantentzen da.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Ezkutatu atal hau, kendu lineaz kanpoko kopia eta kendu Up Next-tik. Uneko atala mantentzen da. Atsegin dut, laster-markak eta entzute-historia gordetzen dira.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Ezkutatu hautatutako atalak, kendu haien lineaz kanpoko kopiak eta kendu «Hurrengoa» zerrendatik. Uneko atala gordetzen da. Gustukoak, laster-markak eta entzute-historia gordeta geratzen dira. Artxibotik ateratzean ez da berriro deskargatzen.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Ezkutatu atal hau eta kendu bere deskarga eta «Hurrengoa» zerrendan zain dagoen sarrera. Entzuteko egoera, gustukoak eta laster-markak gordeta geratzen dira. Uneko atala gordetzen da.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Ezkutatu atal hau, kendu lineaz kanpoko kopia eta kendu «Hurrengoa» zerrendatik. Uneko atala gordetzen da. Gustukoak, laster-markak eta entzute-historia gordetzen dira.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Historia</string>
     <string name="brink_ui_home_3a7869" formatted="false">Hasiera</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Hasierako pantaila</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Oinordetu ordena eta taldekatze lehenetsia</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Erreprodukzio adimenduna berrezartzea</string>
     <string name="brink_ui_interests_756aae" formatted="false">Interesak</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Sarrera, amaiera eta curriculuma</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Gorde uneko atalaren kopia bat eta Hurrengoa erreprodukzio zerrenda gisa. Up Next bera ez da aldatzen.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Sarrera, amaiera eta berrekitea</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Gorde uneko atalaren eta «Hurrengoa» zerrendaren kopia bat erreprodukzio-zerrenda gisa. «Hurrengoa» bera ez da aldatzen.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Gorde fitxategiaren kopia bat</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Gorde azken atalak</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Mantendu pantaila esna</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Liburutegia</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Lizentzia eta oharrak Brink kode irekiko softwarerako. Sartutako iturburu-fitxategiak behean daude eskuragarri.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Lizentzia eta iturrien aitorpenak</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Hautatutako bezala</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Eman «Gustatu» hautatutakoei</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Gustatu zaizkizuen pasarteak soilik</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Ikuskizun bakoitzeko muga</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Zerrendaren izena</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Entzun atal batzuk eta zure saio nagusiak hemen agertuko dira.</string>
     <string name="brink_ui_listened_320591" formatted="false">Entzun</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Entzuteko gogorarazteko ordua</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Entzuteko denborak telefono honen entzute-historia barne hartzen du. Aurreztutako denbora estatistikak hasi zirenetik zenbatzen da. Estatistikak ez dira babeskopien parte.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Entzuteko denborak telefono honen entzute-historia barne hartzen du. Aurreztutako denbora estatistikak hasi zirenetik zenbatzen da. Estatistikak babeskopietan sartzen dira; babeskopia bat leheneratzeak telefono honen estatistikak ordezten ditu.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Entzuteko guztirakoak, aurreztutako denbora eta zure urteko laburpena zerotik hasten dira berriro. Entzuteko historia gordetzen da.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Kargatu podcast gehiago</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Kapituluak kargatzen…</string>
@@ -834,12 +843,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Kudeatu deskargak</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Eskuzko garbiketa</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Eskuzko deskargak goiko datu mugikorretarako ezarpena erabiltzen dute</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Eskuzko deskargak datu mugikorren ezarpena erabiltzen dute Biltegiratzea eta datuen erabilera atalean</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Eskuzko deskargak datu mugikorren ezarpena erabiltzen dute Biltegiratzea eta datuak atalean</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Markatu jokatutako moduan</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Markek jokatu zuen</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark jokatu gabe</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Markatu entzundako gisa</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Markatu entzun gabeko gisa</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Minutu gehienez</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Komunikabideen ekintza ordena</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Multimedia-ekintzen ordena</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minutu</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Ekintza gehiago</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Gehiago</string>
@@ -849,10 +858,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Mugitu lehenago</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Mugitu lehendik dauden deskargak</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Mugitu geroago</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Mugitu gora edo behera erakusten du. Ikuskizun berriak bat egiten dute amaierara.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Mugitu saioak gora edo behera. Saio berriak amaieran gehitzen dira.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Ikuskizun bat hona eramanez gero, aurreko karpetatik kentzen da.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Izena</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Jatorrizko materiala 3 Adierazkorra · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Material 3 Expressive natiboa · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Atalen ekintza berriak</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Atal berriak</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Karpeta berria</string>
@@ -876,7 +885,7 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Hemen oraindik ez dago ezer</string>
     <string name="brink_ui_notifications_788011" formatted="false">Jakinarazpenak</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Jakinarazpenak eta multimedia kontrolak</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Orain jolasten</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Orain erreproduzitzen</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">entzutearena</string>
     <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Desaktibatuta, gustuko dituzun atalen deskargak gordetzen ditu</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Lineaz kanpoko entzutea</string>
@@ -887,25 +896,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Kargatzean bakarrik</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Ireki gailu honetan gordetako pasarteak</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Liburutegi irekia</string>
-    <string name="brink_ui_open_player" formatted="false">Jokalari irekia</string>
+    <string name="brink_ui_open_player" formatted="false">Ireki erreproduzigailua</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Ireki erreproduzitzailea erreprodukzioa hasten denean</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Kode irekiko lizentziak</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Ireki Hurrengoa</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Hasierako atala...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Une honetan irekiko da Brink</string>
-    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Aukerakoa. Brink-k ez du zerbitzaririk: zure kontua telefono honetan geratzen da, eta babeskopiak zure Drive-ko ​​karpeta pribatu batera bakarrik joaten dira.</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Ireki «Hurrengoa»</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Atala irekitzen…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Brink-en puntu honetan irekitzen da</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Aukerakoa. Brink-k ez du zerbitzaririk: zure kontua telefono honetan geratzen da, eta babeskopiak zure Drive-ko karpeta pribatu batera bakarrik joaten dira.</string>
     <string name="brink_ui_order_6be090" formatted="false">Agindu</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Itsatsi OPML fitxategi bat eskaintzen duen web helbide bat</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pausa</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">Pertsonalizatu berriro</string>
-    <string name="brink_ui_play_436e61" formatted="false">Jolastu</string>
+    <string name="brink_ui_play_436e61" formatted="false">Erreproduzitu</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Erreproduzitu tonu labur bat entzungailuen laster-marka gordetzen denean</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Erreproduzitu pasartea</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Jokatu azkena</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Jokatu azkena</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Jokatu hurrengoa</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Erreproduzitu amaieran</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Erreproduzitu berriena</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Erreproduzitu ondoren</string>
     <string name="brink_ui_play_over_notifications_91001f" formatted="false">Erreproduzitu jakinarazpenen gainean</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Play Up Next ukituta</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Erreproduzitu «Hurrengoa» sakatzean</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Erreproduzitu bideoa audio gisa</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Erreprodukzioa</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Erreprodukzioa aldatu da. Saiatu berriro ekintza hauek irekitzen.</string>
@@ -916,7 +925,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Erreprodukzio abiadura</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Erreprodukzioa automatikoki gelditzen da tenporizadore hori amaitzen denean.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Jokatu</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Jokalari</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Erreproduzigailua</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Jokalari lasterbideak</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Erreprodukzio zerrendaren izena</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Erreprodukzio-zerrendak</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Aurikularretako, autoetako eta Bluetooth gailuetako aurreko eta hurrengo botoiak</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Aurreko eta hurrengo komandoak podcast guztietan aplikatzen dira, Bluetooth gailuetan barne.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Aurreko botoia</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Lehenetsi bilaketaren zehaztasuna</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Lehenetsi jauzien zehaztasuna</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Lehentasunezko ikuskizuna</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Pribatutasuna</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Pribatutasun politika</string>
@@ -948,7 +957,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Freskatu artelan guztiak</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Freskatu orain</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Freskatu podcastak atzeko planoan</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Freskatu ikuskizuna</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Freskatu saioa</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Freskatu ikuskizunak</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Freskatu kontu hau gordetako Brink liburutegiak ikusteko.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Gogorarazteko ordua</string>
@@ -977,8 +986,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Berreskuratu zure liburutegia</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Zure liburutegia leheneratzen…</string>
     <string name="brink_ui_resume_listening" formatted="false">Entzuteari ekin</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Berrekin entzuten lasterbideari</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Berrekin atzera atzeratzea</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Entzuten jarraitzeko lasterbidea</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Atzera egin berrekitean</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Atxikipena</string>
     <string name="brink_ui_retry_942087" formatted="false">Saiatu berriro</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Saiatu berriro atalaren xehetasunak</string>
@@ -1040,26 +1049,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google-rekin hasi da saioa</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Saltatu atzera</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Saltatzeko botoiak</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Saltatu kontrolak</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Saltatzeko kontrolak</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Saltatu bideoa deskodetzea bideo podcastetan datuak eta bateria aurrezteko</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Saltatu aurrera</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Saltatu sarrera</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Saltatu bestea</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Saltatu amaiera</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Saltatu isiltasuna</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Bilaketa motelagoa baina zehatza MP3 fitxategi batzuetan. Kargatu den hurrengo atalari dagokio.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Jauzi motelagoak baina zehatzak MP3 fitxategi batzuetan. Kargatzen den hurrengo atalari aplikatzen zaio.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Erreprodukzio-zerrenda adimendunak</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Ilaran aldatu aurretik gordetako argazkiak. Berrezartzeak Up Next ordezkatzen du uneko atala eta erreprodukzio-egoera mantenduz.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Ilara aldatu aurretik gordetako argazkiak. Leheneratzeak «Hurrengoa» ordezten du, uneko atala eta haren erreprodukzio-egoera mantenduz.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Ezin izan dira egiaztatu fitxategi batzuk osatuta daudela. Aldaketarik gabe mantendu ziren.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Sailkatu pasarteak</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Soinua eta bibrazioa</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Abiadura eta audio efektuak</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Abiadura eta audio efektuak pertsonalizatu daitezke podcast bakoitzerako.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Abiadura eta efektuak</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Karratua, ipuina edo paisaia irudia</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Irudi karratua, istorio formatukoa edo horizontala</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Hasi uneko posizioan</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Hasi entzuten</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts eta beste batzuen urratsak</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Gelditu eta itxi atal hau. Up Next egonaldiak.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Gelditu eta itxi atal hau. «Hurrengoa» bere horretan geratzen da.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Gelditu denbora finko batean ordez atseden natural batean.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Biltegiratzea</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Erreka</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Hori da oraingoz</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Ezin izan da atala kargatu. Zure liburutegia ez da aldatu.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Lehenengo bi ekintzak jakinarazpen eta blokeo pantailan agertzen dira. Android Auto gehiago erakutsi dezake.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Erreproduzitzen den atala eta Up Next gordetzen dira beti.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Erreproduzitzen ari den atala eta «Hurrengoa» beti gordetzen dira.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Argitaletxeak ez ditu atalen oharrak sartu.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Argitaletxearen transkripzioak ez du testu irakurgarririk. Atalen oharrak eskuragarri daude oraindik.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Gaia</string>
@@ -1092,17 +1101,17 @@
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Desaktibatu atalaren xehetasunak irekitzeko. Eduki sakatuta errenkada bat modu batean zein bestean ordenatzeko.</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Desaktibatu podcastaren artelana erakusteko</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Desartxibotu atal guztiak</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">Desartxiboa</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Artxibatu gabe</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Hautatutako ez bezala</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Desartxibatu</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Karpetarik gabe</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Kendu «Gustatu» hautatutakoei</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Jokatu gabe</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Hurrengoa</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Hurrengoa</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Gora Hurrengo ordena</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Gora Hurrengoa irristatu</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">«Hurrengoa» zerrendaren ordena</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">«Hurrengoa» zerrendako irristatzea</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Bost minutu gehienez audio, bideo, txartel edo esteka gisa</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Erabili esteka bat</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Erabili gehienez gutxienez gutxienez bezain luzea.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Ezarri gehienekoa, gutxienez gutxienekoa bezain luzea.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Erabili aplikazioaren lehenetsiak</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Erabili aplikazioaren lehenetsiak edo aukeratu ikuskizun honetarako arauak.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Erabili podcast honetarako abiadura eta efektu desberdinak</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Zer gordetzen den</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Zer nabarmendu zen?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Muga iristen denean</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Up Next amaitzen denean, jarraitu erreproduzitu gabeko hurrengo atala erreproduzitzen azkenekoz erreproduzitu duzun saio, erreprodukzio-zerrenda, deskargak edo gustatu zaizun zerrendako</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">«Hurrengoa» amaitzen denean, jarraitu azkenekoz erreproduzitu duzun saioko, erreprodukzio-zerrendako, Deskargak zerrendako edo Gustatu zerrendako hurrengo atal erreproduzitu gabea erreproduzitzen</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Audioa erreproduzitzen ari den bitartean eta Brink irekita dagoen bitartean</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi soilik</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Jokalari widget zabala</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Oharrekin</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Google Drive-rekin lan egiten...</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Orri hau itxi dezakezu egiaztapenak jarraitzen duen bitartean.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Uneko erreprodukzioa, Up Next, deskargak eta entzute-historia ez dira aldatu.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Uneko erreprodukzioa, «Hurrengoa», deskargak eta entzute-historia ez dira aldatzen.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Zure pasarteak, deskargak, laster-markak eta entzuteko historia liburutegian geratzen dira.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Jarraitzen dituzun saioak, atalak eta deskargak zure liburutegian geratzen dira. Karpeta hau erabiltzen duten erreprodukzio-zerrenda adimendunak editatu behar dira lehenik.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Zure sarrera-ontzia</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Zure izena</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Zure hurrengo entzute ona hemen hasten da</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Zure aurreko ilara hemen agertzen da pasarteak kendu, garbitu, ordenatu edo ordeztu ondoren.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Zure ilara garbi dago</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Zure ilara hutsik dago</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Hemen agertuko dira gordetako pasarteak.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Telefono honetako bilaketa-historia kenduko da.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Zure ikuskizun nagusiak</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Zure gaiak</string>
     <string name="brink_youtube_empty">Iturburu honetarako ez dago egiaztatutako bideorik erabilgarri.</string>
     <string name="brink_youtube_link_label">YouTube kanala, erreprodukzio-zerrenda edo bideo-esteka</string>
-    <string name="brink_youtube_lookup">Begiratu gora</string>
+    <string name="brink_youtube_lookup">Bilatu</string>
     <string name="brink_youtube_open">Ireki YouTube</string>
     <string name="brink_youtube_open_link">Ireki YouTube esteka</string>
     <string name="brink_youtube_podcasts">Podcast-ak YouTube</string>

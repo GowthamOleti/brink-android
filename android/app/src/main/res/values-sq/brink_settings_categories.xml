@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Shpejtësia, zëri dhe kapërcimi</string>
+    <string name="brink_settings_category_general_summary">Shpejtësia e parazgjedhur e dëgjimit, efektet e zërit dhe butonat e kapërcimit</string>
+    <string name="brink_settings_category_playback">Riprodhimi dhe Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Luajtja automatike, vazhdimi, kohëmatësit dhe pamja e luajtësit</string>
+    <string name="brink_settings_category_up_next_summary">Veprimi i prekjes, përzierja dhe veprimet e rrëshqitjes së radhës</string>
+    <string name="brink_settings_category_home_sections_summary">Shfaq ose fshih raftin Vazhdo dëgjimin</string>
+    <string name="brink_settings_category_notifications_summary">Kontrollet e medias, ekrani i kyçjes dhe episodet e reja</string>
+    <string name="brink_settings_category_appearance">Pamja dhe ndjesia</string>
+    <string name="brink_settings_category_appearance_summary">Tema, kopertinat, miniaplikacionet dhe shkurtoret</string>
+    <string name="brink_settings_category_inbox">Listat e episodeve</string>
+    <string name="brink_settings_category_inbox_summary">Butonat e episodeve, dritaret e publikimit, grupimi dhe filtrat</string>
+    <string name="brink_settings_category_storage">Hapësira dhe të dhënat</string>
+    <string name="brink_settings_category_storage_summary">Përdorimi, pastrimi, vendndodhja dhe të dhënat celulare</string>
+    <string name="brink_settings_category_auto_archive">Arkivimi automatik</string>
+    <string name="brink_settings_category_auto_archive_summary">Arkivo episodet e dëgjuara dhe joaktive</string>
+    <string name="brink_settings_category_auto_download_summary">Në vazhdim, episodet e reja, listat e luajtjes dhe kufijtë</string>
+    <string name="brink_settings_category_auto_add">Shtimi automatik te Në vazhdim</string>
+    <string name="brink_settings_category_auto_add_summary">Shto publikimet e reja nga podcast-et e zgjedhura</string>
+    <string name="brink_settings_category_headphones_summary">Butonat e mëparshëm dhe tjetër, zëri i faqerojtësit</string>
+    <string name="brink_settings_category_import_export">Importimi dhe eksportimi</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aplikacione të tjera dhe kopjeruajtjet</string>
+    <string name="brink_settings_category_privacy_summary">Çfarë ruan Brink dhe ku</string>
+    <string name="brink_settings_category_advanced_summary">Saktësia e kërkimit dhe ruajtja në memorien e përkohshme</string>
+    <string name="brink_settings_category_help">Ndihma dhe komentet</string>
+    <string name="brink_settings_category_help_summary">Probleme të riprodhimit dhe diagnostikimi</string>
+    <string name="brink_settings_category_about_summary">Vlerëso Brink, licencat dhe versioni</string>
+    <string name="brink_settings_group_general">Të përgjithshme</string>
+    <string name="brink_settings_group_queue">Radha jote</string>
+    <string name="brink_settings_group_storage">Shkarkimet dhe hapësira</string>
+    <string name="brink_settings_group_privacy">Privatësia dhe të avancuara</string>
+    <string name="brink_settings_group_help">Ndihma dhe mbështetja</string>
+</resources>

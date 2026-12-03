@@ -257,7 +257,7 @@ private fun TvSearch(model: BrinkViewModel, state: BrinkState, navigate: (TvRout
         item(span = { GridItemSpan(maxLineSpan) }) {
             when {
                 busy && rows.isEmpty() -> PhoneProgress(color = MaterialTheme.colorScheme.onSurface)
-                error != null && rows.isEmpty() -> Text(error, style = MaterialTheme.typography.bodyLarge)
+                error != null && rows.isEmpty() -> Text(stringResource(error), style = MaterialTheme.typography.bodyLarge)
                 rows.isEmpty() -> Text(if (searching) "No podcasts match \"${query.trim()}\"." else "Popular podcasts appear here.",
                     style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 else -> Text(if (searching) "Results" else "Discover", style = MaterialTheme.typography.titleLarge)
@@ -296,7 +296,7 @@ private fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, nav
                 TvAction(if (following) "Following" else "Follow", { model.follow(show.id) }, Modifier.focusRequester(focus), primary = !following)
                 if (show.id in state.loadingShows) Text("Checking for new episodes…", style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                state.showLoadErrors[show.id]?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                state.showLoadErrors[show.id]?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium) }
             }
             LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = listState, verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(vertical = 8.dp, horizontal = 8.dp)) {

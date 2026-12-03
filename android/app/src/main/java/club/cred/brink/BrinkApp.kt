@@ -6,10 +6,12 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
 import androidx.activity.compose.ReportDrawnWhen
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,15 +19,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextOverflow
@@ -33,8 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.foundation.shape.RoundedCornerShape
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import club.cred.brink.thirdparty.PocketMiniPlayer
@@ -42,6 +40,7 @@ import club.cred.brink.thirdparty.PocketMiniPlayer
 @Composable
 internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest? = null, pictureInPicture: Boolean = false,
     onLaunchConsumed: (String) -> Unit = {}) {
+    BrinkGoogleAuthorizationHost()
     val liveState by model.state.collectAsStateWithLifecycle()
     // Bulk work (archiving even one episode) disables row actions everywhere. A short one dimmed every visible
     // button and undimmed it a moment later; the UI shows it only once it has run for a beat. Model actions still
@@ -89,8 +88,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
                     if (extraState.error == null) BrinkStartupSkeleton("tab:0", usePageInsets = false)
                     else Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text(extraState.error!!)
-                        OutlinedButton(enabled = state.loaded, onClick = { import.launch(arrayOf("application/json", "application/octet-stream")) }) { Text(stringResource(R.string.brink_ui_restore_a_library_backup_727877)) }
+                        Text(stringResource(extraState.error!!))
+                        OutlinedButton(enabled = state.loaded, onClick = { import.launch(arrayOf("application/json", "application/octet-stream")) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_restore_a_library_backup_727877)) }
                     }
                 }
             }
@@ -123,6 +122,11 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         var player by rememberSaveable { mutableStateOf(false) }
         val playerZoomAnchor = remember { BrinkPlayerZoomAnchor() }
         var zoomFromMiniPlayer by remember { mutableStateOf(false) }
+        // The strip's cover entrance plays once per episode; rotation or a remount of the strip does not replay it.
+        var stripRevealedEpisodeId by rememberSaveable { mutableStateOf<String?>(null) }
+        LaunchedEffect(state.current?.id, state.connected) {
+            if (state.connected && state.current == null) stripRevealedEpisodeId = null
+        }
         // The player is drawn in this window over the page (see BrinkFullScreen inWindow): it owns the bars,
         // and the page underneath leaves the accessibility tree and keyboard focus while it is shown.
         val playerCovering = player && state.current != null
@@ -143,11 +147,18 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             else -> "tab:$tab"
         }
         val showingShow = route.startsWith("show:")
+        val coverShows = !rememberBrinkDeviceProfile().constrained
+        val pageUnderShow = collectionRoute ?: "tab:$tab"
+        val overlayShow = route.takeIf { coverShows && showingShow && pageUnderShow == "tab:0" }
         val smallLibrary = BrinkLibraryPolicy.hasFewFollowedShows(state.followed)
-        val activeHomeBackdrop = homeBackdrop?.takeIf { route == "tab:0" && state.loaded && !smallLibrary }
+        val activeHomeBackdrop = homeBackdrop?.takeIf { (route == "tab:0" || overlayShow != null) && state.loaded && !smallLibrary }
         val bottomChrome = rememberBrinkBottomChromeState(route,
             forceExpanded = true)
-        LaunchedEffect(route) { if (route.startsWith("show:")) model.openShow(route.removePrefix("show:")) else model.closeShowExcept() }
+        val backPreview = remember { BrinkPageBackPreview() }
+        LaunchedEffect(route) {
+            backPreview.retire(route)
+            if (route.startsWith("show:")) model.openShow(route.removePrefix("show:")) else model.closeShowExcept()
+        }
         fun showEpisode(id: String, visit: String = java.util.UUID.randomUUID().toString(), handoffPosition: Long? = null) {
             episodeVisit = visit
             episodeHandoffPosition = handoffPosition
@@ -172,6 +183,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 })
         }
         LaunchedEffect(route) { if (route != "tab:0") expectedReleases = false }
+        val appResources = androidx.compose.ui.platform.LocalResources.current
         LaunchedEffect(launchRequest?.token, state.loaded, state.connected, state.restoring, state.loadFailed) {
             val request = launchRequest ?: return@LaunchedEffect
             model.cancelEpisodeResolution()
@@ -195,7 +207,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 is BrinkShortcutTarget.Show -> {
                     tab = 2
                     if (state.shows.any { it.id == target.showId }) openShow(target.showId)
-                    else snackbar.showSnackbar("This show is no longer in your library.")
+                    else snackbar.showSnackbar(appResources.getString(R.string.brink_ui_this_show_is_no_longer_in_your_library_1bde5a))
                 }
             }
             onLaunchConsumed(request.token)
@@ -216,22 +228,28 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 else -> tab = 0
             }
         }
-        val backPreview = remember { androidx.compose.animation.core.Animatable(0f) }
-        val backPreviewFromLeft = remember { mutableStateOf(true) }
         val pageScope = rememberCoroutineScope()
-        // Predictive back: the page follows the gesture (Material's 90% preview), then the usual page
-        // transition takes over on commit. A cancelled gesture springs the page back in place.
-        val backSettle = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-        PredictiveBackHandler(backup || profile || settings || showId != null || collection != null || tab != 0) { events ->
+        val backSettle = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        PredictiveBackHandler(!playerCovering && episodeId == null &&
+            (backup || profile || settings || showId != null || collection != null || tab != 0)) { events ->
+            val animate = (kotlin.coroutines.coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) > 0f
             try {
                 events.collect { event ->
-                    backPreviewFromLeft.value = event.swipeEdge == BackEventCompat.EDGE_LEFT
-                    backPreview.snapTo(event.progress.coerceIn(0f, 1f))
+                    if (animate) {
+                        val direction = if (event.swipeEdge == BackEventCompat.EDGE_LEFT) 1 else -1
+                        backPreview.track(route, event.progress * direction)
+                    }
                 }
+                backPreview.commit(route)
                 back()
-            } finally {
-                pageScope.launch { backPreview.animateTo(0f, backSettle) }
+            } catch (cancelled: CancellationException) {
+                pageScope.launch { backPreview.cancel(route, backSettle) }
+                throw cancelled
             }
+        }
+        val noticeContext = androidx.compose.ui.platform.LocalContext.current
+        LaunchedEffect(state.notice) {
+            state.notice?.let { notice -> snackbar.showSnackbar(notice.resolve(noticeContext)); model.dismissNotice() }
         }
         LaunchedEffect(state.error) {
             state.error?.let { snackbar.showSnackbar(it); model.dismissError() }
@@ -239,48 +257,49 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val undoItem by model.undo.collectAsStateWithLifecycle()
         LaunchedEffect(undoItem) {
             val item = undoItem ?: return@LaunchedEffect
-            val result = snackbar.showSnackbar(item.message, actionLabel = "Undo", duration = SnackbarDuration.Long)
+            val result = snackbar.showSnackbar(appResources.getString(item.message), actionLabel = appResources.getString(R.string.brink_ui_undo_39fc72), duration = SnackbarDuration.Long)
             model.finishUndo(item, result == SnackbarResult.ActionPerformed)
         }
         val inboxArchive by model.inboxArchive.collectAsStateWithLifecycle()
         LaunchedEffect(inboxArchive) {
             val receipt = inboxArchive ?: return@LaunchedEffect
-            val message = if (receipt.ids.size == 1) "Episode archived" else "${receipt.ids.size} episodes archived"
-            val result = snackbar.showSnackbar(message, actionLabel = "Undo", duration = SnackbarDuration.Long)
+            val message = if (receipt.ids.size == 1) appResources.getString(R.string.brink_msg_episode_archived_e0ad04)
+                else appResources.getQuantityString(R.plurals.brink_msg_episodes_archived_5adcaf, receipt.ids.size, receipt.ids.size)
+            val result = snackbar.showSnackbar(message, actionLabel = appResources.getString(R.string.brink_ui_undo_39fc72), duration = SnackbarDuration.Long)
             model.finishInboxArchive(receipt, result == SnackbarResult.ActionPerformed)
         }
         var miniMenu by rememberSaveable { mutableStateOf(false) }
         var confirmClear by rememberSaveable { mutableStateOf(false) }
         if (miniMenu && state.current != null) BrinkPlaybackModalSheet(state.current!!.title, { miniMenu = false }) { dismiss ->
             item { BrinkSettingsSection(stringResource(R.string.brink_ui_playback_2db1db)) {
-                BrinkSettingsAction(stringResource(R.string.brink_ui_go_to_show_7a36ae), state.current!!.showTitle, Icons.Default.Podcasts) {
+                BrinkSettingsAction(stringResource(R.string.brink_ui_go_to_show_7a36ae), state.current!!.showTitle, BrinkSymbols.Podcasts, literal = true) {
                     val showId = state.current!!.showId
                     dismiss()
                     openShow(showId)
                 }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_mark_as_played_fcbed1), stringResource(R.string.brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c), Icons.Default.CheckCircle,
+                BrinkSettingsAction(stringResource(R.string.brink_ui_mark_as_played_fcbed1), stringResource(R.string.brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c), BrinkSymbols.CheckCircle,
                     state.connected && !state.restoring) { dismiss(); model.markCurrentPlayed() }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_end_playback_021b5d), stringResource(R.string.brink_ui_stop_and_close_this_episode_up_next_stays_adb02b), Icons.Default.Stop,
+                BrinkSettingsAction(stringResource(R.string.brink_ui_end_playback_021b5d), stringResource(R.string.brink_ui_stop_and_close_this_episode_up_next_stays_adb02b), BrinkSymbols.Stop,
                     state.connected && !state.restoring) { dismiss(); model.endPlayback() }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_clear_up_next_c7598e), "${brinkCount(state.queue.size, "waiting episode")}", Icons.Default.ClearAll,
+                BrinkSettingsAction(stringResource(R.string.brink_ui_clear_up_next_c7598e), pluralStringResource(R.plurals.brink_ui_waiting_episodes_58d030, state.queue.size, state.queue.size), BrinkSymbols.ClearAll,
                     state.connected && !state.restoring && state.queue.isNotEmpty()) { dismiss(); confirmClear = true }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_open_up_next_560237), "", Icons.Default.QueueMusic, true) {
+                BrinkSettingsAction(stringResource(R.string.brink_ui_open_up_next_560237), "", BrinkSymbols.QueueMusic, true) {
                     dismiss(); model.cancelEpisodeResolution(); tab = 1; showId = null; collection = null; settings = false; profile = false; backup = false }
             } }
         }
         state.streamWarning?.let { warning ->
             BrinkAlertDialog(onDismissRequest = model::dismissStreamWarning, title = { Text(stringResource(R.string.brink_ui_stream_on_mobile_data_ffaa83)) },
                 text = { Text(stringResource(R.string.brink_label_isn_t_downloaded_streaming_uses_mobile_data, warning.episode.title)) },
-                confirmButton = { TextButton(onClick = { model.confirmStreamWarning(warning) }) {
+                confirmButton = { TextButton(onClick = { model.confirmStreamWarning(warning) }, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.brink_ui_stream_1eec30))
                 } },
                 dismissButton = { Row {
                     if (BrinkPublisherVideo.canDownload(warning.episode)) {
-                        TextButton(onClick = { model.dismissStreamWarning(); model.download(warning.episode) }) {
+                        TextButton(onClick = { model.dismissStreamWarning(); model.download(warning.episode) }, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(R.string.brink_ui_download_d6eafe))
                         }
                     }
-                    TextButton(onClick = model::dismissStreamWarning) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+                    TextButton(onClick = model::dismissStreamWarning, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
                 } })
         }
         if (confirmClear) BrinkClearQueueDialog(state.queue.size, onConfirm = { confirmClear = false; model.clearQueue() }, onDismiss = { confirmClear = false })
@@ -343,7 +362,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         BrinkSystemBars(if (layout.navigation == BrinkNavigation.Bottom && showingShow) showColors!!.background else MaterialTheme.colorScheme.background,
             darkStatusIcons = when {
             layout.navigation != BrinkNavigation.Bottom || layout.paneInsets.top > 0f -> null
-            activeHomeBackdrop != null -> activeHomeBackdrop.darkStatusIcons
+            activeHomeBackdrop != null && !showingShow -> activeHomeBackdrop.darkStatusIcons
             showingShow && !showToolbarScrolled -> BrinkArtworkTones.ink(showArtworkTheme!!.top) == Color.Black
             showingShow -> BrinkArtworkTones.ink(showColors!!.background) == Color.Black
             else -> null
@@ -379,12 +398,12 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         },
                         navigationIcon = {
                             if (route == "backup" || collection != null) {
-                                ActionIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_76900f)) { back() }
+                                ActionIcon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f)) { back() }
                             }
                         },
                         actions = {
                             if (state.loadFailed && launchRequest?.target is BrinkShortcutTarget.Episode) {
-                                TextButton(onClick = { onLaunchConsumed(launchRequest.token) }) {
+                                TextButton(onClick = { onLaunchConsumed(launchRequest.token) }, shapes = ButtonDefaults.shapes()) {
                                     Text(stringResource(R.string.brink_ui_cancel_episode_43d785))
                                 }
                             }
@@ -435,7 +454,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             }
                             BrinkPlayerStrip(stripEpisode, state, model, playColor = playColor,
                                 artworkUrl = chapterArtwork ?: originalArt, fallbackArtworkUrl = originalArt,
-                                zoomAnchor = playerZoomAnchor.modifier(), onOpen = open, onMore = more)
+                                zoomAnchor = playerZoomAnchor.modifier(), revealedEpisodeId = stripRevealedEpisodeId,
+                                onRevealed = { stripRevealedEpisodeId = it }, onOpen = open, onMore = more)
                         }
                     }
                     BrinkBottomPlayerLayout(strip, onNavigationCovered = { stripCoversNavigation = it }) {
@@ -462,17 +482,18 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             // changes clearance for every destination, including both Library layouts.
             // Show pages opened from the Inbox are drawn over it on phones with memory to spare (BrinkCoveredPage):
             // the Inbox stays composed, frozen and undrawn underneath, so Back no longer rebuilds it.
-            val coverShows = !rememberBrinkDeviceProfile().constrained
-            val pageUnderShow = collectionRoute ?: "tab:$tab"
-            val overlayShow = route.takeIf { coverShows && it.startsWith("show:") && pageUnderShow == "tab:0" }
+            val showTransition = updateTransition(overlayShow, label = "Show page")
             val page: @Composable (String) -> Unit = { destination ->
                 // A page sliding out keeps what it last showed. Updates landing mid-transition (the chrome
                 // changing the bottom inset, the closed show's refresh, Up Next) otherwise recomposed and
                 // re-laid-out the whole outgoing page in the same frames the incoming page is built.
                 val leaving = destination != route
-                val state = rememberHeldWhile(leaving, state)
-                val pageTopInset = rememberHeldWhile(leaving, topInset)
-                val pageBottomInset = rememberHeldWhile(leaving, maxOf(bottomInset, padding.calculateBottomPadding()))
+                val coveredHome = destination == "tab:0" && showTransition.currentState != null
+                val frozen = leaving || coveredHome
+                val state = rememberHeldWhile(frozen, state)
+                val pageTopInset = rememberHeldWhile(frozen, topInset)
+                val pageBottomInset = rememberHeldWhile(frozen, maxOf(bottomInset, padding.calculateBottomPadding()))
+                DisposableEffect(destination) { onDispose { backPreview.retire(destination) } }
                 CompositionLocalProvider(LocalBrinkPageTopInset provides pageTopInset,
                     LocalBrinkPageBottomInset provides pageBottomInset) {
                 val maxWidth = when {
@@ -485,7 +506,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 val topFade = if (state.loaded && !destination.startsWith("show:"))
                     Modifier.brinkPageTopFade(topInset, edgeToEdge = destination == "tab:0") {
                         activeHomeBackdrop?.statusColor ?: pageColor } else Modifier
-                Box(Modifier.fillMaxSize().then(topFade), contentAlignment = Alignment.TopCenter) { Box(Modifier.brinkReadableWidth(maxWidth)) {
+                Box(Modifier.fillMaxSize().brinkBackPreview(backPreview, destination).then(topFade),
+                    contentAlignment = Alignment.TopCenter) { Box(Modifier.brinkReadableWidth(maxWidth)) {
                 val openProfile: (() -> Unit)? = if (layout.navigation == BrinkNavigation.Bottom) {
                     { model.cancelEpisodeResolution(); haptic(false); if (!profile) profileOpening++; profile = true }
                 } else null
@@ -505,6 +527,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     destination == "profile" -> ProfileScreen(state, model,
                         onBack = ::back,
                         onSettings = { category -> settingsCategory = category?.name; settings = true },
+                        onBackup = { backup = true },
                         onCollection = { name -> profile = false; showId = null; enterCollection(name); collectionFromProfile = true },
                         opening = profileOpening)
                     destination.startsWith("show:") -> state.shows.find { it.id == destination.removePrefix("show:") }?.let { destinationShow ->
@@ -553,6 +576,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             if (desktopSearchRequest === request) desktopSearchRequest = null
                         })
                     else -> HomeScreen(state, model, play, ::openShow, { onSelectTab(3) }, ::openEpisode, snackbar,
+                        playerEpisodeId = state.current?.id?.takeIf { playerCovering && !leaving && episodeId == null },
                         openProfile = openProfile, openSchedule = {
                             model.cancelEpisodeResolution(); haptic(false); expectedReleases = true
                         }, openContinueListening = {
@@ -565,20 +589,11 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             }
             Box(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(layoutDirection),
                 end = padding.calculateEndPadding(layoutDirection))
-                .consumeWindowInsets(padding).brinkBackdropSource(backdropBlur)
-                .graphicsLayer {
-                    val progress = backPreview.value
-                    if (progress > 0f) {
-                        val scale = 1f - .1f * progress
-                        scaleX = scale; scaleY = scale
-                        translationX = (if (backPreviewFromLeft.value) 1f else -1f) * size.width * .05f * progress
-                        shape = RoundedCornerShape(28.dp * progress); clip = true
-                    }
-                }) {
-                BrinkCoveredPage(covered = overlayShow != null, enabled = coverShows) {
-                    BrinkPageTransition(if (overlayShow != null) pageUnderShow else route, Modifier.fillMaxSize(), page)
+                .consumeWindowInsets(padding).brinkBackdropSource(backdropBlur)) {
+                BrinkCoveredPage(showTransition, backPreview, enabled = coverShows) {
+                    BrinkPageTransition(if (overlayShow != null) pageUnderShow else route, backPreview, Modifier.fillMaxSize(), page)
                 }
-                if (coverShows) BrinkShowOverlay(overlayShow, Modifier.fillMaxSize(), page)
+                if (coverShows) BrinkShowOverlay(showTransition, backPreview, Modifier.fillMaxSize(), page)
             }
         }
         }
@@ -641,7 +656,7 @@ private fun RestoreConfirmation(state: BrinkState, model: BrinkViewModel) {
             title = { Text(stringResource(R.string.brink_iphone_backup_reading)) },
             text = { BrinkLoadingIndicator() },
             confirmButton = {
-                TextButton(onClick = model::cancelIphoneBackupPreparation) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+                TextButton(onClick = model::cancelIphoneBackupPreparation, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
             })
         return
     }
@@ -656,24 +671,27 @@ private fun RestoreConfirmation(state: BrinkState, model: BrinkViewModel) {
         }
     }
     state.pendingRestore?.let { preview ->
-        val date = if (preview.createdAt > 0) java.text.DateFormat.getDateTimeInstance().format(java.util.Date(preview.createdAt)) else "an earlier Brink version"
+        val date = if (preview.createdAt > 0) java.text.DateFormat.getDateTimeInstance().format(java.util.Date(preview.createdAt)) else stringResource(R.string.brink_msg_an_earlier_brink_version_b60485)
         BrinkAlertDialog(onDismissRequest = model::cancelRestore,
             title = { Text(when {
                 preview.fromIphone -> stringResource(R.string.brink_iphone_backup_confirm)
-                preview.recovery -> "Recover previous library?"
-                else -> "Replace this library?"
+                preview.recovery -> stringResource(R.string.brink_msg_recover_previous_library_c1b200)
+                else -> stringResource(R.string.brink_msg_replace_this_library_cf0d81)
             }) },
             text = { Text(if (preview.fromIphone) stringResource(R.string.brink_iphone_backup_summary,
                 preview.shows, preview.episodes, preview.playlists, preview.bookmarks)
-                else if (preview.recovery)
-                "This will bring back the library from before your last restore. Your current library will be kept as a recovery copy."
-                else "The backup from $date contains ${if (preview.followed >= 0) brinkCount(preview.followed, "followed podcast") else brinkCount(preview.shows, "show")}, ${brinkCount(preview.playlists, "playlist")} and ${brinkCount(preview.bookmarks, "bookmark")}, with your listening progress. Episode lists reload from each show's feed. It will replace your library, profile and preferences. Your current library will be kept as a recovery copy. Audio files stay on this phone.") },
-            confirmButton = { TextButton(onClick = model::confirmRestore) { Text(when {
+                else if (preview.recovery) stringResource(R.string.brink_msg_this_will_bring_back_the_library_from_be_a0aef8)
+                else stringResource(R.string.brink_msg_the_backup_from_contains_and_with_your_l_e26adc, date,
+                    if (preview.followed >= 0) pluralStringResource(R.plurals.brink_msg_followed_podcasts_d85a72, preview.followed, preview.followed)
+                    else pluralStringResource(R.plurals.brink_msg_shows_6d8dbb, preview.shows, preview.shows),
+                    pluralStringResource(R.plurals.brink_msg_playlists_35311e, preview.playlists, preview.playlists),
+                    pluralStringResource(R.plurals.brink_msg_bookmarks_03c6f2, preview.bookmarks, preview.bookmarks))) },
+            confirmButton = { TextButton(onClick = model::confirmRestore, shapes = ButtonDefaults.shapes()) { Text(when {
                 preview.fromIphone -> stringResource(R.string.brink_iphone_backup_import)
-                preview.recovery -> "Recover"
-                else -> "Replace library"
+                preview.recovery -> stringResource(R.string.brink_msg_recover_4addbf)
+                else -> stringResource(R.string.brink_msg_replace_library_d569e7)
             }) } },
-            dismissButton = { TextButton(onClick = model::cancelRestore) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(onClick = model::cancelRestore, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 

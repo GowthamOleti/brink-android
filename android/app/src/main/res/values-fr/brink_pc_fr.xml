@@ -19,7 +19,7 @@
     <string name="brink_ui_back_76900f" formatted="false">Retour</string>
     <string name="brink_ui_badges_185d8e" formatted="false">Badges</string>
     <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Son de confirmation lors de l’ajout d’un signet</string>
-    <string name="brink_ui_bookmarks_96316f" formatted="false">Favoris</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Signets</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Annuler</string>
     <string name="brink_ui_chapters_983137" formatted="false">Chapitres</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Choisir un dossier</string>
@@ -48,7 +48,7 @@
     <string name="brink_ui_folder_name_14d34e" formatted="false">Nom du dossier</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Dossiers</string>
     <string name="brink_ui_follow_641d1e" formatted="false">S’abonner</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Regrouper par épisodes</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Regrouper les épisodes</string>
     <string name="brink_ui_headphone_controls_47293c" formatted="false">Commandes du casque</string>
     <string name="brink_ui_import_2cff9b" formatted="false">Importer</string>
     <string name="brink_ui_import_podcasts_1449e5" formatted="false">Importer des podcasts</string>
@@ -72,7 +72,7 @@
     <string name="brink_ui_none_dc937b" formatted="false">Aucun</string>
     <string name="brink_ui_not_now_a0e63d" formatted="false">Pas maintenant</string>
     <string name="brink_ui_notifications_788011" formatted="false">Notifications</string>
-    <string name="brink_ui_older_03281c" formatted="false">Précédent</string>
+    <string name="brink_ui_older_03281c" formatted="false">Plus ancien</string>
     <string name="brink_ui_play_436e61" formatted="false">Lire</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Lire l’épisode</string>
     <string name="brink_ui_play_last_2b8d5b" formatted="false">Lire en dernier</string>
@@ -115,7 +115,7 @@
     <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Balayage file d\'attente</string>
     <string name="brink_ui_website_b5a229" formatted="false">Site Web</string>
     <string name="brink_ui_following_344b42" formatted="false">Abonné</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Histoire</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Historique</string>
     <string name="brink_ui_home_3a7869" formatted="false">Accueil</string>
     <string name="brink_ui_library_dc20b3" formatted="false">Bibliothèque</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pause</string>

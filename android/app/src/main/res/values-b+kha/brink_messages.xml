@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Ka launcher jong phi kam ban sdang ban pyni ia ka icon kynthup</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Ka file picker kam lah ban ied. Pyrta lem ban export.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Pyni ia u show bad ban ioh ban pynlong ia u wei.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">La pyni ba la play</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Ka playlist la pynkylla. Pyrta lem.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Ka episod ba kyllum kam lah ban load.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Ka kam ban play kam lah ban pyndep. Pyrta Search ne wad ia ka episod.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Ka playback kam lah ban kylli. Ied biang ia Brink ban pyrta.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Ka jingkylla jong phi kam lah ban buh. Pyrta lem.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Ka jingsngap jong phi kam lah ban buh. Pyrta lem.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Ka jingsngap ba la buh kam lah ban pule. La pyllait kum ka jingpynshitom.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Kam don episod ba lah ban dulir barim.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Ka kam dulir barim ha Inbox kam lah ban pyndep.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Ki jingkylla ha Inbox la buh. Ka list ka kyntu ban pynkylla.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Ka kam dulir barim kam lah ban pyndep. Ki jingkylla ba la pyndep la pyllait.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Ka jingmanage jong ki download kam lah ban pyndep. Ki jingkylla ba la pyndep la pyllait.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Ka jingkylla jong ki download kam lah ban pyndep. Ki download ba la kylla la pyllait.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Kam don app ba lah ban ai ia kane.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Ka pynmih ia ka clip jong phi…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Ka pynmih ia ka video clip jong phi…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Ki stats jong ka jingsngap la kylla ha ka bniah</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Ka episod kam lah ban sdang shuh. Pyrta lem.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Ka playback kam lah ban sdang ha kata ka jaka. Tap Play shuh.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Hadien la kylla. Tap Play shuh.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Ka playback kam lah ban sdang tangba ka pyllait ia Hadien. Pyrta lem.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Pyni ia ka episod ban sdang ban sngap.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Ka jingkylla ha library kam lah ban buh.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Ka artwork ka kyntu ban pynkylla tang ba ka wan.</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Ka artwork kam lah ban pynkylla. Pyrta lem.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Ka playback la kylla. Pyrta lem.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Hadien la pynsih. Pynkylla biang na ka queue history.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Ka playback kam lah ban pynbut. Pyrta lem.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Ka ad chapter kam lah ban shah hi ha ka jingbit.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Ka playback la kylla. Ied biang ia ki kam episod.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Ki kam episod kam lah ban pyndep. Pyrta lem.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Ka queue la kylla, hynrei ka undo history kam lah ban buh.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Hadien kam lah ban sort. Pyrta lem.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Kane ka queue history ka dei ia ka library kham rangbah.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Ka queue history kam lah ban pynkylla biang. Pyrta lem.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">La pyllait na Hadien</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Ka playback la kylla bad ka jingkylla ka queue. Pyrta lem.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Ka passage kam lah ban bookmark.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Ka folder bookmark kam lah ban pyllait. Pyrta lem.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Ka history jong ka jingsngap la pynsih</string>
+    <string name="brink_msg_download_added_cb2f53">La pynshai ka download</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Kane ka download ka don ha kam ne ha Hadien. Pyllait na Hadien ne pynbut ka playback shuwa.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Pyndonkam ban kham ia kawei ka chapter.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Ka chapter kam lah ban buh.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Ied ia ka kyrteng bad ki show ba bha na kane ka collection.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Pynkylla ia ki smart playlist ba pyndonkam ia kane ka folder shuwa ban pyllait.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Ki episod ba la ied kam lah ban load.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Ied ia ki episod ba don ha kane ka library.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Ka bulk action kam lah ban pyndep. Ki jingkylla ba la pyndep la pyllait.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Hadien ka duna.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Ka order jong ka playlist kam lah ban buh. Pyrta lem.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Ka backup jong ka library la export. Ki audio file ba la import ki sah ha kane ka device.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Ka library jong phi la pynkylla na ka Android backup.</string>
+    <string name="brink_msg_file_renamed_1610cf">La pynkylla kyrteng ia ka file</string>
+    <string name="brink_msg_artwork_updated_42b4cb">La pynkylla ka artwork</string>
+    <string name="brink_msg_audio_imported_d1d5e5">La import ka audio</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Kam don ba pynkylla</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Kam don na kine la dulir barim</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Kam don na kine ha Hadien</string>
+    <string name="brink_msg_these_were_already_played_de8420">Kine la play ba la dep</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Kam don na kine la play</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Kine la like ba la dep</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Kam don na kine la like</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Kine la download ba la dep</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Kam don na kine ba don download ban pyllait</string>
+    <string name="brink_msg_episode_archived_e0ad04">La dulir barim ka episod</string>
+    <string name="brink_msg_episode_unarchived_62130a">La pyllait ia ka dulir barim jong ka episod</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Kam don episod ban dulir barim</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Kam don episod ba la dulir barim ha kane u show</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">ki download ba la pyrshang ne kam don ba la pyllait</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Ia ka bun ki download la don ruh</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Ki download kynthup la pynshitom sha ka SD card</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Ki download kynthup la pynshitom sha ka storage jong ka phone</string>
+    <string name="brink_msg_playing_on_a1b4b9">Ka play ha %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Kam lah ban play ha %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Ka speaker kam la pyntip</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Ka list jong ki podcast kam lah ban pynmih.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Ka card kam lah ban pynmih.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Ka QR code kam lah ban pynmih.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Ka clip kam lah ban pynmih.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Ka video clip kam lah ban pynmih.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Ka recap jong phi kam lah ban pynmih.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Ka diagnostics kam lah ban pynmih.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Ka streaming cache la pynsih</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Kiwei ki audio cache ki don ha kam bad la sah</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">La pynshai ka download bad pyndonkam mobile data ka bar ba kyrpang</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Kam lah ban sdang ia kane ka download na kane ka por. Pyni Wi-Fi bad ki setting Android Data Saver.</string>
+    <string name="brink_msg_playing_next_b23445">Ka play na hadien</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">La pynkylla sha ka kheiñ jong Hadien</string>
+    <string name="brink_msg_added_to_up_next_a2f639">La pynshai sha Hadien</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Hadien ka don ha kane ka order</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Ka queue la sort. Ka jingbuh ka pyrta.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Ka queue la sort. Ka undo history kam lah ban buh.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Ka queue la sort · Undo ha Queue history</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Ka queue la kylla. Ied biang ia ka queue history bad pyrta.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Hadien la pynkylla biang</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Kam don episod ban pynshai</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Ka undo history kam lah ban buh</string>
+    <string name="brink_msg_passage_bookmarked_70066d">La bookmark ka passage</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Kane ka por la bookmark ba la dep</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Kum ki episod la play ba la dep</string>
+    <string name="brink_msg_download_removed_9f4bbd">La pyllait ka download</string>
+    <string name="brink_msg_download_cancelled_ba5475">La pynbut ka download</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Don ba kam dei. Pyrta lem.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Kam don episod kynthup</string>
+    <string name="brink_msg_following_772802">Babud %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Don ba la ha %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">ka playlist</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Shuffle on. Ka episod ba kyrpang na Hadien ka play hadien.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Shuffle off</string>
+    <string name="brink_msg_added_to_b5883c">La pynshai sha %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">La pynkylla biang ka Google library</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">La import ka iPhone library: %1$s, %2$s bad %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">La pynkylla biang ka library ba nyngkong</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">La pynkylla ka backup. Ka library ba nyngkong ka lah ban pynkylla na Library Backup.</string>
+    <string name="brink_msg_file_deleted_80bb63">La pynsih ka file</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Babud ia ki show ban pynmih ia ka feed jong phi</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Ki show jong phi ki dei ba kynthup</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Pyrta ia ki show ba kam don</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Ki subscription kam lah ban export. Pyrta buh biang ia ka file.</string>
+    <string name="brink_msg_unfollowed_ca1081">La pyllait ia %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">ka version Brink kham nyngkong</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Pynkylla biang ia ka library nyngkong?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Pynkylla ia kane ka library?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Kane ka pynkylla biang ia ka library na shuwa ka restore ba lai. Ka library kumne ka sah kum ka copy ban pynkylla biang.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Ka backup na %1$s ka don %2$s, %3$s bad %4$s, bad ka jingsngap jong phi. Ki episod list ki load biang na ka feed jong u show. Ka pynkylla ia ka library, profile bad preference jong phi. Ka library kumne ka sah kum ka copy ban pynkylla biang. Ki audio file ki sah ha kane ka phone.</string>
+    <string name="brink_msg_recover_4addbf">Pynkylla biang</string>
+    <string name="brink_msg_replace_library_d569e7">Pynkylla ka library</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">%1$d episod la dulir barim</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">%1$d episod la pyllait na ka dulir barim</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">%1$d episod ba play hadien</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">%1$d episod la pynshai sha Hadien</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">%1$d episod la pyllait na Hadien</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">%1$d episod la pyni ba la play</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">%1$d episod la pyni ba kam la play</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">%1$d episod la like</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">%1$d episod la pyllait ka like</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">%1$d download la pynshai</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">%1$d download la pyllait</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d la sah ban play</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">%1$d download la pynkylla</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">La pynkylla %1$d download</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d la sah ha ka jaka nyngkong</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">La pynshai %1$d sha Hadien</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">%1$d episod ba kam don la shah</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">%1$d episod kynthup</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d la shah ne kam don</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">La pynshai %1$d episod sha %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">La buh %1$d episod sha “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">%1$d show</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">%1$d playlist</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">%1$d bookmark</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">La bud %1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d la bud ba la dep</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d kam don</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">%1$d file la pynsih</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">La pynkylla %1$d na %2$d show</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d la pynkylla ba la dep</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d kam don feed jong ka nongpynmih</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">La export %1$d podcast subscription.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">%1$d podcast ba la bud</item>
+    </plurals>
+</resources>

@@ -5,18 +5,16 @@ import androidx.compose.ui.res.stringResource
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
-import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-internal fun BrinkHomeScreenSettingsCard(state: BrinkState, showMessage: (String) -> Unit) {
+internal fun BrinkHomeScreenSettingsCard(state: BrinkState, showMessage: (Int) -> Unit) {
     val context = LocalContext.current
     val feedback = LocalBrinkFeedback.current
     val enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed
     fun result(accepted: Boolean) {
-        showMessage(if (accepted) "Confirm placement on your Home screen."
-            else "Your launcher couldn't add this item. Use its Widgets or shortcut menu.")
+        showMessage(if (accepted) R.string.brink_ui2_home_screen_confirm else R.string.brink_ui2_home_screen_unsupported)
     }
     fun widget(compact: Boolean) {
         feedback(BrinkHaptic.Press)
@@ -25,13 +23,13 @@ internal fun BrinkHomeScreenSettingsCard(state: BrinkState, showMessage: (String
             ComponentName(context, if (compact) BrinkCompactPlayerWidgetProvider::class.java else BrinkWidePlayerWidgetProvider::class.java), null, null) }.getOrDefault(false))
     }
     BrinkSettingsSection(stringResource(R.string.brink_ui_home_screen_fd0aed), stringResource(R.string.brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603)) {
-        BrinkSettingsAction(stringResource(R.string.brink_ui_compact_player_widget_e7253b), stringResource(R.string.brink_ui_artwork_and_playback_controls_c3c698), androidx.compose.material.icons.Icons.Default.Widgets, enabled) { widget(true) }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_wide_player_widget_78fe71), stringResource(R.string.brink_ui_more_room_for_episode_information_c51291), androidx.compose.material.icons.Icons.Default.ViewAgenda, enabled) { widget(false) }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_resume_listening_shortcut_b66613), stringResource(R.string.brink_ui_continue_your_current_episode_203667), androidx.compose.material.icons.Icons.Default.PlayArrow,
+        BrinkSettingsAction(stringResource(R.string.brink_ui_compact_player_widget_e7253b), stringResource(R.string.brink_ui_artwork_and_playback_controls_c3c698), BrinkSymbols.Widgets, enabled) { widget(true) }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_wide_player_widget_78fe71), stringResource(R.string.brink_ui_more_room_for_episode_information_c51291), BrinkSymbols.ViewAgenda, enabled) { widget(false) }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_resume_listening_shortcut_b66613), stringResource(R.string.brink_ui_continue_your_current_episode_203667), BrinkSymbols.PlayArrow,
             enabled && state.current != null) {
             feedback(BrinkHaptic.Press); result(BrinkLauncherShortcuts.requestPin(context, BrinkShortcutTarget.Resume))
         }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_downloads_shortcut_2ad5eb), stringResource(R.string.brink_ui_open_episodes_saved_on_this_device_e5438c), androidx.compose.material.icons.Icons.Default.Download, enabled) {
+        BrinkSettingsAction(stringResource(R.string.brink_ui_downloads_shortcut_2ad5eb), stringResource(R.string.brink_ui_open_episodes_saved_on_this_device_e5438c), BrinkSymbols.Download, enabled) {
             feedback(BrinkHaptic.Press); result(BrinkLauncherShortcuts.requestPin(context, BrinkShortcutTarget.Downloads))
         }
     }

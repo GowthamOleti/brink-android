@@ -13,10 +13,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Notes
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -243,32 +239,32 @@ internal fun BrinkBookmarksScreen(
                 if (show != null) {
                     DropdownMenuItem(text = {
                         Text(stringResource(if (searchOpen) R.string.brink_queue_hide_search else R.string.brink_ui_search_49c266))
-                    }, leadingIcon = { Icon(Icons.Default.Search, null) }, onClick = {
+                    }, leadingIcon = { Icon(BrinkSymbols.Search, null) }, onClick = {
                         menu = false
                         searchOpen = !searchOpen
                         focusSearch = searchOpen
                         if (!searchOpen) query = ""
                     })
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_with_notes_7f1c11)) },
-                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, null) },
+                        leadingIcon = { Icon(BrinkSymbols.Notes, null) },
                         trailingIcon = { Checkbox(notesOnly, onCheckedChange = null) },
                         onClick = { feedback(BrinkHaptic.Selection); menu = false; notesOnly = !notesOnly })
                 }
                 if (show == null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_with_notes_7f1c11)) },
-                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, null) },
+                    leadingIcon = { Icon(BrinkSymbols.Notes, null) },
                     trailingIcon = { Checkbox(notesOnly, onCheckedChange = null) },
                     onClick = { feedback(BrinkHaptic.Selection); menu = false; notesOnly = !notesOnly })
                 if (selectedFolder != null) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
-                        leadingIcon = { Icon(Icons.Default.Edit, null) },
+                        leadingIcon = { Icon(BrinkSymbols.Edit, null) },
                         onClick = { menu = false; renamingFolder = selectedFolder; folderEditor = true })
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
-                        leadingIcon = { Icon(Icons.Default.DeleteOutline, null) },
+                        leadingIcon = { Icon(BrinkSymbols.DeleteOutline, null) },
                         onClick = { menu = false; deletingFolder = selectedFolder })
                     HorizontalDivider()
                 }
                 DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_sort)) },
-                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.Sort, null) },
+                    leadingIcon = { Icon(BrinkSymbols.Sort, null) },
                     onClick = { menu = false; choosingSort = true })
             }
         }
@@ -327,7 +323,7 @@ internal fun BrinkBookmarksScreen(
                                         label = { Text(folder.name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
                                 }
                             }
-                            ActionIcon(Icons.Default.CreateNewFolder, stringResource(R.string.brink_ui_new_folder_cf28f4)) {
+                            ActionIcon(BrinkSymbols.CreateNewFolder, stringResource(R.string.brink_ui_new_folder_cf28f4)) {
                                 renamingFolder = null
                                 folderEditor = true
                             }
@@ -335,7 +331,7 @@ internal fun BrinkBookmarksScreen(
                     }
                     if (notesOnly && writable) InputChip(selected = true, onClick = { notesOnly = false },
                         shapes = InputChipDefaults.shapes(), label = { Text(stringResource(R.string.brink_ui_with_notes_7f1c11)) },
-                        trailingIcon = { Icon(Icons.Default.Close, stringResource(R.string.brink_empty_clear_filters),
+                        trailingIcon = { Icon(BrinkSymbols.Close, stringResource(R.string.brink_empty_clear_filters),
                             Modifier.size(InputChipDefaults.IconSize)) })
                 }
             }
@@ -345,7 +341,7 @@ internal fun BrinkBookmarksScreen(
                 indexError -> item(key = "bookmarks-index-error") {
                     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                         Text(stringResource(R.string.brink_onboarding_error))
-                        TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                        TextButton(onClick = { retry++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                     }
                 }
                 order == null -> item(key = "bookmarks-loading") {
@@ -353,7 +349,7 @@ internal fun BrinkBookmarksScreen(
                 }
                 order.isEmpty() && (query.isNotBlank() || notesOnly) -> item {
                     EmptyCollection(stringResource(R.string.brink_ui_no_matching_bookmarks_aaf651),
-                        stringResource(R.string.brink_empty_bookmarks_search_support), Icons.Default.Search,
+                        stringResource(R.string.brink_empty_bookmarks_search_support), BrinkSymbols.Search,
                         BrinkEmptyStyle.Search, compact = true) {
                         BrinkEmptyAction(stringResource(if (notesOnly) R.string.brink_empty_clear_filters else R.string.brink_ui_clear_search_3b7ea5)) {
                             query = ""
@@ -363,11 +359,11 @@ internal fun BrinkBookmarksScreen(
                 }
                 order.isEmpty() && selectedFolder != null -> item {
                     EmptyCollection(stringResource(R.string.brink_bookmark_folder_empty),
-                        stringResource(R.string.brink_bookmark_folder_empty_support), Icons.Default.Folder, compact = true)
+                        stringResource(R.string.brink_bookmark_folder_empty_support), BrinkSymbols.Folder, compact = true)
                 }
                 order.isEmpty() -> item {
                     EmptyCollection(stringResource(R.string.brink_empty_bookmarks),
-                        stringResource(R.string.brink_empty_bookmarks_support), Icons.Default.BookmarkBorder, compact = true)
+                        stringResource(R.string.brink_empty_bookmarks_support), BrinkSymbols.BookmarkBorder, compact = true)
                 }
                 else -> {
                     items(order.size, key = { result ->
@@ -380,7 +376,7 @@ internal fun BrinkBookmarksScreen(
                         val previews = pages[result / pageSize]
                         if (previews == null) {
                             if (previewError) {
-                                TextButton(onClick = { retry++ }, modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp)) {
+                                TextButton(onClick = { retry++ }, modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp), shapes = ButtonDefaults.shapes()) {
                                     Text(stringResource(R.string.brink_ui_retry_942087))
                                 }
                             } else BrinkSkeletonRow(artworkSize = 44.dp, rowHeight = 68.dp, trailing = true, horizontal = 0.dp)
@@ -435,10 +431,10 @@ internal fun BrinkBookmarksScreen(
                 TextButton(enabled = writable, onClick = {
                     deletingFolder = null
                     model.deleteBookmarkFolder(folder.id)
-                }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) }
+                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) }
             },
             dismissButton = {
-                TextButton(onClick = { deletingFolder = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+                TextButton(onClick = { deletingFolder = null }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
             },
         )
     }
@@ -463,7 +459,7 @@ internal fun BrinkBookmarksScreen(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { choosingSort = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
+        confirmButton = { TextButton(onClick = { choosingSort = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
     )
     editing?.let { entry ->
         val bookmark = entry.bookmark
@@ -561,13 +557,13 @@ private fun BrinkLibraryBookmarkRow(
             Button(
                 onClick = { feedback(BrinkHaptic.Press); onPlay() },
                 enabled = playbackAvailable,
-                shape = rememberBrinkPlayPauseShape(playing, pressed, 48.dp),
+                shapes = ButtonDefaults.shapes(shape = rememberBrinkPlayPauseShape(playing, pressed, 48.dp)),
                 interactionSource = interaction,
                 colors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = BrinkArtworkTones.ink(playFill)),
                 contentPadding = PaddingValues(horizontal = 14.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, playbackLabel, Modifier.size(20.dp))
+                Icon(if (playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow, playbackLabel, Modifier.size(20.dp))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(time, maxLines = 1)
             }
@@ -579,9 +575,9 @@ private fun BrinkLibraryBookmarkRow(
             enabled = writable,
             episodeId = bookmark.episodeId,
             epoch = BrinkStorage.restoreEpoch(),
-            leading = if (shareAvailable) listOf(BrinkSwipeAction(shareLabel, Icons.Default.Share, run = onShare)) else emptyList(),
-            trailing = listOf(BrinkSwipeAction(deleteLabel, Icons.Default.DeleteOutline, run = onDelete),
-                BrinkSwipeAction(moveLabel, Icons.Default.Folder, run = onMove)),
+            leading = if (shareAvailable) listOf(BrinkSwipeAction(shareLabel, BrinkSymbols.Share, run = onShare)) else emptyList(),
+            trailing = listOf(BrinkSwipeAction(deleteLabel, BrinkSymbols.DeleteOutline, run = onDelete),
+                BrinkSwipeAction(moveLabel, BrinkSymbols.Folder, run = onMove)),
             containerColor = card,
         ) {
             if (stackActions) Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
@@ -600,7 +596,7 @@ private fun BrinkLibraryBookmarkRow(
             if (onOpenShow != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) },
                 onClick = { menu = false; onOpenShow() })
             if (shareAvailable) DropdownMenuItem(text = { Text(shareLabel) }, onClick = { menu = false; onShare() })
-            DropdownMenuItem(text = { Text(moveLabel) }, leadingIcon = { Icon(Icons.Default.Folder, null) },
+            DropdownMenuItem(text = { Text(moveLabel) }, leadingIcon = { Icon(BrinkSymbols.Folder, null) },
                 onClick = { menu = false; onMove() })
             DropdownMenuItem(text = { Text(deleteLabel) }, onClick = { menu = false; onDelete() })
         }

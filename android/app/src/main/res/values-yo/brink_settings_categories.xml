@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Iyara, ohun ati fo</string>
+    <string name="brink_settings_category_general_summary">Iyara gbigbọ aiyipada, awọn ipa ohun ati awọn bọtini fo</string>
+    <string name="brink_settings_category_playback">Sisisẹsẹhin ati Akoko Sisun</string>
+    <string name="brink_settings_category_playback_summary">Mu ṣiṣẹ laifọwọyi, tẹsiwaju, awọn aago ati ifihan ẹrọ orin</string>
+    <string name="brink_settings_category_up_next_summary">Iṣe titẹ, dapọ ati awọn iṣe fifa ni Atẹle</string>
+    <string name="brink_settings_category_home_sections_summary">Fihan tabi fi pamọ selifu Tẹsiwaju Gbigbọ</string>
+    <string name="brink_settings_category_notifications_summary">Awọn iṣakoso media, iboju titiipa ati awọn iṣẹlẹ tuntun</string>
+    <string name="brink_settings_category_appearance">Ifarahan ati Imọlara</string>
+    <string name="brink_settings_category_appearance_summary">Akori, aworan ideri, awọn ẹrọ ailorukọ ati awọn ọna abuja</string>
+    <string name="brink_settings_category_inbox">Awọn Atokọ Iṣẹlẹ</string>
+    <string name="brink_settings_category_inbox_summary">Awọn bọtini iṣẹlẹ, awọn akoko itusilẹ, akojọpọ ati awọn àlẹmọ</string>
+    <string name="brink_settings_category_storage">Ibi ipamọ ati Data</string>
+    <string name="brink_settings_category_storage_summary">Lilo, mimọ, ipo ati data alagbeka</string>
+    <string name="brink_settings_category_auto_archive">Ifipamọ Aifọwọyi</string>
+    <string name="brink_settings_category_auto_archive_summary">Fi awọn iṣẹlẹ ti a ti mu ati ti ko lo sinu ile-ipamọ</string>
+    <string name="brink_settings_category_auto_download_summary">Atẹle, awọn iṣẹlẹ tuntun, awọn akojọ orin ati awọn opin</string>
+    <string name="brink_settings_category_auto_add">Fikun Aifọwọyi si Atẹle</string>
+    <string name="brink_settings_category_auto_add_summary">Fi awọn itusilẹ tuntun kun lati awọn adarọ-ese ti a yan</string>
+    <string name="brink_settings_category_headphones_summary">Awọn bọtini iṣaaju ati atẹle, ohun bukumaaki</string>
+    <string name="brink_settings_category_import_export">Gbe wọle ati Gbe jade</string>
+    <string name="brink_settings_category_import_export_summary">OPML, awọn ohun elo miiran ati awọn ẹda afẹyinti</string>
+    <string name="brink_settings_category_privacy_summary">Ohun ti Brink n tọju ati ibi ti o wa</string>
+    <string name="brink_settings_category_advanced_summary">Deede wiwa ati ibi ipamọ igba diẹ</string>
+    <string name="brink_settings_category_help">Iranlọwọ ati esi</string>
+    <string name="brink_settings_category_help_summary">Awọn iṣoro sisisẹsẹhin ati awọn iwadii</string>
+    <string name="brink_settings_category_about_summary">Ṣe iwọn Brink, awọn iwe-aṣẹ ati ẹya</string>
+    <string name="brink_settings_group_general">Gbogbogbo</string>
+    <string name="brink_settings_group_queue">Atẹle Rẹ</string>
+    <string name="brink_settings_group_storage">Awọn igbasilẹ ati Ibi ipamọ</string>
+    <string name="brink_settings_group_privacy">Asiri ati To ti ni ilọsiwaju</string>
+    <string name="brink_settings_group_help">Iranlọwọ ati Atilẹyin</string>
+</resources>

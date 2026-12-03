@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Marteze e vo ret d\'ho loc\'her gortoz un tammig a-raok diskouez an arlun nevez</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Ne oa ket posubl digeriñ diuzer ar restroù. Klaskit ezporzhiañ en-dro.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Diskouezit ur podkast a-raok kuzhat unan all.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Merket evel lennet</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Cheñchet eo ar roll-lenn. Klaskit en-dro.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Ne oa ket posubl kargañ ar rann nevesañ.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Ne oa ket posubl peurechuiñ ar reked c\'hoari-mañ. Klaskit ar c\'hlask pe dibabit ur rann.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Ne oa ket posubl kevreañ ouzh ar c\'hoari. Addigerit Brink evit klask en-dro.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Ne oa ket posubl enrollañ ho kemm. Klaskit en-dro.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Ne oa ket posubl enrollañ araokadur ar selaou. Klaskit en-dro.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Ne oa ket posubl lenn araokadur ar selaou enrollet. Miret eo evit adtapout anezhañ.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Ne oa ket posubl diellaouiñ rann ebet.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Ne oa ket posubl peurechuiñ an obererezh diellaouiñ er Poest degemer.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Enrollet eo ar cheñchamantoù er Poest degemer. Freskaet e vo ar roll a-benn nebeut.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Ne oa ket posubl peurechuiñ an obererezh diellaouiñ-mañ. Miret eo ar cheñchamantoù peurechuet.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Ne oa ket posubl peurechuiñ merañ ar pellgargadennoù. Miret eo ar cheñchamantoù peurechuet.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Ne oa ket posubl peurechuiñ dilec\'hiañ ar pellgargadennoù. Miret eo ar pellgargadennoù dilec\'hiet dija.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">N\'eus arload ebet evit rannañ se.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">O sevel ho klip…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">O sevel ho klip video…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Statistikoù selaou adlakaet</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Ne oa ket posubl adkregiñ gant ar rann-mañ. Klaskit en-dro.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Ne oa ket posubl kregiñ da c\'hoari el lec\'h-se. Pouezit en-dro war Lenn.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Cheñchet eo War-lerc\'h. Pouezit en-dro war Lenn.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Ne oa ket posubl kregiñ da c\'hoari en ur virout War-lerc\'h. Klaskit en-dro.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Dibabit ur rann evit kregiñ da selaou.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Ne oa ket posubl enrollañ ar cheñchamant-se el levraoueg.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Freskaet e vo ar golo pa zeufont war wel</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Ne oa ket posubl freskaat ar golo. Klaskit en-dro.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Cheñchet eo ar c\'hoari. Klaskit en-dro.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">War-lerc\'h goullo. Adkrogit anezhañ diwar istor ar renk.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Ne oa ket posubl echuiñ ar c\'hoari. Klaskit en-dro.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Ne oa ket posubl lammat kentel-bruderezh-mañ en un doare diogel.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Cheñchet eo ar c\'hoari. Adigerit obererezhioù ar rann.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Ne oa ket posubl peurechuiñ obererezhioù ar rann. Klaskit en-dro.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Cheñchet eo ar renk, met ne oa ket posubl enrollañ e istor dizober.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Ne oa ket posubl ranngeñ War-lerc\'h. Klaskit en-dro.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Istor ar renk-mañ a zo d\'ul levraoueg koshoc\'h.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Ne oa ket posubl assteuziñ istor ar renk. Klaskit en-dro.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Lamet eus War-lerc\'h</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Cheñchet eo ar c\'hoari a-raok kemmañ ar renk. Klaskit en-dro.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Ne oa ket posubl ouzhpennañ ar rannbennad d\'ar sinedoù.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Ne oa ket posubl dilemel teuliad ar sinedoù. Klaskit en-dro.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Istor selaou skarzhet</string>
+    <string name="brink_msg_download_added_cb2f53">Pellgargadenn ouzhpennet</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">War implij eo ar pellgargadenn-mañ pe e War-lerc\'h emañ. Lamit anezhi eus War-lerc\'h da gentañ pe lakait ar c\'hoari da baouez.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Mirit ur chabistr dibabet da nebeutañ.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Ne oa ket posubl enrollañ dibab ar chabistr.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Dibabit un anv talvoudus ha podkastoù evit ar strollad-mañ.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Kemmit ar rolloù-lenn speredek a implij an teuliad-mañ a-raok e zilemel.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Ne oa ket posubl kargañ ar rannoù diuzet.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Dibabit rannoù hegerz el levraoueg-mañ.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Ne oa ket posubl peurechuiñ an obererezh a-stroll. Miret eo ho kemmoù peurechuet.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Goullo eo War-lerc\'h.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Ne oa ket posubl enrollañ urzh ar roll-lenn. Klaskit en-dro.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Ezporzhiet eo gwarez al levraoueg. Ar restroù klevet enporzhiet a chom war an trevnad-mañ.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Assavet eo ho levraoueg diwar ur gwarez Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">Anv ar restr cheñchet</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Golo hizivaet</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Klevet enporzhiet</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Netra da cheñch</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Netra eus-se n\'en doa bet diellet</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Netra eus-se n\'en doa bet e War-lerc\'h</string>
+    <string name="brink_msg_these_were_already_played_de8420">An re-se a oa lennet dija</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Netra eus-se n\'en doa bet lennet</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">An re-se a oa plijet dija</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Netra eus-se n\'en doa bet plijet</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">An re-se a oa pellgarget dija</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Netra eus-se n\'en doa pellgargadenn da lemel</string>
+    <string name="brink_msg_episode_archived_e0ad04">Rann diellet</string>
+    <string name="brink_msg_episode_unarchived_62130a">Rann dizielliet</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Rann ebet da zielliñ</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Rann diellet ebet er podkast-mañ</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">pellgargadennoù gwarezet pe dihegerz miret</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Pellgargadennoù a zo dija holl</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Ar pellgargadennoù nevez a vo enrollet war ar gartenn SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Ar pellgargadennoù nevez a vo enrollet e lec\'h-stokañ ar pellgomz</string>
+    <string name="brink_msg_playing_on_a1b4b9">O c\'hoari war: %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Ne oa ket posubl c\'hoari war: %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">N\'en deus ket respontet ar vouezhier</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Ne oa ket posubl sevel roll ar podkastoù.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Ne oa ket posubl sevel ar gartenn.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Ne oa ket posubl sevel ar c\'hod QR.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Ne oa ket posubl sevel ar c\'hlip.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Ne oa ket posubl sevel ar c\'hlip video.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Ne oa ket posubl sevel ho pennad-diverrañ.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Ne oa ket posubl sevel an diagnostik.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Krubuilh ar streamañ skarzhet</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Un tamm eus ar c\'hlevet er grubuilh a zo war implij hag a zo bet miret</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Pellgargadenn ouzhpennet, gant roadennoù hezoug m\'eo ret</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Ne oa ket posubl kregiñ gant ar pellgargadenn-mañ bremañ. Gwiriit Wi-Fi ha arventennoù Android Data Saver.</string>
+    <string name="brink_msg_playing_next_b23445">C\'hoariet e vo da heul</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Dilec\'hiet e fin War-lerc\'h</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Ouzhpennet da War-lerc\'h</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">War-lerc\'h zo dija en urzh-mañ</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Renk ranngeet. Adklasket e vo enrollañ.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Renk ranngeet. Ne oa ket posubl enrollañ an istor dizober.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Renk ranngeet · Dizober en istor ar renk</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Cheñchet eo ar renk. Adigerit istor ar renk ha klaskit en-dro.</string>
+    <string name="brink_msg_up_next_restored_4bc669">War-lerc\'h assavet</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Rann ebet da ouzhpennañ</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Ne oa ket posubl enrollañ an istor dizober</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Rannbennad ouzhpennet d\'ar sinedoù</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Ar mare-mañ zo dija e sinedoù</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">An holl rannoù zo lennet dija</string>
+    <string name="brink_msg_download_removed_9f4bbd">Pellgargadenn lamet</string>
+    <string name="brink_msg_download_cancelled_ba5475">Pellgargadenn nullet</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Fazi zo bet. Klaskit en-dro.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Rann nevez ebet</string>
+    <string name="brink_msg_following_772802">O heuliañ: %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Dija e: %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">ar roll-lenn</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Meskañ gweredekaet. Ur rann dre zegouezh eus War-lerc\'h a vo c\'hoariet da heul.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Meskañ diweredekaet</string>
+    <string name="brink_msg_added_to_b5883c">Ouzhpennet da: %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Levraoueg Google assavet</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Levraoueg iPhone enporzhiet: %1$s, %2$s ha %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Levraoueg gent adtapet</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Gwarez assavet. Ar boaz-levraoueg a c\'hall bezañ adtapet diwar Gwarez al levraoueg.</string>
+    <string name="brink_msg_file_deleted_80bb63">Restr dilamet</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Heuilhit podkastoù evit sevel ho red</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Ho podkastoù a zo hizivaet</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Klask en-dro ar podkastoù dihegerz</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Ne oa ket posubl ezporzhiañ ar c\'houmanantoù. Klaskit enrollañ ar restr en-dro.</string>
+    <string name="brink_msg_unfollowed_ca1081">Paouezet da heuliañ: %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">ur stumm kozh eus Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Adtapout al levraoueg kent?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Erlec\'hiañ al levraoueg-mañ?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Adlakaet e vo al levraoueg a oa a-raok an assavadenn ziwezhañ. Miret e vo ho levraoueg a-vremañ evel eilskrid adtapout.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Gwarez (%1$s) a zo ennañ %2$s, %3$s ha %4$s, gant ho araokadur selaou. Rolloù ar rannoù a vez adkarget diwar red pep podkast. Erlec\'hiet e vo ho levraoueg, ho profil hag ho tibaboù. Miret e vo ho levraoueg a-vremañ evel eilskrid adtapout. Ar restroù klevet a chom war ar pellgomz-mañ.</string>
+    <string name="brink_msg_recover_4addbf">Adtapout</string>
+    <string name="brink_msg_replace_library_d569e7">Erlec\'hiañ al levraoueg</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d rann diellet</item>
+        <item quantity="two">%1$d rann diellet</item>
+        <item quantity="few">%1$d rann diellet</item>
+        <item quantity="many">%1$d rann diellet</item>
+        <item quantity="other">%1$d rann diellet</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d rann dizielliet</item>
+        <item quantity="two">%1$d rann dizielliet</item>
+        <item quantity="few">%1$d rann dizielliet</item>
+        <item quantity="many">%1$d rann dizielliet</item>
+        <item quantity="other">%1$d rann dizielliet</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d rann da c\'hoari da heul</item>
+        <item quantity="two">%1$d rann da c\'hoari da heul</item>
+        <item quantity="few">%1$d rann da c\'hoari da heul</item>
+        <item quantity="many">%1$d rann da c\'hoari da heul</item>
+        <item quantity="other">%1$d rann da c\'hoari da heul</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d rann ouzhpennet da War-lerc\'h</item>
+        <item quantity="two">%1$d rann ouzhpennet da War-lerc\'h</item>
+        <item quantity="few">%1$d rann ouzhpennet da War-lerc\'h</item>
+        <item quantity="many">%1$d rann ouzhpennet da War-lerc\'h</item>
+        <item quantity="other">%1$d rann ouzhpennet da War-lerc\'h</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d rann lamet eus War-lerc\'h</item>
+        <item quantity="two">%1$d rann lamet eus War-lerc\'h</item>
+        <item quantity="few">%1$d rann lamet eus War-lerc\'h</item>
+        <item quantity="many">%1$d rann lamet eus War-lerc\'h</item>
+        <item quantity="other">%1$d rann lamet eus War-lerc\'h</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d rann merket evel lennet</item>
+        <item quantity="two">%1$d rann merket evel lennet</item>
+        <item quantity="few">%1$d rann merket evel lennet</item>
+        <item quantity="many">%1$d rann merket evel lennet</item>
+        <item quantity="other">%1$d rann merket evel lennet</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d rann merket evel dilennet</item>
+        <item quantity="two">%1$d rann merket evel dilennet</item>
+        <item quantity="few">%1$d rann merket evel dilennet</item>
+        <item quantity="many">%1$d rann merket evel dilennet</item>
+        <item quantity="other">%1$d rann merket evel dilennet</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d rann plijet</item>
+        <item quantity="two">%1$d rann plijet</item>
+        <item quantity="few">%1$d rann plijet</item>
+        <item quantity="many">%1$d rann plijet</item>
+        <item quantity="other">%1$d rann plijet</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d rann n\'eo ket plijet ken</item>
+        <item quantity="two">%1$d rann n\'eo ket plijet ken</item>
+        <item quantity="few">%1$d rann n\'eo ket plijet ken</item>
+        <item quantity="many">%1$d rann n\'eo ket plijet ken</item>
+        <item quantity="other">%1$d rann n\'eo ket plijet ken</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d pellgargadenn ouzhpennet</item>
+        <item quantity="two">%1$d pellgargadenn ouzhpennet</item>
+        <item quantity="few">%1$d pellgargadenn ouzhpennet</item>
+        <item quantity="many">%1$d pellgargadenn ouzhpennet</item>
+        <item quantity="other">%1$d pellgargadenn ouzhpennet</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d pellgargadenn lamet</item>
+        <item quantity="two">%1$d pellgargadenn lamet</item>
+        <item quantity="few">%1$d pellgargadenn lamet</item>
+        <item quantity="many">%1$d pellgargadenn lamet</item>
+        <item quantity="other">%1$d pellgargadenn lamet</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d miret evit c\'hoari</item>
+        <item quantity="two">%1$d miret evit c\'hoari</item>
+        <item quantity="few">%1$d miret evit c\'hoari</item>
+        <item quantity="many">%1$d miret evit c\'hoari</item>
+        <item quantity="other">%1$d miret evit c\'hoari</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d pellgargadenn hizivaet</item>
+        <item quantity="two">%1$d pellgargadenn hizivaet</item>
+        <item quantity="few">%1$d pellgargadenn hizivaet</item>
+        <item quantity="many">%1$d pellgargadenn hizivaet</item>
+        <item quantity="other">%1$d pellgargadenn hizivaet</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d pellgargadenn dilec\'hiet</item>
+        <item quantity="two">%1$d pellgargadenn dilec\'hiet</item>
+        <item quantity="few">%1$d pellgargadenn dilec\'hiet</item>
+        <item quantity="many">%1$d pellgargadenn dilec\'hiet</item>
+        <item quantity="other">%1$d pellgargadenn dilec\'hiet</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d a zo chomet el lec\'h orin</item>
+        <item quantity="two">%1$d a zo chomet el lec\'h orin</item>
+        <item quantity="few">%1$d a zo chomet el lec\'h orin</item>
+        <item quantity="many">%1$d a zo chomet el lec\'h orin</item>
+        <item quantity="other">%1$d a zo chomet el lec\'h orin</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d ouzhpennet da War-lerc\'h</item>
+        <item quantity="two">%1$d ouzhpennet da War-lerc\'h</item>
+        <item quantity="few">%1$d ouzhpennet da War-lerc\'h</item>
+        <item quantity="many">%1$d ouzhpennet da War-lerc\'h</item>
+        <item quantity="other">%1$d ouzhpennet da War-lerc\'h</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d rann dihegerz lammet</item>
+        <item quantity="two">%1$d rann dihegerz lammet</item>
+        <item quantity="few">%1$d rann dihegerz lammet</item>
+        <item quantity="many">%1$d rann dihegerz lammet</item>
+        <item quantity="other">%1$d rann dihegerz lammet</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d rann nevez</item>
+        <item quantity="two">%1$d rann nevez</item>
+        <item quantity="few">%1$d rann nevez</item>
+        <item quantity="many">%1$d rann nevez</item>
+        <item quantity="other">%1$d rann nevez</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d lammet pe dihegerz</item>
+        <item quantity="two">%1$d lammet pe dihegerz</item>
+        <item quantity="few">%1$d lammet pe dihegerz</item>
+        <item quantity="many">%1$d lammet pe dihegerz</item>
+        <item quantity="other">%1$d lammet pe dihegerz</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d rann ouzhpennet da: %2$s</item>
+        <item quantity="two">%1$d rann ouzhpennet da: %2$s</item>
+        <item quantity="few">%1$d rann ouzhpennet da: %2$s</item>
+        <item quantity="many">%1$d rann ouzhpennet da: %2$s</item>
+        <item quantity="other">%1$d rann ouzhpennet da: %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d rann enrollet e „%2$s“</item>
+        <item quantity="two">%1$d rann enrollet e „%2$s“</item>
+        <item quantity="few">%1$d rann enrollet e „%2$s“</item>
+        <item quantity="many">%1$d rann enrollet e „%2$s“</item>
+        <item quantity="other">%1$d rann enrollet e „%2$s“</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podkast</item>
+        <item quantity="two">%1$d podkast</item>
+        <item quantity="few">%1$d podkast</item>
+        <item quantity="many">%1$d podkast</item>
+        <item quantity="other">%1$d podkast</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d roll-lenn</item>
+        <item quantity="two">%1$d roll-lenn</item>
+        <item quantity="few">%1$d roll-lenn</item>
+        <item quantity="many">%1$d roll-lenn</item>
+        <item quantity="other">%1$d roll-lenn</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d sined</item>
+        <item quantity="two">%1$d sined</item>
+        <item quantity="few">%1$d sined</item>
+        <item quantity="many">%1$d sined</item>
+        <item quantity="other">%1$d sined</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d podkast heuliet</item>
+        <item quantity="two">%1$d podkast heuliet</item>
+        <item quantity="few">%1$d podkast heuliet</item>
+        <item quantity="many">%1$d podkast heuliet</item>
+        <item quantity="other">%1$d podkast heuliet</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d heuliet dija</item>
+        <item quantity="two">%1$d heuliet dija</item>
+        <item quantity="few">%1$d heuliet dija</item>
+        <item quantity="many">%1$d heuliet dija</item>
+        <item quantity="other">%1$d heuliet dija</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d dihegerz</item>
+        <item quantity="two">%1$d dihegerz</item>
+        <item quantity="few">%1$d dihegerz</item>
+        <item quantity="many">%1$d dihegerz</item>
+        <item quantity="other">%1$d dihegerz</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d restr dilamet</item>
+        <item quantity="two">%1$d restr dilamet</item>
+        <item quantity="few">%1$d restr dilamet</item>
+        <item quantity="many">%1$d restr dilamet</item>
+        <item quantity="other">%1$d restr dilamet</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d podkast hizivaet diwar %2$d</item>
+        <item quantity="two">%1$d podkast hizivaet diwar %2$d</item>
+        <item quantity="few">%1$d podkast hizivaet diwar %2$d</item>
+        <item quantity="many">%1$d podkast hizivaet diwar %2$d</item>
+        <item quantity="other">%1$d podkast hizivaet diwar %2$d</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d o freskaat dija</item>
+        <item quantity="two">%1$d o freskaat dija</item>
+        <item quantity="few">%1$d o freskaat dija</item>
+        <item quantity="many">%1$d o freskaat dija</item>
+        <item quantity="other">%1$d o freskaat dija</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d hep red embanner</item>
+        <item quantity="two">%1$d hep red embanner</item>
+        <item quantity="few">%1$d hep red embanner</item>
+        <item quantity="many">%1$d hep red embanner</item>
+        <item quantity="other">%1$d hep red embanner</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d koumanant podkast ezporzhiet.</item>
+        <item quantity="two">%1$d koumanant podkast ezporzhiet.</item>
+        <item quantity="few">%1$d koumanant podkast ezporzhiet.</item>
+        <item quantity="many">%1$d koumanant podkast ezporzhiet.</item>
+        <item quantity="other">%1$d koumanant podkast ezporzhiet.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podkast heuliet</item>
+        <item quantity="two">%1$d podkast heuliet</item>
+        <item quantity="few">%1$d podkast heuliet</item>
+        <item quantity="many">%1$d podkast heuliet</item>
+        <item quantity="other">%1$d podkast heuliet</item>
+    </plurals>
+</resources>

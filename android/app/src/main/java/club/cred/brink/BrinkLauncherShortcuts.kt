@@ -128,7 +128,7 @@ internal object BrinkLauncherShortcuts {
                 val target = entry.intent?.let(::parse)?.target as? BrinkShortcutTarget.Show
                 val available = target != null && BrinkCatalogStore.containsShow(context, target.showId)
                 when (availabilityChange(entry.isEnabled, available)) {
-                    -1 -> manager.disableShortcuts(listOf(entry.id), "This show is no longer in your library")
+                    -1 -> manager.disableShortcuts(listOf(entry.id), context.getString(R.string.brink_ui2_shortcut_show_gone))
                     1 -> manager.enableShortcuts(listOf(entry.id))
                 }
             }
@@ -137,7 +137,7 @@ internal object BrinkLauncherShortcuts {
         val resumePins = manager.pinnedShortcuts.filter { it.id == RESUME_ID }
         if (resumePins.any { it.isEnabled != valid }) {
             if (valid) manager.enableShortcuts(listOf(RESUME_ID))
-            else manager.disableShortcuts(listOf(RESUME_ID), "Play an episode in Brink first")
+            else manager.disableShortcuts(listOf(RESUME_ID), context.getString(R.string.brink_ui2_shortcut_play_first))
         }
     }
     fun requestPin(context: Context, target: BrinkShortcutTarget, title: String? = null, icon: Icon? = null): Boolean = try {

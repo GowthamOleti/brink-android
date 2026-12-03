@@ -13,11 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -38,6 +33,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -76,6 +72,7 @@ internal fun BrinkPageHeader(
     inlineActionsMinWidth: Dp = 0.dp,
     groupActions: List<BrinkIconAction> = emptyList(),
     groupMenu: @Composable () -> Unit = {},
+    titleStyle: TextStyle = MaterialTheme.typography.headlineLargeEmphasized,
     actions: (@Composable () -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -84,18 +81,18 @@ internal fun BrinkPageHeader(
         val profileLabel = stringResource(R.string.brink_ui_profile_d696a3)
         val stackActions = hasControls && (maxWidth < minInlineWidth || LocalDensity.current.fontScale >= 1.4f)
         val titleContent: @Composable (Modifier) -> Unit = { titleModifier ->
-            Text(title, titleModifier.semantics { heading() }, style = MaterialTheme.typography.headlineLargeEmphasized)
+            Text(title, titleModifier.semantics { heading() }, style = titleStyle)
         }
         val controls: @Composable () -> Unit = {
             actions?.invoke()
             if (groupActions.isNotEmpty()) {
                 // Page actions and Profile read as one connected Expressive group.
                 val grouped = if (onProfile == null) groupActions
-                    else groupActions + BrinkIconAction(Icons.Default.Person, profileLabel, onClick = onProfile)
+                    else groupActions + BrinkIconAction(BrinkSymbols.Person, profileLabel, onClick = onProfile)
                 BrinkIconActionGroup(grouped, menuAnchor = groupActions.lastIndex, lastMenu = groupMenu)
             } else if (onProfile != null) {
                 FilledTonalIconButton(onClick = onProfile, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Default.Person, stringResource(R.string.brink_ui_profile_d696a3))
+                    Icon(BrinkSymbols.Person, stringResource(R.string.brink_ui_profile_d696a3))
                 }
             }
         }
@@ -136,7 +133,7 @@ internal fun BrinkDetailTopBar(title: String, onBack: () -> Unit, edgePadding: D
 @Composable
 private fun BrinkPageBack(onBack: () -> Unit) {
     FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
-        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
+        Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
     }
 }
 
@@ -149,10 +146,10 @@ internal fun BrinkPageSearchField(query: String, placeholder: String, modifier: 
         shape = MaterialTheme.shapes.extraLarge,
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        leadingIcon = { Icon(Icons.Default.Search, null) },
+        leadingIcon = { Icon(BrinkSymbols.Search, null) },
         placeholder = { Text(placeholder) },
         trailingIcon = if (query.isEmpty()) null else ({
-            IconButton(onClick = { onQuery("") }) { Icon(Icons.Default.Clear, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
+            IconButton(onClick = { onQuery("") }, shapes = IconButtonDefaults.shapes()) { Icon(BrinkSymbols.Clear, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
         }),
         colors = TextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

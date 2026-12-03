@@ -120,7 +120,7 @@ internal object BrinkShowUpdates {
         if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)) return false
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
         val manager = context.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, "New podcast episodes", NotificationManager.IMPORTANCE_DEFAULT))
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.brink_ui2_new_episodes_channel), NotificationManager.IMPORTANCE_DEFAULT))
         return NotificationManagerCompat.from(context).areNotificationsEnabled() && manager.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
     }
     suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
@@ -163,7 +163,8 @@ internal object BrinkShowUpdates {
                     task.ensureActive()
                     if (epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring && id in active(context) && notificationsAllowed(context) && release.second.isNotEmpty()) {
                         val intent = BrinkEpisodeLaunchIntents.pendingIntent(context, release.second.first().id)
-                        val text = if (release.second.size == 1) release.second.first().title else "${release.second.size} new episodes · ${release.second.first().title}"
+                        val text = if (release.second.size == 1) release.second.first().title else context.resources.getQuantityString(
+                            R.plurals.brink_ui2_new_episodes_notification, release.second.size, release.second.size, release.second.first().title)
                         val tag = BrinkEpisodeLaunchIntents.notificationTag(id)
                         val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
                             .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))

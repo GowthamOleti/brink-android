@@ -38,7 +38,7 @@ internal object BrinkEpisodeNotificationActions {
                 .setData(Uri.parse("brink-notification://action/${action.name}/$episodeKey"))
                 .putExtra("action", action.name).putExtra("id", episodeId).putExtra("tag", tag)
             val pending = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-            builder.addAction(NotificationCompat.Action.Builder(null, action.label, pending).build())
+            builder.addAction(NotificationCompat.Action.Builder(null, brinkUiLabel(context, action.label), pending).build())
         }
     }
     data class Request(val action: BrinkNewEpisodeAction, val episodeId: String, val tag: String)
@@ -108,7 +108,7 @@ class BrinkEpisodeNotificationActionReceiver : BroadcastReceiver() {
                         val reply = runCatching { commandResult.get() }.getOrNull()
                         if (reply?.resultCode == SessionResult.RESULT_SUCCESS) dismiss()
                         else android.widget.Toast.makeText(app, reply?.extras?.getString("message")
-                            ?: "Brink couldn't do that. Open the app and try again.", android.widget.Toast.LENGTH_SHORT).show()
+                            ?: app.getString(R.string.brink_ui2_notification_action_failed), android.widget.Toast.LENGTH_SHORT).show()
                     } finally { finish() }
                 }, ContextCompat.getMainExecutor(app))
             } catch (_: Exception) { finish() }
@@ -125,17 +125,17 @@ internal object BrinkBookmarkNotifications {
         val app = context.applicationContext
         if (!BrinkLocalNotifications.allowed(app)) return
         val manager = app.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(android.app.NotificationChannel(CHANNEL, "Bookmarks", NotificationManager.IMPORTANCE_LOW))
+        manager.createNotificationChannel(android.app.NotificationChannel(CHANNEL, app.getString(R.string.brink_ui_bookmarks_96316f), NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(app, 0x4253, BrinkLauncherShortcuts.intent(app, BrinkShortcutTarget.Bookmarks),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val delete = PendingIntent.getBroadcast(app, 0x4254, Intent(app, BrinkBookmarkActionReceiver::class.java).setAction(ACTION_DELETE)
             .setData(Uri.parse("brink-bookmark://delete/${bookmark.positionMs}")).putExtra("id", bookmark.episodeId).putExtra("position", bookmark.positionMs),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(app, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
-            .setContentTitle("Bookmark added at ${BrinkShareLinks.clock(bookmark.positionMs)}").setContentText(episodeTitle.orEmpty())
+            .setContentTitle(app.getString(R.string.brink_ui2_bookmark_added_at, BrinkShareLinks.clock(bookmark.positionMs))).setContentText(episodeTitle.orEmpty())
             .setContentIntent(open).setAutoCancel(true).setTimeoutAfter(60_000)
-            .addAction(NotificationCompat.Action.Builder(null, "Add a note", open).build())
-            .addAction(NotificationCompat.Action.Builder(null, "Delete", delete).build()).build()
+            .addAction(NotificationCompat.Action.Builder(null, app.getString(R.string.brink_ui2_add_a_note), open).build())
+            .addAction(NotificationCompat.Action.Builder(null, app.getString(R.string.brink_ui_delete_e2d0a5), delete).build()).build()
         manager.notify(TAG, 0, notification)
     }
     fun parseDelete(intent: Intent): Bookmark? = runCatching {

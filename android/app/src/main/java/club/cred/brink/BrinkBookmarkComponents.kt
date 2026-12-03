@@ -5,10 +5,6 @@ package club.cred.brink
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Notes
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,7 +27,7 @@ internal fun BrinkBookmarkHeader(subtitle: String?, onClose: (() -> Unit)?) {
                 Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLargeEmphasized)
             if (onClose != null) {
                 FilledTonalIconButton(onClick = onClose, shapes = IconButtonDefaults.shapes()) {
-                    Icon(Icons.Default.Close, stringResource(R.string.brink_ui_close_bookmarks_da0800))
+                    Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_close_bookmarks_da0800))
                 }
             }
         }
@@ -73,10 +69,10 @@ internal fun BrinkBookmarkListHeading(count: Int, sort: BrinkBookmarkSort, onSor
             Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMediumEmphasized)
         Box {
             TextButton(onClick = { feedback(BrinkHaptic.Press); expanded = true }, shapes = ButtonDefaults.shapes()) {
-                Icon(Icons.AutoMirrored.Filled.Sort, stringResource(R.string.brink_label_sort), Modifier.size(ButtonDefaults.IconSize))
+                Icon(BrinkSymbols.Sort, stringResource(R.string.brink_label_sort), Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(brinkUiLabel(sort.label))
-                Icon(Icons.Default.ArrowDropDown, null, Modifier.size(ButtonDefaults.IconSize))
+                Icon(BrinkSymbols.ArrowDropDown, null, Modifier.size(ButtonDefaults.IconSize))
             }
             DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
                 BrinkBookmarkSort.entries.forEach { option ->
@@ -89,7 +85,7 @@ internal fun BrinkBookmarkListHeading(count: Int, sort: BrinkBookmarkSort, onSor
                                 onSort(option)
                             }
                         },
-                        trailingIcon = if (option == sort) ({ Icon(Icons.Default.Check, null) }) else null,
+                        trailingIcon = if (option == sort) ({ Icon(BrinkSymbols.Check, null) }) else null,
                     )
                 }
             }
@@ -123,27 +119,27 @@ internal fun BrinkBookmarkCard(
     val bookmarkMenu: @Composable () -> Unit = {
         DropdownMenu(menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_bookmark_note_cefaf2)) },
-                leadingIcon = { Icon(Icons.Default.EditNote, null) }, enabled = writable,
+                leadingIcon = { Icon(BrinkSymbols.EditNote, null) }, enabled = writable,
                 onClick = { menu = false; onEdit() })
             if (shareAvailable) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_share_29887a)) },
-                    leadingIcon = { Icon(Icons.Default.Share, null) }, enabled = writable,
+                    leadingIcon = { Icon(BrinkSymbols.Share, null) }, enabled = writable,
                     onClick = { menu = false; feedback(BrinkHaptic.Press); onShare() })
             }
             if (onOpenEpisode != null) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
-                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, null) },
+                    leadingIcon = { Icon(BrinkSymbols.Notes, null) },
                     onClick = { menu = false; onOpenEpisode() })
             }
             if (onOpenShow != null) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) },
-                    leadingIcon = { Icon(Icons.Default.Podcasts, null) },
+                    leadingIcon = { Icon(BrinkSymbols.Podcasts, null) },
                     onClick = { menu = false; onOpenShow() })
             }
             HorizontalDivider()
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) },
-                leadingIcon = { Icon(Icons.Default.DeleteOutline, null) }, enabled = writable,
+                leadingIcon = { Icon(BrinkSymbols.DeleteOutline, null) }, enabled = writable,
                 onClick = { menu = false; onDelete() },
             )
         }
@@ -165,12 +161,12 @@ internal fun BrinkBookmarkCard(
                 val actions: @Composable (Modifier) -> Unit = { actionsModifier ->
                     BrinkIconActionGroup(
                         listOfNotNull(
-                            if (episode != null) BrinkIconAction(Icons.Default.PlayArrow,
+                            if (episode != null) BrinkIconAction(BrinkSymbols.PlayArrow,
                                 stringResource(R.string.brink_episode_play_from, time), playbackAvailable) {
                                 feedback(BrinkHaptic.Press)
                                 onPlay(position)
                             } else null,
-                            BrinkIconAction(Icons.Default.MoreVert, stringResource(R.string.brink_ui_more_actions_f8d46c),
+                            BrinkIconAction(BrinkSymbols.MoreVert, stringResource(R.string.brink_ui_more_actions_f8d46c),
                                 optionsEnabled) { feedback(BrinkHaptic.Press); menu = true },
                         ),
                         modifier = actionsModifier,
@@ -215,7 +211,7 @@ internal fun BrinkBookmarkCard(
                         shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                             pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                     ) {
-                        Icon(Icons.Default.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
+                        Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                         Text(stringResource(R.string.brink_episode_play_from, time))
                     }
@@ -232,7 +228,7 @@ internal fun BrinkBookmarkCard(
                             shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                             pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
                     ) {
-                        Icon(Icons.Default.MoreVert, stringResource(R.string.brink_ui_more_actions_f8d46c))
+                        Icon(BrinkSymbols.MoreVert, stringResource(R.string.brink_ui_more_actions_f8d46c))
                     }
                     bookmarkMenu()
                 }
@@ -270,7 +266,7 @@ internal fun BrinkBookmarkNoteDialog(bookmark: Bookmark, title: String?, writabl
                     label = { Text(stringResource(R.string.brink_ui_transcript_excerpt_2eeff6)) }, maxLines = 5,
                     shape = MaterialTheme.shapes.large)
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium, Alignment.End)) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+                    TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
                     Button(onClick = { feedback(BrinkHaptic.Confirm); onSave(note, excerpt) },
                         shapes = ButtonDefaults.shapes(), enabled = writable) {
                         Text(stringResource(R.string.brink_ui_save_1509f5))
@@ -287,11 +283,12 @@ internal fun BrinkBookmarkDeleteDialog(bookmark: Bookmark, writable: Boolean, on
     val time = timestamp(bookmarkPlaybackTimeMs(bookmark.positionMs))
     BrinkAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.brink_label_delete, stringResource(R.string.brink_ui_saved_moment_e55f78))) },
+        // "Delete %1$s?" with the list heading read "Delete Saved moment?".
+        title = { Text(stringResource(R.string.brink_bookmark_delete_title)) },
         text = { Text(stringResource(R.string.brink_label_saved_at, time)) },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
+        dismissButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
         confirmButton = {
-            TextButton(enabled = writable, onClick = { feedback(BrinkHaptic.Confirm); onDelete() }) {
+            TextButton(enabled = writable, onClick = { feedback(BrinkHaptic.Confirm); onDelete() }, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_ui_delete_e2d0a5))
             }
         },

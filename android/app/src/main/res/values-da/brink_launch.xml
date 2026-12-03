@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Apple-login er ikke tilgængelig lige nu. Prøv venligst igen.</string>
     <string name="brink_apple_sign_in_waiting">Afslut med at logge på med Apple i din browser, og vend derefter tilbage til Brink.</string>
     <string name="brink_apple_signed_in">Logget ind med Apple</string>
-    <string name="brink_assistant_description">Find episoder i Brink, administrer Up Next, gem downloads og bogmærker, styr afspilning, og indstil en sleep-timer.</string>
+    <string name="brink_assistant_description">Find episoder i Brink, administrer køen, gem downloads og bogmærker, styr afspilning, og indstil en sleep-timer.</string>
     <string name="brink_assistant_playback_channel">Afspilningsanmodninger</string>
     <string name="brink_assistant_playback_message">Tryk på Brink-meddelelsen for at åbne episoden, og tryk derefter på Afspil.</string>
     <string name="brink_assistant_playback_title">Åbn afsnit i Brink</string>
@@ -106,16 +106,16 @@
     <string name="brink_bedtime_update">Opdater timer</string>
     <string name="brink_bottom_player">Bundnavigation</string>
     <string name="brink_car_download_episode">Hent episode</string>
-    <string name="brink_car_queue_last">Tilføj til slutningen af ​​Up Next</string>
+    <string name="brink_car_queue_last">Tilføj til slutningen af køen</string>
     <string name="brink_car_queue_next">Afspil som næste</string>
-    <string name="brink_card_cover">Dække</string>
+    <string name="brink_card_cover">Omslag</string>
     <string name="brink_card_editorial">Redaktionelt</string>
     <string name="brink_card_format">Format</string>
     <string name="brink_card_minimal">Minimal</string>
     <string name="brink_card_preparing">Forbereder forhåndsvisning...</string>
     <string name="brink_card_preview">Del kort forhåndsvisning</string>
     <string name="brink_card_retry_preview">Prøv forhåndsvisning igen</string>
-    <string name="brink_card_split">Dele</string>
+    <string name="brink_card_split">Opdelt</string>
     <string name="brink_card_style">Stil</string>
     <string name="brink_continue_empty">Intet halvfærdigt</string>
     <string name="brink_continue_empty_support">Episoder, du starter, vises her, når du går videre til noget andet.</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">Denne afspilningsliste er tom</string>
     <string name="brink_empty_playlist_support">Brug en episodes menu til at føje den til denne afspilningsliste.</string>
     <string name="brink_empty_playlists">Ingen afspilningslister endnu</string>
-    <string name="brink_empty_queue">Up Next er tom</string>
-    <string name="brink_empty_queue_search">Ingen matchende afsnit i Up Next</string>
+    <string name="brink_empty_queue">Køen er tom</string>
+    <string name="brink_empty_queue_search">Ingen matchende afsnit i køen</string>
     <string name="brink_empty_recent_listening">Ingen ny lytning</string>
     <string name="brink_empty_recent_listening_support">Lyt til en episode for at se aktivitet fra de sidste 30 dage her.</string>
     <string name="brink_empty_search_support">Prøv en anden søgning, eller ryd søgefeltet.</string>
@@ -199,7 +199,7 @@
     <string name="brink_episode_play_from">Spil fra %1$s</string>
     <string name="brink_episode_season_number">Sæson %1$d</string>
     <string name="brink_history_empty_detail">Episoder vises her, når du begynder at lytte.</string>
-    <string name="brink_history_episodes">Episoder i historien</string>
+    <string name="brink_history_episodes">Episoder i historikken</string>
     <string name="brink_history_more">Indlæs mere · %1$d af %2$d</string>
     <string name="brink_history_no_episodes">Ingen lyttehistorik endnu</string>
     <string name="brink_history_search_empty">Prøv en afsnitstitel eller podcastnavn.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Ukendt lyttedato</string>
     <string name="brink_history_yesterday">I går</string>
     <string name="brink_home_filter_priority">Prioritet</string>
-    <string name="brink_home_filter_releases">Filter frigives</string>
+    <string name="brink_home_filter_releases">Filtrer udgivelser</string>
     <string name="brink_home_filter_this_week">Denne uge</string>
     <string name="brink_home_filter_yesterday">I går</string>
     <string name="brink_inbox_expected_empty">Der forventes ingen udgivelser i dag eller i morgen.</string>
@@ -232,16 +232,17 @@
     <string name="brink_label_archive_these_and_older">Arkiver disse og ældre (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d tilgængelige episoder</string>
     <string name="brink_label_brink_action">Brink handling</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Gennemførte abonnementer beholdes. Importer filen igen for at prøve igen; eksisterende følger springes over.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Gennemførte abonnementer beholdes. Importer filen igen for at prøve igen; shows, du allerede følger, springes over.</string>
     <string name="brink_label_customize_inbox">Tilpas indbakke</string>
     <string name="brink_label_delete">Slet %1$s?</string>
+    <string name="brink_bookmark_delete_title">Vil du slette dette bogmærke?</string>
     <string name="brink_label_downloaded">%1$d downloadet</string>
     <string name="brink_label_episode_artwork">Afsnitskunst: %1$s</string>
     <string name="brink_label_episodes">%1$d afsnit</string>
     <string name="brink_label_episodes_2">%1$s afsnit</string>
     <string name="brink_label_filters">Filtre</string>
     <string name="brink_label_group">Gruppering</string>
-    <string name="brink_label_hide_played">Skjul spillet</string>
+    <string name="brink_label_hide_played">Skjul afspillede</string>
     <string name="brink_label_hide_show_from_inbox">Skjul show fra indbakke</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s er ikke downloadet. Streaming bruger mobildata.</string>
     <string name="brink_label_length_genre_filters">Længde- og genrefiltre</string>
@@ -258,13 +259,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ingen Sonos højttalere fundet. Sørg for, at denne telefon er på den samme Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d af %2$d kontrolleret · %3$d fulgt · %4$d ikke tilgængelig</string>
     <string name="brink_label_page">Side %1$d</string>
-    <string name="brink_label_played_inactive">Spillet: %1$s · Inaktiv: %2$s</string>
+    <string name="brink_label_played_inactive">Afspillet: %1$s · Inaktiv: %2$s</string>
     <string name="brink_label_podcast_import">Podcast import</string>
     <string name="brink_label_preview_of_the_first_episodes">Forhåndsvisning af de første %1$d afsnit</string>
     <string name="brink_label_releases_from">Udgivelser fra</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Fjern %1$s og dens lyd fra denne enhed. Dette kan ikke fortrydes.</string>
     <string name="brink_label_remove_from">Fjern fra %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Fjern offline kopier for op til %1$d udvalgte episoder. Kopier, der i øjeblikket afspilles eller i Up Next, bevares. Episoder og gemte øjeblikke bliver i dit bibliotek.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Fjern offlinekopier for op til %1$d valgte episoder. Kopier, der afspilles nu eller er i køen, bevares. Episoder og gemte øjeblikke bliver i dit bibliotek.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Fjern %1$d ventende episoder. Afspilningsafsnittet fortsætter med at spille, og du kan gendanne listen fra køhistorikken.</string>
     <string name="brink_label_rows">Rækker</string>
     <string name="brink_label_saved_at">Gemt på %1$s</string>
@@ -275,11 +276,11 @@
     <string name="brink_label_selected">%1$d valgt</string>
     <string name="brink_label_share_podcasts">Del %1$d podcasts</string>
     <string name="brink_label_show">Serie</string>
-    <string name="brink_label_shuffle_up_next">Bland op næste</string>
+    <string name="brink_label_shuffle_up_next">Bland køen</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamer udgiverens lyd direkte. Trimning af lydløshed og lydstyrkeforstærkning gælder kun på denne telefon.</string>
     <string name="brink_label_sort">Sorter</string>
     <string name="brink_label_speaker_controls">Højttaler kontrol</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Højttalere om dette Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Højttalere på dette Wi-Fi</string>
     <string name="brink_label_stop_and_continue_on_phone">Stop og fortsæt på telefonen</string>
     <string name="brink_label_stop_import">Stop import</string>
     <string name="brink_label_unhide">Vis</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Ingen shows i denne mappe</string>
     <string name="brink_library_find_follows">Find podcasts for at begynde at bygge dit bibliotek.</string>
     <string name="brink_library_folder_actions">Mappehandlinger</string>
-    <string name="brink_library_folder_selected_count">Viser · %1$d valgt</string>
+    <string name="brink_library_folder_selected_count">Shows · %1$d valgt</string>
     <string name="brink_library_hide_played">Skjul afspillede podcasts</string>
     <string name="brink_library_large_grid">Stort gitter</string>
     <string name="brink_library_liked">Synes godt om</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">Del podcasts</string>
     <string name="brink_library_show_played">Vis afspillede podcasts</string>
     <string name="brink_library_sort_by">Sorter efter</string>
-    <string name="brink_library_suggestions_empty">Forslag vises, når uarkiverede shows deler en kategori.</string>
+    <string name="brink_library_suggestions_empty">Forslag vises, når shows uden mappe deler en kategori.</string>
     <string name="brink_library_your_podcasts">Dine podcasts</string>
     <string name="brink_link_accounts">Link Apple- og Google-konti</string>
     <string name="brink_link_already_linked">En af disse konti har allerede et bibliotekslink. Afbryd linket, før du vælger en anden konto.</string>
@@ -339,12 +340,12 @@
     <string name="brink_nav_inbox">Indbakke</string>
     <string name="brink_notification_refresh_channel">Opdatering af podcast</string>
     <string name="brink_notification_refresh_progress">%1$d af %2$d viser</string>
-    <string name="brink_notification_refreshing">Forfriskende podcasts</string>
-    <string name="brink_notification_reminder_body">Dine podcasts og Up Next er klar, når du er.</string>
+    <string name="brink_notification_refreshing">Opdaterer podcasts</string>
+    <string name="brink_notification_reminder_body">Dine podcasts og din kø er klar, når du er.</string>
     <string name="brink_notification_reminder_channel">Lyttepåmindelser</string>
     <string name="brink_notification_reminder_title">Tid til en god lytning</string>
     <string name="brink_onboarding_brand">Brink</string>
-    <string name="brink_onboarding_cancel">Ophæve</string>
+    <string name="brink_onboarding_cancel">Annuller</string>
     <string name="brink_onboarding_catalog_unavailable">Brink kunne ikke finde nok shows. Opret forbindelse igen for at prøve igen.</string>
     <string name="brink_onboarding_choose">Upload OPML fil</string>
     <string name="brink_onboarding_choose_different">Vælg en anden fil</string>
@@ -354,11 +355,11 @@
     <string name="brink_onboarding_dismiss">Luk</string>
     <string name="brink_onboarding_done">OK</string>
     <string name="brink_onboarding_error">Noget gik galt. Prøv igen.</string>
-    <string name="brink_onboarding_following">Følge</string>
+    <string name="brink_onboarding_following">Følger</string>
     <string name="brink_onboarding_google">Fortsæt med Google</string>
     <string name="brink_onboarding_guest">Fortsæt som gæst</string>
     <string name="brink_onboarding_import_action">Importere</string>
-    <string name="brink_onboarding_import_detail">Hent de podcasts, du allerede følger fra Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Hent de podcasts, du allerede følger i Pocket Casts og andre podcastapps.</string>
     <string name="brink_onboarding_import_progress">%1$d af %2$d kontrolleret</string>
     <string name="brink_onboarding_import_skip">Spring over for nu</string>
     <string name="brink_onboarding_import_summary">%1$d fulgte · %2$d allerede fulgt · %3$d ikke tilgængelig</string>
@@ -392,13 +393,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Ingen shows matchede. Prøv screenshots med de fulde programnavne synlige.</string>
     <string name="brink_onboarding_screenshot_read_as">Læs som %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink kunne ikke læse disse skærmbilleder. Vælg andre billeder, og prøv igen.</string>
-    <string name="brink_onboarding_screenshot_review">Gennemgå kampe</string>
+    <string name="brink_onboarding_screenshot_review">Gennemgå resultater</string>
     <string name="brink_onboarding_screenshot_review_detail">Vælg de shows, du vil følge.</string>
     <string name="brink_onboarding_screenshot_scanning">Leder efter podcastnavne...</string>
     <string name="brink_onboarding_screenshot_tip_library">I Pocket Casts, åbn Podcasts, tryk på menuen med tre prikker, og vælg derefter Liste under Layout.</string>
     <string name="brink_onboarding_screenshot_tip_names">Hold shownavne fuldt synlige. Du kan vælge op til 10 skærmbilleder.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink læser billederne på denne enhed og bruger sandsynligvis vise navne til katalogsøgningen.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Gennemgå kampene og vælg, hvilke shows du vil følge.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Gennemgå resultaterne, og vælg, hvilke shows du vil følge.</string>
     <string name="brink_onboarding_screenshot_title">Upload skærmbilleder</string>
     <string name="brink_onboarding_screenshot_unavailable">Podcastsøgning er ikke tilgængelig. Tilslut igen, og prøv igen.</string>
     <string name="brink_onboarding_search">Søg efter podcasts</string>
@@ -408,14 +409,16 @@
     <string name="brink_onboarding_signing_in">Logger ind...</string>
     <string name="brink_onboarding_start">Begynd at lytte</string>
     <string name="brink_onboarding_suggestions">Vælg podcasts at følge</string>
-    <string name="brink_onboarding_suggestions_detail">Følg et par shows for at komme i gang. Dit foder vokser omkring dem.</string>
+    <string name="brink_onboarding_suggestions_detail">Følg et par shows for at komme i gang. Dit feed vokser omkring dem.</string>
+    <string name="brink_onboarding_follow_requirement">Følg mindst %1$d podcasts for at færdiggøre opsætningen af Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d af %2$d podcasts</string>
     <string name="brink_onboarding_tap_to_continue">Tryk hvor som helst for at fortsætte</string>
     <string name="brink_onboarding_top_chart">Top i %1$s</string>
     <string name="brink_onboarding_topics">Vælg det, du elsker</string>
     <string name="brink_onboarding_topics_detail">Tryk på de emner, der lyder som dig. Brink bliver ved med at lære, mens du lytter.</string>
     <string name="brink_open_show">Åbent show</string>
     <string name="brink_playback_audio">Hastighed &amp; lyd</string>
-    <string name="brink_playback_autoplay">Fortsæt med at spille efter Up Next</string>
+    <string name="brink_playback_autoplay">Fortsæt afspilning efter køen</string>
     <string name="brink_playback_custom_audio">Tilpas hastighed og lyd</string>
     <string name="brink_playback_custom_skip">Tilpas springknapper</string>
     <string name="brink_playback_defaults_summary">Bruges af podcasts, der følger appens standardindstillinger.</string>
@@ -437,12 +440,12 @@
     <string name="brink_player_episode_video">Episodevideo</string>
     <string name="brink_player_move_earlier">Flyt %1$s tidligere</string>
     <string name="brink_player_move_later">Flyt %1$s senere</string>
-    <string name="brink_player_move_to_top_of_more">Flyt %1$s til toppen af ​​Mere</string>
+    <string name="brink_player_move_to_top_of_more">Flyt %1$s til toppen af Mere</string>
     <string name="brink_player_position">Afspilningsposition</string>
-    <string name="brink_player_prioritize_more_actions">Prioriter flere handlinger</string>
+    <string name="brink_player_prioritize_more_actions">Prioriter handlinger i Mere</string>
     <string name="brink_player_prioritize_more_actions_hint">Vælg, hvilke genveje der vises først i Mere.</string>
     <string name="brink_player_speed_description">Afspilningshastighed, %1$s gange</string>
-    <string name="brink_player_strip">Player Strip</string>
+    <string name="brink_player_strip">Afspillerbjælke</string>
     <string name="brink_player_strip_description">Dokket under navigationslinjen i kompakte portrætlayouts.</string>
     <string name="brink_podcast_settings_alerts">Ny episode advarsler</string>
     <string name="brink_podcast_settings_archive_rules">Hvilke episoder skal arkiveres</string>
@@ -460,7 +463,7 @@
     <string name="brink_podcast_settings_queue_summary">Føj nye episoder til køen</string>
     <string name="brink_podcast_settings_sort_group">Sortering &amp; gruppering</string>
     <string name="brink_podcast_settings_title">Podcast-indstillinger</string>
-    <string name="brink_preview_show">Forhåndsvisning</string>
+    <string name="brink_preview_show">Forhåndsvis show</string>
     <string name="brink_profile_choose_photo">Vælg billede</string>
     <string name="brink_profile_edit_photo">Rediger profilbillede</string>
     <string name="brink_profile_listened_for">du har lyttet efter</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Fotovælgeren kunne ikke åbnes. Prøv igen.</string>
     <string name="brink_profile_remove_photo">Fjern foto</string>
     <string name="brink_profile_system_notifications">Systemmeddelelser</string>
+    <string name="brink_profile_backup_account_detail">Administrer sikkerhedskopier og gennemse gemte versioner.</string>
     <string name="brink_profile_theme">Lys og mørk tilstand</string>
     <string name="brink_profile_view_stats">Se lyttestatistik</string>
     <string name="brink_publisher_ad_skip">Spring over udgivermærket annonce</string>
@@ -476,15 +480,15 @@
     <string name="brink_queue_history_add_missing">Tilføj manglende afsnit</string>
     <string name="brink_queue_history_replace">Erstat køen</string>
     <string name="brink_queue_history_replace_description">De gemte episoder erstatter de ventende episoder. Din afspillende episode forbliver, hvor den er.</string>
-    <string name="brink_queue_history_replace_title">Vil du udskifte din næste kø?</string>
+    <string name="brink_queue_history_replace_title">Vil du erstatte din kø?</string>
     <string name="brink_queue_open_inbox">Åbn indbakke</string>
     <string name="brink_queue_play_time">Spil · %1$s</string>
     <string name="brink_queue_row_time_left">%1$s tilbage</string>
     <string name="brink_queue_search">Søg i Næste</string>
     <string name="brink_queue_search_count">%1$d af %2$d episoder matcher</string>
-    <string name="brink_queue_search_failed">Up Next kunne ikke søges</string>
+    <string name="brink_queue_search_failed">Køen kunne ikke gennemsøges</string>
     <string name="brink_queue_search_hint">Show, episode eller note</string>
-    <string name="brink_queue_searching">Søger op næste...</string>
+    <string name="brink_queue_searching">Søger i køen …</string>
     <string name="brink_queue_time_known">%1$s · %2$s kendt</string>
     <string name="brink_queue_time_left">%1$s · %2$s tilbage</string>
     <string name="brink_search_bookmarks">Søg i bogmærker</string>
@@ -492,7 +496,7 @@
     <string name="brink_search_downloads">Søg efter downloads</string>
     <string name="brink_search_languages">Søg efter sprog</string>
     <string name="brink_search_settings">Søgeindstillinger</string>
-    <string name="brink_select_shown">Vælg vist</string>
+    <string name="brink_select_shown">Vælg viste</string>
     <string name="brink_settings_home_sections">Sektioner på Hjem</string>
     <string name="brink_settings_update_preferences">Opdater præferencer</string>
     <string name="brink_show_listened">%1$s af %2$s lyttede</string>
@@ -505,13 +509,18 @@
     <string name="brink_stats_this_year">I år</string>
     <string name="brink_strip_loading">Indlæser afspilning</string>
     <string name="brink_strip_more_actions">Flere afspilningshandlinger</string>
-    <string name="brink_strip_open_player">Åben spiller for %1$s</string>
+    <string name="brink_strip_open_player">Åbn afspiller for %1$s</string>
     <string name="brink_strip_skip_back">Tilbage %1$d sekunder</string>
     <string name="brink_strip_skip_forward">Frem %1$d sekunder</string>
     <string name="brink_strip_timer_off">Timer slukket</string>
     <string name="brink_strip_timer_on">Timer tændt</string>
     <string name="brink_sync_checking">Kontrollerer Google Drive for dit bibliotek...</string>
-    <string name="brink_sync_continue_offline">Fortsæt, mens synkronisering afventer</string>
+    <string name="brink_sync_continue_offline">Fortsæt, mens Brink tjekker</string>
+    <string name="brink_sync_recovery_waiting">Venter på, at dit bibliotek er klar til gendannelse</string>
+    <string name="brink_sync_recovery_review">Der blev fundet en sikkerhedskopi på denne Google-konto</string>
+    <string name="brink_sync_recovery_permission">Giv adgang til Google Drive for at søge efter din Brink-sikkerhedskopi</string>
+    <string name="brink_sync_recovery_failed">Brink kunne ikke søge efter en sikkerhedskopi. Dit bibliotek er i sikkerhed på denne telefon.</string>
+    <string name="brink_sync_recovery_retry">Søg efter en sikkerhedskopi</string>
     <string name="brink_sync_failed">Google-synkronisering kunne ikke afsluttes. Dit lokale bibliotek er gemt på denne telefon.</string>
     <string name="brink_sync_no_backup">Der er endnu ikke noget gemt bibliotek på denne Google-konto</string>
     <string name="brink_sync_now">Synkroniser nu</string>
@@ -528,22 +537,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">En stille notifikation, mens Brink tjekker podcasts. Kræver notifikationer for at være tilladt.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Et show kan være i én mappe.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Om</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Tag højde for afspilningshastigheden i spillerens resterende tid</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Tag højde for afspilningshastigheden i afspillerens resterende tid</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Handlinger</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Tilføj et bogmærke for at vende tilbage til dets nøjagtige tidsstempel eller gemme en note.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Føj episoder til Up Next fra deres menuer.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Føj episoder til køen fra deres menuer.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Tilføj fremtidige udgivelser fra udvalgte podcasts. Eksisterende episoder tilføjes ikke, når du aktiverer en regel.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Tilføj importerede filer til Up Next</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Tilføj importerede filer til køen</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Tilføj nye afsnit</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Tilføj afspilningskontroller og direkte ruter til dit bibliotek.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Tilføj show til startskærmen</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Tilføj til slutningen af ​​Up Next</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Tilføj til slutningen af køen</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Tilføj til afspilningsliste</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Tilføj til kø</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Juster den resterende tid</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Avanceret</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Efter 24 timer. Beholder manuelle kopier, likes, bogmærker og Up Next.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Efter 24 timer. Beholder manuelle downloads, likes, bogmærker og episoder i Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Efter 24 timer. Beholder manuelle kopier, likes, bogmærker og køen.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Efter 24 timer. Beholder manuelle downloads, likes, bogmærker og episoder i køen.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Alle</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Alle fulgte shows</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Alle podcasts</string>
@@ -551,7 +560,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Tillad regler for download i baggrunden</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Bruger du allerede Brink? Gendan dit bibliotek</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Nulstil også tilpassede episodelisteindstillinger, når du ændrer en standard</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Vis altid Up Next i mørke farver</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Vis altid køen i mørke farver</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Et tomt udvalg inkluderer alle fulgte shows.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">En valgfri påmindelse på denne telefon; levering kan blive forsinket af Android batteristyring.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Enhver mappe</string>
@@ -568,7 +577,7 @@
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Anvend ændringer til</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Anvend på eksisterende podcasts</string>
     <string name="brink_ui_archive_534112" formatted="false">Arkiver...</string>
-    <string name="brink_ui_archive_66f480" formatted="false">Arkiv</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Arkivér</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Arkiver alle afspillede afsnit...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arkivering og opbevaring</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">Arkiver episode?</string>
@@ -587,7 +596,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Automatisk tilføjelsesgrænse</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Autoarkiv</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Automatisk download</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatisk arkivering beholder den aktuelle episode, Up Next og bogmærker. Gendannet episoder er beskyttet mod episodegrænsen.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatisk arkivering beholder den aktuelle episode, køen og bogmærker. Gendannede episoder er beskyttet mod episodegrænsen.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Automatiske sikkerhedskopier bruger en uafgrænset forbindelse</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Automatisk sikkerhedskopiering stopper. Dine eksisterende cloud-backups og lokale bibliotek bevares.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Automatisk downloadgrænse pr. show</string>
@@ -596,11 +605,11 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Automatiske Drive-sikkerhedskopier stopper på denne telefon. Dit bibliotek her og dine sikkerhedskopier i Google Drive opbevares.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Automatisk download af afspilningslister</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Automatiske køindstillinger kunne ikke indlæses.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatiske regler beholder den aktuelle episode, Up Next og bogmærker. Afsnit, der kunne lides, beholdes, medmindre det er aktiveret ovenfor. Fjernelse af arkivering genopretter synlighed uden at downloade igen.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatisk op næste</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatisk op Næste podcasts</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatiske regler beholder den aktuelle episode, køen og bogmærker. Afsnit, du synes godt om, beholdes, medmindre det er aktiveret ovenfor. Fjernelse af arkivering genopretter synlighed uden at downloade igen.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatisk kø</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcasts til automatisk kø</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Automatisk arbejde venter på tilstrækkeligt batteri og opbevaring. Android kan forsinke det. Streaming-cachen er midlertidig; brug Download til en gemt offline kopi.</string>
-    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Følg automatisk en podcast, når du afspiller en af ​​dens episoder</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Følg automatisk en podcast, når du afspiller en af dens episoder</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Tilgængelige udgivelser fra shows, du følger.</string>
     <string name="brink_ui_back_76900f" formatted="false">Tilbage</string>
@@ -621,10 +630,10 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink downloader hver gemt episode igen til den nye placering og fjerner den gamle kopi. Episoder streames, indtil deres nye kopi er færdig.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink for Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink har ingen konti, annoncer, analyser eller sporing. Dit bibliotek, din lyttehistorik og din statistik forbliver på denne telefon;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink forbliver sort, hvid og grå; kunsten leverer farven.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink forbliver sort, hvid og grå; coverbillederne leverer farven.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink hjemmeside</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache hele episoden under streaming</string>
-    <string name="brink_ui_cancel_19766e" formatted="false">Ophæve</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Annuller</string>
     <string name="brink_ui_cancel_episode_43d785" formatted="false">Annuller afsnit</string>
     <string name="brink_ui_caption_optional_a56653" formatted="false">Billedtekst (valgfrit)</string>
     <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kort- og videoformat</string>
@@ -632,21 +641,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Skift timer</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Ændringer gælder for denne podcast</string>
     <string name="brink_ui_chapters_983137" formatted="false">kapitler</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Se efter nye episoder for advarsler, automatisk Up Next og downloads. Åbning af et show opdaterer det altid.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Se efter nye episoder til notifikationer, automatisk kø og downloads. Åbning af et show opdaterer det altid.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Vælg en Brink Android backup</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Vælg en samling fra biblioteket.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Vælg en ny varighed eller slutning</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Vælg en forudindstilling, eller indstil en brugerdefineret nedtælling.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Vælg mappe</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Vælg, hvordan sengetid starter igen.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Vælg, hvor langt spilleren hopper frem og tilbage.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Vælg, hvor langt afspilleren springer frem og tilbage.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Vælg intervaller for denne podcast</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Vælg OPML fil</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Vælg podcasts</string>
     <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Vælg genveje og deres rækkefølge. Andre bliver under Mere.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Vælg shows</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Vælg programmer fra deres showindstillinger. Eksisterende downloads bevares, når denne grænse ændres.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Vælg knappen til hovedrækken og stryg det første kø. Eksplicitte spil- og køhandlinger forbliver i Mere.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Vælg rækkens hovedknap og den første strygning i køen. Eksplicitte afspilnings- og køhandlinger forbliver i Mere.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Vælg den nye episodes lyd og vibration i indstillingerne Android</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Vælg emner for at tilpasse opdagelsen</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Vælg op til 100 podcasts. Modtagere kan importere denne OPML fil; den indeholder feedlinks og ingen lyttehistorik.</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Vælg, hvor fremtidige udgivelser fra denne podcast skal vises.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Vælg, hvilke smarte afspilningslister der inkluderer episoder fra dette program.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Ryd op i afspillede automatiske downloads</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Klar</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Ryd</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Ryd alle</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Ryd artwork cache</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Ryd bogmærkesøgning</string>
@@ -665,13 +674,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">Ryd søgning</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Ryd streaming-cache</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Ryd transskriptionssøgning</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Ryd op næste</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Ryd op næste?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Ryd Næste</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Vil du rydde Næste?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">Luk bogmærker</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">Luk afspilleren</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Luk søgning</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Luk valg</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Luk vis bogmærker</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Luk showets bogmærker</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Farve</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompakt afspiller-widget</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Tilslut Google Drive</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Afbryde</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Afbryd Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Afbryd Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Opdag og søg region</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Region for Opdag og søgning</string>
     <string name="brink_ui_display_34e108" formatted="false">Vise</string>
     <string name="brink_ui_done_11a676" formatted="false">OK</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Download alle…</string>
@@ -716,14 +725,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Download nu · tillad mobildata</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Download spillelister automatisk</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Download podcast og episodegrafik igen</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Download Up Next automatisk</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Download Up Next</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Download køen automatisk</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Download køen</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Download når du følger</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Overførsler</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Downloads på mobildata</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Downloads genvej</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Varighed</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Varighedsordrer tager højde for allerede lyttet tid.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Sortering efter varighed tager højde for tid, der allerede er lyttet.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Rediger navn</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Afslut afspilning</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Episode handlinger</string>
@@ -751,7 +760,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Find i afskrift</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Find podcasts</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Finder afsluttede podcast-filer og gendanner deres offline-links. Lyden opbevares på denne enhed; intet downloades eller slettes.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Afslut denne episode, og afspil den næste i Up Next</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Afslut denne episode, og afspil den næste i køen</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Ret downloads</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Mappenavn</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Mapper</string>
@@ -761,14 +770,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Følg en RSS feed</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Følg hver podcast i en eksporteret abonnementsfil</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Følg afspilningen</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Følg shows, du spiller</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Følgte shows, likes, Up Next, afspilningslister, bogmærker, lyttestatus, profil og præferencer. Lyddownloads og importerede lydfiler forbliver på din telefon. Sikkerhedskopier er private appdata i din Google Drive; de synkroniseres ikke med iCloud eller flette ændringer mellem enheder.</string>
-    <string name="brink_ui_following_344b42" formatted="false">Følge</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Følg shows, du afspiller</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Fulgte shows, likes, kø, afspilningslister, bogmærker, lyttestatus, profil og præferencer. Lyddownloads og importerede lydfiler forbliver på din telefon. Sikkerhedskopier er private appdata i din Google Drive; de synkroniseres ikke med iCloud og fletter ikke ændringer mellem enheder.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Følger</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Få en advarsel, når dette program udgiver et afsnit</string>
     <string name="brink_ui_go_to_show_7a36ae" formatted="false">Gå til show</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive sikkerhedskopier og bærbare gendannelsesfiler</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Gruppe episoder</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Gruppe uarkiverede viser, der deler en kategori. Intet ændrer sig, før du opretter en mappe.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Gruppér episoder</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Gruppér shows uden mappe, der deler en kategori. Intet ændrer sig, før du opretter en mappe.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Vejledninger og kontaktoplysninger</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptisk feedback</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Har du problemer?</string>
@@ -776,10 +785,10 @@
     <string name="brink_ui_help_b79cac" formatted="false">Hjælp</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Hjælp på nettet</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Skjul notifikation, når den er sat på pause</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Skjul valgte episoder, fjern deres offline kopier og fjern dem fra Up Next. Den aktuelle episode bevares. Likes, bogmærker og lyttehistorikken forbliver gemt. Afarkivering downloades ikke igen.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Skjul denne episode og fjern dens download og afventende Up Next-indgang. Lyttestatus, likes og bogmærker forbliver gemt. Den aktuelle episode bevares.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Skjul denne episode, fjern dens offlinekopi og fjern den fra Up Next. Den aktuelle episode bevares. Likes, bogmærker og lyttehistorikken forbliver gemt.</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Historie</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Skjul valgte episoder, fjern deres offlinekopier, og fjern dem fra køen. Den aktuelle episode bevares. Likes, bogmærker og lyttehistorik forbliver gemt. Fjernelse af arkivering downloader ikke igen.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Skjul denne episode, og fjern dens download og ventende plads i køen. Lyttestatus, likes og bogmærker forbliver gemt. Den aktuelle episode bevares.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Skjul denne episode, fjern dens offlinekopi, og fjern den fra køen. Den aktuelle episode bevares. Likes, bogmærker og lyttehistorik forbliver gemt.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Historik</string>
     <string name="brink_ui_home_3a7869" formatted="false">Hjem</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Startskærm</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Hvordan Brink håndterer dine oplysninger</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Arv standard sorteringsrækkefølge og gruppering</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligent genoptagelse af afspilning</string>
     <string name="brink_ui_interests_756aae" formatted="false">Interesser</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro og CV</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Behold en kopi af det aktuelle afsnit og Up Next som en afspilningsliste. Up Next i sig selv ændres ikke.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro og genoptag</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Behold en kopi af det aktuelle afsnit og køen som en afspilningsliste. Selve køen ændres ikke.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Gem en filkopi</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Behold seneste afsnit</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Hold skærmen vågen</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Bibliotek</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Licenser og meddelelser til open source-software inkluderet i Brink. Inkluderede kildefiler er tilgængelige nedenfor.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licenser og kildeanerkendelser</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Som udvalgt</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Synes godt om valgte</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Kun godt lide afsnit</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Grænse pr. show</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Listenavn</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Lyt til et par afsnit, og dine bedste programmer vises her.</string>
     <string name="brink_ui_listened_320591" formatted="false">Lyttet</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Lyttepåmindelsestid</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Lyttetiden inkluderer denne telefons lyttehistorik. Den sparede tid tælles fra, hvornår statistikken startede. Statistik er ikke en del af sikkerhedskopier.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Lyttetiden inkluderer denne telefons lyttehistorik. Den sparede tid tælles fra, hvornår statistikken startede. Statistik er inkluderet i sikkerhedskopier; gendannelse af en sikkerhedskopi erstatter denne telefons statistik.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Lyttetotaler, sparet tid og din årlige opsummering starter igen fra nul. Lyttehistorik føres.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Indlæs flere podcasts</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Indlæser kapitler...</string>
@@ -834,12 +843,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Administrer downloads</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manuel oprydning</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Manuelle downloads bruger mobildataindstillingen ovenfor</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manuelle downloads bruger indstillingen for mobildata i Lagring og databrug</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manuelle downloads bruger indstillingen for mobildata i Opbevaring og data</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Markér som spillet</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark spillede</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Markér som afspillet</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Marker uafspillet</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max minutter</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Mediehandlingsordre</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Rækkefølge for mediehandlinger</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min. minutter</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Flere handlinger</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Mere</string>
@@ -849,7 +858,7 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Flyt tidligere</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Flyt eksisterende downloads</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Flyt senere</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Flyt vises op eller ned. Nye shows slutter sig til.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Flyt shows op eller ned. Nye shows tilføjes til sidst.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Hvis du flytter et program hertil, fjernes det fra dets tidligere mappe.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Navn</string>
     <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Expressive · 0.1.0</string>
@@ -859,7 +868,7 @@
     <string name="brink_ui_new_playlist_b5db70" formatted="false">Ny afspilningsliste</string>
     <string name="brink_ui_new_releases_136dfb" formatted="false">Nye udgivelser</string>
     <string name="brink_ui_newer_718c45" formatted="false">Nyere</string>
-    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Nyimporteret lyd slutter sig til enden af ​​din kø</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Nyimporteret lyd slutter sig til enden af din kø</string>
     <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Nyheder og hjælp</string>
     <string name="brink_ui_next_button_415c1d" formatted="false">Næste knap</string>
     <string name="brink_ui_next_episode_a38c4e" formatted="false">Næste afsnit</string>
@@ -876,9 +885,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Intet her endnu</string>
     <string name="brink_ui_notifications_788011" formatted="false">Meddelelser</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notifikationer og mediekontrol</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Spiller nu</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Afspiller nu</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">af at lytte</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off bevarer downloads af episoder, du kunne lide</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Fra bevarer overførsler af afsnit, du synes godt om</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offline lytning</string>
     <string name="brink_ui_older_03281c" formatted="false">Ældre</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Onlineresultater er ikke tilgængelige</string>
@@ -887,25 +896,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Kun under opladning</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Åbn episoder, der er gemt på denne enhed</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Åbn bibliotek</string>
-    <string name="brink_ui_open_player" formatted="false">Åben spiller</string>
+    <string name="brink_ui_open_player" formatted="false">Åbn afspiller</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Åbn afspilleren, når afspilningen starter</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Open source-licenser</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Åbn Næste</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Åbn køen</string>
     <string name="brink_ui_opening_episode_9aac60" formatted="false">Åbner afsnit...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Åbner i øjeblikket i Brink</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Åbner ved dette øjeblik i Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Valgfri. Brink har ingen servere: din konto forbliver på denne telefon, og sikkerhedskopier går kun til en privat mappe på dit Drev.</string>
     <string name="brink_ui_order_6be090" formatted="false">Bestille</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Indsæt en webadresse, der tjener en OPML fil</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pause</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">Tilpas igen</string>
-    <string name="brink_ui_play_436e61" formatted="false">Spil</string>
+    <string name="brink_ui_play_436e61" formatted="false">Afspil</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Afspil en kort tone, når et hovedtelefonbogmærke er gemt</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Afspil episode</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Spil sidst</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Spil senest</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Afspil sidst</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Afspil seneste</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Afspil som næste</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Spil over notifikationer</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Afspil næste på tryk</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Afspil over notifikationer</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Afspil køen ved tryk</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Afspil video som lyd</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Afspilning</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Afspilning ændret. Prøv at åbne disse handlinger igen.</string>
@@ -916,7 +925,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Afspilningshastighed</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Afspilningen stopper automatisk, når denne timer er færdig.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Spillede</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Spiller</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Afspiller</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Spillergenveje</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Afspilningslistenavn</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Playlister</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Forrige og næste knapper på hovedtelefoner, biler og Bluetooth enheder</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Forrige og næste kommandoer gælder for alle podcasts, inklusive Bluetooth enheder.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Forrige knap</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioriter søgenøjagtighed</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioriter præcis spoling</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioriteret podcast</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Privatliv</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Privatlivspolitik</string>
@@ -978,7 +987,7 @@
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Gendanner dit bibliotek...</string>
     <string name="brink_ui_resume_listening" formatted="false">Genoptag lytning</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Genoptag lyttegenvej</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Fortsæt tilbagespoling</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Tilbagespoling ved genoptagelse</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Tilbageholdelse</string>
     <string name="brink_ui_retry_942087" formatted="false">Prøv igen</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Prøv episodedetaljer igen</string>
@@ -988,7 +997,7 @@
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Spol 10 sekunder tilbage efter en 5-minutters pause, 15 efter en time og 30 efter en dag</string>
     <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Spol 5 sekunder tilbage efter en pause på mere end 30 sekunder</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS foder</string>
-    <string name="brink_ui_save_1509f5" formatted="false">Spare</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Gem</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Gem en kopi</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Gem som afspilningsliste</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Gem nye downloads til</string>
@@ -996,7 +1005,7 @@
     <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Gem episoder i kø, så du kan lytte offline</string>
     <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Gem det seneste afsnit, når du følger et program</string>
     <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Gem det nyeste afsnit, når du følger et show</string>
-    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Gem resten af ​​en streamet episode til midlertidig lagring for mere jævn lytning. Bruger Wi-Fi, medmindre download af mobildata er aktiveret.</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Gem resten af en streamet episode til midlertidig lagring for mere jævn lytning. Bruger Wi-Fi, medmindre download af mobildata er aktiveret.</string>
     <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Gem på din Google Drive og gendan, når du skifter Android telefon. Brink gemmer dine tre seneste sikkerhedskopier.</string>
     <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Gemte downloads forbliver på denne enhed. Streaming-cachen er midlertidig.</string>
     <string name="brink_ui_saved_moment_e55f78" formatted="false">Gemt øjeblik</string>
@@ -1024,7 +1033,7 @@
     <string name="brink_ui_share_video_401c5c" formatted="false">Del video</string>
     <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Forkort pauser og gør roligere stemmer lettere at høre.</string>
     <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Forkort stille pauser, mens du lytter</string>
-    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Vis handlinger såsom hastighed og Marker som afspillet ved siden af ​​afspilningskontrollerne</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Vis handlinger såsom hastighed og Marker som afspillet ved siden af afspilningskontrollerne</string>
     <string name="brink_ui_show_archived_e9de9f" formatted="false">Vis arkiveret</string>
     <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Vis arkiverede episoder</string>
     <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Vis episodekunst i mediemeddelelsen, låseskærmen og bilens display. Gælder fra næste afsnit.</string>
@@ -1040,15 +1049,15 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Logget ind med Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Spring tilbage</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Skip knapper</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Spring kontroller over</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Springknapper</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Spring over afkodning af video i videopodcasts for at spare data og batteri</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Spring frem</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Spring introen over</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">Spring outro over</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Spring stilheden over</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Langsommere, men nøjagtig søgning i nogle MP3 filer. Gælder for den næste indlæste episode.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Langsommere, men præcis spoling i nogle MP3-filer. Gælder for den næste indlæste episode.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Smarte afspilningslister</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snapshots gemt før køændringer. Gendannelse erstatter Up Next, mens den aktuelle episode og dens afspilningstilstand bevares.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snapshots gemt før køændringer. Gendannelse erstatter køen, mens den aktuelle episode og dens afspilningstilstand bevares.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Nogle filer kunne ikke bekræftes som komplette. De blev holdt uændrede.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Sorter episoder</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Lyd og vibration</string>
@@ -1059,7 +1068,7 @@
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Start på nuværende position</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Begynd at lytte</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Trin for Apple Podcasts, Spotify, Pocket Casts og andre</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Stop og luk denne episode. Up Next bliver.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Stop og luk denne episode. Køen bevares.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Stop ved en naturlig pause i stedet for et fastsat tidspunkt.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Opbevaring</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Strøm</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Det var det for nu</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Afsnittet kunne ikke indlæses. Dit bibliotek er uændret.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">De første to handlinger vises på meddelelses- og låseskærmen. Android Auto kan vise mere.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Afspilningsafsnittet og Up Next bevares altid.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Det afspillende afsnit og køen bevares altid.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Udgiveren har ikke inkluderet episodenoter.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Forlagets udskrift indeholder ingen læsbar tekst. Episodenotater er stadig tilgængelige.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
@@ -1093,13 +1102,13 @@
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Slå fra for at vise podcastens illustrationer i stedet</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Fjern alle episoder fra arkivet</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Fjern arkivering</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Uarkiveret</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">I modsætning til valgt</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Uden mappe</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Synes ikke længere om valgte</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Uafspillet</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Næste</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Kø</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Op Næste ordre</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Op Næste stryg</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Køens rækkefølge</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Strygning i køen</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Op til fem minutter som lyd, video, et kort eller et link</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Brug et link</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Brug et maksimum mindst lige så længe som minimum.</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Hvad er reddet</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Hvad skilte sig ud?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Når grænsen er nået</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Når Up Next slutter, skal du fortsætte med at afspille det næste uafspillede afsnit fra showet, afspilningslisten, downloads eller liked-listen, du sidst afspillede fra</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Når køen slutter, fortsæt med at afspille det næste uafspillede afsnit fra det show, den afspilningsliste, Overførsler eller Synes godt om-listen, du sidst afspillede fra</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Mens lyden afspilles, og Brink er åben</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Kun Wi-Fi</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Wide player widget</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Med noter</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Arbejder med Google Drive...</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Du kan lukke dette ark, mens kontrollen fortsætter.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Din nuværende afspilning, Up Next, downloads og lyttehistorik forbliver uændret.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Din nuværende afspilning, kø, downloads og lyttehistorik forbliver uændret.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Dine episoder, downloads, bogmærker og lyttehistorik forbliver i biblioteket.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Dine fulgte shows, episoder og downloads forbliver i dit bibliotek. Smarte afspilningslister, der bruger denne mappe, skal først redigeres.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Din indbakke</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Dit navn</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Din næste gode lytning starter her</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Din tidligere kø vises her efter at have fjernet, ryddet, sorteret eller erstattet episoder.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Din kø er fri</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Din kø er tom</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Dine gemte episoder vises her.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Din søgehistorik på denne telefon vil blive fjernet.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Dine toppodcasts</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Dine emner</string>
     <string name="brink_youtube_empty">Ingen bekræftede videoer er tilgængelige for denne kilde.</string>
     <string name="brink_youtube_link_label">YouTube kanal, afspilningsliste eller videolink</string>
-    <string name="brink_youtube_lookup">Kig op</string>
+    <string name="brink_youtube_lookup">Slå op</string>
     <string name="brink_youtube_open">Åben i YouTube</string>
     <string name="brink_youtube_open_link">Åbn et YouTube link</string>
     <string name="brink_youtube_podcasts">Podcasts på YouTube</string>

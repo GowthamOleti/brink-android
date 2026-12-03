@@ -4,9 +4,11 @@ package club.cred.brink
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -14,6 +16,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Measured
@@ -28,13 +31,48 @@ import androidx.compose.ui.unit.dp
  */
 private val BrinkPastelsLight = listOf(0xFFE9E3FF, 0xFFFFE4D6, 0xFFDDEBFF, 0xFFFFDDE6, 0xFFFFF0C7).map(::Color)
 private val BrinkPastelsDark = listOf(0xFF3A3452, 0xFF4A3529, 0xFF2B3A50, 0xFF4A2C38, 0xFF453D24).map(::Color)
+/** The same five hues at about tone 80 for dark pages: darkening peach and butter turns them brown and olive. */
+private val BrinkPastelsLifted = listOf(0xFFCDC2FF, 0xFFFFC4A6, 0xFFADCBFF, 0xFFFFB8CB, 0xFFF0D98C).map(::Color)
+
+/**
+ * Set by pages built from many pastel pieces (Listening stats and its recap). In dark mode their pastels become
+ * [BrinkPastelsLifted] accents with black ink, and large panels go through [brinkPastelPanel] instead.
+ */
+internal val LocalBrinkLiftedPastels = staticCompositionLocalOf { false }
 
 /** Pastel container and its ink, cycled by index so neighbouring tiles and badges never share a colour. */
 @Composable
 internal fun brinkPastelPair(index: Int): Pair<Color, Color> {
     val dark = LocalBrinkDarkTheme.current
+    val slot = Math.floorMod(index, BrinkPastelsLight.size)
+    if (dark && LocalBrinkLiftedPastels.current) return BrinkPastelsLifted[slot] to Color.Black
     val palette = if (dark) BrinkPastelsDark else BrinkPastelsLight
-    return palette[Math.floorMod(index, palette.size)] to if (dark) Color.White else Color.Black
+    return palette[slot] to if (dark) Color.White else Color.Black
+}
+
+/**
+ * A large pastel panel (a hero, a stat tile). Same as [brinkPastelPair] except on lifted dark pages, where a bright
+ * panel would glare: there it is the neutral container with a trace of the hue, and white ink.
+ */
+@Composable
+internal fun brinkPastelPanel(index: Int): Pair<Color, Color> {
+    if (!LocalBrinkDarkTheme.current || !LocalBrinkLiftedPastels.current) return brinkPastelPair(index)
+    val hue = BrinkPastelsLifted[Math.floorMod(index, BrinkPastelsLifted.size)]
+    return lerp(MaterialTheme.colorScheme.surfaceContainerHigh, hue, .12f) to Color.White
+}
+
+/**
+ * Pastel indices for a run of rows that each prefer their own pastel (a settings category's ordinal, say). A row
+ * whose pastel would repeat the row above takes the next one, so items keep stable colours and neighbours never match.
+ */
+internal fun brinkNeighbourPastels(preferred: List<Int>): List<Int> {
+    val count = BrinkPastelsLight.size
+    val result = ArrayList<Int>(preferred.size)
+    preferred.forEach { wanted ->
+        val index = Math.floorMod(wanted, count)
+        result += if (result.lastOrNull() == index) (index + 1) % count else index
+    }
+    return result
 }
 
 /**

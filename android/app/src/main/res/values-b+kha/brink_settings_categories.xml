@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Jingjrong, sur bad ka jingshah</string>
+    <string name="brink_settings_category_general_summary">Ka jingjrong ban sngap, ki sur bad ki button shah</string>
+    <string name="brink_settings_category_playback">Playback bad Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Autoplay, ban sdang shuh, ki timer bad ka jingpyni jong ka player</string>
+    <string name="brink_settings_category_up_next_summary">Ka kam ban tap, shuffle bad ki kam swipe ha Hadien</string>
+    <string name="brink_settings_category_home_sections_summary">Pyni ne pynlong ia ka shelf Continue Listening</string>
+    <string name="brink_settings_category_notifications_summary">Ki control media, ka lock screen bad ki episod kynthup</string>
+    <string name="brink_settings_category_appearance">Look and Feel</string>
+    <string name="brink_settings_category_appearance_summary">Theme, artwork, widget bad ki shortcut</string>
+    <string name="brink_settings_category_inbox">Episode Lists</string>
+    <string name="brink_settings_category_inbox_summary">Ki button episod, ki por ban pynlait, ka jingpyniap bad ki filter</string>
+    <string name="brink_settings_category_storage">Storage bad Data</string>
+    <string name="brink_settings_category_storage_summary">Ka jingeh, ka jingpynsih, ka jaka bad ka mobile data</string>
+    <string name="brink_settings_category_auto_archive">Auto Archive</string>
+    <string name="brink_settings_category_auto_archive_summary">Dulir barim ia ki episod ba la sngap bad ba la sah</string>
+    <string name="brink_settings_category_auto_download_summary">Hadien, ki episod kynthup, ki playlist bad ki limit</string>
+    <string name="brink_settings_category_auto_add">Auto Add sha Hadien</string>
+    <string name="brink_settings_category_auto_add_summary">Pynbniah ia ki jingpynlait kynthup na ki podcast ba la kyrshan</string>
+    <string name="brink_settings_category_headphones_summary">Ki button Previous bad Next, ka sur bookmark</string>
+    <string name="brink_settings_category_import_export">Import bad Export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ki app kiwei bad ki backup</string>
+    <string name="brink_settings_category_privacy_summary">Kaei ba Brink buh bad ha ki jaka</string>
+    <string name="brink_settings_category_advanced_summary">Ka jingsngap ba pyrkhat bad ka caching</string>
+    <string name="brink_settings_category_help">Help bad jingpyntip</string>
+    <string name="brink_settings_category_help_summary">Ki jingeh jong playback bad diagnostics</string>
+    <string name="brink_settings_category_about_summary">Ka rate ia Brink, ki license bad ka version</string>
+    <string name="brink_settings_group_general">General</string>
+    <string name="brink_settings_group_queue">Ka Queue jong phi</string>
+    <string name="brink_settings_group_storage">Downloads bad Storage</string>
+    <string name="brink_settings_group_privacy">Privacy bad Advanced</string>
+    <string name="brink_settings_group_help">Help bad Support</string>
+</resources>

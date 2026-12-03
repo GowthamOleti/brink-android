@@ -5,9 +5,7 @@ package club.cred.brink
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Language
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -54,7 +52,7 @@ internal fun BrinkArtworkDetailToolbar(onBack: () -> Unit, topInset: Dp = 0.dp, 
         navigationIcon = {
             FilledTonalIconButton(onClick = { haptic(false); onBack() }, shapes = IconButtonDefaults.shapes(),
                 modifier = Modifier.padding(start = BrinkSpacing.large).size(48.dp)) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
+                Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
             }
         }, actions = actions,
         colors = TopAppBarDefaults.topAppBarColors(containerColor = topColor,
@@ -151,8 +149,8 @@ internal fun BrinkShowDetailsSheet(show: Show, onDismiss: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
             if (show.description.isNotBlank()) Text(show.description, style = MaterialTheme.typography.bodyLarge)
             if (show.link.isNotBlank()) {
-                TextButton(onClick = { feedback(BrinkHaptic.Press); openBrinkLink(context, show.link) }) {
-                    Icon(Icons.Default.Language, contentDescription = null, modifier = Modifier.size(18.dp))
+                TextButton(onClick = { feedback(BrinkHaptic.Press); openBrinkLink(context, show.link) }, shapes = ButtonDefaults.shapes()) {
+                    Icon(BrinkSymbols.Language, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(BrinkSpacing.medium))
                     Text(stringResource(R.string.brink_ui_website_b5a229))
                 }

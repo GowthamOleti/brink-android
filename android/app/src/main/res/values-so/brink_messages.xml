@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Launcher-kaagu waxa laga yaabaa inuu waqti yar qaato si uu u muujiyo summada cusub</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Doorashada faylka ma furmin. Fadlan isku day inaad dhoofiso mar kale.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Muuji barnaamij ka hor intaadan qarin mid kale.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Waxa lagu calaamadeeyay la ciyaaray</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Liiska ciyaarta waa isbeddelay. Mar kale isku day.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Qaybta ugu dambaysay lama soo rarin karin.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Codsigan ciyaarta lama dhammaystiri karin. Isku day Raadi ama dooro qayb.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Ciyaartu ma xirmin. Dib u fur Brink si aad mar kale isku daydo.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Isbeddelkaaga lama kaydin karin. Fadlan mar kale isku day.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Horumarka dhageysiga lama kaydin karin. Fadlan mar kale isku day.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Horumarka dhageysiga ee la kaydiyay lama akhrin karin. Waa la hayaa soo celinta.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Qayb lama geli karin kaydka.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Ficilka Inbox-ka lagu kaydinayo lama dhammaystiri karin.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Isbeddelada Inbox-ka waa la kaydiyay. Liisku wuu cusboonaysiin doonaa dhawaan.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Ficilkan kaydinta lama dhammaystiri karin. Isbeddelada la dhammeeyay waa la hayay.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Maaraynta soo dejinta lama dhammaystiri karin. Isbeddelada la dhammeeyay waa la hayay.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Wareejinta soo dejinta lama dhammaystiri karin. Soo dejinta hore loo wareejiyay waa la hayay.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Wax app ah kuma wadaagi karo kan.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Waxaa la sameynayaa clip-kaaga…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Waxaa la sameynayaa clip-kaaga muuqaalka…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Tirakoobka dhageysiga waa dib loo dejiyay</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Qaybtan dib looma bilaabi karin. Fadlan mar kale isku day.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Ciyaartu kuma bilaaban karin meeshaas. Mar kale taabo Ciyaar.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Safka Dhageysiga waa isbeddelay. Mar kale taabo Ciyaar.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Ciyaartu ma bilaaban karin intii Safka Dhageysiga la ilaalinayay. Fadlan mar kale isku day.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Dooro qayb si aad u bilowdo dhageysiga.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Isbeddelkaas maktabadda lama kaydin karin.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Farshaxanka waa la cusboonaysiin doonaa marka uu muuqdo</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Farshaxanka lama cusboonaysiin karin. Mar kale isku day.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Ciyaartu waa isbeddelay. Mar kale isku day.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Safka Dhageysiga waa la nadiifiyay. Ka soo celi taariikhda safka.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Ciyaarta lama joojin karin. Mar kale isku day.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Cutubkan xayeysiiska si ammaan ah looma boodi karin.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Ciyaartu waa isbeddelay. Mar kale fur ficilada qaybta.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Ficilada qaybta lama dhammaystiri karin. Mar kale isku day.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Safka waa isbeddelay, laakiin taariikhdiisa ka noqoshada lama kaydin karin.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Safka Dhageysiga lama kala saari karin. Mar kale isku day.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Taariikhdan safka waxay u dhigantaa maktabad hore.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Taariikhda safka lama soo celin karin. Fadlan mar kale isku day.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Laga saaray Safka Dhageysiga</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Ciyaartu waa isbeddelay kahor wax ka beddelka safka. Fadlan mar kale isku day.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Qaybta bookmark looma samayn karin.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Faylka bookmark-ka lama tirtiri karin. Mar kale isku day.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Taariikhda dhageysiga waa la nadiifiyay</string>
+    <string name="brink_msg_download_added_cb2f53">Soo dejin ayaa lagu daray</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Soo dejintan waa la isticmaalayaa ama waxay ku jirtaa Safka Dhageysiga. Ka saar Safka Dhageysiga ama marka hore soo afjar ciyaarta.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Ugu yaraan hay hal cutub oo la doortay.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Doorashada cutubka lama kaydin karin.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Dooro magac sax ah iyo barnaamijyo ururintan ah.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Wax ka beddel liisaska ciyaarta ee caqliga leh ee isticmaalaya faylkan ka hor intaadan tirtirin.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Qaybaha la doortay lama soo rari karin.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Dooro qaybaha ku jira maktabaddan.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Ficilka wadajirka ah lama dhammaystiri karin. Isbeddeladaada la dhammeeyay waa la hayay.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Safka Dhageysiga waa madhan yahay.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Habka liiska ciyaarta lama kaydin karin. Mar kale isku day.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Kaydinta maktabadda waa la dhoofiyay. Faylasha codka ee la soo dhoofiyay waxay ku sii jiraan qalabkan.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Maktabaddaada waxaa laga soo celiyay kaydinta Android-kaaga.</string>
+    <string name="brink_msg_file_renamed_1610cf">Faylka magaciisa waa la bedelay</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Farshaxanka waa la cusboonaysiiyay</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Codka waa la soo dhoofiyay</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Wax la bedelo ma jiraan</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Midkoodna lama geli kaydka</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Midkoodna kuma jirin Safka Dhageysiga</string>
+    <string name="brink_msg_these_were_already_played_de8420">Kuwan horay ayaa loo ciyaaray</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Midkoodna lama ciyaarin</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Kuwan horay ayaa loo jeclaaday</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Midkoodna lama jeclaan</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Kuwan horay ayaa loo soo dejiyay</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Midkoodna ma lahayn soo dejin la saaro</string>
+    <string name="brink_msg_episode_archived_e0ad04">Qaybta waa lagu kaydiyay</string>
+    <string name="brink_msg_episode_unarchived_62130a">Qaybta kaydka waa laga saaray</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Qayb la kaydiyo ma jirto</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Qayb lagu kaydiyay barnaamijkan ma jirto</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">soo dejinta la ilaaliyay ama aan la heli karin waa la hayay</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Soo dejinta oo dhan way jirtaa</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Soo dejinta cusub waxay ku kaydsan doontaa kaarka SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Soo dejinta cusub waxay ku kaydsan doontaa kaydka taleefanka</string>
+    <string name="brink_msg_playing_on_a1b4b9">Waxaa lagu ciyaarayaa %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Lagu ciyaari kari waayay %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Hadalluhu ma jawaabin</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Liiska podcast-ka lama samayn karin.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kaarka lama samayn karin.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Koodhka QR lama samayn karin.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Clip-ka lama samayn karin.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Clip-ka muuqaalka lama samayn karin.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Soo koobidaada lama samayn karin.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Baaritaanka lama samayn karin.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Kaydinta ku-meelgaarka ah ee baahinta waa la nadiifiyay</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Qaar ka mid ah codka kaydsan waa la isticmaalayaa waana la hayay</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Soo dejin ayaa lagu daray iyadoo la isticmaalayo xogta mobilka haddii loo baahdo</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Soo dejintan hadda lama bilaabi karin. Hubi dejinta Wi-Fi iyo Android Data Saver.</string>
+    <string name="brink_msg_playing_next_b23445">Waxaa xiga ciyaarta</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Waxaa loo wareejiyay dhammaadka Safka Dhageysiga</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Waxaa lagu daray Safka Dhageysiga</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Safka Dhageysiga horay ayuu u ahaa habkan</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Safka waa la kala saaray. Kaydinta ayaa dib isku dayi doonta.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Safka waa la kala saaray. Taariikhda ka noqoshada lama kaydin karin.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Safka waa la kala saaray · Ka noqo taariikhda safka</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Safka waa isbeddelay. Dib u fur taariikhda safka oo mar kale isku day.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Safka Dhageysiga waa la soo celiyay</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Qayb lagu daro ma jirto</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Taariikhda ka noqoshada lama kaydin karin</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Qaybta waa la bookmark-gareeyay</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Daqiiqaddan horay ayaa loo bookmark-gareeyay</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Qayb kasta horay ayaa loo ciyaaray</string>
+    <string name="brink_msg_download_removed_9f4bbd">Soo dejinta waa la saaray</string>
+    <string name="brink_msg_download_cancelled_ba5475">Soo dejinta waa la joojiyay</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Wax baa khaldamay. Fadlan mar kale isku day.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Qaybo cusub ma jiraan</string>
+    <string name="brink_msg_following_772802">Waxaad raacaysaa %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Horay ayuu ugu jiray %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">liiska ciyaarta</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Isku-dhafku waa shidan yahay. Qayb random ah oo ka timid Safka Dhageysiga ayaa xigta.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Isku-dhafku waa xiran yahay</string>
+    <string name="brink_msg_added_to_b5883c">Lagu daray %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Maktabadda Google waa la soo celiyay</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Maktabadda iPhone waa la soo dhoofiyay: %1$s, %2$s iyo %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Maktabaddii hore waa la soo celiyay</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Kaydinta waa la soo celiyay. Maktabaddaadii hore waxaa laga soo celin karaa Kaydinta Maktabadda.</string>
+    <string name="brink_msg_file_deleted_80bb63">Faylka waa la tirtiray</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Raac barnaamijyo si aad u dhisto feedkaaga</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Barnaamijyadaadu waa cusub yihiin</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Dib u day barnaamijyada aan la heli karin</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Isdiiwaangelinta lama dhoofin karin. Isku day inaad faylka mar kale kaydiso.</string>
+    <string name="brink_msg_unfollowed_ca1081">Waa laga joojiyay raacidda %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">nooc hore oo Brink ah</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Soo celi maktabaddii hore?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Beddel maktabaddan?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Tani waxay soo celin doontaa maktabaddii ka horaysay soo celintaadii ugu dambaysay. Maktabaddaada hadda waxaa loo hayn doonaa nuqul soo celin ah.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Kaydinta ka timid %1$s waxay ka kooban tahay %2$s, %3$s iyo %4$s, iyo horumarka dhageysigaada. Liisaska qaybaha dib ayaa loo rarayaa feed-ka barnaamij kasta. Waxay beddeli doontaa maktabaddaada, profile-kaaga iyo doorbidyada. Maktabaddaada hadda waxaa loo hayn doonaa nuqul soo celin ah. Faylasha codka waxay ku sii jiraan taleefankan.</string>
+    <string name="brink_msg_recover_4addbf">Soo celi</string>
+    <string name="brink_msg_replace_library_d569e7">Beddel maktabadda</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">Qayb %1$d ah ayaa lagu kaydiyay</item>
+        <item quantity="other">%1$d qaybood ayaa lagu kaydiyay</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">Qayb %1$d ah ayaa kaydka laga saaray</item>
+        <item quantity="other">%1$d qaybood ayaa kaydka laga saaray</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">Qayb %1$d ah ayaa xigta</item>
+        <item quantity="other">%1$d qaybood ayaa xigta</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">Qayb %1$d ah ayaa lagu daray Safka Dhageysiga</item>
+        <item quantity="other">%1$d qaybood ayaa lagu daray Safka Dhageysiga</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">Qayb %1$d ah ayaa laga saaray Safka Dhageysiga</item>
+        <item quantity="other">%1$d qaybood ayaa laga saaray Safka Dhageysiga</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">Qayb %1$d ah ayaa lagu calaamadeeyay la ciyaaray</item>
+        <item quantity="other">%1$d qaybood ayaa lagu calaamadeeyay la ciyaaray</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">Qayb %1$d ah ayaa lagu calaamadeeyay aan la ciyaarin</item>
+        <item quantity="other">%1$d qaybood ayaa lagu calaamadeeyay aan la ciyaarin</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">Qayb %1$d ah ayaa la jeclaaday</item>
+        <item quantity="other">%1$d qaybood ayaa la jeclaaday</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">Qayb %1$d ah ayaa laga joojiyay jeclaanta</item>
+        <item quantity="other">%1$d qaybood ayaa laga joojiyay jeclaanta</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">Soo dejin %1$d ah ayaa lagu daray</item>
+        <item quantity="other">%1$d soo dejin ayaa lagu daray</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">Soo dejin %1$d ah ayaa la saaray</item>
+        <item quantity="other">%1$d soo dejin ayaa la saaray</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d ayaa loo hayay ciyaar</item>
+        <item quantity="other">%1$d ayaa loo hayay ciyaar</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">Soo dejin %1$d ah ayaa la cusboonaysiiyay</item>
+        <item quantity="other">%1$d soo dejin ayaa la cusboonaysiiyay</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Soo dejin %1$d ah ayaa la wareejiyay</item>
+        <item quantity="other">%1$d soo dejin ayaa la wareejiyay</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d ayaa ku sii nagaaday meeshii asalka ahayd</item>
+        <item quantity="other">%1$d ayaa ku sii nagaaday meeshoodii asalka ahayd</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d ayaa lagu daray Safka Dhageysiga</item>
+        <item quantity="other">%1$d ayaa lagu daray Safka Dhageysiga</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">Qayb %1$d ah oo aan la heli karin ayaa la booday</item>
+        <item quantity="other">%1$d qaybood oo aan la heli karin ayaa la booday</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">Qayb cusub %1$d</item>
+        <item quantity="other">%1$d qaybood oo cusub</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d ayaa la booday ama lama heli karo</item>
+        <item quantity="other">%1$d ayaa la booday ama lama heli karo</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Qayb %1$d ah ayaa lagu daray %2$s</item>
+        <item quantity="other">%1$d qaybood ayaa lagu daray %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Qayb %1$d ah ayaa lagu kaydiyay “%2$s”</item>
+        <item quantity="other">%1$d qaybood ayaa lagu kaydiyay “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d barnaamij</item>
+        <item quantity="other">%1$d barnaamijyo</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d liis ciyaar</item>
+        <item quantity="other">%1$d liisas ciyaar</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d bookmark</item>
+        <item quantity="other">%1$d bookmark</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Podcast %1$d ah ayaa la raacay</item>
+        <item quantity="other">%1$d podcast ayaa la raacay</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d horay ayaa loo raacay</item>
+        <item quantity="other">%1$d horay ayaa loo raacay</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d lama heli karo</item>
+        <item quantity="other">%1$d lama heli karo</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">Fayl %1$d ah ayaa la tirtiray</item>
+        <item quantity="other">%1$d fayl ayaa la tirtiray</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">La cusboonaysiiyay %1$d ka mid ah %2$d barnaamij</item>
+        <item quantity="other">La cusboonaysiiyay %1$d ka mid ah %2$d barnaamijyo</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d horay ayaa u cusboonaysiinaysay</item>
+        <item quantity="other">%1$d horay ayaa u cusboonaysiinaysay</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d uma laha feed daabace</item>
+        <item quantity="other">%1$d uma laha feed daabace</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Waxaa la dhoofiyay %1$d isdiiwaangelin podcast.</item>
+        <item quantity="other">Waxaa la dhoofiyay %1$d isdiiwaangelin podcast.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcast oo la raacay</item>
+        <item quantity="other">%1$d podcast oo la raacay</item>
+    </plurals>
+</resources>

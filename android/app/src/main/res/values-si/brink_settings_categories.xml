@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">වේගය, ශබ්දය සහ මඟ හැරීම</string>
+    <string name="brink_settings_category_general_summary">පෙරනිමි ශ්‍රවණ වේගය, ශ්‍රව්‍ය ආචරණ සහ මඟ හැරීමේ බොත්තම්</string>
+    <string name="brink_settings_category_playback">නැවත ධාවනය සහ නින්ද වේලාව</string>
+    <string name="brink_settings_category_playback_summary">ස්වයං වාදනය, නැවත ඇරඹීම, ටයිමර් සහ ප්ලේයර් දර්ශනය</string>
+    <string name="brink_settings_category_up_next_summary">ස්පර්ශ ක්‍රියාව, මාරු කිරීම සහ පෝලිම ස්වයිප් ක්‍රියා</string>
+    <string name="brink_settings_category_home_sections_summary">ශ්‍රවණය දිගටම කරගෙන යන්න රාක්කය පෙන්වන්න හෝ සඟවන්න</string>
+    <string name="brink_settings_category_notifications_summary">මාධ්‍ය පාලන, අගුළු තිරය සහ නව කථාංග</string>
+    <string name="brink_settings_category_appearance">පෙනුම සහ හැඟීම</string>
+    <string name="brink_settings_category_appearance_summary">තේමාව, කලා කෘතිය, විජට් සහ කෙටිමං</string>
+    <string name="brink_settings_category_inbox">කථාංග ලැයිස්තු</string>
+    <string name="brink_settings_category_inbox_summary">කථාංග බොත්තම්, නිකුත් කාල පරාසයන්, කාණ්ඩ කිරීම සහ පෙරහන්</string>
+    <string name="brink_settings_category_storage">ගබඩාව සහ දත්ත</string>
+    <string name="brink_settings_category_storage_summary">භාවිතය, පිරිසිදු කිරීම, ස්ථානය සහ ජංගම දත්ත</string>
+    <string name="brink_settings_category_auto_archive">ස්වයංක්‍රීය සංරක්ෂණය</string>
+    <string name="brink_settings_category_auto_archive_summary">වාදනය කළ සහ අක්‍රිය කථාංග සංරක්ෂණය කරන්න</string>
+    <string name="brink_settings_category_auto_download_summary">ඊළඟට, නව කථාංග, ධාවන ලැයිස්තු සහ සීමා</string>
+    <string name="brink_settings_category_auto_add">ඊළඟටට ස්වයංක්‍රීයව එක් කරන්න</string>
+    <string name="brink_settings_category_auto_add_summary">තෝරාගත් පොඩ්කාස්ට් වල නව නිකුතු එක් කරන්න</string>
+    <string name="brink_settings_category_headphones_summary">කලින් සහ ඊළඟ බොත්තම්, පිටු සලකුණු ශබ්දය</string>
+    <string name="brink_settings_category_import_export">ආනයනය සහ අපනයනය</string>
+    <string name="brink_settings_category_import_export_summary">OPML, වෙනත් යෙදුම් සහ උපස්ථ</string>
+    <string name="brink_settings_category_privacy_summary">Brink තබා ගන්නේ මොනවාද සහ කොතැනද</string>
+    <string name="brink_settings_category_advanced_summary">සෙවීමේ නිරවද්‍යතාව සහ හැඹිලිගත කිරීම</string>
+    <string name="brink_settings_category_help">උදව් සහ ප්‍රතිපෝෂණ</string>
+    <string name="brink_settings_category_help_summary">වාදන ගැටලු සහ රෝග විනිශ්චය</string>
+    <string name="brink_settings_category_about_summary">Brink අගය කරන්න, බලපත්‍ර සහ අනුවාදය</string>
+    <string name="brink_settings_group_general">සාමාන්‍ය</string>
+    <string name="brink_settings_group_queue">ඔබේ පෝලිම</string>
+    <string name="brink_settings_group_storage">බාගැනීම් සහ ගබඩාව</string>
+    <string name="brink_settings_group_privacy">පෞද්ගලිකත්වය සහ උසස්</string>
+    <string name="brink_settings_group_help">උදව් සහ සහාය</string>
+</resources>

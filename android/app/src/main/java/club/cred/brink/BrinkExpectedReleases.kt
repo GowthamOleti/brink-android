@@ -4,9 +4,6 @@ package club.cred.brink
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -140,7 +137,7 @@ internal fun BrinkExpectedReleasesSheet(shows: List<Show>, followed: Set<String>
                 if (sections.all { it.second.isEmpty() }) item {
                     EmptyCollection(stringResource(R.string.brink_empty_expected_releases),
                         stringResource(if (followed.isEmpty()) R.string.brink_inbox_expected_no_follows else R.string.brink_inbox_expected_empty),
-                        Icons.Default.CalendarToday, compact = true)
+                        BrinkSymbols.CalendarToday, compact = true)
                 } else {
                     item {
                         Text(stringResource(R.string.brink_inbox_expected_explanation), Modifier.padding(bottom = 8.dp),
@@ -153,7 +150,7 @@ internal fun BrinkExpectedReleasesSheet(shows: List<Show>, followed: Set<String>
                         items(rows, key = { "$heading:${it.showId}" }) { row ->
                             ListItem(
                                 leadingContent = { Cover(row.artwork, size = 44.dp, artworkUrl = row.artworkUrl) },
-                                trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                                trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) },
                                 supportingContent = row.episodeTitle?.let { title ->
                                     { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                                 },

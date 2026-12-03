@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">വേഗം, ശബ്ദം &amp; സ്കിപ്പ്</string>
+    <string name="brink_settings_category_general_summary">ഡിഫോൾട്ട് കേൾവി വേഗം, ഓഡിയോ ഇഫക്റ്റുകൾ, സ്കിപ്പ് ബട്ടണുകൾ</string>
+    <string name="brink_settings_category_playback">പ്ലേബാക്ക് &amp; ബെഡ്ടൈം</string>
+    <string name="brink_settings_category_playback_summary">ഓട്ടോപ്ലേ, പുനരാരംഭിക്കൽ, ടൈമറുകൾ, പ്ലെയർ ഡിസ്പ്ലേ</string>
+    <string name="brink_settings_category_up_next_summary">ടാപ്പ് പ്രവർത്തനം, ഷഫിൾ, ക്യൂ സ്വൈപ്പ് പ്രവർത്തനങ്ങൾ</string>
+    <string name="brink_settings_category_home_sections_summary">കേൾക്കുന്നത് തുടരുക ഷെൽഫ് കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക</string>
+    <string name="brink_settings_category_notifications_summary">മീഡിയ നിയന്ത്രണങ്ങൾ, ലോക്ക് സ്ക്രീൻ, പുതിയ എപ്പിസോഡുകൾ</string>
+    <string name="brink_settings_category_appearance">ലുക്ക് ആൻഡ് ഫീൽ</string>
+    <string name="brink_settings_category_appearance_summary">തീം, ആർട്ട്‌വർക്ക്, വിജറ്റുകൾ, ഷോർട്ട്കട്ടുകൾ</string>
+    <string name="brink_settings_category_inbox">എപ്പിസോഡ് ലിസ്റ്റുകൾ</string>
+    <string name="brink_settings_category_inbox_summary">എപ്പിസോഡ് ബട്ടണുകൾ, റിലീസ് കാലയളവുകൾ, ഗ്രൂപ്പിംഗ്, ഫിൽട്ടറുകൾ</string>
+    <string name="brink_settings_category_storage">സ്റ്റോറേജ് &amp; ഡാറ്റ</string>
+    <string name="brink_settings_category_storage_summary">ഉപയോഗം, വൃത്തിയാക്കൽ, ലൊക്കേഷൻ, മൊബൈൽ ഡാറ്റ</string>
+    <string name="brink_settings_category_auto_archive">യാന്ത്രിക ആർക്കൈവ്</string>
+    <string name="brink_settings_category_auto_archive_summary">കേട്ടതും സജീവമല്ലാത്തതുമായ എപ്പിസോഡുകൾ ആർക്കൈവ് ചെയ്യുക</string>
+    <string name="brink_settings_category_auto_download_summary">അടുത്തത്, പുതിയ എപ്പിസോഡുകൾ, പ്ലേലിസ്റ്റുകൾ, പരിധികൾ</string>
+    <string name="brink_settings_category_auto_add">അടുത്തതിലേക്ക് യാന്ത്രികമായി ചേർക്കൽ</string>
+    <string name="brink_settings_category_auto_add_summary">തിരഞ്ഞെടുത്ത പോഡ്‌കാസ്റ്റുകളുടെ പുതിയ റിലീസുകൾ ചേർക്കുക</string>
+    <string name="brink_settings_category_headphones_summary">മുമ്പത്തെ, അടുത്ത ബട്ടണുകൾ, ബുക്ക്മാർക്ക് ശബ്ദം</string>
+    <string name="brink_settings_category_import_export">ഇമ്പോർട്ട് &amp; എക്സ്പോർട്ട്</string>
+    <string name="brink_settings_category_import_export_summary">OPML, മറ്റ് ആപ്പുകൾ, ബാക്കപ്പുകൾ</string>
+    <string name="brink_settings_category_privacy_summary">Brink എന്തൊക്കെ സൂക്ഷിക്കുന്നു, എവിടെ</string>
+    <string name="brink_settings_category_advanced_summary">സീക്ക് കൃത്യതയും കാഷിംഗും</string>
+    <string name="brink_settings_category_help">സഹായം &amp; ഫീഡ്ബാക്ക്</string>
+    <string name="brink_settings_category_help_summary">പ്ലേബാക്ക് പ്രശ്നങ്ങളും ഡയഗ്നോസ്റ്റിക്സും</string>
+    <string name="brink_settings_category_about_summary">Brink-ന് റേറ്റിംഗ് നൽകുക, ലൈസൻസുകൾ, പതിപ്പ്</string>
+    <string name="brink_settings_group_general">പൊതുവായവ</string>
+    <string name="brink_settings_group_queue">നിങ്ങളുടെ ക്യൂ</string>
+    <string name="brink_settings_group_storage">ഡൗൺലോഡുകൾ &amp; സ്റ്റോറേജ്</string>
+    <string name="brink_settings_group_privacy">സ്വകാര്യത &amp; വിപുലമായവ</string>
+    <string name="brink_settings_group_help">സഹായവും പിന്തുണയും</string>
+</resources>

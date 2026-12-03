@@ -3,13 +3,13 @@
 <resources>
     <string name="brink_ui_about_4efca0" formatted="false">نبذة عن</string>
     <string name="brink_ui_actions_ff8059" formatted="false">الإجراءات</string>
-    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">يمكنك استخدام ذلك للإضافة إلى قائمة التشغيل</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">إضافة إلى قائمة التشغيل</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">ضبط الوقت المتبقي</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">متقدم</string>
     <string name="brink_ui_all_a52ace" formatted="false">الكل</string>
-    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">كل حلقات البودكاست</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">جميع البودكاست</string>
     <string name="brink_ui_appearance_3907fa" formatted="false">المظهر</string>
-    <string name="brink_ui_archive_66f480" formatted="false">أرشيف</string>
+    <string name="brink_ui_archive_66f480" formatted="false">أرشفة</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">هل تريد أرشفة الحلقة؟</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">أرشفة الحلقات غير النشطة</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">أرشفة الحلقات التي تم تشغيلها</string>
@@ -18,7 +18,7 @@
     <string name="brink_ui_autoplay_892aea" formatted="false">التشغيل التلقائي</string>
     <string name="brink_ui_back_76900f" formatted="false">رجوع</string>
     <string name="brink_ui_badges_185d8e" formatted="false">الشارات</string>
-    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">صوت تكوين الإشارة المرجعية</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">صوت تأكيد الإشارة المرجعية</string>
     <string name="brink_ui_bookmarks_96316f" formatted="false">إشارات مرجعية</string>
     <string name="brink_ui_cancel_19766e" formatted="false">إلغاء</string>
     <string name="brink_ui_chapters_983137" formatted="false">فصول</string>
@@ -51,7 +51,7 @@
     <string name="brink_ui_group_episodes_8c107f" formatted="false">تجميع الحلقات</string>
     <string name="brink_ui_headphone_controls_47293c" formatted="false">عناصر التحكم في سماعة الرأس</string>
     <string name="brink_ui_import_2cff9b" formatted="false">استيراد</string>
-    <string name="brink_ui_import_podcasts_1449e5" formatted="false">استيراد حلقات البودكاست</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">استيراد البودكاست</string>
     <string name="brink_ui_in_progress_c1f88e" formatted="false">قيد التقدم</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">استكمال التشغيل الذكي</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">إبقاء الشاشة نشطة</string>
@@ -59,7 +59,7 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">إدارة التنزيلات</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">وضع علامة على أنه تم التشغيل</string>
     <string name="brink_ui_mark_played_ec3643" formatted="false">وضع علامة تم التشغيل</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">وضع علامة على العناصر التي لم يتم تشغيلها</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">وضع علامة كغير مشغّل</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">المزيد من الإجراءات</string>
     <string name="brink_ui_more_d47d7c" formatted="false">المزيد</string>
     <string name="brink_ui_move_6ecc3d" formatted="false">نقل</string>
@@ -75,9 +75,9 @@
     <string name="brink_ui_older_03281c" formatted="false">الأقدم</string>
     <string name="brink_ui_play_436e61" formatted="false">تشغيل</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">تشغيل الحلقة</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">تشغيل الأخير</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">التشغيل أخيرًا</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">تشغيل التالي</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">تنبيهات تكرار التشغيل</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">مواصلة التشغيل أثناء الإشعارات</string>
     <string name="brink_ui_playback_2db1db" formatted="false">تشغيل</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">سرعة التشغيل</string>
     <string name="brink_ui_played_900b1e" formatted="false">تم التشغيل</string>
@@ -93,7 +93,7 @@
     <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">إزالة من التالي</string>
     <string name="brink_ui_retry_942087" formatted="false">إعادة المحاولة</string>
     <string name="brink_ui_save_1509f5" formatted="false">حفظ</string>
-    <string name="brink_ui_select_2a7802" formatted="false">قائمة منسدلة</string>
+    <string name="brink_ui_select_2a7802" formatted="false">تحديد</string>
     <string name="brink_ui_settings_74a883" formatted="false">الإعدادات</string>
     <string name="brink_ui_share_29887a" formatted="false">شارك</string>
     <string name="brink_ui_share_episode_5a0321" formatted="false">مشاركة الحلقة</string>
@@ -112,7 +112,7 @@
     <string name="brink_ui_transcript_721164" formatted="false">النسخة المكتوبة</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">إلغاء الأرشفة</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">لم يتم التشغيل</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">التمرير التالي</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">السحب في «التالي»</string>
     <string name="brink_ui_website_b5a229" formatted="false">الموقع الإلكتروني</string>
     <string name="brink_ui_following_344b42" formatted="false">متابعة</string>
     <string name="brink_ui_history_0e7696" formatted="false">سجل الأحداث</string>

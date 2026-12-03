@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Brzina, zvuk i preskakanje</string>
+    <string name="brink_settings_category_general_summary">Zadana brzina slušanja, zvučni efekti i tipke za preskakanje</string>
+    <string name="brink_settings_category_playback">Reprodukcija i prije spavanja</string>
+    <string name="brink_settings_category_playback_summary">Automatska reprodukcija, nastavak, tajmeri i prikaz plejera</string>
+    <string name="brink_settings_category_up_next_summary">Radnja dodira, nasumični redoslijed i pokreti prevlačenja u redu</string>
+    <string name="brink_settings_category_home_sections_summary">Prikaži ili sakrij policu Nastavi slušati</string>
+    <string name="brink_settings_category_notifications_summary">Kontrole medija, zaključani ekran i nove epizode</string>
+    <string name="brink_settings_category_appearance">Izgled i ponašanje</string>
+    <string name="brink_settings_category_appearance_summary">Tema, naslovnice, vidžeti i prečice</string>
+    <string name="brink_settings_category_inbox">Liste epizoda</string>
+    <string name="brink_settings_category_inbox_summary">Tipke epizoda, razdoblja izlaska, grupisanje i filteri</string>
+    <string name="brink_settings_category_storage">Pohrana i podaci</string>
+    <string name="brink_settings_category_storage_summary">Korištenje, čišćenje, lokacija i mobilni podaci</string>
+    <string name="brink_settings_category_auto_archive">Automatska arhiva</string>
+    <string name="brink_settings_category_auto_archive_summary">Arhiviraj odslušane i neaktivne epizode</string>
+    <string name="brink_settings_category_auto_download_summary">Na redu, nove epizode, plejliste i ograničenja</string>
+    <string name="brink_settings_category_auto_add">Automatski dodaj u Na redu</string>
+    <string name="brink_settings_category_auto_add_summary">Dodaj nova izdanja iz odabranih podcasta</string>
+    <string name="brink_settings_category_headphones_summary">Tipke za prethodno i sljedeće, zvuk oznake</string>
+    <string name="brink_settings_category_import_export">Uvoz i izvoz</string>
+    <string name="brink_settings_category_import_export_summary">OPML, druge aplikacije i sigurnosne kopije</string>
+    <string name="brink_settings_category_privacy_summary">Šta Brink čuva i gdje</string>
+    <string name="brink_settings_category_advanced_summary">Tačnost premotavanja i keširanje</string>
+    <string name="brink_settings_category_help">Pomoć i povratne informacije</string>
+    <string name="brink_settings_category_help_summary">Problemi s reprodukcijom i dijagnostika</string>
+    <string name="brink_settings_category_about_summary">Ocijenite Brink, licence i verzija</string>
+    <string name="brink_settings_group_general">Općenito</string>
+    <string name="brink_settings_group_queue">Vaš red</string>
+    <string name="brink_settings_group_storage">Preuzimanja i pohrana</string>
+    <string name="brink_settings_group_privacy">Privatnost i napredno</string>
+    <string name="brink_settings_group_help">Pomoć i podrška</string>
+</resources>

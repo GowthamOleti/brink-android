@@ -20,17 +20,15 @@ internal class BrinkBookmarkFolderStore(private val context: Context) {
         val title = validName(name.trim())
         val current = folders()
         current.firstOrNull { it.name.equals(title, ignoreCase = true) }?.let { return@transaction it }
-        require(current.size < MAX_FOLDERS) { "Too many bookmark folders" }
+        brinkRequire(current.size < MAX_FOLDERS, R.string.brink_ui2_bookmark_folders_too_many)
         BrinkBookmarkFolder(UUID.randomUUID().toString(), title).also { saveFolders(current + it) }
     }
 
     fun rename(id: String, name: String) = BrinkStorage.transaction(context) {
         val title = validName(name.trim())
         val current = folders()
-        require(current.any { it.id == id }) { "The bookmark folder is unavailable" }
-        require(current.none { it.id != id && it.name.equals(title, ignoreCase = true) }) {
-            "A bookmark folder already has that name"
-        }
+        brinkRequire(current.any { it.id == id }, R.string.brink_ui2_bookmark_folder_unavailable)
+        brinkRequire(current.none { it.id != id && it.name.equals(title, ignoreCase = true) }, R.string.brink_ui2_bookmark_folder_name_taken)
         saveFolders(current.map { if (it.id == id) it.copy(name = title) else it })
     }
 
@@ -43,7 +41,7 @@ internal class BrinkBookmarkFolderStore(private val context: Context) {
     }
 
     fun move(bookmark: Bookmark, folderId: String?) = BrinkStorage.transaction(context) {
-        require(folderId == null || folders().any { it.id == folderId }) { "The bookmark folder is unavailable" }
+        brinkRequire(folderId == null || folders().any { it.id == folderId }, R.string.brink_ui2_bookmark_folder_unavailable)
         val current = folderFor(bookmark.episodeId, bookmark.positionMs)
         if (current != folderId) {
             if (folderId == null) removeMembership(bookmark)
@@ -103,7 +101,7 @@ internal class BrinkBookmarkFolderStore(private val context: Context) {
         private fun membershipKey(episodeId: String, positionMs: Long): String = "$MEMBERS$positionMs/$episodeId"
 
         private fun validName(name: String): String = name.also {
-            require(it.isNotBlank() && it.length <= MAX_NAME) { "Enter a bookmark folder name with 1–80 characters" }
+            brinkRequire(it.isNotBlank() && it.length <= MAX_NAME, R.string.brink_ui2_bookmark_folder_name_length)
         }
 
         fun encodeFolders(folders: List<BrinkBookmarkFolder>): JSONArray = JSONArray().apply {

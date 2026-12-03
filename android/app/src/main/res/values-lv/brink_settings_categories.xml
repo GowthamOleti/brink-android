@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Ātrums, skaņa un izlaišana</string>
+    <string name="brink_settings_category_general_summary">Noklusējuma klausīšanās ātrums, audio efekti un izlaišanas pogas</string>
+    <string name="brink_settings_category_playback">Atskaņošana un miega taimeris</string>
+    <string name="brink_settings_category_playback_summary">Automātiska atskaņošana, atsākšana, taimeri un atskaņotāja attēlojums</string>
+    <string name="brink_settings_category_up_next_summary">Pieskāriena darbība, jaukšana un velkšanas darbības sarakstā Nākamie</string>
+    <string name="brink_settings_category_home_sections_summary">Rādīt vai slēpt plauktu Turpināt klausīties</string>
+    <string name="brink_settings_category_notifications_summary">Multivides vadība, bloķēšanas ekrāns un jaunas epizodes</string>
+    <string name="brink_settings_category_appearance">Izskats un darbība</string>
+    <string name="brink_settings_category_appearance_summary">Motīvs, vāki, logrīki un saīsnes</string>
+    <string name="brink_settings_category_inbox">Epizožu saraksti</string>
+    <string name="brink_settings_category_inbox_summary">Epizožu pogas, izdošanas logi, grupēšana un filtri</string>
+    <string name="brink_settings_category_storage">Krātuve un dati</string>
+    <string name="brink_settings_category_storage_summary">Izmantošana, tīrīšana, atrašanās vieta un mobilie dati</string>
+    <string name="brink_settings_category_auto_archive">Automātisks arhīvs</string>
+    <string name="brink_settings_category_auto_archive_summary">Arhivēt noklausītās un neaktīvās epizodes</string>
+    <string name="brink_settings_category_auto_download_summary">Nākamie, jaunas epizodes, atskaņošanas saraksti un ierobežojumi</string>
+    <string name="brink_settings_category_auto_add">Automātiski pievienot sarakstam Nākamie</string>
+    <string name="brink_settings_category_auto_add_summary">Jaunu epizožu pievienošana no izvēlētiem podkāstiem</string>
+    <string name="brink_settings_category_headphones_summary">Iepriekšējās un nākamās pogas, grāmatzīmes skaņa</string>
+    <string name="brink_settings_category_import_export">Imports un eksports</string>
+    <string name="brink_settings_category_import_export_summary">OPML, citas lietotnes un dublējumi</string>
+    <string name="brink_settings_category_privacy_summary">Ko Brink glabā un kur</string>
+    <string name="brink_settings_category_advanced_summary">Pārtīšanas precizitāte un kešatmiņa</string>
+    <string name="brink_settings_category_help">Palīdzība un atsauksmes</string>
+    <string name="brink_settings_category_help_summary">Atskaņošanas problēmas un diagnostika</string>
+    <string name="brink_settings_category_about_summary">Novērtējiet Brink, licences un versija</string>
+    <string name="brink_settings_group_general">Vispārīgi</string>
+    <string name="brink_settings_group_queue">Jūsu rinda</string>
+    <string name="brink_settings_group_storage">Lejupielādes un krātuve</string>
+    <string name="brink_settings_group_privacy">Privātums un papildu iestatījumi</string>
+    <string name="brink_settings_group_help">Palīdzība un atbalsts</string>
+</resources>

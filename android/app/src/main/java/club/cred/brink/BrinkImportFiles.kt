@@ -35,14 +35,14 @@ internal object BrinkImportFiles {
             factory.newSAXParser().parse(InputSource(XmlTagGuard(source, checkActive)), object : DefaultHandler() {
                 override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
                     val tag = localName?.takeIf { it.isNotBlank() } ?: qName.orEmpty()
-                    if (!root) { require(tag.equals("opml", true)) { "Choose a valid OPML subscriptions file" }; root = true }
+                    if (!root) { brinkRequire(tag.equals("opml", true), R.string.brink_ui2_opml_invalid_file); root = true }
                     if (!tag.equals("outline", true)) return
                     val url = attributes.getValue("xmlUrl") ?: return
                     if (!url.startsWith("https://") && !url.startsWith("http://")) return
                     require(url.length <= 20_000) { "An OPML feed URL is too long" }
                     val added = urls.add(url)
                     if (added) characters += url.length
-                    require(urls.size <= 10_000 && characters <= BrinkBackupJson.MAX_ENTITY_CHARS) { "This OPML subscription list is too large to import safely" }
+                    brinkRequire(urls.size <= 10_000 && characters <= BrinkBackupJson.MAX_ENTITY_CHARS, R.string.brink_ui2_opml_import_too_large)
                     if (added && onSubscription != null) {
                         val title = sequenceOf(attributes.getValue("title"), attributes.getValue("text"))
                             .filterNotNull().firstOrNull { it.isNotBlank() }.orEmpty().trim().take(160)
@@ -51,7 +51,7 @@ internal object BrinkImportFiles {
                 }
             })
         }
-        require(root) { "Choose a valid OPML subscriptions file" }
+        brinkRequire(root, R.string.brink_ui2_opml_invalid_file)
         return urls.toList()
     }
     private class XmlTagGuard(private val source: Reader, private val checkActive: () -> Unit) : Reader() {

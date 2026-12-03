@@ -31,11 +31,13 @@ class BrinkRemainingParityTest {
 
     @Test fun helpTipsMatchTheErrorAndNeverOmitTheBasics() {
         val network = BrinkDiagnostics.tips("Network connection lost")
-        assertTrue(network.first().contains("connection"))
+        assertEquals(R.string.brink_ui2_help_tip_connection, network.first())
+        // The player's own connection message is in the app language, so it is matched as a whole.
+        assertEquals(R.string.brink_ui2_help_tip_connection, BrinkDiagnostics.tips("Сеть", connectionError = "Сеть").first())
         val format = BrinkDiagnostics.tips("Unsupported format")
-        assertTrue(format.first().contains("format"))
+        assertEquals(R.string.brink_ui2_help_tip_format, format.first())
         val none = BrinkDiagnostics.tips(null)
-        assertTrue(none.any { it.contains("Retry") } && none.any { it.contains("diagnostics") })
+        assertTrue(R.string.brink_ui2_help_tip_retry in none && R.string.brink_ui2_help_tip_diagnostics in none)
     }
 
     @Test fun everyAppIconHasAManifestAlias() {

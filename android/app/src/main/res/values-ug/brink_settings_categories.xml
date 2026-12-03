@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">سۈرئەت، ئاۋاز ۋە ئاتلاپ ئۆتۈش</string>
+    <string name="brink_settings_category_general_summary">سۈكۈتتىكى ئاڭلاش سۈرئىتى، ئاۋاز ئۈنۈملىرى ۋە ئاتلاپ ئۆتۈش كۇنۇپكىلىرى</string>
+    <string name="brink_settings_category_playback">قويۇش ۋە ئۇخلاش ۋاقتى</string>
+    <string name="brink_settings_category_playback_summary">ئاپتوماتىك قويۇش، داۋاملاشتۇرۇش، ۋاقىت ھېسابلىغۇچ ۋە قويغۇچ كۆرۈنۈشى</string>
+    <string name="brink_settings_category_up_next_summary">چېكىش مەشغۇلاتى، ئارىلاشتۇرۇش ۋە ئۆچىرەتتىكى سۈرۈش مەشغۇلاتلىرى</string>
+    <string name="brink_settings_category_home_sections_summary">«ئاڭلاشنى داۋاملاشتۇرۇش» رايونىنى كۆرسىتىش ياكى يوشۇرۇش</string>
+    <string name="brink_settings_category_notifications_summary">مېدىيا كونتروللۇقى، قۇلۇپ ئېكرانى ۋە يېڭى بۆلۈملەر</string>
+    <string name="brink_settings_category_appearance">كۆرۈنۈش ۋە ھېسسىيات</string>
+    <string name="brink_settings_category_appearance_summary">ئۇسلۇب، مۇقاۋا، ۋىدجېتلار ۋە تېزلەتمىلەر</string>
+    <string name="brink_settings_category_inbox">بۆلۈم تىزىملىكى</string>
+    <string name="brink_settings_category_inbox_summary">بۆلۈم كۇنۇپكىلىرى، ئېلان قىلىنىش مۇددىتى، گۇرۇپپىلاش ۋە سۈزگۈچلەر</string>
+    <string name="brink_settings_category_storage">ساقلاش بوشلۇقى ۋە سانلىق مەلۇمات</string>
+    <string name="brink_settings_category_storage_summary">ئىشلىتىش ئەھۋالى، تازىلاش، ئورنى ۋە كۆچمە سانلىق مەلۇمات</string>
+    <string name="brink_settings_category_auto_archive">ئاپتوماتىك ئارخىپ</string>
+    <string name="brink_settings_category_auto_archive_summary">ئاڭلانغان ۋە ئاكتىپ بولمىغان بۆلۈملەرنى ئارخىپلاش</string>
+    <string name="brink_settings_category_auto_download_summary">كېيىنكى، يېڭى بۆلۈملەر، قويۇش تىزىملىكى ۋە چەكلىمىلەر</string>
+    <string name="brink_settings_category_auto_add">كېيىنكىگە ئاپتوماتىك قوشۇش</string>
+    <string name="brink_settings_category_auto_add_summary">تاللانغان پودكاستلارنىڭ يېڭى سانلىرىنى قوشۇش</string>
+    <string name="brink_settings_category_headphones_summary">ئالدىنقى ۋە كېيىنكى كۇنۇپكىلار، خەتكۈچ ئاۋازى</string>
+    <string name="brink_settings_category_import_export">ئىمپورت ۋە ئېكسپورت</string>
+    <string name="brink_settings_category_import_export_summary">OPML، باشقا ئەپلەر ۋە زاپاس نۇسخىلار</string>
+    <string name="brink_settings_category_privacy_summary">Brink نېمىنى ۋە نەدە ساقلايدۇ</string>
+    <string name="brink_settings_category_advanced_summary">ئىزدەش توغرىلىقى ۋە غەملەش</string>
+    <string name="brink_settings_category_help">ياردەم ۋە ئىنكاس</string>
+    <string name="brink_settings_category_help_summary">قويۇش مەسىلىلىرى ۋە دىئاگنوستىكا</string>
+    <string name="brink_settings_category_about_summary">Brink نى باھالاش، ئىجازەتنامە ۋە نەشرى</string>
+    <string name="brink_settings_group_general">ئومۇمىي</string>
+    <string name="brink_settings_group_queue">ئۆچىرىڭىز</string>
+    <string name="brink_settings_group_storage">چۈشۈرۈش ۋە ساقلاش بوشلۇقى</string>
+    <string name="brink_settings_group_privacy">مەخپىيەتلىك ۋە ئىلغار</string>
+    <string name="brink_settings_group_help">ياردەم ۋە قوللاش</string>
+</resources>

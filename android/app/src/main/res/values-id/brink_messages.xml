@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Peluncur Anda mungkin perlu waktu sebentar untuk menampilkan ikon baru</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Pemilih file tidak dapat dibuka. Coba ekspor lagi.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Tampilkan kembali satu show sebelum menyembunyikan yang lain.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Ditandai sudah diputar</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Playlist berubah. Coba lagi.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Episode terbaru tidak dapat dimuat.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Permintaan pemutaran ini tidak dapat diselesaikan. Coba Cari atau pilih episode.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Pemutaran tidak dapat terhubung. Buka Brink lagi untuk mencoba kembali.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Perubahan Anda tidak dapat disimpan. Coba lagi.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Progres mendengarkan tidak dapat disimpan. Coba lagi.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Progres mendengarkan yang tersimpan tidak dapat dibaca. Data disimpan untuk pemulihan.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Tidak ada episode yang dapat diarsipkan.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Aksi arsip Kotak Masuk tidak dapat diselesaikan.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Perubahan Kotak Masuk disimpan. Daftar akan segera dimuat ulang.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Aksi arsip ini tidak dapat diselesaikan. Perubahan yang sudah selesai tetap disimpan.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Pengelolaan unduhan tidak dapat diselesaikan. Perubahan yang sudah selesai tetap disimpan.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Pemindahan unduhan tidak dapat diselesaikan. Unduhan yang sudah dipindahkan tetap disimpan.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Tidak ada aplikasi yang dapat membagikan ini.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Membuat klip Anda…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Membuat klip video Anda…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Statistik mendengarkan direset</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Episode ini tidak dapat diputar ulang. Coba lagi.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Pemutaran tidak dapat dimulai di posisi itu. Ketuk Putar lagi.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Berikutnya berubah. Ketuk Putar lagi.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Pemutaran tidak dapat dimulai sambil mempertahankan Berikutnya. Coba lagi.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Pilih episode untuk mulai mendengarkan.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Perubahan perpustakaan itu tidak dapat disimpan.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Sampul akan diperbarui saat muncul</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Sampul tidak dapat diperbarui. Coba lagi.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Pemutaran berubah. Coba lagi.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Berikutnya dikosongkan. Pulihkan dari riwayat antrean.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Pemutaran tidak dapat diakhiri. Coba lagi.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Bab iklan ini tidak dapat dilewati dengan aman.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Pemutaran berubah. Buka aksi episode lagi.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Aksi episode tidak dapat diselesaikan. Coba lagi.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Antrean berubah, tetapi riwayat urungkannya tidak dapat disimpan.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Berikutnya tidak dapat diurutkan. Coba lagi.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Riwayat antrean ini milik perpustakaan yang lebih lama.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Riwayat antrean tidak dapat dipulihkan. Coba lagi.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Dihapus dari Berikutnya</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Pemutaran berubah sebelum antrean diedit. Coba lagi.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Kutipan tidak dapat diberi markah.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Folder markah tidak dapat dihapus. Coba lagi.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Riwayat mendengarkan dihapus</string>
+    <string name="brink_msg_download_added_cb2f53">Unduhan ditambahkan</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Unduhan ini sedang dipakai atau ada di Berikutnya. Hapus dari Berikutnya atau akhiri pemutaran dahulu.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Pilih setidaknya satu bab.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Pilihan bab tidak dapat disimpan.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Pilih nama dan show yang valid untuk koleksi ini.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Edit playlist cerdas yang memakai folder ini sebelum menghapusnya.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Episode yang dipilih tidak dapat dimuat.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Pilih episode yang tersedia di perpustakaan ini.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Aksi massal tidak dapat diselesaikan. Perubahan Anda yang sudah selesai tetap disimpan.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Berikutnya kosong.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Urutan playlist tidak dapat disimpan. Coba lagi.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Cadangan perpustakaan diekspor. File audio yang diimpor tetap ada di perangkat ini.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Perpustakaan Anda dipulihkan dari cadangan Android Anda.</string>
+    <string name="brink_msg_file_renamed_1610cf">File diganti namanya</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Sampul diperbarui</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Audio diimpor</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Tidak ada yang perlu diubah</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Tidak ada yang diarsipkan</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Tidak ada yang ada di Berikutnya</string>
+    <string name="brink_msg_these_were_already_played_de8420">Ini sudah diputar</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Tidak ada yang diputar</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Ini sudah disukai</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Tidak ada yang disukai</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Ini sudah diunduh</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Tidak ada yang memiliki unduhan untuk dihapus</string>
+    <string name="brink_msg_episode_archived_e0ad04">Episode diarsipkan</string>
+    <string name="brink_msg_episode_unarchived_62130a">Arsip episode dibatalkan</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Tidak ada episode untuk diarsipkan</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Tidak ada episode terarsip di show ini</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">unduhan yang dilindungi atau tidak tersedia tetap disimpan</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Semua unduhan sudah ada</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Unduhan baru akan disimpan ke kartu SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Unduhan baru akan disimpan ke penyimpanan ponsel</string>
+    <string name="brink_msg_playing_on_a1b4b9">Memutar di %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Tidak dapat memutar di %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Speaker tidak merespons</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Daftar podcast tidak dapat dibuat.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kartu tidak dapat dibuat.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Kode QR tidak dapat dibuat.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Klip tidak dapat dibuat.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Klip video tidak dapat dibuat.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Rekap Anda tidak dapat dibuat.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostik tidak dapat dibuat.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Cache streaming dihapus</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Sebagian audio cache sedang dipakai dan tetap disimpan</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Unduhan ditambahkan, memakai data seluler jika perlu</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Unduhan ini tidak dapat dimulai sekarang. Periksa Wi-Fi dan setelan Penghemat Data Android.</string>
+    <string name="brink_msg_playing_next_b23445">Diputar berikutnya</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Dipindahkan ke akhir Berikutnya</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Ditambahkan ke Berikutnya</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Berikutnya sudah dalam urutan ini</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Antrean diurutkan. Penyimpanan akan dicoba lagi.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Antrean diurutkan. Riwayat urungkan tidak dapat disimpan.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Antrean diurutkan · Urungkan di riwayat Antrean</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Antrean berubah. Buka lagi riwayat antrean dan coba lagi.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Berikutnya dipulihkan</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Tidak ada episode untuk ditambahkan</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Riwayat urungkan tidak dapat disimpan</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Kutipan diberi markah</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Momen ini sudah diberi markah</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Semua episode sudah diputar</string>
+    <string name="brink_msg_download_removed_9f4bbd">Unduhan dihapus</string>
+    <string name="brink_msg_download_cancelled_ba5475">Unduhan dibatalkan</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Terjadi kesalahan. Coba lagi.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Tidak ada episode baru</string>
+    <string name="brink_msg_following_772802">Mengikuti %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Sudah ada di %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">playlist</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Acak aktif. Episode acak dari Berikutnya diputar selanjutnya.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Acak nonaktif</string>
+    <string name="brink_msg_added_to_b5883c">Ditambahkan ke %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Perpustakaan Google dipulihkan</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Perpustakaan iPhone diimpor: %1$s, %2$s, dan %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Perpustakaan sebelumnya dipulihkan</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Cadangan dipulihkan. Perpustakaan sebelumnya dapat dipulihkan dari Cadangan Perpustakaan.</string>
+    <string name="brink_msg_file_deleted_80bb63">File dihapus</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Ikuti show untuk membangun feed Anda</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Show Anda sudah yang terbaru</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Coba lagi show yang tidak tersedia</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Langganan tidak dapat diekspor. Coba simpan file lagi.</string>
+    <string name="brink_msg_unfollowed_ca1081">Berhenti mengikuti %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">versi Brink sebelumnya</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Pulihkan perpustakaan sebelumnya?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Ganti perpustakaan ini?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Ini akan mengembalikan perpustakaan dari sebelum pemulihan terakhir Anda. Perpustakaan Anda saat ini akan disimpan sebagai salinan pemulihan.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Cadangan dari %1$s berisi %2$s, %3$s, dan %4$s, beserta progres mendengarkan Anda. Daftar episode dimuat ulang dari feed setiap show. Ini akan menggantikan perpustakaan, profil, dan preferensi Anda. Perpustakaan Anda saat ini akan disimpan sebagai salinan pemulihan. File audio tetap ada di ponsel ini.</string>
+    <string name="brink_msg_recover_4addbf">Pulihkan</string>
+    <string name="brink_msg_replace_library_d569e7">Ganti perpustakaan</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">%1$d episode diarsipkan</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">%1$d episode batal diarsipkan</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">%1$d episode diputar berikutnya</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">%1$d episode ditambahkan ke Berikutnya</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">%1$d episode dihapus dari Berikutnya</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">%1$d episode ditandai sudah diputar</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">%1$d episode ditandai belum diputar</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">%1$d episode disukai</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">%1$d episode batal disukai</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">%1$d unduhan ditambahkan</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">%1$d unduhan dihapus</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d dipertahankan untuk pemutaran</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">%1$d unduhan diperbarui</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">%1$d unduhan dipindahkan</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d tetap di lokasi aslinya</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">Ditambahkan %1$d ke Berikutnya</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">%1$d episode tidak tersedia dilewati</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">%1$d episode baru</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d dilewati atau tidak tersedia</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">Ditambahkan %1$d episode ke %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">Disimpan %1$d episode ke “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">%1$d show</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">%1$d playlist</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">%1$d markah</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">Mengikuti %1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d sudah diikuti</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d tidak tersedia</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">%1$d file dihapus</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">Diperbarui %1$d dari %2$d show</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d sedang dimuat ulang</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d tidak memiliki feed penerbit</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">Diekspor %1$d langganan podcast.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">%1$d podcast diikuti</item>
+    </plurals>
+</resources>

@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 internal data class BrinkIconAction(val icon: ImageVector, val label: String, val enabled: Boolean = true, val onClick: () -> Unit)
@@ -21,7 +22,7 @@ internal data class BrinkIconAction(val icon: ImageVector, val label: String, va
 @Composable
 internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modifier = Modifier, frosted: Boolean = false,
     menuAnchor: Int = actions.lastIndex, primaryColor: Color? = null, primaryText: String? = null,
-    primaryPlaying: Boolean? = null, lastMenu: @Composable () -> Unit = {}) {
+    primaryPlaying: Boolean? = null, height: Dp = 48.dp, lastMenu: @Composable () -> Unit = {}) {
     val sources = remember(actions.size) { List(actions.size) { MutableInteractionSource() } }
     val tint = MaterialTheme.colorScheme.secondaryContainer
     val labelContext = androidx.compose.ui.platform.LocalContext.current
@@ -36,7 +37,7 @@ internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modi
                     val playback = primaryPlaying.takeIf { index == 0 }
                     val playShape = if (playback != null) {
                         val pressed by source.collectIsPressedAsState()
-                        rememberBrinkConnectedPlayPauseShape(playback, pressed, 48.dp)
+                        rememberBrinkConnectedPlayPauseShape(playback, pressed, height)
                     } else null
                     val shape = playShape ?: when (index) {
                         0 -> ButtonGroupDefaults.connectedLeadingButtonShape
@@ -52,7 +53,7 @@ internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modi
                     val container = accent ?: if (playback != null) MaterialTheme.colorScheme.primary else tint
                     val ink = if (accent != null || playback != null) BrinkArtworkTones.ink(container)
                         else MaterialTheme.colorScheme.onSecondaryContainer
-                    val button = Modifier.fillMaxWidth().height(48.dp)
+                    val button = Modifier.fillMaxWidth().height(height)
                         .then(if (frosted) Modifier.brinkFrostedSurface(shape, container) else Modifier)
                     val label = brinkUiLabel(labelContext, action.label)
                     if (text != null) {

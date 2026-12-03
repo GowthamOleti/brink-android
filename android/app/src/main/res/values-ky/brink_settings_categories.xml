@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Ылдамдык, үн жана өткөрүп жиберүү</string>
+    <string name="brink_settings_category_general_summary">Угуунун демейки ылдамдыгы, аудио эффекттер жана өткөрүп жиберүү баскычтары</string>
+    <string name="brink_settings_category_playback">Ойнотуу жана уйку режими</string>
+    <string name="brink_settings_category_playback_summary">Автоойнотуу, улантуу, таймерлер жана ойноткучтун көрүнүшү</string>
+    <string name="brink_settings_category_up_next_summary">Таптоо аракети, аралаштыруу жана кезектеги сүрүү аракеттери</string>
+    <string name="brink_settings_category_home_sections_summary">«Угууну улантуу» тактасын көрсөтүү же жашыруу</string>
+    <string name="brink_settings_category_notifications_summary">Медиа башкаруу, кулпуланган экран жана жаңы эпизоддор</string>
+    <string name="brink_settings_category_appearance">Көрүнүш жана сезим</string>
+    <string name="brink_settings_category_appearance_summary">Тема, мукаба, виджеттер жана ыкчам баскычтар</string>
+    <string name="brink_settings_category_inbox">Эпизоддор тизмеси</string>
+    <string name="brink_settings_category_inbox_summary">Эпизод баскычтары, чыгуу мөөнөттөрү, топтоо жана чыпкалар</string>
+    <string name="brink_settings_category_storage">Сактагыч жана дайындар</string>
+    <string name="brink_settings_category_storage_summary">Колдонуу, тазалоо, жайгашуу жана мобилдик дайындар</string>
+    <string name="brink_settings_category_auto_archive">Авто архив</string>
+    <string name="brink_settings_category_auto_archive_summary">Уккан жана активдүү эмес эпизоддорду архивдөө</string>
+    <string name="brink_settings_category_auto_download_summary">Кийинки, жаңы эпизоддор, плейлисттер жана чектөөлөр</string>
+    <string name="brink_settings_category_auto_add">Кийинкиге авто кошуу</string>
+    <string name="brink_settings_category_auto_add_summary">Тандалган подкасттардын жаңы чыгарылыштарын кошуу</string>
+    <string name="brink_settings_category_headphones_summary">Мурунку жана кийинки баскычтар, кыстарма үнү</string>
+    <string name="brink_settings_category_import_export">Импорттоо жана экспорттоо</string>
+    <string name="brink_settings_category_import_export_summary">OPML, башка колдонмолор жана камдык көчүрмөлөр</string>
+    <string name="brink_settings_category_privacy_summary">Brink эмнени жана кайда сактайт</string>
+    <string name="brink_settings_category_advanced_summary">Издөө тактыгы жана кэштөө</string>
+    <string name="brink_settings_category_help">Жардам жана пикир</string>
+    <string name="brink_settings_category_help_summary">Ойнотуу көйгөйлөрү жана диагностика</string>
+    <string name="brink_settings_category_about_summary">Brink\'ти баалоо, лицензиялар жана версия</string>
+    <string name="brink_settings_group_general">Жалпы</string>
+    <string name="brink_settings_group_queue">Сиздин кезегиңиз</string>
+    <string name="brink_settings_group_storage">Жүктөөлөр жана сактагыч</string>
+    <string name="brink_settings_group_privacy">Купуялык жана өркүндөтүлгөн</string>
+    <string name="brink_settings_group_help">Жардам жана колдоо</string>
+</resources>

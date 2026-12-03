@@ -204,7 +204,7 @@ internal class BrinkSleepTimerController(
     private fun fallbackToEpisodes(generation: String) {
         value = value.copy(mode = BrinkSleepMode.Episodes, lastMode = BrinkSleepMode.Episodes)
         persist(generation) { if (it.mode == BrinkSleepMode.Chapters) it.copy(mode = BrinkSleepMode.Episodes, lastMode = BrinkSleepMode.Episodes) else it }
-        Toast.makeText(app, "Chapters unavailable. Bedtime will stop at the end of the selected number of episodes.", Toast.LENGTH_LONG).show()
+        Toast.makeText(app, app.getString(R.string.brink_ui2_sleep_chapters_fallback), Toast.LENGTH_LONG).show()
     }
     private fun updateShake() {
         val shouldObserve = !closed && value.mode == BrinkSleepMode.Time && value.active && settings.shakeToRestart && !BrinkStorage.restoring

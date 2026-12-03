@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">В этом аккаунте Google пока нет сохранённой медиатеки</string>
     <string name="brink_sync_reconnect">Войдите снова, чтобы возобновить синхронизацию с Google</string>
     <string name="brink_sync_failed">Не удалось завершить синхронизацию с Google. Локальная медиатека сохранена на этом телефоне.</string>
-    <string name="brink_sync_continue_offline">Продолжить, пока синхронизация не завершена</string>
+    <string name="brink_sync_continue_offline">Продолжить, пока Brink проверяет</string>
+    <string name="brink_sync_recovery_waiting">Ожидание готовности медиатеки к восстановлению</string>
+    <string name="brink_sync_recovery_review">В этом аккаунте Google найдена резервная копия</string>
+    <string name="brink_sync_recovery_permission">Разрешите доступ к Google Drive, чтобы найти резервную копию Brink</string>
+    <string name="brink_sync_recovery_failed">Brink не удалось проверить наличие резервной копии. Ваша медиатека в безопасности на этом телефоне.</string>
+    <string name="brink_sync_recovery_retry">Найти резервную копию</string>
     <string name="brink_backup_cloud_included">Google Диск хранит закрытые копии ваших подписок на подкасты, отметок «Нравится», очереди, плейлистов, закладок, прогресса и статистики прослушивания, профиля и настроек. После восстановления заметки к выпускам загружаются из ленты каждого подкаста, а сами выпуски можно скачать заново. Включите резервное копирование импортированного аудио, чтобы сохранить свои файлы.</string>
     <string name="brink_link_title">Синхронизация с iPhone</string>
     <string name="brink_link_accounts">Связать аккаунты Apple и Google</string>

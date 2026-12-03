@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Ukungena ngemvume kwe-Apple akutholakali okwamanje. Sicela uzame futhi.</string>
     <string name="brink_apple_sign_in_waiting">Qedela ukungena ngemvume nge-Apple esipheqululini sakho, bese ubuyela ku-Brink.</string>
     <string name="brink_apple_signed_in">Ungene ngemvume nge-Apple</string>
-    <string name="brink_assistant_description">Thola iziqephu kokuthi Brink, phatha Okulandelayo, londoloza ukulanda namabhukhimakhi, lawula ukudlalwa, futhi usethe isibali sikhathi.</string>
+    <string name="brink_assistant_description">Thola iziqephu ku-Brink, phatha Okulandelayo, londoloza okulandiwe namabhukumaka, lawula ukudlalwa, futhi usethe isibali-sikhathi sokulala.</string>
     <string name="brink_assistant_playback_channel">Izicelo zokudlala</string>
     <string name="brink_assistant_playback_message">Thepha Brink isaziso ukuze uvule isiqephu, bese ucindezela Dlala.</string>
     <string name="brink_assistant_playback_title">Vula isiqephu ku-Brink</string>
@@ -106,7 +106,7 @@
     <string name="brink_bedtime_update">Buyekeza isibali sikhathi</string>
     <string name="brink_bottom_player">Ukuzulazula Okuphansi</string>
     <string name="brink_car_download_episode">Landa isiqephu</string>
-    <string name="brink_car_queue_last">Engeza ekugcineni kwe-Up Next</string>
+    <string name="brink_car_queue_last">Engeza ekugcineni kokuthi Okulandelayo</string>
     <string name="brink_car_queue_next">Dlala ngokulandelayo</string>
     <string name="brink_card_cover">Ikhava</string>
     <string name="brink_card_editorial">Okuhleliwe</string>
@@ -183,7 +183,7 @@
     <string name="brink_empty_playlist">Lolu hlu lwadlalwayo alunalutho</string>
     <string name="brink_empty_playlist_support">Sebenzisa imenyu yesiqephu ukuze uyengeze kulolu hlu lwadlalwayo.</string>
     <string name="brink_empty_playlists">Alukho uhlu lwadlalwayo okwamanje</string>
-    <string name="brink_empty_queue">Okulandelayo Okulandelayo akunalutho</string>
+    <string name="brink_empty_queue">Okulandelayo akunalutho</string>
     <string name="brink_empty_queue_search">Azikho iziqephu ezifanayo kokuthi Okulandelayo</string>
     <string name="brink_empty_recent_listening">Akukho ukulalela kwakamuva</string>
     <string name="brink_empty_recent_listening_support">Lalela isiqephu ukuze ubone umsebenzi wezinsuku ezingu-30 ezidlule lapha.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Idethi yokulalela engaziwa</string>
     <string name="brink_history_yesterday">Izolo</string>
     <string name="brink_home_filter_priority">Okubalulekile</string>
-    <string name="brink_home_filter_releases">Ukukhishwa kwesihlungi</string>
+    <string name="brink_home_filter_releases">Hlunga okukhishiwe</string>
     <string name="brink_home_filter_this_week">Kuleli viki</string>
     <string name="brink_home_filter_yesterday">Izolo</string>
     <string name="brink_inbox_expected_empty">Akukho ukukhishwa okulindelekile namuhla noma kusasa.</string>
@@ -235,6 +235,7 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Okubhaliselwe okuqediwe kugcinwa. Ngenisa ifayela futhi ukuze uzame futhi; ukulandela okukhona kweqiwe.</string>
     <string name="brink_label_customize_inbox">Enza ngendlela oyifisayo Ibhokisi lokungenayo</string>
     <string name="brink_label_delete">Susa %1$s?</string>
+    <string name="brink_bookmark_delete_title">Susa leli bhukumaka?</string>
     <string name="brink_label_downloaded">%1$d ilandiwe</string>
     <string name="brink_label_episode_artwork">Umsebenzi wobuciko wesiqephu: %1$s</string>
     <string name="brink_label_episodes">%1$d iziqephu</string>
@@ -258,13 +259,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Azikho izikhulumi ezingu-Sonos ezitholiwe. Qiniseka ukuthi le foni iyafana Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d kokungu-%2$d kuhloliwe · %3$d kulandelwe · %4$d akutholakali</string>
     <string name="brink_label_page">Ikhasi %1$d</string>
-    <string name="brink_label_played_inactive">Dlala: %1$s · Ayisebenzi: %2$s</string>
+    <string name="brink_label_played_inactive">Kudlaliwe: %1$s · Akusebenzi: %2$s</string>
     <string name="brink_label_podcast_import">Ukungenisa iphodikhasti</string>
     <string name="brink_label_preview_of_the_first_episodes">Ukubuka kuqala kweziqephu zokuqala %1$d</string>
     <string name="brink_label_releases_from">Ukukhishwa kusuka</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Susa i-%1$s nomsindo wayo kule divayisi. Lokhu akukwazi ukuhlehliswa.</string>
     <string name="brink_label_remove_from">Susa ku-%1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Susa amakhophi angaxhunyiwe ku-inthanethi kuze kufike kuziqephu ezingu-%1$d ezikhethiwe. Amakhophi adlalayo okwamanje noma kokuthi Okulandelayo Okulandelayo agcinwa. Iziqephu nezikhathi ezilondoloziwe zihlala kulabhulali yakho.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Susa amakhophi angaxhunyiwe ku-inthanethi kuze kufike kuziqephu ezingu-%1$d ezikhethiwe. Amakhophi adlalayo okwamanje noma akokuthi Okulandelayo ayagcinwa. Iziqephu nezikhathi ezilondoloziwe zihlala kulabhulali yakho.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Susa %1$d iziqephu ezilindile. Isiqephu esidlalayo silokhu sidlala, futhi ungakwazi ukubuyisela uhlu kusukela kumlando womugqa.</string>
     <string name="brink_label_rows">Imigqa</string>
     <string name="brink_label_saved_at">Kulondolozwe kokuthi %1$s</string>
@@ -275,11 +276,11 @@
     <string name="brink_label_selected">%1$d ekhethiwe</string>
     <string name="brink_label_share_podcasts">Yabelana %1$d ngamaphodikasti</string>
     <string name="brink_label_show">Bonisa</string>
-    <string name="brink_label_shuffle_up_next">Shova Okulandelayo</string>
+    <string name="brink_label_shuffle_up_next">Xuba Okulandelayo</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos isakaza umsindo womshicileli ngokuqondile. Ukunquma ukuthula nokukhushulwa kwevolumu kusebenza kuphela kule foni.</string>
     <string name="brink_label_sort">Hlunga</string>
     <string name="brink_label_speaker_controls">Izilawuli zesipikha</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Izikhulumi kulokhu Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Izipikha kule Wi-Fi</string>
     <string name="brink_label_stop_and_continue_on_phone">Yima futhi uqhubeke ocingweni</string>
     <string name="brink_label_stop_import">Misa ukungenisa</string>
     <string name="brink_label_unhide">Ungafihli</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Ayikho imibukiso kule folda</string>
     <string name="brink_library_find_follows">Thola ama-podcasts ukuze uqale ukwakha Ilabhulali yakho.</string>
     <string name="brink_library_folder_actions">Izenzo zefolda</string>
-    <string name="brink_library_folder_selected_count">Imibukiso · %1$d ekhethiwe</string>
+    <string name="brink_library_folder_selected_count">Izinhlelo · %1$d ezikhethiwe</string>
     <string name="brink_library_hide_played">Fihla Imidlalo Edlaliwe</string>
     <string name="brink_library_large_grid">Igridi enkulu</string>
     <string name="brink_library_liked">Kuthandiwe</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">Yabelana ngemibukiso</string>
     <string name="brink_library_show_played">Bonisa Imidlalo Edlaliwe</string>
     <string name="brink_library_sort_by">Hlunga nge</string>
-    <string name="brink_library_suggestions_empty">Iziphakamiso zivela uma izinhlelo ezingafayiliwe zabelana ngesigaba.</string>
+    <string name="brink_library_suggestions_empty">Iziphakamiso zivela uma izinhlelo ezingafakwanga kufolda zabelana ngesigaba.</string>
     <string name="brink_library_your_podcasts">Amaphodikasti akho</string>
     <string name="brink_link_accounts">Xhumanisa i-akhawunti ye-Apple ne-Google</string>
     <string name="brink_link_already_linked">Enye yalawa ma-akhawunti isivele inesixhumanisi selabhulali. Nqamula leso sixhumanisi ngaphambi kokukhetha enye i-akhawunti.</string>
@@ -340,7 +341,7 @@
     <string name="brink_notification_refresh_channel">Ukuvuselela i-podcast</string>
     <string name="brink_notification_refresh_progress">%1$d kwengu-%2$d imibukiso</string>
     <string name="brink_notification_refreshing">Ivuselela amaphodikasti</string>
-    <string name="brink_notification_reminder_body">Amaphodikhasti akho kanye naphezulu Okulandelayo alungile uma usulungile.</string>
+    <string name="brink_notification_reminder_body">Amaphodikhasti akho nokuthi Okulandelayo alungile uma usulungile.</string>
     <string name="brink_notification_reminder_channel">Izikhumbuzo zokulalela</string>
     <string name="brink_notification_reminder_title">Isikhathi sokulalela kahle</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -358,7 +359,7 @@
     <string name="brink_onboarding_google">Qhubeka nge-Google</string>
     <string name="brink_onboarding_guest">Qhubeka njengesivakashi</string>
     <string name="brink_onboarding_import_action">Ngenisa</string>
-    <string name="brink_onboarding_import_detail">Letha amaphodikasti osuvele uwalandelayo asuka ku-Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Letha amaphodikasti osuvele uwalandela ku-Pocket Casts nakwamanye ama-app amaphodikasti.</string>
     <string name="brink_onboarding_import_progress">%1$d kokungu-%2$d kuhloliwe</string>
     <string name="brink_onboarding_import_skip">Yeqa okwamanje</string>
     <string name="brink_onboarding_import_summary">%1$d ilandelwe · %2$d isivele ilandelwe · %3$d ayitholakali</string>
@@ -369,7 +370,7 @@
     <string name="brink_onboarding_no_feeds_saved">Amanye amaphodikasti awakwazanga ukulandelwa. Zama futhi noma khetha eminye imibukiso.</string>
     <string name="brink_onboarding_opml_card_detail">Khetha ifayela lokubhaliselwe elithunyelwe lisuka ku-Pocket Casts.</string>
     <string name="brink_onboarding_opml_help">Ngilithola kanjani ifayela OPML?</string>
-    <string name="brink_onboarding_opml_help_footnote">Ifayela elithi OPML liletha imibukiso oyilandelayo. Iziqephu ezidlaliwe nezindawo zokulalela azidluli.</string>
+    <string name="brink_onboarding_opml_help_footnote">Ifayela le-OPML liletha izinhlelo ozilandelayo. Iziqephu ezidlaliwe nezindawo zokulalela azidluli.</string>
     <string name="brink_onboarding_opml_help_title">Thumela ifayela le-OPML</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">Thepha okuthi Ngenisa &amp; Thumela OPML.</string>
@@ -398,7 +399,7 @@
     <string name="brink_onboarding_screenshot_tip_library">Ku-Pocket Casts, vula ama-Podcast, thepha imenyu yamachashazi amathathu, bese ukhetha Uhlu ngaphansi kokuthi Isakhiwo.</string>
     <string name="brink_onboarding_screenshot_tip_names">Gcina amagama ombukiso ebonakala ngokugcwele. Ungakhetha izithombe-skrini ezifika kweziyi-10.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink ifunda izithombe kule divayisi futhi isebenzisa amagama okungenzeka abonise ukusesha kohla lwemibhalo.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Buyekeza okufanayo bese ukhetha imibukiso ozoyilandela.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Buyekeza okufanayo bese ukhetha izinhlelo ozozilandela.</string>
     <string name="brink_onboarding_screenshot_title">Layisha izithombe-skrini</string>
     <string name="brink_onboarding_screenshot_unavailable">Usesho lwe-podcast alutholakali. Xhuma kabusha bese uyazama futhi.</string>
     <string name="brink_onboarding_search">Sesha amaphodikasti</string>
@@ -408,14 +409,16 @@
     <string name="brink_onboarding_signing_in">Ingena ngemvume...</string>
     <string name="brink_onboarding_start">Qala ukulalela</string>
     <string name="brink_onboarding_suggestions">Khetha amaphodikasti ozowalandela</string>
-    <string name="brink_onboarding_suggestions_detail">Landela imibukiso embalwa ukuze uqalise. Okuphakelayo kwakho kukhula eduze kwabo.</string>
+    <string name="brink_onboarding_suggestions_detail">Landela izinhlelo ezimbalwa ukuze uqalise. Okuphakelayo kwakho kukhula kuzungeza zona.</string>
+    <string name="brink_onboarding_follow_requirement">Landela okungenani amaphodikasti angu-%1$d ukuze uqedele ukusetha i-Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d kwangu-%2$d amaphodikasti</string>
     <string name="brink_onboarding_tap_to_continue">Thepha noma yikuphi ukuze uqhubeke</string>
     <string name="brink_onboarding_top_chart">Okuphezulu ku-%1$s</string>
     <string name="brink_onboarding_topics">Khetha okuthandayo</string>
     <string name="brink_onboarding_topics_detail">Thepha izihloko ezizwakala njengawe. Brink uqhubeka ufunda njengoba ulalela.</string>
     <string name="brink_open_show">Vula umbukiso</string>
     <string name="brink_playback_audio">Isivinini nomsindo</string>
-    <string name="brink_playback_autoplay">Qhubeka nokudlala ngemva kokulandelayo</string>
+    <string name="brink_playback_autoplay">Qhubeka nokudlala ngemva kokuthi Okulandelayo</string>
     <string name="brink_playback_custom_audio">Enza ngendlela oyifisayo isivinini nomsindo</string>
     <string name="brink_playback_custom_skip">Enza ngendlela oyifisayo izinkinobho zokweqa</string>
     <string name="brink_playback_defaults_summary">Kusetshenziswa ama-podcast alandela okumisiwe kohlelo lokusebenza.</string>
@@ -437,12 +440,12 @@
     <string name="brink_player_episode_video">Ividiyo yesiqephu</string>
     <string name="brink_player_move_earlier">Hambisa %1$s ngaphambili</string>
     <string name="brink_player_move_later">Hambisa %1$s kamuva</string>
-    <string name="brink_player_move_to_top_of_more">Hambisa %1$s phezulu kokuthi Okwengeziwe</string>
+    <string name="brink_player_move_to_top_of_more">Hambisa %1$s phezulu kokuthi Okuningi</string>
     <string name="brink_player_position">Indawo yokudlala</string>
-    <string name="brink_player_prioritize_more_actions">Beka kuqala Izenzo ezengeziwe</string>
+    <string name="brink_player_prioritize_more_actions">Beka kuqala izenzo zokuthi Okuningi</string>
     <string name="brink_player_prioritize_more_actions_hint">Khetha ukuthi iziphi izinqamuleli ezivela kuqala kokuthi Okwengeziwe.</string>
     <string name="brink_player_speed_description">Isivinini sokudlala, %1$s izikhathi</string>
-    <string name="brink_player_strip">I-Player Strip</string>
+    <string name="brink_player_strip">Umugqa wesidlali</string>
     <string name="brink_player_strip_description">Kudokwe ngezansi kwebha yokuzulazula ezakhiweni zokuma ngobude obuhlangene.</string>
     <string name="brink_podcast_settings_alerts">Izexwayiso zesiqephu esisha</string>
     <string name="brink_podcast_settings_archive_rules">Yiziphi iziqephu okufanele zigcinwe kungobo yomlando</string>
@@ -460,7 +463,7 @@
     <string name="brink_podcast_settings_queue_summary">Engeza iziqephu ezintsha kokulandelayo</string>
     <string name="brink_podcast_settings_sort_group">Ukuhlunga nokuhlanganisa</string>
     <string name="brink_podcast_settings_title">Izilungiselelo ze-Podcast</string>
-    <string name="brink_preview_show">Buka kuqala umbukiso</string>
+    <string name="brink_preview_show">Buka kuqala uhlelo</string>
     <string name="brink_profile_choose_photo">Khetha isithombe</string>
     <string name="brink_profile_edit_photo">Hlela isithombe sephrofayela</string>
     <string name="brink_profile_listened_for">Ulalele</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Isikhi sesithombe asikwazanga ukuvula. Zama futhi.</string>
     <string name="brink_profile_remove_photo">Susa isithombe</string>
     <string name="brink_profile_system_notifications">Izaziso zesistimu</string>
+    <string name="brink_profile_backup_account_detail">Phatha izipele futhi uphequlule izinguqulo ezilondoloziwe.</string>
     <string name="brink_profile_theme">Imodi ekhanyayo nemnyama</string>
     <string name="brink_profile_view_stats">Buka izibalo zokulalela</string>
     <string name="brink_publisher_ad_skip">Yeqa isikhangiso esimakwe umshicileli</string>
@@ -476,7 +480,7 @@
     <string name="brink_queue_history_add_missing">Engeza iziqephu ezingekho</string>
     <string name="brink_queue_history_replace">Faka esikhundleni Okulandelayo</string>
     <string name="brink_queue_history_replace_description">Iziqephu ezilondoloziwe zizothatha indawo yeziqephu ezilindile. Isiqephu sakho esidlalayo sihlala lapho sikhona.</string>
-    <string name="brink_queue_history_replace_title">Faka esikhundleni ulayini wakho Olandelayo?</string>
+    <string name="brink_queue_history_replace_title">Faka esikhundleni uhlu lwakho lokuthi Okulandelayo?</string>
     <string name="brink_queue_open_inbox">Vula Ibhokisi lokungenayo</string>
     <string name="brink_queue_play_time">Dlala · %1$s</string>
     <string name="brink_queue_row_time_left">%1$s osele</string>
@@ -484,7 +488,7 @@
     <string name="brink_queue_search_count">%1$d kwezingu-%2$d iziqephu ziyahambelana</string>
     <string name="brink_queue_search_failed">Okulandelayo akukwazanga ukuseshwa</string>
     <string name="brink_queue_search_hint">Bonisa, isiqephu, noma inothi</string>
-    <string name="brink_queue_searching">Isesha Okulandelayo...</string>
+    <string name="brink_queue_searching">Isesha kokuthi Okulandelayo…</string>
     <string name="brink_queue_time_known">%1$s · %2$s owaziwayo</string>
     <string name="brink_queue_time_left">%1$s · %2$s osele</string>
     <string name="brink_search_bookmarks">Sesha amabhukumaka</string>
@@ -495,7 +499,7 @@
     <string name="brink_select_shown">Khetha okubonisiwe</string>
     <string name="brink_settings_home_sections">Izigaba Zasekhaya</string>
     <string name="brink_settings_update_preferences">Buyekeza Izintandokazi</string>
-    <string name="brink_show_listened">U- %1$s kwangu- %2$s ulalele</string>
+    <string name="brink_show_listened">Kulalelwe %1$s kwangu-%2$s</string>
     <string name="brink_show_listened_unknown_duration">%1$s ulalele</string>
     <string name="brink_sleep_timer_notification">Brink isibali sikhathi sokulala</string>
     <string name="brink_sleep_timer_remaining">Isikhathi esisele</string>
@@ -511,7 +515,12 @@
     <string name="brink_strip_timer_off">Isikhathi sivaliwe</string>
     <string name="brink_strip_timer_on">Isibali sikhathi sivuliwe</string>
     <string name="brink_sync_checking">Ihlola i-Google Drive ilabhulali yakho…</string>
-    <string name="brink_sync_continue_offline">Qhubeka ngenkathi ukuvumelanisa kusalindile</string>
+    <string name="brink_sync_continue_offline">Qhubeka ngenkathi i-Brink ihlola</string>
+    <string name="brink_sync_recovery_waiting">Kulindwe kuze kube yilapho ilabhulali yakho isilungele ukubuyiselwa</string>
+    <string name="brink_sync_recovery_review">Kutholwe isipele kule akhawunti ye-Google</string>
+    <string name="brink_sync_recovery_permission">Vumela ukufinyelela ku-Google Drive ukuze kuhlolwe isipele sakho se-Brink</string>
+    <string name="brink_sync_recovery_failed">I-Brink ayikwazanga ukuhlola isipele. Ilabhulali yakho iphephile kule foni.</string>
+    <string name="brink_sync_recovery_retry">Hlola isipele</string>
     <string name="brink_sync_failed">Ukuvumelanisa kwe-Google akukwazanga ukuqeda. Ilabhulali yakho yasendaweni ilondolozwe kule foni.</string>
     <string name="brink_sync_no_backup">Ayikho ilabhulali elondoloziwe kule akhawunti ye-Google okwamanje</string>
     <string name="brink_sync_now">Vumelanisa manje</string>
@@ -528,7 +537,7 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Isaziso esithulile ngenkathi Brink ihlola amaphodikasti. Idinga ukuthi izaziso zivunyelwe.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Umbukiso ungaba kufolda eyodwa.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Mayelana</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">I-akhawunti yesivinini sokudlala ngesikhathi somdlali esisele</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Bala isivinini sokudlala esikhathini esisele sesidlali</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Izenzo</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Engeza ibhukhimakhi ukuze ubuyele kusitembu sayo sesikhathi esinembile noma ulondoloze inothi.</string>
     <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Engeza iziqephu kokuthi Okulandelayo kusuka kumamenyu azo.</string>
@@ -537,12 +546,12 @@
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Engeza iziqephu ezintsha</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Engeza izilawuli zokudlala nezindlela eziqondile kulabhulali yakho.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Engeza umbukiso esikrinini sasekhaya</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Engeza ekugcineni kwe-Up Next</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Engeza ekugcineni kokuthi Okulandelayo</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Engeza ohlwini lwadlalwayo</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Engeza kulayini</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Lungisa isikhathi esisele</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Okuthuthukile</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Ngemva kwamahora angu-24. Igcina amakhophi okwenziwa ngesandla, okuthandwayo, amabhukumaka kanye nokulandelayo Okulandelayo.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Ngemva kwamahora angu-24. Igcina amakhophi okwenziwa ngesandla, okuthandwayo, amabhukumaka kanye nokuthi Okulandelayo.</string>
     <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Ngemva kwamahora angu-24. Igcina okulandwayo mathupha, okuthandwayo, amabhukumaka neziqephu kokuthi Okulandelayo.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Konke</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Yonke imibukiso elandelwayo</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Faka kungobo yomlando iziqephu ezidlalwayo</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Iziqephu ezifakwe kungobo yomlando zifihliwe kokuphakelayo kwakho. Amakhophi angaxhunyiwe ku-inthanethi nokufakiwe komugqa okusalindile kuyasuswa; umlando wokulalela, okuthandwayo namabhukumaka kuhlala kulondoloziwe.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Igcina kungobo yomlando isiqephu esidlalayo bese idlala esilandelayo</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Hlela i-oda langokwezifiso...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Hlela ukuhleleka ngokwezifiso…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Umsebenzi wobuciko nezilawuli zokudlala</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Umsebenzi wobuciko esikrinini sokukhiya</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Buza ngaphambi kokudlala isiqephu esingalandiwe</string>
@@ -587,7 +596,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Engeza ngokuzenzakalelayo umkhawulo</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Ingobo yomlando ezenzakalelayo</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Landa ngokuzenzakalela</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Ingobo yomlando ezenzakalelayo igcina isiqephu samanje, Okulandelayo kanye namabhukhimakhi. Iziqephu ezibuyiselwe zivikelekile emkhawulweni weziqephu.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Ingobo yomlando ezenzakalelayo igcina isiqephu samanje, Okulandelayo kanye namabhukumaka. Iziqephu ezibuyiselwe zivikelekile emkhawulweni weziqephu.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Izipele ezizenzakalelayo zisebenzisa uxhumano olungalinganisiwe</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Izipele ezizenzakalelayo zizoyeka. Izipele zakho ezikhona zamafu kanye nelabhulali yasendaweni izogcinwa.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Umkhawulo wokulanda ozenzakalelayo ngombukiso ngamunye</string>
@@ -596,15 +605,15 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Izipele zeDrayivu ezizenzakalelayo zizoma kule foni. Ilabhulali yakho lapha nezipele zakho ku-Google Drive kugcinwa.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Ukulanda okuzenzakalelayo kohlu lwadlalwayo</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Izilungiselelo zomugqa ezizenzakalelayo azikwazanga ukulayisha.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Imithetho ezenzakalelayo igcina isiqephu samanje, Okulandelayo kanye namabhukhimakhi. Iziqephu ezithandwayo zigcinwa ngaphandle uma zinikwe amandla ngenhla. Ukukhipha kungobo yomlando kubuyisela ukubonakala ngaphandle kokulanda futhi.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Okuzenzakalelayo Okulandelayo</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Amaphodikasti Okulandelayo Okuzenzakalelayo</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Imithetho ezenzakalelayo igcina isiqephu samanje, Okulandelayo kanye namabhukumaka. Iziqephu ezithandwayo zigcinwa ngaphandle uma zinikwe amandla ngenhla. Ukukhipha kungobo yomlando kubuyisela ukubonakala ngaphandle kokulanda futhi.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Okulandelayo okuzenzakalelayo</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Amaphodikasti okuthi Okulandelayo okuzenzakalelayo</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Umsebenzi ozenzakalelayo ulinda ibhethri nesitoreji esanele. Android angase ayibambezele. Inqolobane yokusakaza ingeyesikhashana; sebenzisa Landa ukuze uthole ikhophi egcinwe ungaxhumekile ku-inthanethi.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Landela ngokuzenzakalelayo i-podcast uma udlala esinye seziqephu zayo</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Dlala ngokuzenzakalelayo</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Ukukhishwa okutholakalayo emibukisweni oyilandelayo.</string>
     <string name="brink_ui_back_76900f" formatted="false">Emuva</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Buyela kumdlali</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Buyela esidlalini</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Buyela ezinhlwini zokudlalwayo</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Emuva kumlando womugqa</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Buyela kuzilungiselelo</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink ilanda isiqephu ngasinye esilondoloziwe futhi endaweni entsha futhi isusa ikhophi endala. Iziqephu zisakazwa kuze kuphele ikhophi yazo entsha.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink kokuthi Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink ayinawo ama-akhawunti, izikhangiso, izibalo noma ukulandelela. Ilabhulali yakho, umlando wokulalela nezibalo kuhlala kule foni;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink ihlala imnyama, imhlophe futhi impunga; umsebenzi wobuciko unikeza umbala.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink ihlala imnyama, imhlophe futhi impunga; izithombe zekhava zinikeza umbala.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink iwebhusayithi</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Gcina isiqephu sonke ngenkathi usakaza</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Khansela</string>
@@ -632,21 +641,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Shintsha isibali sikhathi</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Izinguquko ziyasebenza kule podcast</string>
     <string name="brink_ui_chapters_983137" formatted="false">Izahluko</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Hlola iziqephu ezintsha ukuze uthole izexwayiso, Okulandelayo okuzenzakalelayo nokulandiwe. Ukuvula umbukiso kuhlala kuwuvuselela.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Hlola iziqephu ezintsha ukuze uthole izexwayiso, Okulandelayo okuzenzakalelayo nokulandiwe. Ukuvula uhlelo kuhlala kuluvuselela.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Khetha ikhophi yasenqolobaneni ye-Brink Android</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Khetha iqoqo kusukela kulabhulali.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Khetha ubude besikhathi obusha noma isiphetho</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Khetha ukusetha ngaphambilini noma usethe ukubala wehle ngokwezifiso.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Khetha ifolda</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Khetha ukuthi isikhathi sokulala siqala kanjani futhi.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Khetha ukuthi umdlali ugxumela kude kangakanani emuva naphambili.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Khetha ukuthi isidlali sigxumela kude kangakanani emuva naphambili.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Khetha izikhawu zale podcast</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Khetha ifayela elingu-OPML</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Khetha ama-podcasts</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Khetha izinqamuleli nokuhleleka kwazo. Abanye bahlala ngaphansi kwe-More.</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Khetha izinqamuleli nokuhleleka kwazo. Okunye kuhlala ngaphansi kokuthi Okuningi.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Khetha imibukiso</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Khetha izinhlelo ezinhlelweni zabo zombukiso. Ukulanda okukhona kugcinwa uma lo mkhawulo ushintsha.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Khetha inkinobho yomugqa oyinhloko kanye nokuswayipha komugqa wokuqala. Ukudlala Okubekela Obala kanye nezenzo zomugqa zihlala kokuthi Okwengeziwe.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Khetha inkinobho eyinhloko yomugqa nokuswayipha kokuqala kolayini. Izenzo ezicacile zokuthi Dlala nezolayini zihlala kokuthi Okuningi.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Khetha umsindo wesiqephu esisha nokudlidliza kuzilungiselelo ze-Android</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Khetha izihloko ukuze wenze ukutholwa kube ngokwakho</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Khetha ama-podcast angafika kwangu-100. Abamukeli bangangenisa leli fayela OPML; iqukethe izixhumanisi zokuphakelayo futhi awukho umlando wokulalela.</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Khetha ukuthi ukukhishwa okuzayo okuvela kule podcast kuvela kuphi.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Khetha ukuthi yiziphi izinhla zokudlalayo ezihlakaniphile ezifaka iziqephu zalo mbukiso.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Hlanza okulandiwe okudlalwa ngokuzenzakalela</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Kucace</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Sula</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Sula konke</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Sula inqolobane yomsebenzi wobuciko</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Sula ukusesha kwebhukhimakhi</string>
@@ -671,7 +680,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Vala umdlali</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Vala ukusesha</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Vala ukukhetha</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Vala amabhukhimakhi ombukiso</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Vala amabhukumaka ohlelo</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Umbala</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Iwijethi yesidlali esihlangene</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Xhuma Google Drive</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Isiqephu samanje</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Isibali sikhathi samanje</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Izenzo zemidiya ezingokwezifiso</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">I-oda ngokwezifiso</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Ukuhleleka ngokwezifiso</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Ukudlala ngokwezifiso</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Izikhawu zokweqa ngokwezifiso</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Isikhumbuzi sokulalela nsuku zonke</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Nqamula</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Nqamula Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Nqamula Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Zitholele futhi useshe isifunda</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Isifunda sokuthola nokusesha</string>
     <string name="brink_ui_display_34e108" formatted="false">Bonisa</string>
     <string name="brink_ui_done_11a676" formatted="false">Kwenziwe</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Landa konke...</string>
@@ -723,7 +732,7 @@
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Ukulanda kudatha yeselula</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Isinqamuleli sokulanda</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Ubude besikhathi</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ama-oda wesikhathi ahlanganisa isikhathi esilalelwe kakade.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ukuhleleka ngobude kubala isikhathi osusilalele kakade.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Hlela igama</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Qeda ukudlala</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Izenzo zesiqephu</string>
@@ -761,14 +770,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Landela RSS okuphakelayo</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Landela wonke ama-podcast efayelini lokubhalisa elithunyelwe</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Landela ukudlala</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Landela imibukiso oyidlalayo</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Imibukiso elandelwayo, okuthandwayo, Okulandelayo, izinhla zokudlalayo, amabhukumaka, ukuqhubeka kokulalela, iphrofayili, kanye nezintandokazi. Okulandwayo okulalelwayo namafayela alalelwayo angenisiwe kuhlala efonini yakho. Izipele ziyidatha yohlelo lokusebenza oluyimfihlo ku-Google Drive yakho; azivumelanisi ne-iCloud noma zihlanganise izinguquko phakathi kwamadivayisi.</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Landela izinhlelo ozidlalayo</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Izinhlelo ezilandelwayo, okuthandwayo, Okulandelayo, izinhla zokudlalayo, amabhukumaka, ukuqhubeka kokulalela, iphrofayili, kanye nezintandokazi. Okulandwayo okulalelwayo namafayela alalelwayo angenisiwe kuhlala efonini yakho. Izipele ziyidatha yohlelo lokusebenza oluyimfihlo ku-Google Drive yakho; azivumelanisi ne-iCloud noma zihlanganise izinguquko phakathi kwamadivayisi.</string>
     <string name="brink_ui_following_344b42" formatted="false">Ukulandela</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Thola isexwayiso uma lo mdlalo ukhipha isiqephu</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Iya embukisweni</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Iya ohlelweni</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive izipele namafayela okubuyisela aphathekayo</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Iziqephu zeqembu</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Imibukiso yeqembu engagcwalisiwe eyabelana ngesigaba. Akukho okushintshayo uze udale ifolda.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Qoqa iziqephu ngamaqembu</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Qoqa ngamaqembu izinhlelo ezingafakwanga kufolda ezabelana ngesigaba. Akukho okushintshayo uze udale ifolda.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Imihlahlandlela kanye nemininingwane yokuxhumana</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Impendulo ye-Haptic</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Unenkinga?</string>
@@ -776,8 +785,8 @@
     <string name="brink_ui_help_b79cac" formatted="false">Usizo</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Usizo kuwebhu</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Fihla isaziso uma imisiwe</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Fihla iziqephu ezikhethiwe, khipha amakhophi azo angaxhunyiwe ku-inthanethi futhi uwakhiphe kokuthi Okulandelayo. Isiqephu samanje siyagcinwa. Okuthandwayo, amabhukumaka nomlando wokulalela kuhlala kulondoloziwe. Ukukhipha kungobo yomlando akulanda futhi.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Fihla lesi siqephu bese ususa ukulanda kwaso futhi ulinde ukungena Okulandelayo. Isimo sokulalela, okuthandwayo namabhukumaka kuhlala kulondoloziwe. Isiqephu samanje siyagcinwa.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Fihla iziqephu ezikhethiwe, khipha amakhophi azo angaxhunyiwe ku-inthanethi futhi uwakhiphe kokuthi Okulandelayo. Isiqephu samanje siyagcinwa. Okuthandwayo, amabhukumaka nomlando wokulalela kuhlala kulondoloziwe. Ukukhipha kungobo yomlando akulandi futhi.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Fihla lesi siqephu bese ususa okulandiwe kwaso nokungena kwaso okulindile kokuthi Okulandelayo. Isimo sokulalela, okuthandwayo namabhukumaka kuhlala kulondoloziwe. Isiqephu samanje siyagcinwa.</string>
     <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Fihla lesi siqephu, susa ikhophi yaso engaxhunyiwe ku-inthanethi futhi usikhiphe kokuthi Okulandelayo. Isiqephu samanje siyagcinwa. Okuthandwayo, amabhukumaka nomlando wokulalela kuhlala kulondoloziwe.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Umlando</string>
     <string name="brink_ui_home_3a7869" formatted="false">Ikhaya</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Zuza i-oda lokuhlunga nokuqoqwa okuzenzakalelayo</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Ukuqalisa kabusha kokudlala okuhlakaniphile</string>
     <string name="brink_ui_interests_756aae" formatted="false">Izithakazelo</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Isingeniso, i-outro ne-resume</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Gcina ikhophi yesiqephu samanje nokulandelayo njengohlu lokudlalayo. I-Up Next ngokwayo ayishintshi.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Isingeniso, isiphetho nokuqhubeka</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Gcina ikhophi yesiqephu samanje nokuthi Okulandelayo njengohlu lokudlalayo. Okulandelayo ngokwakho akushintshi.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Gcina ikhophi yefayela</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Gcina iziqephu zakamuva</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Gcina isikrini siphapheme</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Umtapowolwazi</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Amalayisense nezaziso zesofthiwe yomthombo ovulekile afakwe ku-Brink. Amafayela omthombo afakiwe ayatholakala ngezansi.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Amalayisense nokuvunywa komthombo</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Njengokukhethiwe</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Thanda okukhethiwe</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Iziqephu ezithandiwe kuphela</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Umkhawulo ngombukiso ngamunye</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Igama lohlu</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Lalela iziqephu ezimbalwa futhi imibukiso yakho ephezulu izovela lapha.</string>
     <string name="brink_ui_listened_320591" formatted="false">Lalela</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Isikhathi sesikhumbuzi sokulalela</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Isikhathi sokulalela sihlanganisa umlando wokulalela wale foni. Isikhathi esilondoloziwe sibalwa kusukela ekuqaleni kwezibalo. Izibalo aziyona ingxenye yezipele.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Isikhathi sokulalela sihlanganisa umlando wokulalela wale foni. Isikhathi esilondoloziwe sibalwa kusukela ekuqaleni kwezibalo. Izibalo zifakiwe ezipeleni; ukubuyisela isipele kufaka esikhundleni izibalo zale foni.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Isamba esiphelele sokulalela, isikhathi esilondoloziwe kanye ne-recap yakho yaminyaka yonke iqala futhi kusukela ku-zero. Umlando wokulalela uyagcinwa.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Layisha amanye amaphodikasti</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Ilayisha izahluko...</string>
@@ -834,12 +843,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Phatha okulandiwe</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Ukuhlanza mathupha</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ukulanda okwenziwa mathupha kusebenzisa izilungiselelo zedatha yeselula ngenhla</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ukulanda okwenziwa mathupha kusebenzisa ukulungiselelwa kwedatha yeselula Ekugcinweni nasekusetshenzisweni kwedatha</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ukulanda okwenziwa mathupha kusebenzisa ukulungiselelwa kwedatha yeselula ku-Isitoreji &amp; Idatha</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Maka njengokudlaliwe</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">U-Mark wadlala</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Maka njengokudlaliwe</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Maka njengengadlalwanga</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Amaminithi amaningi</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">I-oda lesenzo semidiya</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Ukuhleleka kwezenzo zemidiya</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Amaminithi amancane</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Izenzo ezengeziwe</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Okuningi</string>
@@ -849,10 +858,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Hambisa ngaphambi kwesikhathi</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Hambisa okulandiwe okukhona</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Hambisa kamuva</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Ukunyakaza kubonisa phezulu noma phansi. Imidlalo emisha ijoyina isiphetho.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Hambisa izinhlelo phezulu noma phansi. Izinhlelo ezintsha zijoyina ekugcineni.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Ukuhambisa umbukiso lapha kuwususa kufolda yawo yangaphambilini.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Igama</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Izinto Zomdabu 3 Ezicacile · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Material 3 Expressive womdabu · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Izenzo zesiqephu esisha</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Iziqephu ezintsha</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Ifolda entsha</string>
@@ -878,7 +887,7 @@
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Izaziso nezilawuli zemidiya</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">Manje iyadlala</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">lokulalela</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kuvaliwe kugcina ukulandwa kweziqephu ozithandile</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Uma kuvaliwe, kugcinwa okulandiwe kweziqephu ozithandile</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Ukulalela ungaxhunyiwe ku-inthanethi</string>
     <string name="brink_ui_older_03281c" formatted="false">Omdala</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Imiphumela eku-inthanethi ayitholakali</string>
@@ -892,7 +901,7 @@
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Amalayisense omthombo ovulekile</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Vula Okulandelayo</string>
     <string name="brink_ui_opening_episode_9aac60" formatted="false">Ivula isiqephu...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Ivula ngalesi sikhathi ngo- Brink</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Ivula kulesi sikhathi ku-Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Ongakukhetha. Brink ayinazo iziphakeli: i-akhawunti yakho ihlala kule foni, futhi izipele ziya kuphela kufolda eyimfihlo kuDrayivu yakho.</string>
     <string name="brink_ui_order_6be090" formatted="false">Oda</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Namathisela ikheli lewebhu elisebenzela OPML ifayela</string>
@@ -901,11 +910,11 @@
     <string name="brink_ui_play_436e61" formatted="false">Dlala</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Dlala ithoni emfushane uma ibhukhimakhi ye-headphone igcinwa</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Dlala isiqephu</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Dlala okokugcina</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Dlala ekugcineni</string>
     <string name="brink_ui_play_latest_146143" formatted="false">Dlala yakamuva</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Dlala ngokulandelayo</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Dlala ngezaziso</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Dlala Okulandelayo empompini</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Dlala ngaphezu kwezaziso</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Dlala Okulandelayo uma uthepha</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Dlala ividiyo njengomsindo</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Ukudlala</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Ukudlala kushintshile. Zama ukuvula lezi zenzo futhi.</string>
@@ -916,7 +925,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Isivinini sokudlala</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Ukudlala kuyama ngokuzenzakalela uma lesi sibali sikhathi siqeda.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Kudlaliwe</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Umdlali</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Isidlali</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Izinqamuleli zomdlali</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Igama lohlu lwadlalwayo</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Izinhla zokudlalayo</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Izinkinobho zangaphambilini nezilandelayo kuma-headphone, izimoto kanye namadivayisi Bluetooth</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Imiyalo yangaphambilini nelandelayo iyasebenza kuwo wonke ama-podcast, okufaka phakathi Bluetooth amadivayisi.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Inkinobho yangaphambilini</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Beka kuqala ukunemba kokufuna</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Beka kuqala ukunemba kokugxuma esikhathini</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Umbukiso obalulekile</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Ubumfihlo</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Inqubomgomo yobumfihlo</string>
@@ -948,7 +957,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Vuselela wonke umsebenzi wobuciko</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Vuselela manje</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Vuselela ama-podcasts ngemuva</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Vuselela umbukiso</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Vuselela uhlelo</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Vuselela imibukiso</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Vuselela ukuze uhlole le akhawunti ukuze uthole imitapo yolwazi elondoloziwe Brink.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Isikhathi sesikhumbuzi</string>
@@ -977,8 +986,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Buyisela ilabhulali yakho</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Ibuyisela ilabhulali yakho...</string>
     <string name="brink_ui_resume_listening" formatted="false">Qhubeka nokulalela</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Qalisa kabusha isinqamuleli sokulalela</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Qalisa kabusha emuva</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Isinqamuleli sokuqhubeka nokulalela</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Buyisela emuva lapho uqhubeka</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Ukugcinwa</string>
     <string name="brink_ui_retry_942087" formatted="false">Zama futhi</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Zama futhi imininingwane yesiqephu</string>
@@ -1040,22 +1049,22 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Ungene ngemvume nge-Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Yeqela emuva</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Yeqa izinkinobho</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Yeqa izilawuli</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Izilawuli zokweqa</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Yeqa ukuqopha ividiyo kumaphodikasti ukuze wonge idatha nebhethri</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Yeqela phambili</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Yeqa isingeniso</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Yeqa i-outro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Yeqa isiphetho</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Yeqa ukuthula</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Ukufuna kancane kodwa okuqondile kwamanye amafayela MP3. Isebenza kusiqephu esilandelayo esilayishiwe.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Ukugxuma okuhamba kancane kodwa okunembile kwamanye amafayela e-MP3. Kusebenza esiqephini esilandelayo esilayishwayo.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Izinhla zokudlalayo ezihlakaniphile</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Izifinyezo zilondolozwe ngaphambi kokushintsha komugqa. Ukubuyisela kuthatha indawo ethi Okulandelayo ngenkathi kugcinwa isiqephu samanje nesimo saso sokudlala.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Amakhophi esimo alondolozwe ngaphambi kwezinguquko zolayini. Ukubuyisela kuthatha indawo yokuthi Okulandelayo ngenkathi kugcinwa isiqephu samanje nesimo saso sokudlala.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Amanye amafayela awakwazanga ukuqinisekiswa ukuthi aphelele. Zagcinwa zingashintshiwe.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Hlunga iziqephu</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Umsindo nokudlidliza</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Isivinini kanye nemiphumela yomsindo</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Isivinini kanye nemiphumela yomsindo ingenziwa ngendlela oyifisayo ku-podcast ngayinye.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Isivinini nemiphumela</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Isithombe esiyisikwele, sendaba noma sokwakheka kwezwe</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Isithombe esiyisikwele, se-story noma esivundlile</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Qala endaweni yamanje</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Qala ukulalela</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Izinyathelo ze- Apple Podcasts, Spotify, Pocket Casts nezinye</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Yilokho okwamanje</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Isiqephu asikwazanga ukulayisha. Ilabhulali yakho ayishintshile.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Izenzo ezimbili zokuqala zivela esazisweni nasekukhiyeni isikrini. Android Auto angabonisa okuningi.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Isiqephu esidlalayo nethi Up Next zihlala zigcinwa.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Isiqephu esidlalayo nokuthi Okulandelayo zihlala zigcinwa.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Umshicileli akazange afake amanothi esiqephu.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Okulotshiweyo komshicileli akuqukethe umbhalo ofundekayo. Amanothi esiqephu asatholakala.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Itimu</string>
@@ -1093,20 +1102,20 @@
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Vala ukuze ubonise umsebenzi wobuciko we-podcast esikhundleni salokho</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Susa kungobo yomlando zonke iziqephu</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Khipha kungobo yomlando</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Okungagcwalisiwe</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Ukungafani okukhethiwe</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Okungafakwanga kufolda</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Yeka ukuthanda okukhethiwe</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Akudlalwa</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Okulandelayo</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Okulandelayo</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Oda Okulandelayo</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Swayipha Okulandelayo</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Ukuhleleka kokuthi Okulandelayo</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Ukuswayipha kokuthi Okulandelayo</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Kufika emaminithini amahlanu njengomsindo, ividiyo, ikhadi noma isixhumanisi</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Sebenzisa isixhumanisi</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Sebenzisa umkhawulo okungenani ubude obuncane.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Sebenzisa umkhawulo omkhulu okungenani olingana nomncane.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Sebenzisa okuzenzakalelayo kohlelo lokusebenza</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Sebenzisa okuzenzakalelayo kohlelo lokusebenza noma khetha imithetho yalo mbukiso.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Sebenzisa isivinini esihlukile nemiphumela yale podcast</string>
-    <string name="brink_ui_use_library_order_3b7603" formatted="false">Sebenzisa i-oda lelabhulali</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Sebenzisa ukuhleleka komtapowolwazi</string>
     <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Sebenzisa isibali sikhathi sakho sokugcina sesikhathi sokulala</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Isebenzisa inethiwekhi yakho yokulanda ngokuzenzakalela nezilungiselelo zebhethri</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">Ukuthuthukisa izwi</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Ngamanothi</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Sebenza nge Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Ungakwazi ukuvala leli shidi ngenkathi ukuhlola kuqhubeka.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ukudlala kwakho kwamanje, Okulandelayo Okulandelayo, okulandiwe nokulalela umlando awushintshile.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ukudlala kwakho kwamanje, Okulandelayo, okulandiwe nomlando wokulalela akushintshi.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Iziqephu zakho, okulandiwe, amabhukumaka nomlando wokulalela kuhlala kulabhulali.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Imibukiso oyilandelayo, iziqephu nokulandiwe kuhlala kulabhulali yakho. Izinhla zokudlalayo ezihlakaniphile ezisebenzisa le folda kufanele zihlelwe kuqala.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Ibhokisi lakho lokungenayo</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Igama lakho</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Ukulalela kwakho okulandelayo kuqala lapha</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Ulayini wakho wangaphambilini uvela lapha ngemva kokukhipha, ukusula, ukuhlunga noma ukushintsha iziqephu.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Ulayini wakho ucacile</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Ulayini wakho awunalutho</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Iziqephu zakho ezilondoloziwe zizovela lapha.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Umlando wakho wosesho kule foni uzosuswa.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Imibukiso yakho ephezulu</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Izihloko zakho</string>
     <string name="brink_youtube_empty">Awekho amavidiyo aqinisekisiwe atholakalayo kulo mthombo.</string>
     <string name="brink_youtube_link_label">YouTube isiteshi, uhlu lwadlalwayo, noma isixhumanisi sevidiyo</string>
-    <string name="brink_youtube_lookup">Bheka</string>
+    <string name="brink_youtube_lookup">Sesha</string>
     <string name="brink_youtube_open">Vula ku-YouTube</string>
     <string name="brink_youtube_open_link">Vula isixhumanisi esingu-YouTube</string>
     <string name="brink_youtube_podcasts">Amaphodikhasti ku- YouTube</string>

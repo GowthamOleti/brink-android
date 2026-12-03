@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Launcher anjeun bisa butuh sakedap pikeun mintonkeun ikon anyar</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Pamilih berkas teu bisa dibuka. Cobaan ékspor deui.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Témbongkeun deui hiji show samemeh nyumputkeun nu séjén.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Ditandaan geus diputer</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Playlist robah. Cobaan deui.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Épisode panganyarna teu bisa dimuat.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Pamundut puter ieu teu bisa réngsé. Cobaan Pilarian atawa pilih épisode.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Playback teu bisa nyambung. Buka deui Brink pikeun nyobaan deui.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Parobahan anjeun teu bisa disimpen. Cobaan deui.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Kamajuan ngadengekeun teu bisa disimpen. Cobaan deui.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Kamajuan ngadengekeun nu disimpen teu bisa dibaca. Eta geus disimpen pikeun pamulihan.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Euweuh épisode nu bisa diarsipkeun.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Aksi arsip Koropak teu bisa réngsé.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Parobahan Koropak geus disimpen. Daptar bakal dimuat deui sakedap deui.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Aksi arsip ieu teu bisa réngsé. Parobahan nu geus réngsé tetep disimpen.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Pangurusan undeuran teu bisa réngsé. Parobahan nu geus réngsé tetep disimpen.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Mindahkeun undeuran teu bisa réngsé. Undeuran nu geus dipindahkeun tetep disimpen.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Euweuh aplikasi nu bisa ngabagikeun ieu.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Nyieun klip anjeun…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Nyieun klip vidéo anjeun…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Statistik ngadengekeun diatur ulang</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Épisode ieu teu bisa dimimitian deui. Cobaan deui.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Playback teu bisa dimimitian di posisi éta. Toél Puter deui.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Salajengna robah. Toél Puter deui.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Playback teu bisa dimimitian bari ngajaga Salajengna. Cobaan deui.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Pilih épisode pikeun ngamimitian ngadengekeun.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Parobahan pustaka éta teu bisa disimpen.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Sampul bakal dianyarkeun nalika muncul</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Sampul teu bisa dianyarkeun. Cobaan deui.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Playback robah. Cobaan deui.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Salajengna dikosongkeun. Pulihkeun tina riwayat antrian.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Playback teu bisa diteuteurkeun. Cobaan deui.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Bab iklan ieu teu bisa diluncatan kalawan aman.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Playback robah. Buka deui aksi épisode.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Aksi épisode teu bisa réngsé. Cobaan deui.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Antrian robah, tapi riwayat bolaanana teu bisa disimpen.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Salajengna teu bisa diurutkeun. Cobaan deui.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Riwayat antrian ieu kagolong pustaka nu leuwih heubeul.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Riwayat antrian teu bisa dipulihkeun. Cobaan deui.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Dicabut tina Salajengna</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Playback robah samemeh éditan antrian. Cobaan deui.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Kutipan teu bisa ditetengger.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Polder tetengger teu bisa dihapus. Cobaan deui.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Riwayat ngadengekeun dihapus</string>
+    <string name="brink_msg_download_added_cb2f53">Undeuran ditambahkeun</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Undeuran ieu keur dipaké atawa aya dina Salajengna. Cabut tina Salajengna atawa tungtungan playback heula.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Sésakeun sahanteuna hiji bab dipilih.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Pilihan bab teu bisa disimpen.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Pilih ngaran jeung show nu sah pikeun koléksi ieu.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Édit playlist calakan nu maké polder ieu samemeh ngahapusna.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Épisode nu dipilih teu bisa dimuat.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Pilih épisode nu sadia dina pustaka ieu.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Aksi masal teu bisa réngsé. Parobahan anjeun nu geus réngsé tetep disimpen.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Salajengna kosong.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Urutan playlist teu bisa disimpen. Cobaan deui.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Cadangan pustaka diékspor. Berkas audio nu diimpor tetep aya dina parangkat ieu.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Pustaka anjeun dipulihkeun tina cadangan Android anjeun.</string>
+    <string name="brink_msg_file_renamed_1610cf">Berkas diganti ngaranna</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Sampul dianyarkeun</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Audio diimpor</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Euweuh nu kudu dirobah</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Euweuh nu diarsipkeun</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Euweuh nu aya dina Salajengna</string>
+    <string name="brink_msg_these_were_already_played_de8420">Ieu geus diputer</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Euweuh nu diputer</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Ieu geus dipikaresep</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Euweuh nu dipikaresep</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Ieu geus diundeur</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Euweuh nu boga undeuran pikeun dicabut</string>
+    <string name="brink_msg_episode_archived_e0ad04">Épisode diarsipkeun</string>
+    <string name="brink_msg_episode_unarchived_62130a">Arsip épisode dibolaan</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Euweuh épisode pikeun diarsipkeun</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Euweuh épisode nu diarsipkeun dina show ieu</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">undeuran nu dijaga atawa teu sadia tetep disimpen</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Sakabéh undeuran geus aya</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Undeuran anyar bakal disimpen ka kartu SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Undeuran anyar bakal disimpen ka panyimpenan telepon</string>
+    <string name="brink_msg_playing_on_a1b4b9">Muter dina %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Teu bisa muter dina %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Spiker teu ngajawab</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Daptar podcast teu bisa dijieun.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kartu teu bisa dijieun.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Kode QR teu bisa dijieun.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Klip teu bisa dijieun.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Klip vidéo teu bisa dijieun.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Rékap anjeun teu bisa dijieun.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostik teu bisa dijieun.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Cache streaming dihapus</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Sawaréh audio cache keur dipaké sarta tetep disimpen</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Undeuran ditambahkeun maké data sélulér lamun perlu</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Undeuran ieu teu bisa dimimitian ayeuna. Pariksa Wi-Fi jeung setélan Panghémat Data Android.</string>
+    <string name="brink_msg_playing_next_b23445">Diputer salajengna</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Dipindahkeun ka tungtung Salajengna</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Ditambahkeun ka Salajengna</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Salajengna geus dina urutan ieu</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Antrian diurutkeun. Panyimpenan bakal dicoba deui.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Antrian diurutkeun. Riwayat bolaan teu bisa disimpen.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Antrian diurutkeun · Bolaan dina riwayat Antrian</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Antrian robah. Buka deui riwayat antrian jeung cobaan deui.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Salajengna dipulihkeun</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Euweuh épisode pikeun ditambahkeun</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Riwayat bolaan teu bisa disimpen</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Kutipan ditetengger</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Moméntum ieu geus ditetengger</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Unggal épisode geus diputer</string>
+    <string name="brink_msg_download_removed_9f4bbd">Undeuran dicabut</string>
+    <string name="brink_msg_download_cancelled_ba5475">Undeuran dibolaan</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Aya nu salah. Cobaan deui.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Euweuh épisode anyar</string>
+    <string name="brink_msg_following_772802">Nuturkeun %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Geus aya dina %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">playlist</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Acak hurung. Épisode acak tina Salajengna bakal diputer salajengna.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Acak pareum</string>
+    <string name="brink_msg_added_to_b5883c">Ditambahkeun ka %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Pustaka Google dipulihkeun</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Pustaka iPhone diimpor: %1$s, %2$s, jeung %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Pustaka saacanna dipulihkeun</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Cadangan dipulihkeun. Pustaka saacanna bisa dipulihkeun tina Cadangan Pustaka.</string>
+    <string name="brink_msg_file_deleted_80bb63">Berkas dihapus</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Turutan show pikeun ngawangun feed anjeun</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Show anjeun geus anyar</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Cobaan deui show nu teu sadia</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Langganan teu bisa diékspor. Cobaan simpen berkas deui.</string>
+    <string name="brink_msg_unfollowed_ca1081">Eureun nuturkeun %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">vérsi Brink nu leuwih heubeul</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Pulihkeun pustaka saacanna?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Gantian pustaka ieu?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Ieu bakal mulangkeun pustaka ti samemeh pamulihan panungtungan anjeun. Pustaka anjeun ayeuna bakal disimpen minangka salinan pamulihan.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Cadangan ti %1$s eusina %2$s, %3$s, jeung %4$s, sarta kamajuan ngadengekeun anjeun. Daptar épisode dimuat deui tina feed unggal show. Ieu bakal ngagantian pustaka, profil, jeung préferénsi anjeun. Pustaka anjeun ayeuna bakal disimpen minangka salinan pamulihan. Berkas audio tetep aya dina telepon ieu.</string>
+    <string name="brink_msg_recover_4addbf">Pulihkeun</string>
+    <string name="brink_msg_replace_library_d569e7">Gantian pustaka</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">%1$d épisode diarsipkeun</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">%1$d épisode teu diarsipkeun deui</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">%1$d épisode diputer salajengna</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">%1$d épisode ditambahkeun ka Salajengna</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">%1$d épisode dicabut tina Salajengna</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">%1$d épisode ditandaan geus diputer</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">%1$d épisode ditandaan can diputer</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">%1$d épisode dipikaresep</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">%1$d épisode teu dipikaresep deui</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">%1$d undeuran ditambahkeun</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">%1$d undeuran dicabut</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d disimpen pikeun playback</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">%1$d undeuran dianyarkeun</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">%1$d undeuran dipindahkeun</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d tetep di lokasi aslina</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">%1$d ditambahkeun ka Salajengna</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">%1$d épisode teu sadia diluncatan</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">%1$d épisode anyar</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d diluncatan atawa teu sadia</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">%1$d épisode ditambahkeun ka %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">%1$d épisode disimpen ka “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">%1$d show</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">%1$d playlist</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">%1$d tetengger</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">%1$d podcast dituturkeun</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d geus dituturkeun</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d teu sadia</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">%1$d berkas dihapus</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">%1$d tina %2$d show dianyarkeun</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d keur dianyarkeun</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d euweuh feed panyipta</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">%1$d langganan podcast diékspor.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">%1$d podcast dituturkeun</item>
+    </plurals>
+</resources>

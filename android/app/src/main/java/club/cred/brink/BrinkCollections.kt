@@ -88,16 +88,17 @@ internal class BrinkCollectionsStore(private val context: Context) {
             ))
         }
         fun validate(value: BrinkCollections, knownShow: ((String) -> Boolean)? = null): BrinkCollections {
-            require(value.folders.size + value.smartPlaylists.size <= MAX_COLLECTIONS) { "At most $MAX_COLLECTIONS folders and smart playlists are supported" }
+            if (value.folders.size + value.smartPlaylists.size > MAX_COLLECTIONS)
+                throw BrinkUserArgumentFailure(BrinkNotice.plural(R.plurals.brink_ui2_collections_limit, MAX_COLLECTIONS))
             val allIds = value.folders.map { identifier(it.id) } + value.smartPlaylists.map { identifier(it.id) }
             require(allIds.distinct().size == allIds.size) { "Collection IDs must be unique" }
             val members = HashSet<String>()
             value.folders.forEach { folder ->
-                require(folder.name.isNotBlank() && folder.name.length <= 80) { "Folder name must contain 1–80 characters" }
-                require(folder.showIds.size <= MAX_MEMBERS) { "A folder has too many shows" }
+                brinkRequire(folder.name.isNotBlank() && folder.name.length <= 80, R.string.brink_ui2_folder_name_length)
+                brinkRequire(folder.showIds.size <= MAX_MEMBERS, R.string.brink_ui2_folder_too_many_shows)
                 folder.showIds.forEach { id ->
                     identifier(id)
-                    require(members.add(id)) { "A show can belong to only one folder" }
+                    brinkRequire(members.add(id), R.string.brink_ui2_folder_show_once)
                     require(knownShow == null || knownShow(id)) { "A folder references an unknown show" }
                 }
             }
@@ -106,7 +107,7 @@ internal class BrinkCollectionsStore(private val context: Context) {
                 it.validated()
                 BrinkSmartPlaylistCodec.validateRefs(it, knownShow ?: { true }, folders)
             }
-            require(encode(value).toString().length <= MAX_CHARS) { "Collection rules are too large to save safely" }
+            brinkRequire(encode(value).toString().length <= MAX_CHARS, R.string.brink_ui2_collections_too_large)
             return value
         }
         /** Local-only files are excluded consistently with the portable catalog. Keep empty

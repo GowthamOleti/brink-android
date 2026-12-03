@@ -36,6 +36,7 @@
     <string name="brink_profile_photo_failed">Your profile photo couldn’t be saved. Try again with a photo from your library.</string>
     <string name="brink_profile_photo_picker_failed">The photo picker couldn’t open. Try again.</string>
     <string name="brink_profile_system_notifications">System notifications</string>
+    <string name="brink_profile_backup_account_detail">Manage backups and browse saved versions.</string>
     <string name="brink_profile_theme">Light &amp; dark mode</string>
     <string name="brink_search_bookmarks">Search bookmarks</string>
     <string name="brink_stats_this_year">This year</string>

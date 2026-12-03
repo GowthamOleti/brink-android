@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Влизането в Apple не е достъпно в момента. Моля, опитайте отново.</string>
     <string name="brink_apple_sign_in_waiting">Завършете влизането с Apple във вашия браузър, след което се върнете към Brink.</string>
     <string name="brink_apple_signed_in">Входът с Apple е успешен</string>
-    <string name="brink_assistant_description">Намерете епизоди в Brink, управлявайте Up Next, запазвайте изтегляния и отметки, контролирайте възпроизвеждането и задавайте таймер за заспиване.</string>
+    <string name="brink_assistant_description">Намирайте епизоди в Brink, управлявайте „Следващи“, запазвайте изтегляния и отметки, управлявайте възпроизвеждането и задавайте таймер за заспиване.</string>
     <string name="brink_assistant_playback_channel">Заявки за възпроизвеждане</string>
     <string name="brink_assistant_playback_message">Докоснете известието Brink, за да отворите епизода, след което натиснете Пусни.</string>
     <string name="brink_assistant_playback_title">Отворете епизода в Brink</string>
@@ -106,7 +106,7 @@
     <string name="brink_bedtime_update">Актуализирайте таймера</string>
     <string name="brink_bottom_player">Долна навигация</string>
     <string name="brink_car_download_episode">Изтегли епизод</string>
-    <string name="brink_car_queue_last">Добавяне към края на „Напред“.</string>
+    <string name="brink_car_queue_last">Добавяне в края на „Следващи“</string>
     <string name="brink_car_queue_next">Пусни като следващ</string>
     <string name="brink_card_cover">Обложка</string>
     <string name="brink_card_editorial">Редакция</string>
@@ -115,7 +115,7 @@
     <string name="brink_card_preparing">Подготвя се визуализация...</string>
     <string name="brink_card_preview">Споделете визуализация на картата</string>
     <string name="brink_card_retry_preview">Повторен преглед</string>
-    <string name="brink_card_split">Сплит</string>
+    <string name="brink_card_split">Разделен</string>
     <string name="brink_card_style">стил</string>
     <string name="brink_continue_empty">Няма недовършени</string>
     <string name="brink_continue_empty_support">Епизодите, които започнете, ще се появят тук, след като преминете към нещо друго.</string>
@@ -183,8 +183,8 @@
     <string name="brink_empty_playlist">Този плейлист е празен</string>
     <string name="brink_empty_playlist_support">Използвайте менюто на епизод, за да го добавите към този плейлист.</string>
     <string name="brink_empty_playlists">Още няма плейлисти</string>
-    <string name="brink_empty_queue">Следващият е празен</string>
-    <string name="brink_empty_queue_search">Няма съответстващи епизоди в „Напред“.</string>
+    <string name="brink_empty_queue">Списъкът „Следващи“ е празен</string>
+    <string name="brink_empty_queue_search">Няма съответстващи епизоди в „Следващи“</string>
     <string name="brink_empty_recent_listening">Няма скорошно слушане</string>
     <string name="brink_empty_recent_listening_support">Слушайте епизод, за да видите активността от последните 30 дни тук.</string>
     <string name="brink_empty_search_support">Опитайте с друго търсене или изчистете полето за търсене.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Неизвестна дата на слушане</string>
     <string name="brink_history_yesterday">Вчера</string>
     <string name="brink_home_filter_priority">Приоритет</string>
-    <string name="brink_home_filter_releases">Изпускания на филтъра</string>
+    <string name="brink_home_filter_releases">Филтриране на новите издания</string>
     <string name="brink_home_filter_this_week">Тази седмица</string>
     <string name="brink_home_filter_yesterday">Вчера</string>
     <string name="brink_inbox_expected_empty">Днес или утре не се очакват публикации.</string>
@@ -235,13 +235,14 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Завършените абонаменти се запазват. Импортирайте файла отново, за да опитате отново; съществуващите следвания се пропускат.</string>
     <string name="brink_label_customize_inbox">Персонализирай Входящи</string>
     <string name="brink_label_delete">Изтриване на %1$s?</string>
+    <string name="brink_bookmark_delete_title">Да се изтрие ли тази отметка?</string>
     <string name="brink_label_downloaded">%1$d изтеглени</string>
     <string name="brink_label_episode_artwork">Обложка на епизода: %1$s</string>
     <string name="brink_label_episodes">%1$d епизода</string>
     <string name="brink_label_episodes_2">%1$s епизода</string>
     <string name="brink_label_filters">Филтри</string>
     <string name="brink_label_group">Групиране</string>
-    <string name="brink_label_hide_played">Скриване на игра</string>
+    <string name="brink_label_hide_played">Скриване на изслушаните</string>
     <string name="brink_label_hide_show_from_inbox">Скриване на шоуто от Inbox</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s не е изтеглен. Поточното предаване използва мобилни данни.</string>
     <string name="brink_label_length_genre_filters">Филтри за дължина и жанр</string>
@@ -258,13 +259,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Няма намерени високоговорители Sonos. Уверете се, че този телефон е на същия Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d от %2$d проверени · %3$d последвани · %4$d недостъпни</string>
     <string name="brink_label_page">страница %1$d</string>
-    <string name="brink_label_played_inactive">Играна: %1$s · Неактивна: %2$s</string>
+    <string name="brink_label_played_inactive">Изслушани: %1$s · Неактивни: %2$s</string>
     <string name="brink_label_podcast_import">Импортиране на подкаст</string>
     <string name="brink_label_preview_of_the_first_episodes">Визуализация на първите %1$d епизода</string>
     <string name="brink_label_releases_from">Издания от</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Премахнете %1$s и аудиото му от това устройство. Това не може да бъде отменено.</string>
     <string name="brink_label_remove_from">Премахване от %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Премахнете офлайн копия за до %1$d избрани епизода. Копията, които се възпроизвеждат в момента или в „Напред“, се запазват. Епизодите и запазените моменти остават във вашата библиотека.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Премахване на офлайн копията на най-много %1$d избрани епизода. Копията, които се възпроизвеждат в момента или са в „Следващи“, се запазват. Епизодите и запазените моменти остават във вашата библиотека.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Премахнете %1$d чакащи епизода. Възпроизвежданият епизод продължава да се възпроизвежда и можете да възстановите списъка от хронологията на опашката.</string>
     <string name="brink_label_rows">Редове</string>
     <string name="brink_label_saved_at">Запазено в %1$s</string>
@@ -275,11 +276,11 @@
     <string name="brink_label_selected">%1$d избрано</string>
     <string name="brink_label_share_podcasts">Споделете %1$d подкасти</string>
     <string name="brink_label_show">Предаване</string>
-    <string name="brink_label_shuffle_up_next">Разбъркайте след това</string>
+    <string name="brink_label_shuffle_up_next">Разбъркване на „Следващи“</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos предава директно звука на издателя. Изрязването на звука без звук и усилването на звука се прилагат само за този телефон.</string>
     <string name="brink_label_sort">Сортирай</string>
     <string name="brink_label_speaker_controls">Контроли на високоговорителите</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Говорители на това Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Високоговорители в тази Wi-Fi мрежа</string>
     <string name="brink_label_stop_and_continue_on_phone">Спрете и продължете по телефона</string>
     <string name="brink_label_stop_import">Спрете импортирането</string>
     <string name="brink_label_unhide">Покажи</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Няма предавания в тази папка</string>
     <string name="brink_library_find_follows">Намерете подкасти, за да започнете да изграждате своята библиотека.</string>
     <string name="brink_library_folder_actions">Действия с папки</string>
-    <string name="brink_library_folder_selected_count">Показва · %1$d избрано</string>
+    <string name="brink_library_folder_selected_count">Предавания · избрани: %1$d</string>
     <string name="brink_library_hide_played">Скрий възпроизведените предавания</string>
     <string name="brink_library_large_grid">Голяма решетка</string>
     <string name="brink_library_liked">Харесано</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">Сподели предавания</string>
     <string name="brink_library_show_played">Покажи възпроизведените предавания</string>
     <string name="brink_library_sort_by">Сортирай по</string>
-    <string name="brink_library_suggestions_empty">Предложенията се появяват, когато нерегистрираните предавания споделят категория.</string>
+    <string name="brink_library_suggestions_empty">Предложенията се появяват, когато предавания без папка имат обща категория.</string>
     <string name="brink_library_your_podcasts">Вашите подкасти</string>
     <string name="brink_link_accounts">Свържете Apple и Google акаунти</string>
     <string name="brink_link_already_linked">Един от тези акаунти вече има връзка към библиотека. Прекъснете тази връзка, преди да изберете друг акаунт.</string>
@@ -340,7 +341,7 @@
     <string name="brink_notification_refresh_channel">Опресняване на подкаст</string>
     <string name="brink_notification_refresh_progress">%1$d от %2$d показва</string>
     <string name="brink_notification_refreshing">Опресняване на подкасти</string>
-    <string name="brink_notification_reminder_body">Вашите подкасти и „Напред“ са готови, когато сте и вие.</string>
+    <string name="brink_notification_reminder_body">Вашите подкасти и „Следващи“ ви очакват, когато сте готови.</string>
     <string name="brink_notification_reminder_channel">Напомняния за слушане</string>
     <string name="brink_notification_reminder_title">Време е за добро слушане</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -358,7 +359,7 @@
     <string name="brink_onboarding_google">Продължете с Google</string>
     <string name="brink_onboarding_guest">Продължи без регистрация</string>
     <string name="brink_onboarding_import_action">Импортирай</string>
-    <string name="brink_onboarding_import_detail">Донесете подкастите, които вече следвате от Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Пренесете подкастите, които вече следвате в Pocket Casts и други приложения за подкасти.</string>
     <string name="brink_onboarding_import_progress">%1$d от %2$d проверени</string>
     <string name="brink_onboarding_import_skip">Пропуснете за сега</string>
     <string name="brink_onboarding_import_summary">%1$d следван · %2$d вече е следван · %3$d не е наличен</string>
@@ -392,13 +393,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Няма съответстващи предавания. Опитайте екранни снимки с видими пълни имена на предавания.</string>
     <string name="brink_onboarding_screenshot_read_as">Прочетете като %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink не можа да прочете тези екранни снимки. Изберете различни изображения и опитайте отново.</string>
-    <string name="brink_onboarding_screenshot_review">Преглед на мачове</string>
+    <string name="brink_onboarding_screenshot_review">Преглед на съвпаденията</string>
     <string name="brink_onboarding_screenshot_review_detail">Изберете предаванията, които искате да следвате.</string>
     <string name="brink_onboarding_screenshot_scanning">Търсене на имена на подкасти…</string>
     <string name="brink_onboarding_screenshot_tip_library">В Pocket Casts отворете Podcasts, докоснете менюто с три точки, след което изберете List под Layout.</string>
     <string name="brink_onboarding_screenshot_tip_names">Поддържайте имената на предаванията напълно видими. Можете да изберете до 10 екранни снимки.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink чете изображенията на това устройство и използва вероятни имена на показване за търсене в директория.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Прегледайте мачовете и изберете кои предавания да следвате.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Прегледайте съвпаденията и изберете кои предавания да следвате.</string>
     <string name="brink_onboarding_screenshot_title">Качи снимки на екрана</string>
     <string name="brink_onboarding_screenshot_unavailable">Подкаст търсенето не е налично. Свържете се отново и опитайте отново.</string>
     <string name="brink_onboarding_search">Търси подкасти</string>
@@ -409,13 +410,15 @@
     <string name="brink_onboarding_start">Започнете да слушате</string>
     <string name="brink_onboarding_suggestions">Избери подкасти за следване</string>
     <string name="brink_onboarding_suggestions_detail">За начало следвай няколко предавания. Лентата ти расте около тях.</string>
+    <string name="brink_onboarding_follow_requirement">Следвай поне %1$d подкаста, за да завършиш настройката на Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d от %2$d подкаста</string>
     <string name="brink_onboarding_tap_to_continue">Докосни където и да е, за да продължиш</string>
     <string name="brink_onboarding_top_chart">Топ в %1$s</string>
     <string name="brink_onboarding_topics">Избери това, което обичаш</string>
     <string name="brink_onboarding_topics_detail">Докосни темите, които са за теб. Brink продължава да учи, докато слушаш.</string>
     <string name="brink_open_show">Отвори предаването</string>
     <string name="brink_playback_audio">Скорост и звук</string>
-    <string name="brink_playback_autoplay">Продължете да играете след Up Next</string>
+    <string name="brink_playback_autoplay">Продължаване на възпроизвеждането след „Следващи“</string>
     <string name="brink_playback_custom_audio">Персонализирайте скоростта и звука</string>
     <string name="brink_playback_custom_skip">Персонализирайте бутоните за пропускане</string>
     <string name="brink_playback_defaults_summary">Използва се от подкасти, които следват настройките по подразбиране на приложението.</string>
@@ -439,7 +442,7 @@
     <string name="brink_player_move_later">Преместете %1$s по-късно</string>
     <string name="brink_player_move_to_top_of_more">Преместете %1$s в горната част на Още</string>
     <string name="brink_player_position">Позиция на възпроизвеждане</string>
-    <string name="brink_player_prioritize_more_actions">Дайте приоритет на повече действия</string>
+    <string name="brink_player_prioritize_more_actions">Приоритетни действия в „Още“</string>
     <string name="brink_player_prioritize_more_actions_hint">Изберете кои преки пътища да се показват първи в Още.</string>
     <string name="brink_player_speed_description">Скорост на възпроизвеждане, %1$s пъти</string>
     <string name="brink_player_strip">Лента на плейъра</string>
@@ -456,7 +459,7 @@
     <string name="brink_podcast_settings_pin_summary">Отворете този подкаст от началния екран</string>
     <string name="brink_podcast_settings_playback_summary">Скорост, звук и прескачане</string>
     <string name="brink_podcast_settings_playlists_summary">Включете този подкаст в интелигентни плейлисти</string>
-    <string name="brink_podcast_settings_priority">Дайте приоритет на Home</string>
+    <string name="brink_podcast_settings_priority">Приоритет в „Начало“</string>
     <string name="brink_podcast_settings_queue_summary">Добавяй новите епизоди в Следващи</string>
     <string name="brink_podcast_settings_sort_group">Сортиране и групиране</string>
     <string name="brink_podcast_settings_title">Настройки на подкаст</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">Инструментът за избор на снимки не можа да се отвори. Опитайте отново.</string>
     <string name="brink_profile_remove_photo">Премахване на снимка</string>
     <string name="brink_profile_system_notifications">Системни известия</string>
+    <string name="brink_profile_backup_account_detail">Управление на резервните копия и преглед на запазените версии.</string>
     <string name="brink_profile_theme">Светъл и тъмен режим</string>
     <string name="brink_profile_view_stats">Виж статистиката на слушането</string>
     <string name="brink_publisher_ad_skip">Пропускане на маркирана от издател реклама</string>
@@ -476,17 +480,17 @@
     <string name="brink_queue_history_add_missing">Добавяне на липсващи епизоди</string>
     <string name="brink_queue_history_replace">Замени Следващи</string>
     <string name="brink_queue_history_replace_description">Запазените епизоди ще заменят чакащите епизоди. Възпроизвежданият ви епизод остава там, където е.</string>
-    <string name="brink_queue_history_replace_title">Да замените ли вашата опашка нагоре?</string>
+    <string name="brink_queue_history_replace_title">Да замените ли опашката „Следващи“?</string>
     <string name="brink_queue_open_inbox">Отвори Входящи</string>
     <string name="brink_queue_play_time">Игра · %1$s</string>
     <string name="brink_queue_row_time_left">%1$s остава</string>
     <string name="brink_queue_search">Търси в Следващи</string>
     <string name="brink_queue_search_count">%1$d от %2$d епизода съвпадат</string>
-    <string name="brink_queue_search_failed">Напред не може да се търси</string>
+    <string name="brink_queue_search_failed">Търсенето в „Следващи“ не бе успешно</string>
     <string name="brink_queue_search_hint">Шоу, епизод или бележка</string>
-    <string name="brink_queue_searching">Следва търсене...</string>
+    <string name="brink_queue_searching">Търсене в „Следващи“…</string>
     <string name="brink_queue_time_known">%1$s · %2$s известен</string>
-    <string name="brink_queue_time_left">%1$s · %2$s ляво</string>
+    <string name="brink_queue_time_left">%1$s · остават %2$s</string>
     <string name="brink_search_bookmarks">Търси отметки</string>
     <string name="brink_search_collection">Търси епизоди</string>
     <string name="brink_search_downloads">Търси в изтеглянията</string>
@@ -495,8 +499,8 @@
     <string name="brink_select_shown">Изберете показано</string>
     <string name="brink_settings_home_sections">Секции в Начало</string>
     <string name="brink_settings_update_preferences">Обнови предпочитанията</string>
-    <string name="brink_show_listened">%1$s от %2$s слушаха</string>
-    <string name="brink_show_listened_unknown_duration">%1$s слушаше</string>
+    <string name="brink_show_listened">Изслушани %1$s от %2$s</string>
+    <string name="brink_show_listened_unknown_duration">Изслушани %1$s</string>
     <string name="brink_sleep_timer_notification">Brink таймер за заспиване</string>
     <string name="brink_sleep_timer_remaining">Оставащо време</string>
     <string name="brink_stats_all_time">За цялото време</string>
@@ -511,7 +515,12 @@
     <string name="brink_strip_timer_off">Таймерът е изключен</string>
     <string name="brink_strip_timer_on">Таймерът е включен</string>
     <string name="brink_sync_checking">Проверява се Google Drive за вашата библиотека...</string>
-    <string name="brink_sync_continue_offline">Продължете, докато синхронизирането предстои</string>
+    <string name="brink_sync_continue_offline">Продължете, докато Brink проверява</string>
+    <string name="brink_sync_recovery_waiting">Изчаква се вашата библиотека да е готова за възстановяване</string>
+    <string name="brink_sync_recovery_review">В този акаунт в Google е намерено резервно копие</string>
+    <string name="brink_sync_recovery_permission">Разрешете достъп до Google Drive, за да се потърси резервното ви копие на Brink</string>
+    <string name="brink_sync_recovery_failed">Brink не успя да провери за резервно копие. Библиотеката ви е в безопасност на този телефон.</string>
+    <string name="brink_sync_recovery_retry">Проверка за резервно копие</string>
     <string name="brink_sync_failed">Google синхронизирането не можа да завърши. Вашата местна библиотека е запазена на този телефон.</string>
     <string name="brink_sync_no_backup">Все още няма запазена библиотека в този акаунт в Google</string>
     <string name="brink_sync_now">Синхронизирай сега</string>
@@ -528,22 +537,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Тихо известие, докато Brink проверява подкасти. Изисква известията да бъдат разрешени.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Едно шоу може да бъде в една папка.</string>
     <string name="brink_ui_about_4efca0" formatted="false">За</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Отчитайте скоростта на възпроизвеждане в оставащото време на играча</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Отчитане на скоростта на възпроизвеждане в оставащото време в плейъра</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Действия</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Добавете отметка, за да се върнете към точния й час или запишете бележка.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Добавете епизоди към „Напред“ от техните менюта.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Добавяйте епизоди в „Следващи“ от техните менюта.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Добавете бъдещи издания от избрани подкасти. Съществуващите епизоди не се добавят, когато активирате правило.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Добавете импортирани файлове към „Напред“.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Добавяне на импортираните файлове в „Следващи“</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Добавете нови епизоди</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Добавете контроли за възпроизвеждане и директни маршрути към вашата библиотека.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Добавете шоу към началния екран</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Добавяне към края на „Напред“.</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Добавяне в края на „Следващи“</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Добавяне към плейлиста</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Добави в опашката</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Регулирайте оставащото време</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Допълнителни</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">След 24 часа. Запазва ръчни копия, харесвания, отметки и „Напред“.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">След 24 часа. Поддържа ръчни изтегляния, харесвания, отметки и епизоди в Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">След 24 часа. Запазва ръчните копия, харесванията, отметките и „Следващи“.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">След 24 часа. Запазва ръчните изтегляния, харесванията, отметките и епизодите в „Следващи“.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Всички</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Всички последвани предавания</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Всички подкасти</string>
@@ -551,7 +560,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Правила за разрешаване на фоново изтегляне</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Вече използвате Brink? Възстановете вашата библиотека</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Също така нулирайте персонализираните настройки на списъка с епизоди, когато променяте настройки по подразбиране</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Винаги показвайте следващото в тъмни цветове</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Винаги показвай „Следващи“ в тъмни цветове</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Празна селекция включва всички последвани предавания.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Незадължително напомняне на този телефон; доставката може да се забави от Android контролите на батерията.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Всяка папка</string>
@@ -567,7 +576,7 @@
     <string name="brink_ui_apply_31e392" formatted="false">Кандидатствайте</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Прилагане на промените към</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Прилагане към съществуващи подкасти</string>
-    <string name="brink_ui_archive_534112" formatted="false">Архив...</string>
+    <string name="brink_ui_archive_534112" formatted="false">Архивиране…</string>
     <string name="brink_ui_archive_66f480" formatted="false">Архивирай</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Архивирайте всички изиграни епизоди...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Архивиране и съхранение</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Архив изиграни епизоди</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Архивираните епизоди са скрити от емисията ви. Офлайн копията и чакащите записи в опашка се премахват; историята на слушане, харесванията и отметките остават запазени.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Архивира възпроизвеждания епизод и възпроизвежда следващия</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Подредете поръчка по поръчка...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Подреждане в собствен ред…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Илюстрации и контроли за възпроизвеждане</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Произведения на изкуството на заключен екран</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Попитайте, преди да пуснете епизод, който не е изтеглен</string>
@@ -587,7 +596,7 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Лимит за автоматично добавяне</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Автоматичен архив</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Автоматично изтегляне</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Автоматичният архив запазва текущия епизод, следващ и отметки. Възстановените епизоди са защитени от ограничението за епизоди.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Автоматичното архивиране запазва текущия епизод, „Следващи“ и отметките. Възстановените епизоди са защитени от ограничението за брой епизоди.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Автоматичните резервни копия използват връзка без измерване</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Автоматичното архивиране ще спре. Вашите съществуващи резервни копия в облак и локална библиотека ще бъдат запазени.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Автоматично ограничение за изтегляне на шоу</string>
@@ -596,15 +605,15 @@
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Автоматичните резервни копия на Диск ще спрат на този телефон. Вашата библиотека тук и вашите резервни копия в Google Drive се пазят.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Автоматично изтегляне на плейлисти</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Настройките за автоматична опашка не можаха да се заредят.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Автоматичните правила запазват текущия епизод, „Напред“ и отметките. Харесаните епизоди се запазват, освен ако не са активирани по-горе. Деархивирането възстановява видимостта без повторно изтегляне.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Автоматично напред</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Автоматични следващи подкасти</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Автоматичните правила запазват текущия епизод, „Следващи“ и отметките. Харесаните епизоди се запазват, освен ако това не е включено по-горе. Разархивирането възстановява видимостта без повторно изтегляне.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Автоматични „Следващи“</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Подкасти за автоматични „Следващи“</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Автоматичната работа чака подходяща батерия и съхранение. Android може да го забави. Кешът за поточно предаване е временен; използвайте Изтегляне за запазено офлайн копие.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Автоматично следвайте подкаст, когато пуснете един от неговите епизоди</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Автоматично пускане</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Налични издания от предаванията, които следваш.</string>
     <string name="brink_ui_back_76900f" formatted="false">Назад</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Обратно към играча</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Обратно към плейъра</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Назад към плейлистите</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Назад към хронологията на опашката</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Назад към настройките</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink изтегля отново всеки запазен епизод на новото място и премахва старото копие. Епизодите се предават, докато новото им копие приключи.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink за Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink няма акаунти, реклами, анализи или проследяване. Вашата библиотека, история на слушане и статистика остават на този телефон;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink остава черен, бял и сив; произведението на изкуството доставя цвета.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink остава черен, бял и сив; цвета придават обложките.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink уебсайт</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Кеширайте целия епизод по време на поточно предаване</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Отказ</string>
@@ -632,21 +641,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Промяна на таймера</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Промените важат за този подкаст</string>
     <string name="brink_ui_chapters_983137" formatted="false">Глави</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Проверявайте за нови епизоди за предупреждения, автоматични следващи и изтегляния. Отварянето на предаване винаги го опреснява.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Проверка за нови епизоди за известия, автоматични „Следващи“ и изтегляния. Отварянето на предаване винаги го опреснява.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Изберете Brink Android резервно копие</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Изберете колекция от библиотеката.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Изберете нова продължителност или край</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Изберете предварително зададено или задайте персонализирано обратно броене.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Изберете папка</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Изберете как времето за лягане да започне отново.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Изберете колко далеч играчът скача назад и напред.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Изберете колко далеч плейърът прескача назад и напред.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Изберете интервали за този подкаст</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Изберете файл OPML.</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Изберете подкасти</string>
     <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Изберете преки пътища и техния ред. Други остават под Още.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Изберете предавания</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Изберете предавания от техните настройки за шоу. Съществуващите изтегляния се запазват, когато това ограничение се промени.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Изберете бутона на основния ред и плъзнете първата опашка. Явното възпроизвеждане и действията на опашката остават в Още.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Изберете основния бутон на реда и първото плъзгане в опашката. Изричните действия „Пусни“ и тези за опашката остават в „Още“.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Изберете звука и вибрацията за новия епизод в настройките Android.</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Изберете теми, за да персонализирате откриването</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Изберете до 100 подкаста. Получателите могат да импортират този OPML файл; съдържа връзки към емисии и няма история на слушане.</string>
@@ -671,7 +680,7 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Затвори плейъра</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Затвори търсенето</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Затваряне на избора</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Затваряне на показване на отметки</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Затваряне на отметките на предаването</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Цвят</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Компактна джаджа за плейър</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Свържи се Google Drive</string>
@@ -688,7 +697,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Текущ епизод</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Текущ таймер</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Персонализирани медийни действия</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">По поръчка</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Собствен ред</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Персонализирано възпроизвеждане</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Персонализирани интервали за пропускане</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Ежедневно напомняне за слушане</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Прекъсни връзката</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Прекъсване на връзката Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Прекъсване на връзката Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Открийте и търсете регион</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Регион за откриване и търсене</string>
     <string name="brink_ui_display_34e108" formatted="false">Дисплей</string>
     <string name="brink_ui_done_11a676" formatted="false">Готово</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Изтеглете всички...</string>
@@ -716,14 +725,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Изтеглете сега · разреши мобилни данни</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Автоматично изтегляне на плейлисти</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Изтеглете подкаста и обложката на епизода отново</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Изтеглете Up Next автоматично</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Изтеглете напред</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Автоматично изтегляне на „Следващи“</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Изтегляне на „Следващи“</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Изтеглете, когато следвате</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Изтегляния</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Изтегляния на мобилни данни</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Пряк път за изтегляне</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Продължителност</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Поръчките за продължителност отчитат вече прослушаното време.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Подрежданията по продължителност отчитат вече изслушаното време.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Редактиране на името</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Край на възпроизвеждането</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Епизодични действия</string>
@@ -751,7 +760,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Намерете в препис</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Намерете подкасти</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Намира завършени подкаст файлове и възстановява техните офлайн връзки. Аудиото се съхранява на това устройство; нищо не се изтегля или изтрива.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Завършете този епизод и пуснете следващия в „Напред“.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Довърши този епизод и пусни следващия от „Следващи“</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Коригирайте изтеглянията</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Име на папката</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Папки</string>
@@ -761,14 +770,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Следвайте емисия RSS.</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Следвайте всеки подкаст в експортиран абонаментен файл</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Следвайте възпроизвеждането</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Следвайте предаванията, които играете</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Следени предавания, харесвания, следващо, плейлисти, отметки, напредък на слушане, профил и предпочитания. Изтеглените аудио файлове и импортираните аудио файлове остават на вашия телефон. Резервните копия са лични данни на приложения във вашия Google Drive; те не се синхронизират с iCloud или не обединяват промените между устройствата.</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Следване на предаванията, които пускате</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Следвани предавания, харесвания, „Следващи“, плейлисти, отметки, напредък на слушане, профил и предпочитания. Изтеглените аудиозаписи и импортираните аудиофайлове остават на телефона ви. Резервните копия са лични данни на приложението във вашия Google Drive; те не се синхронизират с iCloud и не обединяват промените между устройствата.</string>
     <string name="brink_ui_following_344b42" formatted="false">Следваш</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Получавайте сигнал, когато това предаване пусне епизод</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Отиди да покажеш</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Към предаването</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive архивиране и преносими файлове за възстановяване</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Групови епизоди</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Групирайте нерегистрирани предавания, които споделят категория. Нищо не се променя, докато не създадете папка.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Групиране на епизодите</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Групиране на предаванията без папка, които имат обща категория. Нищо не се променя, докато не създадете папка.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Ръководства и данни за контакт</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Хаптична обратна връзка</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Имате проблеми?</string>
@@ -776,9 +785,9 @@
     <string name="brink_ui_help_b79cac" formatted="false">Помощ</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Помощ в мрежата</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Скриване на известието при пауза</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Скрийте избраните епизоди, премахнете техните офлайн копия и ги премахнете от „Напред“. Текущият епизод се запазва. Харесванията, отметките и историята на слушане остават запазени. Разархивирането не се изтегля отново.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Скрийте този епизод и премахнете изтеглянето му и чакащия запис в „Напред следващ“. Състоянието на слушане, харесванията и отметките остават запазени. Текущият епизод се запазва.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Скрийте този епизод, премахнете офлайн копието му и го премахнете от „Напред“. Текущият епизод се запазва. Харесванията, отметките и историята на слушане остават запазени.</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Скриване на избраните епизоди, премахване на офлайн копията им и премахването им от „Следващи“. Текущият епизод се запазва. Харесванията, отметките и историята на слушане остават запазени. Разархивирането не ги изтегля отново.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Скриване на този епизод и премахване на изтеглянето му и чакащия му запис в „Следващи“. Състоянието на слушане, харесванията и отметките остават запазени. Текущият епизод се запазва.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Скриване на този епизод, премахване на офлайн копието му и премахването му от „Следващи“. Текущият епизод се запазва. Харесванията, отметките и историята на слушане остават запазени.</string>
     <string name="brink_ui_history_0e7696" formatted="false">История</string>
     <string name="brink_ui_home_3a7869" formatted="false">Начало</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Начален екран</string>
@@ -799,8 +808,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Наследете реда на сортиране и групиране по подразбиране</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Интелигентно възобновяване на възпроизвеждането</string>
     <string name="brink_ui_interests_756aae" formatted="false">Интереси</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Въведение, край и резюме</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Съхранявайте копие на текущия епизод и „Напред“ като плейлист. Самият Up Next не се променя.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Интро, аутро и продължаване</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Запазване на копие на текущия епизод и „Следващи“ като плейлист. Самият списък „Следващи“ не се променя.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Запазете копие на файла</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Запазете най-новите епизоди</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Поддържа екрана буден</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Библиотека</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Лицензи и бележки за софтуер с отворен код, включени в Brink. Включените изходни файлове са налични по-долу.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Лицензи и потвърждения на източника</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Като избрано</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Харесване на избраните</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Само харесани епизоди</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Лимит за шоу</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Име на списък</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Слушайте няколко епизода и най-добрите ви предавания ще се появят тук.</string>
     <string name="brink_ui_listened_320591" formatted="false">Изслушано</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Време за напомняне за слушане</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Времето за слушане включва историята на слушане на този телефон. Запазеното време се брои от началото на статистиката. Статистиката не е част от архивирането.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Времето за слушане включва историята на слушане на този телефон. Спестеното време се брои от началото на статистиката. Статистиката се включва в резервните копия; възстановяването на копие заменя статистиката на този телефон.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Общият брой слушания, спестеното време и годишното ви обобщение започват отново от нула. Историята на слушане се запазва.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Заредете още подкасти</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Зареждат се глави...</string>
@@ -834,10 +843,10 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Управление на изтеглянията</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Ръчно почистване</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ръчните изтегляния използват настройката за мобилни данни по-горе</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ръчните изтегляния използват настройката за мобилни данни в Съхранение и използване на данни</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ръчните изтегляния използват настройката за мобилни данни в „Хранилище и данни“</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Маркирайте като изиграно</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Марк игра</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Маркирай неиграно</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Отбележи като изслушан</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Отбележи като неизслушан</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Макс. минути</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Ред за медийни действия</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Мин. минути</string>
@@ -849,10 +858,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Премести по-напред</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Преместване на съществуващи изтегляния</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Премести по-назад</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Преместване показва нагоре или надолу. Нови предавания се присъединяват към края.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Местете предаванията нагоре или надолу. Новите предавания се добавят в края.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Преместването на предаване тук го премахва от предишната му папка.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Име</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Роден материал 3 Експресивен · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Нативен Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Действия за нов епизод</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Нови епизоди</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Нова папка</string>
@@ -876,9 +885,9 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Още няма нищо тук</string>
     <string name="brink_ui_notifications_788011" formatted="false">Известия</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Известия и контроли за медии</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Сега се играе</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Сега се възпроизвежда</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">на слушане</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off запазва изтеглянията на епизоди, които сте харесали</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Когато е изключено, изтеглянията на харесаните епизоди се запазват</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Слушане офлайн</string>
     <string name="brink_ui_older_03281c" formatted="false">По-стари</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Няма налични онлайн резултати</string>
@@ -887,12 +896,12 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Само по време на зареждане</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Отворете епизоди, запазени на това устройство</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Отвори библиотеката</string>
-    <string name="brink_ui_open_player" formatted="false">Отворен плейър</string>
+    <string name="brink_ui_open_player" formatted="false">Отваряне на плейъра</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Отворете плейъра, когато възпроизвеждането започне</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Лицензи с отворен код</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Отвори Следващи</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Начален епизод…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Отваря в момента в Brink</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Отваряне на епизода…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Отваря се на този момент в Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Не е задължително. Brink няма сървъри: вашият акаунт остава на този телефон, а резервните копия отиват само в частна папка във вашия Диск.</string>
     <string name="brink_ui_order_6be090" formatted="false">Ред</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Поставете уеб адрес, който обслужва OPML файл</string>
@@ -901,11 +910,11 @@
     <string name="brink_ui_play_436e61" formatted="false">Пусни</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Възпроизвеждане на кратък тон, когато се запише показалец на слушалки</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Пусни епизод</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Играй последен</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Играйте най-новото</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Пусни последен</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Пусни най-новия</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Пусни като следващ</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Възпроизвеждане на известия</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Възпроизвеждане на следващо при докосване</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Възпроизвеждане върху известията</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Пускане на „Следващи“ при докосване</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Възпроизвеждане на видео като аудио</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Възпроизвеждане</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Възпроизвеждането е променено. Опитайте да отворите тези действия отново.</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Бутони за предишен и следващ на слушалки, автомобили и Bluetooth устройства</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Предишните и следващите команди се прилагат за всеки подкаст, включително Bluetooth устройства.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Предишен бутон</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Дайте приоритет на точността на търсене</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Приоритет на точността при превъртане</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Приоритетно предаване</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Поверителност</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Политика за поверителност</string>
@@ -978,7 +987,7 @@
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Вашата библиотека се възстановява...</string>
     <string name="brink_ui_resume_listening" formatted="false">Възобновете слушането</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Пряк път за възобновяване на слушането</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Възобновяване на превъртането назад</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Превъртане назад при продължаване</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Задържане</string>
     <string name="brink_ui_retry_942087" formatted="false">Опитай отново</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Опитайте отново подробности за епизода</string>
@@ -1040,26 +1049,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Влезли сте с Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Пропусни назад</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Бутони за пропускане</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Пропуснете контролите</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Бутони за прескачане</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Пропуснете декодирането на видео във видео подкасти, за да спестите данни и батерия</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Пропусни напред</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Пропусни въведението</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Пропуснете outro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Пропускане на аутрото</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Пропуснете мълчанието</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">По-бавно, но точно търсене в някои MP3 файлове. Отнася се за следващия зареден епизод.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">По-бавно, но точно превъртане в някои MP3 файлове. Важи за следващия зареден епизод.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Интелигентни плейлисти</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Моментни снимки, запазени преди промени в опашката. Възстановяването замества Up Next, като запазва текущия епизод и състоянието му на възпроизвеждане.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Моментни снимки, запазени преди промени в опашката. Възстановяването заменя „Следващи“, като запазва текущия епизод и състоянието на възпроизвеждането му.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Някои файлове не можаха да бъдат проверени като пълни. Те бяха запазени непроменени.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Сортирай епизодите</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Звук и вибрации</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Скорост и аудио ефекти</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Скоростта и аудио ефектите могат да бъдат персонализирани за всеки подкаст.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Скорост и ефекти</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Квадратно, сюжетно или пейзажно изображение</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Квадратно изображение, за история или хоризонтално</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Започнете от текущата позиция</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Започнете да слушате</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Стъпки за Apple Podcasts, Spotify, Pocket Casts и други</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Спрете и затворете този епизод. Up Next остава.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Спиране и затваряне на този епизод. „Следващи“ остава.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Спрете на естествена почивка вместо на определено време.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Хранилище</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Слушай онлайн</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Това е всичко за момента</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Епизодът не можа да се зареди. Вашата библиотека е непроменена.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Първите две действия се появяват в екрана за известия и при заключване. Android Auto може да покаже повече.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Възпроизвежданият епизод и „Напред“ винаги се запазват.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Възпроизвежданият епизод и „Следващи“ винаги се запазват.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Издателят не е включил бележки за епизодите.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Преписът на издателя не съдържа четим текст. Бележките за епизодите все още са налични.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Тема</string>
@@ -1093,16 +1102,16 @@
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Изключете, за да покажете вместо това произведението на подкаста</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Деархивирайте всички епизоди</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Извади от архива</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Некартолисан</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">За разлика от избраните</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Без папка</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Премахване на харесването на избраните</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Невъзпроизвеждани</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Следва</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Следващи</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Нагоре Следваща поръчка</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Нагоре Следващ плъзгане</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Ред в „Следващи“</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Плъзгане в „Следващи“</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">До пет минути като аудио, видео, карта или връзка</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Използвайте връзка</string>
-    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Използвайте максимума поне толкова дълго, колкото минимума.</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Максимумът трябва да е поне колкото минимума.</string>
     <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Използвайте настройките по подразбиране на приложението</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Използвайте настройките по подразбиране на приложението или изберете правила за това шоу.</string>
     <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Използвайте различна скорост и ефекти за този подкаст</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Какво се запазва</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Какво се открои?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Когато лимитът е достигнат</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Когато Up Next приключи, продължете да пускате следващия непуснат епизод от шоуто, плейлиста, изтеглянията или списъка с харесвани, от който последно сте играли</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Когато „Следващи“ свърши, продължи с пускането на следващия неизслушан епизод от предаването, плейлиста, „Изтегляния“ или списъка „Харесано“, от които сте слушали последно</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Докато аудиото се възпроизвежда и Brink е отворен</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Само Wi-Fi</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget за широк плейър</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">С бележки</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Работя с Google Drive...</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Можете да затворите този лист, докато проверката продължава.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Вашето текущо възпроизвеждане, следващо, изтеглянията и хронологията на слушане остават непроменени.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Текущото ви възпроизвеждане, „Следващи“, изтеглянията и историята на слушане остават непроменени.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Вашите епизоди, изтегляния, отметки и хронология на слушане остават в библиотеката.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Следените от вас предавания, епизоди и изтегляния остават във вашата библиотека. Интелигентните плейлисти, използващи тази папка, трябва първо да бъдат редактирани.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Твоите Входящи</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Твоето име</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Следващото ви добро слушане започва тук</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Предишната ви опашка се появява тук след премахване, изчистване, сортиране или замяна на епизоди.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Опашката ти е чиста</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Опашката ти е празна</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Вашите запазени епизоди ще се появят тук.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Вашата хронология на търсенията на този телефон ще бъде премахната.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Твоите топ предавания</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Вашите теми</string>
     <string name="brink_youtube_empty">Няма налични потвърдени видеоклипове за този източник.</string>
     <string name="brink_youtube_link_label">YouTube канал, плейлист или видео връзка</string>
-    <string name="brink_youtube_lookup">Погледни нагоре</string>
+    <string name="brink_youtube_lookup">Потърси</string>
     <string name="brink_youtube_open">Отвори в YouTube</string>
     <string name="brink_youtube_open_link">Отворете връзка YouTube.</string>
     <string name="brink_youtube_podcasts">Подкасти на YouTube</string>

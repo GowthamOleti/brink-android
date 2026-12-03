@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">नोंथांनि लन्चारआ आइकन गोदानखौ नुनो अख्रा सोलोंथाइ लाग्गोन</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">फाइल पिकारखौ खेवनो हायै। एक्सपोर्ट फिन खालाम।</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">अन्जा शो गिदिङनो सिगां शो गिदिङै उन्दुखौ फिन नुथाय।</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">दामनाय जादों</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">प्लेलिस्ट सावरायजादों। फिन नाजा।</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">जोबोद एपिसोडखौ लोड खालामनो हायै।</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">बे प्लेबेक अनुरोधखौ जोबथा खालामनो हायै। सार्च नाजा एबा एपिसोड बायख।</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">प्लेबेकआ कनेक्ट जानो हायै। Brinkखौ फिन खेव आरो नाजा।</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">नोंनि सावरायनायखौ सेव खालामनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">दामनाय प्रोग्रेसखौ सेव खालामनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">नोंनि सेव खालाम दामनाय प्रोग्रेसखौ फोरनो हायै। रिकभारिनि थाखाय थानाय जादों।</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">आर्काइभ खालामनो एपिसोड नङा।</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Inbox आर्काइभ खालामनाय जोबथानो हायै।</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Inbox सावरायनाय सेव जादों। लिस्टआ सुबुं रिफ्रेश जाबाय।</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">बे आर्काइभ खालामनायआ जोबथानो हायै। जोबथा जानाय सावरायफोर थानाय जादों।</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">डाउनलोड मेनेज खालामनायआ जोबथानो हायै। जोबथा जानाय सावरायफोर थानाय जादों।</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">डाउनलोडफोर सोलायनायआ जोबथानो हायै। सोलायजानाय फोरबो थानाय जादों।</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">बेखौ सेयार खालामनो एप नङा।</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">नोंनि क्लिप दावबायनो…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">नोंनि भिडिअ क्लिप दावबायनो…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">दामनाय स्टेट्सफोर रिसेट जादों</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">बे एपिसोडखौ फिन सोलोंनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">बे थाखायाव प्लेबेक सोलोंनो हायै। फिन Play टेप खालाम।</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">उननि सावरायजादों। फिन Play टेप खालाम।</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">उननिखौ हाबायनायाव प्लेबेक सोलोंनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">दामनाय सोलोंनो एपिसोड बायख।</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">बे बिजाब बुथुमसालिनि सावरायनायखौ सेव खालामनो हायै।</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">आर्टवर्कआ नुजानाय बादिया रिफ्रेश जाबाय</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">आर्टवर्कखौ रिफ्रेश खालामनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">प्लेबेक सावरायजादों। फिन नाजा।</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">उननि सिम जादों। उननि हिस्ट्री निफ्राय फिन आन।</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">प्लेबेक थानो हायै। फिन नाजा।</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">बे एड चेप्टारखौ सोरजिनै स्किप खालामनो हायै।</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">प्लेबेक सावरायजादों। एपिसोड खालामनायफोरखौ फिन खेव।</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">एपिसोड खालामनायफोर जोबथानो हायै। फिन नाजा।</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">उननि सावरायजादों, बेयो आन्डु हिस्ट्री सेव जानो हायै।</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">उननिखौ सर्ट खालामनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">बे उननि हिस्ट्री गोजौ बिजाब बुथुमसालिनि।</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">उननि हिस्ट्रिखौ फिन आननो हायै। फिन नाजा।</string>
+    <string name="brink_msg_removed_from_up_next_410e02">उननिनिफ्राय सोलायजादों</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">उननि सावराय आगा प्लेबेक सावरायजादों। फिन नाजा।</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">बे अंशखौ बुकमार्क खालामनो हायै।</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">बुकमार्क फोल्डारखौ मेटायनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">दामनाय हिस्ट्री सिम जादों</string>
+    <string name="brink_msg_download_added_cb2f53">डाउनलोड फिसाजादों</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">बे डाउनलोडखौ बाहायनो एबा उननिआव। उननिनिफ्राय सोलाय एबा प्लेबेक सिम खालाम।</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">गोबां नङा अख्रा चेप्टार सायाव थाय।</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">चेप्टार सायनायखौ सेव खालामनो हायै।</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">बे कलेक्सननि थाखाय मोजां मुं आरो शो सायो।</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">बे फोल्डारखौ बाहायनाय स्मार्ट प्लेलिस्टफोरखौ मेटायनो आगा सावराय।</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">सायनाय एपिसोडफोरखौ लोड खालामनो हायै।</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">बे बिजाब बुथुमसालियाव थानाय एपिसोडफोर सायो।</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">बाल्क खालामनाय जोबथानो हायै। जोबथा जानाय सावरायफोर थानाय जादों।</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">उननि गोमानै।</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">प्लेलिस्ट आगा सेव खालामनो हायै। फिन नाजा।</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">बिजाब बुथुमसालि बेकअप एक्सपोर्ट जादों। इम्पोर्ट खालानाय अडियो फाइलफोर बे डिभाइसआव थाफोर।</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">नोंनि बिजाब बुथुमसालिखौ नोंनि Android बेकअपनिफ्राय फिन आनजादों।</string>
+    <string name="brink_msg_file_renamed_1610cf">फाइल मुं सावरायजादों</string>
+    <string name="brink_msg_artwork_updated_42b4cb">आर्टवर्क सावरायजादों</string>
+    <string name="brink_msg_audio_imported_d1d5e5">अडियो इम्पोर्ट जादों</string>
+    <string name="brink_msg_nothing_to_change_b0929a">सावरायनो गोबां नङा</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">बेफोरनिफ्राय सुबुं आर्काइभ जाया</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">बेफोरनिफ्राय सुबुं उननिआव थाया</string>
+    <string name="brink_msg_these_were_already_played_de8420">बेफोर दामनाय जाखोनाबाय</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">बेफोरनिफ्राय सुबुं दामनाय जाया</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">बेफोर लाइक खालानाय जाखोनाबाय</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">बेफोरनिफ्राय सुबुं लाइक जाया</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">बेफोर डाउनलोड जाखोनाबाय</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">बेफोरनिफ्राय सुबुं डाउनलोड सोलायनो गोनां नङा</string>
+    <string name="brink_msg_episode_archived_e0ad04">एपिसोड आर्काइभ जादों</string>
+    <string name="brink_msg_episode_unarchived_62130a">एपिसोड आर्काइभनिफ्राय सोलायजादों</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">आर्काइभ खालामनो एपिसोड नङा</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">बे शोआव आर्काइभ खालानाय एपिसोड नङा</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">रोखा खालानाय एबा नङाजानाय डाउनलोडफोर थानाय जादों</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">गासैखौ डाउनलोडफोर आबोखानिफ्राय थायो</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">नवथा डाउनलोडफोर SD कार्डआव सेव जाबाय</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">नवथा डाउनलोडफोर फोन स्टोरेजआव सेव जाबाय</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$sआव दामयाव</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$sआव दामनो हायै</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">स्पिकारआ फिननाय हादों</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">पडकास्ट लिस्टखौ दावबायनो हायै।</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">कार्डखौ दावबायनो हायै।</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR कोडखौ दावबायनो हायै।</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">क्लिपखौ दावबायनो हायै।</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">भिडिअ क्लिपखौ दावबायनो हायै।</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">नोंनि रिकेपखौ दावबायनो हायै।</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">डायग्नोस्टिकखौ दावबायनो हायै।</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">स्ट्रिमिं कैस सिम जादों</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">मोनसे कैस अडियो बाहायनो, थानाय जादों</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">डाउनलोड फिसाजादों, गोनां जायाव मोबाइल डेटा बाहाय</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">बे डाउनलोडखौ दिनै सुरुनो हायै। Wi-Fi आरो Android Data Saver सेटिंस नाजा।</string>
+    <string name="brink_msg_playing_next_b23445">उननि दामबाय</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">उननिनि गोजौआव सोलायजादों</string>
+    <string name="brink_msg_added_to_up_next_a2f639">उननिआव फिसाजादों</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">उननि बे सोलोंथाइआव थानाय</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">उननि सर्ट जादों। सेव खालामनायखौ फिन नाजाबाय।</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">उननि सर्ट जादों। आन्डु हिस्ट्री सेव जानो हायै।</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">उननि सर्ट जादों · उननि हिस्ट्रियाव आन्डु</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">उननि सावरायजादों। उननि हिस्ट्री फिन खेव आरो नाजा।</string>
+    <string name="brink_msg_up_next_restored_4bc669">उननि फिन आनजादों</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">फिसानो एपिसोड नङा</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">आन्डु हिस्ट्री सेव जानो हायै</string>
+    <string name="brink_msg_passage_bookmarked_70066d">अंश बुकमार्क जादों</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">बे सोलोंथाइ बुकमार्क जाखोनाबाय</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">गासैबो एपिसोड दामनाय जाखोनाबाय</string>
+    <string name="brink_msg_download_removed_9f4bbd">डाउनलोड सोलायजादों</string>
+    <string name="brink_msg_download_cancelled_ba5475">डाउनलोड मेटायजादों</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">मोनसे नांजा जादों। फिन नाजा।</string>
+    <string name="brink_msg_no_new_episodes_8116fb">नवथा एपिसोड नङा</string>
+    <string name="brink_msg_following_772802">%1$sखौ उनसं खालायो</string>
+    <string name="brink_msg_already_in_2ba27c">%1$sआव थानाय जादों</string>
+    <string name="brink_msg_the_playlist_0bed1e">प्लेलिस्ट</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">शफल अन। उननिनिफ्राय आथुम एपिसोड उन्दु दामबाय।</string>
+    <string name="brink_msg_shuffle_off_e59f97">शफल अफ</string>
+    <string name="brink_msg_added_to_b5883c">%1$sआव फिसाजादों</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google बिजाब बुथुमसालि फिन आनजादों</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone बिजाब बुथुमसालि इम्पोर्ट जादों: %1$s, %2$s आरो %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">गोजौ बिजाब बुथुमसालि फिन आनजादों</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">बेकअप फिन आनजादों। नोंनि गोजौ बिजाब बुथुमसालि बिजाब बुथुमसालि बेकअपनिफ्राय आन।</string>
+    <string name="brink_msg_file_deleted_80bb63">फाइल मेटायजादों</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">नोंनि फिडखौ दावबायनो शोफोरखौ उनसं खालाम</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">नोंनि शोफोर नवथा जादों</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">नङाजानाय शोफोरखौ फिन नाजा</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">सबस्क्रिप्सनफोरखौ एक्सपोर्ट खालामनो हायै। फाइलखौ फिन सेव खालामजाबाय।</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$sखौ उनसं मेटायजादों</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">गोजौ Brink भर्सन</string>
+    <string name="brink_msg_recover_previous_library_c1b200">गोजौ बिजाब बुथुमसालिखौ फिन आनो?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">बे बिजाब बुथुमसालिखौ सावराय?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">बेयो नोंनि जोबथा रिस्टोरनि आगानि बिजाब बुथुमसालिखौ फिन आनो। नोंनि दिनैनि बिजाब बुथुमसालि रिकभारि कपि बादि थाफोर।</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$sनिफ्राय बेकअपआव %2$s, %3$s आरो %4$s आरो नोंनि दामनाय प्रोग्रेस थानाय। एपिसोड लिस्टफोर शो साफानिफ्राय फिन लोड जाबाय। बेयो नोंनि बिजाब बुथुमसालि, प्रफाइल आरो प्रिफारेन्सफोरखौ सावरायनो। नोंनि दिनैनि बिजाब बुथुमसालि रिकभारि कपि बादि थाफोर। अडियो फाइलफोर बे फोनआव थाफोर।</string>
+    <string name="brink_msg_recover_4addbf">फिन आन</string>
+    <string name="brink_msg_replace_library_d569e7">बिजाब बुथुमसालि सावराय</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">एपिसोड %1$d आर्काइभ जादों</item>
+        <item quantity="other">एपिसोड %1$d आर्काइभ जादों</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">एपिसोड %1$d आर्काइभनिफ्राय सोलायजादों</item>
+        <item quantity="other">एपिसोड %1$d आर्काइभनिफ्राय सोलायजादों</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">एपिसोड %1$d उननि दामबाय</item>
+        <item quantity="other">एपिसोड %1$d उननि दामबाय</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">एपिसोड %1$d उननिआव फिसाजादों</item>
+        <item quantity="other">एपिसोड %1$d उननिआव फिसाजादों</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">एपिसोड %1$d उननिनिफ्राय सोलायजादों</item>
+        <item quantity="other">एपिसोड %1$d उननिनिफ्राय सोलायजादों</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">एपिसोड %1$d दामनाय जादों बाहै खालामजादों</item>
+        <item quantity="other">एपिसोड %1$d दामनाय जादों बाहै खालामजादों</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">एपिसोड %1$d दामनाय जाया बाहै खालामजादों</item>
+        <item quantity="other">एपिसोड %1$d दामनाय जाया बाहै खालामजादों</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">एपिसोड %1$d मोजां मोनजादों</item>
+        <item quantity="other">एपिसोड %1$d मोजां मोनजादों</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">एपिसोड %1$d मोजां मोनायनिफ्राय सोलायजादों</item>
+        <item quantity="other">एपिसोड %1$d मोजां मोनायनिफ्राय सोलायजादों</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">डाउनलोड %1$d फिसाजादों</item>
+        <item quantity="other">डाउनलोड %1$d फिसाजादों</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">डाउनलोड %1$d सोलायजादों</item>
+        <item quantity="other">डाउनलोड %1$d सोलायजादों</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d प्लेबेकनि थाखाय थानाय</item>
+        <item quantity="other">%1$d प्लेबेकनि थाखाय थानाय</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">डाउनलोड %1$d आपडेट जादों</item>
+        <item quantity="other">डाउनलोड %1$d आपडेट जादों</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">डाउनलोड %1$d सोलायजादों</item>
+        <item quantity="other">डाउनलोड %1$d सोलायजादों</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d गिदिंनि थायाव थानाय</item>
+        <item quantity="other">%1$d गिदिंनि थायाव थानाय</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">उननिआव %1$d फिसाजादों</item>
+        <item quantity="other">उननिआव %1$d फिसाजादों</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">नङाजानाय एपिसोड %1$d स्किप जादों</item>
+        <item quantity="other">नङाजानाय एपिसोड %1$d स्किप जादों</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">नवथा एपिसोड %1$d</item>
+        <item quantity="other">नवथा एपिसोड %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d स्किप एबा नङाजानाय</item>
+        <item quantity="other">%1$d स्किप एबा नङाजानाय</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$sआव एपिसोड %1$d फिसाजादों</item>
+        <item quantity="other">%2$sआव एपिसोड %1$d फिसाजादों</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">“%2$s”आव एपिसोड %1$d सेव जादों</item>
+        <item quantity="other">“%2$s”आव एपिसोड %1$d सेव जादों</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">शो %1$d</item>
+        <item quantity="other">शो %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">प्लेलिस्ट %1$d</item>
+        <item quantity="other">प्लेलिस्ट %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">बुकमार्क %1$d</item>
+        <item quantity="other">बुकमार्क %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">पडकास्ट %1$d उनसं खालाम</item>
+        <item quantity="other">पडकास्ट %1$d उनसं खालाम</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d उनसं जाखोनाबाय</item>
+        <item quantity="other">%1$d उनसं जाखोनाबाय</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d नङा</item>
+        <item quantity="other">%1$d नङा</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">फाइल %1$d मेटायजादों</item>
+        <item quantity="other">फाइल %1$d मेटायजादों</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">शो %2$dनिफ्राय %1$d आपडेट जादों</item>
+        <item quantity="other">शो %2$dनिफ्राय %1$d आपडेट जादों</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d रिफ्रेश जाङै</item>
+        <item quantity="other">%1$d रिफ्रेश जाङै</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$dआ पब्लिशार फिड गैया</item>
+        <item quantity="other">%1$dआ पब्लिशार फिड गैया</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">पडकास्ट सबस्क्रिप्सन %1$d एक्सपोर्ट जादों।</item>
+        <item quantity="other">पडकास्ट सबस्क्रिप्सन %1$d एक्सपोर्ट जादों।</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">उनसं खालानाय पडकास्ट %1$d</item>
+        <item quantity="other">उनसं खालानाय पडकास्ट %1$d</item>
+    </plurals>
+</resources>

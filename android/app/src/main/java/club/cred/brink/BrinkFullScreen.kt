@@ -71,7 +71,8 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         if (closing && visibility.isIdle && !visibility.currentState) latestDismiss()
     }
     val motion = MaterialTheme.motionScheme
-    val spatial = motion.defaultSpatialSpec<IntOffset>()
+    val spatial = motion.fastSpatialSpec<IntOffset>()
+    val effects = motion.fastEffectsSpec<Float>()
     val forwardSign = BrinkNavDirection.Forward.physicalSign(LocalLayoutDirection.current == LayoutDirection.Rtl)
     val bars: @Composable () -> Unit = {
         val view = LocalView.current
@@ -96,18 +97,19 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         }
     }
     val playerLiftPx = with(LocalDensity.current) { 24.dp.roundToPx() }
+    val pageOffset = playerLiftPx * 2 * forwardSign
     val body: @Composable () -> Unit = {
         val background = MaterialTheme.colorScheme.background
         AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
             enter = when {
                 openingBounds != null -> EnterTransition.None
                 zoomFrom != null -> slideInVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeIn(motion.fastEffectsSpec())
-                else -> slideInHorizontally(animationSpec = spatial) { it * forwardSign }
+                else -> slideInHorizontally(spatial) { pageOffset } + fadeIn(effects)
             },
             exit = when {
                 openingBounds != null -> ExitTransition.None
                 zoomFrom != null -> slideOutVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeOut(motion.fastEffectsSpec())
-                else -> slideOutHorizontally(animationSpec = spatial) { it * forwardSign }
+                else -> slideOutHorizontally(spatial) { pageOffset / 2 } + fadeOut(effects)
             }) {
             val page: @Composable (Modifier) -> Unit = { modifier ->
                 Surface(modifier, color = background) {

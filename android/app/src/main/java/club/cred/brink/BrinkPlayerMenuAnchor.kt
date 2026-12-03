@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
 package club.cred.brink
 
 import androidx.compose.ui.res.stringResource
@@ -53,7 +53,7 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
         working = true; feedback(BrinkHaptic.Confirm)
         scope.launch {
             // Same feedback as Mark as played in the player's sheet; this path was silent.
-            try { if (model.executePlayerMenu(captured, action) && action == BrinkPlayerMenuAction.MarkPlayed) model.message("Marked as played") }
+            try { if (model.executePlayerMenu(captured, action) && action == BrinkPlayerMenuAction.MarkPlayed) model.message(R.string.brink_msg_marked_as_played_1ee7bc) }
             finally { working = false; tooltip.dismiss() }
         }
     }
@@ -68,12 +68,12 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
                             loading || target == null && !failed -> BrinkInlineLoadingIndicator()
                             target == null -> {
                                 Text(stringResource(R.string.brink_ui_playback_changed_try_opening_these_actions_again_edebf3))
-                                TextButton(onClick = { attempt++ }, enabled = enabled) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                                TextButton(onClick = { attempt++ }, enabled = enabled, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                             }
                             else -> BrinkSettingsSection(stringResource(R.string.brink_ui_current_episode_5e9ebc)) {
-                                BrinkSettingsAction(stringResource(R.string.brink_ui_mark_played_ec3643), if (target?.hasNext == true) "Finish this episode and continue the queue"
-                                    else if (state.playbackSettings.autoPlayOnEmpty) "Finish this episode and continue with the next one"
-                                    else "Finish playback and keep listening history", Icons.Default.CheckCircle,
+                                BrinkSettingsAction(stringResource(R.string.brink_ui_mark_played_ec3643), stringResource(if (target?.hasNext == true) R.string.brink_ui_finish_this_episode_and_continue_the_que_b904e0
+                                    else if (state.playbackSettings.autoPlayOnEmpty) R.string.brink_ui_finish_this_episode_and_continue_with_th_7a35e9
+                                    else R.string.brink_ui_finish_playback_and_keep_listening_histo_a017e7), Icons.Default.CheckCircle,
                                     enabled && !working) { act(BrinkPlayerMenuAction.MarkPlayed) }
                                 if (target?.hasNext == true) BrinkSettingsAction(stringResource(R.string.brink_ui_next_episode_a38c4e), stringResource(R.string.brink_ui_keep_this_episode_s_listening_position_d8fd5c), Icons.Default.SkipNext,
                                     enabled && !working) { act(BrinkPlayerMenuAction.NextEpisode) }
@@ -82,8 +82,9 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
                     }
                 })
         }) {
+        val episodeActionsLabel = stringResource(R.string.brink_ui_episode_actions_5fdaa4)
         content(Modifier.semantics {
-            if (enabled) customActions = listOf(CustomAccessibilityAction("Episode actions") {
+            if (enabled) customActions = listOf(CustomAccessibilityAction(episodeActionsLabel) {
                 scope.launch { tooltip.show() }; true
             })
         })

@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">There is no saved library in this Google account yet</string>
     <string name="brink_sync_reconnect">Sign in again to resume Google sync</string>
     <string name="brink_sync_failed">Google sync could not finish. Your local library is saved on this phone.</string>
-    <string name="brink_sync_continue_offline">Continue while sync is pending</string>
+    <string name="brink_sync_continue_offline">Continue while Brink checks</string>
+    <string name="brink_sync_recovery_waiting">Waiting until your library is ready to restore</string>
+    <string name="brink_sync_recovery_review">A backup was found in this Google account</string>
+    <string name="brink_sync_recovery_permission">Allow Google Drive access to check for your Brink backup</string>
+    <string name="brink_sync_recovery_failed">Brink couldn’t check for a backup. Your library is safe on this phone.</string>
+    <string name="brink_sync_recovery_retry">Check for a backup</string>
     <string name="brink_backup_cloud_included">Google Drive keeps private copies of shows you follow, likes, Up Next, playlists, bookmarks, listening progress and stats, your profile, and preferences. Episode show notes come back from each podcast’s feed after a restore, and you can re-download episodes. Turn on imported audio backups to save your own files.</string>
     <string name="brink_link_title">Sync with iPhone</string>
     <string name="brink_link_accounts">Link Apple and Google accounts</string>

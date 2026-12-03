@@ -53,7 +53,7 @@
     <string name="brink_apple_sign_in_unavailable">L\'iniciacion a Apple es pas disponibla ara. Ensajatz tornarmai.</string>
     <string name="brink_apple_sign_in_waiting">Acabatz de vos connectar amb Apple dins vòstre navigador, puèi tornatz a Brink.</string>
     <string name="brink_apple_signed_in">Connectat amb Apple</string>
-    <string name="brink_assistant_description">Trobar d\'episòdis dins Brink, gerir Up Next, enregistrar los telecargaments e los marcapaginas, contrarotlar la lectura, e definir un temporizator de sòm.</string>
+    <string name="brink_assistant_description">Trobar d\'episòdis dins Brink, gerir «Seguent», enregistrar los telecargaments e los marcapaginas, contrarotlar la lectura e definir un temporizator de sòm.</string>
     <string name="brink_assistant_playback_channel">Demandas de lectura</string>
     <string name="brink_assistant_playback_message">Picatz sus la notificacion Brink per dobrir l\'episòdi, puèi quichatz sus Reproduire.</string>
     <string name="brink_assistant_playback_title">Episòdi dobèrt dins Brink</string>
@@ -95,9 +95,9 @@
     <string name="brink_bedtime_update">Temporizator de mesa a jorn</string>
     <string name="brink_bottom_player">Navegacion en bas</string>
     <string name="brink_car_download_episode">Telecargar l\'episòdi</string>
-    <string name="brink_car_queue_last">Apondre a la fin de Up Next</string>
+    <string name="brink_car_queue_last">Apondre a la fin de «Seguent»</string>
     <string name="brink_car_queue_next">Jòga après</string>
-    <string name="brink_card_cover">Cobrir</string>
+    <string name="brink_card_cover">Cobèrta</string>
     <string name="brink_card_editorial">Editorial</string>
     <string name="brink_card_format">Format</string>
     <string name="brink_card_minimal">Minimal</string>
@@ -156,7 +156,7 @@
     <string name="brink_empty_inbox_yesterday">Pas de sortida ièr</string>
     <string name="brink_empty_internet_settings">Paramètres Internet</string>
     <string name="brink_empty_liked">Cap d\'episòdi aimat</string>
-    <string name="brink_empty_liked_support">Coma un episòdi per lo trobar aicí.</string>
+    <string name="brink_empty_liked_support">Metètz M\'agrada a un episòdi per lo trobar aicí.</string>
     <string name="brink_empty_offline">Pas de connexion a internet</string>
     <string name="brink_empty_offline_chapters">Connectatz-vos a internet per cargar de marcadors de capítols per aqueste episòdi.</string>
     <string name="brink_empty_offline_inbox">Connectatz-vos per verificar vòstres podcasts seguits per d\'episòdis novèls.</string>
@@ -172,8 +172,8 @@
     <string name="brink_empty_playlist">Aquesta lista de lectura es voida</string>
     <string name="brink_empty_playlist_support">Utilizatz lo menú d\'un episòdi per l\'apondre a aquesta lista de lectura.</string>
     <string name="brink_empty_playlists">Pas de listas de lectura encara</string>
-    <string name="brink_empty_queue">En naut Seguent es vuèg</string>
-    <string name="brink_empty_queue_search">Pas d\'episòdis correspondents dins Up Next</string>
+    <string name="brink_empty_queue">«Seguent» es vuèg</string>
+    <string name="brink_empty_queue_search">Pas d\'episòdis correspondents dins «Seguent»</string>
     <string name="brink_empty_recent_listening">Pas d\'escota recenta</string>
     <string name="brink_empty_recent_listening_support">Escotatz un episòdi per veire l\'activitat dels darrièrs 30 jorns aicí.</string>
     <string name="brink_empty_search_support">Ensajatz una recèrca diferenta o escafatz lo camp de recèrca.</string>
@@ -188,7 +188,7 @@
     <string name="brink_episode_play_from">Jogar dempuèi %1$s</string>
     <string name="brink_episode_season_number">Sason %1$d</string>
     <string name="brink_history_empty_detail">Los episòdis apareisson aicí après que començatz d\'escotar.</string>
-    <string name="brink_history_episodes">Episòdis dins l\'istòria</string>
+    <string name="brink_history_episodes">Episòdis dins l\'istoric</string>
     <string name="brink_history_more">Cargar mai · %1$d de %2$d</string>
     <string name="brink_history_no_episodes">Pas encara d\'istoric d\'escota</string>
     <string name="brink_history_search_empty">Ensajatz un títol d\'episòdi o un nom de podcast.</string>
@@ -196,7 +196,7 @@
     <string name="brink_history_undated">Data d\'escota desconeguda</string>
     <string name="brink_history_yesterday">Ièr</string>
     <string name="brink_home_filter_priority">Prioritat</string>
-    <string name="brink_home_filter_releases">Versions de filtre</string>
+    <string name="brink_home_filter_releases">Filtrar las novetats</string>
     <string name="brink_home_filter_this_week">Aquesta setmana</string>
     <string name="brink_home_filter_yesterday">Ièr</string>
     <string name="brink_inbox_expected_empty">Cap de sortida es esperada uèi o deman.</string>
@@ -224,13 +224,14 @@
     <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Los abonaments completats son gardats. Importatz tornarmai lo fichièr per tornar ensajar ; los seguits existents son sautats.</string>
     <string name="brink_label_customize_inbox">Personalizar la bóstia d\'entrada</string>
     <string name="brink_label_delete">Suprimir %1$s?</string>
+    <string name="brink_bookmark_delete_title">Escafar aqueste marcapagina?</string>
     <string name="brink_label_downloaded">%1$d telecargat</string>
     <string name="brink_label_episode_artwork">Òbra d\'art de l\'episòdi: %1$s</string>
     <string name="brink_label_episodes">%1$d episòdis</string>
     <string name="brink_label_episodes_2">%1$s episòdis</string>
     <string name="brink_label_filters">Filtres</string>
     <string name="brink_label_group">Grop</string>
-    <string name="brink_label_hide_played">Amagar jogat</string>
+    <string name="brink_label_hide_played">Amagar los legits</string>
     <string name="brink_label_hide_show_from_inbox">Amagar l\'emission dempuèi la bóstia d\'entrada</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s es pas telecargat. Lo flux en flux utiliza de donadas mobilas.</string>
     <string name="brink_label_length_genre_filters">Longor e filtres de genre</string>
@@ -247,13 +248,13 @@
     <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Pas de Sonos locutors trobats. Asseguratz-vos qu\'aqueste telefòn es sul meteis Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d verificat · %3$d seguit · %4$d indisponible</string>
     <string name="brink_label_page">Pagina %1$d</string>
-    <string name="brink_label_played_inactive">Jogat: %1$s · Inactiu: %2$s</string>
+    <string name="brink_label_played_inactive">Legit: %1$s · Inactiu: %2$s</string>
     <string name="brink_label_podcast_import">Importacion de podcasts</string>
     <string name="brink_label_preview_of_the_first_episodes">Apercebut dels primièrs %1$d episòdis</string>
     <string name="brink_label_releases_from">Versions de</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Suprimir %1$s e son àudio d\'aqueste periferic. Aquò pòt pas èsser desfach.</string>
     <string name="brink_label_remove_from">Suprimir de %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Suprimir las còpias fòra linha per fins a %1$d episòdis seleccionats. Las còpias actualament en cors o dins Up Next son gardadas. Los episòdis e los moments salvats demòran dins vòstra bibliotèca.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Suprimir las còpias fòra linha per fins a %1$d episòdis seleccionats. Las còpias en cors de lectura o dins «Seguent» son gardadas. Los episòdis e los moments salvats demòran dins vòstra bibliotèca.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Suprimir %1$d episòdis d\'espèra. L\'episòdi en cors contunha de legir, e podètz restablir la lista de l\'istoric de la còla.</string>
     <string name="brink_label_rows">Filas</string>
     <string name="brink_label_saved_at">Enregistrat a %1$s</string>
@@ -264,11 +265,11 @@
     <string name="brink_label_selected">%1$d seleccionat</string>
     <string name="brink_label_share_podcasts">Partejar los podcasts %1$d</string>
     <string name="brink_label_show">Mostrar</string>
-    <string name="brink_label_shuffle_up_next">Mesclatz Seguent</string>
+    <string name="brink_label_shuffle_up_next">Mesclar «Seguent»</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos difusa dirèctament l\'àudio de l\'editor. La reduccion del silenci e l\'aument del volum s\'aplican pas que sus aqueste telefòn.</string>
     <string name="brink_label_sort">Mena</string>
     <string name="brink_label_speaker_controls">Contròls de nautparlaire</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Locutors sus aquò Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Nauts-parlaires sus aqueste Wi-Fi</string>
     <string name="brink_label_stop_and_continue_on_phone">Arrèsta e contunha al telefòn</string>
     <string name="brink_label_stop_import">Arrestar l\'importacion</string>
     <string name="brink_label_unhide">Desamagar</string>
@@ -291,7 +292,7 @@
     <string name="brink_library_empty_folder">Cap d\'afichatge dins aqueste dorsièr</string>
     <string name="brink_library_find_follows">Trobatz de podcasts per començar a bastir vòstra Bibliotèca.</string>
     <string name="brink_library_folder_actions">Accions del dorsièr</string>
-    <string name="brink_library_folder_selected_count">Mòstras · %1$d seleccionat</string>
+    <string name="brink_library_folder_selected_count">Emissions · %1$d seleccionadas</string>
     <string name="brink_library_hide_played">Amagar los programas jogats</string>
     <string name="brink_library_large_grid">Grasilha granda</string>
     <string name="brink_library_liked">Agradat</string>
@@ -309,7 +310,7 @@
     <string name="brink_library_share_shows">Partejatz d\'emissions</string>
     <string name="brink_library_show_played">Espectacles jogats</string>
     <string name="brink_library_sort_by">Triar per</string>
-    <string name="brink_library_suggestions_empty">Las suggestions apareisson quand los espectacles non archivats partejan una categoria.</string>
+    <string name="brink_library_suggestions_empty">Las suggestions apareisson quand d\'emissions sens dorsièr partejan una categoria.</string>
     <string name="brink_library_your_podcasts">Vòstres podcasts</string>
     <string name="brink_link_accounts">Ligar los comptes Apple e Google</string>
     <string name="brink_link_already_linked">Un d\'aqueles comptes a ja un ligam de bibliotèca. Desconnectatz aqueste ligam abans de causir un autre compte.</string>
@@ -328,8 +329,8 @@
     <string name="brink_nav_inbox">Bóstia d\'entrada</string>
     <string name="brink_notification_refresh_channel">Actualizacion del podcast</string>
     <string name="brink_notification_refresh_progress">%1$d de %2$d mòstra</string>
-    <string name="brink_notification_refreshing">Podcasts refrescants</string>
-    <string name="brink_notification_reminder_body">Vòstres podcasts e Up Next son prèstes quand o sètz.</string>
+    <string name="brink_notification_refreshing">Actualizacion dels podcasts</string>
+    <string name="brink_notification_reminder_body">Vòstres podcasts e «Seguent» vos esperan quand volètz.</string>
     <string name="brink_notification_reminder_channel">Rapèls d\'escota</string>
     <string name="brink_notification_reminder_title">Temps d\'una bona escota</string>
     <string name="brink_onboarding_brand">Brink</string>
@@ -343,11 +344,11 @@
     <string name="brink_onboarding_dismiss">Fòragetar</string>
     <string name="brink_onboarding_done">Fach</string>
     <string name="brink_onboarding_error">Quicòm s\'es marrit. Ensajatz tornarmai.</string>
-    <string name="brink_onboarding_following">Seguent</string>
+    <string name="brink_onboarding_following">Seguits</string>
     <string name="brink_onboarding_google">Contunhar amb Google</string>
     <string name="brink_onboarding_guest">Contunhar coma convidat</string>
     <string name="brink_onboarding_import_action">Importar</string>
-    <string name="brink_onboarding_import_detail">Portatz los podcasts que seguissètz ja dempuèi Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Portatz los podcasts que seguissètz ja dins Pocket Casts e d’autras aplicacions de podcasts.</string>
     <string name="brink_onboarding_import_progress">%1$d de %2$d verificat</string>
     <string name="brink_onboarding_import_skip">Sautar per ara</string>
     <string name="brink_onboarding_import_summary">%1$d seguit · %2$d ja seguit · %3$d indisponible</string>
@@ -358,7 +359,7 @@
     <string name="brink_onboarding_no_feeds_saved">Qualques podcasts poguèron pas èsser seguits. Ensajatz tornarmai o causissètz d\'autres programas.</string>
     <string name="brink_onboarding_opml_card_detail">Causissètz un fichièr d\'abonaments exportat dempuèi Pocket Casts.</string>
     <string name="brink_onboarding_opml_help">Cossí obténer un fichièr OPML ?</string>
-    <string name="brink_onboarding_opml_help_footnote">Un fichièr OPML pòrta vòstres espectacles seguits. Los episòdis jogats e las posicions d\'escota se desplaçan pas.</string>
+    <string name="brink_onboarding_opml_help_footnote">Un fichièr OPML pòrta vòstras emissions seguidas. Los episòdis legits e las posicions d\'escota son pas transferits.</string>
     <string name="brink_onboarding_opml_help_title">Exportar un fichièr OPML</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_opml">Picatz Importar e Exportar OPML.</string>
@@ -387,7 +388,7 @@
     <string name="brink_onboarding_screenshot_tip_library">Dins Pocket Casts, dobrissètz los podcasts, picatz lo menú a tres punts, puèi causissètz Lista jos Disposicion.</string>
     <string name="brink_onboarding_screenshot_tip_names">Mantenètz los noms de las emissions completament visibles. Podètz causir fins a 10 capturas d\'ecran.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink legís los imatges sus aqueste periferic e utiliza de noms d\'afichatge probables per la recèrca del repertòri.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Revisatz las partidas e causissètz quin espectacle a seguir.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Verificatz las correspondéncias e causissètz quinas emissions seguir.</string>
     <string name="brink_onboarding_screenshot_title">Enviar de capturas d\'ecran</string>
     <string name="brink_onboarding_screenshot_unavailable">La recèrca dins lo podcast es pas disponibla. Tornatz-vos connectar e ensajatz tornarmai.</string>
     <string name="brink_onboarding_search">Cercar los podcasts</string>
@@ -397,14 +398,16 @@
     <string name="brink_onboarding_signing_in">Connexion...</string>
     <string name="brink_onboarding_start">Començatz d\'escotar</string>
     <string name="brink_onboarding_suggestions">Causissètz de podcasts a seguir</string>
-    <string name="brink_onboarding_suggestions_detail">Seguissètz qualques programas per començar. Vòstre aliment creis a l\'entorn d\'eles.</string>
+    <string name="brink_onboarding_suggestions_detail">Seguissètz qualques emissions per començar. Vòstre flux creis a l\'entorn d\'elas.</string>
+    <string name="brink_onboarding_follow_requirement">Seguissètz almens %1$d podcasts per acabar la configuracion de Brink.</string>
+    <string name="brink_onboarding_follow_progress">%1$d de %2$d podcasts</string>
     <string name="brink_onboarding_tap_to_continue">Picatz ont que siá per contunhar</string>
-    <string name="brink_onboarding_top_chart">Lo naut dins %1$s</string>
+    <string name="brink_onboarding_top_chart">Mai populars en %1$s</string>
     <string name="brink_onboarding_topics">Causissètz çò qu\'aimatz</string>
     <string name="brink_onboarding_topics_detail">Picatz los tèmas que vos semblan. Brink contunha d\'aprene del temps qu\'escotas.</string>
     <string name="brink_open_show">Espectacle dobèrt</string>
     <string name="brink_playback_audio">Velocitat e son</string>
-    <string name="brink_playback_autoplay">Contunhar de jogar après Up Next</string>
+    <string name="brink_playback_autoplay">Contunhar de legir après «Seguent»</string>
     <string name="brink_playback_custom_audio">Personalizar la velocitat e lo son</string>
     <string name="brink_playback_custom_skip">Personalizar los botons de sautar</string>
     <string name="brink_playback_defaults_summary">Utilizat pels podcasts que seguisson las valors per defaut de l\'aplicacion.</string>
@@ -428,10 +431,10 @@
     <string name="brink_player_move_later">Desplaçatz %1$s mai tard</string>
     <string name="brink_player_move_to_top_of_more">Desplaçatz %1$s en naut de Mai</string>
     <string name="brink_player_position">Posicion de reproduccion</string>
-    <string name="brink_player_prioritize_more_actions">Priorizar mai d\'accions</string>
+    <string name="brink_player_prioritize_more_actions">Prioritizar las accions de Mai</string>
     <string name="brink_player_prioritize_more_actions_hint">Causissètz quines acorchis apareisson d\'en primièr dins Mai.</string>
     <string name="brink_player_speed_description">Velocitat de reproduccion, %1$s còps</string>
-    <string name="brink_player_strip">Tira de jogaire</string>
+    <string name="brink_player_strip">Barra del lector</string>
     <string name="brink_player_strip_description">Acoblat jos la barra de navegacion dins de maquetas de retrach compactes.</string>
     <string name="brink_podcast_settings_alerts">D\'alèrtas d\'episòdis novèls</string>
     <string name="brink_podcast_settings_archive_rules">Quins episòdis archivar</string>
@@ -445,11 +448,11 @@
     <string name="brink_podcast_settings_pin_summary">Dobritz aqueste podcast dempuèi vòstre ecran d\'acuèlh</string>
     <string name="brink_podcast_settings_playback_summary">Velocitat, son e saut</string>
     <string name="brink_podcast_settings_playlists_summary">Inclutz aqueste podcast dins de listas de lectura intelligentas</string>
-    <string name="brink_podcast_settings_priority">Priorizar l\'ostal</string>
+    <string name="brink_podcast_settings_priority">Prioritizar sus l\'Acuèlh</string>
     <string name="brink_podcast_settings_queue_summary">Ajustar de novèls episòdis a Up Next</string>
     <string name="brink_podcast_settings_sort_group">Triatge e gropament</string>
     <string name="brink_podcast_settings_title">Paramètres de podcast</string>
-    <string name="brink_preview_show">Apercebut mostrar</string>
+    <string name="brink_preview_show">Apercebut de l\'emission</string>
     <string name="brink_profile_choose_photo">Causissètz la fòto</string>
     <string name="brink_profile_edit_photo">Modificar la fòto de perfil</string>
     <string name="brink_profile_listened_for">Avètz escotat per</string>
@@ -457,6 +460,7 @@
     <string name="brink_profile_photo_picker_failed">Lo selector de fòtos poguèt pas dobrir. Ensajatz tornarmai.</string>
     <string name="brink_profile_remove_photo">Suprimir la fòto</string>
     <string name="brink_profile_system_notifications">Notificacions del sistèma</string>
+    <string name="brink_profile_backup_account_detail">Gerissètz las sauvagardas e percorrètz las versions enregistradas.</string>
     <string name="brink_profile_theme">Mòde clar e escur</string>
     <string name="brink_profile_view_stats">Veire las estatisticas d\'escota</string>
     <string name="brink_publisher_ad_skip">Sautar l\'anóncia marcada per l\'editor</string>
@@ -464,28 +468,28 @@
     <string name="brink_queue_hide_search">Amagar la recèrca</string>
     <string name="brink_queue_history_add_missing">Apondre los episòdis mancants</string>
     <string name="brink_queue_history_replace">Remplaçar en naut après</string>
-    <string name="brink_queue_history_replace_description">Los episòdis enregistrats remplaçaràn los episòdis en espèra. Vòstre episòdi de jòc demòra ont es.</string>
-    <string name="brink_queue_history_replace_title">Remplaçatz vòstra còla Up Next?</string>
+    <string name="brink_queue_history_replace_description">Los episòdis enregistrats remplaçaràn los episòdis en espèra. Vòstre episòdi en cors de lectura demòra ont es.</string>
+    <string name="brink_queue_history_replace_title">Remplaçar vòstra còla «Seguent»?</string>
     <string name="brink_queue_open_inbox">Dobrir la bóstia d\'entrada</string>
     <string name="brink_queue_play_time">Jogar · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s esquèrra</string>
+    <string name="brink_queue_row_time_left">%1$s restants</string>
     <string name="brink_queue_search">Cercar en naut après</string>
     <string name="brink_queue_search_count">%1$d de %2$d episòdis correspondon</string>
-    <string name="brink_queue_search_failed">En naut Seguent es pas pogut èsser recercat</string>
+    <string name="brink_queue_search_failed">Impossible de cercar dins «Seguent»</string>
     <string name="brink_queue_search_hint">Emission, episòdi, o nòta</string>
-    <string name="brink_queue_searching">En cercant Seguent...</string>
+    <string name="brink_queue_searching">Recèrca dins «Seguent»…</string>
     <string name="brink_queue_time_known">%1$s · %2$s conegut</string>
-    <string name="brink_queue_time_left">%1$s · %2$s esquèrra</string>
+    <string name="brink_queue_time_left">%1$s · %2$s restants</string>
     <string name="brink_search_bookmarks">Cercar los marcapaginas</string>
     <string name="brink_search_collection">Cercar d\'episòdis</string>
     <string name="brink_search_downloads">Cercar los telecargaments</string>
     <string name="brink_search_languages">Cercar de lengas</string>
     <string name="brink_search_settings">Paramètres de recèrca</string>
-    <string name="brink_select_shown">Seleccionatz mostrat</string>
+    <string name="brink_select_shown">Seleccionar los afichats</string>
     <string name="brink_settings_home_sections">Seccions d\'acuèlh</string>
     <string name="brink_settings_update_preferences">Preferéncias de mesa a jorn</string>
-    <string name="brink_show_listened">%1$s de %2$s escotèt</string>
-    <string name="brink_show_listened_unknown_duration">%1$s escotava</string>
+    <string name="brink_show_listened">Escotat: %1$s de %2$s</string>
+    <string name="brink_show_listened_unknown_duration">Escotat: %1$s</string>
     <string name="brink_sleep_timer_notification">Brink temporizator de sòm</string>
     <string name="brink_sleep_timer_remaining">Temps que demòra</string>
     <string name="brink_stats_all_time">Tot lo temps</string>
@@ -494,13 +498,18 @@
     <string name="brink_stats_this_year">Ongan</string>
     <string name="brink_strip_loading">En cargament de la lectura</string>
     <string name="brink_strip_more_actions">Mai d\'accions de lectura</string>
-    <string name="brink_strip_open_player">Dobrir lector per %1$s</string>
+    <string name="brink_strip_open_player">Dobrir lo lector per %1$s</string>
     <string name="brink_strip_skip_back">Enrè %1$d segondas</string>
     <string name="brink_strip_skip_forward">Avançar %1$d segondas</string>
     <string name="brink_strip_timer_off">Temporizator desactivat</string>
     <string name="brink_strip_timer_on">Temporizator activat</string>
     <string name="brink_sync_checking">Verificatz Google Drive per vòstra bibliotèca...</string>
-    <string name="brink_sync_continue_offline">Contunhar del temps que la sincronizacion es en espèra</string>
+    <string name="brink_sync_continue_offline">Contunhar del temps que Brink verifica</string>
+    <string name="brink_sync_recovery_waiting">En espèra que vòstra bibliotèca siá prèsta per la restauracion</string>
+    <string name="brink_sync_recovery_review">Una sauvagarda es estada trobada dins aqueste compte Google</string>
+    <string name="brink_sync_recovery_permission">Autorizatz l’accès a Google Drive per cercar vòstra sauvagarda Brink</string>
+    <string name="brink_sync_recovery_failed">Brink a pas pogut cercar una sauvagarda. Vòstra bibliotèca es en seguretat sus aqueste telefòn.</string>
+    <string name="brink_sync_recovery_retry">Cercar una sauvagarda</string>
     <string name="brink_sync_failed">La sincronizacion de Google a pas pogut s\'acabar. Vòstra bibliotèca locala es enregistrada sus aqueste telefòn.</string>
     <string name="brink_sync_no_backup">I a pas encara de bibliotèca enregistrada dins aqueste compte Google</string>
     <string name="brink_sync_now">Sincronizar ara</string>
@@ -517,22 +526,22 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Una notificacion silenciosa del temps que Brink verifica los podcasts. Demanda que las notificacions sián autorizadas.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Un espectacle pòt èsser dins un dorsièr.</string>
     <string name="brink_ui_about_4efca0" formatted="false">A prepaus</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Compte la velocitat de lectura dins lo temps restant del jogaire</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Téner compte de la velocitat de lectura dins lo temps restant del lector</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Accions</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Apondètz un signet per tornar a son estampèl d\'ora exacte o enregistrar una nòta.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Apondètz d\'episòdis a Up Next dempuèi lors menús.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Apondètz d\'episòdis a «Seguent» dempuèi lors menús.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Apondre de versions futuras de podcasts seleccionats. Los episòdis existents son pas aponduts quand activatz una règla.</string>
-    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Apondre los fichièrs importats a Up Next</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Apondre los fichièrs importats a «Seguent»</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Apondre de novèls episòdis</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Apondètz de contraròtles de lectura e de rotas dirèctas cap a vòstra bibliotèca.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Apondre l\'espectacle a l\'ecran d\'acuèlh</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Apondre a la fin de Up Next</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Apondre a la fin de «Seguent»</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Apondre a la lista de lectura</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Apondre a la còla</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Ajustar lo temps restant</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Avançat</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Al cap de 24 oras. Garda las còpias manualas, los m\'agrada, los marcapaginas e Up Next.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Al cap de 24 oras. Garda los telecargaments manuals, los likes, los marcapaginas e los episòdis dins Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Al cap de 24 oras. Garda las còpias manualas, los m\'agrada, los marcapaginas e «Seguent».</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Al cap de 24 oras. Garda los telecargaments manuals, los m\'agrada, los marcapaginas e los episòdis dins «Seguent».</string>
     <string name="brink_ui_all_a52ace" formatted="false">Tot</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Totes los programas seguits</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Totes los podcasts</string>
@@ -540,7 +549,7 @@
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Autorizar las règlas de telecargament de rèire plan</string>
     <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Utilizatz ja Brink? Restablir vòstra bibliotèca</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Tanben reïnicializar los paramètres de lista d\'episòdis personalizats al moment de cambiar un paramètre per defaut</string>
-    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Afichar totjorn Seguent en colors escuras</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Afichar totjorn «Seguent» en colors escuras</string>
     <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Una seleccion voida inclutz totes los espectacles seguits.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Un rapèl facultatiu sus aqueste telefòn ; la liurason pòt èsser retardada pels contraròtles de la batariá Android.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Tot dorsièr</string>
@@ -556,7 +565,7 @@
     <string name="brink_ui_apply_31e392" formatted="false">Postular</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Aplicar las modificacions a</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Aplicar als podcasts existents</string>
-    <string name="brink_ui_archive_534112" formatted="false">Archiu…</string>
+    <string name="brink_ui_archive_534112" formatted="false">Archivar…</string>
     <string name="brink_ui_archive_66f480" formatted="false">Archiu</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Archivar totes los episòdis jogats...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archiu e retencion</string>
@@ -566,7 +575,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archiu dels episòdis jogats</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Los episòdis archivats son amagats de vòstre flux. Las còpias fòra linha e las dintradas de còla pendentas son suprimidas ; l\'istoric d\'escota, los m\'agrada e los marcapaginas demòran enregistrats.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archiva l\'episòdi de jòc e jòga lo seguent</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Organizar la comanda personalizada...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Organizar l\'òrdre personalizat…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Contròls d\'òbra d\'art e de lectura</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Òbra d\'art sus l\'ecran de verrolhatge</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Demandatz abans de jogar un episòdi qu\'es pas telecargat</string>
@@ -576,24 +585,24 @@
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Limit d\'addicion automatica</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Archiu automatic</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Telecargament automatic</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">L\'archiu automatic garda l\'episòdi actual, lo seguent e los marcapaginas. Los episòdis restaurats son protegits del limit d\'episòdi.</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">L\'archivatge automatic garda l\'episòdi actual, «Seguent» e los marcapaginas. Los episòdis restaurats son protegits del limit d\'episòdis.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Las còpias de seguretat automaticas utilizan una connexion non mesurada</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Las còpias de seguretat automaticas s\'arrèstaràn. Vòstras còpias de seguretat en nívol existentas e vòstra bibliotèca locala seràn gardats.</string>
     <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Limit de telecargament automatic per espectacle</string>
     <string name="brink_ui_automatic_downloads_349326" formatted="false">Telecargaments automatics</string>
     <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Telecargaments automatics sus Wi-Fi solament</string>
-    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Las còpias de seguretat automaticas de l\'unitat s\'arrèstaràn sus aqueste telefòn. Vòstra bibliotèca aicí e vòstras còpias de seguretat dins Google Drive son ​​gardadas.</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Las còpias de seguretat automaticas de l\'unitat s\'arrèstaràn sus aqueste telefòn. Vòstra bibliotèca aicí e vòstras còpias de seguretat dins Google Drive son gardadas.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Telecargaments automatics de listas de lectura</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Los paramètres de còla automatics an pas pogut se cargar.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Las règlas automaticas gardan l\'episòdi actual, lo seguent e los marcapaginas. Los episòdis aimats son gardats levat se son activats çai-sus. Desarchivament restablís la visibilitat sens tornar telecargar.</string>
-    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatic Amont Seguent</string>
-    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcasts automatics en naut après</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Las règlas automaticas gardan l\'episòdi actual, «Seguent» e los marcapaginas. Los episòdis aimats son gardats levat s\'es activat çai-sus. Lo desarchivatge restablís la visibilitat sens tornar telecargar.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">«Seguent» automatic</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcasts per «Seguent» automatic</string>
     <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Lo trabalh automatic espèra una batariá e un emmagazinatge adeqüats. Android pòt lo retardar. L\'escondedor de flux es temporari; utilizatz Telecargar per una còpia enregistrada fòra linha.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Seguissètz automaticament un podcast quand jogatz un de sos episòdis</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Joc automatic</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Versions disponiblas dels espectacles que seguissètz.</string>
     <string name="brink_ui_back_76900f" formatted="false">Arrièr</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Tornar al jogaire</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Tornar al lector</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Tornar a las listas de lectura</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Tornar a l\'istoric de la còla</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Tornar als paramètres</string>
@@ -610,7 +619,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink telecarga cada episòdi enregistrat de nòu dins lo novèl emplaçament e suprimís l\'anciana còpia. Los episòdis difusan fins que lor novèla còpia s\'acaba.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink per Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink a pas de comptes, d\'anóncias, d\'analisi o de seguiment. Vòstra bibliotèca, vòstre istoric d\'escota e vòstras estatisticas demòran sus aqueste telefòn;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink demòra negre, blanc e gris; l\'òbra d\'art provesís la color.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink demòra negre, blanc e gris; las illustracions provesisson la color.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink sit web</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache l\'episòdi entièr pendent la difusion</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Anullar</string>
@@ -621,21 +630,21 @@
     <string name="brink_ui_change_timer_0a3f68" formatted="false">Cambiar lo temporizator</string>
     <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Las modificacions s\'aplican a aqueste podcast</string>
     <string name="brink_ui_chapters_983137" formatted="false">Capítols</string>
-    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Verificatz los episòdis novèls per las alèrtas, l\'automatic Up Next e los telecargaments. Dobrir un espectacle lo refresca totjorn.</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Verificar los episòdis novèls per las alèrtas, «Seguent» automatic e los telecargaments. Dobrir una emission l\'actualiza totjorn.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Causissètz una còpia de seguretat Brink Android</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Causissètz una colleccion de la Bibliotèca.</string>
     <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Causissètz una novèla durada o una fin</string>
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Causissètz un preset o definissètz un compte enrè personalizat.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Causissètz lo dorsièr</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Causissètz cossí l\'ora de dormir comença de nòu.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Causissètz fins ont lo jogaire sauta enrè e en avant.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Causissètz fins ont lo lector sauta enrè e en avant.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Causissètz d\'intervals per aqueste podcast</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Causissètz lo fichièr OPML</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Causissètz los podcasts</string>
     <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Causissètz los acorchis e lor òrdre. D\'autres demòran jos Mai.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Causissètz d\'emissions</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Causissètz d\'emissions dins lors paramètres d\'emission. Los telecargaments existents son gardats quand aqueste limit càmbia.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Causissètz lo boton de la linha principala e lo primièr passatge de còla. Las accions de jòc e de còla explicitas demòran dins Mai.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Causissètz lo boton principal de la linha e lo primièr escorriment de la còla. Las accions explicitas de Legir e de còla demòran dins Mai.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Causissètz lo son e la vibracion del novèl episòdi dins los paramètres Android</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Causissètz de subjèctes per personalizar la descobèrta</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Causissètz fins a 100 podcasts. Los destinataris pòdon importar aqueste fichièr OPML ; conten de ligams de flux e pas d\'istoric d\'escota.</string>
@@ -643,7 +652,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Causissètz ont apareisson las versions futuras d\'aqueste podcast.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Causissètz quinas listas de lectura intelligentas incluson d\'episòdis d\'aqueste programa.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Netejar los telecargaments automatics jogats</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Clar</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Escafar</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Escafar tot</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Escafar l\'escobilhièr d\'òbras d\'art</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Suprimir la recèrca de marcapaginas</string>
@@ -654,13 +663,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">Suprimir la recèrca</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Escafar l\'escondedor de flux</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Recèrca de transcripcion clara</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Escafar après</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Netejar après?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Voidar Seguent</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Voidar Seguent?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">Barrar los marcapaginas</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">Lo jogaire barrat</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Barrar la recèrca</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Barrar la seleccion</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Barrar afichar los marcapaginas</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Barrar los marcapaginas de l\'emission</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Color</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widget de jogaire compacte</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Connectar Google Drive</string>
@@ -677,7 +686,7 @@
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Episòdi actual</string>
     <string name="brink_ui_current_timer_9f9a34" formatted="false">Temporizator actual</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Accions mèdias personalizadas</string>
-    <string name="brink_ui_custom_order_8c750b" formatted="false">Comanda personalizada</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Òrdre personalizat</string>
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Reproduccion personalizada</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Intervals de saut personalizats</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Rapèl d\'escota quotidian</string>
@@ -694,7 +703,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Desconnectar</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Desconnectar Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Desconnectar Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Descobrir e recercar la region</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Region de descobèrta e de recèrca</string>
     <string name="brink_ui_display_34e108" formatted="false">Exposicion</string>
     <string name="brink_ui_done_11a676" formatted="false">Fach</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Telecargar tot…</string>
@@ -705,14 +714,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Telecargar ara · permetre las donadas mobilas</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Telecargar las listas de lectura automaticament</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Telecargatz de nòu l\'art del podcast e de l\'episòdi</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Telecargatz Seguent automaticament</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Telecargar en naut après</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Telecargar «Seguent» automaticament</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Telecargar «Seguent»</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Telecargar quand seguís</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Telecargaments</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Telecargaments sus de donadas mobilas</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Acorchi de telecargaments</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Durada</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Las comandas de durada comptan lo temps ja escotat.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Los òrdres per durada tenon compte del temps ja escotat.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Modificar lo nom</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Finalizar la lectura</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Accions de l\'episòdi</string>
@@ -740,7 +749,7 @@
     <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Trobar dins la transcripcion</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">Trobar de podcasts</string>
     <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Troba los fichièrs de podcast completats e restablís lors ligams fòra linha. L\'àudio es gardat sus aqueste periferic; res es pas telecargat o suprimit.</string>
-    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Acabatz aqueste episòdi e jogatz lo seguent dins Up Next</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Acabar aqueste episòdi e legir lo venent dins «Seguent»</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Corregir los telecargaments</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">Nom del dorsièr</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">Dorsièrs</string>
@@ -750,14 +759,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Seguissètz un flux RSS</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Seguissètz cada podcast dins un fichièr d\'abonament exportat</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Seguir la lectura</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Seguissètz los espectacles que jògatz</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Emissions seguidas, m\'agrada, Up Next, listas de lectura, marcapaginas, progrès d\'escota, perfil e preferéncias. Los telecargaments àudio e los fichièrs àudio importats demòran sus vòstre telefòn. Las còpias de seguretat son de donadas d\'aplicacion privadas dins vòstre Google Drive; se sincronizan pas amb iCloud o fusionan pas de modificacions entre los periferics.</string>
-    <string name="brink_ui_following_344b42" formatted="false">Seguent</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Seguir las emissions que legissètz</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Emissions seguidas, m\'agrada, «Seguent», listas de lectura, marcapaginas, progrès d\'escota, perfil e preferéncias. Los telecargaments àudio e los fichièrs àudio importats demòran sus vòstre telefòn. Las còpias de seguretat son de donadas d\'aplicacion privadas dins vòstre Google Drive; se sincronizan pas amb iCloud e fusionan pas las modificacions entre los periferics.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Seguits</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Obtenètz una alèrta quand aqueste emission publica un episòdi</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Anar a mostrar</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Anar a l\'emission</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive còpias de seguretat e fichièrs de recuperacion portables</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Episòdis de grop</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Agropar los espectacles non archivats que partejan una categoria. Res càmbia pas fins que creatz un dorsièr.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Agropar los episòdis</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Agropar las emissions sens dorsièr que partejan una categoria. Res càmbia pas fins que creetz un dorsièr.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Guidas e detalhs de contacte</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Retroaccion haptica</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Avètz de problèmas?</string>
@@ -765,11 +774,11 @@
     <string name="brink_ui_help_b79cac" formatted="false">Ajudar</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Ajuda sus la tela</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Amagar la notificacion quand es pausada</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Amagar los episòdis seleccionats, suprimir lors còpias fòra linha e los suprimir de Up Next. L\'episòdi actual es gardat. Los m\'agrada, los marcapaginas e l\'istoric d\'escota demòran enregistrats. Lo desarchivament se telecarga pas de nòu.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Amagar aqueste episòdi e suprimir son telecargament e l\'entrada en cors en espèra. L\'estat d\'escota, los mèls e los marcapaginas demòran enregistrats. L\'episòdi actual es gardat.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Amagar aqueste episòdi, suprimir sa còpia fòra linha e suprimir-lo de Up Next. L\'episòdi actual es gardat. Los m\'agrada, los marcapaginas e l\'istoric d\'escota demòran enregistrats.</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Istòria</string>
-    <string name="brink_ui_home_3a7869" formatted="false">Ostal</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Amagar los episòdis seleccionats, suprimir lors còpias fòra linha e los levar de «Seguent». L\'episòdi actual es gardat. Los m\'agrada, los marcapaginas e l\'istoric d\'escota demòran enregistrats. Lo desarchivatge los telecarga pas de nòu.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Amagar aqueste episòdi e suprimir son telecargament e son entrada en espèra dins «Seguent». L\'estat d\'escota, los m\'agrada e los marcapaginas demòran enregistrats. L\'episòdi actual es gardat.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Amagar aqueste episòdi, suprimir sa còpia fòra linha e lo levar de «Seguent». L\'episòdi actual es gardat. Los m\'agrada, los marcapaginas e l\'istoric d\'escota demòran enregistrats.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Istoric</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Acuèlh</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Ecran d\'acuèlh</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Cossí Brink gestiona vòstras informacions</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -788,8 +797,8 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Eiretar l\'òrdre de classament e lo gropament per defaut</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Represa de la lectura intelligenta</string>
     <string name="brink_ui_interests_756aae" formatted="false">Interèsses</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Introduccion, sortida e curriculum vitae</string>
-    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Gardatz una còpia de l\'episòdi actual e Up Next coma lista de lectura. Up Next en se càmbia pas.</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Introduccion, conclusion e represa</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Gardar una còpia de l\'episòdi actual e de «Seguent» coma lista de lectura. «Seguent» el meteis càmbia pas.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Gardar una còpia de fichièr</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Gardatz los darrièrs episòdis</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Mantenètz l\'ecran desvelhat</string>
@@ -805,14 +814,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Bibliotèca</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Licéncias e avís per de logicials de còde dobèrt incluses dins Brink. Los fichièrs font incluses son disponibles çai-jos.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licéncias e reconeissenças de font</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Coma seleccionat</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Metre M\'agrada a la seleccion</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Solament los episòdis aimats</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limit per espectacle</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Nom de lista</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Escotatz qualques episòdis e vòstres melhors programas apareisseràn aicí.</string>
     <string name="brink_ui_listened_320591" formatted="false">Escotat</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Temps de rapèl d\'escota</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Lo temps d\'escota inclutz l\'istoric d\'escota d\'aqueste telefòn. Lo temps estalviat es comptat a partir de quand las estatisticas comencèron. Las estatisticas fan pas partida de las còpias de seguretat.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Lo temps d\'escota inclutz l\'istoric d\'escota d\'aqueste telefòn. Lo temps estalviat es comptat a partir de quand las estatisticas comencèron. Las estatisticas son inclusas dins las còpias de seguretat; ne restablir una remplaça las estatisticas d\'aqueste telefòn.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Los totals d\'escota, lo temps estalviat e vòstre resumit annal començan de nòu de zèro. L\'istoric d\'escota es gardat.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Cargar mai de podcasts</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">En cargament de capítols...</string>
@@ -823,12 +832,12 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Gerir los telecargaments</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Neteja manuala</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Los telecargaments manuals utilizan lo paramètre de donadas mobilas çai-sus</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Los telecargaments manuals utilizan lo paramètre de donadas mobilas dins Emmagazinatge e utilizacion de donadas</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Los telecargaments manuals utilizan lo paramètre de donadas mobilas dins Entrepausatge e donadas</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Marcar coma jogat</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark joguèt</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Marcar coma escotat</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Marcar pas jogat</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Minutas maximalas</string>
-    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Òrdre d\'accion dels mèdias</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Òrdre de las accions multimèdia</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minutas</string>
     <string name="brink_ui_more_actions_f8d46c" formatted="false">Mai d\'accions</string>
     <string name="brink_ui_more_d47d7c" formatted="false">Mai</string>
@@ -838,10 +847,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Desplaçatz-vos mai lèu</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Desplaçar los telecargaments existents</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Desplaçatz-vos mai tard</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Lo desplaçament mòstra cap amont o cap aval. De novèls espectacles rejonhon la fin.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Desplaçatz las emissions cap amont o cap aval. Las emissions novèlas s\'apondon a la fin.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Desplaçar un espectacle aicí lo suprimís de son dorsièr precedent.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Nom</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Material Natiu 3 Expressiu · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Material 3 Expressive natiu · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Accions d\'episòdi novèls</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Episòdis novèls</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Novèl dorsièr</string>
@@ -865,7 +874,7 @@
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Res aicí encara</string>
     <string name="brink_ui_notifications_788011" formatted="false">Notificacions</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notificacions e contraròtles mèdias</string>
-    <string name="brink_ui_now_playing_0906bc" formatted="false">Ara en jogant</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Lectura en cors</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">d\'escota</string>
     <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Desactivat garda los telecargaments dels episòdis qu\'avètz aimat</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Escota fòra linha</string>
@@ -876,25 +885,25 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Sonque en carga</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Dobrir los episòdis enregistrats sus aqueste periferic</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Bibliotèca dobèrta</string>
-    <string name="brink_ui_open_player" formatted="false">Dobrir lector</string>
+    <string name="brink_ui_open_player" formatted="false">Dobrir lo lector</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Dobrir lo lector quand la lectura comença</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Licéncias de còde dobèrt</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Dobrir après</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Episòdi d\'inauguracion...</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Dobrís a aqueste moment dins Brink</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Dobrir «Seguent»</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Dobertura de l\'episòdi…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Se dobrís a aqueste punt dins Brink</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Opcional. Brink a pas de servidors : vòstre compte demòra sus aqueste telefòn, e las còpias de seguretat van pas que cap a un dorsièr privat dins vòstre Disc.</string>
     <string name="brink_ui_order_6be090" formatted="false">Òrdre</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Pegar una adreça web que servís un fichièr OPML</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pausa</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">Personalizar tornarmai</string>
-    <string name="brink_ui_play_436e61" formatted="false">Jogar</string>
+    <string name="brink_ui_play_436e61" formatted="false">Legir</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Jogar un ton cort quand un marcapagina d\'auriòlas es enregistrat</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Jogar l\'episòdi</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Jogar darrièr</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Jogar lo darrièr</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Jòga après</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Legir en darrièr</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Legir lo mai recent</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Legir après</string>
     <string name="brink_ui_play_over_notifications_91001f" formatted="false">Reproduire sus las notificacions</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Reproduire Seguent en quichant</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Legir «Seguent» en tocant</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Jogar la vidèo coma àudio</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Reproduccion</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">La lectura modificada. Ensajatz de tornar dobrir aquestas accions.</string>
@@ -905,7 +914,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Velocitat de lectura</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">La lectura s\'arrèsta automaticament quand aqueste temporizator s\'acaba.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Jogat</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Jogaire</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Lector</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Acorchis del jogaire</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Nom de la lista de lectura</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Listas de lectura</string>
@@ -915,7 +924,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Botons precedents e seguents sus d\'auriòlas, de veituras e de periferics Bluetooth</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Las comandas precedentas e seguentas s\'aplican a cada podcast, inclusent los periferics Bluetooth.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Boton precedent</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Priorizar cercar la precision</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioritizar la precision del desplaçament</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Espectacle prioritari</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Privacitat</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Politica de confidencialitat</string>
@@ -944,7 +953,7 @@
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Suprimir los telecargaments</string>
     <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Suprimir los telecargaments...</string>
     <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Suprimir cada episòdi d\'espèra. L\'episòdi en cors demòra, e l\'istoric de la còla ne garda una còpia.</string>
-    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Suprimir de Naut Seguent</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Levar de Seguent</string>
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Suprimir l\'àudio importat un còp qu\'es estat legat fins a la fin</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Suprimir los telecargaments seleccionats ?</string>
     <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Suprimir la notificacion multimèdia del temps que la lectura es pausada</string>
@@ -967,7 +976,7 @@
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Restaurant vòstra bibliotèca...</string>
     <string name="brink_ui_resume_listening" formatted="false">Reprene l\'escota</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Acorchi de reprene l\'escota</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Rebobinar de reprendre</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Rebobinar en reprenent</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Retencion</string>
     <string name="brink_ui_retry_942087" formatted="false">Tornatz ensajar</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Tornatz ensajar los detalhs de l\'episòdi</string>
@@ -1029,26 +1038,26 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Connectat amb Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Sautar enrè</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Sautar los botons</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Sautar los contraròtles</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Contraròtles de saut</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Sautar lo descodatge de vidèo dins los podcasts vidèo per salvar de donadas e de batariá</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Sautar endavant</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Sautar l\'introduccion</string>
-    <string name="brink_ui_skip_outro_dda00e" formatted="false">Sautar l\'outro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Sautar la fin</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Sautar lo silenci</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Recèrca mai lenta mas exacta dins qualques fichièrs MP3. S\'aplica a l\'episòdi seguent cargat.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Desplaçament mai lent mas exacte dins qualques fichièrs MP3. S\'aplica a l\'episòdi seguent cargat.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Listas de lectura intelligentas</string>
-    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Instantanèas enregistradas abans de cambiaments de còla. La restauracion remplaça Up Next tot en gardant l\'episòdi actual e son estat de lectura.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Instantanèas enregistradas abans de cambiaments de còla. La restauracion remplaça «Seguent» tot en gardant l\'episòdi actual e son estat de lectura.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Qualques fichièrs an pas pogut èsser verificats coma complets. Foguèron mantenguts sens cambiament.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Triar los episòdis</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Son e vibracion</string>
     <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Velocitat e efièches àudio</string>
     <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">La velocitat e los efièches àudio pòdon èsser personalizats per cada podcast.</string>
     <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Velocitat e efièches</string>
-    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Imatge de plaça, d\'istòria o de païsatge</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Imatge carrat, d\'istòria o orizontal</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Començar a la posicion actuala</string>
     <string name="brink_ui_start_listening_4c1510" formatted="false">Començatz d\'escotar</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Etapas per Apple Podcasts, Spotify, Pocket Casts e d\'autres</string>
-    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Arrèsta e barra aqueste episòdi. En naut Next demòra.</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Arrèsta e barra aqueste episòdi. «Seguent» demòra.</string>
     <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Arrèsta-te a una pausa naturala al luòc d\'un moment fixat.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Entrepausatge</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Corrent</string>
@@ -1058,7 +1067,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Es aquò per ara</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">L\'episòdi a pas pogut se cargar. Vòstra bibliotèca es invariada.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Las doas primièras accions apareisson dins l\'ecran de notificacion e de verrolhatge. Android Auto pòt mostrar mai.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">L\'episòdi de jòc e Up Next son totjorn gardats.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">L\'episòdi en cors de lectura e «Seguent» son totjorn gardats.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">L\'editor a pas inclus de nòtas d\'episòdi.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">La transcripcion de l\'editor conten pas cap de tèxte legible. Las nòtas d\'episòdi son encara disponiblas.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Tèma</string>
@@ -1082,13 +1091,13 @@
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Desactivatz per afichar l\'òbra d\'art del podcast a la plaça</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Desarchivatz totes los episòdis</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Desarchivatz</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Non archivat</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">A la diferéncia de seleccionat</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Sens dorsièr</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Levar M\'agrada de la seleccion</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Sens jogat</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">En seguida</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Seguent</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">En naut comanda seguenta</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">En naut Seguent desplaçament</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Òrdre de «Seguent»</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Escorriment dins «Seguent»</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Fins a cinc minutas coma àudio, vidèo, una carta o un ligam</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Utilizar un ligam</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Utilizar un maximum al mens tant que lo minimum.</string>
@@ -1105,7 +1114,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Çò qu\'es salvat</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Qué se destacava?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Quand lo limit es atench</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Quand Up Next s\'acaba, contunhatz de legir l\'episòdi non jogat seguent de l\'emission, de la lista de lectura, de las telecargaments o de la lista dels aimats que jogatz per darrièr còp</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Quand «Seguent» s\'acaba, contunhar de legir l\'episòdi non legit seguent de l\'emission, de la lista de lectura, dels telecargaments o de la lista dels aimats qu\'avètz legit en darrièr</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Del temps que l\'àudio es en cors e Brink es dobèrt</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi solament</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget de jogaire larg</string>
@@ -1115,7 +1124,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Amb de nòtas</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Trabalhar amb Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Podètz tampar aqueste fuèlh del temps que la verificacion contunha.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Vòstra lectura actuala, Up Next, telecargaments e istoric d\'escota demòran inchangés.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Vòstra lectura actuala, «Seguent», los telecargaments e l\'istoric d\'escota demòran sens cambiament.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Vòstres episòdis, telecargaments, marcapaginas e istoric d\'escota demòran dins la bibliotèca.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Vòstres programas, episòdis e telecargaments seguits demòran dins vòstra bibliotèca. Las listas de lectura intelligentas qu\'utilizan aqueste dorsièr devon èsser modificadas d\'en primièr.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Vòstra bóstia d\'entrada</string>
@@ -1125,14 +1134,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Vòstre nom</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Vòstra bona escota seguenta comença aicí</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Vòstra còla precedenta apareis aicí après aver suprimit, escafat, triat o remplaçat los episòdis.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Vòstra còla es clara</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Vòstra còla es voida</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Vòstres episòdis enregistrats apareisseràn aicí.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Vòstre istoric de recèrca sus aqueste telefòn serà suprimit.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Vòstres melhors espectacles</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Vòstres subjèctes</string>
     <string name="brink_youtube_empty">Cap de vidèo verificada es pas disponibla per aquesta font.</string>
     <string name="brink_youtube_link_label">YouTube canal, lista de lectura, o ligam vidèo</string>
-    <string name="brink_youtube_lookup">Cercatz en naut</string>
+    <string name="brink_youtube_lookup">Cercar</string>
     <string name="brink_youtube_open">Dobrir dins YouTube</string>
     <string name="brink_youtube_open_link">Dobrir un ligam YouTube</string>
     <string name="brink_youtube_podcasts">Podcasts sus YouTube</string>

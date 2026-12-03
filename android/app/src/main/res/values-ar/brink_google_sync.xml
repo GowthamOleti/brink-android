@@ -13,7 +13,12 @@
     <string name="brink_sync_no_backup">لا توجد مكتبة محفوظة في حساب Google هذا حتى الآن</string>
     <string name="brink_sync_reconnect">سجّل الدخول مجددًا لاستئناف المزامنة مع Google</string>
     <string name="brink_sync_failed">تعذّر إكمال المزامنة مع Google. مكتبتك المحلية محفوظة على هذا الهاتف.</string>
-    <string name="brink_sync_continue_offline">المتابعة بينما المزامنة معلّقة</string>
+    <string name="brink_sync_continue_offline">المتابعة بينما يتحقق Brink</string>
+    <string name="brink_sync_recovery_waiting">في انتظار أن تصبح مكتبتك جاهزة للاستعادة</string>
+    <string name="brink_sync_recovery_review">تم العثور على نسخة احتياطية في حساب Google هذا</string>
+    <string name="brink_sync_recovery_permission">اسمح بالوصول إلى Google Drive للبحث عن نسخة Brink الاحتياطية</string>
+    <string name="brink_sync_recovery_failed">تعذّر على Brink البحث عن نسخة احتياطية. مكتبتك آمنة على هذا الهاتف.</string>
+    <string name="brink_sync_recovery_retry">البحث عن نسخة احتياطية</string>
     <string name="brink_backup_cloud_included">يحتفظ Google Drive بنسخ خاصة من برامج البودكاست التي تتابعها والإعجابات وقائمة الانتظار وقوائم التشغيل والإشارات المرجعية وتقدّم الاستماع وإحصاءاته وملفك الشخصي وتفضيلاتك. بعد الاستعادة، تُسترجع ملاحظات الحلقات من موجز كل بودكاست، ويمكنك تنزيل الحلقات مجددًا. فعّل النسخ الاحتياطي للصوت المستورد لحفظ ملفاتك الخاصة.</string>
     <string name="brink_link_title">المزامنة مع iPhone</string>
     <string name="brink_link_accounts">ربط حسابَي Apple وGoogle</string>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Tempo, Ton &amp; Überspringen</string>
+    <string name="brink_settings_category_general_summary">Standardtempo, Audioeffekte und Überspringen-Tasten</string>
+    <string name="brink_settings_category_playback">Wiedergabe &amp; Schlafenszeit</string>
+    <string name="brink_settings_category_playback_summary">Autoplay, Fortsetzen, Timer und Player-Anzeige</string>
+    <string name="brink_settings_category_up_next_summary">Tippaktion, Zufallswiedergabe und Wischaktionen für die Warteschlange</string>
+    <string name="brink_settings_category_home_sections_summary">Den Bereich „Weiterhören“ ein- oder ausblenden</string>
+    <string name="brink_settings_category_notifications_summary">Mediensteuerung, Sperrbildschirm und neue Folgen</string>
+    <string name="brink_settings_category_appearance">Aussehen &amp; Bedienung</string>
+    <string name="brink_settings_category_appearance_summary">Design, Cover, Widgets und Kurzbefehle</string>
+    <string name="brink_settings_category_inbox">Folgenlisten</string>
+    <string name="brink_settings_category_inbox_summary">Folgen-Tasten, Veröffentlichungszeiträume, Gruppierung und Filter</string>
+    <string name="brink_settings_category_storage">Speicher &amp; Daten</string>
+    <string name="brink_settings_category_storage_summary">Nutzung, Aufräumen, Speicherort und mobile Daten</string>
+    <string name="brink_settings_category_auto_archive">Automatische Archivierung</string>
+    <string name="brink_settings_category_auto_archive_summary">Gespielte und inaktive Folgen archivieren</string>
+    <string name="brink_settings_category_auto_download_summary">Warteschlange, neue Folgen, Playlists und Limits</string>
+    <string name="brink_settings_category_auto_add">Automatisch zur Warteschlange hinzufügen</string>
+    <string name="brink_settings_category_auto_add_summary">Neue Folgen ausgewählter Podcasts hinzufügen</string>
+    <string name="brink_settings_category_headphones_summary">Zurück- und Weiter-Tasten, Lesezeichen-Ton</string>
+    <string name="brink_settings_category_import_export">Import &amp; Export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, andere Apps und Backups</string>
+    <string name="brink_settings_category_privacy_summary">Was Brink speichert und wo</string>
+    <string name="brink_settings_category_advanced_summary">Suchgenauigkeit und Caching</string>
+    <string name="brink_settings_category_help">Hilfe &amp; Feedback</string>
+    <string name="brink_settings_category_help_summary">Wiedergabeprobleme und Diagnose</string>
+    <string name="brink_settings_category_about_summary">Brink bewerten, Lizenzen und Version</string>
+    <string name="brink_settings_group_general">Allgemein</string>
+    <string name="brink_settings_group_queue">Deine Warteschlange</string>
+    <string name="brink_settings_group_storage">Downloads &amp; Speicher</string>
+    <string name="brink_settings_group_privacy">Datenschutz &amp; Erweitert</string>
+    <string name="brink_settings_group_help">Hilfe &amp; Support</string>
+</resources>

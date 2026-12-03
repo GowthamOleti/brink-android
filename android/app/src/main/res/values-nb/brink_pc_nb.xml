@@ -57,7 +57,7 @@
     <string name="brink_ui_notifications_788011" formatted="false">Varslinger</string>
     <string name="brink_ui_play_436e61" formatted="false">Spill av</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Spill av episode</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Spill av siste</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Spill av sist</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Spill av neste</string>
     <string name="brink_ui_play_over_notifications_91001f" formatted="false">Spill av over varslinger</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Avspilling</string>
@@ -86,8 +86,8 @@
     <string name="brink_ui_today_2b065c" formatted="false">I dag</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Fjern fra arkiv</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Ikke avspilt</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Neste-sveip</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Historie</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Sveip i Neste-køen</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Historikk</string>
     <string name="brink_ui_home_3a7869" formatted="false">Hjem</string>
     <string name="brink_ui_library_dc20b3" formatted="false">Bibliotek</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pause</string>

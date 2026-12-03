@@ -21,12 +21,14 @@ internal data class DriveBackup(val id: String, val createdAt: String, val bytes
     val cohort: String? = null)
 
 internal data class DriveBackupPage(val backups: List<DriveBackup>, val nextPageToken: String?)
-internal class DriveFailure(val status: Int) : Exception(when (status) {
-    401 -> "Google Drive access expired. Reconnect your account."
-    403 -> "Google Drive denied access. Check Drive API setup, permissions, or storage."
-    429 -> "Google Drive is busy. Please try again later."
-    else -> "Google Drive could not complete the request (HTTP $status). Please retry."
-})
+internal class DriveFailure(val status: Int) : Exception("Google Drive returned HTTP $status"), BrinkLocalizedFailure {
+    override val notice: BrinkNotice get() = when (status) {
+        401 -> BrinkNotice.text(R.string.brink_ui2_drive_access_expired)
+        403 -> BrinkNotice.text(R.string.brink_ui2_drive_access_denied)
+        429 -> BrinkNotice.text(R.string.brink_ui2_drive_busy)
+        else -> BrinkNotice.text(R.string.brink_ui2_drive_request_failed, status)
+    }
+}
 
 /** Drive REST v3, limited to Brink's private app-data folder. Tokens never go to disk. */
 internal fun interface DriveStreamTransport {
@@ -75,7 +77,7 @@ internal class BrinkDriveClient(private val token: String,
             val created = json.getString("createdTime")
             Instant.parse(created)
             val size = json.getLong("size")
-            require(size >= 1) { "Drive backup is empty" }
+            brinkRequire(size >= 1, R.string.brink_ui2_drive_backup_empty)
             val checksum = json.getString("md5Checksum")
             require(checksum.matches(Regex("[a-f0-9]{32}"))) { "Invalid Drive checksum" }
             val cohort = if (json.optString("name") in setOf(MANAGED_NAME, SYNC_NAME, AUDIO_BACKUP_NAME)) {
@@ -117,14 +119,14 @@ internal class BrinkDriveClient(private val token: String,
     }
     suspend fun accountEmail(): String {
         val user = JSONObject(request("about?fields=user(emailAddress)").toString(Charsets.UTF_8)).getJSONObject("user")
-        return user.getString("emailAddress").also { require(it.contains('@')) { "Google account could not be identified" } }
+        return user.getString("emailAddress").also { brinkRequire(it.contains('@'), R.string.brink_ui2_drive_account_unidentified) }
     }
     suspend fun backups(pageToken: String? = null): DriveBackupPage =
         listBackups("(name = '$NAME' or name = '$MANAGED_NAME' or name = '$AUDIO_BACKUP_NAME' or name = '$SYNC_NAME') and trashed = false", pageToken)
 
     suspend fun latestRecovery(): DriveBackup? = listBackups("(name = '$NAME' or name = '$MANAGED_NAME' or name = '$AUDIO_BACKUP_NAME') and trashed = false")
         .let { page ->
-            check(page.backups.isNotEmpty() || page.nextPageToken == null) { "Drive could not identify the newest backup" }
+            brinkCheck(page.backups.isNotEmpty() || page.nextPageToken == null, R.string.brink_ui2_drive_newest_backup_unknown)
             page.backups.firstOrNull()
         }
 
@@ -136,7 +138,7 @@ internal class BrinkDriveClient(private val token: String,
         val page = pageToken?.let { "&pageToken=${URLEncoder.encode(it, "UTF-8")}" }.orEmpty()
         val json = JSONObject(request("files?spaces=appDataFolder&q=$encodedQuery&orderBy=createdTime%20desc&pageSize=100&fields=$fields$page")
             .toString(Charsets.UTF_8))
-        check(!json.optBoolean("incompleteSearch")) { "Drive could not finish listing backups. Refresh and try again." }
+        brinkCheck(!json.optBoolean("incompleteSearch"), R.string.brink_ui2_drive_listing_incomplete)
         val rows = json.getJSONArray("files")
         return DriveBackupPage(List(rows.length()) { metadata(rows.getJSONObject(it)) },
             json.optString("nextPageToken").takeIf { it.isNotBlank() && !json.isNull("nextPageToken") })
@@ -179,17 +181,17 @@ internal class BrinkDriveClient(private val token: String,
             write(bytes); write("\r\n--$boundary--\r\n".toByteArray())
         }.toByteArray()
         val saved = metadata(JSONObject(request("files?uploadType=multipart&fields=$BACKUP_FIELDS", "POST", body, "multipart/related; boundary=$boundary", upload = true).toString(Charsets.UTF_8)))
-        check(saved.bytes == bytes.size.toLong() && saved.checksum == digest(bytes)) { "Drive could not verify the saved backup. Retry before leaving this device." }
+        brinkCheck(saved.bytes == bytes.size.toLong() && saved.checksum == digest(bytes), R.string.brink_ui2_drive_backup_unverified)
         pruneVerifiedBackups(saved)
         return saved
     }
     /** Bounded compatibility entry point; production downloads are staged to an owned file. */
     suspend fun download(backup: DriveBackup): JSONObject {
         require(backup.bytes <= 1024 * 1024) { "Use the streaming backup API for large documents" }
-        require(backup.bytes >= 1) { "Drive backup is empty" }
+        brinkRequire(backup.bytes >= 1, R.string.brink_ui2_drive_backup_empty)
         require(backup.id.matches(Regex("[a-zA-Z0-9_-]+")))
         val bytes = request("files/${backup.id}?alt=media")
-        check(bytes.size.toLong() == backup.bytes && digest(bytes) == backup.checksum) { "Drive backup is incomplete or changed. Refresh and retry." }
+        brinkCheck(bytes.size.toLong() == backup.bytes && digest(bytes) == backup.checksum, R.string.brink_ui2_drive_backup_changed)
         val text = ByteArrayOutputStream().also { BrinkBackupJson.copy(BrinkBackupJson.decoded(bytes.inputStream()), it, 4L * 1024 * 1024) }
         return JSONObject(text.toString("UTF-8"))
     }
@@ -216,7 +218,7 @@ internal class BrinkDriveClient(private val token: String,
             }, "multipart/related; boundary=$boundary", true,
             BrinkBackupJson.ByteLimitOutputStream(response, 512 * 1024))
         val saved = metadata(JSONObject(response.toString("UTF-8")))
-        check(saved.bytes == payload.bytes && saved.checksum == payload.checksum) { "Drive could not verify the saved backup. Retry before leaving this device." }
+        brinkCheck(saved.bytes == payload.bytes && saved.checksum == payload.checksum, R.string.brink_ui2_drive_backup_unverified)
         if (!sync) pruneVerifiedBackups(saved, name)
         saved
     }
@@ -234,7 +236,7 @@ internal class BrinkDriveClient(private val token: String,
                         exchange("files/${backup.id}?alt=media", "GET", null, null, "application/json", false, output)
                     }
                 }
-                check(incoming.length() == backup.bytes && BrinkBackupJson.md5(incoming) == backup.checksum) { "Drive backup is incomplete or changed. Refresh and retry." }
+                brinkCheck(incoming.length() == backup.bytes && BrinkBackupJson.md5(incoming) == backup.checksum, R.string.brink_ui2_drive_backup_changed)
                 val coroutine = currentCoroutineContext()
                 incoming.inputStream().use { BrinkPreparedBackup.fromInput(context, it, cloudAudio = true) { coroutine.ensureActive() } }.also { prepared = it }
             } finally { incoming.delete() }
@@ -258,7 +260,7 @@ internal class BrinkDriveClient(private val token: String,
     suspend fun uploadAudio(episodeId: String, file: File, allowed: () -> Boolean): BrinkCloudAudio.Reference = withContext(Dispatchers.IO) {
         val coroutine = currentCoroutineContext()
         val bytes = file.length()
-        require(bytes in 1..BrinkCloudAudio.MAX_FILE_BYTES) { "Imported audio exceeds the 2 GiB per-file limit" }
+        brinkRequire(bytes in 1..BrinkCloudAudio.MAX_FILE_BYTES, R.string.brink_ui2_drive_audio_too_large)
         val sha = BrinkBackupJson.digest(file, "SHA-256") { coroutine.ensureActive() }
         val md5 = BrinkBackupJson.digest(file, "MD5") { coroutine.ensureActive() }
         val name = "brink-audio-$sha"
@@ -266,7 +268,7 @@ internal class BrinkDriveClient(private val token: String,
         val query = URLEncoder.encode("name = '$name' and trashed = false", "UTF-8")
         val listing = JSONObject(request("files?spaces=appDataFolder&q=$query&pageSize=20&fields=files($fields),incompleteSearch")
             .toString(Charsets.UTF_8))
-        check(!listing.optBoolean("incompleteSearch")) { "Drive could not verify imported audio" }
+        brinkCheck(!listing.optBoolean("incompleteSearch"), R.string.brink_ui2_drive_audio_unverified)
         fun verified(row: JSONObject): String? = row.optString("id").takeIf {
             it.matches(Regex("[A-Za-z0-9_-]{1,256}")) && row.optLong("size") == bytes && row.optString("md5Checksum") == md5
         }
@@ -281,18 +283,18 @@ internal class BrinkDriveClient(private val token: String,
         val response = ByteArrayOutputStream()
         exchange("files?uploadType=multipart&fields=$fields", "POST", prefix.size + bytes + suffix.size,
             { output ->
-                check(allowed()) { "Imported audio backup was turned off" }
+                brinkCheck(allowed(), R.string.brink_ui2_drive_audio_backup_off)
                 output.write(prefix)
                 val written = file.inputStream().use { input ->
                     BrinkBackupJson.copy(input, output, bytes) {
                         coroutine.ensureActive()
-                        check(allowed()) { "Imported audio backup was turned off" }
+                        brinkCheck(allowed(), R.string.brink_ui2_drive_audio_backup_off)
                     }
                 }
-                check(written == bytes) { "Imported audio changed during backup" }
+                brinkCheck(written == bytes, R.string.brink_ui2_drive_audio_changed)
                 output.write(suffix)
             }, "multipart/related; boundary=$boundary", true, BrinkBackupJson.ByteLimitOutputStream(response, 32 * 1024))
-        val id = checkNotNull(verified(JSONObject(response.toString("UTF-8")))) { "Drive could not verify imported audio" }
+        val id = verified(JSONObject(response.toString("UTF-8"))) ?: brinkFail(R.string.brink_ui2_drive_audio_unverified)
         BrinkCloudAudio.Reference(episodeId, id, bytes, sha)
     }
 
@@ -303,9 +305,8 @@ internal class BrinkDriveClient(private val token: String,
                 val output = BrinkBackupJson.ByteLimitOutputStream(raw, audio.bytes)
                 exchange("files/${audio.driveId}?alt=media", "GET", null, null, "application/octet-stream", false, output)
             }
-            check(target.length() == audio.bytes && BrinkBackupJson.digest(target, "SHA-256") { coroutine.ensureActive() } == audio.sha256) {
-                "Drive returned incomplete or damaged imported audio"
-            }
+            brinkCheck(target.length() == audio.bytes && BrinkBackupJson.digest(target, "SHA-256") { coroutine.ensureActive() } == audio.sha256,
+                R.string.brink_ui2_drive_audio_damaged)
         } catch (failure: Throwable) {
             target.delete()
             throw failure

@@ -9,7 +9,7 @@ import kotlinx.coroutines.ensureActive
 internal object BrinkBackupSnapshot {
     private data class Snapshot(val metadata: JSONObject, val shows: List<String>, val catalog: Long, val epoch: Long,
         val downloaded: Set<String> = emptySet())
-    private class CatalogChanged : IllegalStateException("The library changed while the backup was being prepared. Try again.")
+    private class CatalogChanged : BrinkUserFailure(R.string.brink_ui2_backup_library_changed)
 
     /**
      * Publisher text every feed serves again: about 70% of a large library's backup. Restore clears the feed validators,
@@ -124,7 +124,7 @@ internal object BrinkBackupSnapshot {
         // DownloadManager is a system service query: read it before taking the storage lock.
         val downloaded = if (trimCatalog) BrinkDownloads(context).snapshot().keys else emptySet()
         return BrinkStorage.transaction(context) {
-            check(!BrinkStorage.restoring) { "Wait for the library restore to finish" }
+            brinkCheck(!BrinkStorage.restoring, R.string.brink_ui2_backup_wait_for_restore)
             Snapshot(metadata(context, audio.keys), BrinkCatalogStore.showIds(context).filter { it != "local-files" || audio.isNotEmpty() },
                 BrinkStorage.playbackRevision().library, BrinkStorage.restoreEpoch(), downloaded)
         }
@@ -198,13 +198,13 @@ internal object BrinkBackupSnapshot {
         val progress = BrinkProgress(context).export()
         val historyText = progress.getJSONArray("history").toString()
         val resumesText = progress.getJSONArray("resumes").toString()
-        BrinkBackupJson.requireFits(historyText.length <= BrinkBackupJson.MAX_ENTITY_CHARS && resumesText.length <= BrinkBackupJson.MAX_ENTITY_CHARS) {
-            "Backup preference metadata exceeds the safe record limit" }
+        BrinkBackupJson.requireFits(historyText.length <= BrinkBackupJson.MAX_ENTITY_CHARS && resumesText.length <= BrinkBackupJson.MAX_ENTITY_CHARS,
+            R.string.brink_ui2_backup_metadata_record_limit)
         val extrasSize = BrinkStorage.preferences(context, "brink-extras")
         val rawSize = listOf(prefs.getString("bookmarks", "[]"), prefs.getString("playlists", "[]"),
             historyText, resumesText, extrasSize.getString("savedArticles", "[]"), extrasSize.getString(BrinkProfilePhoto.KEY, null))
             .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length + archive.toString().length + automation.toString().length + showDisplay.toString().length + autoQueue.toString().length
-        BrinkBackupJson.requireFits(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS) { "Backup preference metadata exceeds the safe restoration budget" }
+        BrinkBackupJson.requireFits(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS, R.string.brink_ui2_backup_metadata_budget)
         fun array(key: String): JSONArray = boundedArray(prefs.getString(key, "[]"))
         val queue = BrinkPlaybackStore(context).snapshot().queue.filter(::portable)
         val folderStore = BrinkBookmarkFolderStore(context)
@@ -223,7 +223,7 @@ internal object BrinkBackupSnapshot {
             }
         } }
         val extraPrefs = BrinkStorage.preferences(context, "brink-extras")
-        BrinkBackupJson.requireFits(extraPrefs.getString("savedArticles", "[]").orEmpty().length <= BrinkBackupJson.MAX_ENTITY_CHARS) { "Saved article metadata exceeds the safe backup record limit" }
+        BrinkBackupJson.requireFits(extraPrefs.getString("savedArticles", "[]").orEmpty().length <= BrinkBackupJson.MAX_ENTITY_CHARS, R.string.brink_ui2_backup_articles_record_limit)
         val saved = BrinkPlaybackStore(context).snapshot()
         val current = saved.currentId?.takeIf(::portable)
         return JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", System.currentTimeMillis())
@@ -264,13 +264,12 @@ internal object BrinkBackupSnapshot {
             }
         } catch (failure: IllegalArgumentException) {
             if (failure is BrinkBackupJson.TooLarge) throw failure
-            throw BrinkBackupJson.TooLarge("Your listening history and saved items are too large for this phone to back up safely. " +
-                "Your saved library has not changed.", failure)
+            throw BrinkBackupJson.TooLarge(R.string.brink_ui2_backup_history_too_large, failure)
         }
     }
     private fun boundedArray(raw: String?): JSONArray {
         val value = raw ?: "[]"
-        BrinkBackupJson.requireFits(value.length <= BrinkBackupJson.MAX_ENTITY_CHARS) { "Backup preference metadata exceeds the safe record limit" }
+        BrinkBackupJson.requireFits(value.length <= BrinkBackupJson.MAX_ENTITY_CHARS, R.string.brink_ui2_backup_metadata_record_limit)
         return JSONArray(value)
     }
 

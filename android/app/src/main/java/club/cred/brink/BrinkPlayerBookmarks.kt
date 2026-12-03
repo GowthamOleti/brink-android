@@ -145,7 +145,7 @@ private fun BrinkBookmarkCapture(saving: Boolean, failed: Boolean, saved: Bookma
                         Text(stringResource(R.string.brink_label_saved_at, timestamp(bookmarkPlaybackTimeMs(saved.positionMs))),
                             Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelLarge)
                     }
-                    TextButton(onClick = { onNote(saved) }) {
+                    TextButton(onClick = { onNote(saved) }, shapes = ButtonDefaults.shapes()) {
                         Icon(Icons.Default.EditNote, null, Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                         Text(stringResource(R.string.brink_ui_bookmark_note_cefaf2))

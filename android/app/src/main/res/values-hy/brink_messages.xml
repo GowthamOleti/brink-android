@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Նոր պատկերակը գործարկիչում կարող է մի պահ ուշանալ</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Ֆայլի ընտրիչը չբացվեց։ Նորից փորձիր արտահանել։</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Մեկ այլ հաղորդում թաքցնելուց առաջ ցուցադրիր մեկը։</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Նշված է որպես լսված</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Նվագացանկը փոխվել է։ Նորից փորձիր։</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Վերջին դրվագը չհաջողվեց բեռնել։</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Այս նվագարկման հարցումը չհաջողվեց կատարել։ Փորձիր Որոնումը կամ ընտրիր դրվագ։</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Նվագարկումը չկապվեց։ Նորից բացիր Brink-ը՝ կրկին փորձելու համար։</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Փոփոխությունը չհաջողվեց պահել։ Նորից փորձիր։</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Լսման առաջընթացը չհաջողվեց պահել։ Նորից փորձիր։</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Պահված լսման առաջընթացը չհաջողվեց կարդալ։ Այն պահպանվել է վերականգնման համար։</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Ոչ մի դրվագ չհաջողվեց արխիվացնել։</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Մուտքի արկղի արխիվացման գործողությունը չավարտվեց։</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Մուտքի արկղի փոփոխությունները պահվեցին։ Ցանկը շուտով կթարմացվի։</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Այս արխիվացման գործողությունը չավարտվեց։ Կատարված փոփոխությունները պահպանվեցին։</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Ներբեռնումների կառավարումը չավարտվեց։ Կատարված փոփոխությունները պահպանվեցին։</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Ներբեռնումների տեղափոխումը չավարտվեց։ Արդեն տեղափոխված ներբեռնումները պահպանվեցին։</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Ոչ մի հավելված չի կարող սա կիսվել։</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Կլիպը ստեղծվում է…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Տեսակլիպը ստեղծվում է…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Լսման վիճակագրությունը զրոյացվեց</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Այս դրվագը չհաջողվեց վերսկսել։ Նորից փորձիր։</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Նվագարկումը չհաջողվեց սկսել այդ դիրքից։ Նորից հպիր «Նվագարկել»։</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Հաջորդը փոխվել է։ Նորից հպիր «Նվագարկել»։</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Նվագարկումը չհաջողվեց սկսել՝ պահպանելով Հաջորդը։ Նորից փորձիր։</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Ընտրիր դրվագ՝ լսելը սկսելու համար։</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Գրադարանի այդ փոփոխությունը չհաջողվեց պահել։</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Շապիկները կթարմացվեն հայտնվելուն զուգընթաց</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Շապիկները չհաջողվեց թարմացնել։ Նորից փորձիր։</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Նվագարկումը փոխվել է։ Նորից փորձիր։</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Հաջորդը մաքրվեց։ Վերականգնիր այն հերթի պատմությունից։</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Նվագարկումը չհաջողվեց ավարտել։ Նորից փորձիր։</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Այս գովազդային գլուխը չհաջողվեց անվտանգ բաց թողնել։</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Նվագարկումը փոխվել է։ Նորից բացիր դրվագի գործողությունները։</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Դրվագի գործողությունները չավարտվեցին։ Նորից փորձիր։</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Հերթը փոխվեց, բայց չեղարկման պատմությունը չհաջողվեց պահել։</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Հաջորդը չհաջողվեց դասավորել։ Նորից փորձիր։</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Հերթի այս պատմությունը պատկանում է ավելի հին գրադարանի։</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Հերթի պատմությունը չհաջողվեց վերականգնել։ Նորից փորձիր։</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Հեռացվեց Հաջորդը ցանկից</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Նվագարկումը փոխվեց հերթը խմբագրելուց առաջ։ Նորից փորձիր։</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Հատվածը չհաջողվեց էջանշել։</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Էջանիշերի թղթապանակը չհաջողվեց ջնջել։ Նորից փորձիր։</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Լսման պատմությունը մաքրվեց</string>
+    <string name="brink_msg_download_added_cb2f53">Ներբեռնումն ավելացվեց</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Այս ներբեռնումը օգտագործվում է կամ գտնվում է Հաջորդը ցանկում։ Հեռացրու այն Հաջորդը ցանկից կամ նախ ավարտիր նվագարկումը։</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Առնվազն մեկ գլուխ թող ընտրված մնա։</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Գլխի ընտրությունը չհաջողվեց պահել։</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Այս հավաքածուի համար ընտրիր վավեր անուն և հաղորդումներ։</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Խմբագրիր այս թղթապանակն օգտագործող խելացի նվագացանկերը՝ նախքան այն ջնջելը։</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Ընտրված դրվագները չհաջողվեց բեռնել։</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Ընտրիր այս գրադարանում հասանելի դրվագներ։</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Զանգվածային գործողությունը չավարտվեց։ Կատարված փոփոխությունները պահպանվեցին։</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Հաջորդը դատարկ է։</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Նվագացանկի հերթականությունը չհաջողվեց պահել։ Նորից փորձիր։</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Գրադարանի պահուստային պատճենն արտահանվեց։ Ներմուծված աուդիո ֆայլերը մնում են այս սարքում։</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Քո գրադարանը վերականգնվեց Android-ի պահուստային պատճենից։</string>
+    <string name="brink_msg_file_renamed_1610cf">Ֆայլը վերանվանվեց</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Շապիկը թարմացվեց</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Աուդիոն ներմուծվեց</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Փոխելու ոչինչ չկա</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Սրանցից ոչ մեկը չարխիվացվեց</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Սրանցից ոչ մեկը չկար Հաջորդը ցանկում</string>
+    <string name="brink_msg_these_were_already_played_de8420">Սրանք արդեն լսված են</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Սրանցից ոչ մեկը չնշվեց որպես լսված</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Սրանք արդեն հավանել ես</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Սրանցից ոչ մեկը չհավանվեց</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Սրանք արդեն ներբեռնված են</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Սրանցից ոչ մեկը հեռացնելու ներբեռնում չուներ</string>
+    <string name="brink_msg_episode_archived_e0ad04">Դրվագն արխիվացվեց</string>
+    <string name="brink_msg_episode_unarchived_62130a">Դրվագը հանվեց արխիվից</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Արխիվացնելու դրվագներ չկան</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Այս հաղորդման մեջ արխիվացված դրվագներ չկան</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">պաշտպանված կամ անհասանելի ներբեռնումները պահպանվեցին</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Բոլոր ներբեռնումներն արդեն կան</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Նոր ներբեռնումները կպահվեն SD քարտում</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Նոր ներբեռնումները կպահվեն հեռախոսի պահոցում</string>
+    <string name="brink_msg_playing_on_a1b4b9">Նվագարկվում է՝ %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Չհաջողվեց նվագարկել՝ %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Բարձրախոսը չպատասխանեց</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Փոդքասթների ցանկը չհաջողվեց ստեղծել։</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Քարտը չհաջողվեց ստեղծել։</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR կոդը չհաջողվեց ստեղծել։</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Կլիպը չհաջողվեց ստեղծել։</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Տեսակլիպը չհաջողվեց ստեղծել։</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Քո ամփոփումը չհաջողվեց ստեղծել։</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Ախտորոշումը չհաջողվեց ստեղծել։</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Ստրիմինգի քեշը մաքրվեց</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Քեշավորված աուդիոյի մի մասը օգտագործվում է և պահպանվեց</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Ներբեռնումն ավելացվեց, անհրաժեշտության դեպքում՝ բջջային տվյալներով</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Այս ներբեռնումը հիմա չհաջողվեց սկսել։ Ստուգիր Wi-Fi-ը և Android-ի Data Saver կարգավորումները։</string>
+    <string name="brink_msg_playing_next_b23445">Հաջորդ նվագարկվելիք</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Տեղափոխվեց Հաջորդը ցանկի վերջ</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Ավելացվեց Հաջորդը ցանկում</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Հաջորդը արդեն այս հերթականությամբ է</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Հերթը դասավորվեց։ Պահումը կկրկնվի։</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Հերթը դասավորվեց։ Չեղարկման պատմությունը չհաջողվեց պահել։</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Հերթը դասավորվեց · Չեղարկել հերթի պատմության մեջ</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Հերթը փոխվեց։ Նորից բացիր հերթի պատմությունը և փորձիր կրկին։</string>
+    <string name="brink_msg_up_next_restored_4bc669">Հաջորդը վերականգնվեց</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Ավելացնելու դրվագներ չկան</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Չեղարկման պատմությունը չհաջողվեց պահել</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Հատվածն էջանշվեց</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Այս պահն արդեն էջանշված է</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Բոլոր դրվագներն արդեն լսված են</string>
+    <string name="brink_msg_download_removed_9f4bbd">Ներբեռնումը հեռացվեց</string>
+    <string name="brink_msg_download_cancelled_ba5475">Ներբեռնումը չեղարկվեց</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Ինչ-որ բան սխալ ընթացավ։ Նորից փորձիր։</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Նոր դրվագներ չկան</string>
+    <string name="brink_msg_following_772802">Հետևում ես՝ %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Արդեն ներառված է՝ %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">նվագացանկ</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Խառնումը միացված է։ Հաջորդը ցանկից պատահական դրվագ կնվագարկվի։</string>
+    <string name="brink_msg_shuffle_off_e59f97">Խառնումը անջատված է</string>
+    <string name="brink_msg_added_to_b5883c">Ավելացվեց՝ %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google-ի գրադարանը վերականգնվեց</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone-ի գրադարանը ներմուծվեց՝ %1$s, %2$s և %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Նախորդ գրադարանը վերականգնվեց</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Պահուստային պատճենը վերականգնվեց։ Նախորդ գրադարանդ կարելի է վերականգնել Գրադարանի պահուստային պատճենից։</string>
+    <string name="brink_msg_file_deleted_80bb63">Ֆայլը ջնջվեց</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Հետևիր հաղորդումներին՝ քո հոսքը կառուցելու համար</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Քո հաղորդումները թարմ են</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Նորից փորձել անհասանելի հաղորդումները</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Բաժանորդագրությունները չհաջողվեց արտահանել։ Փորձիր նորից պահել ֆայլը։</string>
+    <string name="brink_msg_unfollowed_ca1081">Այլևս չես հետևում՝ %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">Brink-ի ավելի վաղ տարբերակ</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Վերականգնե՞լ նախորդ գրադարանը</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Փոխարինե՞լ այս գրադարանը</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Սա կվերադարձնի գրադարանը՝ քո վերջին վերականգնումից առաջվա վիճակով։ Քո ընթացիկ գրադարանը կպահպանվի որպես վերականգնման պատճեն։</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s-ի պահուստային պատճենը պարունակում է %2$s, %3$s և %4$s՝ քո լսման առաջընթացի հետ միասին։ Դրվագների ցանկերը վերաբեռնվում են յուրաքանչյուր հաղորդման հոսքից։ Այն կփոխարինի քո գրադարանը, պրոֆիլը և նախապատվությունները։ Քո ընթացիկ գրադարանը կպահպանվի որպես վերականգնման պատճեն։ Աուդիո ֆայլերը մնում են այս հեռախոսում։</string>
+    <string name="brink_msg_recover_4addbf">Վերականգնել</string>
+    <string name="brink_msg_replace_library_d569e7">Փոխարինել գրադարանը</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d դրվագ արխիվացվեց</item>
+        <item quantity="other">%1$d դրվագ արխիվացվեց</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d դրվագ հանվեց արխիվից</item>
+        <item quantity="other">%1$d դրվագ հանվեց արխիվից</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d դրվագ կնվագարկվի հաջորդ</item>
+        <item quantity="other">%1$d դրվագ կնվագարկվի հաջորդ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d դրվագ ավելացվեց Հաջորդը ցանկում</item>
+        <item quantity="other">%1$d դրվագ ավելացվեց Հաջորդը ցանկում</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d դրվագ հեռացվեց Հաջորդը ցանկից</item>
+        <item quantity="other">%1$d դրվագ հեռացվեց Հաջորդը ցանկից</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d դրվագ նշվեց որպես լսված</item>
+        <item quantity="other">%1$d դրվագ նշվեց որպես լսված</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d դրվագ նշվեց որպես չլսված</item>
+        <item quantity="other">%1$d դրվագ նշվեց որպես չլսված</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d դրվագ հավանվեց</item>
+        <item quantity="other">%1$d դրվագ հավանվեց</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d դրվագի հավանումը հանվեց</item>
+        <item quantity="other">%1$d դրվագի հավանումը հանվեց</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d ներբեռնում ավելացվեց</item>
+        <item quantity="other">%1$d ներբեռնում ավելացվեց</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d ներբեռնում հեռացվեց</item>
+        <item quantity="other">%1$d ներբեռնում հեռացվեց</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d պահպանվեց նվագարկման համար</item>
+        <item quantity="other">%1$d պահպանվեց նվագարկման համար</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d ներբեռնում թարմացվեց</item>
+        <item quantity="other">%1$d ներբեռնում թարմացվեց</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d ներբեռնում տեղափոխվեց</item>
+        <item quantity="other">%1$d ներբեռնում տեղափոխվեց</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d մնաց իր սկզբնական վայրում</item>
+        <item quantity="other">%1$d մնաց իր սկզբնական վայրում</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d ավելացվեց Հաջորդը ցանկում</item>
+        <item quantity="other">%1$d ավելացվեց Հաջորդը ցանկում</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d անհասանելի դրվագ բաց թողնվեց</item>
+        <item quantity="other">%1$d անհասանելի դրվագ բաց թողնվեց</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d նոր դրվագ</item>
+        <item quantity="other">%1$d նոր դրվագ</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d բաց թողնվեց կամ անհասանելի է</item>
+        <item quantity="other">%1$d բաց թողնվեց կամ անհասանելի է</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d դրվագ ավելացվեց՝ %2$s</item>
+        <item quantity="other">%1$d դրվագ ավելացվեց՝ %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d դրվագ պահվեց «%2$s»-ում</item>
+        <item quantity="other">%1$d դրվագ պահվեց «%2$s»-ում</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d հաղորդում</item>
+        <item quantity="other">%1$d հաղորդում</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d նվագացանկ</item>
+        <item quantity="other">%1$d նվագացանկ</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d էջանիշ</item>
+        <item quantity="other">%1$d էջանիշ</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d փոդքասթին հետևում ես</item>
+        <item quantity="other">%1$d փոդքասթին հետևում ես</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d արդեն հետևվում է</item>
+        <item quantity="other">%1$d արդեն հետևվում է</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d անհասանելի է</item>
+        <item quantity="other">%1$d անհասանելի է</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d ֆայլ ջնջվեց</item>
+        <item quantity="other">%1$d ֆայլ ջնջվեց</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%2$d հաղորդումից թարմացվեց %1$d</item>
+        <item quantity="other">%2$d հաղորդումից թարմացվեց %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d արդեն թարմացվում է</item>
+        <item quantity="other">%1$d արդեն թարմացվում է</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d հաղորդումը հրատարակչի հոսք չունի</item>
+        <item quantity="other">%1$d հաղորդումը հրատարակչի հոսք չունի</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Արտահանվեց %1$d փոդքասթի բաժանորդագրություն։</item>
+        <item quantity="other">Արտահանվեց %1$d փոդքասթի բաժանորդագրություն։</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d հետևվող փոդքասթ</item>
+        <item quantity="other">%1$d հետևվող փոդքասթ</item>
+    </plurals>
+</resources>

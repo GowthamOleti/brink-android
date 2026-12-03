@@ -4,9 +4,8 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -25,12 +24,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
@@ -38,7 +38,6 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
-import kotlin.math.roundToInt
 
 /**
  * The page a show page was opened from, kept composed underneath it. Going back used to rebuild the whole Inbox
@@ -51,13 +50,13 @@ import kotlin.math.roundToInt
  * With [enabled] false (low-RAM phones, including 4 GB ones) [content] is composed as before.
  */
 @Composable
-internal fun BrinkCoveredPage(covered: Boolean, enabled: Boolean, content: @Composable () -> Unit) {
+internal fun BrinkCoveredPage(overlay: Transition<String?>, backPreview: BrinkPageBackPreview,
+    enabled: Boolean, content: @Composable () -> Unit) {
     if (!enabled) { content(); return }
-    val motion = MaterialTheme.motionScheme
-    val cover = updateTransition(covered, label = "Show page cover")
-    val shift = cover.animateFloat({ motion.defaultSpatialSpec() }, label = "Cover shift") { if (it) 1f else 0f }
-    val fade = cover.animateFloat({ motion.defaultEffectsSpec() }, label = "Cover fade") { if (it) 1f else 0f }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val covered = overlay.targetState != null || overlay.currentState != null
+    val reveal = remember(overlay, backPreview) {
+        androidx.compose.runtime.derivedStateOf { backPreview.progress(overlay.targetState) != 0f }
+    }
     val parent = LocalLifecycleOwner.current.lifecycle
     val lifecycle = remember(parent) { BrinkCappedLifecycleOwner(parent, if (covered) Lifecycle.State.STARTED else Lifecycle.State.RESUMED) }
     DisposableEffect(lifecycle) {
@@ -66,21 +65,19 @@ internal fun BrinkCoveredPage(covered: Boolean, enabled: Boolean, content: @Comp
     }
     SideEffect { lifecycle.max = if (covered) Lifecycle.State.STARTED else Lifecycle.State.RESUMED }
     // A covered page's back handlers (selection, search) sit in a disabled child dispatcher, so Back on the
-    // show page closes the show page.
+    // show page closes the show page. The owner is provided only while covered: sheets and dialogs opened
+    // from the page inherit its composition locals, and an explicit owner registered their back handlers
+    // with the activity window, which never receives Back while the sheet's own window has focus.
     val back = rememberNavigationEventDispatcherOwner(!covered)
-    CompositionLocalProvider(LocalLifecycleOwner provides lifecycle, LocalNavigationEventDispatcherOwner provides back) {
+    val locals = if (covered) arrayOf(LocalLifecycleOwner provides lifecycle, LocalNavigationEventDispatcherOwner provides back)
+        else arrayOf(LocalLifecycleOwner provides lifecycle)
+    CompositionLocalProvider(*locals) {
         Box(Modifier.fillMaxSize()
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
                 layout(placeable.width, placeable.height) {
-                    if (!(cover.currentState && cover.targetState)) placeable.place(0, 0)
-                }
-            }
-            .graphicsLayer {
-                val faded = fade.value
-                if (faded > 0f) {
-                    alpha = 1f - faded
-                    translationX = (if (rtl) 1f else -1f) * size.width * .12f * shift.value
+                    // The retained Home stays opaque underneath while the show moves.
+                    if (overlay.currentState == null || overlay.targetState == null || reveal.value) placeable.place(0, 0)
                 }
             }
             .then(if (covered) Modifier.clearAndSetSemantics { } else Modifier)
@@ -89,13 +86,15 @@ internal fun BrinkCoveredPage(covered: Boolean, enabled: Boolean, content: @Comp
 }
 
 /**
- * Show pages drawn over [BrinkCoveredPage], with the page motion show pages use elsewhere: in from 20% with a
- * fade, out 12% with a fade. Each show page keeps its saved state (scroll, filter) for its next visit.
+ * Show pages drawn over [BrinkCoveredPage] use the same travel and spring as other pages.
+ * Each show page keeps its saved state (scroll, filter) for its next visit.
  */
 @Composable
-internal fun BrinkShowOverlay(showRoute: String?, modifier: Modifier, content: @Composable (String) -> Unit) {
+internal fun BrinkShowOverlay(overlay: Transition<String?>, backPreview: BrinkPageBackPreview,
+    modifier: Modifier, content: @Composable (String) -> Unit) {
     val saved = rememberSaveableStateHolder()
     val recent = remember { ArrayDeque<String>() }
+    val showRoute = overlay.targetState
     LaunchedEffect(showRoute) {
         val route = showRoute ?: return@LaunchedEffect
         recent.remove(route); recent.addLast(route)
@@ -103,14 +102,17 @@ internal fun BrinkShowOverlay(showRoute: String?, modifier: Modifier, content: @
     }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val motion = MaterialTheme.motionScheme
+    val distance = with(LocalDensity.current) { 32.dp.roundToPx() }
     val spatial = motion.defaultSpatialSpec<IntOffset>()
     val effects = motion.defaultEffectsSpec<Float>()
-    AnimatedContent(showRoute, modifier, label = "Show page", transitionSpec = {
-        val sign = (if (targetState != null) BrinkNavDirection.Forward else BrinkNavDirection.Back).physicalSign(rtl)
+    overlay.AnimatedContent(modifier, transitionSpec = {
+        val enterSign = BrinkNavDirection.Forward.physicalSign(rtl)
+        val exitSign = backPreview.exitDirection(initialState) ?: enterSign
         val enter = if (targetState == null) EnterTransition.None
-            else slideInHorizontally(spatial) { (it * .20f * sign).roundToInt() } + fadeIn(effects)
+            else slideInHorizontally(BrinkHeldSpec(spatial, PAGE_BUILD_HOLD_MS)) { distance * enterSign } +
+                fadeIn(BrinkHeldSpec(effects, PAGE_BUILD_HOLD_MS))
         val exit = if (initialState == null) ExitTransition.None
-            else slideOutHorizontally(spatial) { (-it * .12f * sign).roundToInt() } + fadeOut(effects)
+            else slideOutHorizontally(spatial) { distance * exitSign } + fadeOut(effects)
         (enter togetherWith exit).using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
     }) { route ->
         if (route != null) saved.SaveableStateProvider(route) { content(route) }

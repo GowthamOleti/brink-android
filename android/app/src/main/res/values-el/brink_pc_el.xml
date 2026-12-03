@@ -96,9 +96,9 @@
     <string name="brink_ui_transcript_721164" formatted="false">Μεταγραφή</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Αποαρχειοθέτηση</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Δεν έχει παιχτεί</string>
-    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Σάρωση σε Επόμενο</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Ολίσθηση στο Επόμενο</string>
     <string name="brink_ui_following_344b42" formatted="false">Ακολουθώ</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Ιστορία</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Ιστορικό</string>
     <string name="brink_ui_home_3a7869" formatted="false">Αρχική</string>
     <string name="brink_ui_library_dc20b3" formatted="false">Βιβλιοθήκη</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Παύση</string>

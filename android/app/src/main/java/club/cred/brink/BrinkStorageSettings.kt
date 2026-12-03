@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.ui.res.pluralStringResource
@@ -5,8 +7,6 @@ import androidx.compose.ui.res.stringResource
 
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -29,9 +29,9 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
     val storageSummary = usage?.let {
         val downloads = stringResource(R.string.brink_ui_downloads_d5fdc1)
         val count = pluralStringResource(R.plurals.brink_queue_episodes, it.downloads, it.downloads)
-        val free = if (it.freeBytes >= 0) " · ${size(it.freeBytes)} free" else ""
+        val free = if (it.freeBytes >= 0) " · " + stringResource(R.string.brink_ui_free_999198, size(it.freeBytes)) else ""
         "$downloads ${size(it.downloadBytes)} · $count$free"
-    } ?: "Measuring…"
+    } ?: stringResource(R.string.brink_ui_measuring_8945ea)
     if ("storage" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_storage_a69c4d), storageSummary) {
         val location by produceState<Pair<String, Boolean>?>(null, refresh) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { model.downloadLocation() } }
         location?.takeIf { it.second || it.first == BrinkDownloadLocation.REMOVABLE }?.let { (current, available) ->
@@ -40,21 +40,22 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
                 model.setDownloadLocation(value); refresh++
             }
             var confirmMove by remember { mutableStateOf(false) }
-            BrinkSettingsAction(stringResource(R.string.brink_ui_move_existing_downloads_8db6d3), if (current == BrinkDownloadLocation.REMOVABLE) "Download saved episodes again onto the SD card"
-                else "Download saved episodes again into phone storage", Icons.Default.DriveFileMove,
+            BrinkSettingsAction(stringResource(R.string.brink_ui_move_existing_downloads_8db6d3), stringResource(if (current == BrinkDownloadLocation.REMOVABLE) R.string.brink_ui_download_saved_episodes_again_onto_the_s_0f0983
+                else R.string.brink_ui_download_saved_episodes_again_into_phone_dd1483), BrinkSymbols.DriveFileMove,
                 enabled && !state.bulkWorking && state.downloads.isNotEmpty() && (available || current == BrinkDownloadLocation.PRIMARY)) { confirmMove = true }
             if (confirmMove) BrinkAlertDialog(onDismissRequest = { confirmMove = false },
-                title = { Text(if (current == BrinkDownloadLocation.REMOVABLE) "Move downloads to the SD card?" else "Move downloads to phone storage?") },
+                title = { Text(stringResource(if (current == BrinkDownloadLocation.REMOVABLE) R.string.brink_ui_move_downloads_to_the_sd_card_d252bd
+                    else R.string.brink_ui_move_downloads_to_phone_storage_79d0ee)) },
                 text = { Text(stringResource(R.string.brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5) +
-                    "Episodes in Up Next or playing now stay where they are. Downloads follow your mobile data setting.") },
-                confirmButton = { TextButton(onClick = { confirmMove = false; feedback(BrinkHaptic.Confirm); model.moveDownloads() }) { Text(stringResource(R.string.brink_ui_move_6ecc3d)) } },
-                dismissButton = { TextButton(onClick = { confirmMove = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+                    stringResource(R.string.brink_ui_episodes_in_up_next_or_playing_now_stay_9aeca2)) },
+                confirmButton = { TextButton(onClick = { confirmMove = false; feedback(BrinkHaptic.Confirm); model.moveDownloads() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_move_6ecc3d)) } },
+                dismissButton = { TextButton(onClick = { confirmMove = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
         }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_manual_cleanup_6121ee), stringResource(R.string.brink_ui_delete_downloads_by_listening_status_928d42), Icons.Default.CleaningServices, enabled && state.downloads.isNotEmpty()) { cleanup = true }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_clear_streaming_cache_21235b), usage?.let { "${size(it.streamBytes)} of temporary audio" } ?: "", Icons.Default.DeleteSweep, enabled) {
+        BrinkSettingsAction(stringResource(R.string.brink_ui_manual_cleanup_6121ee), stringResource(R.string.brink_ui_delete_downloads_by_listening_status_928d42), BrinkSymbols.CleaningServices, enabled && state.downloads.isNotEmpty()) { cleanup = true }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_clear_streaming_cache_21235b), usage?.let { stringResource(R.string.brink_ui_of_temporary_audio_4b79b7, size(it.streamBytes)) } ?: "", BrinkSymbols.DeleteSweep, enabled) {
             feedback(BrinkHaptic.Confirm); model.clearStreamingCache(); refresh++
         }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_clear_artwork_cache_6b5bf3), usage?.let { "${size(it.artworkBytes)} of images" } ?: "", Icons.Default.HideImage, enabled) {
+        BrinkSettingsAction(stringResource(R.string.brink_ui_clear_artwork_cache_6b5bf3), usage?.let { stringResource(R.string.brink_ui2_images_size, size(it.artworkBytes)) } ?: "", BrinkSymbols.HideImage, enabled) {
             feedback(BrinkHaptic.Confirm); model.refreshArtwork(); refresh++
         }
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_add_imported_files_to_up_next_7c4b98), stringResource(R.string.brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014),
@@ -66,7 +67,7 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
         if (BrinkLocalNetworkPermission.required(context)) {
             val (networkAllowed, requestNetwork) = rememberBrinkLocalNetworkAccess()
             if (!networkAllowed) BrinkSettingsAction(stringResource(R.string.brink_local_network_allow),
-                stringResource(R.string.brink_local_network_description), Icons.Default.Wifi, enabled, requestNetwork)
+                stringResource(R.string.brink_local_network_description), BrinkSymbols.Wifi, enabled, requestNetwork)
         }
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_refresh_podcasts_in_the_background_c4f150), stringResource(R.string.brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414),
             state.librarySettings.backgroundRefresh, enabled) { value -> model.updateLibrarySettings { it.copy(backgroundRefresh = value) } }
@@ -79,34 +80,37 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
     }
     if ("import" in parts && state.subscriptionImport.total > 0) BrinkSettingsSection(stringResource(R.string.brink_label_podcast_import)) {
         val progress = state.subscriptionImport
-        Text(stringResource(R.string.brink_label_of_checked_followed_unavailable, progress.processed, progress.total, progress.added, progress.failed))
+        // Re-importing a file Brink already follows read "9 of 9 checked · 0 followed", as if nothing worked. Name the
+        // shows that were already followed, as onboarding does.
+        Text(stringResource(R.string.brink_onboarding_import_progress, progress.processed, progress.total) + " · " +
+            stringResource(R.string.brink_onboarding_import_summary, progress.added, progress.alreadyFollowed, progress.failed))
         if (progress.running) {
             BrinkLinearProgress(Modifier.fillMaxWidth()) { if (progress.total > 0) progress.processed.toFloat() / progress.total else 0f }
-            TextButton(onClick = model::cancelSubscriptionImport) { Text(stringResource(R.string.brink_label_stop_import)) }
+            TextButton(onClick = model::cancelSubscriptionImport, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_label_stop_import)) }
         } else Text(stringResource(R.string.brink_label_completed_subscriptions_are_kept_import_the_file_again), style = MaterialTheme.typography.bodySmall)
     }
     if ("import" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_import_podcasts_1449e5)) {
-        BrinkSettingsAction(stringResource(R.string.brink_ui_import_from_another_app_1dbbc8), stringResource(R.string.brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453), Icons.Default.MoveDown, enabled) { guide = true }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_import_opml_file_379300), stringResource(R.string.brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14), Icons.Default.FileOpen, enabled, onImportFile)
-        BrinkSettingsAction(stringResource(R.string.brink_ui_import_opml_from_a_link_460b05), stringResource(R.string.brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07), Icons.Default.Link, enabled) { opmlLink = true }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_import_from_another_app_1dbbc8), stringResource(R.string.brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453), BrinkSymbols.MoveDown, enabled) { guide = true }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_import_opml_file_379300), stringResource(R.string.brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14), BrinkSymbols.FileOpen, enabled, onImportFile)
+        BrinkSettingsAction(stringResource(R.string.brink_ui_import_opml_from_a_link_460b05), stringResource(R.string.brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07), BrinkSymbols.Link, enabled) { opmlLink = true }
     }
     if (cleanup) BrinkCleanupSheet(state, model, enabled) { cleanup = false; refresh++ }
     if (opmlLink) {
         var url by rememberSaveable { mutableStateOf("") }
         BrinkAlertDialog(onDismissRequest = { opmlLink = false }, title = { Text(stringResource(R.string.brink_ui_import_opml_from_a_link_460b05)) },
             text = { OutlinedTextField(url, { url = it.trim().take(4000) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_https_ab04e2)) }) },
-            confirmButton = { TextButton(enabled = enabled && BrinkImportGuide.validLink(url), onClick = { opmlLink = false; model.importOpmlUrl(url) }) { Text(stringResource(R.string.brink_ui_import_2cff9b)) } },
-            dismissButton = { TextButton(onClick = { opmlLink = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            confirmButton = { TextButton(enabled = enabled && BrinkImportGuide.validLink(url), onClick = { opmlLink = false; model.importOpmlUrl(url) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_import_2cff9b)) } },
+            dismissButton = { TextButton(onClick = { opmlLink = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
     if (guide) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_import_from_another_app_1dbbc8), { guide = false }) { dismiss ->
         item { Text(stringResource(R.string.brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76),
             style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 16.dp)) }
         BrinkImportGuide.apps.forEach { (app, steps) ->
-            item(key = app) { BrinkSettingsSection(app) { Text(steps, style = MaterialTheme.typography.bodyMedium) } }
+            item(key = app) { BrinkSettingsSection(app) { Text(stringResource(steps), style = MaterialTheme.typography.bodyMedium) } }
         }
         item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalButton(onClick = { dismiss(); onImportFile() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_choose_opml_file_086551)) }
-            TextButton(onClick = { dismiss(); opmlLink = true }) { Text(stringResource(R.string.brink_ui_use_a_link_2775e5)) }
+            TextButton(onClick = { dismiss(); opmlLink = true }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_use_a_link_2775e5)) }
         } }
     }
 }
@@ -138,7 +142,8 @@ private fun BrinkCleanupSheet(state: BrinkState, model: BrinkViewModel, enabled:
             FilledTonalButton(onClick = { model.manageDownloads(actions, keepLiked = !includeLiked); dismiss() },
                 enabled = enabled && actions.isNotEmpty() && matching.isNotEmpty() && !state.bulkWorking, shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth()) {
-                Text("Delete ${matching.size} downloads · ${Formatter.formatShortFileSize(context, matching.sumOf { it.bytes.coerceAtLeast(0) })}")
+                Text(pluralStringResource(R.plurals.brink_ui_delete_downloads_5a5359, matching.size, matching.size,
+                    Formatter.formatShortFileSize(context, matching.sumOf { it.bytes.coerceAtLeast(0) })))
             }
         }
     }
@@ -147,15 +152,15 @@ private fun BrinkCleanupSheet(state: BrinkState, model: BrinkViewModel, enabled:
 internal object BrinkImportGuide {
     fun validLink(raw: String): Boolean = raw.startsWith("https://", true) || raw.startsWith("http://", true)
     /** Instructions only; Brink never signs in to other services. */
-    val apps: List<Pair<String, String>> = listOf(
-        "Pocket Casts" to "Profile → Settings → Import & export → Export podcasts. Share the OPML file to your phone and choose it here.",
-        "Apple Podcasts" to "Apple Podcasts has no OPML export. On a Mac, use a third-party exporter, or follow each show from Search here.",
-        "Spotify" to "Spotify doesn't export podcast lists, and many Spotify shows have no public feed. Search for each show here and follow it.",
-        "Overcast" to "Settings → Export OPML. Save the file and choose it here.",
-        "Podcast Addict" to "Settings → Backup / Restore → OPML export. Choose the exported file here.",
-        "AntennaPod" to "Settings → Import/Export → OPML export. Choose the exported file here.",
-        "Castbox" to "Personal → Settings → Export OPML (or Import & export). Choose the file here.",
-        "YouTube Music / Google Podcasts" to "Google Podcasts exports were offered before it closed; use a saved OPML file if you have one. YouTube Music has no OPML export.",
-        "Any other app" to "Look for Export, OPML or Backup in its settings. If it gives a web link instead of a file, use Import OPML from a link.",
+    val apps: List<Pair<String, Int>> = listOf(
+        "Pocket Casts" to R.string.brink_ui_profile_settings_import_export_export_po_45626e,
+        "Apple Podcasts" to R.string.brink_ui_apple_podcasts_has_no_opml_export_on_a_m_baae77,
+        "Spotify" to R.string.brink_ui_spotify_doesn_t_export_podcast_lists_and_352e11,
+        "Overcast" to R.string.brink_ui_settings_export_opml_save_the_file_and_c_5f76e2,
+        "Podcast Addict" to R.string.brink_ui_settings_backup_restore_opml_export_choo_4b061c,
+        "AntennaPod" to R.string.brink_ui_settings_import_export_opml_export_choos_3649b3,
+        "Castbox" to R.string.brink_ui_personal_settings_export_opml_or_import_64fd71,
+        "YouTube Music / Google Podcasts" to R.string.brink_ui_google_podcasts_exports_were_offered_bef_fdf1fe,
+        "Any other app" to R.string.brink_ui_look_for_export_opml_or_backup_in_its_se_d21864,
     )
 }

@@ -49,7 +49,7 @@ class BrinkDownloads(private val context: Context) {
         val device = context.getSharedPreferences("brink-downloads", Context.MODE_PRIVATE)
         val owner = synchronized(operationLock) {
             device.getString("installation", null) ?: java.util.UUID.randomUUID().toString().also {
-                check(device.edit().putString("installation", it).commit()) { "Download ownership could not be saved" }
+                brinkCheck(device.edit().putString("installation", it).commit(), R.string.brink_ui2_download_owner_unsaved)
             }
         }
         ownerToken = owner
@@ -265,7 +265,7 @@ class BrinkDownloads(private val context: Context) {
     }
 
     private fun requireRecoveredTransfers() {
-        check(recoverInterruptedTransfers()) { "Android is still checking an earlier download. Try again shortly." }
+        brinkCheck(recoverInterruptedTransfers(), R.string.brink_ui2_download_still_checking)
     }
 
     internal fun hasUnscannedLegacyTransfers(): Boolean = legacy.hasUnscannedTransfers()
@@ -468,8 +468,8 @@ class BrinkDownloads(private val context: Context) {
     } }
 
     fun request(episode: Episode, automatic: Boolean = false, unmeteredOnly: Boolean = false, expectedBytes: Long = 0, meteredOverride: Boolean = false) = BrinkStorage.transaction(context) { synchronized(operationLock) {
-        require(BrinkPublisherVideo.canDownload(episode)) { "This episode is available to stream. HLS downloads aren't supported." }
-        require(Uri.parse(episode.audio).let { it.scheme.equals("https", true) && !it.host.isNullOrBlank() && it.userInfo == null }) { "Only HTTPS publisher audio can be downloaded." }
+        brinkRequire(BrinkPublisherVideo.canDownload(episode), R.string.brink_ui2_stream_only)
+        brinkRequire(Uri.parse(episode.audio).let { it.scheme.equals("https", true) && !it.host.isNullOrBlank() && it.userInfo == null }, R.string.brink_ui2_download_https_only)
         requireRecoveredTransfers()
         val ownedId = ids()[episode.id]
         val existing = ownedId?.let { snapshot(mapOf(episode.id to it))[episode.id] }
@@ -480,9 +480,7 @@ class BrinkDownloads(private val context: Context) {
         if (automatic && (isAutoSuppressed(episode.id) || BrinkArchiveStore(context).isArchived(episode.id))) return@synchronized
         val earlier = legacyMatch(episode)
         if (earlier != null) {
-            check(!earlier.ambiguous && adoptLegacy(episode, earlier.row)) {
-                "Android has an earlier download for this episode that Brink could not verify yet."
-            }
+            brinkCheck(!earlier.ambiguous && adoptLegacy(episode, earlier.row), R.string.brink_ui2_download_earlier_unverified)
             if (!automatic) BrinkArchiveStore(context).unarchive(listOf(episode.id))
             return@synchronized
         }
@@ -498,7 +496,7 @@ class BrinkDownloads(private val context: Context) {
         // Keep retry metadata tiny: completed rows can always be reconstituted from catalog on demand.
         if (savedSources.length() >= 1000) snapshot(ids()).filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys.forEach(savedSources::remove)
         savedSources.put(episode.id, source)
-        require(savedSources.length() <= 1000 && savedSources.toString().toByteArray().size <= 1024 * 1024) { "The download queue is full. Remove finished or failed items before adding more." }
+        brinkRequire(savedSources.length() <= 1000 && savedSources.toString().toByteArray().size <= 1024 * 1024, R.string.brink_ui2_download_queue_full)
         check(prefs.edit().putString("sources", savedSources.toString()).commit())
         if (activeCount() >= capacity() || (!automatic && !drainingPending && !meteredOverride && pending.length() > 0)) {
             existing?.takeIf { it.downloadId >= 0 }?.let { manager.remove(it.downloadId) }
@@ -521,7 +519,7 @@ class BrinkDownloads(private val context: Context) {
         val episodeId = source.getString("id")
         val filename = BrinkDownloadCopyStore.filename(episodeId)
         val removable = if (prefs.getString("location", BrinkDownloadLocation.PRIMARY) == BrinkDownloadLocation.REMOVABLE) BrinkDownloadLocation.removableDir(context) else null
-        val directory = removable ?: checkNotNull(context.getExternalFilesDir(Environment.DIRECTORY_PODCASTS)) { "Podcast storage is unavailable" }
+        val directory = removable ?: (context.getExternalFilesDir(Environment.DIRECTORY_PODCASTS) ?: brinkFail(R.string.brink_ui2_download_storage_missing))
         val request = DownloadManager.Request(transferUri)
             .setTitle(source.getString("title")).setDescription(source.getString("showTitle"))
             .addRequestHeader("User-Agent", BrinkDownloadRedirects.USER_AGENT)
@@ -534,7 +532,7 @@ class BrinkDownloads(private val context: Context) {
         BrinkDownloadCopyStore.forget(context, episodeId, ownerToken)
         val attempt = journal.begin(source, transferUri.toString(), File(directory, filename).absolutePath)
         val id = manager.enqueue(request)
-        check(id >= 0) { "Android could not enroll the transfer" }
+        brinkCheck(id >= 0, R.string.brink_ui2_download_enroll_failed)
         journal.accepted(attempt, id) { manager.remove(id) }
         recordTransfer(source, id, updatedSources)
         BrinkDownloadAutomation.requestRun(context)
@@ -568,7 +566,7 @@ class BrinkDownloads(private val context: Context) {
     private fun removeOwned(episodeId: String) {
         val existing = lookup(episodeId)
         if (existing?.recoveredFile == true || ids()[episodeId] == -2L) {
-            check(BrinkDownloadCopyStore.removeFile(context, episodeId, ownerToken)) { "This local file changed and was kept for review" }
+            brinkCheck(BrinkDownloadCopyStore.removeFile(context, episodeId, ownerToken), R.string.brink_ui2_download_file_changed)
         } else BrinkDownloadCopyStore.forget(context, episodeId, ownerToken)
         val pending = pendingRecords().apply { remove(episodeId) }
         val sources = sources().apply { remove(episodeId) }
@@ -688,7 +686,7 @@ class BrinkDownloads(private val context: Context) {
         val existing = lookup(episode.id) ?: return@synchronized false
         if (existing.pendingSlot || existing.status != DownloadManager.STATUS_PAUSED || existing.reason != DownloadManager.PAUSED_QUEUED_FOR_WIFI) return@synchronized false
         if (BrinkDownloadConstraints.dataSaverBlocks(context)) return@synchronized false
-        check(legacyMatch(episode) == null) { "Android has an earlier download for this episode that Brink could not verify yet." }
+        brinkCheck(legacyMatch(episode) == null, R.string.brink_ui2_download_earlier_unverified)
         removeOwned(episode.id)
         request(episode, meteredOverride = true)
         true
@@ -756,7 +754,7 @@ class BrinkDownloads(private val context: Context) {
         require(limit in 1..BrinkDownloadRepairInventory.CHUNK_SIZE)
         if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring) return BrinkDownloadManagementResult(0, 0)
         val selected = location()
-        val target = checkNotNull(BrinkDownloadLocation.directory(context, selected)) { "The selected download storage is unavailable" }.canonicalFile
+        val target = (BrinkDownloadLocation.directory(context, selected) ?: brinkFail(R.string.brink_ui2_download_location_missing)).canonicalFile
         val owned = ids()
         val cursorKey = "management:relocate"
         val candidates = BrinkDownloadManagementPolicy.page(owned.keys, prefs.getString(cursorKey, "").orEmpty(), limit)

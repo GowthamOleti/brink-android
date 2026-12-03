@@ -1,11 +1,10 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -37,7 +36,7 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
         catch (_: Exception) { value = emptyList() }
     }
     BrinkIconActionGroup(listOf(
-        BrinkIconAction(Icons.Default.PlayArrow, stringResource(R.string.brink_ui_play_latest_146143),
+        BrinkIconAction(BrinkSymbols.PlayArrow, stringResource(R.string.brink_ui_play_latest_146143),
             state.connected && enabled && hasEpisodes) {
             feedback(BrinkHaptic.Press)
             scope.launch {
@@ -48,29 +47,30 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
                         id?.let { BrinkCatalogStore.preview(app, it) }
                     }?.let(play)
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-                catch (_: Exception) { model.message("The latest episode could not be loaded.") }
+                catch (_: Exception) { model.message(R.string.brink_msg_the_latest_episode_could_not_be_loaded_802bd8) }
             }
         },
-        BrinkIconAction(Icons.Default.MoreVert, "More show actions", enabled) {
+        BrinkIconAction(BrinkSymbols.MoreVert, "More show actions", enabled) {
             feedback(BrinkHaptic.Press); menu = true
         }
     ), Modifier.padding(end = 12.dp)) {
         DropdownMenu(menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(brinkUiLabel("Mark all as listened")) }, enabled = enabled && hasEpisodes,
-                leadingIcon = { Icon(Icons.Default.DoneAll, null) }, onClick = { menu = false; confirmation = "listened" })
-            DropdownMenuItem(text = { Text(state.folders.firstOrNull { show.id in it.showIds }?.let { "Folder: ${it.name}" } ?: "Add to folder…") },
-                enabled = enabled && show.id in state.followed, leadingIcon = { Icon(Icons.Default.Folder, null) },
+                leadingIcon = { Icon(BrinkSymbols.DoneAll, null) }, onClick = { menu = false; confirmation = "listened" })
+            DropdownMenuItem(text = { Text(state.folders.firstOrNull { show.id in it.showIds }?.let { stringResource(R.string.brink_ui_folder_e29403, it.name) }
+                ?: stringResource(R.string.brink_ui_add_to_folder_6eb730)) },
+                enabled = enabled && show.id in state.followed, leadingIcon = { Icon(BrinkSymbols.Folder, null) },
                 onClick = { menu = false; confirmation = "folder" })
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_download_all_0e1635)) }, enabled = enabled && hasEpisodes,
-                leadingIcon = { Icon(Icons.Default.Download, null) }, onClick = { menu = false; confirmation = "download" })
+                leadingIcon = { Icon(BrinkSymbols.Download, null) }, onClick = { menu = false; confirmation = "download" })
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_archive_all_played_episodes_133e87)) }, enabled = enabled && hasEpisodes,
-                leadingIcon = { Icon(Icons.Default.Archive, null) }, onClick = { menu = false; confirmation = "archive" })
+                leadingIcon = { Icon(BrinkSymbols.Archive, null) }, onClick = { menu = false; confirmation = "archive" })
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_unarchive_all_episodes_6c6b92)) }, enabled = enabled && hasEpisodes,
-                leadingIcon = { Icon(Icons.Default.Unarchive, null) }, onClick = {
+                leadingIcon = { Icon(BrinkSymbols.Unarchive, null) }, onClick = {
                     feedback(BrinkHaptic.Confirm); menu = false; model.archiveShow(show.id, false)
                 })
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_share_card_61f132)) }, enabled = !state.sharing,
-                leadingIcon = { Icon(Icons.Default.Share, null) }, onClick = { menu = false; confirmation = "share-card" })
+                leadingIcon = { Icon(BrinkSymbols.Share, null) }, onClick = { menu = false; confirmation = "share-card" })
         }
     }
     if (confirmation == "share-card") {
@@ -84,15 +84,16 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
     if (confirmation == "folder") {
         var newName by rememberSaveable(show.id) { mutableStateOf("") }
         val current = state.folders.firstOrNull { show.id in it.showIds }
-        BrinkPlaybackModalSheet("Folder for ${show.title}", { confirmation = null }) { dismiss ->
+        BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_folder_for_1b0f15, show.title), { confirmation = null }) { dismiss ->
             item { BrinkSettingsSection(stringResource(R.string.brink_ui_folders_c4d6bb), stringResource(R.string.brink_ui_a_show_can_be_in_one_folder_c7c72c)) {
                 state.folders.forEach { folder ->
-                    BrinkSettingsAction(folder.name, if (folder.id == current?.id) "Current folder" else "${folder.showIds.size} shows",
-                        if (folder.id == current?.id) Icons.Default.FolderSpecial else Icons.Default.Folder, enabled) {
+                    BrinkSettingsAction(folder.name, if (folder.id == current?.id) stringResource(R.string.brink_ui_current_folder_5aeab2)
+                        else pluralStringResource(R.plurals.brink_msg_shows_6d8dbb, folder.showIds.size, folder.showIds.size),
+                        if (folder.id == current?.id) BrinkSymbols.FolderSpecial else BrinkSymbols.Folder, enabled, literal = true) {
                         feedback(BrinkHaptic.Confirm); if (folder.id != current?.id) model.saveFolder(folder.id, folder.name, folder.showIds + show.id); dismiss()
                     }
                 }
-                if (current != null) BrinkSettingsAction(stringResource(R.string.brink_label_remove_from, current.name), "", Icons.Default.FolderOff, enabled) {
+                if (current != null) BrinkSettingsAction(stringResource(R.string.brink_label_remove_from, current.name), "", BrinkSymbols.FolderOff, enabled) {
                     feedback(BrinkHaptic.Confirm); model.saveFolder(current.id, current.name, current.showIds - show.id); dismiss()
                 }
             } }
@@ -108,13 +109,13 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
     if (confirmation == "download") {
         val candidates = downloadable
         BrinkAlertDialog(onDismissRequest = { confirmation = null },
-            title = { Text(if (candidates.isNullOrEmpty()) brinkUiLabel("Download episodes") else "Download ${brinkCount(candidates.size, "episode")}?") },
+            title = { Text(if (candidates.isNullOrEmpty()) brinkUiLabel("Download episodes")
+                else pluralStringResource(R.plurals.brink_ui_download_episodes_627193, candidates.size, candidates.size)) },
             text = { Text(when {
-                candidates == null -> "Finding unplayed episodes…"
-                candidates.isEmpty() -> "No unplayed episodes are available to download."
-                else -> "Save the newest ${candidates.size} unplayed episodes of ${show.title} for offline listening" +
-                    (if (candidates.size == BrinkShowDownloadAllPolicy.MAX) ", the most Brink downloads at once" else "") +
-                    ". Downloads follow your mobile-data setting."
+                candidates == null -> stringResource(R.string.brink_ui_finding_unplayed_episodes_69e148)
+                candidates.isEmpty() -> stringResource(R.string.brink_ui_no_unplayed_episodes_are_available_to_do_b7bc1d)
+                else -> pluralStringResource(if (candidates.size == BrinkShowDownloadAllPolicy.MAX) R.plurals.brink_ui_save_the_newest_unplayed_episodes_of_for_14a6fc
+                    else R.plurals.brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b, candidates.size, candidates.size, show.title)
             }) },
             confirmButton = { TextButton(enabled = enabled && !candidates.isNullOrEmpty(), onClick = {
                 feedback(BrinkHaptic.Confirm); confirmation = null; model.bulkEpisodes(candidates.orEmpty(), BrinkBulkAction.Download)
@@ -125,14 +126,13 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
     confirmation?.let { action ->
         val archive = action == "archive"
         BrinkAlertDialog(onDismissRequest = { confirmation = null },
-            title = { Text(if (archive) "Archive all played episodes?" else "Mark all episodes as listened?") },
-            text = { Text(if (archive)
-                "Archive every played episode in ${show.title}’s saved catalogue. Offline copies and pending queue entries are removed. The current episode, likes, bookmarks and listening history are kept."
-                else "Mark every episode in ${show.title}’s saved catalogue as listened, including episodes hidden by filters or not yet shown. Downloads, bookmarks and listening history are kept.") },
+            title = { Text(stringResource(if (archive) R.string.brink_ui_archive_all_played_episodes_cf8b45 else R.string.brink_ui_mark_all_episodes_as_listened_f54808)) },
+            text = { Text(stringResource(if (archive) R.string.brink_ui_archive_every_played_episode_in_s_saved_3802b7
+                else R.string.brink_ui_mark_every_episode_in_s_saved_catalogue_a77c89, show.title)) },
             confirmButton = { TextButton(enabled = enabled && hasEpisodes, onClick = {
                 feedback(BrinkHaptic.Confirm); confirmation = null
                 if (archive) model.archiveShow(show.id, true, playedOnly = true) else model.markAllListened(show.id)
-            }) { Text(if (archive) "Archive played episodes" else "Mark all as listened") } },
+            }) { Text(stringResource(if (archive) R.string.brink_ui_archive_played_episodes_1f3ea4 else R.string.brink_ui_mark_all_as_listened_e87d2b)) } },
             dismissButton = { TextButton(onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }

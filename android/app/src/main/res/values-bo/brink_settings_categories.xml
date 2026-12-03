@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">མགྱོགས་ཚད། སྒྲ་དང་མཆོངས།</string>
+    <string name="brink_settings_category_general_summary">ཉན་མགྱོགས་ཚད། སྒྲའི་ནུས་པ་དང་མཆོངས་མཐེབ།</string>
+    <string name="brink_settings_category_playback">བསྐྱར་གཏོང་དང་ཉལ་དུས།</string>
+    <string name="brink_settings_category_playback_summary">རང་འགུལ་གཏོང་། མུ་མཐུད་ཉན། དུས་ཚོད་འཛིན་པ་དང་རོལ་ཆས་ཀྱི་ཁ་བྱང་།</string>
+    <string name="brink_settings_category_up_next_summary">རེག་པའི་བྱ་སྤྱོད། སྒྲིག་རིམ་འཛུད་པ་དང་སྒྲིག་ཐོའི་ཕྱིར་འཐེན།</string>
+    <string name="brink_settings_category_home_sections_summary">མུ་མཐུད་ཉན་པའི་ཐེམ་ཀ་སྟོན་པའམ་སྦ།</string>
+    <string name="brink_settings_category_notifications_summary">བརྒྱུད་ལམ་ཚོད་འཛིན། ལྡེ་མིག་སྒོ་བརྒྱབ་ཀྱི་བརྙན་ཁྱང་དང་ཡུན་ཚན་གསར་པ།</string>
+    <string name="brink_settings_category_appearance">རྣམ་པ་དང་ཚོར་སྣང་།</string>
+    <string name="brink_settings_category_appearance_summary">ཁ་དོག་རྣམ་པ། པར་རིས། ཆུང་ཆས་དང་མྱུར་ལམ།</string>
+    <string name="brink_settings_category_inbox">ཡུན་ཚན་ཐོ།</string>
+    <string name="brink_settings_category_inbox_summary">ཡུན་ཚན་མཐེབ། འགོ་འཛུགས་དུས་ཚོད། སྡེ་ཚན་དང་འཚག་ཆས།</string>
+    <string name="brink_settings_category_storage">ཉར་ཚགས་དང་གཞི་གྲངས།</string>
+    <string name="brink_settings_category_storage_summary">བེད་སྤྱོད་ཚད། གཙང་སེལ། གནས་ཡུལ་དང་ཁ་པར་གྱི་གཞི་གྲངས།</string>
+    <string name="brink_settings_category_auto_archive">རང་འགུལ་ཡིག་མཛོད།</string>
+    <string name="brink_settings_category_auto_archive_summary">ཉན་ཟིན་པ་དང་མི་འགུལ་བའི་ཡུན་ཚན་ཡིག་མཛོད་དུ་འཇུག</string>
+    <string name="brink_settings_category_auto_download_summary">རྗེས་མ། ཡུན་ཚན་གསར་པ། ཉན་ཐོ་དང་ཚད་བཀག</string>
+    <string name="brink_settings_category_auto_add">རང་འགུལ་གྱིས་རྗེས་མར་སྣོན།</string>
+    <string name="brink_settings_category_auto_add_summary">འདེམས་པའི་པོཌ་ཀཱསཊ་ཀྱི་གསར་པ་སྣོན།</string>
+    <string name="brink_settings_category_headphones_summary">སྔ་མ་དང་རྗེས་མའི་མཐེབ། དེབ་རྟགས་ཀྱི་སྒྲ།</string>
+    <string name="brink_settings_category_import_export">ནང་འདྲེན་དང་ཕྱིར་འདྲེན།</string>
+    <string name="brink_settings_category_import_export_summary">OPML། བཀོལ་ཆས་གཞན་དང་གྲབས་ཉར།</string>
+    <string name="brink_settings_category_privacy_summary">Brink གིས་ཅི་ཉར་ཚགས་བྱེད་པ་དང་གང་དུ་ཡིན།</string>
+    <string name="brink_settings_category_advanced_summary">འཚོལ་གནད་ཚད་དང་གནས་སྐབས་ཉར་ཚགས།</string>
+    <string name="brink_settings_category_help">རོགས་རམ་དང་བསམ་འཆར།</string>
+    <string name="brink_settings_category_help_summary">བསྐྱར་གཏོང་གི་དཀའ་ངལ་དང་བརྟག་དཔྱད།</string>
+    <string name="brink_settings_category_about_summary">Brink ལ་དཔྱད་ཚད་སྤྲོད། ཆོག་མཆན་དང་པར་གཞི།</string>
+    <string name="brink_settings_group_general">སྤྱིར་བཏང་།</string>
+    <string name="brink_settings_group_queue">ཁྱེད་ཀྱི་སྒྲིག་ཐོ།</string>
+    <string name="brink_settings_group_storage">ཕབ་ལེན་དང་ཉར་ཚགས།</string>
+    <string name="brink_settings_group_privacy">གསང་བ་དང་ཡན་ཐོན་ཅན།</string>
+    <string name="brink_settings_group_help">རོགས་རམ་དང་རྒྱབ་སྐྱོར།</string>
+</resources>

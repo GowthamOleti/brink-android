@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Speed, aw leh skip</string>
+    <string name="brink_settings_category_general_summary">Ngaihlu speed default, audio effect leh skip button te</string>
+    <string name="brink_settings_category_playback">Playback leh Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Autoplay, chhunzawm leh, timer leh player lantirna</string>
+    <string name="brink_settings_category_up_next_summary">Tap hnathawh, shuffle leh queue swipe hnathawh</string>
+    <string name="brink_settings_category_home_sections_summary">Continue Listening shelf lantir emaw thup rawh</string>
+    <string name="brink_settings_category_notifications_summary">Media control, lock screen leh episode thar</string>
+    <string name="brink_settings_category_appearance">Look and Feel</string>
+    <string name="brink_settings_category_appearance_summary">Theme, artwork, widget leh shortcut</string>
+    <string name="brink_settings_category_inbox">Episode Lists</string>
+    <string name="brink_settings_category_inbox_summary">Episode button, tihchhuah hun, chhungkhawm leh filter</string>
+    <string name="brink_settings_category_storage">Storage leh Data</string>
+    <string name="brink_settings_category_storage_summary">Hman zat, tihfai, hmun leh mobile data</string>
+    <string name="brink_settings_category_auto_archive">Auto Archive</string>
+    <string name="brink_settings_category_auto_archive_summary">Ngaihlu tawh leh hman lo episode te archive rawh</string>
+    <string name="brink_settings_category_auto_download_summary">Up Next, episode thar, playlist leh limit</string>
+    <string name="brink_settings_category_auto_add">Up Next-ah Auto Add</string>
+    <string name="brink_settings_category_auto_add_summary">Podcast thlan atanga tihchhuah thar te belh rawh</string>
+    <string name="brink_settings_category_headphones_summary">Previous leh next button, bookmark aw</string>
+    <string name="brink_settings_category_import_export">Import leh Export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, app dang leh backup</string>
+    <string name="brink_settings_category_privacy_summary">Brink-in a vawn leh a hmun</string>
+    <string name="brink_settings_category_advanced_summary">Seek dik zawng leh caching</string>
+    <string name="brink_settings_category_help">Help leh feedback</string>
+    <string name="brink_settings_category_help_summary">Playback buaina leh diagnostics</string>
+    <string name="brink_settings_category_about_summary">Brink rate rawh, license leh version</string>
+    <string name="brink_settings_group_general">General</string>
+    <string name="brink_settings_group_queue">Na Queue</string>
+    <string name="brink_settings_group_storage">Downloads leh Storage</string>
+    <string name="brink_settings_group_privacy">Privacy leh Advanced</string>
+    <string name="brink_settings_group_help">Help leh Support</string>
+</resources>

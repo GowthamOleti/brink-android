@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Il launcher potrebbe impiegare un momento a mostrare la nuova icona</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Impossibile aprire il selettore di file. Riprova a esportare.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Mostra di nuovo un podcast prima di nasconderne un altro.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Segnato come ascoltato</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">La playlist è cambiata. Riprova.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Impossibile caricare l’ultimo episodio.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Impossibile completare questa richiesta di riproduzione. Prova la ricerca o scegli un episodio.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">La riproduzione non è riuscita a connettersi. Riapri Brink per riprovare.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Impossibile salvare la modifica. Riprova.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Impossibile salvare i progressi di ascolto. Riprova.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Impossibile leggere i progressi di ascolto salvati. Sono stati conservati per il ripristino.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Nessun episodio è stato archiviato.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">L’azione di archiviazione della posta in arrivo non è stata completata.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Le modifiche alla posta in arrivo sono state salvate. L’elenco si aggiornerà a breve.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Questa azione di archiviazione non è stata completata. Le modifiche già eseguite sono state conservate.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">La gestione dei download non è stata completata. Le modifiche già eseguite sono state conservate.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Lo spostamento dei file scaricati non è stato completato. I file già spostati sono stati conservati.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Nessuna app può condividere questo contenuto.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Creazione della clip in corso…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Creazione della videoclip in corso…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Statistiche di ascolto azzerate</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Impossibile riavviare questo episodio. Riprova.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Impossibile avviare la riproduzione da quella posizione. Tocca di nuovo Riproduci.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">In coda è cambiato. Tocca di nuovo Riproduci.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Impossibile avviare la riproduzione mantenendo In coda. Riprova.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Scegli un episodio per iniziare ad ascoltare.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Impossibile salvare quella modifica alla libreria.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Le copertine si aggiorneranno man mano che compaiono</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Impossibile aggiornare le copertine. Riprova.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">La riproduzione è cambiata. Riprova.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">In coda svuotata. Ripristinala dalla cronologia della coda.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Impossibile terminare la riproduzione. Riprova.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Impossibile saltare in sicurezza questo capitolo pubblicitario.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">La riproduzione è cambiata. Riapri le azioni dell’episodio.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Impossibile completare le azioni dell’episodio. Riprova.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">La coda è cambiata, ma non è stato possibile salvarne la cronologia di annullamento.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Impossibile ordinare In coda. Riprova.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Questa cronologia della coda appartiene a una libreria precedente.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Impossibile ripristinare la cronologia della coda. Riprova.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Rimosso da In coda</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">La riproduzione è cambiata prima della modifica della coda. Riprova.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Impossibile aggiungere il passaggio ai segnalibri.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Impossibile eliminare la cartella dei segnalibri. Riprova.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Cronologia di ascolto cancellata</string>
+    <string name="brink_msg_download_added_cb2f53">Download aggiunto</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Questo file scaricato è in uso o in In coda. Rimuovilo prima da In coda o interrompi la riproduzione.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Mantieni selezionato almeno un capitolo.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Impossibile salvare la scelta del capitolo.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Scegli un nome valido e dei podcast per questa raccolta.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Modifica le playlist smart che usano questa cartella prima di eliminarla.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Impossibile caricare gli episodi selezionati.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Scegli episodi disponibili in questa libreria.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">L’azione multipla non è stata completata. Le modifiche già eseguite sono state conservate.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">In coda è vuota.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Impossibile salvare l’ordine della playlist. Riprova.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Backup della libreria esportato. I file audio importati restano su questo dispositivo.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">La libreria è stata ripristinata dal backup di Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">File rinominato</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Copertina aggiornata</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Audio importato</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Niente da modificare</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Nessuno di questi è stato archiviato</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Nessuno di questi era in In coda</string>
+    <string name="brink_msg_these_were_already_played_de8420">Questi sono già stati ascoltati</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Nessuno di questi è stato segnato come ascoltato</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Questi hanno già un Mi piace</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Nessuno di questi ha ricevuto un Mi piace</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Questi sono già scaricati</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Nessuno di questi aveva un download da rimuovere</string>
+    <string name="brink_msg_episode_archived_e0ad04">Episodio archiviato</string>
+    <string name="brink_msg_episode_unarchived_62130a">Episodio rimosso dall’archivio</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Nessun episodio da archiviare</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Nessun episodio archiviato in questo podcast</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">download protetti o non disponibili conservati</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Tutti i download sono già presenti</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">I nuovi download verranno salvati nella scheda SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">I nuovi download verranno salvati nella memoria del telefono</string>
+    <string name="brink_msg_playing_on_a1b4b9">In riproduzione su %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Impossibile riprodurre su %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">L’altoparlante non ha risposto</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Impossibile creare l’elenco dei podcast.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Impossibile creare la scheda.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Impossibile creare il codice QR.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Impossibile creare la clip.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Impossibile creare la videoclip.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Impossibile creare il tuo riepilogo.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Impossibile creare la diagnostica.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Cache dello streaming svuotata</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Parte dell’audio in cache è in uso ed è stata conservata</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Download aggiunto, con i dati mobili se necessario</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Impossibile avviare questo download ora. Controlla il Wi-Fi e le impostazioni Risparmio dati di Android.</string>
+    <string name="brink_msg_playing_next_b23445">Riproduzione successiva</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Spostato in fondo a In coda</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Aggiunto a In coda</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">In coda ha già questo ordine</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Coda ordinata. Il salvataggio verrà ritentato.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Coda ordinata. Impossibile salvare la cronologia di annullamento.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Coda ordinata · Annulla nella cronologia della coda</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">La coda è cambiata. Riapri la cronologia della coda e riprova.</string>
+    <string name="brink_msg_up_next_restored_4bc669">In coda ripristinata</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Nessun episodio da aggiungere</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Impossibile salvare la cronologia di annullamento</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Passaggio aggiunto ai segnalibri</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Questo momento è già nei segnalibri</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Ogni episodio è già stato ascoltato</string>
+    <string name="brink_msg_download_removed_9f4bbd">Download rimosso</string>
+    <string name="brink_msg_download_cancelled_ba5475">Download annullato</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Qualcosa è andato storto. Riprova.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Nessun nuovo episodio</string>
+    <string name="brink_msg_following_772802">Stai seguendo %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Già in %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">la playlist</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Casuale attivo. Un episodio a caso di In coda verrà riprodotto dopo.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Casuale disattivato</string>
+    <string name="brink_msg_added_to_b5883c">Aggiunto a %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Libreria Google ripristinata</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Libreria iPhone importata: %1$s, %2$s e %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Libreria precedente recuperata</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Backup ripristinato. La libreria precedente può essere recuperata da Backup della libreria.</string>
+    <string name="brink_msg_file_deleted_80bb63">File eliminato</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Segui dei podcast per creare il tuo feed</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">I tuoi podcast sono aggiornati</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Riprova i podcast non disponibili</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Impossibile esportare le iscrizioni. Prova a salvare di nuovo il file.</string>
+    <string name="brink_msg_unfollowed_ca1081">Non segui più %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">una versione precedente di Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Recuperare la libreria precedente?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Sostituire questa libreria?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Verrà ripristinata la libreria precedente all’ultimo ripristino. La libreria attuale sarà conservata come copia di recupero.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Il backup del %1$s contiene %2$s, %3$s e %4$s, con i tuoi progressi di ascolto. Gli elenchi di episodi vengono ricaricati dal feed di ciascun podcast. Sostituirà la tua libreria, il tuo profilo e le tue preferenze. La libreria attuale sarà conservata come copia di recupero. I file audio restano su questo telefono.</string>
+    <string name="brink_msg_recover_4addbf">Recupera</string>
+    <string name="brink_msg_replace_library_d569e7">Sostituisci libreria</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d episodio archiviato</item>
+        <item quantity="many">%1$d di episodi archiviati</item>
+        <item quantity="other">%1$d episodi archiviati</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d episodio rimosso dall’archivio</item>
+        <item quantity="many">%1$d di episodi rimossi dall’archivio</item>
+        <item quantity="other">%1$d episodi rimossi dall’archivio</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d episodio in riproduzione successiva</item>
+        <item quantity="many">%1$d di episodi in riproduzione successiva</item>
+        <item quantity="other">%1$d episodi in riproduzione successiva</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d episodio aggiunto a In coda</item>
+        <item quantity="many">%1$d di episodi aggiunti a In coda</item>
+        <item quantity="other">%1$d episodi aggiunti a In coda</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d episodio rimosso da In coda</item>
+        <item quantity="many">%1$d di episodi rimossi da In coda</item>
+        <item quantity="other">%1$d episodi rimossi da In coda</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d episodio segnato come ascoltato</item>
+        <item quantity="many">%1$d di episodi segnati come ascoltati</item>
+        <item quantity="other">%1$d episodi segnati come ascoltati</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d episodio segnato come non ascoltato</item>
+        <item quantity="many">%1$d di episodi segnati come non ascoltati</item>
+        <item quantity="other">%1$d episodi segnati come non ascoltati</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d episodio con Mi piace</item>
+        <item quantity="many">%1$d di episodi con Mi piace</item>
+        <item quantity="other">%1$d episodi con Mi piace</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d episodio senza Mi piace</item>
+        <item quantity="many">%1$d di episodi senza Mi piace</item>
+        <item quantity="other">%1$d episodi senza Mi piace</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d download aggiunto</item>
+        <item quantity="many">%1$d di download aggiunti</item>
+        <item quantity="other">%1$d download aggiunti</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d download rimosso</item>
+        <item quantity="many">%1$d di download rimossi</item>
+        <item quantity="other">%1$d download rimossi</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d conservato per la riproduzione</item>
+        <item quantity="many">%1$d conservati per la riproduzione</item>
+        <item quantity="other">%1$d conservati per la riproduzione</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d download aggiornato</item>
+        <item quantity="many">%1$d di download aggiornati</item>
+        <item quantity="other">%1$d download aggiornati</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d download spostato</item>
+        <item quantity="many">%1$d di download spostati</item>
+        <item quantity="other">%1$d download spostati</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d è rimasto nella posizione originale</item>
+        <item quantity="many">%1$d sono rimasti nella posizione originale</item>
+        <item quantity="other">%1$d sono rimasti nella posizione originale</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d aggiunto a In coda</item>
+        <item quantity="many">%1$d aggiunti a In coda</item>
+        <item quantity="other">%1$d aggiunti a In coda</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d episodio non disponibile saltato</item>
+        <item quantity="many">%1$d di episodi non disponibili saltati</item>
+        <item quantity="other">%1$d episodi non disponibili saltati</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d nuovo episodio</item>
+        <item quantity="many">%1$d di nuovi episodi</item>
+        <item quantity="other">%1$d nuovi episodi</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d saltato o non disponibile</item>
+        <item quantity="many">%1$d saltati o non disponibili</item>
+        <item quantity="other">%1$d saltati o non disponibili</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d episodio aggiunto a %2$s</item>
+        <item quantity="many">%1$d di episodi aggiunti a %2$s</item>
+        <item quantity="other">%1$d episodi aggiunti a %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d episodio salvato in “%2$s”</item>
+        <item quantity="many">%1$d di episodi salvati in “%2$s”</item>
+        <item quantity="other">%1$d episodi salvati in “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podcast</item>
+        <item quantity="many">%1$d di podcast</item>
+        <item quantity="other">%1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d playlist</item>
+        <item quantity="many">%1$d di playlist</item>
+        <item quantity="other">%1$d playlist</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d segnalibro</item>
+        <item quantity="many">%1$d di segnalibri</item>
+        <item quantity="other">%1$d segnalibri</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d podcast seguito</item>
+        <item quantity="many">%1$d di podcast seguiti</item>
+        <item quantity="other">%1$d podcast seguiti</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d già seguito</item>
+        <item quantity="many">%1$d già seguiti</item>
+        <item quantity="other">%1$d già seguiti</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d non disponibile</item>
+        <item quantity="many">%1$d non disponibili</item>
+        <item quantity="other">%1$d non disponibili</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d file eliminato</item>
+        <item quantity="many">%1$d di file eliminati</item>
+        <item quantity="other">%1$d file eliminati</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d podcast aggiornato su %2$d</item>
+        <item quantity="many">%1$d di podcast aggiornati su %2$d</item>
+        <item quantity="other">%1$d podcast aggiornati su %2$d</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d già in aggiornamento</item>
+        <item quantity="many">%1$d già in aggiornamento</item>
+        <item quantity="other">%1$d già in aggiornamento</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d non ha un feed dell’editore</item>
+        <item quantity="many">%1$d non hanno un feed dell’editore</item>
+        <item quantity="other">%1$d non hanno un feed dell’editore</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d iscrizione a podcast esportata.</item>
+        <item quantity="many">%1$d di iscrizioni a podcast esportate.</item>
+        <item quantity="other">%1$d iscrizioni a podcast esportate.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcast seguito</item>
+        <item quantity="many">%1$d di podcast seguiti</item>
+        <item quantity="other">%1$d podcast seguiti</item>
+    </plurals>
+</resources>

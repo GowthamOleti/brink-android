@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">പുതിയ ഐക്കൺ കാണിക്കാൻ നിങ്ങളുടെ ലോഞ്ചറിന് അൽപ്പം സമയമെടുത്തേക്കാം</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ഫയൽ പിക്കർ തുറക്കാനായില്ല. ദയവായി വീണ്ടും എക്സ്പോർട്ട് ചെയ്യാൻ ശ്രമിക്കുക.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">മറ്റൊരു ഷോ മറയ്ക്കുന്നതിന് മുമ്പ് ഒരു ഷോ അൺഹൈഡ് ചെയ്യുക.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">കേട്ടതായി അടയാളപ്പെടുത്തി</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">പ്ലേലിസ്റ്റ് മാറി. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">ഏറ്റവും പുതിയ എപ്പിസോഡ് ലോഡ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">ഈ പ്ലേബാക്ക് അഭ്യർത്ഥന പൂർത്തിയാക്കാനായില്ല. തിരയുക പരീക്ഷിക്കുക അല്ലെങ്കിൽ ഒരു എപ്പിസോഡ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">പ്ലേബാക്ക് കണക്റ്റ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ Brink വീണ്ടും തുറക്കുക.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">നിങ്ങളുടെ മാറ്റം സേവ് ചെയ്യാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">കേൾവി പുരോഗതി സേവ് ചെയ്യാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">സേവ് ചെയ്ത കേൾവി പുരോഗതി വായിക്കാനായില്ല. വീണ്ടെടുക്കലിനായി അത് സൂക്ഷിച്ചിട്ടുണ്ട്.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">ഒരു എപ്പിസോഡും ആർക്കൈവ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">ഇൻബോക്സ് ആർക്കൈവ് പ്രവർത്തനം പൂർത്തിയാക്കാനായില്ല.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">ഇൻബോക്സ് മാറ്റങ്ങൾ സേവ് ചെയ്തു. ലിസ്റ്റ് ഉടൻ റിഫ്രഷ് ആകും.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">ഈ ആർക്കൈവ് പ്രവർത്തനം പൂർത്തിയാക്കാനായില്ല. പൂർത്തിയായ മാറ്റങ്ങൾ നിലനിർത്തി.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">ഡൗൺലോഡ് മാനേജ്മെന്റ് പൂർത്തിയാക്കാനായില്ല. പൂർത്തിയായ മാറ്റങ്ങൾ നിലനിർത്തി.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">ഡൗൺലോഡുകൾ നീക്കുന്നത് പൂർത്തിയാക്കാനായില്ല. ഇതിനകം നീക്കിയ ഡൗൺലോഡുകൾ നിലനിർത്തി.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">ഇത് പങ്കിടാൻ കഴിയുന്ന ആപ്പ് ഒന്നുമില്ല.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">നിങ്ങളുടെ ക്ലിപ്പ് തയ്യാറാക്കുന്നു…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">നിങ്ങളുടെ വീഡിയോ ക്ലിപ്പ് തയ്യാറാക്കുന്നു…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">കേൾവി സ്ഥിതിവിവരക്കണക്കുകൾ റീസെറ്റ് ചെയ്തു</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">ഈ എപ്പിസോഡ് വീണ്ടും തുടങ്ങാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">ആ സ്ഥാനത്ത് പ്ലേബാക്ക് തുടങ്ങാനായില്ല. വീണ്ടും പ്ലേ ചെയ്യുക ടാപ്പ് ചെയ്യുക.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">അടുത്തത് മാറി. വീണ്ടും പ്ലേ ചെയ്യുക ടാപ്പ് ചെയ്യുക.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">അടുത്തത് നിലനിർത്തിക്കൊണ്ട് പ്ലേബാക്ക് തുടങ്ങാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">കേൾക്കാൻ തുടങ്ങാൻ ഒരു എപ്പിസോഡ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">ആ ലൈബ്രറി മാറ്റം സേവ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">ആർട്ട്‌വർക്ക് ദൃശ്യമാകുന്നതനുസരിച്ച് റിഫ്രഷ് ആകും</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">ആർട്ട്‌വർക്ക് റിഫ്രഷ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">പ്ലേബാക്ക് മാറി. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">അടുത്തത് മായ്ച്ചു. ക്യൂ ചരിത്രത്തിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">പ്ലേബാക്ക് അവസാനിപ്പിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">ഈ പരസ്യ അധ്യായം സുരക്ഷിതമായി സ്കിപ്പ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">പ്ലേബാക്ക് മാറി. എപ്പിസോഡ് പ്രവർത്തനങ്ങൾ വീണ്ടും തുറക്കുക.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">എപ്പിസോഡ് പ്രവർത്തനങ്ങൾ പൂർത്തിയാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">ക്യൂ മാറി, പക്ഷേ അതിന്റെ പഴയപടിയാക്കൽ ചരിത്രം സേവ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">അടുത്തത് ക്രമീകരിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">ഈ ക്യൂ ചരിത്രം ഒരു പഴയ ലൈബ്രറിയുടേതാണ്.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">ക്യൂ ചരിത്രം പുനഃസ്ഥാപിക്കാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">അടുത്തതിൽ നിന്ന് നീക്കം ചെയ്തു</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">ക്യൂ എഡിറ്റിന് മുമ്പ് പ്ലേബാക്ക് മാറി. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">ആ ഭാഗം ബുക്ക്മാർക്ക് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">ബുക്ക്മാർക്ക് ഫോൾഡർ ഇല്ലാതാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">കേൾവി ചരിത്രം മായ്ച്ചു</string>
+    <string name="brink_msg_download_added_cb2f53">ഡൗൺലോഡ് ചേർത്തു</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">ഈ ഡൗൺലോഡ് ഉപയോഗത്തിലാണ് അല്ലെങ്കിൽ അടുത്തതിലാണ്. അടുത്തതിൽ നിന്ന് നീക്കം ചെയ്യുക അല്ലെങ്കിൽ ആദ്യം പ്ലേബാക്ക് അവസാനിപ്പിക്കുക.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">കുറഞ്ഞത് ഒരു അധ്യായമെങ്കിലും തിരഞ്ഞെടുത്ത് നിലനിർത്തുക.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">അധ്യായ തിരഞ്ഞെടുപ്പ് സേവ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">ഈ ശേഖരത്തിന് സാധുവായ ഒരു പേരും ഷോകളും തിരഞ്ഞെടുക്കുക.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">ഈ ഫോൾഡർ ഉപയോഗിക്കുന്ന സ്മാർട്ട് പ്ലേലിസ്റ്റുകൾ ഇല്ലാതാക്കുന്നതിന് മുമ്പ് എഡിറ്റ് ചെയ്യുക.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">തിരഞ്ഞെടുത്ത എപ്പിസോഡുകൾ ലോഡ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">ഈ ലൈബ്രറിയിൽ ലഭ്യമായ എപ്പിസോഡുകൾ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">ബൾക്ക് പ്രവർത്തനം പൂർത്തിയാക്കാനായില്ല. പൂർത്തിയായ മാറ്റങ്ങൾ നിലനിർത്തി.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">അടുത്തത് ശൂന്യമാണ്.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">പ്ലേലിസ്റ്റ് ക്രമം സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">ലൈബ്രറി ബാക്കപ്പ് എക്സ്പോർട്ട് ചെയ്തു. ഇമ്പോർട്ട് ചെയ്ത ഓഡിയോ ഫയലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">നിങ്ങളുടെ Android ബാക്കപ്പിൽ നിന്ന് ലൈബ്രറി പുനഃസ്ഥാപിച്ചു.</string>
+    <string name="brink_msg_file_renamed_1610cf">ഫയലിന്റെ പേര് മാറ്റി</string>
+    <string name="brink_msg_artwork_updated_42b4cb">ആർട്ട്‌വർക്ക് അപ്ഡേറ്റ് ചെയ്തു</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ഓഡിയോ ഇമ്പോർട്ട് ചെയ്തു</string>
+    <string name="brink_msg_nothing_to_change_b0929a">മാറ്റാൻ ഒന്നുമില്ല</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">ഇവയിൽ ഒന്നും ആർക്കൈവ് ചെയ്തിട്ടില്ല</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">ഇവയിൽ ഒന്നും അടുത്തതിൽ ഉണ്ടായിരുന്നില്ല</string>
+    <string name="brink_msg_these_were_already_played_de8420">ഇവ ഇതിനകം കേട്ടവയാണ്</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">ഇവയിൽ ഒന്നും കേട്ടിട്ടില്ല</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">ഇവ ഇതിനകം ഇഷ്ടപ്പെട്ടവയാണ്</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">ഇവയിൽ ഒന്നും ഇഷ്ടപ്പെട്ടിട്ടില്ല</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">ഇവ ഇതിനകം ഡൗൺലോഡ് ചെയ്തവയാണ്</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">ഇവയിൽ നീക്കം ചെയ്യാൻ ഡൗൺലോഡ് ഒന്നുമില്ല</string>
+    <string name="brink_msg_episode_archived_e0ad04">എപ്പിസോഡ് ആർക്കൈവ് ചെയ്തു</string>
+    <string name="brink_msg_episode_unarchived_62130a">എപ്പിസോഡ് ആർക്കൈവിൽ നിന്ന് മാറ്റി</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">ആർക്കൈവ് ചെയ്യാൻ എപ്പിസോഡുകളില്ല</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">ഈ ഷോയിൽ ആർക്കൈവ് ചെയ്ത എപ്പിസോഡുകളില്ല</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">സംരക്ഷിതമോ ലഭ്യമല്ലാത്തതോ ആയ ഡൗൺലോഡുകൾ നിലനിർത്തി</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">എല്ലാ ഡൗൺലോഡുകളും ഇതിനകം ഉണ്ട്</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">പുതിയ ഡൗൺലോഡുകൾ SD കാർഡിൽ സേവ് ചെയ്യും</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">പുതിയ ഡൗൺലോഡുകൾ ഫോൺ സ്റ്റോറേജിൽ സേവ് ചെയ്യും</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s-ൽ പ്ലേ ചെയ്യുന്നു</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s-ൽ പ്ലേ ചെയ്യാനായില്ല</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">സ്പീക്കർ പ്രതികരിച്ചില്ല</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">പോഡ്‌കാസ്റ്റ് ലിസ്റ്റ് സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">കാർഡ് സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR കോഡ് സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">ക്ലിപ്പ് സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">വീഡിയോ ക്ലിപ്പ് സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">നിങ്ങളുടെ റീക്യാപ്പ് സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">ഡയഗ്നോസ്റ്റിക്സ് സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">സ്ട്രീമിംഗ് കാഷെ മായ്ച്ചു</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">ചില കാഷെ ചെയ്ത ഓഡിയോ ഉപയോഗത്തിലായതിനാൽ നിലനിർത്തി</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">ഡൗൺലോഡ് ചേർത്തു, ആവശ്യമെങ്കിൽ മൊബൈൽ ഡാറ്റ ഉപയോഗിക്കും</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">ഇപ്പോൾ ഈ ഡൗൺലോഡ് തുടങ്ങാനായില്ല. Wi-Fi, Android ഡാറ്റ സേവർ ക്രമീകരണങ്ങൾ പരിശോധിക്കുക.</string>
+    <string name="brink_msg_playing_next_b23445">അടുത്തതായി പ്ലേ ചെയ്യും</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">അടുത്തതിന്റെ അവസാനത്തേക്ക് മാറ്റി</string>
+    <string name="brink_msg_added_to_up_next_a2f639">അടുത്തതിലേക്ക് ചേർത്തു</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">അടുത്തത് ഇതിനകം ഈ ക്രമത്തിലാണ്</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">ക്യൂ ക്രമീകരിച്ചു. സേവ് ചെയ്യൽ വീണ്ടും ശ്രമിക്കും.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">ക്യൂ ക്രമീകരിച്ചു. പഴയപടിയാക്കൽ ചരിത്രം സേവ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">ക്യൂ ക്രമീകരിച്ചു · ക്യൂ ചരിത്രത്തിൽ പഴയപടിയാക്കാം</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">ക്യൂ മാറി. ക്യൂ ചരിത്രം വീണ്ടും തുറന്ന് ശ്രമിക്കുക.</string>
+    <string name="brink_msg_up_next_restored_4bc669">അടുത്തത് പുനഃസ്ഥാപിച്ചു</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">ചേർക്കാൻ എപ്പിസോഡുകളില്ല</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">പഴയപടിയാക്കൽ ചരിത്രം സേവ് ചെയ്യാനായില്ല</string>
+    <string name="brink_msg_passage_bookmarked_70066d">ഭാഗം ബുക്ക്മാർക്ക് ചെയ്തു</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">ഈ നിമിഷം ഇതിനകം ബുക്ക്മാർക്ക് ചെയ്തിട്ടുണ്ട്</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">എല്ലാ എപ്പിസോഡുകളും ഇതിനകം കേട്ടു</string>
+    <string name="brink_msg_download_removed_9f4bbd">ഡൗൺലോഡ് നീക്കം ചെയ്തു</string>
+    <string name="brink_msg_download_cancelled_ba5475">ഡൗൺലോഡ് റദ്ദാക്കി</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">എന്തോ കുഴപ്പം സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">പുതിയ എപ്പിസോഡുകളില്ല</string>
+    <string name="brink_msg_following_772802">%1$s പിന്തുടരുന്നു</string>
+    <string name="brink_msg_already_in_2ba27c">ഇതിനകം %1$s-ൽ ഉണ്ട്</string>
+    <string name="brink_msg_the_playlist_0bed1e">പ്ലേലിസ്റ്റ്</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">ഷഫിൾ ഓൺ. അടുത്തതിൽ നിന്ന് ഒരു ക്രമരഹിത എപ്പിസോഡ് അടുത്തതായി പ്ലേ ചെയ്യും.</string>
+    <string name="brink_msg_shuffle_off_e59f97">ഷഫിൾ ഓഫ്</string>
+    <string name="brink_msg_added_to_b5883c">%1$s-ലേക്ക് ചേർത്തു</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google ലൈബ്രറി പുനഃസ്ഥാപിച്ചു</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone ലൈബ്രറി ഇമ്പോർട്ട് ചെയ്തു: %1$s, %2$s, %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">മുമ്പത്തെ ലൈബ്രറി വീണ്ടെടുത്തു</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">ബാക്കപ്പ് പുനഃസ്ഥാപിച്ചു. നിങ്ങളുടെ മുമ്പത്തെ ലൈബ്രറി ലൈബ്രറി ബാക്കപ്പിൽ നിന്ന് വീണ്ടെടുക്കാം.</string>
+    <string name="brink_msg_file_deleted_80bb63">ഫയൽ ഇല്ലാതാക്കി</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">നിങ്ങളുടെ ഫീഡ് നിർമ്മിക്കാൻ ഷോകൾ പിന്തുടരുക</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">നിങ്ങളുടെ ഷോകൾ അപ്ഡേറ്റ് ആണ്</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">ലഭ്യമല്ലാത്ത ഷോകൾ വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">സബ്സ്ക്രിപ്ഷനുകൾ എക്സ്പോർട്ട് ചെയ്യാനായില്ല. ഫയൽ വീണ്ടും സേവ് ചെയ്യാൻ ശ്രമിക്കുക.</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s പിന്തുടരുന്നത് നിർത്തി</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">മുമ്പത്തെ Brink പതിപ്പ്</string>
+    <string name="brink_msg_recover_previous_library_c1b200">മുമ്പത്തെ ലൈബ്രറി വീണ്ടെടുക്കണോ?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">ഈ ലൈബ്രറി മാറ്റിസ്ഥാപിക്കണോ?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">ഇത് നിങ്ങളുടെ അവസാന പുനഃസ്ഥാപനത്തിന് മുമ്പുള്ള ലൈബ്രറി തിരികെ കൊണ്ടുവരും. നിങ്ങളുടെ നിലവിലെ ലൈബ്രറി വീണ്ടെടുക്കൽ പകർപ്പായി സൂക്ഷിക്കും.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s-ലെ ബാക്കപ്പിൽ %2$s, %3$s, %4$s എന്നിവ നിങ്ങളുടെ കേൾവി പുരോഗതിയോടൊപ്പം ഉണ്ട്. എപ്പിസോഡ് ലിസ്റ്റുകൾ ഓരോ ഷോയുടെയും ഫീഡിൽ നിന്ന് വീണ്ടും ലോഡ് ചെയ്യും. ഇത് നിങ്ങളുടെ ലൈബ്രറി, പ്രൊഫൈൽ, മുൻഗണനകൾ എന്നിവ മാറ്റിസ്ഥാപിക്കും. നിങ്ങളുടെ നിലവിലെ ലൈബ്രറി വീണ്ടെടുക്കൽ പകർപ്പായി സൂക്ഷിക്കും. ഓഡിയോ ഫയലുകൾ ഈ ഫോണിൽ തന്നെ തുടരും.</string>
+    <string name="brink_msg_recover_4addbf">വീണ്ടെടുക്കുക</string>
+    <string name="brink_msg_replace_library_d569e7">ലൈബ്രറി മാറ്റിസ്ഥാപിക്കുക</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d എപ്പിസോഡ് ആർക്കൈവ് ചെയ്തു</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ ആർക്കൈവ് ചെയ്തു</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d എപ്പിസോഡ് ആർക്കൈവിൽ നിന്ന് മാറ്റി</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ ആർക്കൈവിൽ നിന്ന് മാറ്റി</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d എപ്പിസോഡ് അടുത്തതായി പ്ലേ ചെയ്യും</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ അടുത്തതായി പ്ലേ ചെയ്യും</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d എപ്പിസോഡ് അടുത്തതിലേക്ക് ചേർത്തു</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ അടുത്തതിലേക്ക് ചേർത്തു</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d എപ്പിസോഡ് അടുത്തതിൽ നിന്ന് നീക്കം ചെയ്തു</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ അടുത്തതിൽ നിന്ന് നീക്കം ചെയ്തു</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d എപ്പിസോഡ് കേട്ടതായി അടയാളപ്പെടുത്തി</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ കേട്ടതായി അടയാളപ്പെടുത്തി</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d എപ്പിസോഡ് കേൾക്കാത്തതായി അടയാളപ്പെടുത്തി</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ കേൾക്കാത്തതായി അടയാളപ്പെടുത്തി</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d എപ്പിസോഡ് ഇഷ്ടപ്പെട്ടു</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകൾ ഇഷ്ടപ്പെട്ടു</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d എപ്പിസോഡിന്റെ ഇഷ്ടം നീക്കി</item>
+        <item quantity="other">%1$d എപ്പിസോഡുകളുടെ ഇഷ്ടം നീക്കി</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d ഡൗൺലോഡ് ചേർത്തു</item>
+        <item quantity="other">%1$d ഡൗൺലോഡുകൾ ചേർത്തു</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d ഡൗൺലോഡ് നീക്കം ചെയ്തു</item>
+        <item quantity="other">%1$d ഡൗൺലോഡുകൾ നീക്കം ചെയ്തു</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d പ്ലേബാക്കിനായി നിലനിർത്തി</item>
+        <item quantity="other">%1$d പ്ലേബാക്കിനായി നിലനിർത്തി</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d ഡൗൺലോഡ് അപ്ഡേറ്റ് ചെയ്തു</item>
+        <item quantity="other">%1$d ഡൗൺലോഡുകൾ അപ്ഡേറ്റ് ചെയ്തു</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d ഡൗൺലോഡ് നീക്കി</item>
+        <item quantity="other">%1$d ഡൗൺലോഡുകൾ നീക്കി</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d എണ്ണം അതിന്റെ യഥാർത്ഥ സ്ഥാനത്ത് തുടർന്നു</item>
+        <item quantity="other">%1$d എണ്ണം അവയുടെ യഥാർത്ഥ സ്ഥാനത്ത് തുടർന്നു</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">അടുത്തതിലേക്ക് %1$d ചേർത്തു</item>
+        <item quantity="other">അടുത്തതിലേക്ക് %1$d ചേർത്തു</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">ലഭ്യമല്ലാത്ത %1$d എപ്പിസോഡ് ഒഴിവാക്കി</item>
+        <item quantity="other">ലഭ്യമല്ലാത്ത %1$d എപ്പിസോഡുകൾ ഒഴിവാക്കി</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d പുതിയ എപ്പിസോഡ്</item>
+        <item quantity="other">%1$d പുതിയ എപ്പിസോഡുകൾ</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d ഒഴിവാക്കി അല്ലെങ്കിൽ ലഭ്യമല്ല</item>
+        <item quantity="other">%1$d ഒഴിവാക്കി അല്ലെങ്കിൽ ലഭ്യമല്ല</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$s-ലേക്ക് %1$d എപ്പിസോഡ് ചേർത്തു</item>
+        <item quantity="other">%2$s-ലേക്ക് %1$d എപ്പിസോഡുകൾ ചേർത്തു</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">“%2$s”-ലേക്ക് %1$d എപ്പിസോഡ് സേവ് ചെയ്തു</item>
+        <item quantity="other">“%2$s”-ലേക്ക് %1$d എപ്പിസോഡുകൾ സേവ് ചെയ്തു</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d ഷോ</item>
+        <item quantity="other">%1$d ഷോകൾ</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d പ്ലേലിസ്റ്റ്</item>
+        <item quantity="other">%1$d പ്ലേലിസ്റ്റുകൾ</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d ബുക്ക്മാർക്ക്</item>
+        <item quantity="other">%1$d ബുക്ക്മാർക്കുകൾ</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d പോഡ്‌കാസ്റ്റ് പിന്തുടർന്നു</item>
+        <item quantity="other">%1$d പോഡ്‌കാസ്റ്റുകൾ പിന്തുടർന്നു</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d ഇതിനകം പിന്തുടരുന്നു</item>
+        <item quantity="other">%1$d ഇതിനകം പിന്തുടരുന്നു</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d ലഭ്യമല്ല</item>
+        <item quantity="other">%1$d ലഭ്യമല്ല</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d ഫയൽ ഇല്ലാതാക്കി</item>
+        <item quantity="other">%1$d ഫയലുകൾ ഇല്ലാതാക്കി</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%2$d ഷോയിൽ %1$d അപ്ഡേറ്റ് ചെയ്തു</item>
+        <item quantity="other">%2$d ഷോകളിൽ %1$d അപ്ഡേറ്റ് ചെയ്തു</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ഇതിനകം റിഫ്രഷ് ആകുന്നു</item>
+        <item quantity="other">%1$d ഇതിനകം റിഫ്രഷ് ആകുന്നു</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d എണ്ണത്തിന് പബ്ലിഷർ ഫീഡ് ഇല്ല</item>
+        <item quantity="other">%1$d എണ്ണത്തിന് പബ്ലിഷർ ഫീഡ് ഇല്ല</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d പോഡ്‌കാസ്റ്റ് സബ്സ്ക്രിപ്ഷൻ എക്സ്പോർട്ട് ചെയ്തു.</item>
+        <item quantity="other">%1$d പോഡ്‌കാസ്റ്റ് സബ്സ്ക്രിപ്ഷനുകൾ എക്സ്പോർട്ട് ചെയ്തു.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d പിന്തുടരുന്ന പോഡ്‌കാസ്റ്റ്</item>
+        <item quantity="other">%1$d പിന്തുടരുന്ന പോഡ്‌കാസ്റ്റുകൾ</item>
+    </plurals>
+</resources>

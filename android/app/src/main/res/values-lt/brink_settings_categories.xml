@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Greitis, garsas ir praleidimas</string>
+    <string name="brink_settings_category_general_summary">Numatytasis klausymo greitis, garso efektai ir praleidimo mygtukai</string>
+    <string name="brink_settings_category_playback">Atkūrimas ir miego laikmatis</string>
+    <string name="brink_settings_category_playback_summary">Automatinis atkūrimas, tęsimas, laikmačiai ir leistuvo rodymas</string>
+    <string name="brink_settings_category_up_next_summary">Palietimo veiksmas, maišymas ir braukimo veiksmai sąraše Toliau</string>
+    <string name="brink_settings_category_home_sections_summary">Rodyti arba slėpti lentyną Tęsti klausymą</string>
+    <string name="brink_settings_category_notifications_summary">Medijos valdikliai, užrakinimo ekranas ir naujos serijos</string>
+    <string name="brink_settings_category_appearance">Išvaizda ir pojūtis</string>
+    <string name="brink_settings_category_appearance_summary">Tema, viršeliai, valdikliai ir sparčiosios nuorodos</string>
+    <string name="brink_settings_category_inbox">Serijų sąrašai</string>
+    <string name="brink_settings_category_inbox_summary">Serijų mygtukai, išleidimo langai, grupavimas ir filtrai</string>
+    <string name="brink_settings_category_storage">Saugykla ir duomenys</string>
+    <string name="brink_settings_category_storage_summary">Naudojimas, valymas, vieta ir mobilieji duomenys</string>
+    <string name="brink_settings_category_auto_archive">Automatinis archyvas</string>
+    <string name="brink_settings_category_auto_archive_summary">Archyvuoti išklausytas ir neaktyvias serijas</string>
+    <string name="brink_settings_category_auto_download_summary">Toliau, naujos serijos, grojaraščiai ir apribojimai</string>
+    <string name="brink_settings_category_auto_add">Automatiškai pridėti į Toliau</string>
+    <string name="brink_settings_category_auto_add_summary">Naujų serijų pridėjimas iš pasirinktų tinklalaidžių</string>
+    <string name="brink_settings_category_headphones_summary">Ankstesnio ir kito mygtukai, žymelės garsas</string>
+    <string name="brink_settings_category_import_export">Importas ir eksportas</string>
+    <string name="brink_settings_category_import_export_summary">OPML, kitos programėlės ir atsarginės kopijos</string>
+    <string name="brink_settings_category_privacy_summary">Ką Brink saugo ir kur</string>
+    <string name="brink_settings_category_advanced_summary">Prasukimo tikslumas ir spartinimas</string>
+    <string name="brink_settings_category_help">Pagalba ir atsiliepimai</string>
+    <string name="brink_settings_category_help_summary">Atkūrimo problemos ir diagnostika</string>
+    <string name="brink_settings_category_about_summary">Įvertinkite Brink, licencijos ir versija</string>
+    <string name="brink_settings_group_general">Bendra</string>
+    <string name="brink_settings_group_queue">Jūsų eilė</string>
+    <string name="brink_settings_group_storage">Atsisiuntimai ir saugykla</string>
+    <string name="brink_settings_group_privacy">Privatumas ir išplėstinės parinktys</string>
+    <string name="brink_settings_group_help">Pagalba ir palaikymas</string>
+</resources>

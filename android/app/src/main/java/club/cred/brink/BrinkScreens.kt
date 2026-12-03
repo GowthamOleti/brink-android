@@ -1,6 +1,7 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 import android.os.Build
@@ -18,40 +19,30 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import club.cred.brink.thirdparty.PocketCastsSelectionPolicy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 internal fun HomeScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
     discover: () -> Unit, openEpisode: (String) -> Unit, snackbar: SnackbarHostState,
-    openProfile: (() -> Unit)?, openSchedule: () -> Unit, openContinueListening: () -> Unit) {
-    BrinkInboxHome(state, model, play, show, discover, openEpisode, snackbar, openProfile, openSchedule, openContinueListening)
+    playerEpisodeId: String?, openProfile: (() -> Unit)?, openSchedule: () -> Unit, openContinueListening: () -> Unit) {
+    BrinkInboxHome(state, model, play, show, discover, openEpisode, snackbar, playerEpisodeId, openProfile, openSchedule, openContinueListening)
 }
 
 @Composable
@@ -74,8 +65,8 @@ private fun ShowRow(show: Show, onShow: (String) -> Unit) {
             if (show.publisher.isNotBlank()) Text(show.publisher, style = MaterialTheme.typography.titleSmall)
             if (show.description.isNotBlank()) Text(show.description, maxLines = 6, overflow = TextOverflow.Ellipsis)
         } },
-        confirmButton = { TextButton(onClick = { preview = false; onShow(show.id) }) { Text(stringResource(R.string.brink_open_show)) } },
-        dismissButton = { TextButton(onClick = { preview = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(onClick = { preview = false; onShow(show.id) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_open_show)) } },
+        dismissButton = { TextButton(onClick = { preview = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable
@@ -93,7 +84,7 @@ private fun BrinkFeaturedSearchShow(show: Show, followed: Boolean, onOpen: () ->
             if (onFollow != null) FilledTonalButton(onClick = onFollow, shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.padding(top = 6.dp), colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = colors.onPrimaryContainer, contentColor = colors.primaryContainer)) {
-                Icon(if (followed) Icons.Default.Check else Icons.Default.Add, null, Modifier.size(18.dp))
+                Icon(if (followed) BrinkSymbols.Check else BrinkSymbols.Add, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(if (followed) brinkUiLabel("Following") else stringResource(R.string.brink_ui_follow_641d1e))
             }
@@ -124,11 +115,12 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     openRemoteEpisode: (BrinkRemoteEpisode) -> Unit, openProfile: (() -> Unit)?,
     desktopSearchRequest: Any? = null, onDesktopSearchFocused: (Any) -> Unit = {}) {
     val input = rememberTextFieldState(initialText = state.searchQuery)
+    val searchBar = rememberSearchBarState()
+    val searchScope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     var category by rememberSaveable { mutableStateOf("All") }
     var resultsFilter by rememberSaveable { mutableStateOf(SearchResultsFilter.All) }
-    var searchFocused by remember { mutableStateOf(false) }
     var addingFeed by rememberSaveable { mutableStateOf(false) }
     var feedUrl by rememberSaveable { mutableStateOf("") }
     var addingYouTube by rememberSaveable { mutableStateOf(false) }
@@ -138,15 +130,16 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
     val query = input.text.toString().trim()
-    val browsing = query.isEmpty() && !searchFocused
+    val searchExpanded = searchBar.currentValue == SearchBarValue.Expanded || searchBar.targetValue == SearchBarValue.Expanded
+    val showCharts = query.isEmpty()
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
     var wasOffline by remember { mutableStateOf(false) }
     val searchable = state.loaded && !state.restoring && !state.loadFailed
     val storefront = state.librarySettings.storefront()
-    val likedChartGenres = rememberBrinkLikedChartGenres(state, model, browsing && searchable)
+    val likedChartGenres = rememberBrinkLikedChartGenres(state, model, showCharts && searchable)
     val chartCategories = remember(interests, likedChartGenres) { BrinkPodcastCharts.categories(interests, likedChartGenres) }
     var chartRefresh by remember(storefront) { mutableIntStateOf(0) }
-    val charts = rememberBrinkSearchCharts(model, storefront, chartCategories, browsing && searchable, offline, chartRefresh)
+    val charts = rememberBrinkSearchCharts(model, storefront, chartCategories, showCharts && searchable, offline, chartRefresh)
     LaunchedEffect(query, offline, searchable) {
         if (offline) {
             if (!wasOffline) model.stopSearch()
@@ -189,12 +182,19 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     // Row callbacks read the latest query when invoked, so they stay the same instances across
     // keystrokes and visible result rows can skip recomposition while the user types.
     val currentQuery by rememberUpdatedState(query)
+    fun leaveSearch(action: () -> Unit) {
+        if (!searchExpanded) action()
+        else searchScope.launch {
+            searchBar.snapTo(0f)
+            action()
+        }
+    }
     val submitSearch: () -> Unit = { model.searchRemote(currentQuery, immediate = true); model.recordSearch(currentQuery); focus.clearFocus(); keyboard?.hide() }
     val openShow: (String) -> Unit = {
         model.recordSearch(currentQuery)
         focus.clearFocus()
         model.stopSearch()
-        show(it)
+        leaveSearch { show(it) }
     }
     val directoryEpisodes = remember(state.searchEpisodes, state.searchQuery, query, episodes, category) {
         if (state.searchQuery == BrinkSearchPolicy.requestKey(query)) BrinkRemoteEpisodes.visible(state.searchEpisodes, episodes, category) else emptyList()
@@ -203,33 +203,33 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         model.recordSearch(currentQuery)
         focus.clearFocus()
         model.stopSearch()
-        openRemoteEpisode(row)
+        leaveSearch { openRemoteEpisode(row) }
     }
-    val playResult: (Episode) -> Unit = { model.recordSearch(currentQuery); focus.clearFocus(); play(it) }
+    val playResult: (Episode) -> Unit = { model.recordSearch(currentQuery); focus.clearFocus(); leaveSearch { play(it) } }
     var clearingHistory by remember { mutableStateOf(false) }
     val searchActions: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (input.text.isNotEmpty()) IconButton(onClick = {
                 haptic(false); input.edit { replace(0, length, "") }
-            }) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
+            }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
             Box {
                 var optionsOpen by remember { mutableStateOf(false) }
                 IconButton(onClick = { haptic(false); keyboard?.hide(); optionsOpen = true }) {
-                    Icon(Icons.Default.MoreVert, stringResource(R.string.brink_design_search_options))
+                    Icon(BrinkSymbols.MoreVert, stringResource(R.string.brink_design_search_options))
                 }
                 DropdownMenu(expanded = optionsOpen, onDismissRequest = { optionsOpen = false }) {
-                    if (!browsing) {
+                    if (searchExpanded || !showCharts) {
                         listOf("All", "Technology", "Business", "News").forEach { option ->
                             DropdownMenuItem(text = { Text(if (option == "All") stringResource(R.string.brink_design_all_categories) else brinkUiLabel(option)) },
                                 onClick = { feedback(BrinkHaptic.Selection); category = option; optionsOpen = false },
-                                trailingIcon = if (category == option) ({ Icon(Icons.Default.Check, null) }) else null)
+                                trailingIcon = if (category == option) ({ Icon(BrinkSymbols.Check, null) }) else null)
                         }
                         HorizontalDivider()
                     }
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_follow_an_rss_feed_2c49dc)) },
-                        leadingIcon = { Icon(Icons.Default.AddLink, null) }, onClick = { optionsOpen = false; addingFeed = true })
+                        leadingIcon = { Icon(BrinkSymbols.AddLink, null) }, onClick = { optionsOpen = false; leaveSearch { addingFeed = true } })
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_youtube_open_link)) },
-                        leadingIcon = { Icon(Icons.Default.PlayCircleOutline, null) }, onClick = { optionsOpen = false; addingYouTube = true })
+                        leadingIcon = { Icon(BrinkSymbols.PlayCircleOutline, null) }, onClick = { optionsOpen = false; leaveSearch { addingYouTube = true } })
                 }
             }
         }
@@ -238,26 +238,20 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     val activeFilter = if (mixedResults) resultsFilter else SearchResultsFilter.All
     val hasResults = shows.isNotEmpty() || episodes.isNotEmpty() || directoryEpisodes.isNotEmpty() ||
         youtubeChannels.isNotEmpty() || youtubeSource != null
-    val failure = state.searchError.takeIf { state.searchQuery == requestKey }
+    val failure = state.searchError.takeIf { state.searchQuery == requestKey }?.let { stringResource(it) }
     val loading = !ready || !offline && (state.searching || state.searchQuery != requestKey)
     val retry: () -> Unit = { model.searchRemote(query, immediate = true) }
     val results: LazyListScope.() -> Unit = results@{
-        if (browsing) {
-            if (searchable) brinkSearchCharts(storefront, state.librarySettings.region, chartCategories, charts, offline,
-                onRegion = { region -> model.updateLibrarySettings { it.copy(region = region) } },
-                retry = { chartRefresh++ }, openShow = openChartShow)
-            return@results
-        }
         if (query.isEmpty()) {
             if (state.searchHistory.isNotEmpty()) {
                 item(key = "recent-heading") { Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.brink_ui_recent_searches_228c84), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { clearingHistory = true }) { Text(stringResource(R.string.brink_ui_clear_all_29a390)) }
+                    TextButton(onClick = { leaveSearch { clearingHistory = true } }) { Text(stringResource(R.string.brink_ui_clear_all_29a390)) }
                 } }
                 items(state.searchHistory, key = { "recent:$it" }) { term ->
                     ListItem(onClick = { feedback(BrinkHaptic.Selection); input.edit { replace(0, length, term) } },
-                        content = { Text(term, maxLines = 1) }, leadingContent = { Icon(Icons.Default.History, null) },
-                        trailingContent = { IconButton(onClick = { model.removeSearch(term) }) { Icon(Icons.Default.Close, "Remove $term from recent searches") } })
+                        content = { Text(term, maxLines = 1) }, leadingContent = { Icon(BrinkSymbols.History, null) },
+                        trailingContent = { IconButton(onClick = { model.removeSearch(term) }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_remove_from_recent_searches_389121, term)) } })
                 }
             }
             return@results
@@ -286,10 +280,10 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             failure != null -> item(key = "search-failure") {
                 val title = stringResource(R.string.brink_ui_online_results_unavailable_d85aa9)
                 val action = stringResource(R.string.brink_ui_retry_942087)
-                if (hasResults) BrinkCollectionStatus(title, failure, Icons.Default.CloudOff, BrinkEmptyStyle.Search,
-                    Icons.Default.Refresh, action, retry)
-                else EmptyCollection(title, failure, Icons.Default.CloudOff, BrinkEmptyStyle.Search) {
-                    BrinkEmptyAction(action, Icons.Default.Refresh, retry)
+                if (hasResults) BrinkCollectionStatus(title, failure, BrinkSymbols.CloudOff, BrinkEmptyStyle.Search,
+                    BrinkSymbols.Refresh, action, retry)
+                else EmptyCollection(title, failure, BrinkSymbols.CloudOff, BrinkEmptyStyle.Search) {
+                    BrinkEmptyAction(action, BrinkSymbols.Refresh, retry)
                 }
             }
         }
@@ -324,7 +318,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             }
         }
         if (youtubeSource != null) item(key = "youtube-search-link") {
-            TextButton(onClick = { keyboard?.hide(); youtubeTitle = null; youtubeUrl = youtubeSource.url }, modifier = Modifier.padding(horizontal = 16.dp)) {
+            TextButton(onClick = { leaveSearch { youtubeTitle = null; youtubeUrl = youtubeSource.url } }, modifier = Modifier.padding(horizontal = 16.dp)) {
                 Text(stringResource(R.string.brink_youtube_open_link))
             }
         }
@@ -334,60 +328,78 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         }
         if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty() && directoryEpisodes.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_episodes_from_all_podcasts_415fef), "${directoryEpisodes.size} results") }
         if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty()) items(directoryEpisodes, key = { "directory:" + it.feedUrl + "|" + it.guid.ifBlank { it.audio } }) { row ->
-            val details = listOfNotNull(row.showTitle.ifBlank { null },
+            // The card already heads the row with the show name; the details line is date and length only.
+            val details = listOfNotNull(
                 row.publishedAt.takeIf { it > 0 }?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(it)) },
                 row.durationMs.takeIf { it > 0 }?.let(::brinkDuration)).joinToString(" · ")
-            ListItem(onClick = { feedback(BrinkHaptic.Press); openDirectoryEpisode(row) },
-                content = { Text(row.title, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
-                supportingContent = { Text(details, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
-                leadingContent = { Cover(R.drawable.brink_podcast_placeholder, size = 48.dp, artworkUrl = row.artworkUrl, label = row.showTitle) })
+            val cover = R.drawable.brink_podcast_placeholder
+            val sampled = rememberInboxButtonColors(cover, row.artworkUrl)
+            val colors = remember(sampled) { brinkSoftPastelColors(sampled) }
+            BrinkFeedEpisodeCard(row.title, row.showTitle, cover, row.artworkUrl,
+                onOpen = { feedback(BrinkHaptic.Press); openDirectoryEpisode(row) }, onShow = null,
+                modifier = Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small),
+                compact = state.librarySettings.inbox.compact, metadata = details.takeIf(String::isNotBlank),
+                palette = colors.takeUnless { LocalBrinkDarkTheme.current })
         }
         brinkYouTubeDirectory(youtubeChannels, youtubeExpanded, toggleExpanded = { youtubeExpanded = !youtubeExpanded },
-            open = { channel -> keyboard?.hide(); youtubeTitle = channel.name; youtubeUrl = channel.webUrl })
+            open = { channel -> leaveSearch { youtubeTitle = channel.name; youtubeUrl = channel.webUrl } })
         if (searchable && !offline && !loading && !hasResults && failure == null) {
             item(key = "search-empty") {
                 EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619),
-                    stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4), Icons.Default.Search, BrinkEmptyStyle.Search) {
+                    stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { input.edit { replace(0, length, "") } }
                 }
             }
         }
     }
     val searchList = rememberLazyListState()
-    val searchField = remember { FocusRequester() }
+    val expandedResultsList = rememberLazyListState()
+    val searchInput: @Composable () -> Unit = {
+        val inputKeyboard = LocalSoftwareKeyboardController.current
+        SearchBarDefaults.InputField(textFieldState = input, searchBarState = searchBar,
+            onSearch = { submitSearch(); inputKeyboard?.hide() }, modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(stringResource(R.string.brink_design_search_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            leadingIcon = {
+                if (searchExpanded) IconButton(onClick = { searchScope.launch { searchBar.animateToCollapsed() } }, shapes = IconButtonDefaults.shapes()) {
+                    Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
+                } else Icon(BrinkSymbols.Search, null)
+            },
+            trailingIcon = searchActions)
+    }
     LaunchedEffect(desktopSearchRequest) {
-        if (desktopSearchRequest != null) searchList.scrollToItem(0)
+        if (desktopSearchRequest != null) {
+            searchList.scrollToItem(0)
+            searchBar.animateToExpanded()
+            onDesktopSearchFocused(desktopSearchRequest)
+        }
     }
     LazyColumn(Modifier.fillMaxSize().imePadding(), state = searchList, contentPadding = brinkPageContentPadding()) {
         item(key = "search-header") {
-            LaunchedEffect(desktopSearchRequest) {
-                if (desktopSearchRequest != null) {
-                    searchField.requestFocus()
-                    onDesktopSearchFocused(desktopSearchRequest)
-                }
-            }
             Column(Modifier.padding(start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.medium),
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 BrinkPageHeader(
-                    title = if (browsing) brinkUiLabel("Discover") else brinkUiLabel("Search"),
+                    title = if (showCharts) brinkUiLabel("Discover") else brinkUiLabel("Search"),
                     onProfile = openProfile,
+                    titleStyle = if (showCharts) MaterialTheme.typography.displaySmallEmphasized.brinkDiscoverDisplay()
+                        else MaterialTheme.typography.headlineLargeEmphasized,
                 )
-                TextField(state = input, modifier = Modifier.fillMaxWidth().focusRequester(searchField).onFocusChanged { searchFocused = it.isFocused }, shape = MaterialTheme.shapes.extraLarge,
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-                        unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-                    ),
-                    placeholder = { Text(stringResource(R.string.brink_design_search_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    leadingIcon = { Icon(Icons.Default.Search, null) },
-                    trailingIcon = searchActions,
-                    lineLimits = TextFieldLineLimits.SingleLine, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    onKeyboardAction = { submitSearch() })
+                SearchBar(state = searchBar, inputField = searchInput, modifier = Modifier.fillMaxWidth())
             }
         }
-        results()
+        if (showCharts) {
+            if (searchable) brinkSearchCharts(storefront, state.librarySettings.region, chartCategories, charts, offline,
+                onRegion = { region -> model.updateLibrarySettings { it.copy(region = region) } },
+                retry = { chartRefresh++ }, openShow = openChartShow)
+        } else if (!searchExpanded) results()
     }
+    val docked = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
+    val expandedResults: @Composable ColumnScope.() -> Unit = {
+        val sizing = if (docked) Modifier.heightIn(max = 420.dp) else Modifier.weight(1f)
+        LazyColumn(sizing.fillMaxWidth(), state = expandedResultsList, contentPadding = PaddingValues(bottom = BrinkSpacing.large),
+            content = results)
+    }
+    if (docked) ExpandedDockedSearchBar(searchBar, searchInput, content = expandedResults)
+    else ExpandedFullScreenSearchBar(searchBar, searchInput, content = expandedResults)
     if (clearingHistory) BrinkAlertDialog(onDismissRequest = { clearingHistory = false }, title = { Text(stringResource(R.string.brink_ui_clear_recent_searches_7c4fe3)) },
         text = { Text(stringResource(R.string.brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a)) },
         confirmButton = { TextButton(onClick = { clearingHistory = false; model.clearSearchHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
@@ -422,7 +434,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
     val refreshing = show.id in state.loadingShows
-    val loadError = state.showLoadErrors[show.id]
+    val loadError = state.showLoadErrors[show.id]?.let { stringResource(it) }
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
     var refreshOnReconnect by remember(show.id) { mutableStateOf(false) }
     LaunchedEffect(offline, loadError) {
@@ -479,7 +491,11 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
     val density = LocalDensity.current
     var selectionHeight by remember(selection.active, density) { mutableIntStateOf(0) }
     val selectionInset = with(density) { selectionHeight.toDp() }
-    Box(Modifier.fillMaxSize()) {
+    // The full-bleed header runs under the status bar, so the page has no fade at the top. Once the toolbar has
+    // scrolled away (the status icons switch to the page's ink then), chips and rows pass under the clock: fade them.
+    val scrolledUnderBar by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
+    val pageColor = MaterialTheme.colorScheme.background
+    Box(Modifier.fillMaxSize().then(if (scrolledUnderBar) Modifier.brinkPageTopFade(topInset) { pageColor } else Modifier)) {
         LazyColumn(Modifier.fillMaxSize(), state = listState,
             contentPadding = PaddingValues(bottom = bottomInset + selectionInset + BrinkSpacing.gutter)) {
         item(key = "show-toolbar") {
@@ -497,7 +513,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                 if (show.fundingUrl.isNotEmpty()) {
                     BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); openBrinkLink(context, show.fundingUrl) },
                         modifier = Modifier.padding(horizontal = 24.dp), label = { Text(stringResource(R.string.brink_ui_support_be9194)) },
-                        leadingIcon = { Icon(Icons.Default.VolunteerActivism, null, Modifier.size(18.dp)) })
+                        leadingIcon = { Icon(BrinkSymbols.VolunteerActivism, null, Modifier.size(18.dp)) })
                 }
                 if (show.publisherFeeds.isNotEmpty()) {
                     val publisherLabels = remember(show.publisherFeeds, state.shows) { BrinkShowLinksPolicy.labels(show.publisherFeeds, state.shows) }
@@ -506,7 +522,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                         items(show.publisherFeeds, key = { it.feedUrl }) { publisher ->
                             BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); model.openFeed(publisher.feedUrl, openShow) },
                                 label = { Text(publisherLabels[publisher.feedUrl].orEmpty(), maxLines = 1) },
-                                leadingIcon = { Icon(Icons.Default.Hub, null, Modifier.size(18.dp)) })
+                                leadingIcon = { Icon(BrinkSymbols.Hub, null, Modifier.size(18.dp)) })
                         }
                     }
                 }
@@ -517,7 +533,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                         items(show.podroll, key = { it.feedUrl }) { pick ->
                             BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); model.openFeed(pick.feedUrl, openShow) },
                                 label = { Text(podrollLabels[pick.feedUrl].orEmpty(), maxLines = 1) },
-                                leadingIcon = { Icon(Icons.Default.Podcasts, null, Modifier.size(18.dp)) })
+                                leadingIcon = { Icon(BrinkSymbols.Podcasts, null, Modifier.size(18.dp)) })
                         }
                     }
                 }
@@ -526,18 +542,18 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
         item(key = "show-filters") {
             LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(listOf("Episodes", "In progress", "Liked", "Completed", "Archived")) { option ->
-                    BrinkFilterPill(selected = filter == option, onClick = { filter = option }, label = { Text(option) })
+                    BrinkFilterPill(selected = filter == option, onClick = { filter = option }, label = { Text(brinkUiLabel(option)) })
                 }
                 if (filter == "Episodes") item { BrinkFilterPill(selected = showArchived, onClick = { showArchived = !showArchived },
-                    label = { Text(stringResource(R.string.brink_ui_show_archived_e9de9f)) }, leadingIcon = { Icon(Icons.Default.Inventory2, null, Modifier.size(18.dp)) }) }
+                    label = { Text(stringResource(R.string.brink_ui_show_archived_e9de9f)) }, leadingIcon = { Icon(BrinkSymbols.Inventory2, null, Modifier.size(18.dp)) }) }
                 item { BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); bookmarks = true },
-                    label = { Text(stringResource(R.string.brink_ui_bookmarks_96316f)) }, leadingIcon = { Icon(Icons.Default.BookmarkBorder, null, Modifier.size(18.dp)) }) }
+                    label = { Text(stringResource(R.string.brink_ui_bookmarks_96316f)) }, leadingIcon = { Icon(BrinkSymbols.BookmarkBorder, null, Modifier.size(18.dp)) }) }
             }
         }
         item(key = "show-episode-count") {
             Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (waitingForEpisodes) Box(Modifier.weight(1f)) { BrinkSkeletonLine(.44f, 14.dp) }
-                else Text(brinkCount(episodes.total, "episode"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                else Text(pluralStringResource(R.plurals.brink_queue_episodes, episodes.total, episodes.total), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() },
                     enabled = !state.bulkWorking && !state.restoring && episodes.visibleCount > 0) { Text(stringResource(R.string.brink_ui_select_2a7802)) }
             }
@@ -547,10 +563,10 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                 offline -> BrinkOfflineState(stringResource(if (hasEpisodes) R.string.brink_empty_offline_show_saved
                     else R.string.brink_empty_offline_show), hasContent = hasEpisodes)
                 hasEpisodes -> BrinkCollectionStatus(stringResource(R.string.brink_empty_show_refresh_failed), loadError,
-                    Icons.Default.CloudOff, BrinkEmptyStyle.Collection, Icons.Default.Refresh,
+                    BrinkSymbols.CloudOff, BrinkEmptyStyle.Collection, BrinkSymbols.Refresh,
                     stringResource(R.string.brink_ui_retry_loading_episodes_dd9982)) { model.refreshShow(show.id) }
-                else -> EmptyCollection(stringResource(R.string.brink_empty_show_load_failed), loadError, Icons.Default.CloudOff) {
-                    BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.refreshShow(show.id) }
+                else -> EmptyCollection(stringResource(R.string.brink_empty_show_load_failed), loadError, BrinkSymbols.CloudOff) {
+                    BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), BrinkSymbols.Refresh) { model.refreshShow(show.id) }
                 }
             }
         }
@@ -558,7 +574,10 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
             contentType = { if (index.rowLabel(it) == null) "episode" else "episode-group" }) { row ->
             Box(brinkAnimateItem()) {
                 val label = index.rowLabel(row)
-                if (label != null) SectionHeading(brinkUiLabel(label), horizontal = BrinkSpacing.gutter)
+                // The episode query names groups in English ("Season 2"); seasons are numbered here, the rest map by label.
+                val season = label?.removePrefix("Season ")?.takeIf { it != label }?.toIntOrNull()
+                if (label != null) SectionHeading(if (season != null) stringResource(R.string.brink_episode_season_number, season)
+                    else brinkUiLabel(label), horizontal = BrinkSpacing.gutter)
                 else {
                     val episode = episodes.previewAt(index.episodePosition(row))
                     if (episode == null) {
@@ -574,7 +593,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
         }
         if (episodes.error != null) item(key = "episode-query-error") {
             Column(Modifier.padding(24.dp)) {
-                Text(episodes.error, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(episodes.error), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 TextButton(onClick = episodes.retry) { Text(stringResource(R.string.brink_ui_retry_loading_episodes_dd9982)) }
             }
         }
@@ -589,21 +608,22 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                 publisherUnavailable -> BrinkOfflineState(stringResource(R.string.brink_empty_offline_show))
                 // Episodes lists what's left to hear. A fully played show said "No episodes available" and offered a
                 // refresh, as if its feed were empty.
-                filter == "Episodes" && hasEpisodes -> EmptyCollection("All caught up",
-                    if (showArchived) "Played episodes are under Completed." else "Played episodes are under Completed, archived ones under Archived.",
-                    Icons.Default.CheckCircle, action = {
-                        BrinkEmptyAction("Show completed", Icons.Default.CheckCircle) { feedback(BrinkHaptic.Selection); filter = "Completed" }
+                filter == "Episodes" && hasEpisodes -> EmptyCollection(stringResource(R.string.brink_library_caught_up),
+                    stringResource(if (showArchived) R.string.brink_ui_played_episodes_are_under_completed_a8439e
+                        else R.string.brink_ui_played_episodes_are_under_completed_arch_5e49d4),
+                    BrinkSymbols.CheckCircle, action = {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_show_completed_200034), BrinkSymbols.CheckCircle) { feedback(BrinkHaptic.Selection); filter = "Completed" }
                     })
                 else -> {
                     val (title, message, icon) = when (filter) {
-                        "Completed" -> Triple(R.string.brink_empty_completed, R.string.brink_empty_completed_support, Icons.Default.CheckCircle)
-                        "Archived" -> Triple(R.string.brink_empty_archived, R.string.brink_empty_archived_support, Icons.Default.Archive)
-                        "Liked" -> Triple(R.string.brink_empty_liked, R.string.brink_empty_liked_support, Icons.Default.FavoriteBorder)
-                        "In progress" -> Triple(R.string.brink_empty_in_progress, R.string.brink_empty_in_progress_support, Icons.Default.PauseCircleOutline)
-                        else -> Triple(R.string.brink_empty_show_episodes, 0, Icons.Default.Podcasts)
+                        "Completed" -> Triple(R.string.brink_empty_completed, R.string.brink_empty_completed_support, BrinkSymbols.CheckCircle)
+                        "Archived" -> Triple(R.string.brink_empty_archived, R.string.brink_empty_archived_support, BrinkSymbols.Archive)
+                        "Liked" -> Triple(R.string.brink_empty_liked, R.string.brink_empty_liked_support, BrinkSymbols.FavoriteBorder)
+                        "In progress" -> Triple(R.string.brink_empty_in_progress, R.string.brink_empty_in_progress_support, BrinkSymbols.PauseCircleOutline)
+                        else -> Triple(R.string.brink_empty_show_episodes, 0, BrinkSymbols.Podcasts)
                     }
                     val refresh: (@Composable () -> Unit)? = if (filter == "Episodes" && show.feedUrl.isNotBlank() && !offline) ({
-                        BrinkEmptyAction(stringResource(R.string.brink_ui_refresh_show_8afdef), Icons.Default.Refresh) { model.refreshShow(show.id) }
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_refresh_show_8afdef), BrinkSymbols.Refresh) { model.refreshShow(show.id) }
                     }) else null
                     EmptyCollection(stringResource(title), if (message == 0) "" else stringResource(message), icon, action = refresh)
                 }
@@ -656,6 +676,7 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBack: ()
 @Composable
 private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit, initialCategory: String?,
     onBackup: () -> Unit, onImportOpml: () -> Unit, onRestore: () -> Unit, twoPane: Boolean, onLicenses: () -> Unit) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
     var page by rememberSaveable(initialCategory) { mutableStateOf(initialCategory) }
     val backFromCategory: () -> Unit = { if (initialCategory != null) onBack() else page = null }
     androidx.activity.compose.BackHandler(!twoPane && page != null, onBack = backFromCategory)
@@ -684,7 +705,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
     val categories: LazyListScope.() -> Unit = {
         item(key = "settings-toolbar") {
             Box(Modifier.padding(bottom = BrinkSpacing.medium)) {
-                BrinkDetailTopBar(stringResource(R.string.brink_ui_settings_74a883), onBack, edgePadding = 0.dp)
+                BrinkPageHeader(stringResource(R.string.brink_ui_settings_74a883), Modifier.padding(vertical = BrinkSpacing.small), onBack = onBack)
             }
         }
             item(key = "settings-search") {
@@ -695,27 +716,30 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 }
             }
             val matching = BrinkSettingsCategory.entries.filter { category ->
-                brinkUiLabel(context, category.title).contains(filter, ignoreCase = true) ||
-                    brinkUiLabel(context, category.summary).contains(filter, ignoreCase = true) ||
+                resources.getString(category.title).contains(filter, ignoreCase = true) ||
+                    resources.getString(category.summary).contains(filter, ignoreCase = true) ||
                     (category == BrinkSettingsCategory.Appearance && bottomNavigationSearch.any { it.contains(filter, ignoreCase = true) })
             }
             val groups = if (filter.isEmpty()) BrinkSettingsCategory.groups else listOf(matching)
-            val headings = listOf("General", "Playback", "Your Queue", "Downloads & Storage", "Privacy & Advanced", "Help & Support")
+            val headings = listOf(R.string.brink_settings_group_general, R.string.brink_ui_playback_2db1db, R.string.brink_settings_group_queue, R.string.brink_settings_group_storage, R.string.brink_settings_group_privacy, R.string.brink_settings_group_help)
             groups.forEachIndexed { group, categories ->
                 if (categories.isNotEmpty()) item(key = "settings-group-$group") {
                     Column(Modifier.padding(bottom = if (group == groups.lastIndex) 0.dp else BrinkSpacing.large),
                         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                        if (filter.isEmpty()) Text(brinkUiLabel(headings[group]), style = MaterialTheme.typography.titleMediumEmphasized,
+                        if (filter.isEmpty()) Text(stringResource(headings[group]), style = MaterialTheme.typography.titleMediumEmphasized,
                             modifier = Modifier.padding(start = 4.dp))
-                        BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
-                            categories.forEach { category ->
-                                val (container, content) = brinkPastelPair(category.ordinal)
-                                ListItem(onClick = { feedback(BrinkHaptic.Press); page = category.name },
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                            // By ordinal alone, Storage and Import & export (and some search results) shared one pastel side by side.
+                            val pastels = remember(categories) { brinkNeighbourPastels(categories.map { it.ordinal }) }
+                            categories.forEachIndexed { index, category ->
+                                val (container, content) = brinkPastelPair(pastels[index])
+                                SegmentedListItem(onClick = { feedback(BrinkHaptic.Press); page = category.name },
                                     selected = twoPane && category == current,
-                                    content = { Text(brinkUiLabel(category.title)) },
-                                    supportingContent = if (filter.isNotEmpty()) ({ Text(brinkUiLabel(category.summary)) }) else null,
+                                    shapes = ListItemDefaults.segmentedShapes(index, categories.size),
+                                    content = { Text(stringResource(category.title)) },
+                                    supportingContent = if (filter.isNotEmpty()) ({ Text(stringResource(category.summary)) }) else null,
                                     leadingContent = { BrinkShapedIcon(category.icon, MaterialShapes.Circle, container, content, size = 36.dp) },
-                                    trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                                    trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) },
                                     modifier = Modifier.heightIn(min = 60.dp),
                                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer))
                             }
@@ -725,7 +749,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
             }
             if (matching.isEmpty()) item(key = "settings-empty") {
                 EmptyCollection(stringResource(R.string.brink_empty_settings), stringResource(R.string.brink_empty_search_support),
-                    Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                    BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5), onClick = clearSettingsQuery)
                 }
             }
@@ -733,11 +757,11 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
     // Built for the category being shown, so a page sliding out keeps its own content.
     val details: LazyListScope.(BrinkSettingsCategory?) -> Unit = { shown ->
         item(key = "settings-detail-toolbar") {
-            Box(Modifier.padding(bottom = BrinkSpacing.large)) {
-                val title = shown?.let { brinkUiLabel(it.title) }.orEmpty()
+            Box(Modifier.padding(bottom = BrinkSpacing.medium)) {
+                val title = shown?.let { stringResource(it.title) }.orEmpty()
                 if (twoPane) Text(title, Modifier.padding(top = BrinkSpacing.medium),
                     style = MaterialTheme.typography.headlineSmall)
-                else BrinkDetailTopBar(title, backFromCategory, edgePadding = 0.dp)
+                else BrinkPageHeader(title, Modifier.padding(vertical = BrinkSpacing.small), onBack = backFromCategory)
             }
         }
         when (shown) {
@@ -792,9 +816,10 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_adjust_remaining_time_025558), stringResource(R.string.brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0), state.playbackSettings.adjustRemainingTime, enabled) { value -> model.updatePlaybackSettings { it.copy(adjustRemainingTime = value) } }
                 } }
                 item { BrinkSettingsSection(stringResource(R.string.brink_playback_interruptions)) {
+                    val interruptionLabels = BrinkPlayOverNotifications.entries.associateWith { stringResource(brinkPlayOverNotificationsLabel(it)) }
                     BrinkSettingsChoice(
                         stringResource(R.string.brink_playback_notifications), state.playbackSettings.playOverNotifications,
-                        BrinkPlayOverNotifications.entries, ::brinkPlayOverNotificationsLabel, enabled,
+                        BrinkPlayOverNotifications.entries, interruptionLabels::getValue, enabled,
                     ) { value -> model.updatePlaybackSettings { it.copy(playOverNotifications = value) } }
                 } }
             }
@@ -819,12 +844,12 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 item { BrinkSettingsSection(stringResource(R.string.brink_ui_app_0d04bf)) {
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_haptic_feedback_153d8b), stringResource(R.string.brink_ui_feel_selections_playback_and_saved_moments_d63f74), state.haptics, enabled, model::haptics)
                 } }
-                item { BrinkHomeScreenSettingsCard(state, model::message) }
+                item { BrinkHomeScreenSettingsCard(state) { model.message(it) } }
             }
             BrinkSettingsCategory.Storage -> {
                 item { BrinkStorageSettingsSection(state, model, enabled, onImportOpml, parts = setOf("storage", "data")) }
                 item { BrinkSettingsSection(stringResource(R.string.brink_ui_offline_listening_5f59e9), stringResource(R.string.brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929)) {
-                    BrinkSettingsAction(stringResource(R.string.brink_ui_fix_downloads_81b6c2), stringResource(R.string.brink_ui_find_completed_files_and_restore_offline_links_f67e29), Icons.Default.Build, enabled) { repairDownloads = true }
+                    BrinkSettingsAction(stringResource(R.string.brink_ui_fix_downloads_81b6c2), stringResource(R.string.brink_ui_find_completed_files_and_restore_offline_links_f67e29), BrinkSymbols.Build, enabled) { repairDownloads = true }
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_downloads_on_mobile_data_4fc46f), stringResource(R.string.brink_ui_applies_to_new_manual_downloads_c52c5c), state.meteredDownloads, enabled, model::meteredDownloads)
                 } }
             }
@@ -837,9 +862,9 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_automatic_downloads_349326), stringResource(R.string.brink_ui_allow_background_download_rules_27ad66), automation.enabled, enabled) { value -> model.updateDownloadAutomation { it.copy(enabled = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_download_up_next_ba42ff), stringResource(R.string.brink_ui_save_queued_episodes_for_offline_listening_a4bf1e), automation.autoDownloadUpNext, enabled) { value -> model.updateDownloadAutomation { it.copy(autoDownloadUpNext = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_download_when_following_89693a), stringResource(R.string.brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1), automation.autoDownloadOnFollow, enabled) { value -> model.updateDownloadAutomation { it.copy(autoDownloadOnFollow = value) } }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_download_playlists_automatically_1f4e1b), "${playlistOptions.count { it.first in automation.playlistIds }} selected", Icons.Default.PlaylistPlay,
+                BrinkSettingsAction(stringResource(R.string.brink_ui_download_playlists_automatically_1f4e1b), stringResource(R.string.brink_label_selected, playlistOptions.count { it.first in automation.playlistIds }), BrinkSymbols.PlaylistPlay,
                     enabled && playlistOptions.isNotEmpty()) { playlists = true }
-                BrinkSettingsChoice(stringResource(R.string.brink_ui_limit_per_show_480ff0), automation.perShowLimit, listOf(1, 2, 3, 5, 10), { brinkCount(it, "episode") }, enabled) { value -> model.updateDownloadAutomation { it.copy(perShowLimit = value) } }
+                BrinkSettingsChoice(stringResource(R.string.brink_ui_limit_per_show_480ff0), automation.perShowLimit, listOf(1, 2, 3, 5, 10), { resources.getQuantityString(R.plurals.brink_queue_episodes, it, it) }, enabled) { value -> model.updateDownloadAutomation { it.copy(perShowLimit = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_only_on_wi_fi_60e232), stringResource(R.string.brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763), automation.wifiOnly, enabled) { value -> model.updateDownloadAutomation { it.copy(wifiOnly = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_only_while_charging_06587d), stringResource(R.string.brink_ui_applies_to_automatic_downloads_0d13d8), automation.onlyWhenCharging, enabled) { value -> model.updateDownloadAutomation { it.copy(onlyWhenCharging = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_clean_up_played_automatic_downloads_f20b74), stringResource(R.string.brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92), automation.cleanupPlayed, enabled) { value -> model.updateDownloadAutomation { it.copy(cleanupPlayed = value) } }
@@ -852,21 +877,21 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 item { BrinkStorageSettingsSection(state, model, enabled, onImportOpml, parts = setOf("import")) }
                 item { BrinkSettingsSection(stringResource(R.string.brink_ui_export_and_backup_7979b1)) {
                     BrinkOpmlExportAction(model, enabled)
-                    BrinkSettingsAction(stringResource(R.string.brink_ui_library_backup_3bc589), stringResource(R.string.brink_ui_google_drive_backups_and_portable_recovery_files_58f148), Icons.Default.Backup, enabled, onBackup)
-                    BrinkSettingsAction(stringResource(R.string.brink_ui_restore_library_213b17), stringResource(R.string.brink_ui_choose_a_brink_android_backup_895a4e), Icons.Default.Restore, !state.restoring && !state.bulkWorking, onRestore)
+                    BrinkSettingsAction(stringResource(R.string.brink_ui_library_backup_3bc589), stringResource(R.string.brink_ui_google_drive_backups_and_portable_recovery_files_58f148), BrinkSymbols.Backup, enabled, onBackup)
+                    BrinkSettingsAction(stringResource(R.string.brink_ui_restore_library_213b17), stringResource(R.string.brink_ui_choose_a_brink_android_backup_895a4e), BrinkSymbols.Restore, !state.restoring && !state.bulkWorking, onRestore)
                 } }
                 item {
                     BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
                         BrinkSettingsAction(stringResource(R.string.brink_settings_update_preferences),
-                            stringResource(R.string.brink_onboarding_replay_detail), Icons.Default.AutoAwesome, enabled) { personalizing = true }
+                            stringResource(R.string.brink_onboarding_replay_detail), BrinkSymbols.AutoAwesome, enabled) { personalizing = true }
                     }
                 }
             }
-            BrinkSettingsCategory.Privacy -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_privacy_54a57c)) {
-                Text(stringResource(R.string.brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956),
-                    style = MaterialTheme.typography.bodyMedium)
+            // The intro sits above the group as its subtitle; inside the group the rounded corner clipped its first letter.
+            BrinkSettingsCategory.Privacy -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_privacy_54a57c),
+                stringResource(R.string.brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956)) {
                 val context = androidx.compose.ui.platform.LocalContext.current
-                BrinkSettingsAction(stringResource(R.string.brink_ui_privacy_policy_ba445c), stringResource(R.string.brink_ui_how_brink_handles_your_information_7727f9), Icons.Default.PrivacyTip) { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") }
+                BrinkSettingsAction(stringResource(R.string.brink_ui_privacy_policy_ba445c), stringResource(R.string.brink_ui_how_brink_handles_your_information_7727f9), BrinkSymbols.PrivacyTip) { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") }
             } }
             BrinkSettingsCategory.Advanced -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_advanced_9f088d)) {
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_prioritise_seek_accuracy_9c7b07), stringResource(R.string.brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e), state.playbackSettings.prioritizeSeekAccuracy, enabled) { value -> model.updatePlaybackSettings { it.copy(prioritizeSeekAccuracy = value) } }
@@ -875,12 +900,15 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
             BrinkSettingsCategory.Help -> item { BrinkHelpContent(state, model) }
             BrinkSettingsCategory.About -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_about_4efca0)) {
                 val aboutContext = androidx.compose.ui.platform.LocalContext.current
-                BrinkSettingsAction(stringResource(R.string.brink_ui_rate_brink_caf818), stringResource(R.string.brink_ui_leave_a_review_on_google_play_7e8ce4), Icons.Default.StarRate, true) {
+                BrinkSettingsAction(stringResource(R.string.brink_ui_rate_brink_caf818), stringResource(R.string.brink_ui_leave_a_review_on_google_play_7e8ce4), BrinkSymbols.StarRate, true) {
                     runCatching { aboutContext.startActivity(BrinkReviewPrompt.storeIntent(aboutContext)) }
                 }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_brink_website_80e4fa), stringResource(R.string.brink_ui_news_and_help_3aa1f2), Icons.Default.Info) { openBrinkLink(aboutContext, "https://www.gowthamoleti.com/brink") }
-                BrinkSettingsAction(stringResource(R.string.brink_ui_open_source_licenses_1a1b83), stringResource(R.string.brink_ui_licenses_and_source_acknowledgements_86b787), Icons.Default.Code) { onLicenses() }
-                ListItem(content = { Text(stringResource(R.string.brink_ui_brink_for_android_ea6d21)) }, supportingContent = { Text(stringResource(R.string.brink_ui_native_material_3_expressive_0_1_0_5b60bc)) },
+                BrinkSettingsAction(stringResource(R.string.brink_ui_brink_website_80e4fa), stringResource(R.string.brink_ui_news_and_help_3aa1f2), BrinkSymbols.Info) { openBrinkLink(aboutContext, "https://www.gowthamoleti.com/brink") }
+                BrinkSettingsAction(stringResource(R.string.brink_ui_open_source_licenses_1a1b83), stringResource(R.string.brink_ui_licenses_and_source_acknowledgements_86b787), BrinkSymbols.Code) { onLicenses() }
+                // The label's own version number (0.1.0) went stale; show the installed version after its last " · ".
+                val buildLabel = stringResource(R.string.brink_ui_native_material_3_expressive_0_1_0_5b60bc)
+                ListItem(content = { Text(stringResource(R.string.brink_ui_brink_for_android_ea6d21)) },
+                    supportingContent = { Text(buildLabel.substringBeforeLast(" · ", buildLabel) + " · " + BuildConfig.VERSION_NAME) },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
             } }
         }
@@ -902,12 +930,13 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
     if (personalizing) BrinkPersonalizationDialog(model, state) { personalizing = false }
     if (playlists) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_automatic_playlist_downloads_104f19), { playlists = false }) {
         items(playlistOptions, key = { it.first }) { (id, name) -> Column {
-            BrinkSettingsSwitch(name, if (id.startsWith("smart:")) "Smart playlist" else "Playlist", id in automation.playlistIds, enabled) { value ->
+            BrinkSettingsSwitch(name, stringResource(if (id.startsWith("smart:")) R.string.brink_playlist_smart else R.string.brink_ui_playlist_cd95b4),
+                id in automation.playlistIds, enabled, literal = true) { value ->
                 model.updateDownloadAutomation { it.copy(playlistIds = if (value) it.playlistIds + id else it.playlistIds - id,
                     playlistLimits = if (value) it.playlistLimits else it.playlistLimits - id) }
             }
             if (id in automation.playlistIds) BrinkSettingsChoice(stringResource(R.string.brink_ui_download_limit_d9bd35), automation.playlistLimits[id],
-                listOf<Int?>(null) + BrinkDownloadAutomationSettings.PLAYLIST_LIMITS, { it?.let { n -> "First ${brinkCount(n, "episode")}" } ?: "All matching episodes" }, enabled) { value ->
+                listOf<Int?>(null) + BrinkDownloadAutomationSettings.PLAYLIST_LIMITS, { it?.let { n -> resources.getQuantityString(R.plurals.brink_ui_first_episodes_7dc4c5, n, n) } ?: resources.getString(R.string.brink_ui_all_matching_episodes_37e4da) }, enabled) { value ->
                 model.updateDownloadAutomation { it.copy(playlistLimits = if (value == null) it.playlistLimits - id else it.playlistLimits + (id to value)) }
             } }
         }
@@ -915,24 +944,25 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
 }
 
 /** Settings index follows Brink’s iOS task groups for Android-supported controls. */
-internal enum class BrinkSettingsCategory(val title: String, val summary: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    General("Speed, sound & skip", "Default listening speed, audio effects and skip buttons", Icons.Default.Tune),
-    Playback("Playback & Bedtime", "Autoplay, resuming, timers and player display", Icons.Default.PlayCircleOutline),
-    UpNext("Up Next", "Tap action, shuffle and queue swipe actions", Icons.Default.QueueMusic),
-    HomeSections("Home Sections", "Show or hide the Continue Listening shelf", Icons.Default.Dashboard),
-    Notifications("Notifications", "Media controls, lock screen and new episodes", Icons.Default.Notifications),
-    Appearance("Look and Feel", "Theme, artwork, widgets and shortcuts", Icons.Default.Palette),
-    Inbox("Episode Lists", "Episode buttons, release windows, grouping and filters", Icons.Default.Inbox),
-    Storage("Storage & Data", "Usage, cleanup, location and mobile data", Icons.Default.Storage),
-    AutoArchive("Auto Archive", "Archive played and inactive episodes", Icons.Default.Archive),
-    AutoDownload("Downloads", "Up Next, new episodes, playlists and limits", Icons.Default.Download),
-    AutoAdd("Auto Add to Up Next", "Add new releases from chosen podcasts", Icons.Default.PlaylistAdd),
-    Headphones("Headphone controls", "Previous and next buttons, bookmark sound", Icons.Default.Headphones),
-    ImportExport("Import & Export", "OPML, other apps and backups", Icons.Default.ImportExport),
-    Privacy("Privacy", "What Brink keeps and where", Icons.Default.PrivacyTip),
-    Advanced("Advanced", "Seek accuracy and caching", Icons.Default.Science),
-    Help("Help & feedback", "Playback problems and diagnostics", Icons.Default.HelpOutline),
-    About("About", "Rate Brink, licenses and version", Icons.Default.Info);
+internal enum class BrinkSettingsCategory(@androidx.annotation.StringRes val title: Int, @androidx.annotation.StringRes val summary: Int,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    General(R.string.brink_settings_category_general, R.string.brink_settings_category_general_summary, BrinkSymbols.Tune),
+    Playback(R.string.brink_settings_category_playback, R.string.brink_settings_category_playback_summary, BrinkSymbols.PlayCircleOutline),
+    UpNext(R.string.brink_ui_up_next_f9730e, R.string.brink_settings_category_up_next_summary, BrinkSymbols.QueueMusic),
+    HomeSections(R.string.brink_settings_home_sections, R.string.brink_settings_category_home_sections_summary, BrinkSymbols.Dashboard),
+    Notifications(R.string.brink_ui_notifications_788011, R.string.brink_settings_category_notifications_summary, BrinkSymbols.Notifications),
+    Appearance(R.string.brink_settings_category_appearance, R.string.brink_settings_category_appearance_summary, BrinkSymbols.Palette),
+    Inbox(R.string.brink_settings_category_inbox, R.string.brink_settings_category_inbox_summary, BrinkSymbols.Inbox),
+    Storage(R.string.brink_settings_category_storage, R.string.brink_settings_category_storage_summary, BrinkSymbols.Storage),
+    AutoArchive(R.string.brink_settings_category_auto_archive, R.string.brink_settings_category_auto_archive_summary, BrinkSymbols.Archive),
+    AutoDownload(R.string.brink_ui_downloads_d5fdc1, R.string.brink_settings_category_auto_download_summary, BrinkSymbols.Download),
+    AutoAdd(R.string.brink_settings_category_auto_add, R.string.brink_settings_category_auto_add_summary, BrinkSymbols.PlaylistAdd),
+    Headphones(R.string.brink_ui_headphone_controls_47293c, R.string.brink_settings_category_headphones_summary, BrinkSymbols.Headphones),
+    ImportExport(R.string.brink_settings_category_import_export, R.string.brink_settings_category_import_export_summary, BrinkSymbols.ImportExport),
+    Privacy(R.string.brink_ui_privacy_54a57c, R.string.brink_settings_category_privacy_summary, BrinkSymbols.PrivacyTip),
+    Advanced(R.string.brink_ui_advanced_9f088d, R.string.brink_settings_category_advanced_summary, BrinkSymbols.Science),
+    Help(R.string.brink_settings_category_help, R.string.brink_settings_category_help_summary, BrinkSymbols.HelpOutline),
+    About(R.string.brink_ui_about_4efca0, R.string.brink_settings_category_about_summary, BrinkSymbols.Info);
 
     companion object {
         val groups: List<List<BrinkSettingsCategory>> = listOf(
@@ -946,8 +976,9 @@ internal enum class BrinkSettingsCategory(val title: String, val summary: String
     }
 }
 
-internal fun brinkPlayOverNotificationsLabel(value: BrinkPlayOverNotifications): String = when (value) {
-    BrinkPlayOverNotifications.Never -> "Pause playback"
-    BrinkPlayOverNotifications.Duck -> "Lower volume"
-    BrinkPlayOverNotifications.Always -> "Keep playing at full volume"
+@androidx.annotation.StringRes
+internal fun brinkPlayOverNotificationsLabel(value: BrinkPlayOverNotifications): Int = when (value) {
+    BrinkPlayOverNotifications.Never -> R.string.brink_ui_pause_playback_d4bbd2
+    BrinkPlayOverNotifications.Duck -> R.string.brink_ui_lower_volume_221d9d
+    BrinkPlayOverNotifications.Always -> R.string.brink_ui_keep_playing_at_full_volume_1f3955
 }

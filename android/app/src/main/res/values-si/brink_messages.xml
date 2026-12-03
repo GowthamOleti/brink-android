@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">නව අයිකනය පෙන්වීමට ඔබේ ලෝන්චරයට මද වේලාවක් ගත විය හැක</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ගොනු තෝරකය විවෘත කළ නොහැකි විය. කරුණාකර නැවත අපනයනය කිරීමට උත්සාහ කරන්න.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">තවත් ප්‍රසංගයක් සැඟවීමට පෙර එකක් නැවත පෙන්වන්න.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">වාදනය කළ ලෙස සලකුණු කළා</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">ධාවන ලැයිස්තුව වෙනස් වුණා. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">නවතම කථාංගය පූරණය කළ නොහැකි විය.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">මෙම වාදන ඉල්ලීම සම්පූර්ණ කළ නොහැකි විය. සොයන්න උත්සාහ කරන්න, නැතහොත් කථාංගයක් තෝරන්න.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">වාදනයට සම්බන්ධ විය නොහැකි විය. නැවත උත්සාහ කිරීමට Brink යළි විවෘත කරන්න.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">ඔබේ වෙනස සුරැකිය නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">ශ්‍රවණ ප්‍රගතිය සුරැකිය නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">සුරැකි ශ්‍රවණ ප්‍රගතිය කියවිය නොහැකි විය. එය ප්‍රතිසාධනය සඳහා තබා ඇත.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">කිසිදු කථාංගයක් සංරක්ෂණය කළ නොහැකි විය.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">එන ලිපි සංරක්ෂණ ක්‍රියාව අවසන් කළ නොහැකි විය.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">එන ලිපි වෙනස්කම් සුරැකුණා. ලැයිස්තුව ටික වේලාවකින් නැවුම් වේ.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">මෙම සංරක්ෂණ ක්‍රියාව අවසන් කළ නොහැකි විය. සම්පූර්ණ වූ වෙනස්කම් තබා ගත්තා.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">බාගැනීම් කළමනාකරණය අවසන් කළ නොහැකි විය. සම්පූර්ණ වූ වෙනස්කම් තබා ගත්තා.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">බාගැනීම් ගෙන යාම අවසන් කළ නොහැකි විය. දැනටමත් ගෙන ගිය බාගැනීම් තබා ගත්තා.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">මෙය බෙදාගත හැකි යෙදුමක් නැත.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">ඔබේ ක්ලිපය සාදමින්…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">ඔබේ වීඩියෝ ක්ලිපය සාදමින්…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">ශ්‍රවණ සංඛ්‍යාලේඛන යළි සකසා ඇත</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">මෙම කථාංගය යළි ආරම්භ කළ නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">එම ස්ථානයෙන් වාදනය ආරම්භ කළ නොහැකි විය. නැවත වාදනය කරන්න ඔබන්න.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">ඊළඟට වෙනස් වුණා. නැවත වාදනය කරන්න ඔබන්න.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">ඊළඟට රඳවා ගනිමින් වාදනය ආරම්භ කළ නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">ශ්‍රවණය ආරම්භ කිරීමට කථාංගයක් තෝරන්න.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">එම පුස්තකාල වෙනස සුරැකිය නොහැකි විය.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">කලා කෘතිය දිස්වන විට නැවුම් වේ</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">කලා කෘතිය නැවුම් කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">වාදනය වෙනස් වුණා. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">ඊළඟට හිස් කළා. පෝලිම් ඉතිහාසයෙන් ප්‍රතිසාධනය කරන්න.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">වාදනය අවසන් කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">මෙම වෙළඳ දැන්වීම් පරිච්ඡේදය ආරක්ෂිතව මඟ හැරිය නොහැකි විය.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">වාදනය වෙනස් වුණා. කථාංග ක්‍රියා යළි විවෘත කරන්න.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">කථාංග ක්‍රියා අවසන් කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">පෝලිම වෙනස් වුණා, නමුත් එහි පසුගමන ඉතිහාසය සුරැකිය නොහැකි විය.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">ඊළඟට පිළිවෙළට සැකසිය නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">මෙම පෝලිම් ඉතිහාසය පැරණි පුස්තකාලයකට අයිති ය.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">පෝලිම් ඉතිහාසය ප්‍රතිසාධනය කළ නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">ඊළඟට වෙතින් ඉවත් කළා</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">පෝලිම සංස්කරණයට පෙර වාදනය වෙනස් වුණා. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">එම කොටස පිටු සලකුණු කළ නොහැකි විය.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">පිටු සලකුණු ෆෝල්ඩරය මැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">ශ්‍රවණ ඉතිහාසය මකා දැමුවා</string>
+    <string name="brink_msg_download_added_cb2f53">බාගැනීම එක් කළා</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">මෙම බාගැනීම භාවිතයේ ඇත හෝ ඊළඟට හි ඇත. එය ඊළඟට වෙතින් ඉවත් කරන්න, නැතහොත් මුලින් වාදනය අවසන් කරන්න.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">අවම වශයෙන් පරිච්ඡේදයක් තෝරා තබන්න.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">පරිච්ඡේද තේරීම සුරැකිය නොහැකි විය.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">මෙම එකතුවට වලංගු නමක් සහ ප්‍රසංග තෝරන්න.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">මෙම ෆෝල්ඩරය භාවිතා කරන ස්මාර්ට් ධාවන ලැයිස්තු මැකීමට පෙර සංස්කරණය කරන්න.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">තෝරාගත් කථාංග පූරණය කළ නොහැකි විය.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">මෙම පුස්තකාලයේ ඇති කථාංග තෝරන්න.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">තොග ක්‍රියාව අවසන් කළ නොහැකි විය. සම්පූර්ණ වූ වෙනස්කම් තබා ගත්තා.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">ඊළඟට හිස් ය.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">ධාවන ලැයිස්තු අනුපිළිවෙල සුරැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">පුස්තකාල උපස්ථය අපනයනය කළා. ආනයනය කළ ශ්‍රව්‍ය ගොනු මෙම උපාංගයේම පවතී.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">ඔබේ Android උපස්ථයෙන් ඔබේ පුස්තකාලය ප්‍රතිසාධනය කළා.</string>
+    <string name="brink_msg_file_renamed_1610cf">ගොනුව නැවත නම් කළා</string>
+    <string name="brink_msg_artwork_updated_42b4cb">කලා කෘතිය යාවත්කාලීන කළා</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ශ්‍රව්‍යය ආනයනය කළා</string>
+    <string name="brink_msg_nothing_to_change_b0929a">වෙනස් කිරීමට කිසිවක් නැත</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">මේවායින් කිසිවක් සංරක්ෂණය කර නැත</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">මේවායින් කිසිවක් ඊළඟට හි නොතිබුණි</string>
+    <string name="brink_msg_these_were_already_played_de8420">මේවා දැනටමත් වාදනය කර ඇත</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">මේවායින් කිසිවක් වාදනය කර නැත</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">මේවා දැනටමත් කැමති කර ඇත</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">මේවායින් කිසිවක් කැමති කර නැත</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">මේවා දැනටමත් බාගත කර ඇත</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">මේවායින් ඉවත් කිරීමට බාගැනීමක් නොතිබුණි</string>
+    <string name="brink_msg_episode_archived_e0ad04">කථාංගය සංරක්ෂණය කළා</string>
+    <string name="brink_msg_episode_unarchived_62130a">කථාංගය සංරක්ෂණයෙන් ඉවත් කළා</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">සංරක්ෂණය කිරීමට කථාංග නැත</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">මෙම ප්‍රසංගයේ සංරක්ෂිත කථාංග නැත</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">ආරක්ෂිත හෝ ලබා ගත නොහැකි බාගැනීම් තබා ගත්තා</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">සියලුම බාගැනීම් දැනටමත් ඇත</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">නව බාගැනීම් SD කාඩ්පතට සුරැකේ</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">නව බාගැනීම් දුරකථන ගබඩාවට සුරැකේ</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s හි වාදනය වෙමින්</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s හි වාදනය කළ නොහැකි විය</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">ස්පීකරය ප්‍රතිචාර දැක්වූයේ නැත</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">පොඩ්කාස්ට් ලැයිස්තුව සෑදිය නොහැකි විය.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">කාඩ්පත සෑදිය නොහැකි විය.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR කේතය සෑදිය නොහැකි විය.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">ක්ලිපය සෑදිය නොහැකි විය.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">වීඩියෝ ක්ලිපය සෑදිය නොහැකි විය.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">ඔබේ සාරාංශය සෑදිය නොහැකි විය.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">රෝග විනිශ්චය සෑදිය නොහැකි විය.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">ප්‍රවාහ හැඹිලිය හිස් කළා</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">සමහර හැඹිලිගත ශ්‍රව්‍ය භාවිතයේ ඇති නිසා තබා ගත්තා</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">බාගැනීම එක් කළා, අවශ්‍ය නම් ජංගම දත්ත භාවිතා කරයි</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">මේ මොහොතේ මෙම බාගැනීම ආරම්භ කළ නොහැකි විය. Wi-Fi සහ Android දත්ත සුරැකුම් සැකසීම් පරීක්ෂා කරන්න.</string>
+    <string name="brink_msg_playing_next_b23445">ඊළඟට වාදනය වේ</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">ඊළඟට හි අවසානයට ගෙන ගියා</string>
+    <string name="brink_msg_added_to_up_next_a2f639">ඊළඟටට එක් කළා</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">ඊළඟට දැනටමත් මෙම අනුපිළිවෙලේ ඇත</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">පෝලිම පිළිවෙළට සැකසුවා. සුරැකීම නැවත උත්සාහ කරයි.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">පෝලිම පිළිවෙළට සැකසුවා. පසුගමන ඉතිහාසය සුරැකිය නොහැකි විය.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">පෝලිම පිළිවෙළට සැකසුවා · පෝලිම් ඉතිහාසයේ පසුගමනය කළ හැක</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">පෝලිම වෙනස් වුණා. පෝලිම් ඉතිහාසය යළි විවෘත කර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_up_next_restored_4bc669">ඊළඟට ප්‍රතිසාධනය කළා</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">එක් කිරීමට කථාංග නැත</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">පසුගමන ඉතිහාසය සුරැකිය නොහැකි විය</string>
+    <string name="brink_msg_passage_bookmarked_70066d">කොටස පිටු සලකුණු කළා</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">මෙම අවස්ථාව දැනටමත් පිටු සලකුණු කර ඇත</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">සියලුම කථාංග දැනටමත් වාදනය කර ඇත</string>
+    <string name="brink_msg_download_removed_9f4bbd">බාගැනීම ඉවත් කළා</string>
+    <string name="brink_msg_download_cancelled_ba5475">බාගැනීම අවලංගු කළා</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">යම් දෙයක් වැරදුණා. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">නව කථාංග නැත</string>
+    <string name="brink_msg_following_772802">%1$s අනුගමනය කරමින්</string>
+    <string name="brink_msg_already_in_2ba27c">දැනටමත් %1$s හි ඇත</string>
+    <string name="brink_msg_the_playlist_0bed1e">ධාවන ලැයිස්තුව</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">මාරු කිරීම ක්‍රියාත්මකයි. ඊළඟට වෙතින් අහඹු කථාංගයක් ඊළඟට වාදනය වේ.</string>
+    <string name="brink_msg_shuffle_off_e59f97">මාරු කිරීම ක්‍රියාවිරහිතයි</string>
+    <string name="brink_msg_added_to_b5883c">%1$s වෙත එක් කළා</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google පුස්තකාලය ප්‍රතිසාධනය කළා</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone පුස්තකාලය ආනයනය කළා: %1$s, %2$s සහ %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">පෙර පුස්තකාලය ප්‍රතිසාධනය කළා</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">උපස්ථය ප්‍රතිසාධනය කළා. ඔබේ පෙර පුස්තකාලය පුස්තකාල උපස්ථයෙන් ප්‍රතිසාධනය කළ හැක.</string>
+    <string name="brink_msg_file_deleted_80bb63">ගොනුව මැකුවා</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">ඔබේ පෝෂකය ගොඩනැගීමට ප්‍රසංග අනුගමනය කරන්න</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">ඔබේ ප්‍රසංග යාවත්කාලීනයි</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">ලබා ගත නොහැකි ප්‍රසංග නැවත උත්සාහ කරන්න</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">දායකත්ව අපනයනය කළ නොහැකි විය. ගොනුව නැවත සුරැකීමට උත්සාහ කරන්න.</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s අනුගමනය නතර කළා</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">පැරණි Brink අනුවාදයක්</string>
+    <string name="brink_msg_recover_previous_library_c1b200">පෙර පුස්තකාලය ප්‍රතිසාධනය කරන්නද?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">මෙම පුස්තකාලය ප්‍රතිස්ථාපනය කරන්නද?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">මෙය ඔබේ අවසන් ප්‍රතිසාධනයට පෙර තිබූ පුස්තකාලය නැවත ගෙන එයි. ඔබේ වත්මන් පුස්තකාලය ප්‍රතිසාධන පිටපතක් ලෙස තබා ගනී.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s දින උපස්ථයේ %2$s, %3$s සහ %4$s, ඔබේ ශ්‍රවණ ප්‍රගතිය සමඟ අඩංගු වේ. කථාංග ලැයිස්තු එක් එක් ප්‍රසංගයේ පෝෂකයෙන් නැවත පූරණය වේ. මෙය ඔබේ පුස්තකාලය, පැතිකඩ සහ මනාප ප්‍රතිස්ථාපනය කරයි. ඔබේ වත්මන් පුස්තකාලය ප්‍රතිසාධන පිටපතක් ලෙස තබා ගනී. ශ්‍රව්‍ය ගොනු මෙම දුරකථනයේම පවතී.</string>
+    <string name="brink_msg_recover_4addbf">ප්‍රතිසාධනය කරන්න</string>
+    <string name="brink_msg_replace_library_d569e7">පුස්තකාලය ප්‍රතිස්ථාපනය කරන්න</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">කථාංග %1$d ක් සංරක්ෂණය කළා</item>
+        <item quantity="other">කථාංග %1$d ක් සංරක්ෂණය කළා</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">කථාංග %1$d ක් සංරක්ෂණයෙන් ඉවත් කළා</item>
+        <item quantity="other">කථාංග %1$d ක් සංරක්ෂණයෙන් ඉවත් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">කථාංග %1$d ක් ඊළඟට වාදනය වේ</item>
+        <item quantity="other">කථාංග %1$d ක් ඊළඟට වාදනය වේ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">කථාංග %1$d ක් ඊළඟටට එක් කළා</item>
+        <item quantity="other">කථාංග %1$d ක් ඊළඟටට එක් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">කථාංග %1$d ක් ඊළඟට වෙතින් ඉවත් කළා</item>
+        <item quantity="other">කථාංග %1$d ක් ඊළඟට වෙතින් ඉවත් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">කථාංග %1$d ක් වාදනය කළ ලෙස සලකුණු කළා</item>
+        <item quantity="other">කථාංග %1$d ක් වාදනය කළ ලෙස සලකුණු කළා</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">කථාංග %1$d ක් වාදනය නොකළ ලෙස සලකුණු කළා</item>
+        <item quantity="other">කථාංග %1$d ක් වාදනය නොකළ ලෙස සලකුණු කළා</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">කථාංග %1$d ක් කැමති කළා</item>
+        <item quantity="other">කථාංග %1$d ක් කැමති කළා</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">කථාංග %1$d ක් කැමති ලකුණ ඉවත් කළා</item>
+        <item quantity="other">කථාංග %1$d ක් කැමති ලකුණ ඉවත් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">බාගැනීම් %1$d ක් එක් කළා</item>
+        <item quantity="other">බාගැනීම් %1$d ක් එක් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">බාගැනීම් %1$d ක් ඉවත් කළා</item>
+        <item quantity="other">බාගැනීම් %1$d ක් ඉවත් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d ක් වාදනය සඳහා තබා ගත්තා</item>
+        <item quantity="other">%1$d ක් වාදනය සඳහා තබා ගත්තා</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">බාගැනීම් %1$d ක් යාවත්කාලීන කළා</item>
+        <item quantity="other">බාගැනීම් %1$d ක් යාවත්කාලීන කළා</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">බාගැනීම් %1$d ක් ගෙන ගියා</item>
+        <item quantity="other">බාගැනීම් %1$d ක් ගෙන ගියා</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d ක් එහි මුල් ස්ථානයේම පැවතුණා</item>
+        <item quantity="other">%1$d ක් ඒවායේ මුල් ස්ථානයේම පැවතුණා</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">ඊළඟටට %1$d ක් එක් කළා</item>
+        <item quantity="other">ඊළඟටට %1$d ක් එක් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">ලබා ගත නොහැකි කථාංග %1$d ක් මඟ හැරියා</item>
+        <item quantity="other">ලබා ගත නොහැකි කථාංග %1$d ක් මඟ හැරියා</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">නව කථාංග %1$d ක්</item>
+        <item quantity="other">නව කථාංග %1$d ක්</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d ක් මඟ හැරියා හෝ ලබා ගත නොහැක</item>
+        <item quantity="other">%1$d ක් මඟ හැරියා හෝ ලබා ගත නොහැක</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$s වෙත කථාංග %1$d ක් එක් කළා</item>
+        <item quantity="other">%2$s වෙත කථාංග %1$d ක් එක් කළා</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">“%2$s” වෙත කථාංග %1$d ක් සුරැකුවා</item>
+        <item quantity="other">“%2$s” වෙත කථාංග %1$d ක් සුරැකුවා</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">ප්‍රසංග %1$d ක්</item>
+        <item quantity="other">ප්‍රසංග %1$d ක්</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">ධාවන ලැයිස්තු %1$d ක්</item>
+        <item quantity="other">ධාවන ලැයිස්තු %1$d ක්</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">පිටු සලකුණු %1$d ක්</item>
+        <item quantity="other">පිටු සලකුණු %1$d ක්</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">පොඩ්කාස්ට් %1$d ක් අනුගමනය කළා</item>
+        <item quantity="other">පොඩ්කාස්ට් %1$d ක් අනුගමනය කළා</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d ක් දැනටමත් අනුගමනය කරයි</item>
+        <item quantity="other">%1$d ක් දැනටමත් අනුගමනය කරයි</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d ක් ලබා ගත නොහැක</item>
+        <item quantity="other">%1$d ක් ලබා ගත නොහැක</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">ගොනු %1$d ක් මැකුවා</item>
+        <item quantity="other">ගොනු %1$d ක් මැකුවා</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">ප්‍රසංග %2$d න් %1$d ක් යාවත්කාලීන කළා</item>
+        <item quantity="other">ප්‍රසංග %2$d න් %1$d ක් යාවත්කාලීන කළා</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ක් දැනටමත් නැවුම් වෙමින් පවතී</item>
+        <item quantity="other">%1$d ක් දැනටමත් නැවුම් වෙමින් පවතී</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d ක් සඳහා ප්‍රකාශක පෝෂකයක් නැත</item>
+        <item quantity="other">%1$d ක් සඳහා ප්‍රකාශක පෝෂකයක් නැත</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">පොඩ්කාස්ට් දායකත්ව %1$d ක් අපනයනය කළා.</item>
+        <item quantity="other">පොඩ්කාස්ට් දායකත්ව %1$d ක් අපනයනය කළා.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">අනුගමනය කරන පොඩ්කාස්ට් %1$d ක්</item>
+        <item quantity="other">අනුගමනය කරන පොඩ්කාස්ට් %1$d ක්</item>
+    </plurals>
+</resources>

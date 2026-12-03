@@ -6,10 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.FolderOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -48,7 +44,7 @@ internal fun BrinkBookmarkFolderNameDialog(
             }) { Text(stringResource(if (folder == null) R.string.brink_ui_create_475949 else R.string.brink_ui_save_1509f5)) }
         },
         dismissButton = {
-            TextButton(enabled = !saving, onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+            TextButton(enabled = !saving, onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
         },
     )
 }
@@ -78,7 +74,7 @@ internal fun BrinkBookmarkFolderPicker(bookmark: Bookmark, folders: List<BrinkBo
         if (readingFailed || failed) item(key = "folder-move-error") {
             Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
                 Text(stringResource(R.string.brink_bookmark_folder_move_failed))
-                if (readingFailed) TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                if (readingFailed) TextButton(onClick = { retry++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }
         }
         item(key = "no-folder") {
@@ -111,7 +107,7 @@ private fun BookmarkFolderDestination(folder: BrinkBookmarkFolder?, selected: Bo
         selected = selected,
         enabled = enabled,
         content = { Text(folder?.name ?: stringResource(R.string.brink_bookmark_no_folder)) },
-        leadingContent = { Icon(if (folder == null) Icons.Default.FolderOff else Icons.Default.Folder, null) },
-        trailingContent = if (selected) ({ Icon(Icons.Default.Check, null) }) else null,
+        leadingContent = { Icon(if (folder == null) BrinkSymbols.FolderOff else BrinkSymbols.Folder, null) },
+        trailingContent = if (selected) ({ Icon(BrinkSymbols.Check, null) }) else null,
     )
 }

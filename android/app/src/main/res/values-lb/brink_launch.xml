@@ -64,7 +64,7 @@
     <string name="brink_apple_sign_in_unavailable">Apple Umeldung ass elo net verfügbar. Probéiert w.e.g. nach eng Kéier.</string>
     <string name="brink_apple_sign_in_waiting">Fäerdeg d\'Umeldung mat Apple an Ärem Browser fäerdeg, da gitt zréck op Brink.</string>
     <string name="brink_apple_signed_in">Ënnerschriwwen mat Apple</string>
-    <string name="brink_assistant_description">Fannt Episoden am Brink, verwalt Up Next, späichert Downloads a Lieszeechen, kontrolléiert d\'Playback, a setzt e Schloftimer.</string>
+    <string name="brink_assistant_description">Fannt Episoden am Brink, verwalt Up Next, späichert Downloads a Lieszeechen, kontrolléiert d\'Ofspillen a setzt e Schloftimer.</string>
     <string name="brink_assistant_playback_channel">Playback Ufroen</string>
     <string name="brink_assistant_playback_message">Tippen op d\'Notifikatioun Brink fir d\'Episod opzemaachen, dréckt dann op Play.</string>
     <string name="brink_assistant_playback_title">Open Episode an Brink</string>
@@ -106,7 +106,7 @@
     <string name="brink_bedtime_update">Update Timer</string>
     <string name="brink_bottom_player">Ënnen Navigatioun</string>
     <string name="brink_car_download_episode">Download Episod</string>
-    <string name="brink_car_queue_last">Füügt bis Enn vun Up Next</string>
+    <string name="brink_car_queue_last">Um Enn vun Up Next derbäisetzen</string>
     <string name="brink_car_queue_next">Leeschtung nächst</string>
     <string name="brink_card_cover">Cover</string>
     <string name="brink_card_editorial">Editorial</string>
@@ -115,7 +115,7 @@
     <string name="brink_card_preparing">Preparéiert Virschau…</string>
     <string name="brink_card_preview">Deelen Kaart Virschau</string>
     <string name="brink_card_retry_preview">Probéiert d\'Virschau erëm</string>
-    <string name="brink_card_split">Split</string>
+    <string name="brink_card_split">Opgedeelt</string>
     <string name="brink_card_style">Stil</string>
     <string name="brink_continue_empty">Näischt hallef fäerdeg</string>
     <string name="brink_continue_empty_support">Episoden déi Dir ufänkt erschéngen hei wann Dir op eppes anescht weidergeet.</string>
@@ -167,7 +167,7 @@
     <string name="brink_empty_inbox_yesterday">Keng Verëffentlechungen gëschter</string>
     <string name="brink_empty_internet_settings">Internet Astellunge</string>
     <string name="brink_empty_liked">Keng gär Episoden</string>
-    <string name="brink_empty_liked_support">Wéi eng Episod fir en hei ze fannen.</string>
+    <string name="brink_empty_liked_support">Markéiert eng Episod mat Gefällt mer, fir se hei ze fannen.</string>
     <string name="brink_empty_offline">Keng Internetverbindung</string>
     <string name="brink_empty_offline_chapters">Connect mam Internet fir Kapitelmarker fir dës Episod ze lueden.</string>
     <string name="brink_empty_offline_inbox">Connect fir Är gefollegt Podcasts fir nei Episoden ze kontrolléieren.</string>
@@ -199,7 +199,7 @@
     <string name="brink_episode_play_from">Spillt vun %1$s</string>
     <string name="brink_episode_season_number">Saison %1$d</string>
     <string name="brink_history_empty_detail">Episoden erschéngen hei nodeems Dir ufänkt ze lauschteren.</string>
-    <string name="brink_history_episodes">Episoden an der Geschicht</string>
+    <string name="brink_history_episodes">Episoden am Verlaf</string>
     <string name="brink_history_more">Méi lueden · %1$d vun %2$d</string>
     <string name="brink_history_no_episodes">Nach keng Nolauschtergeschicht</string>
     <string name="brink_history_search_empty">Probéiert en Episode Titel oder Podcast Numm.</string>
@@ -207,7 +207,7 @@
     <string name="brink_history_undated">Onbekannt Oflauschterdatum</string>
     <string name="brink_history_yesterday">Gëschter</string>
     <string name="brink_home_filter_priority">Prioritéit</string>
-    <string name="brink_home_filter_releases">Filter verëffentlecht</string>
+    <string name="brink_home_filter_releases">Verëffentlechunge filteren</string>
     <string name="brink_home_filter_this_week">Des woch</string>
     <string name="brink_home_filter_yesterday">Gëschter</string>
     <string name="brink_inbox_expected_empty">Keng Verëffentlechunge ginn haut oder muer erwaart.</string>
@@ -232,9 +232,10 @@
     <string name="brink_label_archive_these_and_older">Archiv dës a méi al (%1$s)</string>
     <string name="brink_label_available_episodes">%1$d verfügbar Episoden</string>
     <string name="brink_label_brink_action">Brink Aktioun</string>
-    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Ofgeschloss Abonnementer gi gehal. Import d\'Datei nach eng Kéier fir ze probéieren; bestehend Follower ginn iwwersprangen.</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Ofgeschloss Abonnementer gi behalen. Importéiert d\'Datei nach eng Kéier fir et nach eng Kéier ze probéieren; Shows, deenen Dir schonn nofollegt, ginn iwwersprongen.</string>
     <string name="brink_label_customize_inbox">Inbox personaliséieren</string>
     <string name="brink_label_delete">Läschen %1$s?</string>
+    <string name="brink_bookmark_delete_title">Dëst Lieszeechen läschen?</string>
     <string name="brink_label_downloaded">%1$d erofgeluede</string>
     <string name="brink_label_episode_artwork">Episod Konschtwierk: %1$s</string>
     <string name="brink_label_episodes">%1$d Episoden</string>
@@ -264,7 +265,7 @@
     <string name="brink_label_releases_from">Verëffentlechungen aus</string>
     <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Ewechzehuelen %1$s a säin Audio vun dësem Apparat. Dëst kann net réckgängeg gemaach ginn.</string>
     <string name="brink_label_remove_from">Ewechzehuelen vun %1$s</string>
-    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Ewechzehuelen offline Kopien fir bis zu %1$d ausgewielten Episoden. Kopien déi momentan spillen oder am Up Next gi gehale ginn. Episoden a gespäichert Momenter bleiwen an Ärer Bibliothéik.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Offline Kopie fir bis zu %1$d ausgewielt Episode läschen. Kopien, déi grad spillen oder an Up Next sinn, gi behalen. Episoden a gespäichert Momenter bleiwen an Ärer Bibliothéik.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Ewechzehuelen %1$d waarden Episode. D\'Spillepisode spillt weider, an Dir kënnt d\'Lëscht aus der Schlaanggeschicht restauréieren.</string>
     <string name="brink_label_rows">Reihen</string>
     <string name="brink_label_saved_at">Gespäichert bei %1$s</string>
@@ -275,11 +276,11 @@
     <string name="brink_label_selected">%1$d ausgewielt</string>
     <string name="brink_label_share_podcasts">Deelen %1$d Podcasts</string>
     <string name="brink_label_show">Show</string>
-    <string name="brink_label_shuffle_up_next">Zouschlag Up Next</string>
+    <string name="brink_label_shuffle_up_next">Up Next mëschen</string>
     <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamt den Audio vum Verlag direkt. Silence Trimmen a Volumen Boost gëllen nëmmen op dësem Telefon.</string>
     <string name="brink_label_sort">Zortéieren</string>
     <string name="brink_label_speaker_controls">Lautsprecher Kontrollen</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Spriecher op dëser Wi-Fi</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Lautsprecher op dësem Wi-Fi</string>
     <string name="brink_label_stop_and_continue_on_phone">Stoppen a weider um Telefon</string>
     <string name="brink_label_stop_import">Stop Import</string>
     <string name="brink_label_unhide">Verstoppen</string>
@@ -302,7 +303,7 @@
     <string name="brink_library_empty_folder">Kee weist an dësem Dossier</string>
     <string name="brink_library_find_follows">Fannt Podcasts fir Är Bibliothéik ze bauen.</string>
     <string name="brink_library_folder_actions">Dossier Aktiounen</string>
-    <string name="brink_library_folder_selected_count">Weist · %1$d ausgewielt</string>
+    <string name="brink_library_folder_selected_count">Shows · %1$d ausgewielt</string>
     <string name="brink_library_hide_played">Gespillt Shows verstoppen</string>
     <string name="brink_library_large_grid">Grousse Raster</string>
     <string name="brink_library_liked">Gefällt</string>
@@ -320,7 +321,7 @@
     <string name="brink_library_share_shows">Deelen weist</string>
     <string name="brink_library_show_played">Show gespillt weist</string>
     <string name="brink_library_sort_by">Sortéiert no</string>
-    <string name="brink_library_suggestions_empty">Suggestioune schéngen wann net ofgeschloss Shows eng Kategorie deelen.</string>
+    <string name="brink_library_suggestions_empty">Virschléi erschéngen, wann Shows ouni Dossier eng Kategorie deelen.</string>
     <string name="brink_library_your_podcasts">Är Podcasts</string>
     <string name="brink_link_accounts">Link Apple a Google Konten</string>
     <string name="brink_link_already_linked">Ee vun dëse Konten huet schonn eng Bibliothéik Link. Trennt dëse Link un ier Dir en anere Kont auswielt.</string>
@@ -339,7 +340,7 @@
     <string name="brink_nav_inbox">Inbox</string>
     <string name="brink_notification_refresh_channel">Podcast Erfrëschung</string>
     <string name="brink_notification_refresh_progress">%1$d vun %2$d weist</string>
-    <string name="brink_notification_refreshing">Erfrëschend Podcasts</string>
+    <string name="brink_notification_refreshing">Podcasts ginn aktualiséiert</string>
     <string name="brink_notification_reminder_body">Är Podcasts an Up Next si prett wann Dir sidd.</string>
     <string name="brink_notification_reminder_channel">Lauschteren Erënnerungen</string>
     <string name="brink_notification_reminder_title">Zäit fir eng gutt Nolauschteren</string>
@@ -354,13 +355,13 @@
     <string name="brink_onboarding_dismiss">Entlooss</string>
     <string name="brink_onboarding_done">Gemaach</string>
     <string name="brink_onboarding_error">Eppes ass falsch gaangen. Probéiert nach eng Kéier.</string>
-    <string name="brink_onboarding_following">Follegt</string>
+    <string name="brink_onboarding_following">Gefollegt</string>
     <string name="brink_onboarding_google">Fuert weider mat Google</string>
     <string name="brink_onboarding_guest">Fuert weider als Gaascht</string>
     <string name="brink_onboarding_import_action">Import</string>
-    <string name="brink_onboarding_import_detail">Bréngt d\'Podcasts iwwer déi Dir scho verfollegt vu Pocket Casts.</string>
+    <string name="brink_onboarding_import_detail">Bréngt d’Podcasts mat, déi Dir schonn a Pocket Casts an aneren Podcast-Apps verfollegt.</string>
     <string name="brink_onboarding_import_progress">%1$d vun %2$d iwwerpréift</string>
-    <string name="brink_onboarding_import_skip">Sprangen fir elo</string>
+    <string name="brink_onboarding_import_skip">Fir de Moment iwwersprangen</string>
     <string name="brink_onboarding_import_summary">%1$d gefollegt · %2$d scho gefollegt · %3$d net verfügbar</string>
     <string name="brink_onboarding_import_title">Bréngt Är Shows op Brink</string>
     <string name="brink_onboarding_importing">Podcasts importéieren...</string>
@@ -392,13 +393,13 @@
     <string name="brink_onboarding_screenshot_no_matches">Keng Shows passend. Probéiert Screenshots mat de vollen Shownamen sichtbar.</string>
     <string name="brink_onboarding_screenshot_read_as">Liest wéi %1$s</string>
     <string name="brink_onboarding_screenshot_read_failed">Brink konnt dës Screenshots net liesen. Wielt verschidde Biller a probéiert nach eng Kéier.</string>
-    <string name="brink_onboarding_screenshot_review">Iwwerpréiwen Matcher</string>
+    <string name="brink_onboarding_screenshot_review">Resultater iwwerpréiwen</string>
     <string name="brink_onboarding_screenshot_review_detail">Wielt d\'Showen déi Dir wëllt verfollegen.</string>
     <string name="brink_onboarding_screenshot_scanning">Sich no Podcast Nimm ...</string>
     <string name="brink_onboarding_screenshot_tip_library">Am Pocket Casts, öffnen Podcasts, tippt op den Dräi-Punktmenü, wielt dann Lëscht ënner Layout.</string>
     <string name="brink_onboarding_screenshot_tip_names">Halen weisen Nimm voll siichtbar. Dir kënnt bis zu 10 Screenshots wielen.</string>
     <string name="brink_onboarding_screenshot_tip_privacy">Brink liest d\'Biller op dësem Apparat a benotzt wahrscheinlech weisen Nimm fir d\'Verzeichnis Sich.</string>
-    <string name="brink_onboarding_screenshot_tip_review">Iwwerpréift d\'Matcher a wielt déi Shows fir ze verfollegen.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Iwwerpréift d\'Resultater a wielt, wéi eng Shows Dir verfollege wëllt.</string>
     <string name="brink_onboarding_screenshot_title">Eroplueden Screenshots</string>
     <string name="brink_onboarding_screenshot_unavailable">Podcast Sich ass net verfügbar. Reconnect a probéiert nach eng Kéier.</string>
     <string name="brink_onboarding_search">Podcasts sichen</string>
@@ -408,7 +409,9 @@
     <string name="brink_onboarding_signing_in">Umellen…</string>
     <string name="brink_onboarding_start">Fänkt un ze lauschteren</string>
     <string name="brink_onboarding_suggestions">Wielt Podcasts fir ze verfollegen</string>
-    <string name="brink_onboarding_suggestions_detail">Follegt e puer Shows fir unzefänken. Är Fudder wächst ronderëm si.</string>
+    <string name="brink_onboarding_suggestions_detail">Follegt e puer Shows fir unzefänken. Äre Feed wächst ronderëm si.</string>
+    <string name="brink_onboarding_follow_requirement">Follegt op d’mannst %1$d Podcasts, fir de Setup vu Brink ofzeschléissen.</string>
+    <string name="brink_onboarding_follow_progress">%1$d vu %2$d Podcasts</string>
     <string name="brink_onboarding_tap_to_continue">Tippen iergendwou fir weiderzemaachen</string>
     <string name="brink_onboarding_top_chart">Top an %1$s</string>
     <string name="brink_onboarding_topics">Wielt wat Dir gär hutt</string>
@@ -439,10 +442,10 @@
     <string name="brink_player_move_later">Plënneren %1$s méi spéit</string>
     <string name="brink_player_move_to_top_of_more">Beweegt %1$s op d\'Spëtzt vu Méi</string>
     <string name="brink_player_position">Playback Positioun</string>
-    <string name="brink_player_prioritize_more_actions">Prioritéit Méi Aktiounen</string>
+    <string name="brink_player_prioritize_more_actions">Aktiounen a Méi priorisséieren</string>
     <string name="brink_player_prioritize_more_actions_hint">Wielt wéi eng Ofkiirzungen als éischt a Méi erschéngen.</string>
     <string name="brink_player_speed_description">Playback Vitesse, %1$s Mol</string>
-    <string name="brink_player_strip">Spiller Sträif</string>
+    <string name="brink_player_strip">Player-Sträif</string>
     <string name="brink_player_strip_description">Gedockt ënner der Navigatiounsbar a kompakt Porträt Layouten.</string>
     <string name="brink_podcast_settings_alerts">Nei Episod Alarmer</string>
     <string name="brink_podcast_settings_archive_rules">Wéi eng Episoden ze archivéieren</string>
@@ -456,11 +459,11 @@
     <string name="brink_podcast_settings_pin_summary">Öffnen dëse Podcast vun Ärem Heembildschierm</string>
     <string name="brink_podcast_settings_playback_summary">Geschwindegkeet, Toun a Sprangen</string>
     <string name="brink_podcast_settings_playlists_summary">Gitt dëse Podcast a Smart Playlists mat</string>
-    <string name="brink_podcast_settings_priority">Prioritéit op Home</string>
+    <string name="brink_podcast_settings_priority">Op Doheem priorisséieren</string>
     <string name="brink_podcast_settings_queue_summary">Füügt nei Episoden op Up Next</string>
     <string name="brink_podcast_settings_sort_group">Sortéieren &amp; Gruppéieren</string>
     <string name="brink_podcast_settings_title">Podcast Astellungen</string>
-    <string name="brink_preview_show">Virschau weisen</string>
+    <string name="brink_preview_show">Virschau vun der Show</string>
     <string name="brink_profile_choose_photo">Wielt Foto</string>
     <string name="brink_profile_edit_photo">Änneren Profilfoto</string>
     <string name="brink_profile_listened_for">Dir hutt nolauschtert</string>
@@ -468,6 +471,7 @@
     <string name="brink_profile_photo_picker_failed">D\'Fotopicker konnt net opmaachen. Probéiert nach eng Kéier.</string>
     <string name="brink_profile_remove_photo">Foto ewechhuelen</string>
     <string name="brink_profile_system_notifications">System Notifikatiounen</string>
+    <string name="brink_profile_backup_account_detail">Backupe verwalten a gespäichert Versiounen duerchsichen.</string>
     <string name="brink_profile_theme">Liicht &amp; donkel Modus</string>
     <string name="brink_profile_view_stats">Kuckt d\'Nolauschterstatistiken</string>
     <string name="brink_publisher_ad_skip">Verëffentlechungsmarkéiert Annonce iwwersprangen</string>
@@ -475,18 +479,18 @@
     <string name="brink_queue_hide_search">Sich verstoppen</string>
     <string name="brink_queue_history_add_missing">Füügt fehlend Episoden</string>
     <string name="brink_queue_history_replace">Ersetzen Up Next</string>
-    <string name="brink_queue_history_replace_description">Déi gespäichert Episoden ersetzen d\'waart Episoden. Är gespillt Episod bleift wou et ass.</string>
+    <string name="brink_queue_history_replace_description">Déi gespäichert Episoden ersetzen d\'Episoden, déi waarden. D\'Episod, déi grad spillt, bleift, wou se ass.</string>
     <string name="brink_queue_history_replace_title">Ersetzen Är Up Next Schlaang?</string>
     <string name="brink_queue_open_inbox">Open Inbox</string>
     <string name="brink_queue_play_time">Spillen · %1$s</string>
-    <string name="brink_queue_row_time_left">%1$s lénks</string>
+    <string name="brink_queue_row_time_left">%1$s iwwreg</string>
     <string name="brink_queue_search">Sich Up Next</string>
     <string name="brink_queue_search_count">%1$d vun %2$d Episode Match</string>
-    <string name="brink_queue_search_failed">Up Next konnt net gesicht ginn</string>
+    <string name="brink_queue_search_failed">Up Next konnt net duerchsicht ginn</string>
     <string name="brink_queue_search_hint">Show, Episod oder Notiz</string>
-    <string name="brink_queue_searching">Sich no uewen ...</string>
+    <string name="brink_queue_searching">Up Next gëtt duerchsicht…</string>
     <string name="brink_queue_time_known">%1$s · %2$s bekannt</string>
-    <string name="brink_queue_time_left">%1$s · %2$s lénks</string>
+    <string name="brink_queue_time_left">%1$s · %2$s iwwreg</string>
     <string name="brink_search_bookmarks">Sich Lieszeeche</string>
     <string name="brink_search_collection">Sich Episode</string>
     <string name="brink_search_downloads">Sich Downloads</string>
@@ -505,13 +509,18 @@
     <string name="brink_stats_this_year">Dëst Joer</string>
     <string name="brink_strip_loading">Lueden playback</string>
     <string name="brink_strip_more_actions">Méi Playback Aktiounen</string>
-    <string name="brink_strip_open_player">Open Spiller fir %1$s</string>
+    <string name="brink_strip_open_player">Player fir %1$s opmaachen</string>
     <string name="brink_strip_skip_back">Zréck %1$d Sekonnen</string>
     <string name="brink_strip_skip_forward">Forward %1$d Sekonnen</string>
     <string name="brink_strip_timer_off">Timer aus</string>
     <string name="brink_strip_timer_on">Timer an</string>
     <string name="brink_sync_checking">Iwwerpréift Google Drive fir Är Bibliothéik ...</string>
-    <string name="brink_sync_continue_offline">Fuert weider während d\'Synchroniséierung amgaang ass</string>
+    <string name="brink_sync_continue_offline">Fuert weider, während Brink iwwerpréift</string>
+    <string name="brink_sync_recovery_waiting">Waarden, bis Är Bibliothéik prett fir d’Restauratioun ass</string>
+    <string name="brink_sync_recovery_review">An dësem Google Kont gouf e Backup fonnt</string>
+    <string name="brink_sync_recovery_permission">Erlaabt den Zougrëff op Google Drive, fir no Ärem Brink-Backup ze sichen</string>
+    <string name="brink_sync_recovery_failed">Brink konnt net no engem Backup sichen. Är Bibliothéik ass op dësem Telefon sécher.</string>
+    <string name="brink_sync_recovery_retry">No engem Backup sichen</string>
     <string name="brink_sync_failed">Google Synchronisatioun konnt net fäerdeg sinn. Är lokal Bibliothéik gëtt op dësem Telefon gespäichert.</string>
     <string name="brink_sync_no_backup">Et gëtt nach keng gespäichert Bibliothéik an dësem Google Kont</string>
     <string name="brink_sync_now">Synchroniséiert elo</string>
@@ -528,7 +537,7 @@
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Eng roueg Notifikatioun wärend Brink Podcasts iwwerpréift. Verlaangt Notifikatiounen erlaabt ginn.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Eng Show kann an engem Dossier sinn.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Iwwer</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Kont fir playback Vitesse an de Spiller d\'Zäit Rescht</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Ofspillvitess an der Reschtzäit vum Player berécksiichtegen</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Aktiounen</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Füügt e Lieszeechen fir op säi genauen Zäitstempel zréckzekommen oder eng Notiz ze späicheren.</string>
     <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Füügt Episoden op Up Next aus hire Menüen.</string>
@@ -537,7 +546,7 @@
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Füügt nei Episoden</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Füügt Playback Kontrollen an direkt Strecken op Är Bibliothéik.</string>
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Füügt Show op den Heembildschierm</string>
-    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Füügt bis Enn vun Up Next</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Um Enn vun Up Next derbäisetzen</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Add to playlist</string>
     <string name="brink_ui_add_to_queue_34b25c" formatted="false">Füügt an d\'Schlaang</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Ajustéieren Rescht Zäit</string>
@@ -567,7 +576,7 @@
     <string name="brink_ui_apply_31e392" formatted="false">Gëlle</string>
     <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Gëlle Ännerungen op</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Gëlle fir bestehend Podcasts</string>
-    <string name="brink_ui_archive_534112" formatted="false">Archiv…</string>
+    <string name="brink_ui_archive_534112" formatted="false">Archivéieren…</string>
     <string name="brink_ui_archive_66f480" formatted="false">Archiv</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Archivéiert all gespillt Episoden ...</string>
     <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archiv an Erhaalung</string>
@@ -577,7 +586,7 @@
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archiv gespillt Episode</string>
     <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Archivéiert Episoden sinn aus Ärem Feed verstoppt. Offline Kopien an pendend Schlaangentrée ginn ewechgeholl; Lauschtertgeschicht, Likes a Lieszeechen bleiwen gespäichert.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archivéiert déi gespillt Episod a spillt déi nächst</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Arrangéiert personaliséiert Bestellung ...</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Personaliséiert Uerdnung arrangéieren…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Artwork a Playback Kontrollen</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Konschtwierk op gespaarten Ecran</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Frot ier Dir eng Episod spillt déi net erofgelueden ass</string>
@@ -604,7 +613,7 @@
     <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
     <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Verfügbar Verëffentlechungen vu Shows déi Dir verfollegt.</string>
     <string name="brink_ui_back_76900f" formatted="false">Zréck</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Zréck op de Spiller</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Zréck op de Player</string>
     <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Zréck op Playlists</string>
     <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Zréck op d\'Schlaanggeschicht</string>
     <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Zréck op Astellungen</string>
@@ -621,7 +630,7 @@
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink download all gespäichert Episod erëm an déi nei Plaz an läscht déi al Kopie. Episoden streamen bis hir nei Kopie fäerdeg ass.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink fir Android</string>
     <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink huet keng Konten, Annoncen, Analyse oder Tracking. Är Bibliothéik, Nolauschtergeschicht a Statistike bleiwen op dësem Telefon;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink bleift schwaarz, wäiss a gro; Konschtwierk liwwert d\'Faarf.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink bleift schwaarz, wäiss a gro; d\'Coverbiller liwweren d\'Faarf.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink Websäit</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache ganz Episod beim Streaming</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Ofbriechen</string>
@@ -639,14 +648,14 @@
     <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Wielt e Preset oder setzt e personaliséierte Countdown.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Wielt Dossier</string>
     <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Wielt wéi d\'Bettzäit erëm ufänkt.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Wielt wéi wäit de Spiller zréck a vir spréngt.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Wielt, wéi wäit de Player zréck a vir spréngt.</string>
     <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Wielt Intervalle fir dëse Podcast</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Wielt OPML Fichier</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Wielt Podcasts</string>
     <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Wielt Ofkiirzungen an hir Uerdnung. Aner bleiwen ënner Méi.</string>
     <string name="brink_ui_choose_shows_0e0376" formatted="false">Wielt weist</string>
     <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Wielt Shows aus hire Showastellungen. Bestehend Downloads ginn behalen wann dës Limit ännert.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Wielt d\'Haaptrei Knäppchen an déi éischt Schlaang swipen. Explizit Spill- a Schlaangaktiounen bleiwen a Méi.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Wielt den Haaptknäppchen vun der Rei an den éischte Swipe an der Schlaang. Explizit Ofspill- a Schlaangaktiounen bleiwen a Méi.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Wielt den neien Episod Sound a Vibration an Android Astellungen</string>
     <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Wielt Themen fir d\'Entdeckung ze personaliséieren</string>
     <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Wielt bis zu 100 Podcasts. D\'Empfänger kënnen dës OPML Datei importéieren; et enthält Feedlinks a keng Nolauschtergeschicht.</string>
@@ -654,7 +663,7 @@
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Wielt wou zukünfteg Verëffentlechunge vun dësem Podcast erschéngen.</string>
     <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Wielt wéi eng Smart Playlists Episoden aus dëser Show enthalen.</string>
     <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Botzen gespillt automatesch Downloads</string>
-    <string name="brink_ui_clear_83b12c" formatted="false">Kloer</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Läschen</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Alles läschen</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Kloer Artwork Cache</string>
     <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Lieszeechen Sich läschen</string>
@@ -665,13 +674,13 @@
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">Kloer Sich</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Kloer Streaming Cache</string>
     <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Kloer Transkript Sich</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Kloer Up Next</string>
-    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Klären Nächst?</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Up Next eidel maachen</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Up Next eidel maachen?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">Zoumaachen Lieszeeche</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">Zoumaachen Spiller</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Zoumaachen Sich</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Zoumaachen Auswiel</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Zoumaachen Lieszeeche weisen</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Show-Lieszeechen zoumaachen</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Faarf</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompakt Spiller Widget</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Connect Google Drive</string>
@@ -705,7 +714,7 @@
     <string name="brink_ui_disconnect_acfc5b" formatted="false">Trennen</string>
     <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Trennen Google Drive</string>
     <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Trennen Google Drive?</string>
-    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Entdeckt a Sich Regioun</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Regioun fir Entdecken a Sichen</string>
     <string name="brink_ui_display_34e108" formatted="false">Display</string>
     <string name="brink_ui_done_11a676" formatted="false">Gemaach</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Download all…</string>
@@ -716,14 +725,14 @@
     <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Elo eroflueden · mobil Daten erlaben</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Download Playlists automatesch</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Download Podcast an Episode Konscht erëm</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Download Up Next automatesch</string>
-    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Download Up Next</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Up Next automatesch eroflueden</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Up Next eroflueden</string>
     <string name="brink_ui_download_when_following_89693a" formatted="false">Download wann folgend</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Downloads</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Downloads op Handy Daten</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Downloads Ofkiirzung</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Dauer</string>
-    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Dauer Commanden Kont fir Zäit schonn nolauschtert.</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Uerdnunge no Dauer berécksiichtegen d\'Zäit, déi schonn nogelauschtert gouf.</string>
     <string name="brink_ui_edit_name_308b88" formatted="false">Numm änneren</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Enn playback</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Episod Aktiounen</string>
@@ -761,14 +770,14 @@
     <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Follegt eng RSS fidderen</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Follegt all Podcast an enger exportéierter Abonnementsdatei</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Follegt playback</string>
-    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Follegt weist Dir Leeschtung</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Gefollegt Shows, Likes, Up Next, Playlists, Lieszeechen, Lauschtert Fortschrëtter, Profil, a Virléiften. Audio Downloads an importéiert Audiodateien bleiwen op Ärem Telefon. Backups sinn privat App Daten an Ärer Google Drive; si synchroniséieren net mat iCloud oder fusionéieren Ännerungen tëscht Apparater.</string>
-    <string name="brink_ui_following_344b42" formatted="false">Follegt</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Follegt Shows, déi Dir spillt</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Gefollegt Shows, Likes, Up Next, Playlists, Lieszeechen, Nolauschterfortschrëtt, Profil a Virléiften. Audio-Downloads an importéiert Audiodateien bleiwen op Ärem Telefon. Backups sinn privat App-Daten an Ärer Google Drive; si synchroniséiere net mat iCloud a fusionéiere keng Ännerungen tëscht Apparater.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Gefollegt</string>
     <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Kritt eng Alarm wann dës Show eng Episod verëffentlecht</string>
-    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Gitt ze weisen</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Op d\'Show goen</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive Backups a portable Erhuelungsdateien</string>
-    <string name="brink_ui_group_episodes_8c107f" formatted="false">Grupp Episode</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Group unfiled weist datt eng Kategorie deelen. Näischt ännert bis Dir en Dossier erstellt.</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Episode gruppéieren</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Shows ouni Dossier gruppéieren, déi eng Kategorie deelen. Näischt ännert sech, bis Dir en Dossier erstellt.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Guiden a Kontakt Detailer</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptesch Feedback</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Schwieregkeeten?</string>
@@ -776,10 +785,10 @@
     <string name="brink_ui_help_b79cac" formatted="false">Hëllef</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Hëllef um Web</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Verstoppen Notifikatioun wann pauséiert</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Verstoppt ausgewielte Episoden, läscht hir offline Kopien a läscht se vun Up Next. Déi aktuell Episod gëtt behalen. Likes, Lieszeechen an Nolauschtergeschicht bleiwen gespäichert. Unarchivéieren gëtt net erëm erofgelueden.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Verstoppt dës Episod a läscht säin Download an Erwaardung Up Next Entrée. Lauschtertstatus, Likes a Lieszeechen bleiwen gespäichert. Déi aktuell Episod gëtt behalen.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Verstoppt dës Episod, läscht seng offline Kopie a läscht se vun Up Next. Déi aktuell Episod gëtt behalen. Likes, Lieszeechen an Nolauschtergeschicht bleiwen gespäichert.</string>
-    <string name="brink_ui_history_0e7696" formatted="false">Geschicht</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Verstoppt ausgewielt Episoden, läscht hir offline Kopien a läscht se aus Up Next. Déi aktuell Episod gëtt behalen. Likes, Lieszeechen an Nolauschterverlaf bleiwe gespäichert. Unarchivéieren luet net erëm erof.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Verstoppt dës Episod a läscht hiren Download an hiren ausstoenden Entrée an Up Next. Nolauschterstatus, Likes a Lieszeechen bleiwe gespäichert. Déi aktuell Episod gëtt behalen.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Verstoppt dës Episod, läscht hir offline Kopie a läscht se aus Up Next. Déi aktuell Episod gëtt behalen. Likes, Lieszeechen an Nolauschterverlaf bleiwe gespäichert.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Verlaf</string>
     <string name="brink_ui_home_3a7869" formatted="false">Doheem</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Home Écran</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Wéi Brink Är Informatioun behandelt</string>
@@ -799,7 +808,7 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Ierf d\'Standard Sortéierungsuerdnung a Gruppéierung</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligent Playback Resumption</string>
     <string name="brink_ui_interests_756aae" formatted="false">Interessen</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, Outro &amp; Resumé</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, Outro &amp; Weiderlauschteren</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Halt eng Kopie vun der aktueller Episod an Up Next als Playlist. Up Next selwer ännert sech net.</string>
     <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Haalt eng Dateikopie</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Halen déi lescht Episoden</string>
@@ -816,14 +825,14 @@
     <string name="brink_ui_library_dc20b3" formatted="false">Bibliothéik</string>
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Lizenzen an Uschléi fir Open-Source Software abegraff an Brink. abegraff Quelldateien sinn hei ënnen verfügbar.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Lizenzen a Quellenerkennungen</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">Wéi ausgewielt</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Gefällt mer fir Auswiel</string>
     <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Gefällt nëmmen Episoden</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limit pro weisen</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Lëscht Numm</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Lauschtert e puer Episoden an Är Top Shows erschéngen hei.</string>
     <string name="brink_ui_listened_320591" formatted="false">Lauschtert</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Lauschtert Erënnerung Zäit</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">D\'Nolauschterzäit enthält d\'Nolauschtergeschicht vun dësem Telefon. Zäit gespäichert gëtt gezielt vu wann d\'Statistiken ugefaang hunn. Statistike sinn net Deel vu Backups.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">D\'Nolauschterzäit enthält den Nolauschterverlaf vun dësem Telefon. Gespuert Zäit gëtt gezielt vun deem Moment un, wou d\'Statistiken ugefaang hunn. Statistike sinn an de Backups dran; wann een een restauréiert, ersetzt dat d\'Statistike vun dësem Telefon.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Lauschteren Total, Zäit gespäichert an Är jährlech Recap fänken erëm vun Null un. D\'Nolauschtergeschicht gëtt gehalen.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Lued méi Podcasts</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Kapitelen lueden…</string>
@@ -834,10 +843,10 @@
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Managen Downloads</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manuell Botzen</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Manuell Downloads benotzen den Handy-Daten-Astellung hei uewen</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manuell Downloads benotzen d\'Mobil-Daten-Astellung an der Späichere &amp; Datenverbrauch</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manuell Downloads benotzen d’Mobil-Daten-Astellung ënner Stockage &amp; Daten</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Mark wéi gespillt</string>
-    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark gespillt</string>
-    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark unplayed</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Als gespillt markéieren</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Als net gespillt markéieren</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Max Minutten</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Medien Aktioun Uerdnung</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Minutt</string>
@@ -849,10 +858,10 @@
     <string name="brink_ui_move_earlier_736612" formatted="false">Beweegt fréier</string>
     <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Beweegt bestehend Downloads</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">Plënneren méi spéit</string>
-    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Beweegt weist erop oder erof. Nei Shows kommen um Enn.</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Shows erop oder erof réckelen. Nei Shows kommen un d\'Enn.</string>
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Wann Dir eng Show hei réckelt, läscht se aus sengem fréiere Dossier.</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">Numm</string>
-    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Gebierteg Material 3 Expressiv · 0.1.0</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Natiivt Material 3 Expressive · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Nei Episod Aktiounen</string>
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nei Episoden</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Neien Dossier</string>
@@ -878,7 +887,7 @@
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notifikatiounen a Medienkontrollen</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">Elo spillt</string>
     <string name="brink_ui_of_listening_a4d615" formatted="false">vum Nolauschteren</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off hält Downloads vun Episoden déi Dir gär hutt</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Aus hält Downloads vun Episoden, déi Dir gär hutt</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offline lauschteren</string>
     <string name="brink_ui_older_03281c" formatted="false">Eeler</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Online Resultater net verfügbar</string>
@@ -887,12 +896,12 @@
     <string name="brink_ui_only_while_charging_06587d" formatted="false">Nëmme beim Laden</string>
     <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Open Episoden op dësem Apparat gespäichert</string>
     <string name="brink_ui_open_library_11e903" formatted="false">Open Bibliothéik</string>
-    <string name="brink_ui_open_player" formatted="false">Open Spiller</string>
+    <string name="brink_ui_open_player" formatted="false">Player opmaachen</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Open Spiller wann playback fänkt</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Open Source Lizenzen</string>
-    <string name="brink_ui_open_up_next_560237" formatted="false">Open Up Next</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Ouverture Episod…</string>
-    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Eröffnet zu dësem Moment an Brink</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Up Next opmaachen</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Episod gëtt opgemaach…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Mécht an Brink bei dësem Moment op</string>
     <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Fakultativ. Brink huet keng Serveren: Äre Kont bleift op dësem Telefon, a Backupe ginn nëmmen an e privaten Dossier an Ärem Drive.</string>
     <string name="brink_ui_order_6be090" formatted="false">Uerdnung</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Paste eng Webadress déi eng OPML Datei servéiert</string>
@@ -901,11 +910,11 @@
     <string name="brink_ui_play_436e61" formatted="false">Spillen</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Spillt e kuerzen Toun wann e Kopfhörer Lieszeechen gespäichert ass</string>
     <string name="brink_ui_play_episode_b717b4" formatted="false">Leeschtung Episod</string>
-    <string name="brink_ui_play_last_2b8d5b" formatted="false">Leeschtung lescht</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">Leeschtung lescht</string>
-    <string name="brink_ui_play_next_994ffa" formatted="false">Leeschtung nächst</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Als Lescht spillen</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Neist spillen</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Als Nächst spillen</string>
     <string name="brink_ui_play_over_notifications_91001f" formatted="false">Spillt iwwer Notifikatiounen</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Spill Up Next op Tap</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Up Next mat Tippen spillen</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Spillt Video als Audio</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Playback</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Playback geännert. Probéiert dës Aktiounen erëm opzemaachen.</string>
@@ -916,7 +925,7 @@
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Playback Vitesse</string>
     <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Playback stoppt automatesch wann dësen Timer fäerdeg ass.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Gespillt</string>
-    <string name="brink_ui_player_64aee8" formatted="false">Spiller</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Player</string>
     <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Spiller Ofkiirzungen</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Playlist Numm</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Playlists</string>
@@ -926,7 +935,7 @@
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Virdrun an nächst Knäppercher op Kopfhörer, Autoen an Bluetooth Apparater</string>
     <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Virdrun an nächst Kommandoen gëllen fir all Podcast, dorënner Bluetooth Apparater.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Virdrun Knäppchen</string>
-    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioritéit sichen Richtegkeet</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Präzist Spullen priorisséieren</string>
     <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioritéit weisen</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Privatsphär</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Privatsphär Politik</string>
@@ -948,7 +957,7 @@
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Erfrëschen all Konschtwierker</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">Elo erfrëschen</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Erfrëschen Podcasts am Hannergrond</string>
-    <string name="brink_ui_refresh_show_8afdef" formatted="false">Refresh weisen</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Show aktualiséieren</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">Refresh Shows</string>
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Erfrëschen fir dëse Kont fir gespäichert Brink Bibliothéiken ze kontrolléieren.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Erënnerung Zäit</string>
@@ -977,8 +986,8 @@
     <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Restauréiert Är Bibliothéik</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Restauréiert Är Bibliothéik ...</string>
     <string name="brink_ui_resume_listening" formatted="false">Lauschteren weider</string>
-    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Resume Ofkiirzung fir nolauschteren</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Widderhuelen zréck</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ofkiirzung fir weiderzelauschteren</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Beim Weiderspillen zréckspullen</string>
     <string name="brink_ui_retention_3b1f58" formatted="false">Retention</string>
     <string name="brink_ui_retry_942087" formatted="false">Nach eng Kéier probéieren</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Probéieren Episod Detailer</string>
@@ -988,7 +997,7 @@
     <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">10 Sekonnen no enger 5-Minute Paus, 15 no enger Stonn an 30 no engem Dag</string>
     <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">5 Sekonnen no enger Paus méi wéi 30 Sekonnen zréck</string>
     <string name="brink_ui_rss_feed_8058db" formatted="false">RSS fidderen</string>
-    <string name="brink_ui_save_1509f5" formatted="false">Spueren</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Späicheren</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Späichert eng Kopie</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Späichert als Playlist</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Späichert nei Downloads op</string>
@@ -1035,18 +1044,18 @@
     <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Show Erfrëschungs Fortschrëtter</string>
     <string name="brink_ui_show_settings_1be61d" formatted="false">Astellunge weisen</string>
     <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Show Skip zréck a vir. Schalt aus fir amplaz virdrun an nächst Episod ze weisen.</string>
-    <string name="brink_ui_sign_out_48f0d3" formatted="false">Zeechen aus</string>
-    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Vun Google aus?</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Ofmellen</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Vu Google ofmellen?</string>
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Aloggen mat Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Sprangen zréck</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Iwwersprangen Knäppercher</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Iwwersprangen Kontrollen</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Sprangkontrollen</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Sprangen decodéieren Video a Video Podcasts fir Daten a Batterie ze spueren</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Sprangen no vir</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Iwwersprangen Intro</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">Iwwersprangen Outro</string>
     <string name="brink_ui_skip_silence_cf24c6" formatted="false">Schwätze roueg</string>
-    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Méi lues awer exakt Sich an e puer MP3 Dateien. Gëllt fir déi nächst gelueden Episod.</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Méi lues awer exakt Spullen an e puer MP3-Dateien. Gëllt fir déi nächst gelueden Episod.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Smart Playlists</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snapshots gespäichert virum Schlaangenännerungen. Restauréieren ersetzt Up Next wärend déi aktuell Episod a säi Wiedergabestatus behalen.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">E puer Dateie konnten net als komplett verifizéiert ginn. Si goufen onverännert gehal.</string>
@@ -1069,7 +1078,7 @@
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Dat ass et fir de Moment</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">D\'Episod konnt net lueden. Är Bibliothéik ass onverännert.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Déi éischt zwou Aktiounen erschéngen am Notifikatiouns- a Spärbildschierm. Android Auto kann méi weisen.</string>
-    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Déi gespillt Episod an Up Next ginn ëmmer gehal.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">D\'Episod, déi grad spillt, an Up Next ginn ëmmer behalen.</string>
     <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">De Verlag huet Episodnotizen net abegraff.</string>
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Den Transkript vum Verlag enthält keen liesbaren Text. Episod Notizen sinn nach verfügbar.</string>
     <string name="brink_ui_theme_efb52e" formatted="false">Thema</string>
@@ -1092,13 +1101,13 @@
     <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Ausschalten fir Episode Detailer opzemaachen. Halt eng Zeil fir an entweder Modus nei ze bestellen.</string>
     <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Schalt aus fir amplaz d\'Konschtwierk vum Podcast ze weisen</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Unarchive all Episoden</string>
-    <string name="brink_ui_unarchive_f56531" formatted="false">Unarchivéieren</string>
-    <string name="brink_ui_unfiled_d64dc9" formatted="false">Unfiled</string>
-    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Géigesaz ausgewielt</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Aus dem Archiv huelen</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Ouni Dossier</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Gefällt mer fir Auswiel ewechhuelen</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Ongespillt</string>
     <string name="brink_ui_up_next_e31da5" formatted="false">Nächst erop</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
-    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Nächst Bestellung</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Next-Uerdnung</string>
     <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up Next swipen</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Bis zu fënnef Minutten als Audio, Video, eng Kaart oder e Link</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Benotzt e Link</string>
@@ -1116,7 +1125,7 @@
     <string name="brink_ui_what_is_saved_0396e5" formatted="false">Wat gespuert gëtt</string>
     <string name="brink_ui_what_stood_out_5803f2" formatted="false">Wat stoung eraus?</string>
     <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Wann d\'Limite erreecht ass</string>
-    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Wann Up Next eriwwer ass, fuert weider déi nächst net gespillt Episod aus der Show, Playlist, Downloads oder Liked Lëscht vun där Dir d\'lescht gespillt hutt</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Wann Up Next eriwwer ass, spillt weider déi nächst net gespillt Episod aus der Show, der Playlist, Downloads oder der Gefällt-Lëscht, vun där Dir fir d\'lescht gespillt hutt</string>
     <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Wärend den Audio spillt an Brink ass op</string>
     <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi nëmmen</string>
     <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Breet Spiller Widget</string>
@@ -1126,7 +1135,7 @@
     <string name="brink_ui_with_notes_7f1c11" formatted="false">Mat Notizen</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Schafft mat Google Drive ...</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Dir kënnt dëst Blat zoumaachen, während de Scheck weider geet.</string>
-    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Är aktuell Playback, Up Next, Downloads an Nolauschtergeschicht bleiwen onverännert.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ärt aktuellt Ofspillen, Up Next, Downloads an Nolauschterverlaf bleiwen onverännert.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Är Episoden, Downloads, Lieszeechen an Nolauschtergeschicht bleiwen an der Bibliothéik.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Är gefollegt Shows, Episoden an Downloads bleiwen an Ärer Bibliothéik. Smart Playlists, déi dësen Dossier benotzen, mussen als éischt geännert ginn.</string>
     <string name="brink_ui_your_inbox_a114f6" formatted="false">Är Inbox</string>
@@ -1136,14 +1145,14 @@
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Ären Numm</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Är nächst gutt lauschteren fänkt hei un</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Är fréier Schlaang erschéngt hei nodeems Dir Episoden ewechgeholl, geläscht, zortéiert oder ersat hutt.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Är Schlaang ass kloer</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Är Schlaang ass eidel</string>
     <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Är gespäichert Episode erschéngen hei.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Är Sichgeschicht op dësem Telefon gëtt geläscht.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Är Top weist</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Är Themen</string>
     <string name="brink_youtube_empty">Keng verifizéiert Videoe si fir dës Quell verfügbar.</string>
     <string name="brink_youtube_link_label">YouTube Kanal, Playlist oder Videolink</string>
-    <string name="brink_youtube_lookup">Eropkucken</string>
+    <string name="brink_youtube_lookup">Nokucken</string>
     <string name="brink_youtube_open">Op YouTube</string>
     <string name="brink_youtube_open_link">Öffnen e YouTube Link</string>
     <string name="brink_youtube_podcasts">Podcasts op YouTube</string>

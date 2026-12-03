@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">वेग, आवाज आनी स्किप</string>
+    <string name="brink_settings_category_general_summary">आयकपाचो डिफॉल्ट वेग, ऑडियो इफेक्ट आनी स्किप बटणां</string>
+    <string name="brink_settings_category_playback">प्लेबॅक आनी बेडटायम</string>
+    <string name="brink_settings_category_playback_summary">ऑटोप्ले, परत सुरू करप, टायमर आनी प्लेयर डिस्प्ले</string>
+    <string name="brink_settings_category_up_next_summary">टॅप कृती, शफल आनी क्यू स्वाइप कृती</string>
+    <string name="brink_settings_category_home_sections_summary">आयकप चालू दवरात शेल्फ दाखय वा लिपय</string>
+    <string name="brink_settings_category_notifications_summary">मिडिया नियंत्रण, लॉक स्क्रीन आनी नवे एपिसोड</string>
+    <string name="brink_settings_category_appearance">रूप आनी अणभव</string>
+    <string name="brink_settings_category_appearance_summary">थीम, आर्टवर्क, विजेट आनी शॉर्टकट</string>
+    <string name="brink_settings_category_inbox">एपिसोड यादी</string>
+    <string name="brink_settings_category_inbox_summary">एपिसोड बटणां, रिलीज कालावधी, गटवारी आनी फिल्टर</string>
+    <string name="brink_settings_category_storage">स्टोरेज आनी डेटा</string>
+    <string name="brink_settings_category_storage_summary">वापर, सफाय, सुवात आनी मोबायल डेटा</string>
+    <string name="brink_settings_category_auto_archive">ऑटो आर्काइव्ह</string>
+    <string name="brink_settings_category_auto_archive_summary">आयकिल्ले आनी निष्क्रिय एपिसोड संग्रहांत दवरात</string>
+    <string name="brink_settings_category_auto_download_summary">अप नेक्स्ट, नवे एपिसोड, प्लेलिस्ट आनी मर्यादा</string>
+    <string name="brink_settings_category_auto_add">अप नेक्स्टांत आपोआप सामील करात</string>
+    <string name="brink_settings_category_auto_add_summary">वेंचिल्ल्या पॉडकास्टांचे नवे रिलीज सामील करात</string>
+    <string name="brink_settings_category_headphones_summary">फाटलीं आनी फुडलीं बटणां, बुकमार्काचो आवाज</string>
+    <string name="brink_settings_category_import_export">इम्पोर्ट आनी एक्सपोर्ट</string>
+    <string name="brink_settings_category_import_export_summary">OPML, हेर अ‍ॅप आनी बॅकअप</string>
+    <string name="brink_settings_category_privacy_summary">Brink काय दवरता आनी खंय</string>
+    <string name="brink_settings_category_advanced_summary">सीक अचूकताय आनी कॅशिंग</string>
+    <string name="brink_settings_category_help">मदत आनी अभिप्राय</string>
+    <string name="brink_settings_category_help_summary">प्लेबॅकाचे प्रस्न आनी डायग्नोस्टिक्स</string>
+    <string name="brink_settings_category_about_summary">Brink क रेटिंग दियात, लायसन्स आनी आवृत्ती</string>
+    <string name="brink_settings_group_general">सर्वसाधारण</string>
+    <string name="brink_settings_group_queue">तुमचो क्यू</string>
+    <string name="brink_settings_group_storage">डावनलोड आनी स्टोरेज</string>
+    <string name="brink_settings_group_privacy">गुप्तताय आनी आधुनीक</string>
+    <string name="brink_settings_group_help">मदत आनी आधार</string>
+</resources>

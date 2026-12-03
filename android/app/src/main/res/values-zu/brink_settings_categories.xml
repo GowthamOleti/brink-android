@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Isivinini, umsindo nokweqa</string>
+    <string name="brink_settings_category_general_summary">Isivinini sokulalela esizenzakalelayo, imithelela yomsindo namabhathani okweqa</string>
+    <string name="brink_settings_category_playback">Ukudlala Nesikhathi Sokulala</string>
+    <string name="brink_settings_category_playback_summary">Ukudlala ngokuzenzakalela, ukuqhubeka, izibali-sikhathi nokuboniswa komdlali</string>
+    <string name="brink_settings_category_up_next_summary">Isenzo sokuthinta, ukuxova nezenzo zokuswayipha ulayini</string>
+    <string name="brink_settings_category_home_sections_summary">Bonisa noma fihla ishelufu Yokuqhubeka Nokulalela</string>
+    <string name="brink_settings_category_notifications_summary">Izilawuli zemidiya, isikrini sokukhiya nezinhlelo ezintsha</string>
+    <string name="brink_settings_category_appearance">Ukubukeka Nokuzwakala</string>
+    <string name="brink_settings_category_appearance_summary">Itimu, ubuciko, amawijethi nezinqamuleli</string>
+    <string name="brink_settings_category_inbox">Uhlu Lwezinhlelo</string>
+    <string name="brink_settings_category_inbox_summary">Amabhathani ezinhlelo, amawindi okukhishwa, ukuhlanganisa nezihlungi</string>
+    <string name="brink_settings_category_storage">Isitoreji Nedatha</string>
+    <string name="brink_settings_category_storage_summary">Ukusetshenziswa, ukuhlanza, indawo nedatha yeselula</string>
+    <string name="brink_settings_category_auto_archive">Ingobo Yomlando Ezenzakalelayo</string>
+    <string name="brink_settings_category_auto_archive_summary">Faka kungobo yomlando izinhlelo ezidlalwe nezingasebenzi</string>
+    <string name="brink_settings_category_auto_download_summary">Okulandelayo, izinhlelo ezintsha, uhlu lokudlala nemikhawulo</string>
+    <string name="brink_settings_category_auto_add">Engeza Ngokuzenzakalela Ku-Okulandelayo</string>
+    <string name="brink_settings_category_auto_add_summary">Engeza okukhishwe okusha kumaphodikhasthi akhethiwe</string>
+    <string name="brink_settings_category_headphones_summary">Amabhathani wangaphambilini nalandelayo, umsindo webhukumaka</string>
+    <string name="brink_settings_category_import_export">Ngenisa Futhi Thumela Ngaphandle</string>
+    <string name="brink_settings_category_import_export_summary">OPML, ezinye izinhlelo zokusebenza namakhophi okugcina</string>
+    <string name="brink_settings_category_privacy_summary">Lokho uBrink akugcinayo nokuthi kuphi</string>
+    <string name="brink_settings_category_advanced_summary">Ukunemba kokusesha nokulondoloza</string>
+    <string name="brink_settings_category_help">Usizo nempendulo</string>
+    <string name="brink_settings_category_help_summary">Izinkinga zokudlala nokuxilonga</string>
+    <string name="brink_settings_category_about_summary">Linganisa uBrink, amalayisense nenguqulo</string>
+    <string name="brink_settings_group_general">Okujwayelekile</string>
+    <string name="brink_settings_group_queue">Ulayini Wakho</string>
+    <string name="brink_settings_group_storage">Okulandiwe Nesitoreji</string>
+    <string name="brink_settings_group_privacy">Ubumfihlo Nokuthuthukile</string>
+    <string name="brink_settings_group_help">Usizo Nokweseka</string>
+</resources>

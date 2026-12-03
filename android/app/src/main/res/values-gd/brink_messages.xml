@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Dh\'fhaodadh gun gabh e greis don lainnsear an ìomhaigheag ùr a shealltainn</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Cha b\' urrainn an taghadair fhaidhlichean fhosgladh. Feuch ris an às-phortadh a-rithist.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Seall podcast mus cuir thu fear eile am falach.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Chaidh comharrachadh mar air a chluich</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Dh\'atharraich an clàr-cluiche. Feuch a-rithist.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Cha b\' urrainn an t-episod as ùire a luchdadh.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Cha b\' urrainn an iarrtas cluiche seo a choileanadh. Feuch Rannsaich no tagh episod.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Cha b\' urrainn don ath-chluich ceangal a dhèanamh. Fosgail Brink a-rithist airson feuchainn às ùr.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Cha b\' urrainn an t-atharrachadh agad a shàbhaladh. Feuch a-rithist.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Cha b\' urrainn adhartas na h-èisteachd a shàbhaladh. Feuch a-rithist.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Cha b\' urrainn an adhartas èisteachd a shàbhail thu a leughadh. Chaidh a chumail airson ath-ghabhail.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Cha b\' urrainn episod sam bith a chur san tasglann.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Cha b\' urrainn gnìomh an tasglainn sa Bhogsa a-steach a chrìochnachadh.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Chaidh atharrachaidhean a\' Bhogsa a-steach a shàbhaladh. Thèid an liosta ùrachadh a dh\'aithghearr.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Cha b\' urrainn an gnìomh tasglainn seo a chrìochnachadh. Chaidh na h-atharrachaidhean crìochnaichte a chumail.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Cha b\' urrainn stiùireadh nan luchdaidhean sìos a chrìochnachadh. Chaidh na h-atharrachaidhean crìochnaichte a chumail.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Cha b\' urrainn gluasad nan luchdaidhean sìos a chrìochnachadh. Chaidh na luchdaidhean sìos a ghluais mar-thà a chumail.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Chan urrainn do dh\'aplacaid sam bith seo a cho-roinn.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">A\' dèanamh a\' chliop agad…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">A\' dèanamh a\' chliop video agad…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Chaidh stadastaireachd na h-èisteachd ath-shuidheachadh</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Cha b\' urrainn an t-episod seo ath-thòiseachadh. Feuch a-rithist.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Cha b\' urrainn an cluich a thòiseachadh aig an ionad sin. Tap air Seinn a-rithist.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Dh\'atharraich Ri thighinn. Tap air Seinn a-rithist.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Cha b\' urrainn an cluich a thòiseachadh agus Ri thighinn gan glèidheadh. Feuch a-rithist.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Tagh episod gus tòiseachadh air èisteachd.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Cha b\' urrainn an t-atharrachadh leabharlainn sin a shàbhaladh.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Thèid an obair-ealain ùrachadh mar a nochdas i</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Cha b\' urrainn an obair-ealain ùrachadh. Feuch a-rithist.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Dh\'atharraich an ath-chluich. Feuch a-rithist.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Chaidh Ri thighinn a ghlanadh. Aisig e à eachdraidh a\' chiudha.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Cha b\' urrainn an cluich a chrìochnachadh. Feuch a-rithist.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Cha b\' urrainn an caibideil sanasachd seo a leum gu sàbhailte.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Dh\'atharraich an ath-chluich. Fosgail gnìomhan an episod a-rithist.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Cha b\' urrainn gnìomhan an episod a chrìochnachadh. Feuch a-rithist.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Dh\'atharraich an ciudha, ach cha b\' urrainn eachdraidh an dì-dhèanamh a shàbhaladh.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Cha b\' urrainn Ri thighinn a rèiteachadh. Feuch a-rithist.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Buinidh eachdraidh a\' chiudha seo do leabharlann nas sine.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Cha b\' urrainn eachdraidh a\' chiudha aiseag. Feuch a-rithist.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Air a thoirt à Ri thighinn</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Dh\'atharraich an ath-chluich ro dheasachadh a\' chiudha. Feuch a-rithist.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Cha b\' urrainn an earrann a chomharrachadh le comharra-leabhair.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Cha b\' urrainn am pasgan chomharran-leabhair a sguabadh às. Feuch a-rithist.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Chaidh eachdraidh na h-èisteachd a ghlanadh</string>
+    <string name="brink_msg_download_added_cb2f53">Chaidh luchdadh sìos a chur ris</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Tha an luchdadh sìos seo ga chleachdadh no ann an Ri thighinn. Thoir à Ri thighinn e an toiseach no cuir crìoch air an cluich.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Cùm co-dhiù aon chaibideil air a thaghadh.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Cha b\' urrainn taghadh a\' chaibideil a shàbhaladh.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Tagh ainm dligheach agus podcastan airson a\' chruinneachaidh seo.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Deasaich na clàran-cluiche cliste a chleachdas am pasgan seo mus sguab thu às e.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Cha b\' urrainn na h-episodan taghte a luchdadh.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Tagh episodan a tha rim faighinn san leabharlann seo.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Cha b\' urrainn an gnìomh mòr-sheata a chrìochnachadh. Chaidh na h-atharrachaidhean crìochnaichte agad a chumail.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Tha Ri thighinn falamh.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Cha b\' urrainn òrdugh a\' chlàir-chluiche a shàbhaladh. Feuch a-rithist.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Chaidh lethbhreac-glèidhidh na leabharlainne às-phortadh. Fanaidh faidhlichean fuaime ion-phortaichte air an uidheam seo.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Chaidh an leabharlann agad aiseag o lethbhreac-glèidhidh Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">Chaidh ainm an fhaidhle atharrachadh</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Chaidh an obair-ealain ùrachadh</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Chaidh am fuaim ion-phortadh</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Chan eil dad ri atharrachadh</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Cha deach gin dhiubh seo a chur san tasglann</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Cha robh gin dhiubh seo ann an Ri thighinn</string>
+    <string name="brink_msg_these_were_already_played_de8420">Chaidh iad seo a chluich mar-thà</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Cha deach gin dhiubh seo a chluich</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Bha iad seo air an comharrachadh mar As toil leam mar-thà</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Cha deach gin dhiubh seo a chomharrachadh mar As toil leam</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Chaidh na rudan seo a luchdadh sìos mar-thà</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Cha robh luchdadh sìos ri thoirt air falbh aig gin dhiubh seo</string>
+    <string name="brink_msg_episode_archived_e0ad04">Chaidh an t-episod a chur san tasglann</string>
+    <string name="brink_msg_episode_unarchived_62130a">Chaidh an t-episod a thoirt às an tasglann</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Chan eil episod ri chur san tasglann</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Chan eil episod san tasglann sa phodcast seo</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">chaidh luchdaidhean sìos dìonta no nach eil rim faighinn a chumail</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Tha na luchdaidhean sìos uile ann mar-thà</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Thèid luchdaidhean sìos ùra a shàbhaladh air a\' chairt SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Thèid luchdaidhean sìos ùra a shàbhaladh air stòras a\' fòn</string>
+    <string name="brink_msg_playing_on_a1b4b9">A\' cluich air: %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Cha b\' urrainn cluich air: %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Cha do fhreagair an glaodhaire</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Cha b\' urrainn liosta nam podcastan a chruthachadh.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Cha b\' urrainn a\' chairt a chruthachadh.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Cha b\' urrainn an còd QR a chruthachadh.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Cha b\' urrainn an clip a chruthachadh.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Cha b\' urrainn an clip video a chruthachadh.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Cha b\' urrainn an geàrr-chunntas agad a chruthachadh.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Cha b\' urrainn an diagnosachd a chruthachadh.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Chaidh tasgadh an t-sruthaidh a ghlanadh</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Tha cuid den fhuaim thasgaidh ga cleachdadh agus chaidh a chumail</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Chaidh luchdadh sìos a chur ris, le dàta mobile ma tha sin riatanach</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Cha b\' urrainn an luchdadh sìos seo a thòiseachadh an-dràsta. Thoir sùil air Wi-Fi agus suidheachaidhean Sàbhaladh Dàta Android.</string>
+    <string name="brink_msg_playing_next_b23445">A\' cluich an ath fhear</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Air a ghluasad gu deireadh Ri thighinn</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Air a chur ri Ri thighinn</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Tha Ri thighinn san òrdugh seo mar-thà</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Chaidh an ciudha a rèiteachadh. Feuchar ris an sàbhaladh a-rithist.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Chaidh an ciudha a rèiteachadh. Cha b\' urrainn eachdraidh an dì-dhèanamh a shàbhaladh.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Chaidh an ciudha a rèiteachadh · Dì-dhèan ann an eachdraidh a\' chiudha</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Dh\'atharraich an ciudha. Fosgail eachdraidh a\' chiudha a-rithist agus feuch a-rithist.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Chaidh Ri thighinn aiseag</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Chan eil episod ri chur ris</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Cha b\' urrainn eachdraidh an dì-dhèanamh a shàbhaladh</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Chaidh an earrann a chomharrachadh le comharra-leabhair</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Tha comharra-leabhair air a\' mhòmaid seo mar-thà</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Chaidh gach episod a chluich mar-thà</string>
+    <string name="brink_msg_download_removed_9f4bbd">Chaidh an luchdadh sìos a thoirt air falbh</string>
+    <string name="brink_msg_download_cancelled_ba5475">Chaidh an luchdadh sìos a chur dheth</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Chaidh rudeigin ceàrr. Feuch a-rithist.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Chan eil episod ùr ann</string>
+    <string name="brink_msg_following_772802">A\' leantainn: %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Mar-thà ann an: %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">an clàr-cluiche</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Measgachadh air. Thèid episod air thuaiream à Ri thighinn a chluich an uair sin.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Measgachadh dheth</string>
+    <string name="brink_msg_added_to_b5883c">Air a chur ri: %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Chaidh leabharlann Google aiseag</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Chaidh leabharlann iPhone ion-phortadh: %1$s, %2$s agus %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Chaidh an leabharlann roimhe aiseag</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Chaidh an lethbhreac-glèidhidh aiseag. Faodar an leabharlann roimhe aiseag o Lethbhreac-glèidhidh na Leabharlainne.</string>
+    <string name="brink_msg_file_deleted_80bb63">Chaidh am faidhle a sguabadh às</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Lean podcastan gus am inbhir agad a thogail</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Tha na podcastan agad ùraichte</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Feuch a-rithist podcastan nach eil rim faighinn</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Cha b\' urrainn na fo-sgrìobhaidhean às-phortadh. Feuch ris am faidhle a shàbhaladh a-rithist.</string>
+    <string name="brink_msg_unfollowed_ca1081">Sguir thu de leantainn: %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">tionndadh nas tràithe de Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">An aisig thu an leabharlann roimhe?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">An cuir thu an leabharlann seo na àite?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Bheir seo air ais an leabharlann o ro d\' aiseag mu dheireadh. Thèid an leabharlann làithreach agad a chumail mar lethbhreac aiseig.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Tha %2$s, %3$s agus %4$s san lethbhreac-glèidhidh (%1$s), còmhla ri adhartas na h-èisteachd agad. Thèid liostaichean episod ath-luchdadh o inbhir gach podcast. Cuiridh e an leabharlann, a\' phròifil agus na roghainnean agad na àite. Thèid an leabharlann làithreach agad a chumail mar lethbhreac aiseig. Fanaidh faidhlichean fuaime air am fòn seo.</string>
+    <string name="brink_msg_recover_4addbf">Aisig</string>
+    <string name="brink_msg_replace_library_d569e7">Cuir an leabharlann na àite</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d episod air a chur san tasglann</item>
+        <item quantity="two">%1$d episod air a chur san tasglann</item>
+        <item quantity="few">%1$d episodan air an cur san tasglann</item>
+        <item quantity="other">%1$d episod air a chur san tasglann</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d episod air a thoirt às an tasglann</item>
+        <item quantity="two">%1$d episod air a thoirt às an tasglann</item>
+        <item quantity="few">%1$d episodan air an toirt às an tasglann</item>
+        <item quantity="other">%1$d episod air a thoirt às an tasglann</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d episod ri chluich an ath-rèir</item>
+        <item quantity="two">%1$d episod ri chluich an ath-rèir</item>
+        <item quantity="few">%1$d episodan ri chluich an ath-rèir</item>
+        <item quantity="other">%1$d episod ri chluich an ath-rèir</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d episod air a chur ri Ri thighinn</item>
+        <item quantity="two">%1$d episod air a chur ri Ri thighinn</item>
+        <item quantity="few">%1$d episodan air an cur ri Ri thighinn</item>
+        <item quantity="other">%1$d episod air a chur ri Ri thighinn</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d episod air a thoirt à Ri thighinn</item>
+        <item quantity="two">%1$d episod air a thoirt à Ri thighinn</item>
+        <item quantity="few">%1$d episodan air an toirt à Ri thighinn</item>
+        <item quantity="other">%1$d episod air a thoirt à Ri thighinn</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d episod air a chomharrachadh mar air a chluich</item>
+        <item quantity="two">%1$d episod air a chomharrachadh mar air a chluich</item>
+        <item quantity="few">%1$d episodan air an comharrachadh mar air an cluich</item>
+        <item quantity="other">%1$d episod air a chomharrachadh mar air a chluich</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d episod air a chomharrachadh mar nach deach a chluich</item>
+        <item quantity="two">%1$d episod air a chomharrachadh mar nach deach a chluich</item>
+        <item quantity="few">%1$d episodan air an comharrachadh mar nach deach an cluich</item>
+        <item quantity="other">%1$d episod air a chomharrachadh mar nach deach a chluich</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d episod air a chomharrachadh mar As toil leam</item>
+        <item quantity="two">%1$d episod air a chomharrachadh mar As toil leam</item>
+        <item quantity="few">%1$d episodan air an comharrachadh mar As toil leam</item>
+        <item quantity="other">%1$d episod air a chomharrachadh mar As toil leam</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d episod nach eil As toil leam tuilleadh</item>
+        <item quantity="two">%1$d episod nach eil As toil leam tuilleadh</item>
+        <item quantity="few">%1$d episodan nach eil As toil leam tuilleadh</item>
+        <item quantity="other">%1$d episod nach eil As toil leam tuilleadh</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d luchdadh sìos air a chur ris</item>
+        <item quantity="two">%1$d luchdadh sìos air a chur ris</item>
+        <item quantity="few">%1$d luchdaidhean sìos air an cur ris</item>
+        <item quantity="other">%1$d luchdadh sìos air a chur ris</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d luchdadh sìos air a thoirt air falbh</item>
+        <item quantity="two">%1$d luchdadh sìos air a thoirt air falbh</item>
+        <item quantity="few">%1$d luchdaidhean sìos air an toirt air falbh</item>
+        <item quantity="other">%1$d luchdadh sìos air a thoirt air falbh</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d air a chumail airson cluich</item>
+        <item quantity="two">%1$d air a chumail airson cluich</item>
+        <item quantity="few">%1$d air an cumail airson cluich</item>
+        <item quantity="other">%1$d air a chumail airson cluich</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d luchdadh sìos air ùrachadh</item>
+        <item quantity="two">%1$d luchdadh sìos air ùrachadh</item>
+        <item quantity="few">%1$d luchdaidhean sìos air ùrachadh</item>
+        <item quantity="other">%1$d luchdadh sìos air ùrachadh</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d luchdadh sìos air a ghluasad</item>
+        <item quantity="two">%1$d luchdadh sìos air a ghluasad</item>
+        <item quantity="few">%1$d luchdaidhean sìos air an gluasad</item>
+        <item quantity="other">%1$d luchdadh sìos air a ghluasad</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">Dh\'fhan %1$d san ionad thùsail</item>
+        <item quantity="two">Dh\'fhan %1$d san ionad thùsail</item>
+        <item quantity="few">Dh\'fhan %1$d san ionad thùsail</item>
+        <item quantity="other">Dh\'fhan %1$d san ionad thùsail</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d air a chur ri Ri thighinn</item>
+        <item quantity="two">%1$d air a chur ri Ri thighinn</item>
+        <item quantity="few">%1$d air an cur ri Ri thighinn</item>
+        <item quantity="other">%1$d air a chur ri Ri thighinn</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d episod nach eil rim faighinn air a leum</item>
+        <item quantity="two">%1$d episod nach eil rim faighinn air a leum</item>
+        <item quantity="few">%1$d episodan nach eil rim faighinn air an leum</item>
+        <item quantity="other">%1$d episod nach eil rim faighinn air a leum</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d episod ùr</item>
+        <item quantity="two">%1$d episod ùr</item>
+        <item quantity="few">%1$d episodan ùra</item>
+        <item quantity="other">%1$d episod ùr</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d air a leum no nach eil rim faighinn</item>
+        <item quantity="two">%1$d air a leum no nach eil rim faighinn</item>
+        <item quantity="few">%1$d air an leum no nach eil rim faighinn</item>
+        <item quantity="other">%1$d air a leum no nach eil rim faighinn</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d episod air a chur ri: %2$s</item>
+        <item quantity="two">%1$d episod air a chur ri: %2$s</item>
+        <item quantity="few">%1$d episodan air an cur ri: %2$s</item>
+        <item quantity="other">%1$d episod air a chur ri: %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d episod air a shàbhaladh ann an “%2$s”</item>
+        <item quantity="two">%1$d episod air a shàbhaladh ann an “%2$s”</item>
+        <item quantity="few">%1$d episodan air an sàbhaladh ann an “%2$s”</item>
+        <item quantity="other">%1$d episod air a shàbhaladh ann an “%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d podcast</item>
+        <item quantity="two">%1$d podcast</item>
+        <item quantity="few">%1$d podcastan</item>
+        <item quantity="other">%1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d clàr-cluiche</item>
+        <item quantity="two">%1$d chlàr-cluiche</item>
+        <item quantity="few">%1$d clàran-cluiche</item>
+        <item quantity="other">%1$d clàr-cluiche</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d chomharra-leabhair</item>
+        <item quantity="two">%1$d chomharra-leabhair</item>
+        <item quantity="few">%1$d comharran-leabhair</item>
+        <item quantity="other">%1$d comharra-leabhair</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d podcast air a leantainn</item>
+        <item quantity="two">%1$d podcast air a leantainn</item>
+        <item quantity="few">%1$d podcastan air an leantainn</item>
+        <item quantity="other">%1$d podcast air a leantainn</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d air a leantainn mar-thà</item>
+        <item quantity="two">%1$d air a leantainn mar-thà</item>
+        <item quantity="few">%1$d air an leantainn mar-thà</item>
+        <item quantity="other">%1$d air a leantainn mar-thà</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d nach eil rim faighinn</item>
+        <item quantity="two">%1$d nach eil rim faighinn</item>
+        <item quantity="few">%1$d nach eil rim faighinn</item>
+        <item quantity="other">%1$d nach eil rim faighinn</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d fhaidhle air a sguabadh às</item>
+        <item quantity="two">%1$d fhaidhle air a sguabadh às</item>
+        <item quantity="few">%1$d faidhlichean air an sguabadh às</item>
+        <item quantity="other">%1$d faidhle air a sguabadh às</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d à %2$d phodcast air ùrachadh</item>
+        <item quantity="two">%1$d à %2$d phodcast air ùrachadh</item>
+        <item quantity="few">%1$d à %2$d podcastan air ùrachadh</item>
+        <item quantity="other">%1$d à %2$d podcast air ùrachadh</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ga ath-nuadhachadh mar-thà</item>
+        <item quantity="two">%1$d ga ath-nuadhachadh mar-thà</item>
+        <item quantity="few">%1$d gan ath-nuadhachadh mar-thà</item>
+        <item quantity="other">%1$d ga ath-nuadhachadh mar-thà</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">Chan eil inbhir foillsichear aig %1$d</item>
+        <item quantity="two">Chan eil inbhir foillsichear aig %1$d</item>
+        <item quantity="few">Chan eil inbhir foillsichear aig %1$d</item>
+        <item quantity="other">Chan eil inbhir foillsichear aig %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">%1$d fo-sgrìobhadh podcast air a às-phortadh.</item>
+        <item quantity="two">%1$d fo-sgrìobhadh podcast air an às-phortadh.</item>
+        <item quantity="few">%1$d fo-sgrìobhaidhean podcast air an às-phortadh.</item>
+        <item quantity="other">%1$d fo-sgrìobhadh podcast air a às-phortadh.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcast air a leantainn</item>
+        <item quantity="two">%1$d podcast air a leantainn</item>
+        <item quantity="few">%1$d podcastan air an leantainn</item>
+        <item quantity="other">%1$d podcast air a leantainn</item>
+    </plurals>
+</resources>

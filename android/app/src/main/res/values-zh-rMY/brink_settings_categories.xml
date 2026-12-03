@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">速度、声音和跳过</string>
+    <string name="brink_settings_category_general_summary">默认收听速度、音频效果和跳过按钮</string>
+    <string name="brink_settings_category_playback">播放与睡前模式</string>
+    <string name="brink_settings_category_playback_summary">自动播放、续播、定时器和播放器显示</string>
+    <string name="brink_settings_category_up_next_summary">点按操作、随机播放和队列滑动操作</string>
+    <string name="brink_settings_category_home_sections_summary">显示或隐藏“继续收听”栏</string>
+    <string name="brink_settings_category_notifications_summary">媒体控制、锁定屏幕和新单集</string>
+    <string name="brink_settings_category_appearance">外观与手感</string>
+    <string name="brink_settings_category_appearance_summary">主题、封面、小组件和快捷方式</string>
+    <string name="brink_settings_category_inbox">单集列表</string>
+    <string name="brink_settings_category_inbox_summary">单集按钮、发布时间范围、分组和筛选条件</string>
+    <string name="brink_settings_category_storage">存储与数据</string>
+    <string name="brink_settings_category_storage_summary">用量、清理、位置和移动数据</string>
+    <string name="brink_settings_category_auto_archive">自动归档</string>
+    <string name="brink_settings_category_auto_archive_summary">归档已播放和长期未播放的单集</string>
+    <string name="brink_settings_category_auto_download_summary">待播清单、新单集、播放列表和上限</string>
+    <string name="brink_settings_category_auto_add">自动加入待播清单</string>
+    <string name="brink_settings_category_auto_add_summary">从所选播客添加新发布的内容</string>
+    <string name="brink_settings_category_headphones_summary">上一个和下一个按钮、书签提示音</string>
+    <string name="brink_settings_category_import_export">OPML、其他应用和备份</string>
+    <string name="brink_settings_category_import_export_summary">导入与导出</string>
+    <string name="brink_settings_category_privacy_summary">Brink 保留的内容及位置</string>
+    <string name="brink_settings_category_advanced_summary">定位精度和缓存</string>
+    <string name="brink_settings_category_help">帮助与反馈</string>
+    <string name="brink_settings_category_help_summary">播放问题和诊断信息</string>
+    <string name="brink_settings_category_about_summary">为 Brink 评分、许可证和版本</string>
+    <string name="brink_settings_group_general">常规</string>
+    <string name="brink_settings_group_queue">你的队列</string>
+    <string name="brink_settings_group_storage">下载与存储</string>
+    <string name="brink_settings_group_privacy">隐私与高级</string>
+    <string name="brink_settings_group_help">帮助与支持</string>
+</resources>

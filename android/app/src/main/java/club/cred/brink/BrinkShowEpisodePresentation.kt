@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 
 internal data class BrinkShowEpisodePresentation(
     val index: BrinkShowEpisodeQueries.BrowseIndex?, val visibleCount: Int, val loading: Boolean,
-    val error: String?, val more: () -> Unit, val retry: () -> Unit, val previewAt: (Int) -> Episode?,
+    @androidx.annotation.StringRes val error: Int?, val more: () -> Unit, val retry: () -> Unit, val previewAt: (Int) -> Episode?,
 ) {
     val total: Int get() = index?.count ?: 0
     val rowCount: Int get() = index?.rowCount(visibleCount) ?: 0
@@ -28,7 +28,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
     val legacyOrder = state.showPreferences[show.id]?.sortOrder ?: BrinkShowSortOrder.Newest
     val epoch = BrinkStorage.restoreEpoch()
     var refresh by remember(show.id) { mutableIntStateOf(0) }
-    var settingsError by remember(show.id, epoch) { mutableStateOf<String?>(null) }
+    var settingsError by remember(show.id, epoch) { mutableStateOf<Int?>(null) }
     val memoryKey = remember(show.id, epoch, filter, includeArchived) { BrinkPageMemory.key("show:${show.id}:$filter:$includeArchived") }
     val memory = remember(memoryKey) { BrinkShowPageMemory.get(memoryKey) }
     val display by key(show.id, epoch) { produceState(memory?.display, legacyOrder, state.showDisplayVersion, refresh) {
@@ -36,7 +36,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
         try {
             value = withContext(Dispatchers.IO) { BrinkShowDisplayStore.effective(context, show.id, legacyOrder).settings }
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { settingsError = "Episode display settings could not load." }
+        catch (_: Exception) { settingsError = R.string.brink_ui2_episode_display_failed }
     } }
     val grouping = display?.grouping
     val archived = if (filter == "Completed" || includeArchived && filter == "Episodes") emptySet() else state.archived
@@ -68,7 +68,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
     var index by remember(show.id, epoch, filter, display) {
         mutableStateOf(memory?.takeIf { it.display == display }?.index)
     }
-    var error by remember(show.id, epoch, filter, display) { mutableStateOf<String?>(null) }
+    var error by remember(show.id, epoch, filter, display) { mutableStateOf<Int?>(null) }
     LaunchedEffect(show.id, state.catalogVersion, state.restoring, epoch, filter, display, membership, refresh) {
         val settings = display ?: return@LaunchedEffect
         val members = membership ?: return@LaunchedEffect
@@ -77,7 +77,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
             val query = BrinkShowEpisodeQuery(filter, settings, UUID.randomUUID().toString())
             index = model.indexShowEpisodes(show.id, query, members)
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { error = "Episodes could not load. Try again." }
+        catch (_: Exception) { error = R.string.brink_ui2_episodes_failed }
     }
     val total = index?.count ?: 0
     val visible = minOf(visibleLimit, total)
@@ -105,7 +105,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
             if (settings != null && active != null && held != null) BrinkShowPageMemory.put(memoryKey, BrinkShowPageMemory.Page(settings, active, held.retained()))
         }
     }
-    var pageError by remember(index) { mutableStateOf<String?>(null) }
+    var pageError by remember(index) { mutableStateOf<Int?>(null) }
     LaunchedEffect(index, visible, listState, firstEpisodeRow, refresh) {
         val active = index ?: return@LaunchedEffect
         if (visible == 0) return@LaunchedEffect
@@ -135,7 +135,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
-                if (active.generation == BrinkStorage.playbackRevision().library) pageError = "Episodes could not load. Try again."
+                if (active.generation == BrinkStorage.playbackRevision().library) pageError = R.string.brink_ui2_episodes_failed
             }
         }
     }

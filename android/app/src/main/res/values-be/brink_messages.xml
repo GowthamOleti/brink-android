@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Лаўнчару можа спатрэбіцца крыху часу, каб паказаць новы значок</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Не ўдалося адкрыць выбар файла. Паспрабуйце экспартаваць яшчэ раз.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Верніце падкаст у спіс, перш чым хаваць іншы.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Пазначана як праслуханае</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Плэйліст змяніўся. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Не ўдалося загрузіць апошні эпізод.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Не ўдалося выканаць гэты запыт на прайграванне. Скарыстайцеся пошукам або абярыце эпізод.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Не ўдалося падключыцца да прайгравання. Перазапусціце Brink і паўтарыце спробу.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Не ўдалося захаваць змену. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Не ўдалося захаваць прагрэс праслухоўвання. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Не ўдалося прачытаць захаваны прагрэс праслухоўвання. Ён захаваны для аднаўлення.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Не ўдалося заархіваваць ніводнага эпізоду.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Не ўдалося завяршыць архіваванне ва ўваходных.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Змены ва ўваходных захаваны. Спіс неўзабаве абновіцца.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Не ўдалося завяршыць архіваванне. Выкананыя змены захаваны.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Не ўдалося завяршыць кіраванне загрузкамі. Выкананыя змены захаваны.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Не ўдалося завяршыць перанос загрузак. Ужо перанесеныя загрузкі захаваны.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Няма праграмы, якая можа гэтым падзяліцца.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Ствараем кліп…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Ствараем відэакліп…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Статыстыку праслухоўвання скінута</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Не ўдалося перазапусціць гэты эпізод. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Не ўдалося пачаць прайграванне з гэтага месца. Націсніце «Прайграць» яшчэ раз.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Чарга змянілася. Націсніце «Прайграць» яшчэ раз.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Не ўдалося пачаць прайграванне са зберажэннем чаргі. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Абярыце эпізод, каб пачаць слухаць.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Не ўдалося захаваць гэту змену ў бібліятэцы.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Вокладкі абновяцца па меры з’яўлення</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Не ўдалося абнавіць вокладкі. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Прайграванне змянілася. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Чаргу ачышчана. Аднавіце яе з гісторыі чаргі.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Не ўдалося завяршыць прайграванне. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Не ўдалося бяспечна прапусціць гэты рэкламны раздзел.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Прайграванне змянілася. Адкрыйце дзеянні эпізоду яшчэ раз.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Не ўдалося завяршыць дзеянне з эпізодам. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Чаргу зменена, але не ўдалося захаваць гісторыю адмены.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Не ўдалося адсартаваць чаргу. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Гэта гісторыя чаргі адносіцца да больш старой бібліятэкі.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Не ўдалося аднавіць гісторыю чаргі. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Выдалена з чаргі</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Прайграванне змянілася перад зменай чаргі. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Не ўдалося дадаць закладку на гэты ўрывак.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Не ўдалося выдаліць папку закладак. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Гісторыю праслухоўвання ачышчана</string>
+    <string name="brink_msg_download_added_cb2f53">Загрузку дададзена</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Гэта загрузка выкарыстоўваецца або знаходзіцца ў чарзе. Выдаліце яе з чаргі або спачатку спыніце прайграванне.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Пакіньце выбраным прынамсі адзін раздзел.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Не ўдалося захаваць выбар раздзелаў.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Укажыце сапраўдную назву і падкасты для гэтай калекцыі.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Перш чым выдаляць гэту папку, змяніце разумныя плэйлісты, якія яе выкарыстоўваюць.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Не ўдалося загрузіць выбраныя эпізоды.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Абярыце эпізоды, даступныя ў гэтай бібліятэцы.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Не ўдалося завяршыць масавае дзеянне. Выкананыя змены захаваны.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Чарга пустая.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Не ўдалося захаваць парадак плэйліста. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Рэзервовую копію бібліятэкі экспартавана. Імпартаваныя аўдыяфайлы застаюцца на гэтай прыладзе.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Бібліятэку адноўлена з рэзервовай копіі Android.</string>
+    <string name="brink_msg_file_renamed_1610cf">Файл перайменаваны</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Вокладку абноўлена</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Аўдыя імпартавана</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Няма чаго змяняць</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Ніводзін з іх не быў заархіваваны</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Ніводзін з іх не быў у чарзе</string>
+    <string name="brink_msg_these_were_already_played_de8420">Гэтыя эпізоды ўжо праслуханы</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Ніводзін з іх не быў праслуханы</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Гэтыя эпізоды ўжо ў спадабаных</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Ніводзін з іх не дададзены ў спадабаныя</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Гэтыя эпізоды ўжо загружаны</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Ні ў аднаго з іх не было загрузкі для выдалення</string>
+    <string name="brink_msg_episode_archived_e0ad04">Эпізод заархіваваны</string>
+    <string name="brink_msg_episode_unarchived_62130a">Эпізод вернуты з архіва</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Няма эпізодаў для архівавання</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">У гэтым падкасце няма заархіваваных эпізодаў</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">абароненыя або недаступныя загрузкі захаваны</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Усе загрузкі ўжо на месцы</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Новыя загрузкі будуць захоўвацца на SD-карту</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Новыя загрузкі будуць захоўвацца ў памяць тэлефона</string>
+    <string name="brink_msg_playing_on_a1b4b9">Прайграецца на прыладзе: %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Не ўдалося прайграць на прыладзе: %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Калонка не адказала</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Не ўдалося стварыць спіс падкастаў.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Не ўдалося стварыць картку.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Не ўдалося стварыць QR-код.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Не ўдалося стварыць кліп.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Не ўдалося стварыць відэакліп.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Не ўдалося стварыць вынікі.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Не ўдалося стварыць дыягностыку.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Кэш струменевай перадачы ачышчаны</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Частка кэшаванага аўдыя выкарыстоўваецца і была захавана</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Загрузку дададзена, пры неабходнасці праз мабільны інтэрнэт</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Не ўдалося пачаць гэту загрузку зараз. Праверце Wi-Fi і налады эканоміі трафіку Android.</string>
+    <string name="brink_msg_playing_next_b23445">Прайграецца наступным</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Перамешчана ў канец чаргі</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Дададзена ў чаргу</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Чарга ўжо ў такім парадку</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Чарга адсартавана. Захаванне будзе паўторана.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Чарга адсартавана. Не ўдалося захаваць гісторыю адмены.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Чарга адсартавана · Адмена ў гісторыі чаргі</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Чарга змянілася. Зноў адкрыйце гісторыю чаргі і паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Чаргу адноўлена</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Няма эпізодаў для дадання</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Не ўдалося захаваць гісторыю адмены</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Закладку на ўрывак дададзена</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Закладка на гэты момант ужо ёсць</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Усе эпізоды ўжо праслуханы</string>
+    <string name="brink_msg_download_removed_9f4bbd">Загрузку выдалена</string>
+    <string name="brink_msg_download_cancelled_ba5475">Загрузку скасавана</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Нешта пайшло не так. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Няма новых эпізодаў</string>
+    <string name="brink_msg_following_772802">Вы падпісаліся: %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Ужо ў: %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">плэйліст</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Перамешванне ўключана. Наступным прайграецца выпадковы эпізод з чаргі.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Перамешванне выключана</string>
+    <string name="brink_msg_added_to_b5883c">Дададзена ў: %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Бібліятэку Google адноўлена</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Бібліятэку iPhone імпартавана: %1$s, %2$s і %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Папярэднюю бібліятэку адноўлена</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Рэзервовую копію адноўлена. Папярэднюю бібліятэку можна вярнуць у раздзеле «Рэзервовыя копіі бібліятэкі».</string>
+    <string name="brink_msg_file_deleted_80bb63">Файл выдалены</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Падпісвайцеся на падкасты, каб сабраць сваю стужку</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Вашы падкасты актуальныя</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Паўтарыць для недаступных падкастаў</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Не ўдалося экспартаваць падпіскі. Паспрабуйце захаваць файл яшчэ раз.</string>
+    <string name="brink_msg_unfollowed_ca1081">Вы адпісаліся: %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">больш ранняй версіі Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Аднавіць папярэднюю бібліятэку?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Замяніць гэту бібліятэку?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Будзе вернута бібліятэка, якая была да апошняга аднаўлення. Бягучая бібліятэка будзе захавана як копія для аднаўлення.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Рэзервовая копія ад %1$s змяшчае: %2$s, %3$s і %4$s, а таксама ваш прагрэс праслухоўвання. Спісы эпізодаў загрузяцца нанова са стужкі кожнага падкаста. Копія заменіць вашу бібліятэку, профіль і налады. Бягучая бібліятэка будзе захавана як копія для аднаўлення. Аўдыяфайлы застаюцца на гэтым тэлефоне.</string>
+    <string name="brink_msg_recover_4addbf">Аднавіць</string>
+    <string name="brink_msg_replace_library_d569e7">Замяніць бібліятэку</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">Заархівавана: %1$d эпізод</item>
+        <item quantity="few">Заархівавана: %1$d эпізоды</item>
+        <item quantity="many">Заархівавана: %1$d эпізодаў</item>
+        <item quantity="other">Заархівавана: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">Вернута з архіва: %1$d эпізод</item>
+        <item quantity="few">Вернута з архіва: %1$d эпізоды</item>
+        <item quantity="many">Вернута з архіва: %1$d эпізодаў</item>
+        <item quantity="other">Вернута з архіва: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">Наступным прайграецца: %1$d эпізод</item>
+        <item quantity="few">Наступнымі прайграюцца: %1$d эпізоды</item>
+        <item quantity="many">Наступнымі прайграюцца: %1$d эпізодаў</item>
+        <item quantity="other">Наступнымі прайграюцца: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">Дададзена ў чаргу: %1$d эпізод</item>
+        <item quantity="few">Дададзена ў чаргу: %1$d эпізоды</item>
+        <item quantity="many">Дададзена ў чаргу: %1$d эпізодаў</item>
+        <item quantity="other">Дададзена ў чаргу: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">Выдалена з чаргі: %1$d эпізод</item>
+        <item quantity="few">Выдалена з чаргі: %1$d эпізоды</item>
+        <item quantity="many">Выдалена з чаргі: %1$d эпізодаў</item>
+        <item quantity="other">Выдалена з чаргі: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">Пазначана як праслуханае: %1$d эпізод</item>
+        <item quantity="few">Пазначана як праслуханае: %1$d эпізоды</item>
+        <item quantity="many">Пазначана як праслуханае: %1$d эпізодаў</item>
+        <item quantity="other">Пазначана як праслуханае: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">Пазначана як непраслуханае: %1$d эпізод</item>
+        <item quantity="few">Пазначана як непраслуханае: %1$d эпізоды</item>
+        <item quantity="many">Пазначана як непраслуханае: %1$d эпізодаў</item>
+        <item quantity="other">Пазначана як непраслуханае: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">Дададзена ў спадабаныя: %1$d эпізод</item>
+        <item quantity="few">Дададзена ў спадабаныя: %1$d эпізоды</item>
+        <item quantity="many">Дададзена ў спадабаныя: %1$d эпізодаў</item>
+        <item quantity="other">Дададзена ў спадабаныя: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">Выдалена са спадабаных: %1$d эпізод</item>
+        <item quantity="few">Выдалена са спадабаных: %1$d эпізоды</item>
+        <item quantity="many">Выдалена са спадабаных: %1$d эпізодаў</item>
+        <item quantity="other">Выдалена са спадабаных: %1$d эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">Дададзена %1$d загрузка</item>
+        <item quantity="few">Дададзена %1$d загрузкі</item>
+        <item quantity="many">Дададзена %1$d загрузак</item>
+        <item quantity="other">Дададзена %1$d загрузак</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">Выдалена %1$d загрузка</item>
+        <item quantity="few">Выдалена %1$d загрузкі</item>
+        <item quantity="many">Выдалена %1$d загрузак</item>
+        <item quantity="other">Выдалена %1$d загрузак</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">Захавана для прайгравання: %1$d</item>
+        <item quantity="few">Захавана для прайгравання: %1$d</item>
+        <item quantity="many">Захавана для прайгравання: %1$d</item>
+        <item quantity="other">Захавана для прайгравання: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">Абноўлена %1$d загрузка</item>
+        <item quantity="few">Абноўлена %1$d загрузкі</item>
+        <item quantity="many">Абноўлена %1$d загрузак</item>
+        <item quantity="other">Абноўлена %1$d загрузак</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Перанесена %1$d загрузка</item>
+        <item quantity="few">Перанесена %1$d загрузкі</item>
+        <item quantity="many">Перанесена %1$d загрузак</item>
+        <item quantity="other">Перанесена %1$d загрузак</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">Засталося ў першапачатковым месцы: %1$d</item>
+        <item quantity="few">Засталося ў першапачатковым месцы: %1$d</item>
+        <item quantity="many">Засталося ў першапачатковым месцы: %1$d</item>
+        <item quantity="other">Засталося ў першапачатковым месцы: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Дададзена ў чаргу: %1$d</item>
+        <item quantity="few">Дададзена ў чаргу: %1$d</item>
+        <item quantity="many">Дададзена ў чаргу: %1$d</item>
+        <item quantity="other">Дададзена ў чаргу: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">Прапушчаны %1$d недаступны эпізод</item>
+        <item quantity="few">Прапушчана %1$d недаступныя эпізоды</item>
+        <item quantity="many">Прапушчана %1$d недаступных эпізодаў</item>
+        <item quantity="other">Прапушчана %1$d недаступных эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d новы эпізод</item>
+        <item quantity="few">%1$d новыя эпізоды</item>
+        <item quantity="many">%1$d новых эпізодаў</item>
+        <item quantity="other">%1$d новых эпізодаў</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">Прапушчана або недаступна: %1$d</item>
+        <item quantity="few">Прапушчана або недаступна: %1$d</item>
+        <item quantity="many">Прапушчана або недаступна: %1$d</item>
+        <item quantity="other">Прапушчана або недаступна: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Дададзены %1$d эпізод у: %2$s</item>
+        <item quantity="few">Дададзена %1$d эпізоды ў: %2$s</item>
+        <item quantity="many">Дададзена %1$d эпізодаў у: %2$s</item>
+        <item quantity="other">Дададзена %1$d эпізодаў у: %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Захаваны %1$d эпізод у «%2$s»</item>
+        <item quantity="few">Захавана %1$d эпізоды ў «%2$s»</item>
+        <item quantity="many">Захавана %1$d эпізодаў у «%2$s»</item>
+        <item quantity="other">Захавана %1$d эпізодаў у «%2$s»</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d падкаст</item>
+        <item quantity="few">%1$d падкасты</item>
+        <item quantity="many">%1$d падкастаў</item>
+        <item quantity="other">%1$d падкастаў</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d плэйліст</item>
+        <item quantity="few">%1$d плэйлісты</item>
+        <item quantity="many">%1$d плэйлістаў</item>
+        <item quantity="other">%1$d плэйлістаў</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d закладка</item>
+        <item quantity="few">%1$d закладкі</item>
+        <item quantity="many">%1$d закладак</item>
+        <item quantity="other">%1$d закладак</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Вы падпісаліся на %1$d падкаст</item>
+        <item quantity="few">Вы падпісаліся на %1$d падкасты</item>
+        <item quantity="many">Вы падпісаліся на %1$d падкастаў</item>
+        <item quantity="other">Вы падпісаліся на %1$d падкастаў</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">Ужо ў падпісках: %1$d</item>
+        <item quantity="few">Ужо ў падпісках: %1$d</item>
+        <item quantity="many">Ужо ў падпісках: %1$d</item>
+        <item quantity="other">Ужо ў падпісках: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">Недаступна: %1$d</item>
+        <item quantity="few">Недаступна: %1$d</item>
+        <item quantity="many">Недаступна: %1$d</item>
+        <item quantity="other">Недаступна: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">Выдалены %1$d файл</item>
+        <item quantity="few">Выдалена %1$d файлы</item>
+        <item quantity="many">Выдалена %1$d файлаў</item>
+        <item quantity="other">Выдалена %1$d файлаў</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">Абноўлена %1$d з %2$d падкастаў</item>
+        <item quantity="few">Абноўлена %1$d з %2$d падкастаў</item>
+        <item quantity="many">Абноўлена %1$d з %2$d падкастаў</item>
+        <item quantity="other">Абноўлена %1$d з %2$d падкастаў</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">Ужо абнаўляецца: %1$d</item>
+        <item quantity="few">Ужо абнаўляецца: %1$d</item>
+        <item quantity="many">Ужо абнаўляецца: %1$d</item>
+        <item quantity="other">Ужо абнаўляецца: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">Без стужкі выдаўца: %1$d</item>
+        <item quantity="few">Без стужкі выдаўца: %1$d</item>
+        <item quantity="many">Без стужкі выдаўца: %1$d</item>
+        <item quantity="other">Без стужкі выдаўца: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Экспартавана %1$d падпіска на падкасты.</item>
+        <item quantity="few">Экспартавана %1$d падпіскі на падкасты.</item>
+        <item quantity="many">Экспартавана %1$d падпісак на падкасты.</item>
+        <item quantity="other">Экспартавана %1$d падпісак на падкасты.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d падкаст у падпісках</item>
+        <item quantity="few">%1$d падкасты ў падпісках</item>
+        <item quantity="many">%1$d падкастаў у падпісках</item>
+        <item quantity="other">%1$d падкастаў у падпісках</item>
+    </plurals>
+</resources>

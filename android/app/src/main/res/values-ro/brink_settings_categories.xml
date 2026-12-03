@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Viteză, sunet și salt</string>
+    <string name="brink_settings_category_general_summary">Viteza implicită de ascultare, efecte audio și butoane de salt</string>
+    <string name="brink_settings_category_playback">Redare și Ora de culcare</string>
+    <string name="brink_settings_category_playback_summary">Redare automată, reluare, temporizatoare și afișarea player-ului</string>
+    <string name="brink_settings_category_up_next_summary">Acțiune la atingere, amestecare și acțiuni de glisare pentru coadă</string>
+    <string name="brink_settings_category_home_sections_summary">Afișează sau ascunde secțiunea Continuă ascultarea</string>
+    <string name="brink_settings_category_notifications_summary">Comenzi media, ecran de blocare și episoade noi</string>
+    <string name="brink_settings_category_appearance">Aspect</string>
+    <string name="brink_settings_category_appearance_summary">Temă, coperți, widgeturi și comenzi rapide</string>
+    <string name="brink_settings_category_inbox">Liste de episoade</string>
+    <string name="brink_settings_category_inbox_summary">Butoane pentru episoade, intervale de lansare, grupare și filtre</string>
+    <string name="brink_settings_category_storage">Stocare și date</string>
+    <string name="brink_settings_category_storage_summary">Utilizare, curățare, locație și date mobile</string>
+    <string name="brink_settings_category_auto_archive">Arhivare automată</string>
+    <string name="brink_settings_category_auto_archive_summary">Arhivează episoadele ascultate și inactive</string>
+    <string name="brink_settings_category_auto_download_summary">Urmează, episoade noi, playlisturi și limite</string>
+    <string name="brink_settings_category_auto_add">Adăugare automată în Urmează</string>
+    <string name="brink_settings_category_auto_add_summary">Adaugă noutățile de la podcasturile alese</string>
+    <string name="brink_settings_category_headphones_summary">Butoane pentru anterior și următor, sunetul marcajelor</string>
+    <string name="brink_settings_category_import_export">Import și export</string>
+    <string name="brink_settings_category_import_export_summary">OPML, alte aplicații și copii de rezervă</string>
+    <string name="brink_settings_category_privacy_summary">Ce păstrează Brink și unde</string>
+    <string name="brink_settings_category_advanced_summary">Precizia căutării și memoria cache</string>
+    <string name="brink_settings_category_help">Ajutor și feedback</string>
+    <string name="brink_settings_category_help_summary">Probleme de redare și diagnosticare</string>
+    <string name="brink_settings_category_about_summary">Evaluează Brink, licențe și versiune</string>
+    <string name="brink_settings_group_general">General</string>
+    <string name="brink_settings_group_queue">Coada ta</string>
+    <string name="brink_settings_group_storage">Descărcări și stocare</string>
+    <string name="brink_settings_group_privacy">Confidențialitate și avansate</string>
+    <string name="brink_settings_group_help">Ajutor și asistență</string>
+</resources>

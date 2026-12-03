@@ -146,7 +146,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
             val key = episode to position
             val existing = bookmarksByPosition[key]
             if (existing == null) {
-                require(note.length <= MAX_BOOKMARK_NOTE_CHARS) { "An iPhone bookmark note is too long. Shorten it on iPhone and export again." }
+                brinkRequire(note.length <= MAX_BOOKMARK_NOTE_CHARS, R.string.brink_ui2_iphone_note_too_long)
                 collectionsBudget.take(episode.length + note.length + 60)
                 val bookmark = JSONObject().put("episode", episode).put("position", position).put("note", note)
                 bookmarks.put(bookmark)
@@ -156,7 +156,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
                 val previous = existing.optString("note")
                 if ("\n\n$note\n\n" !in "\n\n$previous\n\n") {
                     val merged = if (previous.isBlank()) note else "$previous\n\n$note"
-                    require(merged.length <= MAX_BOOKMARK_NOTE_CHARS) { "Notes for an iPhone bookmark are too long to combine. Shorten them on iPhone and export again." }
+                    brinkRequire(merged.length <= MAX_BOOKMARK_NOTE_CHARS, R.string.brink_ui2_iphone_notes_too_long)
                     collectionsBudget.take(merged.length - previous.length)
                     existing.put("note", merged)
                 }
@@ -204,7 +204,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
             val seconds = playbackPreferences.optInt(key)
             if (!prefs.contains(key) && seconds in 5..120) editor.putInt(key, seconds)
         }
-        check(editor.commit()) { "Brink could not save the imported library" }
+        brinkCheck(editor.commit(), R.string.brink_ui2_iphone_save_failed)
 
         val player = BrinkPlaybackStore(context)
         val playback = player.snapshot()
@@ -263,7 +263,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
             }.toList()
         }
 
-    private class Parser(private val db: SQLiteDatabase, private val checkActive: () -> Unit) {
+    private class Parser(private val db: SQLiteDatabase, private val untitledPlaylist: String, private val checkActive: () -> Unit) {
         var date = 0L
         var preferences = JSONObject()
         var total = 0L
@@ -275,7 +275,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
                 when (field) {
                     "schemaVersion" -> {
                         version = reader.nextInt()
-                        require(version == 1) { "This iPhone backup version isn’t supported" }
+                        brinkRequire(version == 1, R.string.brink_ui2_iphone_version_unsupported)
                     }
                     "generatedAt" -> date = date(reader.nextDouble())
                     "library" -> {
@@ -285,9 +285,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
                     else -> reader.skipValue()
                 }
             }
-            require(version == 1 && foundLibrary && reader.peek() == JsonToken.END_DOCUMENT) {
-                "This iPhone backup version isn’t supported"
-            }
+            brinkRequire(version == 1 && foundLibrary && reader.peek() == JsonToken.END_DOCUMENT, R.string.brink_ui2_iphone_version_unsupported)
         }
 
         private fun library(reader: JsonReader) {
@@ -310,7 +308,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
                     else -> reader.skipValue()
                 }
             }
-            require(version == 1 && foundPodcasts) { "This iPhone backup library isn’t supported" }
+            brinkRequire(version == 1 && foundPodcasts, R.string.brink_ui2_iphone_library_unsupported)
         }
 
         private fun podcast(row: JSONObject) {
@@ -383,7 +381,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
                 }
             }
             require(id.isNotBlank() && id.length <= 4096) { "Invalid iPhone playlist identifier" }
-            db.execSQL("UPDATE items SET ref = ?, label = ? WHERE rowid = ?", arrayOf(id, name.ifBlank { "Playlist" }, owner))
+            db.execSQL("UPDATE items SET ref = ?, label = ? WHERE rowid = ?", arrayOf(id, name.ifBlank { untitledPlaylist }, owner))
         }
 
         private fun item(kind: String, ref: String, owner: String = "", label: String = "", at: Long = 0,
@@ -445,7 +443,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
                 db.execSQL("CREATE INDEX episode_identity ON episodes(show_key, audio_key)")
                 db.execSQL("CREATE TABLE items (kind TEXT NOT NULL, ref TEXT NOT NULL, owner TEXT NOT NULL, label TEXT NOT NULL, at INTEGER NOT NULL, position INTEGER NOT NULL, completed INTEGER NOT NULL)")
                 db.execSQL("CREATE INDEX item_source ON items(kind, owner)")
-                val parser = Parser(db, checkActive)
+                val parser = Parser(db, context.getString(R.string.brink_ui_playlist_cd95b4), checkActive)
                 db.beginTransaction()
                 try {
                     expand(input, checkActive) { parser.parse(it) }
@@ -468,18 +466,18 @@ internal class BrinkIphoneLibraryBackup private constructor(
 
         internal fun expand(input: InputStream, checkActive: () -> Unit, parse: (JsonReader) -> Unit) {
             val compressed = LimitedInput(input, MAX_FILE_BYTES, checkActive).buffered()
-            require(magic.all { compressed.read() == it.toInt() }) { "Choose a .brinkbackup file exported from Brink on iPhone" }
+            brinkRequire(magic.all { compressed.read() == it.toInt() }, R.string.brink_ui2_iphone_choose_file)
             // Foundation NSData CompressionAlgorithm.zlib uses RFC 1951 raw DEFLATE.
             val inflater = Inflater(true)
             try {
                 val stream = InflaterInputStream(compressed, inflater, 16 * 1024)
                 BrinkBackupJson.reader(LimitedInput(stream, MAX_EXPANDED_BYTES, checkActive)).use {
                     parse(it)
-                    require(inflater.finished() && inflater.remaining == 0 && compressed.read() == -1) { "The iPhone backup is incomplete or contains trailing data" }
+                    brinkRequire(inflater.finished() && inflater.remaining == 0 && compressed.read() == -1, R.string.brink_ui2_iphone_trailing_data)
                 }
             } catch (failure: IOException) {
                 if (failure is EOFException || failure is ZipException || failure is MalformedJsonException) {
-                    throw IllegalArgumentException("This iPhone backup is damaged or incomplete. Export a new copy from Brink on iPhone and try again.", failure)
+                    throw BrinkUserArgumentFailure(R.string.brink_ui2_iphone_damaged).apply { initCause(failure) }
                 }
                 throw failure
             } finally {
@@ -526,7 +524,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
         }
         private fun consume(count: Int) {
             bytes += count
-            require(bytes <= maximum) { "The iPhone backup exceeds the safe import size" }
+            brinkRequire(bytes <= maximum, R.string.brink_ui2_iphone_too_large)
         }
     }
 }

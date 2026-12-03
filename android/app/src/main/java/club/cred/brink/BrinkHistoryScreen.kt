@@ -4,14 +4,8 @@ package club.cred.brink
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarToday
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -97,20 +91,20 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                     // History couldn't be cleared at all; nothing called clearHistory.
                     var confirmClear by remember { mutableStateOf(false) }
                     val actions: (@Composable () -> Unit)? = if (episodes.isNotEmpty()) ({
-                        BrinkIconActionGroup(listOf(BrinkIconAction(Icons.Default.Checklist,
+                        BrinkIconActionGroup(listOf(BrinkIconAction(BrinkSymbols.Checklist,
                             stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking) { selection.start() },
-                            BrinkIconAction(Icons.Default.DeleteSweep, "Clear history", !state.bulkWorking && !state.restoring) { confirmClear = true }))
+                            BrinkIconAction(BrinkSymbols.DeleteSweep, stringResource(R.string.brink_ui_clear_history_496121), !state.bulkWorking && !state.restoring) { confirmClear = true }))
                     }) else null
                     if (confirmClear) BrinkAlertDialog(onDismissRequest = { confirmClear = false },
-                        title = { Text("Clear listening history?") },
-                        text = { Text("Removes the list of episodes you've played. Saved places, played marks and listening stats stay.") },
-                        confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text("Clear") } },
+                        title = { Text(stringResource(R.string.brink_ui_clear_listening_history_5076df)) },
+                        text = { Text(stringResource(R.string.brink_ui_removes_the_list_of_episodes_you_ve_play_ce59e9)) },
+                        confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
                         dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
                     BrinkPageHeader(brinkUiLabel("Listening history"), Modifier.padding(bottom = BrinkSpacing.large), onBack = onBack, actions = actions)
                 }
                 if (ids.isNotEmpty()) item(key = "history-summary") {
                     BrinkListeningHero(stringResource(R.string.brink_history_episodes), count, caption = null,
-                        Icons.Default.History, MaterialShapes.Cookie6Sided, accent = 2,
+                        BrinkSymbols.History, MaterialShapes.Cookie6Sided, accent = 2,
                         modifier = Modifier.padding(bottom = BrinkSpacing.large))
                 }
                 item(key = "history-search") {
@@ -123,9 +117,9 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                 BrinkRowSkeletons(episode = true)
             } else if (ready != null && episodes.isEmpty() && !failed) item(key = "history-empty") {
                 if (query.isEmpty()) EmptyCollection(stringResource(R.string.brink_history_no_episodes),
-                    stringResource(R.string.brink_history_empty_detail), Icons.Default.History, compact = true)
+                    stringResource(R.string.brink_history_empty_detail), BrinkSymbols.History, compact = true)
                 else EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), stringResource(R.string.brink_history_search_empty),
-                    Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                    BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
                 }
             }
@@ -139,19 +133,14 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                     }
                     BrinkHistoryDate(label, groupIndex, brinkAnimateItem())
                 }
-                itemsIndexed(rows, key = { _, episode -> "episode:${episode.id}" }, contentType = { _, _ -> "history-episode" }) { index, episode ->
-                    val top = if (index == 0) 24.dp else 4.dp
-                    val bottom = if (index == rows.lastIndex) 24.dp else 4.dp
-                    Surface(brinkAnimateItem().fillMaxWidth().padding(bottom = 2.dp),
-                        shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                        EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
-                            { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection, showDivider = false)
-                    }
+                items(rows, key = { "episode:${it.id}" }, contentType = { "history-episode" }) { episode ->
+                    EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
+                        { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection,
+                        modifier = brinkAnimateItem().padding(vertical = BrinkSpacing.small))
                 }
             }
             if (failed) item(key = "history-error") {
-                EmptyCollection(stringResource(R.string.brink_history_search_failed), "", Icons.Default.History, compact = true) {
+                EmptyCollection(stringResource(R.string.brink_history_search_failed), "", BrinkSymbols.History, compact = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087)) { retry++ }
                 }
             } else if (ready?.hasMore == true) item(key = "history-more") {
@@ -176,7 +165,7 @@ private fun BrinkHistoryDate(label: String, index: Int, modifier: Modifier) {
         shape = MaterialTheme.shapes.extraLarge, color = container, contentColor = ink) {
         Row(Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-            Icon(Icons.Default.CalendarToday, null, Modifier.size(16.dp))
+            Icon(BrinkSymbols.CalendarToday, null, Modifier.size(16.dp))
             Text(label, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmallEmphasized)
         }
     }

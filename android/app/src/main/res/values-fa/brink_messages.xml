@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">ممکن است لانچر کمی طول بکشد تا نماد جدید را نشان دهد</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">انتخابگر فایل باز نشد. لطفاً دوباره برون‌بری را امتحان کنید.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">قبل از پنهان کردن پادکست دیگر، یک پادکست را از حالت پنهان درآورید.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">به‌عنوان پخش‌شده علامت زده شد</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">فهرست پخش تغییر کرد. دوباره امتحان کنید.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">آخرین قسمت بارگیری نشد.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">این درخواست پخش انجام نشد. از جست‌وجو استفاده کنید یا یک قسمت انتخاب کنید.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">پخش متصل نشد. برای تلاش دوباره، Brink را دوباره باز کنید.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">تغییر شما ذخیره نشد. لطفاً دوباره امتحان کنید.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">پیشرفت گوش دادن ذخیره نشد. لطفاً دوباره امتحان کنید.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">پیشرفت ذخیره‌شده گوش دادن شما خوانده نشد. برای بازیابی نگه داشته شد.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">هیچ قسمتی بایگانی نشد.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">عمل بایگانی صندوق ورودی کامل نشد.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">تغییرات صندوق ورودی ذخیره شد. فهرست به‌زودی به‌روز می‌شود.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">این عمل بایگانی کامل نشد. تغییرات انجام‌شده حفظ شد.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">مدیریت دانلودها کامل نشد. تغییرات انجام‌شده حفظ شد.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">انتقال دانلودها کامل نشد. دانلودهای منتقل‌شده حفظ شدند.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">هیچ برنامه‌ای نمی‌تواند این را هم‌رسانی کند.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">در حال ساخت کلیپ شما…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">در حال ساخت کلیپ ویدیویی شما…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">آمار گوش دادن بازنشانی شد</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">این قسمت دوباره شروع نشد. لطفاً دوباره امتحان کنید.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">پخش از آن موقعیت شروع نشد. دوباره روی پخش بزنید.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">صف پخش تغییر کرد. دوباره روی پخش بزنید.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">پخش با حفظ صف پخش شروع نشد. لطفاً دوباره امتحان کنید.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">برای شروع گوش دادن، یک قسمت انتخاب کنید.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">تغییر کتابخانه ذخیره نشد.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">تصاویر جلد با ظاهر شدن به‌روز می‌شوند</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">تصویر جلد به‌روز نشد. دوباره امتحان کنید.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">پخش تغییر کرد. دوباره امتحان کنید.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">صف پخش پاک شد. آن را از تاریخچه صف بازیابی کنید.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">پخش پایان نیافت. دوباره امتحان کنید.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">این فصل تبلیغاتی را نمی‌شد با اطمینان رد کرد.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">پخش تغییر کرد. عمل‌های قسمت را دوباره باز کنید.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">عمل‌های قسمت کامل نشدند. دوباره امتحان کنید.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">صف تغییر کرد، اما تاریخچه واگرد آن ذخیره نشد.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">صف پخش مرتب نشد. دوباره امتحان کنید.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">این تاریخچه صف متعلق به یک کتابخانه قدیمی‌تر است.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">تاریخچه صف بازیابی نشد. لطفاً دوباره امتحان کنید.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">از صف پخش حذف شد</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">پخش پیش از ویرایش صف تغییر کرد. لطفاً دوباره امتحان کنید.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">این بخش نشانک‌گذاری نشد.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">پوشه نشانک حذف نشد. دوباره امتحان کنید.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">تاریخچه گوش دادن پاک شد</string>
+    <string name="brink_msg_download_added_cb2f53">دانلود اضافه شد</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">این دانلود در حال استفاده است یا در صف پخش قرار دارد. آن را از صف پخش حذف کنید یا ابتدا پخش را پایان دهید.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">دست‌کم یک فصل را انتخاب‌شده نگه دارید.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">انتخاب فصل ذخیره نشد.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">برای این مجموعه یک نام معتبر و پادکست‌ها را انتخاب کنید.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">پیش از حذف این پوشه، فهرست‌های پخش هوشمندی را که از آن استفاده می‌کنند ویرایش کنید.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">قسمت‌های انتخاب‌شده بارگیری نشدند.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">قسمت‌هایی را انتخاب کنید که در این کتابخانه موجودند.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">عمل گروهی کامل نشد. تغییرات انجام‌شده شما حفظ شد.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">صف پخش خالی است.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">ترتیب فهرست پخش ذخیره نشد. دوباره امتحان کنید.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">پشتیبان کتابخانه برون‌بری شد. فایل‌های صوتی درون‌ریزی‌شده در این دستگاه می‌مانند.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">کتابخانه شما از پشتیبان Android بازیابی شد.</string>
+    <string name="brink_msg_file_renamed_1610cf">نام فایل تغییر کرد</string>
+    <string name="brink_msg_artwork_updated_42b4cb">تصویر جلد به‌روز شد</string>
+    <string name="brink_msg_audio_imported_d1d5e5">صدا درون‌ریزی شد</string>
+    <string name="brink_msg_nothing_to_change_b0929a">چیزی برای تغییر نیست</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">هیچ‌کدام بایگانی نشدند</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">هیچ‌کدام در صف پخش نبودند</string>
+    <string name="brink_msg_these_were_already_played_de8420">این‌ها قبلاً پخش شده‌اند</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">هیچ‌کدام به‌عنوان پخش‌شده علامت زده نشدند</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">این‌ها قبلاً پسندیده شده‌اند</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">هیچ‌کدام پسندیده نشدند</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">این‌ها قبلاً دانلود شده‌اند</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">هیچ‌کدام دانلودی برای حذف نداشتند</string>
+    <string name="brink_msg_episode_archived_e0ad04">قسمت بایگانی شد</string>
+    <string name="brink_msg_episode_unarchived_62130a">قسمت از بایگانی درآمد</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">قسمتی برای بایگانی نیست</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">قسمت بایگانی‌شده‌ای در این پادکست نیست</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">دانلودهای محافظت‌شده یا در دسترس‌نبودنی نگه داشته شدند</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">همه دانلودها از قبل موجودند</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">دانلودهای جدید در کارت SD ذخیره می‌شوند</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">دانلودهای جدید در حافظه تلفن ذخیره می‌شوند</string>
+    <string name="brink_msg_playing_on_a1b4b9">در حال پخش در %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">پخش در %1$s ممکن نشد</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">بلندگو پاسخ نداد</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">فهرست پادکست‌ها ساخته نشد.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">کارت ساخته نشد.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">کد QR ساخته نشد.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">کلیپ ساخته نشد.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">کلیپ ویدیویی ساخته نشد.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">خلاصه شما ساخته نشد.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">گزارش عیب‌یابی ساخته نشد.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">حافظه پنهان پخش جریانی پاک شد</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">بخشی از صدای ذخیره‌شده در حال استفاده است و نگه داشته شد</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">دانلود اضافه شد، در صورت نیاز با داده تلفن همراه</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">این دانلود اکنون شروع نشد. تنظیمات Wi-Fi و صرفه‌جویی داده Android را بررسی کنید.</string>
+    <string name="brink_msg_playing_next_b23445">بعدی پخش می‌شود</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">به انتهای صف پخش منتقل شد</string>
+    <string name="brink_msg_added_to_up_next_a2f639">به صف پخش اضافه شد</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">صف پخش از قبل به همین ترتیب است</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">صف مرتب شد. ذخیره دوباره تلاش می‌شود.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">صف مرتب شد. تاریخچه واگرد ذخیره نشد.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">صف مرتب شد · واگرد در تاریخچه صف</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">صف تغییر کرد. تاریخچه صف را دوباره باز کنید و امتحان کنید.</string>
+    <string name="brink_msg_up_next_restored_4bc669">صف پخش بازیابی شد</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">قسمتی برای افزودن نیست</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">تاریخچه واگرد ذخیره نشد</string>
+    <string name="brink_msg_passage_bookmarked_70066d">بخش نشانک‌گذاری شد</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">این لحظه قبلاً نشانک‌گذاری شده است</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">همه قسمت‌ها قبلاً پخش شده‌اند</string>
+    <string name="brink_msg_download_removed_9f4bbd">دانلود حذف شد</string>
+    <string name="brink_msg_download_cancelled_ba5475">دانلود لغو شد</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">مشکلی پیش آمد. لطفاً دوباره امتحان کنید.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">قسمت جدیدی نیست</string>
+    <string name="brink_msg_following_772802">%1$s دنبال می‌شود</string>
+    <string name="brink_msg_already_in_2ba27c">قبلاً در %1$s است</string>
+    <string name="brink_msg_the_playlist_0bed1e">فهرست پخش</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">پخش تصادفی روشن شد. یک قسمت تصادفی از صف پخش بعدی پخش می‌شود.</string>
+    <string name="brink_msg_shuffle_off_e59f97">پخش تصادفی خاموش شد</string>
+    <string name="brink_msg_added_to_b5883c">به %1$s اضافه شد</string>
+    <string name="brink_msg_google_library_restored_4c75c3">کتابخانه Google بازیابی شد</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">کتابخانه iPhone درون‌ریزی شد: %1$s، %2$s و %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">کتابخانه قبلی بازیابی شد</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">پشتیبان بازیابی شد. کتابخانه قبلی شما از پشتیبان کتابخانه قابل بازیابی است.</string>
+    <string name="brink_msg_file_deleted_80bb63">فایل حذف شد</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">برای ساختن فید خود، پادکست‌ها را دنبال کنید</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">پادکست‌های شما به‌روز هستند</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">تلاش دوباره برای پادکست‌های در دسترس‌نبودنی</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">اشتراک‌ها برون‌بری نشدند. دوباره فایل را ذخیره کنید.</string>
+    <string name="brink_msg_unfollowed_ca1081">دنبال کردن %1$s لغو شد</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">نسخه قدیمی‌تر Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">کتابخانه قبلی بازیابی شود؟</string>
+    <string name="brink_msg_replace_this_library_cf0d81">این کتابخانه جایگزین شود؟</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">این کار کتابخانه پیش از آخرین بازیابی شما را برمی‌گرداند. کتابخانه فعلی شما به‌عنوان نسخه بازیابی نگه داشته می‌شود.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">پشتیبان %1$s شامل %2$s، %3$s و %4$s همراه با پیشرفت گوش دادن شماست. فهرست قسمت‌ها از فید هر پادکست دوباره بارگیری می‌شود. این کار کتابخانه، نمایه و تنظیمات شما را جایگزین می‌کند. کتابخانه فعلی شما به‌عنوان نسخه بازیابی نگه داشته می‌شود. فایل‌های صوتی در این تلفن می‌مانند.</string>
+    <string name="brink_msg_recover_4addbf">بازیابی</string>
+    <string name="brink_msg_replace_library_d569e7">جایگزینی کتابخانه</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d قسمت بایگانی شد</item>
+        <item quantity="other">%1$d قسمت بایگانی شد</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d قسمت از بایگانی درآمد</item>
+        <item quantity="other">%1$d قسمت از بایگانی درآمد</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d قسمت بعدی پخش می‌شود</item>
+        <item quantity="other">%1$d قسمت بعدی پخش می‌شود</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d قسمت به صف پخش اضافه شد</item>
+        <item quantity="other">%1$d قسمت به صف پخش اضافه شد</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d قسمت از صف پخش حذف شد</item>
+        <item quantity="other">%1$d قسمت از صف پخش حذف شد</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d قسمت به‌عنوان پخش‌شده علامت زده شد</item>
+        <item quantity="other">%1$d قسمت به‌عنوان پخش‌شده علامت زده شد</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d قسمت به‌عنوان پخش‌نشده علامت زده شد</item>
+        <item quantity="other">%1$d قسمت به‌عنوان پخش‌نشده علامت زده شد</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d قسمت پسندیده شد</item>
+        <item quantity="other">%1$d قسمت پسندیده شد</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">پسند %1$d قسمت برداشته شد</item>
+        <item quantity="other">پسند %1$d قسمت برداشته شد</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d دانلود اضافه شد</item>
+        <item quantity="other">%1$d دانلود اضافه شد</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d دانلود حذف شد</item>
+        <item quantity="other">%1$d دانلود حذف شد</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d برای پخش نگه داشته شد</item>
+        <item quantity="other">%1$d برای پخش نگه داشته شد</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d دانلود به‌روز شد</item>
+        <item quantity="other">%1$d دانلود به‌روز شد</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">%1$d دانلود منتقل شد</item>
+        <item quantity="other">%1$d دانلود منتقل شد</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d در محل اصلی خود ماند</item>
+        <item quantity="other">%1$d در محل اصلی خود ماند</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">%1$d به صف پخش اضافه شد</item>
+        <item quantity="other">%1$d به صف پخش اضافه شد</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d قسمت در دسترس‌نبودنی رد شد</item>
+        <item quantity="other">%1$d قسمت در دسترس‌نبودنی رد شد</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d قسمت جدید</item>
+        <item quantity="other">%1$d قسمت جدید</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d رد شد یا در دسترس نیست</item>
+        <item quantity="other">%1$d رد شد یا در دسترس نیست</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%1$d قسمت به %2$s اضافه شد</item>
+        <item quantity="other">%1$d قسمت به %2$s اضافه شد</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">%1$d قسمت در «%2$s» ذخیره شد</item>
+        <item quantity="other">%1$d قسمت در «%2$s» ذخیره شد</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d پادکست</item>
+        <item quantity="other">%1$d پادکست</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d فهرست پخش</item>
+        <item quantity="other">%1$d فهرست پخش</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d نشانک</item>
+        <item quantity="other">%1$d نشانک</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">%1$d پادکست دنبال شد</item>
+        <item quantity="other">%1$d پادکست دنبال شد</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d قبلاً دنبال می‌شود</item>
+        <item quantity="other">%1$d قبلاً دنبال می‌شود</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d در دسترس نیست</item>
+        <item quantity="other">%1$d در دسترس نیست</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d فایل حذف شد</item>
+        <item quantity="other">%1$d فایل حذف شد</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">%1$d از %2$d پادکست به‌روز شد</item>
+        <item quantity="other">%1$d از %2$d پادکست به‌روز شد</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d از قبل در حال به‌روزرسانی است</item>
+        <item quantity="other">%1$d از قبل در حال به‌روزرسانی است</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d فید ناشر ندارد</item>
+        <item quantity="other">%1$d فید ناشر ندارد</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">اشتراک %1$d پادکست برون‌بری شد.</item>
+        <item quantity="other">اشتراک %1$d پادکست برون‌بری شد.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d پادکست دنبال‌شده</item>
+        <item quantity="other">%1$d پادکست دنبال‌شده</item>
+    </plurals>
+</resources>

@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Il-launcher tiegħek jista\' jieħu ftit żmien biex juri l-ikona l-ġdida</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Is-selettur tal-fajls ma setax jinfetaħ. Jekk jogħġbok erġa\' pprova esporta.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Uri programm qabel ma taħbi ieħor.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Immarkat bħala mismugħ</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Il-playlist inbidlet. Erġa\' pprova.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">L-aħħar episodju ma setax jitgħabba.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Din it-talba tal-playback ma setgħetx titlesta. Ipprova l-Fittex jew agħżel episodju.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Il-playback ma setax jikkonnettja. Erġa\' fetaħ Brink biex terġa\' tipprova.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Il-bidla tiegħek ma setgħetx tiġi ssejvjata. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Il-progress tas-smigħ ma setax jiġi ssejvjat. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Il-progress tas-smigħ issejvjat ma setax jinqara. Inżamm għall-irkupru.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">L-ebda episodju ma setgħa jiġi arkivjat.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">L-azzjoni tal-arkivju tal-Inbox ma setgħetx titlesta.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Il-bidliet fl-Inbox issejvjaw. Il-lista se tiġi aġġornata dalwaqt.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Din l-azzjoni tal-arkivju ma setgħetx titlesta. Il-bidliet imlestija nżammu.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">L-immaniġġjar tad-downloads ma setax jitlesta. Il-bidliet imlestija nżammu.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">It-trasferiment tad-downloads ma setax jitlesta. Id-downloads li diġà ttrasferew nżammu.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">L-ebda app ma tista\' taqsam dan.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Qed tinħoloq il-clip tiegħek…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Qed jinħoloq il-video clip tiegħek…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">L-istatistiċi tas-smigħ ġew irrisettjati</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Dan l-episodju ma setax jerġa\' jibda. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Il-playback ma setax jibda f\'dik il-pożizzjoni. Itappja Play mill-ġdid.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Up Next inbidel. Itappja Play mill-ġdid.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Il-playback ma setax jibda waqt li jinżamm Up Next. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Agħżel episodju biex tibda tisma\'.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Dik il-bidla fil-librerija ma setgħetx tiġi ssejvjata.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">L-artwork se jiġi aġġornat hekk kif jidher</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">L-artwork ma setax jiġi aġġornat. Erġa\' pprova.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Il-playback inbidel. Erġa\' pprova.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Up Next tbattal. Irrestawrah mill-istorja tal-kju.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Il-playback ma setax jintemm. Erġa\' pprova.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Dan il-kapitlu tar-reklami ma setax jinqabeż bla periklu.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Il-playback inbidel. Erġa\' fetaħ l-azzjonijiet tal-episodju.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">L-azzjonijiet tal-episodju ma setgħux jitlestew. Erġa\' pprova.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Il-kju inbidel, imma l-istorja tal-undo tiegħu ma setgħetx tiġi ssejvjata.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Up Next ma setax jiġi ordnat. Erġa\' pprova.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Din l-istorja tal-kju tappartjeni għal librerija eqdem.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">L-istorja tal-kju ma setgħetx tiġi rrestawrata. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Tneħħa minn Up Next</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Il-playback inbidel qabel it-tibdil tal-kju. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Il-parti ma setgħetx tiġi bookmarkjata.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Il-folder tal-bookmarks ma setax jitħassar. Erġa\' pprova.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">L-istorja tas-smigħ tneħħiet</string>
+    <string name="brink_msg_download_added_cb2f53">Download miżjud</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Dan id-download qed jintuża jew jinsab f\'Up Next. Neħħih minn Up Next jew ibdel il-playback l-ewwel.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Żomm tal-inqas kapitlu wieħed magħżul.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">L-għażla tal-kapitlu ma setgħetx tiġi ssejvjata.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Agħżel isem validu u programmi għal din il-kollezzjoni.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Editja l-smart playlists li jużaw dan il-folder qabel ma tħassru.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">L-episodji magħżula ma setgħux jitgħabbew.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Agħżel episodji disponibbli f\'din il-librerija.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">L-azzjoni bl-ammont ma setgħetx titlesta. Il-bidliet imlestija tiegħek nżammu.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Up Next huwa vojt.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">L-ordni tal-playlist ma setgħetx tiġi ssejvjata. Erġa\' pprova.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Backup tal-librerija esportat. Fajls tal-awdjo importati jibqgħu fuq dan l-apparat.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Il-librerija tiegħek ġiet irrestawrata mill-backup tal-Android tiegħek.</string>
+    <string name="brink_msg_file_renamed_1610cf">Fajl irrinominat</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Artwork aġġornat</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Awdjo importat</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Xejn x\'jinbidel</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">L-ebda minn dawn ma ġie arkivjat</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">L-ebda minn dawn ma kien f\'Up Next</string>
+    <string name="brink_msg_these_were_already_played_de8420">Dawn diġà nstemgħu</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">L-ebda minn dawn ma ġie mmarkat bħala mismugħ</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Dawn diġà għoġbuk</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">L-ebda minn dawn ma għoġbok</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Dawn diġà ġew iddownloadjati</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">L-ebda minn dawn ma kellu download x\'jitneħħa</string>
+    <string name="brink_msg_episode_archived_e0ad04">Episodju arkivjat</string>
+    <string name="brink_msg_episode_unarchived_62130a">Episodju meħud mill-arkivju</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">L-ebda episodju x\'jiġi arkivjat</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">L-ebda episodju arkivjat f\'dan il-programm</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">downloads protetti jew mhux disponibbli nżammu</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Id-downloads kollha diġà qegħdin hemm</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Downloads ġodda se jiġu ssejvjati fuq is-SD card</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Downloads ġodda se jiġu ssejvjati fil-ħażna tat-telefon</string>
+    <string name="brink_msg_playing_on_a1b4b9">Qed jindaqq fuq %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Ma setax jindaqq fuq %1$s</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">L-ispeaker ma weġibx</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Il-lista tal-podcasts ma setgħetx tinħoloq.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Il-kard ma setgħetx tinħoloq.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Il-kodiċi QR ma setax jinħoloq.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Il-clip ma setgħetx tinħoloq.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Il-video clip ma setgħetx tinħoloq.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Ir-rikapitulazzjoni tiegħek ma setgħetx tinħoloq.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Id-dijanjostika ma setgħetx tinħoloq.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Il-cache tal-istreaming tneħħiet</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Xi awdjo fil-cache qed jintuża u nżamm</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Download miżjud bl-użu tad-dejta mobbli jekk ikun hemm bżonn</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Dan id-download ma setax jibda issa. Iċċekkja l-Wi-Fi u s-settings tal-Android Data Saver.</string>
+    <string name="brink_msg_playing_next_b23445">Se jindaqq wara</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Mċaqlaq fl-aħħar ta\' Up Next</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Miżjud ma\' Up Next</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Up Next diġà f\'dan l-ordni</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Kju ordnat. Is-sejvjar se jerġa\' jiġi pprovat.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Kju ordnat. L-istorja tal-undo ma setgħetx tiġi ssejvjata.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Kju ordnat · Undo fl-istorja tal-kju</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Il-kju inbidel. Erġa\' fetaħ l-istorja tal-kju u erġa\' pprova.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Up Next irrestawrat</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">L-ebda episodju x\'jiżdied</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">L-istorja tal-undo ma setgħetx tiġi ssejvjata</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Parti bookmarkjata</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Dan il-mument diġà huwa bookmarkjat</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">L-episodji kollha diġà nstemgħu</string>
+    <string name="brink_msg_download_removed_9f4bbd">Download imneħħi</string>
+    <string name="brink_msg_download_cancelled_ba5475">Download ikkanċellat</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">L-ebda episodju ġdid</string>
+    <string name="brink_msg_following_772802">Qed issegwi %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Diġà f\'%1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">il-playlist</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Shuffle mixgħul. Episodju każwali minn Up Next se jindaqq wara.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Shuffle mitfi</string>
+    <string name="brink_msg_added_to_b5883c">Miżjud ma\' %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Librerija ta\' Google rrestawrata</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Librerija tal-iPhone importata: %1$s, %2$s u %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Librerija preċedenti rkuprata</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Backup irrestawrat. Il-librerija preċedenti tiegħek tista\' tiġi rkuprata minn Library Backup.</string>
+    <string name="brink_msg_file_deleted_80bb63">Fajl imħassar</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Segwi programmi biex tibni l-feed tiegħek</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Il-programmi tiegħek huma aġġornati</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Erġa\' pprova programmi mhux disponibbli</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">L-abbonamenti ma setgħux jiġu esportati. Ipprova ssejvja l-fajl mill-ġdid.</string>
+    <string name="brink_msg_unfollowed_ca1081">Waqaft issegwi %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">verżjoni eqdem ta\' Brink</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Tirkupra l-librerija preċedenti?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Tissostitwixxi din il-librerija?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">Dan se jġib lura l-librerija minn qabel l-aħħar restawr tiegħek. Il-librerija attwali tiegħek se tinżamm bħala kopja ta\' rkupru.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Il-backup minn %1$s fih %2$s, %3$s u %4$s, bil-progress tas-smigħ tiegħek. Il-listi tal-episodji jerġgħu jitgħabbew mill-feed ta\' kull programm. Se jissostitwixxi l-librerija, il-profil u l-preferenzi tiegħek. Il-librerija attwali tiegħek se tinżamm bħala kopja ta\' rkupru. Fajls tal-awdjo jibqgħu fuq dan it-telefon.</string>
+    <string name="brink_msg_recover_4addbf">Irkupra</string>
+    <string name="brink_msg_replace_library_d569e7">Issostitwixxi l-librerija</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d episodju arkivjat</item>
+        <item quantity="two">%1$d episodji arkivjati</item>
+        <item quantity="few">%1$d episodji arkivjati</item>
+        <item quantity="many">%1$d episodju arkivjat</item>
+        <item quantity="other">%1$d episodju arkivjat</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d episodju meħud mill-arkivju</item>
+        <item quantity="two">%1$d episodji meħudin mill-arkivju</item>
+        <item quantity="few">%1$d episodji meħudin mill-arkivju</item>
+        <item quantity="many">%1$d episodju meħud mill-arkivju</item>
+        <item quantity="other">%1$d episodju meħud mill-arkivju</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d episodju se jindaqq wara</item>
+        <item quantity="two">%1$d episodji se jindaqqu wara</item>
+        <item quantity="few">%1$d episodji se jindaqqu wara</item>
+        <item quantity="many">%1$d episodju se jindaqq wara</item>
+        <item quantity="other">%1$d episodju se jindaqq wara</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d episodju miżjud ma\' Up Next</item>
+        <item quantity="two">%1$d episodji miżjudin ma\' Up Next</item>
+        <item quantity="few">%1$d episodji miżjudin ma\' Up Next</item>
+        <item quantity="many">%1$d episodju miżjud ma\' Up Next</item>
+        <item quantity="other">%1$d episodju miżjud ma\' Up Next</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d episodju mneħħi minn Up Next</item>
+        <item quantity="two">%1$d episodji mneħħijin minn Up Next</item>
+        <item quantity="few">%1$d episodji mneħħijin minn Up Next</item>
+        <item quantity="many">%1$d episodju mneħħi minn Up Next</item>
+        <item quantity="other">%1$d episodju mneħħi minn Up Next</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d episodju mmarkat bħala mismugħ</item>
+        <item quantity="two">%1$d episodji mmarkati bħala mismugħin</item>
+        <item quantity="few">%1$d episodji mmarkati bħala mismugħin</item>
+        <item quantity="many">%1$d episodju mmarkat bħala mismugħ</item>
+        <item quantity="other">%1$d episodju mmarkat bħala mismugħ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d episodju mmarkat bħala mhux mismugħ</item>
+        <item quantity="two">%1$d episodji mmarkati bħala mhux mismugħin</item>
+        <item quantity="few">%1$d episodji mmarkati bħala mhux mismugħin</item>
+        <item quantity="many">%1$d episodju mmarkat bħala mhux mismugħ</item>
+        <item quantity="other">%1$d episodju mmarkat bħala mhux mismugħ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d episodju li għoġbok</item>
+        <item quantity="two">%1$d episodji li għoġbuk</item>
+        <item quantity="few">%1$d episodji li għoġbuk</item>
+        <item quantity="many">%1$d episodju li għoġbok</item>
+        <item quantity="other">%1$d episodju li għoġbok</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d episodju li ma għoġbokx aktar</item>
+        <item quantity="two">%1$d episodji li ma għoġbukx aktar</item>
+        <item quantity="few">%1$d episodji li ma għoġbukx aktar</item>
+        <item quantity="many">%1$d episodju li ma għoġbokx aktar</item>
+        <item quantity="other">%1$d episodju li ma għoġbokx aktar</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d download miżjud</item>
+        <item quantity="two">%1$d downloads miżjudin</item>
+        <item quantity="few">%1$d downloads miżjudin</item>
+        <item quantity="many">%1$d download miżjud</item>
+        <item quantity="other">%1$d download miżjud</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d download imneħħi</item>
+        <item quantity="two">%1$d downloads mneħħijin</item>
+        <item quantity="few">%1$d downloads mneħħijin</item>
+        <item quantity="many">%1$d download imneħħi</item>
+        <item quantity="other">%1$d download imneħħi</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d inżamm għall-playback</item>
+        <item quantity="two">%1$d nżammu għall-playback</item>
+        <item quantity="few">%1$d nżammu għall-playback</item>
+        <item quantity="many">%1$d inżamm għall-playback</item>
+        <item quantity="other">%1$d inżamm għall-playback</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d download aġġornat</item>
+        <item quantity="two">%1$d downloads aġġornati</item>
+        <item quantity="few">%1$d downloads aġġornati</item>
+        <item quantity="many">%1$d download aġġornat</item>
+        <item quantity="other">%1$d download aġġornat</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Ċaqlaq %1$d download</item>
+        <item quantity="two">Ċaqlaq %1$d downloads</item>
+        <item quantity="few">Ċaqlaq %1$d downloads</item>
+        <item quantity="many">Ċaqlaq %1$d download</item>
+        <item quantity="other">Ċaqlaq %1$d download</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d baqa\' fil-post oriġinali tiegħu</item>
+        <item quantity="two">%1$d baqgħu fil-post oriġinali tagħhom</item>
+        <item quantity="few">%1$d baqgħu fil-post oriġinali tagħhom</item>
+        <item quantity="many">%1$d baqa\' fil-post oriġinali tiegħu</item>
+        <item quantity="other">%1$d baqa\' fil-post oriġinali tiegħu</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Żdied %1$d ma\' Up Next</item>
+        <item quantity="two">Żdiedu %1$d ma\' Up Next</item>
+        <item quantity="few">Żdiedu %1$d ma\' Up Next</item>
+        <item quantity="many">Żdied %1$d ma\' Up Next</item>
+        <item quantity="other">Żdied %1$d ma\' Up Next</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d episodju mhux disponibbli maqbuż</item>
+        <item quantity="two">%1$d episodji mhux disponibbli maqbużin</item>
+        <item quantity="few">%1$d episodji mhux disponibbli maqbużin</item>
+        <item quantity="many">%1$d episodju mhux disponibbli maqbuż</item>
+        <item quantity="other">%1$d episodju mhux disponibbli maqbuż</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d episodju ġdid</item>
+        <item quantity="two">%1$d episodji ġodda</item>
+        <item quantity="few">%1$d episodji ġodda</item>
+        <item quantity="many">%1$d episodju ġdid</item>
+        <item quantity="other">%1$d episodju ġdid</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d maqbuż jew mhux disponibbli</item>
+        <item quantity="two">%1$d maqbużin jew mhux disponibbli</item>
+        <item quantity="few">%1$d maqbużin jew mhux disponibbli</item>
+        <item quantity="many">%1$d maqbuż jew mhux disponibbli</item>
+        <item quantity="other">%1$d maqbuż jew mhux disponibbli</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Żdied %1$d episodju ma\' %2$s</item>
+        <item quantity="two">Żdiedu %1$d episodji ma\' %2$s</item>
+        <item quantity="few">Żdiedu %1$d episodji ma\' %2$s</item>
+        <item quantity="many">Żdied %1$d episodju ma\' %2$s</item>
+        <item quantity="other">Żdied %1$d episodju ma\' %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Ssejvjat %1$d episodju f\'“%2$s”</item>
+        <item quantity="two">Ssejvjaw %1$d episodji f\'“%2$s”</item>
+        <item quantity="few">Ssejvjaw %1$d episodji f\'“%2$s”</item>
+        <item quantity="many">Ssejvjat %1$d episodju f\'“%2$s”</item>
+        <item quantity="other">Ssejvjat %1$d episodju f\'“%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d programm</item>
+        <item quantity="two">%1$d programmi</item>
+        <item quantity="few">%1$d programmi</item>
+        <item quantity="many">%1$d programm</item>
+        <item quantity="other">%1$d programm</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d playlist</item>
+        <item quantity="two">%1$d playlists</item>
+        <item quantity="few">%1$d playlists</item>
+        <item quantity="many">%1$d playlist</item>
+        <item quantity="other">%1$d playlist</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d bookmark</item>
+        <item quantity="two">%1$d bookmarks</item>
+        <item quantity="few">%1$d bookmarks</item>
+        <item quantity="many">%1$d bookmark</item>
+        <item quantity="other">%1$d bookmark</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Issegwa %1$d podcast</item>
+        <item quantity="two">Issegwew %1$d podcasts</item>
+        <item quantity="few">Issegwew %1$d podcasts</item>
+        <item quantity="many">Issegwa %1$d podcast</item>
+        <item quantity="other">Issegwa %1$d podcast</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d diġà mssegwi</item>
+        <item quantity="two">%1$d diġà mssegwin</item>
+        <item quantity="few">%1$d diġà mssegwin</item>
+        <item quantity="many">%1$d diġà mssegwi</item>
+        <item quantity="other">%1$d diġà mssegwi</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d mhux disponibbli</item>
+        <item quantity="two">%1$d mhux disponibbli</item>
+        <item quantity="few">%1$d mhux disponibbli</item>
+        <item quantity="many">%1$d mhux disponibbli</item>
+        <item quantity="other">%1$d mhux disponibbli</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d fajl imħassar</item>
+        <item quantity="two">%1$d fajls mħassrin</item>
+        <item quantity="few">%1$d fajls mħassrin</item>
+        <item quantity="many">%1$d fajl imħassar</item>
+        <item quantity="other">%1$d fajl imħassar</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">Aġġornat %1$d minn %2$d programm</item>
+        <item quantity="two">Aġġornaw %1$d minn %2$d programmi</item>
+        <item quantity="few">Aġġornaw %1$d minn %2$d programmi</item>
+        <item quantity="many">Aġġornat %1$d minn %2$d programm</item>
+        <item quantity="other">Aġġornat %1$d minn %2$d programm</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d diġà qed jiġi aġġornat</item>
+        <item quantity="two">%1$d diġà qed jiġu aġġornati</item>
+        <item quantity="few">%1$d diġà qed jiġu aġġornati</item>
+        <item quantity="many">%1$d diġà qed jiġi aġġornat</item>
+        <item quantity="other">%1$d diġà qed jiġi aġġornat</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d m\'għandux feed tal-pubblikatur</item>
+        <item quantity="two">%1$d m\'għandhomx feed tal-pubblikatur</item>
+        <item quantity="few">%1$d m\'għandhomx feed tal-pubblikatur</item>
+        <item quantity="many">%1$d m\'għandux feed tal-pubblikatur</item>
+        <item quantity="other">%1$d m\'għandux feed tal-pubblikatur</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Esportat %1$d abbonament ta\' podcast.</item>
+        <item quantity="two">Esportati %1$d abbonamenti ta\' podcasts.</item>
+        <item quantity="few">Esportati %1$d abbonamenti ta\' podcasts.</item>
+        <item quantity="many">Esportat %1$d abbonament ta\' podcast.</item>
+        <item quantity="other">Esportat %1$d abbonament ta\' podcast.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d podcast imsegwi</item>
+        <item quantity="two">%1$d podcasts imsegwin</item>
+        <item quantity="few">%1$d podcasts imsegwin</item>
+        <item quantity="many">%1$d podcast imsegwi</item>
+        <item quantity="other">%1$d podcast imsegwi</item>
+    </plurals>
+</resources>

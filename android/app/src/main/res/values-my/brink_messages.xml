@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">သင့်လောင်ချာတွင် အိုင်ကွန်အသစ်ပေါ်လာရန် ခဏကြာနိုင်သည်</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ဖိုင်ရွေးချယ်စနစ်ကို မဖွင့်နိုင်ပါ။ ထပ်မံထုတ်ယူကြည့်ပါ။</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">နောက်တစ်ခုကို ဖျောက်ခင် ပေါ့ဒ်ကတ်တစ်ခုကို ပြန်ပြပါ။</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">ဖွင့်ပြီးအဖြစ် အမှတ်အသားပြုထားသည်</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">ဖွင့်ပြစာရင်း ပြောင်းသွားသည်။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">နောက်ဆုံးဇာတ်လမ်းကို ဖွင့်၍မရပါ။</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">ဤပြန်ဖွင့်တောင်းဆိုမှုကို မပြီးစီးနိုင်ပါ။ ရှာဖွေရန် ကြိုးစားပါ သို့မဟုတ် ဇာတ်လမ်းတစ်ခု ရွေးပါ။</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">ပြန်ဖွင့်ခြင်း ချိတ်ဆက်၍မရပါ။ ထပ်ကြိုးစားရန် Brink ကို ပြန်ဖွင့်ပါ။</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">သင့်ပြောင်းလဲမှုကို သိမ်း၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">နားထောင်မှုတိုးတက်မှုကို သိမ်း၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">သိမ်းထားသော နားထောင်မှုတိုးတက်မှုကို ဖတ်၍မရပါ။ ပြန်လည်ရယူရန် သိမ်းထားသည်။</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">မော်ကွန်းတင်နိုင်သော ဇာတ်လမ်း မရှိပါ။</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">ဝင်စာ မော်ကွန်းတင်ခြင်း မပြီးစီးနိုင်ပါ။</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">ဝင်စာပြောင်းလဲမှုများ သိမ်းပြီးပါပြီ။ စာရင်းကို မကြာမီ ပြန်လည်ဖွင့်ပါမည်။</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">ဤမော်ကွန်းတင်ခြင်း မပြီးစီးနိုင်ပါ။ ပြီးစီးပြီးသော ပြောင်းလဲမှုများကို သိမ်းထားသည်။</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">ဒေါင်းလုဒ်စီမံခန့်ခွဲမှု မပြီးစီးနိုင်ပါ။ ပြီးစီးပြီးသော ပြောင်းလဲမှုများကို သိမ်းထားသည်။</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">ဒေါင်းလုဒ်များ ရွှေ့ခြင်း မပြီးစီးနိုင်ပါ။ ရွှေ့ပြီးသော ဒေါင်းလုဒ်များကို သိမ်းထားသည်။</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">ဤအရာကို မျှဝေနိုင်သော အက်ပ် မရှိပါ။</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">သင့်ကလစ်ကို ပြုလုပ်နေသည်…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">သင့်ဗီဒီယိုကလစ်ကို ပြုလုပ်နေသည်…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">နားထောင်မှုစာရင်းအင်းများ ပြန်လည်သတ်မှတ်ပြီး</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">ဤဇာတ်လမ်းကို ပြန်စ၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">ထိုနေရာတွင် ပြန်ဖွင့်ခြင်း မစနိုင်ပါ။ ဖွင့်ရန် ကို ထပ်နှိပ်ပါ။</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">နောက်ဖွင့်ရန် ပြောင်းသွားသည်။ ဖွင့်ရန် ကို ထပ်နှိပ်ပါ။</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">နောက်ဖွင့်ရန် ကို ထိန်းထားစဉ် ပြန်ဖွင့်ခြင်း မစနိုင်ပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">နားထောင်ရန် ဇာတ်လမ်းတစ်ခု ရွေးပါ။</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">ထိုစာကြည့်တိုက်ပြောင်းလဲမှုကို သိမ်း၍မရပါ။</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">ပုံဖုံးများ ပေါ်လာသည်နှင့် ပြန်လည်ဆန်းသစ်မည်</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">ပုံဖုံးကို ပြန်လည်ဆန်းသစ်၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">ပြန်ဖွင့်ခြင်း ပြောင်းသွားသည်။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">နောက်ဖွင့်ရန်ကို ရှင်းလင်းပြီး။ တန်းစီမှတ်တမ်းမှ ပြန်ယူပါ။</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">ပြန်ဖွင့်ခြင်းကို မဆုံးနိုင်ပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">ဤကြော်ငြာအခန်းကို လုံခြုံစွာ ကျော်၍မရပါ။</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">ပြန်ဖွင့်ခြင်း ပြောင်းသွားသည်။ ဇာတ်လမ်းလုပ်ဆောင်ချက်များကို ထပ်ဖွင့်ပါ။</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">ဇာတ်လမ်းလုပ်ဆောင်ချက်များ မပြီးစီးနိုင်ပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">တန်းစီစာရင်း ပြောင်းသွားသော်လည်း နောက်ပြန်ရုပ်သိမ်းမှတ်တမ်းကို သိမ်း၍မရပါ။</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">နောက်ဖွင့်ရန်ကို စီ၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">ဤတန်းစီမှတ်တမ်းသည် ပိုဟောင်းသော စာကြည့်တိုက်နှင့် သက်ဆိုင်သည်။</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">တန်းစီမှတ်တမ်းကို ပြန်ယူ၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_removed_from_up_next_410e02">နောက်ဖွင့်ရန်မှ ဖယ်ရှားပြီး</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">တန်းစီပြင်ဆင်မှုမတိုင်မီ ပြန်ဖွင့်ခြင်း ပြောင်းသွားသည်။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">ထိုကျမ်းပိုဒ်ကို စာညှပ်ထည့်၍မရပါ။</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">စာညှပ်ဖိုင်တွဲကို ဖျက်၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">နားထောင်မှုမှတ်တမ်း ရှင်းလင်းပြီး</string>
+    <string name="brink_msg_download_added_cb2f53">ဒေါင်းလုဒ်ထည့်ပြီး</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">ဤဒေါင်းလုဒ်ကို အသုံးပြုနေသည် သို့မဟုတ် နောက်ဖွင့်ရန်တွင် ရှိသည်။ နောက်ဖွင့်ရန်မှ ဖယ်ရှားပါ သို့မဟုတ် ပြန်ဖွင့်ခြင်းကို အရင်ပြီးဆုံးပါ။</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">အနည်းဆုံး အခန်းတစ်ခု ရွေးထားပါ။</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">အခန်းရွေးချယ်မှုကို သိမ်း၍မရပါ။</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">ဤစုစည်းမှုအတွက် မှန်ကန်သော အမည်နှင့် ပေါ့ဒ်ကတ်များ ရွေးပါ။</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">ဤဖိုင်တွဲကို အသုံးပြုသော စမတ်ဖွင့်ပြစာရင်းများကို မဖျက်မီ တည်းဖြတ်ပါ။</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">ရွေးထားသော ဇာတ်လမ်းများကို ဖွင့်၍မရပါ။</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">ဤစာကြည့်တိုက်တွင် ရနိုင်သော ဇာတ်လမ်းများကို ရွေးပါ။</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">အစုလိုက်လုပ်ဆောင်ချက် မပြီးစီးနိုင်ပါ။ ပြီးစီးပြီးသော သင့်ပြောင်းလဲမှုများကို သိမ်းထားသည်။</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">နောက်ဖွင့်ရန် ဗလာဖြစ်သည်။</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">ဖွင့်ပြစာရင်းအစီအစဉ်ကို သိမ်း၍မရပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">စာကြည့်တိုက်အရန်ကို ထုတ်ယူပြီး။ ထည့်သွင်းထားသော အသံဖိုင်များ ဤစက်တွင် ဆက်ရှိမည်။</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">သင့်စာကြည့်တိုက်ကို သင့် Android အရန်မှ ပြန်လည်ရယူပြီး</string>
+    <string name="brink_msg_file_renamed_1610cf">ဖိုင်အမည်ပြောင်းပြီး</string>
+    <string name="brink_msg_artwork_updated_42b4cb">ပုံဖုံးအပ်ဒိတ်လုပ်ပြီး</string>
+    <string name="brink_msg_audio_imported_d1d5e5">အသံထည့်သွင်းပြီး</string>
+    <string name="brink_msg_nothing_to_change_b0929a">ပြောင်းစရာ မရှိပါ</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">ဤအရာများတွင် မော်ကွန်းတင်ပြီးသည် မရှိပါ</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">ဤအရာများတွင် နောက်ဖွင့်ရန်ထဲ၌ ရှိသည် မရှိပါ</string>
+    <string name="brink_msg_these_were_already_played_de8420">ဤအရာများကို ဖွင့်ပြီးဖြစ်သည်</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">ဤအရာများတွင် ဖွင့်ပြီးသည် မရှိပါ</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">ဤအရာများကို သဘောကျပြီးဖြစ်သည်</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">ဤအရာများတွင် သဘောကျထားသည် မရှိပါ</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">ဤအရာများကို ဒေါင်းလုဒ်လုပ်ပြီးဖြစ်သည်</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">ဤအရာများတွင် ဖယ်ရှားရန် ဒေါင်းလုဒ် မရှိပါ</string>
+    <string name="brink_msg_episode_archived_e0ad04">ဇာတ်လမ်းကို မော်ကွန်းတင်ပြီး</string>
+    <string name="brink_msg_episode_unarchived_62130a">ဇာတ်လမ်းကို မော်ကွန်းမှ ပြန်ထုတ်ပြီး</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">မော်ကွန်းတင်ရန် ဇာတ်လမ်း မရှိပါ</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">ဤပေါ့ဒ်ကတ်တွင် မော်ကွန်းတင်ထားသော ဇာတ်လမ်း မရှိပါ</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">ကာကွယ်ထားသော သို့မဟုတ် မရနိုင်သော ဒေါင်းလုဒ်များကို သိမ်းထားသည်</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">ဒေါင်းလုဒ်အားလုံး ရှိပြီးသား</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ဒေါင်းလုဒ်အသစ်များကို SD ကတ်သို့ သိမ်းမည်</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ဒေါင်းလုဒ်အသစ်များကို ဖုန်းသိမ်းဆည်းမှုသို့ သိမ်းမည်</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s တွင် ဖွင့်နေသည်</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s တွင် မဖွင့်နိုင်ပါ</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">စပီကာ တုံ့ပြန်မှု မရှိပါ</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">ပေါ့ဒ်ကတ်စာရင်းကို ပြုလုပ်၍မရပါ။</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">ကတ်ကို ပြုလုပ်၍မရပါ။</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR ကုဒ်ကို ပြုလုပ်၍မရပါ။</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">ကလစ်ကို ပြုလုပ်၍မရပါ။</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">ဗီဒီယိုကလစ်ကို ပြုလုပ်၍မရပါ။</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">သင့်အကျဉ်းချုပ်ကို ပြုလုပ်၍မရပါ။</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">ရောဂါရှာဖွေမှုကို ပြုလုပ်၍မရပါ။</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">ဖိုင်ကြိုတင်ဖွင့်ကက်ရှ်ကို ရှင်းလင်းပြီး</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">ကက်ရှ်အသံအချို့ကို အသုံးပြုနေသဖြင့် သိမ်းထားသည်</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">လိုအပ်လျှင် မိုဘိုင်းဒေတာသုံး၍ ဒေါင်းလုဒ်ထည့်ပြီး</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">ယခု ဤဒေါင်းလုဒ်ကို မစနိုင်ပါ။ Wi-Fi နှင့် Android Data Saver ဆက်တင်များကို စစ်ပါ။</string>
+    <string name="brink_msg_playing_next_b23445">နောက်တစ်ခု ဖွင့်မည်</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">နောက်ဖွင့်ရန် ၏ အဆုံးသို့ ရွှေ့ပြီး</string>
+    <string name="brink_msg_added_to_up_next_a2f639">နောက်ဖွင့်ရန်သို့ ထည့်ပြီး</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">နောက်ဖွင့်ရန် သည် ဤအစီအစဉ်အတိုင်း ရှိပြီးသား</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">တန်းစီစာရင်း စီပြီး။ သိမ်းဆည်းမှုကို ထပ်ကြိုးစားမည်။</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">တန်းစီစာရင်း စီပြီး။ နောက်ပြန်ရုပ်သိမ်းမှတ်တမ်းကို သိမ်း၍မရပါ။</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">တန်းစီစာရင်း စီပြီး · တန်းစီမှတ်တမ်းတွင် နောက်ပြန်ရုပ်သိမ်းပါ</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">တန်းစီစာရင်း ပြောင်းသွားသည်။ တန်းစီမှတ်တမ်းကို ပြန်ဖွင့်၍ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_up_next_restored_4bc669">နောက်ဖွင့်ရန်ကို ပြန်ယူပြီး</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">ထည့်ရန် ဇာတ်လမ်း မရှိပါ</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">နောက်ပြန်ရုပ်သိမ်းမှတ်တမ်းကို သိမ်း၍မရပါ</string>
+    <string name="brink_msg_passage_bookmarked_70066d">ကျမ်းပိုဒ်ကို စာညှပ်ထည့်ပြီး</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">ဤအချိန်ကို စာညှပ်ထည့်ပြီးသား</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">ဇာတ်လမ်းတိုင်းကို ဖွင့်ပြီးဖြစ်သည်</string>
+    <string name="brink_msg_download_removed_9f4bbd">ဒေါင်းလုဒ်ကို ဖယ်ရှားပြီး</string>
+    <string name="brink_msg_download_cancelled_ba5475">ဒေါင်းလုဒ်ကို ပယ်ဖျက်ပြီး</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">တစ်ခုခု မှားသွားသည်။ ထပ်ကြိုးစားပါ။</string>
+    <string name="brink_msg_no_new_episodes_8116fb">ဇာတ်လမ်းအသစ် မရှိပါ</string>
+    <string name="brink_msg_following_772802">%1$s ကို လိုက်နေသည်</string>
+    <string name="brink_msg_already_in_2ba27c">%1$s တွင် ရှိပြီးသား</string>
+    <string name="brink_msg_the_playlist_0bed1e">ဖွင့်ပြစာရင်း</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">ရောထွေးဖွင့်ခြင်း ဖွင့်ထားသည်။ နောက်ဖွင့်ရန်မှ ကျပန်းဇာတ်လမ်းတစ်ခု ဆက်ဖွင့်မည်။</string>
+    <string name="brink_msg_shuffle_off_e59f97">ရောထွေးဖွင့်ခြင်း ပိတ်ထားသည်</string>
+    <string name="brink_msg_added_to_b5883c">%1$s သို့ ထည့်ပြီး</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google စာကြည့်တိုက်ကို ပြန်ယူပြီး</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone စာကြည့်တိုက်ကို ထည့်သွင်းပြီး: %1$s၊ %2$s နှင့် %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">ယခင်စာကြည့်တိုက်ကို ပြန်ယူပြီး</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">အရန်ကို ပြန်ယူပြီး။ ယခင်စာကြည့်တိုက်ကို စာကြည့်တိုက်အရန်မှ ပြန်ယူနိုင်သည်။</string>
+    <string name="brink_msg_file_deleted_80bb63">ဖိုင်ကို ဖျက်ပြီး</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">သင့်ဖိဒ်ပြုလုပ်ရန် ပေါ့ဒ်ကတ်များကို လိုက်ပါ</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">သင့်ပေါ့ဒ်ကတ်များ နောက်ဆုံးအခြေအနေ ဖြစ်သည်</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">မရနိုင်သော ပေါ့ဒ်ကတ်များကို ထပ်ကြိုးစားပါ</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">စာရင်းသွင်းမှုများကို ထုတ်ယူ၍မရပါ။ ဖိုင်ကို ထပ်သိမ်းကြည့်ပါ။</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s ကို မလိုက်တော့ပါ</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">ယခင် Brink ဗားရှင်း</string>
+    <string name="brink_msg_recover_previous_library_c1b200">ယခင်စာကြည့်တိုက်ကို ပြန်ယူမလား။</string>
+    <string name="brink_msg_replace_this_library_cf0d81">ဤစာကြည့်တိုက်ကို အစားထိုးမလား။</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">၎င်းသည် သင့်နောက်ဆုံးပြန်ယူမှုမတိုင်မီ စာကြည့်တိုက်ကို ပြန်ယူလာမည်။ သင့်လက်ရှိစာကြည့်တိုက်ကို ပြန်ယူရေးမိတ္တူအဖြစ် သိမ်းထားမည်။</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s မှ အရန်တွင် %2$s၊ %3$s နှင့် %4$s ပါဝင်ပြီး သင့်နားထောင်မှုတိုးတက်မှုလည်း ပါသည်။ ဇာတ်လမ်းစာရင်းများကို ပေါ့ဒ်ကတ်တစ်ခုချင်း၏ ဖိဒ်မှ ပြန်ဖွင့်မည်။ ၎င်းသည် သင့်စာကြည့်တိုက်၊ ပရိုဖိုင်နှင့် စိတ်ကြိုက်ချိန်ညှိမှုများကို အစားထိုးမည်။ သင့်လက်ရှိစာကြည့်တိုက်ကို ပြန်ယူရေးမိတ္တူအဖြစ် သိမ်းထားမည်။ အသံဖိုင်များ ဤဖုန်းတွင် ဆက်ရှိမည်။</string>
+    <string name="brink_msg_recover_4addbf">ပြန်ယူရန်</string>
+    <string name="brink_msg_replace_library_d569e7">စာကြည့်တိုက်ကို အစားထိုးရန်</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခု မော်ကွန်းတင်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခု မော်ကွန်းမှ ပြန်ထုတ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခု နောက်ဆက်ဖွင့်မည်</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခုကို နောက်ဖွင့်ရန်သို့ ထည့်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခုကို နောက်ဖွင့်ရန်မှ ဖယ်ရှားပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခုကို ဖွင့်ပြီးအဖြစ် မှတ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခုကို မဖွင့်ရသေးအဖြစ် မှတ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခုကို သဘောကျပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="other">ဇာတ်လမ်း %1$d ခုကို သဘောမကျတော့ပါ</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="other">ဒေါင်းလုဒ် %1$d ခု ထည့်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="other">ဒေါင်းလုဒ် %1$d ခု ဖယ်ရှားပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="other">%1$d ခုကို ပြန်ဖွင့်ရန် သိမ်းထားသည်</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="other">ဒေါင်းလုဒ် %1$d ခု အပ်ဒိတ်လုပ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="other">ဒေါင်းလုဒ် %1$d ခု ရွှေ့ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="other">%1$d ခု မူလတည်နေရာတွင် ဆက်ရှိသည်</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="other">နောက်ဖွင့်ရန်သို့ %1$d ခု ထည့်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="other">မရနိုင်သော ဇာတ်လမ်း %1$d ခု ကျော်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="other">ဇာတ်လမ်းအသစ် %1$d ခု</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="other">%1$d ခု ကျော်ထားသည် သို့မဟုတ် မရနိုင်ပါ</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="other">%2$s သို့ ဇာတ်လမ်း %1$d ခု ထည့်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="other">“%2$s” သို့ ဇာတ်လမ်း %1$d ခု သိမ်းပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="other">ပေါ့ဒ်ကတ် %1$d ခု</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="other">ဖွင့်ပြစာရင်း %1$d ခု</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="other">စာညှပ် %1$d ခု</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="other">ပေါ့ဒ်ကတ် %1$d ခု လိုက်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="other">%1$d ခု လိုက်ပြီးသား</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="other">%1$d ခု မရနိုင်ပါ</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="other">ဖိုင် %1$d ခု ဖျက်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="other">ပေါ့ဒ်ကတ် %2$d ခုအနက် %1$d ခု အပ်ဒိတ်လုပ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="other">%1$d ခု ပြန်လည်ဆန်းသစ်နေပြီးသား</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="other">%1$d ခုတွင် ထုတ်ဝေသူဖိဒ် မရှိပါ</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="other">ပေါ့ဒ်ကတ်စာရင်းသွင်းမှု %1$d ခု ထုတ်ယူပြီး။</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="other">လိုက်နေသော ပေါ့ဒ်ကတ် %1$d ခု</item>
+    </plurals>
+</resources>

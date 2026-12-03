@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">ፍጥነት፣ ድምፅ እና መዝለል</string>
+    <string name="brink_settings_category_general_summary">ነባሪ የማዳመጥ ፍጥነት፣ የድምፅ ተጽዕኖዎች እና የመዝለል አዝራሮች</string>
+    <string name="brink_settings_category_playback">መልሶ ማጫወት እና የመኝታ ጊዜ</string>
+    <string name="brink_settings_category_playback_summary">ራስ-ሰር ማጫወት፣ መቀጠል፣ ሰዓት ቆጣሪዎች እና የማጫወቻ ማሳያ</string>
+    <string name="brink_settings_category_up_next_summary">የመንካት ድርጊት፣ በዘፈቀደ ማጫወት እና የወረፋ ማንሸራተት ድርጊቶች</string>
+    <string name="brink_settings_category_home_sections_summary">የማዳመጥ ቀጥል መደርደሪያን አሳይ ወይም ደብቅ</string>
+    <string name="brink_settings_category_notifications_summary">የሚዲያ መቆጣጠሪያዎች፣ የመቆለፊያ ማያ ገጽ እና አዳዲስ ክፍሎች</string>
+    <string name="brink_settings_category_appearance">መልክ እና ስሜት</string>
+    <string name="brink_settings_category_appearance_summary">ገጽታ፣ የሽፋን ምስል፣ ምግብሮች እና አቋራጮች</string>
+    <string name="brink_settings_category_inbox">የክፍል ዝርዝሮች</string>
+    <string name="brink_settings_category_inbox_summary">የክፍል አዝራሮች፣ የመለቀቂያ ጊዜዎች፣ ቡድን መፍጠር እና ማጣሪያዎች</string>
+    <string name="brink_settings_category_storage">ማከማቻ እና ውሂብ</string>
+    <string name="brink_settings_category_storage_summary">አጠቃቀም፣ ማጽዳት፣ ቦታ እና የሞባይል ውሂብ</string>
+    <string name="brink_settings_category_auto_archive">ራስ-ሰር ማህደር</string>
+    <string name="brink_settings_category_auto_archive_summary">የተጫወቱ እና ንቁ ያልሆኑ ክፍሎችን በማህደር አስቀምጥ</string>
+    <string name="brink_settings_category_auto_download_summary">ቀጣይ፣ አዳዲስ ክፍሎች፣ አጫዋች ዝርዝሮች እና ገደቦች</string>
+    <string name="brink_settings_category_auto_add">በራስ-ሰር ወደ ቀጣይ አክል</string>
+    <string name="brink_settings_category_auto_add_summary">ከተመረጡ ፖድካስቶች አዳዲስ ልቀቶችን አክል</string>
+    <string name="brink_settings_category_headphones_summary">የቀዳሚ እና ቀጣይ አዝራሮች፣ የዕልባት ድምፅ</string>
+    <string name="brink_settings_category_import_export">አስመጣ እና ላክ</string>
+    <string name="brink_settings_category_import_export_summary">OPML፣ ሌሎች መተግበሪያዎች እና ምትኬዎች</string>
+    <string name="brink_settings_category_privacy_summary">Brink ምን እና የት እንደሚያስቀምጥ</string>
+    <string name="brink_settings_category_advanced_summary">የመፈለግ ትክክለኛነት እና መሸጎጫ</string>
+    <string name="brink_settings_category_help">እገዛ እና ግብረ መልስ</string>
+    <string name="brink_settings_category_help_summary">የመልሶ ማጫወት ችግሮች እና ምርመራዎች</string>
+    <string name="brink_settings_category_about_summary">Brinkን ደረጃ ይስጡ፣ ፈቃዶች እና ስሪት</string>
+    <string name="brink_settings_group_general">ጠቅላላ</string>
+    <string name="brink_settings_group_queue">የእርስዎ ወረፋ</string>
+    <string name="brink_settings_group_storage">ውርዶች እና ማከማቻ</string>
+    <string name="brink_settings_group_privacy">ግላዊነት እና የላቀ</string>
+    <string name="brink_settings_group_help">እገዛ እና ድጋፍ</string>
+</resources>

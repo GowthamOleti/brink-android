@@ -32,14 +32,14 @@ internal object BrinkCloudAudio {
             val destination = target(context)
             check(destination.canonicalFile == destination.absoluteFile) { "Invalid imported audio destination" }
             if (staged.isFile) {
-                check(staged.length() == bytes) { "Imported audio is incomplete" }
+                brinkCheck(staged.length() == bytes, R.string.brink_ui2_cloud_audio_incomplete)
                 if (!destination.exists()) {
                     check(destination.parentFile?.let { it.isDirectory || it.mkdirs() } == true)
-                    check(staged.renameTo(destination)) { "Could not save imported audio on this phone" }
+                    brinkCheck(staged.renameTo(destination), R.string.brink_ui2_cloud_audio_save_failed)
                     BrinkStorage.onRollback { if (!destination.renameTo(staged)) destination.delete() }
                 }
             }
-            check(destination.isFile && destination.length() == bytes) { "Restore the imported audio before applying this backup" }
+            brinkCheck(destination.isFile && destination.length() == bytes, R.string.brink_ui2_cloud_audio_restore_first)
             episode.put("audio", Uri.fromFile(destination).toString()).remove(FIELD)
             BrinkDriveBackup.prefs(context).getString("account", null)?.let { email ->
                 BrinkStorage.saveCloudAudio(context, email, destination, this)
@@ -74,8 +74,8 @@ internal object BrinkCloudAudio {
                 buildList {
                     BrinkCatalogStore.forEachEpisode(context, "local-files") { row ->
                         val file = File(URI(row.getString("audio"))).canonicalFile
-                        check(file.parentFile == root) { "An imported audio file has an invalid path" }
-                        if (uploadNew) check(file.isFile) { "An imported audio file is missing" }
+                        brinkCheck(file.parentFile == root, R.string.brink_ui2_cloud_audio_invalid_path)
+                        if (uploadNew) brinkCheck(file.isFile, R.string.brink_ui2_cloud_audio_missing)
                         if (file.isFile) add(row.getString("id") to file)
                     }
                 }
@@ -90,13 +90,12 @@ internal object BrinkCloudAudio {
                 } else if (uploadNew && uploadsAllowed()) {
                     val modified = file.lastModified()
                     val uploaded = drive.uploadAudio(id, file, ::uploadsAllowed)
-                    check(file.isFile && file.lastModified() == modified && file.length() == uploaded.bytes) {
-                        "Imported audio changed during backup"
-                    }
+                    brinkCheck(file.isFile && file.lastModified() == modified && file.length() == uploaded.bytes,
+                        R.string.brink_ui2_drive_audio_changed)
                     BrinkStorage.saveCloudAudio(context, email, file, uploaded)
                     put(id, uploaded)
                 } else if (known != null) {
-                    error("A previously backed up audio file is missing in Drive. Enable audio backups to repair it.")
+                    brinkFail(R.string.brink_ui2_cloud_audio_missing_in_drive)
                 }
             }
         }
@@ -109,9 +108,8 @@ internal object BrinkCloudAudio {
             val target = audio.target(context)
             check(target.canonicalFile == target.absoluteFile) { "Invalid imported audio destination" }
             if (target.isFile) {
-                check(target.length() == audio.bytes && BrinkBackupJson.digest(target, "SHA-256") { coroutine.ensureActive() } == audio.sha256) {
-                    "An existing imported audio file differs from the backup"
-                }
+                brinkCheck(target.length() == audio.bytes && BrinkBackupJson.digest(target, "SHA-256") { coroutine.ensureActive() } == audio.sha256,
+                    R.string.brink_ui2_cloud_audio_differs)
                 continue
             }
             drive.downloadAudio(audio, prepared.audioStaging(audio))

@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Vaš zaganjalnik bo morda potreboval trenutek, da prikaže novo ikono</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Izbirnika datotek ni bilo mogoče odpreti. Poskusite znova izvoziti.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Preden skrijete drugo oddajo, eno razkrijte.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Označeno kot predvajano</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Seznam predvajanja se je spremenil. Poskusite znova.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Zadnje epizode ni bilo mogoče naložiti.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Te zahteve za predvajanje ni bilo mogoče dokončati. Poskusite z iskanjem ali izberite epizodo.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Predvajanje se ni moglo povezati. Znova odprite Brink in poskusite znova.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Vaše spremembe ni bilo mogoče shraniti. Poskusite znova.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Napredka poslušanja ni bilo mogoče shraniti. Poskusite znova.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Shranjenega napredka poslušanja ni bilo mogoče prebrati. Ohranjen je za obnovitev.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Nobene epizode ni bilo mogoče arhivirati.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Dejanja arhiviranja v Nabiralniku ni bilo mogoče dokončati.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Spremembe v Nabiralniku so shranjene. Seznam se bo kmalu osvežil.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Tega dejanja arhiviranja ni bilo mogoče dokončati. Dokončane spremembe so ohranjene.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Upravljanja prenosov ni bilo mogoče dokončati. Dokončane spremembe so ohranjene.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Premikanja prenosov ni bilo mogoče dokončati. Že premaknjeni prenosi so ohranjeni.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Nobena aplikacija ne more deliti tega.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Ustvarjam vaš izrezek …</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Ustvarjam vaš video izrezek …</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Statistika poslušanja ponastavljena</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Te epizode ni bilo mogoče znova zagnati. Poskusite znova.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Predvajanja ni bilo mogoče začeti na tem mestu. Znova se dotaknite Predvajaj.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Sledi se je spremenilo. Znova se dotaknite Predvajaj.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Predvajanja ni bilo mogoče začeti ob ohranitvi seznama Sledi. Poskusite znova.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Izberite epizodo za začetek poslušanja.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Te spremembe knjižnice ni bilo mogoče shraniti.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Naslovnice se bodo osvežile, ko se prikažejo</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Naslovnic ni bilo mogoče osvežiti. Poskusite znova.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Predvajanje se je spremenilo. Poskusite znova.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Sledi je počiščeno. Obnovite ga iz zgodovine vrste.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Predvajanja ni bilo mogoče končati. Poskusite znova.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Tega oglasnega poglavja ni bilo mogoče varno preskočiti.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Predvajanje se je spremenilo. Znova odprite dejanja epizode.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Dejanj epizode ni bilo mogoče dokončati. Poskusite znova.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Vrsta je spremenjena, a njene zgodovine razveljavitev ni bilo mogoče shraniti.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Seznama Sledi ni bilo mogoče razvrstiti. Poskusite znova.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Ta zgodovina vrste pripada starejši knjižnici.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Zgodovine vrste ni bilo mogoče obnoviti. Poskusite znova.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Odstranjeno iz Sledi</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Predvajanje se je spremenilo pred urejanjem vrste. Poskusite znova.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Odlomka ni bilo mogoče dodati med zaznamke.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Mape zaznamkov ni bilo mogoče izbrisati. Poskusite znova.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Zgodovina poslušanja izbrisana</string>
+    <string name="brink_msg_download_added_cb2f53">Prenos dodan</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">Ta prenos je v uporabi ali v Sledi. Najprej ga odstranite iz Sledi ali končajte predvajanje.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Ohranite izbrano vsaj eno poglavje.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Izbire poglavij ni bilo mogoče shraniti.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Izberite veljavno ime in oddaje za to zbirko.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Pred brisanjem uredite pametne sezname predvajanja, ki uporabljajo to mapo.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Izbranih epizod ni bilo mogoče naložiti.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Izberite epizode, ki so na voljo v tej knjižnici.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Skupinskega dejanja ni bilo mogoče dokončati. Dokončane spremembe so ohranjene.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Sledi je prazno.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Vrstnega reda seznama predvajanja ni bilo mogoče shraniti. Poskusite znova.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Varnostna kopija knjižnice izvožena. Uvožene zvočne datoteke ostanejo v tej napravi.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Vaša knjižnica je bila obnovljena iz varnostne kopije v Androidu.</string>
+    <string name="brink_msg_file_renamed_1610cf">Datoteka preimenovana</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Naslovnica posodobljena</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Zvok uvožen</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Ni ničesar za spremeniti</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Nič od tega ni bilo arhivirano</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Nič od tega ni bilo v Sledi</string>
+    <string name="brink_msg_these_were_already_played_de8420">To je bilo že predvajano</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Nič od tega ni bilo predvajano</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">To je bilo že všečkano</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Nič od tega ni bilo všečkano</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">To je bilo že preneseno</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Nič od tega ni imelo prenosa za odstranitev</string>
+    <string name="brink_msg_episode_archived_e0ad04">Epizoda arhivirana</string>
+    <string name="brink_msg_episode_unarchived_62130a">Epizoda vrnjena iz arhiva</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Ni epizod za arhiviranje</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">V tej oddaji ni arhiviranih epizod</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">zaščiteni ali nedostopni prenosi so ohranjeni</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Vsi prenosi so že tam</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Novi prenosi se bodo shranjevali na kartico SD</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Novi prenosi se bodo shranjevali v pomnilnik telefona</string>
+    <string name="brink_msg_playing_on_a1b4b9">Predvaja se v: %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Predvajanje v: %1$s ni uspelo</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Zvočnik se ni odzval</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Seznama podkastov ni bilo mogoče ustvariti.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kartice ni bilo mogoče ustvariti.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Kode QR ni bilo mogoče ustvariti.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Izrezka ni bilo mogoče ustvariti.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Video izrezka ni bilo mogoče ustvariti.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Vašega povzetka ni bilo mogoče ustvariti.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostike ni bilo mogoče ustvariti.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Predpomnilnik pretakanja izpraznjen</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Nekaj predpomnjenega zvoka je v uporabi in je bilo ohranjenega</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Prenos dodan, po potrebi z mobilnimi podatki</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Tega prenosa zdaj ni bilo mogoče začeti. Preverite Wi-Fi in nastavitve varčevanja s podatki v Androidu.</string>
+    <string name="brink_msg_playing_next_b23445">Naslednje na vrsti</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Premaknjeno na konec Sledi</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Dodano v Sledi</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Sledi je že v tem vrstnem redu</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Vrsta razvrščena. Shranjevanje bo ponovljeno.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Vrsta razvrščena. Zgodovine razveljavitev ni bilo mogoče shraniti.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Vrsta razvrščena · Razveljavitev v zgodovini vrste</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Vrsta se je spremenila. Znova odprite zgodovino vrste in poskusite znova.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Sledi obnovljeno</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Ni epizod za dodajanje</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Zgodovine razveljavitev ni bilo mogoče shraniti</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Odlomek dodan med zaznamke</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">Ta trenutek je že med zaznamki</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Vse epizode so že predvajane</string>
+    <string name="brink_msg_download_removed_9f4bbd">Prenos odstranjen</string>
+    <string name="brink_msg_download_cancelled_ba5475">Prenos preklican</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Nekaj je šlo narobe. Poskusite znova.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Ni novih epizod</string>
+    <string name="brink_msg_following_772802">Spremljate: %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Že v: %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">seznam predvajanja</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Naključno predvajanje vklopljeno. Naslednja bo predvajana naključna epizoda iz Sledi.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Naključno predvajanje izklopljeno</string>
+    <string name="brink_msg_added_to_b5883c">Dodano v: %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Knjižnica Google obnovljena</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">Knjižnica iz iPhona uvožena: %1$s, %2$s in %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Prejšnja knjižnica obnovljena</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Varnostna kopija obnovljena. Prejšnjo knjižnico lahko obnovite iz varnostne kopije knjižnice.</string>
+    <string name="brink_msg_file_deleted_80bb63">Datoteka izbrisana</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Spremljajte oddaje in zgradite svoj vir</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Vaše oddaje so posodobljene</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Ponovno poskusi nedostopne oddaje</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Naročnin ni bilo mogoče izvoziti. Poskusite znova shraniti datoteko.</string>
+    <string name="brink_msg_unfollowed_ca1081">Prenehali ste spremljati: %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">starejša različica Brinka</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Obnovim prejšnjo knjižnico?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Zamenjam to knjižnico?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">S tem se vrne knjižnica izpred zadnje obnovitve. Vaša trenutna knjižnica bo ohranjena kot kopija za obnovitev.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Varnostna kopija (%1$s) vsebuje %2$s, %3$s in %4$s z vašim napredkom poslušanja. Seznami epizod se znova naložijo iz vira vsake oddaje. Zamenjala bo vašo knjižnico, profil in nastavitve. Vaša trenutna knjižnica bo ohranjena kot kopija za obnovitev. Zvočne datoteke ostanejo v tem telefonu.</string>
+    <string name="brink_msg_recover_4addbf">Obnovi</string>
+    <string name="brink_msg_replace_library_d569e7">Zamenjaj knjižnico</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d epizoda arhivirana</item>
+        <item quantity="two">%1$d epizodi arhivirani</item>
+        <item quantity="few">%1$d epizode arhivirane</item>
+        <item quantity="other">%1$d epizod arhiviranih</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d epizoda vrnjena iz arhiva</item>
+        <item quantity="two">%1$d epizodi vrnjeni iz arhiva</item>
+        <item quantity="few">%1$d epizode vrnjene iz arhiva</item>
+        <item quantity="other">%1$d epizod vrnjenih iz arhiva</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d epizoda je na vrsti naslednja</item>
+        <item quantity="two">%1$d epizodi sta na vrsti naslednji</item>
+        <item quantity="few">%1$d epizode so na vrsti naslednje</item>
+        <item quantity="other">%1$d epizod je na vrsti naslednjih</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d epizoda dodana v Sledi</item>
+        <item quantity="two">%1$d epizodi dodani v Sledi</item>
+        <item quantity="few">%1$d epizode dodane v Sledi</item>
+        <item quantity="other">%1$d epizod dodanih v Sledi</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d epizoda odstranjena iz Sledi</item>
+        <item quantity="two">%1$d epizodi odstranjeni iz Sledi</item>
+        <item quantity="few">%1$d epizode odstranjene iz Sledi</item>
+        <item quantity="other">%1$d epizod odstranjenih iz Sledi</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d epizoda označena kot predvajana</item>
+        <item quantity="two">%1$d epizodi označeni kot predvajani</item>
+        <item quantity="few">%1$d epizode označene kot predvajane</item>
+        <item quantity="other">%1$d epizod označenih kot predvajanih</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d epizoda označena kot nepredvajana</item>
+        <item quantity="two">%1$d epizodi označeni kot nepredvajani</item>
+        <item quantity="few">%1$d epizode označene kot nepredvajane</item>
+        <item quantity="other">%1$d epizod označenih kot nepredvajanih</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d epizoda všečkana</item>
+        <item quantity="two">%1$d epizodi všečkani</item>
+        <item quantity="few">%1$d epizode všečkane</item>
+        <item quantity="other">%1$d epizod všečkanih</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d epizodi odstranjen všeček</item>
+        <item quantity="two">%1$d epizodama odstranjen všeček</item>
+        <item quantity="few">%1$d epizodam odstranjen všeček</item>
+        <item quantity="other">%1$d epizodam odstranjen všeček</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d prenos dodan</item>
+        <item quantity="two">%1$d prenosa dodana</item>
+        <item quantity="few">%1$d prenosi dodani</item>
+        <item quantity="other">%1$d prenosov dodanih</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d prenos odstranjen</item>
+        <item quantity="two">%1$d prenosa odstranjena</item>
+        <item quantity="few">%1$d prenosi odstranjeni</item>
+        <item quantity="other">%1$d prenosov odstranjenih</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d ohranjen za predvajanje</item>
+        <item quantity="two">%1$d ohranjena za predvajanje</item>
+        <item quantity="few">%1$d ohranjeni za predvajanje</item>
+        <item quantity="other">%1$d ohranjenih za predvajanje</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d prenos posodobljen</item>
+        <item quantity="two">%1$d prenosa posodobljena</item>
+        <item quantity="few">%1$d prenosi posodobljeni</item>
+        <item quantity="other">%1$d prenosov posodobljenih</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Premaknjen %1$d prenos</item>
+        <item quantity="two">Premaknjena %1$d prenosa</item>
+        <item quantity="few">Premaknjeni %1$d prenosi</item>
+        <item quantity="other">Premaknjenih %1$d prenosov</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d je ostal na izvirni lokaciji</item>
+        <item quantity="two">%1$d sta ostala na izvirni lokaciji</item>
+        <item quantity="few">%1$d so ostali na izvirni lokaciji</item>
+        <item quantity="other">%1$d jih je ostalo na izvirni lokaciji</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Dodano v Sledi: %1$d</item>
+        <item quantity="two">Dodano v Sledi: %1$d</item>
+        <item quantity="few">Dodano v Sledi: %1$d</item>
+        <item quantity="other">Dodano v Sledi: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d nedostopna epizoda preskočena</item>
+        <item quantity="two">%1$d nedostopni epizodi preskočeni</item>
+        <item quantity="few">%1$d nedostopne epizode preskočene</item>
+        <item quantity="other">%1$d nedostopnih epizod preskočenih</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d nova epizoda</item>
+        <item quantity="two">%1$d novi epizodi</item>
+        <item quantity="few">%1$d nove epizode</item>
+        <item quantity="other">%1$d novih epizod</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">Preskočeno ali nedostopno: %1$d</item>
+        <item quantity="two">Preskočeno ali nedostopno: %1$d</item>
+        <item quantity="few">Preskočeno ali nedostopno: %1$d</item>
+        <item quantity="other">Preskočeno ali nedostopno: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Dodana %1$d epizoda v: %2$s</item>
+        <item quantity="two">Dodani %1$d epizodi v: %2$s</item>
+        <item quantity="few">Dodane %1$d epizode v: %2$s</item>
+        <item quantity="other">Dodanih %1$d epizod v: %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Shranjena %1$d epizoda v »%2$s«</item>
+        <item quantity="two">Shranjeni %1$d epizodi v »%2$s«</item>
+        <item quantity="few">Shranjene %1$d epizode v »%2$s«</item>
+        <item quantity="other">Shranjenih %1$d epizod v »%2$s«</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d oddaja</item>
+        <item quantity="two">%1$d oddaji</item>
+        <item quantity="few">%1$d oddaje</item>
+        <item quantity="other">%1$d oddaj</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d seznam predvajanja</item>
+        <item quantity="two">%1$d seznama predvajanja</item>
+        <item quantity="few">%1$d seznami predvajanja</item>
+        <item quantity="other">%1$d seznamov predvajanja</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d zaznamek</item>
+        <item quantity="two">%1$d zaznamka</item>
+        <item quantity="few">%1$d zaznamki</item>
+        <item quantity="other">%1$d zaznamkov</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Spremljana %1$d oddaja</item>
+        <item quantity="two">Spremljani %1$d oddaji</item>
+        <item quantity="few">Spremljane %1$d oddaje</item>
+        <item quantity="other">Spremljanih %1$d oddaj</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">Že spremljano: %1$d</item>
+        <item quantity="two">Že spremljano: %1$d</item>
+        <item quantity="few">Že spremljano: %1$d</item>
+        <item quantity="other">Že spremljano: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">Nedostopno: %1$d</item>
+        <item quantity="two">Nedostopno: %1$d</item>
+        <item quantity="few">Nedostopno: %1$d</item>
+        <item quantity="other">Nedostopno: %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d datoteka izbrisana</item>
+        <item quantity="two">%1$d datoteki izbrisani</item>
+        <item quantity="few">%1$d datoteke izbrisane</item>
+        <item quantity="other">%1$d datotek izbrisanih</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">Posodobljena %1$d od %2$d oddaje</item>
+        <item quantity="two">Posodobljeni %1$d od %2$d oddaj</item>
+        <item quantity="few">Posodobljene %1$d od %2$d oddaj</item>
+        <item quantity="other">Posodobljenih %1$d od %2$d oddaj</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d se že osvežuje</item>
+        <item quantity="two">%1$d se že osvežujeta</item>
+        <item quantity="few">%1$d se že osvežujejo</item>
+        <item quantity="other">%1$d se jih že osvežuje</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d nima vira založnika</item>
+        <item quantity="two">%1$d nimata vira založnika</item>
+        <item quantity="few">%1$d nimajo vira založnika</item>
+        <item quantity="other">%1$d jih nima vira založnika</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Izvožena %1$d naročnina na podkast.</item>
+        <item quantity="two">Izvoženi %1$d naročnini na podkaste.</item>
+        <item quantity="few">Izvožene %1$d naročnine na podkaste.</item>
+        <item quantity="other">Izvoženih %1$d naročnin na podkaste.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d spremljan podkast</item>
+        <item quantity="two">%1$d spremljana podkasta</item>
+        <item quantity="few">%1$d spremljani podkasti</item>
+        <item quantity="other">%1$d spremljanih podkastov</item>
+    </plurals>
+</resources>

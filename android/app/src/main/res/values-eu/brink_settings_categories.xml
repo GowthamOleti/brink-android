@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Abiadura, soinua eta saltoa</string>
+    <string name="brink_settings_category_general_summary">Entzuteko abiadura lehenetsia, audio-efektuak eta saltatzeko botoiak</string>
+    <string name="brink_settings_category_playback">Erreprodukzioa eta Bedtime</string>
+    <string name="brink_settings_category_playback_summary">Erreprodukzio automatikoa, berrekitea, tenporizadoreak eta erreproduzigailuaren bista</string>
+    <string name="brink_settings_category_up_next_summary">Ukitzeko ekintza, ausazko ordena eta ilararen hatza-ekintzak</string>
+    <string name="brink_settings_category_home_sections_summary">Erakutsi edo ezkutatu Jarraitu entzuten apala</string>
+    <string name="brink_settings_category_notifications_summary">Multimedia-kontrolak, blokeo-pantaila eta atal berriak</string>
+    <string name="brink_settings_category_appearance">Itxura eta sentsazioa</string>
+    <string name="brink_settings_category_appearance_summary">Gaia, azalak, widgetak eta lasterbideak</string>
+    <string name="brink_settings_category_inbox">Atal-zerrendak</string>
+    <string name="brink_settings_category_inbox_summary">Atal-botoiak, argitaratze-leihoak, taldekatzea eta iragazkiak</string>
+    <string name="brink_settings_category_storage">Biltegiratzea eta datuak</string>
+    <string name="brink_settings_category_storage_summary">Erabilera, garbiketa, kokapena eta datu mugikorrak</string>
+    <string name="brink_settings_category_auto_archive">Artxibo automatikoa</string>
+    <string name="brink_settings_category_auto_archive_summary">Artxibatu entzundako eta jarduerarik gabeko atalak</string>
+    <string name="brink_settings_category_auto_download_summary">Hurrengoa, atal berriak, erreprodukzio-zerrendak eta mugak</string>
+    <string name="brink_settings_category_auto_add">Gehitu automatikoki Hurrengoa zerrendara</string>
+    <string name="brink_settings_category_auto_add_summary">Gehitu aukeratutako podcasten argitalpen berriak</string>
+    <string name="brink_settings_category_headphones_summary">Aurreko eta hurrengo botoiak, laster-markaren soinua</string>
+    <string name="brink_settings_category_import_export">Inportatu eta esportatu</string>
+    <string name="brink_settings_category_import_export_summary">OPML, beste aplikazio batzuk eta babeskopiak</string>
+    <string name="brink_settings_category_privacy_summary">Brink-ek zer gordetzen duen eta non</string>
+    <string name="brink_settings_category_advanced_summary">Bilaketaren zehaztasuna eta cachea</string>
+    <string name="brink_settings_category_help">Laguntza eta iritziak</string>
+    <string name="brink_settings_category_help_summary">Erreprodukzio-arazoak eta diagnostikoak</string>
+    <string name="brink_settings_category_about_summary">Baloratu Brink, lizentziak eta bertsioa</string>
+    <string name="brink_settings_group_general">Orokorra</string>
+    <string name="brink_settings_group_queue">Zure ilara</string>
+    <string name="brink_settings_group_storage">Deskargak eta biltegiratzea</string>
+    <string name="brink_settings_group_privacy">Pribatutasuna eta aurreratua</string>
+    <string name="brink_settings_group_help">Laguntza eta babesa</string>
+</resources>

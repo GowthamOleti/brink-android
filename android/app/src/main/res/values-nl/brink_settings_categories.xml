@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Snelheid, geluid &amp; overslaan</string>
+    <string name="brink_settings_category_general_summary">Standaard luistersnelheid, geluidseffecten en overslaan-knoppen</string>
+    <string name="brink_settings_category_playback">Afspelen &amp; Bedtijd</string>
+    <string name="brink_settings_category_playback_summary">Automatisch afspelen, hervatten, timers en weergave van de speler</string>
+    <string name="brink_settings_category_up_next_summary">Tikactie, willekeurige volgorde en veegacties voor de wachtrij</string>
+    <string name="brink_settings_category_home_sections_summary">De sectie Verder luisteren tonen of verbergen</string>
+    <string name="brink_settings_category_notifications_summary">Mediabediening, vergrendelscherm en nieuwe afleveringen</string>
+    <string name="brink_settings_category_appearance">Look-and-feel</string>
+    <string name="brink_settings_category_appearance_summary">Thema, artwork, widgets en snelkoppelingen</string>
+    <string name="brink_settings_category_inbox">Afleveringslijsten</string>
+    <string name="brink_settings_category_inbox_summary">Afleveringsknoppen, releaseperiodes, groepering en filters</string>
+    <string name="brink_settings_category_storage">Opslag &amp; Gegevens</string>
+    <string name="brink_settings_category_storage_summary">Gebruik, opruimen, locatie en mobiele data</string>
+    <string name="brink_settings_category_auto_archive">Automatisch archiveren</string>
+    <string name="brink_settings_category_auto_archive_summary">Afgespeelde en inactieve afleveringen archiveren</string>
+    <string name="brink_settings_category_auto_download_summary">Hierna, nieuwe afleveringen, afspeellijsten en limieten</string>
+    <string name="brink_settings_category_auto_add">Automatisch toevoegen aan Hierna</string>
+    <string name="brink_settings_category_auto_add_summary">Nieuwe afleveringen van gekozen podcasts toevoegen</string>
+    <string name="brink_settings_category_headphones_summary">Vorige- en volgende-knoppen, bladwijzergeluid</string>
+    <string name="brink_settings_category_import_export">Importeren &amp; Exporteren</string>
+    <string name="brink_settings_category_import_export_summary">OPML, andere apps en back-ups</string>
+    <string name="brink_settings_category_privacy_summary">Wat Brink bewaart en waar</string>
+    <string name="brink_settings_category_advanced_summary">Zoeknauwkeurigheid en caching</string>
+    <string name="brink_settings_category_help">Hulp &amp; feedback</string>
+    <string name="brink_settings_category_help_summary">Afspeelproblemen en diagnostiek</string>
+    <string name="brink_settings_category_about_summary">Beoordeel Brink, licenties en versie</string>
+    <string name="brink_settings_group_general">Algemeen</string>
+    <string name="brink_settings_group_queue">Jouw wachtrij</string>
+    <string name="brink_settings_group_storage">Downloads &amp; Opslag</string>
+    <string name="brink_settings_group_privacy">Privacy &amp; Geavanceerd</string>
+    <string name="brink_settings_group_help">Hulp &amp; Support</string>
+</resources>

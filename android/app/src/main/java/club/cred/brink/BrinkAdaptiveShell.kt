@@ -38,7 +38,7 @@ internal fun BrinkAdaptiveShell(selected: Int, onSelect: (Int) -> Unit,
         val panePadding = layout.paneInsets.paddingValues()
         Row(Modifier.fillMaxSize().padding(panePadding).consumeWindowInsets(panePadding)) {
             if (layout.navigation != BrinkNavigation.Bottom) {
-                BrinkSideNavigation(layout.navigation, selected, onSelect, Modifier.width(layout.navigationWidth.dp).fillMaxHeight())
+                BrinkSideNavigation(layout.navigation, selected, onSelect, layout.navigationWidth.dp, Modifier.fillMaxHeight())
                 if (layout.gap > 0f) Spacer(Modifier.width(layout.gap.dp))
             }
             val leadingInset = PaddingValues(start = (layout.navigationWidth + layout.gap).dp)

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">Su käivitusekraanil võib uue ikooni kuvamine veidi aega võtta</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">Failivalijat ei saanud avada. Proovi eksportida uuesti.</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">Enne teise saate peitmist too üks saade nähtavale.</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">Märgiti kuulatuks</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">Esitusloend muutus. Proovi uuesti.</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">Viimast episoodi ei saanud laadida.</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">Seda taasesituse päringut ei saanud lõpetada. Proovi otsingut või vali episood.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">Taasesitus ei saanud ühendust. Proovi uuesti, avades Brinki uuesti.</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">Sinu muudatust ei saanud salvestada. Proovi uuesti.</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">Kuulamisedenemist ei saanud salvestada. Proovi uuesti.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">Salvestatud kuulamisedenemist ei saanud lugeda. See säilitati taastamiseks.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">Ühtegi episoodi ei saanud arhiveerida.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">Postkasti arhiveerimistoimingut ei saanud lõpetada.</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">Postkasti muudatused salvestati. Loend värskendatakse varsti.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">Seda arhiveerimistoimingut ei saanud lõpetada. Tehtud muudatused säilitati.</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">Allalaadimiste haldamist ei saanud lõpetada. Tehtud muudatused säilitati.</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">Allalaadimiste teisaldamist ei saanud lõpetada. Juba teisaldatud allalaadimised säilitati.</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">Ükski rakendus ei saa seda jagada.</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">Lõigu loomine…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">Videolõigu loomine…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">Kuulamisstatistika lähtestati</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">Seda episoodi ei saanud uuesti alustada. Proovi uuesti.</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">Taasesitust ei saanud sellest kohast alustada. Puuduta uuesti nuppu Mängi.</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">Järgmisena muutus. Puuduta uuesti nuppu Mängi.</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">Taasesitust ei saanud alustada nii, et Järgmisena säiliks. Proovi uuesti.</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">Kuulamise alustamiseks vali episood.</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">Seda raamatukogu muudatust ei saanud salvestada.</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">Kaaned värskendatakse, kui need ilmuvad</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Kaasi ei saanud värskendada. Proovi uuesti.</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">Taasesitus muutus. Proovi uuesti.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Järgmisena tühjendati. Taasta see järjekorra ajaloost.</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">Taasesitust ei saanud lõpetada. Proovi uuesti.</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Seda reklaamipeatükki ei saanud turvaliselt vahele jätta.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">Taasesitus muutus. Ava episoodi toimingud uuesti.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Episoodi toiminguid ei saanud lõpetada. Proovi uuesti.</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">Järjekord muutus, kuid selle tagasivõtmise ajalugu ei saanud salvestada.</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Järgmisena ei saanud sortida. Proovi uuesti.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">See järjekorra ajalugu kuulub vanemale raamatukogule.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Järjekorra ajalugu ei saanud taastada. Proovi uuesti.</string>
+    <string name="brink_msg_removed_from_up_next_410e02">Eemaldati järjekorrast Järgmisena</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">Taasesitus muutus enne järjekorra muutmist. Proovi uuesti.</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Lõiku ei saanud järjehoidjaks lisada.</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">Järjehoidjate kausta ei saanud kustutada. Proovi uuesti.</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">Kuulamisajalugu tühjendati</string>
+    <string name="brink_msg_download_added_cb2f53">Allalaadimine lisati</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">See allalaadimine on kasutusel või järjekorras Järgmisena. Eemalda see järjekorrast või lõpeta esmalt taasesitus.</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">Jäta valituks vähemalt üks peatükk.</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">Peatüki valikut ei saanud salvestada.</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">Vali sellele kogule kehtiv nimi ja saated.</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">Enne selle kausta kustutamist muuda seda kasutavaid nutikaid esitusloendeid.</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">Valitud episoode ei saanud laadida.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">Vali sellest raamatukogust saadaolevad episoodid.</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">Hulgitoimingut ei saanud lõpetada. Tehtud muudatused säilitati.</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">Järgmisena on tühi.</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">Esitusloendi järjekorda ei saanud salvestada. Proovi uuesti.</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">Raamatukogu varukoopia eksporditi. Imporditud helifailid jäävad sellesse seadmesse.</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">Sinu raamatukogu taastati Androidi varukoopiast.</string>
+    <string name="brink_msg_file_renamed_1610cf">Fail nimetati ümber</string>
+    <string name="brink_msg_artwork_updated_42b4cb">Kaas uuendati</string>
+    <string name="brink_msg_audio_imported_d1d5e5">Heli imporditi</string>
+    <string name="brink_msg_nothing_to_change_b0929a">Pole midagi muuta</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">Ühtegi neist ei arhiveeritud</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">Ükski neist polnud järjekorras Järgmisena</string>
+    <string name="brink_msg_these_were_already_played_de8420">Need on juba kuulatud</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">Ühtegi neist ei märgitud kuulatuks</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">Need on juba meeldinud</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">Ühtegi neist ei märgitud meeldinuks</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">Need on juba alla laaditud</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">Ühelgi neist polnud eemaldatavat allalaadimist</string>
+    <string name="brink_msg_episode_archived_e0ad04">Episood arhiveeriti</string>
+    <string name="brink_msg_episode_unarchived_62130a">Episood taastati arhiivist</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">Pole arhiveeritavaid episoode</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">Selles saates pole arhiveeritud episoode</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">kaitstud või kättesaamatud allalaadimised säilitati</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">Kõik allalaadimised on juba olemas</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Uued allalaadimised salvestatakse SD-kaardile</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Uued allalaadimised salvestatakse telefoni mällu</string>
+    <string name="brink_msg_playing_on_a1b4b9">Esitatakse seadmes %1$s</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">Seadmes %1$s ei saanud esitada</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Kõlar ei vastanud</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Podcastide loendit ei saanud luua.</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kaarti ei saanud luua.</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR-koodi ei saanud luua.</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">Lõiku ei saanud luua.</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">Videolõiku ei saanud luua.</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">Sinu kokkuvõtet ei saanud luua.</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">Diagnostikat ei saanud luua.</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">Voogedastuse vahemälu tühjendati</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">Osa vahemällu salvestatud helist on kasutusel ja säilitati</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">Allalaadimine lisati, vajaduse korral mobiilse andmesidega</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">Seda allalaadimist ei saanud praegu alustada. Kontrolli Wi-Fi-d ja Androidi andmemahu säästja seadeid.</string>
+    <string name="brink_msg_playing_next_b23445">Esitatakse järgmisena</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">Teisaldati järjekorra Järgmisena lõppu</string>
+    <string name="brink_msg_added_to_up_next_a2f639">Lisati järjekorda Järgmisena</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">Järgmisena on juba selles järjekorras</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">Järjekord sorditi. Salvestamist proovitakse uuesti.</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Järjekord sorditi. Tagasivõtmise ajalugu ei saanud salvestada.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Järjekord sorditi · Võta tagasi järjekorra ajaloost</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Järjekord muutus. Ava järjekorra ajalugu uuesti ja proovi uuesti.</string>
+    <string name="brink_msg_up_next_restored_4bc669">Järgmisena taastati</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">Pole lisatavaid episoode</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Tagasivõtmise ajalugu ei saanud salvestada</string>
+    <string name="brink_msg_passage_bookmarked_70066d">Lõik lisati järjehoidjatesse</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">See hetk on juba järjehoidjates</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">Kõik episoodid on juba kuulatud</string>
+    <string name="brink_msg_download_removed_9f4bbd">Allalaadimine eemaldati</string>
+    <string name="brink_msg_download_cancelled_ba5475">Allalaadimine tühistati</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">Midagi läks valesti. Proovi uuesti.</string>
+    <string name="brink_msg_no_new_episodes_8116fb">Uusi episoode pole</string>
+    <string name="brink_msg_following_772802">Jälgid saadet %1$s</string>
+    <string name="brink_msg_already_in_2ba27c">Juba kohas %1$s</string>
+    <string name="brink_msg_the_playlist_0bed1e">esitusloend</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">Segamine sees. Järgmisena esitatakse juhuslik episood järjekorrast Järgmisena.</string>
+    <string name="brink_msg_shuffle_off_e59f97">Segamine väljas</string>
+    <string name="brink_msg_added_to_b5883c">Lisati kohta %1$s</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google\'i raamatukogu taastati</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone\'i raamatukogu imporditi: %1$s, %2$s ja %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">Eelmine raamatukogu taastati</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">Varukoopia taastati. Eelmise raamatukogu saad taastada jaotisest Raamatukogu varukoopia.</string>
+    <string name="brink_msg_file_deleted_80bb63">Fail kustutati</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">Jälgi saateid, et oma voogu luua</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">Sinu saated on ajakohased</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">Proovi kättesaamatuid saateid uuesti</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">Tellimusi ei saanud eksportida. Proovi faili uuesti salvestada.</string>
+    <string name="brink_msg_unfollowed_ca1081">Jälgimine lõpetati: %1$s</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">Brinki varasem versioon</string>
+    <string name="brink_msg_recover_previous_library_c1b200">Taasta eelmine raamatukogu?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">Asenda see raamatukogu?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">See toob tagasi raamatukogu enne sinu viimast taastamist. Sinu praegune raamatukogu säilitatakse taastekoopiana.</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">Varukoopia kuupäevast %1$s sisaldab: %2$s, %3$s ja %4$s, koos sinu kuulamisedenemisega. Episoodide loendid laaditakse uuesti iga saate voost. See asendab sinu raamatukogu, profiili ja eelistused. Sinu praegune raamatukogu säilitatakse taastekoopiana. Helifailid jäävad sellesse telefoni.</string>
+    <string name="brink_msg_recover_4addbf">Taasta</string>
+    <string name="brink_msg_replace_library_d569e7">Asenda raamatukogu</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">%1$d episood arhiveeriti</item>
+        <item quantity="other">%1$d episoodi arhiveeriti</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">%1$d episood taastati arhiivist</item>
+        <item quantity="other">%1$d episoodi taastati arhiivist</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">%1$d episood esitatakse järgmisena</item>
+        <item quantity="other">%1$d episoodi esitatakse järgmisena</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">%1$d episood lisati järjekorda Järgmisena</item>
+        <item quantity="other">%1$d episoodi lisati järjekorda Järgmisena</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">%1$d episood eemaldati järjekorrast Järgmisena</item>
+        <item quantity="other">%1$d episoodi eemaldati järjekorrast Järgmisena</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">%1$d episood märgiti kuulatuks</item>
+        <item quantity="other">%1$d episoodi märgiti kuulatuks</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">%1$d episood märgiti kuulamata</item>
+        <item quantity="other">%1$d episoodi märgiti kuulamata</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">%1$d episood märgiti meeldinuks</item>
+        <item quantity="other">%1$d episoodi märgiti meeldinuks</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">%1$d episoodi meeldimine eemaldati</item>
+        <item quantity="other">%1$d episoodi meeldimine eemaldati</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">%1$d allalaadimine lisati</item>
+        <item quantity="other">%1$d allalaadimist lisati</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">%1$d allalaadimine eemaldati</item>
+        <item quantity="other">%1$d allalaadimist eemaldati</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d säilitati taasesituseks</item>
+        <item quantity="other">%1$d säilitati taasesituseks</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">%1$d allalaadimine uuendati</item>
+        <item quantity="other">%1$d allalaadimist uuendati</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">Teisaldati %1$d allalaadimine</item>
+        <item quantity="other">Teisaldati %1$d allalaadimist</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d jäi algsesse asukohta</item>
+        <item quantity="other">%1$d jäi algsesse asukohta</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">Lisati %1$d järjekorda Järgmisena</item>
+        <item quantity="other">Lisati %1$d järjekorda Järgmisena</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">%1$d kättesaamatu episood jäeti vahele</item>
+        <item quantity="other">%1$d kättesaamatut episoodi jäeti vahele</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">%1$d uus episood</item>
+        <item quantity="other">%1$d uut episoodi</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d jäeti vahele või pole kättesaadav</item>
+        <item quantity="other">%1$d jäeti vahele või pole kättesaadav</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">Lisati %1$d episood kohta %2$s</item>
+        <item quantity="other">Lisati %1$d episoodi kohta %2$s</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">Salvestati %1$d episood kausta „%2$s”</item>
+        <item quantity="other">Salvestati %1$d episoodi kausta „%2$s”</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">%1$d saade</item>
+        <item quantity="other">%1$d saadet</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">%1$d esitusloend</item>
+        <item quantity="other">%1$d esitusloendit</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">%1$d järjehoidja</item>
+        <item quantity="other">%1$d järjehoidjat</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">Jälgitakse %1$d podcasti</item>
+        <item quantity="other">Jälgitakse %1$d podcasti</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d juba jälgitakse</item>
+        <item quantity="other">%1$d juba jälgitakse</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d pole kättesaadav</item>
+        <item quantity="other">%1$d pole kättesaadav</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">%1$d fail kustutati</item>
+        <item quantity="other">%1$d faili kustutati</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">Uuendati %1$d saadet %2$d-st</item>
+        <item quantity="other">Uuendati %1$d saadet %2$d-st</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d juba värskendatakse</item>
+        <item quantity="other">%1$d juba värskendatakse</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d-l pole väljaandja voogu</item>
+        <item quantity="other">%1$d-l pole väljaandja voogu</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">Eksporditi %1$d podcasti tellimus.</item>
+        <item quantity="other">Eksporditi %1$d podcasti tellimust.</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">%1$d jälgitav podcast</item>
+        <item quantity="other">%1$d jälgitavat podcasti</item>
+    </plurals>
+</resources>

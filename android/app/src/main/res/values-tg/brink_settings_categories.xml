@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Суръат, садо ва гузаронидан</string>
+    <string name="brink_settings_category_general_summary">Суръати пешфарзи гӯш кардан, эффектҳои аудио ва тугмаҳои гузаронидан</string>
+    <string name="brink_settings_category_playback">Пахш ва вақти хоб</string>
+    <string name="brink_settings_category_playback_summary">Пахши худкор, идома додан, таймерҳо ва намоиши плеер</string>
+    <string name="brink_settings_category_up_next_summary">Амали зарба, омехта кардан ва амалҳои кашидан дар навбат</string>
+    <string name="brink_settings_category_home_sections_summary">Нишон додан ё пинҳон кардани рӯйхати «Идомаи шунидан»</string>
+    <string name="brink_settings_category_notifications_summary">Идоракунии медиа, экрани қулф ва қисмҳои нав</string>
+    <string name="brink_settings_category_appearance">Намуд ва эҳсос</string>
+    <string name="brink_settings_category_appearance_summary">Мавзӯъ, муқова, виджетҳо ва миёнбурҳо</string>
+    <string name="brink_settings_category_inbox">Рӯйхати қисмҳо</string>
+    <string name="brink_settings_category_inbox_summary">Тугмаҳои қисм, мӯҳлати нашр, гурӯҳбандӣ ва филтрҳо</string>
+    <string name="brink_settings_category_storage">Хотира ва маълумот</string>
+    <string name="brink_settings_category_storage_summary">Истифода, тоза кардан, ҷойгиршавӣ ва маълумоти мобилӣ</string>
+    <string name="brink_settings_category_auto_archive">Архиви худкор</string>
+    <string name="brink_settings_category_auto_archive_summary">Ба бойгонӣ гузоштани қисмҳои шунидашуда ва ғайрифаъол</string>
+    <string name="brink_settings_category_auto_download_summary">Навбатӣ, қисмҳои нав, плейлистҳо ва маҳдудиятҳо</string>
+    <string name="brink_settings_category_auto_add">Иловаи худкор ба Навбатӣ</string>
+    <string name="brink_settings_category_auto_add_summary">Илова кардани нашрҳои нави подкастҳои интихобшуда</string>
+    <string name="brink_settings_category_headphones_summary">Тугмаҳои қаблӣ ва баъдӣ, садои хатчӯб</string>
+    <string name="brink_settings_category_import_export">Воридот ва содирот</string>
+    <string name="brink_settings_category_import_export_summary">OPML, барномаҳои дигар ва нусхаҳои эҳтиётӣ</string>
+    <string name="brink_settings_category_privacy_summary">Brink чиро ва дар куҷо нигоҳ медорад</string>
+    <string name="brink_settings_category_advanced_summary">Дақиқии ҷустуҷӯи вақт ва кеш</string>
+    <string name="brink_settings_category_help">Роҳнамо ва бозгӯӣ</string>
+    <string name="brink_settings_category_help_summary">Мушкилоти пахш ва ташхис</string>
+    <string name="brink_settings_category_about_summary">Баҳо додан ба Brink, литсензияҳо ва версия</string>
+    <string name="brink_settings_group_general">Умумӣ</string>
+    <string name="brink_settings_group_queue">Навбати шумо</string>
+    <string name="brink_settings_group_storage">Боргириҳо ва хотира</string>
+    <string name="brink_settings_group_privacy">Махфият ва пешрафта</string>
+    <string name="brink_settings_group_help">Роҳнамо ва дастгирӣ</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_category_general">Luas, fuaim agus scipeáil</string>
+    <string name="brink_settings_category_general_summary">Réamhluas éisteachta, éifeachtaí fuaime agus cnaipí scipeála</string>
+    <string name="brink_settings_category_playback">Athsheinm agus Am codlata</string>
+    <string name="brink_settings_category_playback_summary">Uathsheinm, atosú, amadóirí agus taispeáint an tseinnteora</string>
+    <string name="brink_settings_category_up_next_summary">Gníomh tapála, mearcáil agus gníomhartha scuaibe sa chiú</string>
+    <string name="brink_settings_category_home_sections_summary">Taispeáin nó folaigh an tseilf Lean ort ag éisteacht</string>
+    <string name="brink_settings_category_notifications_summary">Rialuithe meán, scáileán glasála agus eipeasóidí nua</string>
+    <string name="brink_settings_category_appearance">Cuma agus Mothú</string>
+    <string name="brink_settings_category_appearance_summary">Téama, saothar ealaíne, giuirléidí agus aicearraí</string>
+    <string name="brink_settings_category_inbox">Liostaí Eipeasóidí</string>
+    <string name="brink_settings_category_inbox_summary">Cnaipí eipeasóidí, fuinneoga eisiúna, grúpáil agus scagairí</string>
+    <string name="brink_settings_category_storage">Stóras agus Sonraí</string>
+    <string name="brink_settings_category_storage_summary">Úsáid, glanadh, suíomh agus sonraí soghluaiste</string>
+    <string name="brink_settings_category_auto_archive">Uathchartlannú</string>
+    <string name="brink_settings_category_auto_archive_summary">Cartlannaigh eipeasóidí seinnte agus neamhghníomhacha</string>
+    <string name="brink_settings_category_auto_download_summary">Seo chugainn, eipeasóidí nua, seinmliostaí agus teorainneacha</string>
+    <string name="brink_settings_category_auto_add">Cuir le Seo chugainn go huathoibríoch</string>
+    <string name="brink_settings_category_auto_add_summary">Cuir eipeasóidí nua ó phodchraoltaí roghnaithe leis</string>
+    <string name="brink_settings_category_headphones_summary">Cnaipí roimhe seo agus ar aghaidh, fuaim leabharmhairc</string>
+    <string name="brink_settings_category_import_export">Iompórtáil agus Easpórtáil</string>
+    <string name="brink_settings_category_import_export_summary">OPML, aipeanna eile agus cúltacaí</string>
+    <string name="brink_settings_category_privacy_summary">Cad a choinníonn Brink agus cá</string>
+    <string name="brink_settings_category_advanced_summary">Cruinneas cuardaigh agus taisceadh</string>
+    <string name="brink_settings_category_help">Cabhair agus aiseolas</string>
+    <string name="brink_settings_category_help_summary">Fadhbanna seinnte agus diagnóisic</string>
+    <string name="brink_settings_category_about_summary">Ráta Brink, ceadúnais agus leagan</string>
+    <string name="brink_settings_group_general">Ginearálta</string>
+    <string name="brink_settings_group_queue">Do Chiú</string>
+    <string name="brink_settings_group_storage">Íoslódálacha agus Stóras</string>
+    <string name="brink_settings_group_privacy">Príobháideacht agus Casta</string>
+    <string name="brink_settings_group_help">Cabhair agus Tacaíocht</string>
+</resources>

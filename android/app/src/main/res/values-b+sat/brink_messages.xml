@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">ᱟᱢᱟᱜ ᱞᱚᱱᱪᱟᱨ ᱨᱮ ᱱᱟᱣᱟ ᱟᱭᱠᱚᱱ ᱧᱮᱞ ᱪᱤᱛ ᱦᱚᱨᱟ ᱞᱟᱜᱚᱱ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ</string>
+    <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">ᱯᱷᱟᱤᱞ ᱵᱟᱪᱷᱟᱣ ᱠᱷᱟᱞ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱮᱠᱥᱯᱳᱨᱴ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">ᱮᱴᱟᱜ ᱥᱳ ᱩᱠᱩ ᱞᱟᱛᱟᱨ ᱢᱤᱫ ᱥᱳ ᱫᱚᱦᱲᱟ ᱧᱮᱞ ᱢᱮ᱾</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">ᱯᱞᱮᱞᱤᱥᱴ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱞᱟᱹᱜᱤᱫ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">ᱢᱤᱫ ᱨᱮᱭᱟᱜ ᱥᱮᱪᱮᱫ ᱮᱯᱤᱥᱳᱰ ᱞᱚᱰ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">ᱱᱚᱣᱟ ᱪᱟᱹᱞᱩ ᱠᱷᱚᱡ ᱵᱟᱝ ᱯᱩᱨᱟᱹ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱯᱟᱱᱡᱟ ᱪᱮᱥᱴᱟ ᱢᱮ ᱵᱟᱝᱠᱷᱟᱱ ᱮᱯᱤᱥᱳᱰ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">ᱪᱟᱹᱞᱩ ᱠᱚᱱᱮᱠᱴ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ Brink ᱫᱚᱦᱲᱟ ᱠᱷᱩᱞᱟᱹ ᱟᱨ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">ᱟᱢᱟᱜ ᱵᱚᱫᱚᱞ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">ᱥᱟᱰᱮ ᱯᱨᱚᱜᱨᱮᱥ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">ᱟᱢᱟᱜ ᱥᱮᱛᱟᱭ ᱟᱠᱟᱱ ᱥᱟᱰᱮ ᱯᱨᱚᱜᱨᱮᱥ ᱯᱟᱲᱦᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱨᱤᱠᱚᱵᱷᱟᱨᱤ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">ᱟᱨᱠᱟᱭᱤᱵᱷ ᱫᱟᱲᱮᱭᱟᱜ ᱮᱯᱤᱥᱳᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ᱾</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">ᱤᱱᱵᱚᱠᱥ ᱟᱨᱠᱟᱭᱤᱵᱷ ᱠᱟᱢᱤ ᱯᱩᱨᱟᱹ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">ᱤᱱᱵᱚᱠᱥ ᱵᱚᱫᱚᱞ ᱥᱮᱛᱟᱭ ᱟᱠᱟᱱᱟ᱾ ᱞᱤᱥᱴ ᱪᱮᱛᱟᱱ ᱛᱮ ᱨᱤᱯᱷᱨᱮᱥ ᱦᱩᱭᱟᱭ᱾</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">ᱱᱚᱶᱟ ᱟᱨᱠᱟᱭᱤᱵᱷ ᱠᱟᱢᱤ ᱵᱟᱝ ᱯᱩᱨᱟᱹ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱯᱩᱨᱟᱹ ᱟᱠᱟᱱ ᱵᱚᱫᱚᱞ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_download_management_could_not_finish_com_e1dedf">ᱰᱟᱩᱱᱞᱳᱰ ᱢᱮᱱᱮᱡ ᱵᱟᱝ ᱯᱩᱨᱟᱹ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱯᱩᱨᱟᱹ ᱟᱠᱟᱱ ᱵᱚᱫᱚᱞ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">ᱰᱟᱩᱱᱞᱳᱰ ᱛᱟᱲᱟᱣ ᱵᱟᱝ ᱯᱩᱨᱟᱹ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱛᱟᱲᱟᱣ ᱟᱠᱟᱱ ᱰᱟᱩᱱᱞᱳᱰ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_no_app_can_share_this_f61c5a">ᱮᱴᱟᱜ ᱮᱯ ᱛᱮ ᱱᱚᱣᱟ ᱥᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_making_your_clip_3e2cf2">ᱟᱢᱟᱜ ᱠᱞᱤᱯ ᱛᱮᱭᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱱᱟᱜᱼᱟ…</string>
+    <string name="brink_msg_making_your_video_clip_bd06bd">ᱟᱢᱟᱜ ᱵᱷᱤᱰᱤᱭᱳ ᱠᱞᱤᱯ ᱛᱮᱭᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱱᱟᱜᱼᱟ…</string>
+    <string name="brink_msg_listening_stats_reset_ac5a80">ᱥᱟᱰᱮ ᱥᱴᱮᱴᱥ ᱨᱤᱥᱮᱴ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_this_episode_could_not_restart_please_tr_64eebf">ᱮᱯᱤᱥᱳᱰ ᱱᱚᱶᱟ ᱫᱚᱦᱲᱟ ᱮᱦᱚᱵ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_playback_could_not_start_at_that_positio_e67be8">ᱚᱱᱟ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱪᱟᱹᱞᱩ ᱮᱦᱚᱵ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱪᱟᱹᱞᱩ ᱫᱚᱦᱲᱟ ᱴᱮᱯ ᱢᱮ᱾</string>
+    <string name="brink_msg_up_next_changed_tap_play_again_6bffca">ᱟᱯ ᱱᱮᱠᱥᱴ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ᱾ ᱪᱟᱹᱞᱩ ᱫᱚᱦᱲᱟ ᱴᱮᱯ ᱢᱮ᱾</string>
+    <string name="brink_msg_playback_could_not_start_while_preservin_4661e2">ᱟᱯ ᱱᱮᱠᱥᱴ ᱛᱟᱦᱮᱱ ᱡᱷᱚᱜ ᱪᱟᱹᱞᱩ ᱮᱦᱚᱵ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_choose_an_episode_to_start_listening_f1303a">ᱥᱟᱰᱮ ᱮᱦᱚᱵ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱮᱯᱤᱥᱳᱰ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾</string>
+    <string name="brink_msg_that_library_change_could_not_be_saved_29171e">ᱚᱱᱟ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱵᱚᱫᱚᱞ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">ᱟᱨᱴᱣᱨᱠ ᱧᱮᱞ ᱞᱮᱠᱟᱛᱮ ᱨᱤᱯᱷᱨᱮᱥ ᱦᱩᱭᱟᱭ</string>
+    <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">ᱟᱨᱴᱣᱨᱠ ᱨᱤᱯᱷᱨᱮᱥ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_playback_changed_try_again_a708ed">ᱪᱟᱹᱞᱩ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">ᱟᱯ ᱱᱮᱠᱥᱴ ᱯᱷᱟᱨᱪᱟᱹ ᱟᱠᱟᱱᱟ᱾ ᱠᱭᱩ ᱦᱤᱥᱴᱨᱤ ᱠᱷᱚᱱ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱢᱮ᱾</string>
+    <string name="brink_msg_playback_could_not_end_try_again_8adbc4">ᱪᱟᱹᱞᱩ ᱛᱮᱞ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">ᱱᱚᱣᱟ ᱟᱰ ᱪᱮᱯᱴᱟᱨ ᱥᱩᱨᱠᱷᱤᱭᱛ ᱛᱮ ᱥᱠᱤᱯ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">ᱪᱟᱹᱞᱩ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ᱾ ᱮᱯᱤᱥᱳᱰ ᱠᱟᱢᱤ ᱫᱚᱦᱲᱟ ᱠᱷᱩᱞᱟᱹ ᱢᱮ᱾</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">ᱮᱯᱤᱥᱳᱰ ᱠᱟᱢᱤ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">ᱠᱭᱩ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ, ᱪᱟᱞᱟᱜ ᱩᱱᱰᱩ ᱦᱤᱥᱴᱨᱤ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">ᱟᱯ ᱱᱮᱠᱥᱴ ᱥᱚᱨᱴ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">ᱱᱚᱣᱟ ᱠᱭᱩ ᱦᱤᱥᱴᱨᱤ ᱫᱚ ᱩᱛᱩ ᱠᱟᱱ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱨᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">ᱠᱭᱩ ᱦᱤᱥᱴᱨᱤ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_removed_from_up_next_410e02">ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">ᱠᱭᱩ ᱮᱰᱤᱴ ᱞᱟᱛᱟᱨ ᱠᱷᱠᱷᱚᱱ ᱪᱟᱹᱞᱩ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">ᱯᱮᱥᱮᱡ ᱵᱩᱠᱢᱟᱨᱠ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_the_bookmark_folder_couldn_t_be_deleted_1a2463">ᱵᱩᱠᱢᱟᱨᱠ ᱯᱷᱳᱞᱰᱟᱨ ᱚᱪᱚᱜ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_listening_history_cleared_a0ab0d">ᱥᱟᱰᱮ ᱦᱤᱥᱴᱨᱤ ᱯᱷᱟᱨᱪᱟᱹ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_download_added_cb2f53">ᱰᱟᱩᱱᱞᱳᱰ ᱛᱮᱞ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_this_download_is_in_use_or_in_up_next_re_285cff">ᱱᱚᱣᱟ ᱰᱟᱩᱱᱞᱳᱰ ᱫᱚ ᱵᱮᱵᱷᱟᱨ ᱨᱮ ᱥᱮ ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱯᱩᱭᱞᱩ ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱢᱮ ᱵᱟᱝᱠᱷᱟᱱ ᱪᱟᱹᱞᱩ ᱯᱩᱨᱟᱹ ᱢᱮ᱾</string>
+    <string name="brink_msg_keep_at_least_one_chapter_selected_f0f214">ᱠᱚᱢ ᱠᱷᱟᱱ ᱢᱤᱫ ᱪᱮᱯᱴᱟᱨ ᱵᱟᱪᱷᱟᱣ ᱛᱟᱦᱮᱱ ᱢᱮ᱾</string>
+    <string name="brink_msg_chapter_choice_could_not_be_saved_95bf8c">ᱪᱮᱯᱴᱟᱨ ᱵᱟᱪᱷᱟᱣ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">ᱱᱚᱣᱟ ᱠᱚᱞᱮᱠᱥᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱫᱷᱟᱨᱚᱬ ᱧᱩᱛᱩᱢ ᱟᱨ ᱥᱳ ᱠᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾</string>
+    <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">ᱱᱚᱣᱟ ᱯᱷᱳᱞᱰᱟᱨ ᱵᱮᱵᱷᱟᱨ ᱥᱢᱟᱨᱴ ᱯᱞᱮᱞᱤᱥᱴ ᱠᱚ ᱚᱪᱚᱜ ᱞᱟᱛᱟᱨ ᱮᱰᱤᱴ ᱢᱮ᱾</string>
+    <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱮᱯᱤᱥᱳᱰ ᱠᱚ ᱞᱚᱰ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">ᱱᱚᱶᱟ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱨᱮ ᱢᱮᱱᱟᱜ ᱮᱯᱤᱥᱳᱰ ᱠᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾</string>
+    <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">ᱵᱚᱞᱠ ᱠᱟᱢᱤ ᱯᱩᱨᱟᱹ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱯᱩᱨᱟᱹ ᱟᱠᱟᱱ ᱵᱚᱫᱚᱞ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_up_next_is_empty_7507b7">ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱟᱞᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾</string>
+    <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">ᱯᱞᱮᱞᱤᱥᱴ ᱚᱨᱰᱟᱨ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_library_backup_exported_imported_audio_f_13b2fb">ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱵᱮᱠᱚᱯ ᱮᱠᱥᱯᱳᱨᱴ ᱟᱠᱟᱱᱟ᱾ ᱤᱢᱯᱳᱨᱴ ᱟᱠᱟᱱ ᱚᱰᱤᱭᱳ ᱯᱷᱟᱤᱞ ᱠᱚ ᱱᱚᱶᱟ ᱰᱤᱵᱷᱟᱤᱥ ᱨᱮ ᱛᱟᱦᱮᱱᱟ᱾</string>
+    <string name="brink_msg_your_library_was_restored_from_your_andr_24d4fd">ᱟᱢᱟᱜ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱟᱢᱟᱜ Android ᱵᱮᱠᱚᱯ ᱠᱷᱚᱱ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱟᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_file_renamed_1610cf">ᱯᱷᱟᱤᱞ ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_artwork_updated_42b4cb">ᱟᱨᱴᱣᱨᱠ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_audio_imported_d1d5e5">ᱚᱰᱤᱭᱳ ᱤᱢᱯᱳᱨᱴ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_nothing_to_change_b0929a">ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱪᱮᱫᱽ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱪᱮᱫᱽ ᱟᱨᱠᱟᱭᱤᱵᱷ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="brink_msg_none_of_these_were_in_up_next_35de40">ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱪᱮᱫᱽ ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱵᱟᱝ ᱛᱟᱦᱮᱱᱟ</string>
+    <string name="brink_msg_these_were_already_played_de8420">ᱱᱚᱣᱟ ᱠᱚ ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_none_of_these_were_played_aa3656">ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱪᱮᱫᱽ ᱪᱟᱹᱞᱩ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="brink_msg_these_were_already_liked_91b8e4">ᱱᱚᱣᱟ ᱠᱚ ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱞᱟᱭᱠ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_none_of_these_were_liked_b6e44f">ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱪᱮᱫᱽ ᱞᱟᱭᱠ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="brink_msg_these_were_already_downloaded_56f310">ᱱᱚᱣᱟ ᱠᱚ ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱰᱟᱩᱱᱞᱳᱰ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱪᱮᱫᱽ ᱚᱪᱚᱜ ᱞᱟᱹᱜᱤᱫ ᱰᱟᱩᱱᱞᱳᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_episode_archived_e0ad04">ᱮᱯᱤᱥᱳᱰ ᱟᱨᱠᱟᱭᱤᱵᱷ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_episode_unarchived_62130a">ᱮᱯᱤᱥᱳᱰ ᱟᱨᱠᱟᱭᱤᱵᱷ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">ᱟᱨᱠᱟᱭᱤᱵᱷ ᱞᱟᱹᱜᱤᱫ ᱮᱯᱤᱥᱳᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">ᱱᱚᱣᱟ ᱥᱳ ᱨᱮ ᱟᱨᱠᱟᱭᱤᱵᱷ ᱮᱯᱤᱥᱳᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">ᱨᱚᱠᱷᱤᱭᱟ ᱟᱠᱟᱱ ᱵᱟᱝᱠᱷᱟᱱ ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ ᱰᱟᱩᱱᱞᱳᱰ ᱠᱚ ᱛᱟᱦᱮᱱᱟ</string>
+    <string name="brink_msg_all_downloads_are_already_there_42fa27">ᱡᱚᱛᱚ ᱰᱟᱩᱱᱞᱳᱰ ᱠᱚ ᱫᱚ ᱱᱚᱸᱰᱮ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ᱱᱟᱣᱟ ᱰᱟᱩᱱᱞᱳᱰ ᱠᱚ SD ᱠᱟᱨᱰ ᱨᱮ ᱥᱮᱛᱟᱭ ᱦᱩᱭᱟᱭ</string>
+    <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ᱱᱟᱣᱟ ᱰᱟᱩᱱᱞᱳᱰ ᱠᱚ ᱯᱷᱳᱱ ᱥᱴᱚᱨᱮᱡ ᱨᱮ ᱥᱮᱛᱟᱭ ᱦᱩᱭᱟᱭ</string>
+    <string name="brink_msg_playing_on_a1b4b9">%1$s ᱨᱮ ᱪᱟᱹᱞᱩ ᱦᱩᱭᱠᱚᱜᱼᱟ</string>
+    <string name="brink_msg_couldn_t_play_on_229ced">%1$s ᱨᱮ ᱪᱟᱹᱞᱩ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="brink_msg_the_speaker_didn_t_respond_f98648">ᱥᱯᱤᱠᱟᱨ ᱫᱚ ᱵᱟᱝ ᱛᱮᱞᱟᱜ ᱮᱱᱟ</string>
+    <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">ᱯᱚᱰᱠᱟᱥᱴ ᱞᱤᱥᱴ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_the_card_could_not_be_created_adcaa3">ᱠᱟᱨᱰ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR ᱠᱳᱰ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_the_clip_could_not_be_created_63efe5">ᱠᱞᱤᱯ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_the_video_clip_could_not_be_created_0e9d91">ᱵᱷᱤᱰᱤᱭᱳ ᱠᱞᱤᱯ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_your_recap_could_not_be_created_d1690e">ᱟᱢᱟᱜ ᱨᱤᱠᱮᱯ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_diagnostics_could_not_be_created_a6ba1d">ᱰᱟᱭᱜᱱᱳᱥᱴᱤᱠ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_streaming_cache_cleared_5e6c77">ᱥᱴᱨᱤᱢᱤᱝ ᱠᱮᱥ ᱯᱷᱟᱨᱪᱟᱹ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">ᱠᱷᱚᱵᱚᱨ ᱠᱮᱥ ᱚᱰᱤᱭᱳ ᱵᱮᱵᱷᱟᱨ ᱨᱮ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">ᱰᱟᱩᱱᱞᱳᱰ ᱛᱮᱞ ᱟᱠᱟᱱᱟ, ᱞᱟᱹᱜᱤᱫ ᱠᱷᱟᱱ ᱢᱚᱵᱟᱤᱞ ᱰᱮᱴᱟ ᱛᱮ</string>
+    <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">ᱱᱚᱣᱟ ᱰᱟᱩᱱᱞᱳᱰ ᱱᱤᱛᱚᱜ ᱮᱦᱚᱵ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ Wi-Fi ᱟᱨ Android Data Saver ᱥᱮᱴᱤᱝ ᱧᱮᱞ ᱢᱮ᱾</string>
+    <string name="brink_msg_playing_next_b23445">ᱛᱟᱭᱚᱢ ᱨᱮ ᱪᱟᱹᱞᱩ ᱦᱩᱭᱟᱭ</string>
+    <string name="brink_msg_moved_to_the_end_of_up_next_f23155">ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮᱭᱟᱜ ᱢᱩᱪᱟᱹᱫ ᱨᱮ ᱪᱟᱞᱟᱜ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_added_to_up_next_a2f639">ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱛᱮᱞ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_up_next_is_already_in_this_order_574c59">ᱟᱯ ᱱᱮᱠᱥᱴ ᱫᱚ ᱱᱚᱣᱟ ᱨᱚᱥᱚᱢ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_queue_sorted_saving_will_retry_747997">ᱠᱭᱩ ᱥᱚᱨᱴ ᱟᱠᱟᱱᱟ᱾ ᱥᱮᱛᱟᱭ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱦᱩᱭᱟᱭ᱾</string>
+    <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">ᱠᱭᱩ ᱥᱚᱨᱴ ᱟᱠᱟᱱᱟ᱾ ᱩᱱᱰᱩ ᱦᱤᱥᱴᱨᱤ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">ᱠᱭᱩ ᱥᱚᱨᱴ ᱟᱠᱟᱱᱟ · ᱠᱭᱩ ᱦᱤᱥᱴᱨᱤ ᱨᱮ ᱩᱱᱰᱩ</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">ᱠᱭᱩ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ᱾ ᱠᱭᱩ ᱦᱤᱥᱴᱨᱤ ᱫᱚᱦᱲᱟ ᱠᱷᱩᱞᱟᱹ ᱟᱨ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_up_next_restored_4bc669">ᱟᱯ ᱱᱮᱠᱥᱴ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_no_episodes_to_add_46f603">ᱛᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱮᱯᱤᱥᱳᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">ᱩᱱᱰᱩ ᱦᱤᱥᱴᱨᱤ ᱥᱮᱛᱟᱭ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="brink_msg_passage_bookmarked_70066d">ᱯᱮᱥᱮᱡ ᱵᱩᱠᱢᱟᱨᱠ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_this_moment_is_already_bookmarked_b4de39">ᱱᱚᱣᱟ ᱚᱠᱛᱚ ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱵᱩᱠᱢᱟᱨᱠ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_every_episode_is_already_played_ff8704">ᱡᱚᱛᱚ ᱮᱯᱤᱥᱳᱰ ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_download_removed_9f4bbd">ᱰᱟᱩᱱᱞᱳᱰ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_download_cancelled_ba5475">ᱰᱟᱩᱱᱞᱳᱰ ᱵᱟᱛᱤᱞ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_something_went_wrong_please_try_again_9a3ea0">ᱪᱮᱫᱽ ᱠᱷᱟᱨᱟᱯ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_no_new_episodes_8116fb">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱳᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_following_772802">%1$s ᱯᱟᱧᱡᱟ ᱟᱠᱟᱱ</string>
+    <string name="brink_msg_already_in_2ba27c">%1$s ᱨᱮ ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="brink_msg_the_playlist_0bed1e">ᱯᱞᱮᱞᱤᱥᱴ</string>
+    <string name="brink_msg_shuffle_on_a_random_episode_from_up_next_497aa5">ᱥᱯᱷᱞ ᱚᱱ᱾ ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱢᱤᱫ ᱮᱯᱤᱥᱳᱰ ᱛᱟᱭᱚᱢ ᱨᱮ ᱪᱟᱹᱞᱩ ᱦᱩᱭᱟᱭ᱾</string>
+    <string name="brink_msg_shuffle_off_e59f97">ᱥᱯᱷᱞ ᱚᱯᱷ</string>
+    <string name="brink_msg_added_to_b5883c">%1$s ᱨᱮ ᱛᱮᱞ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_google_library_restored_4c75c3">Google ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_iphone_library_imported_and_c4c60b">iPhone ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱤᱢᱯᱳᱨᱴ ᱟᱠᱟᱱᱟ: %1$s, %2$s ᱟᱨ %3$s</string>
+    <string name="brink_msg_previous_library_recovered_7004fb">ᱯᱟᱦᱤᱞᱟ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_backup_restored_your_previous_library_ca_1a3bbd">ᱵᱮᱠᱚᱯ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱟᱠᱟᱱᱟ᱾ ᱟᱢᱟᱜ ᱯᱟᱦᱤᱞᱟ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱫᱚ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱵᱮᱠᱚᱯ ᱠᱷᱚᱱ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_file_deleted_80bb63">ᱯᱷᱟᱤᱞ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">ᱟᱢᱟᱜ ᱯᱷᱤᱰ ᱛᱮᱭᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱥᱳ ᱠᱚ ᱯᱤᱪᱩ ᱢᱮ</string>
+    <string name="brink_msg_your_shows_are_up_to_date_e308cb">ᱟᱢᱟᱜ ᱥᱳ ᱠᱚ ᱡᱚᱛᱚ ᱱᱟᱣᱟ ᱛᱟᱦᱮᱱᱟ</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ ᱥᱳ ᱠᱚ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ</string>
+    <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">ᱥᱟᱵᱥᱠᱨᱤᱯᱥᱚᱱ ᱮᱠᱥᱯᱳᱨᱴ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ᱾ ᱯᱷᱟᱤᱞ ᱫᱚᱦᱲᱟ ᱥᱮᱛᱟᱭ ᱪᱮᱥᱴᱟ ᱢᱮ᱾</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s ᱯᱤᱪᱩ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_msg_an_earlier_brink_version_b60485">ᱯᱟᱦᱤᱞᱟ Brink ᱵᱷᱟᱨᱥᱚᱱ</string>
+    <string name="brink_msg_recover_previous_library_c1b200">ᱯᱟᱦᱤᱞᱟ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱫᱚᱦᱲᱟ ᱟᱹᱜᱩ ᱠᱟᱱᱟ?</string>
+    <string name="brink_msg_replace_this_library_cf0d81">ᱱᱚᱣᱟ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱵᱚᱫᱚᱞ ᱠᱟᱱᱟ?</string>
+    <string name="brink_msg_this_will_bring_back_the_library_from_be_a0aef8">ᱱᱚᱣᱟ ᱫᱚ ᱢᱩᱪᱟᱹᱫ ᱨᱮᱥᱴᱚᱨ ᱠᱷᱚᱱ ᱯᱟᱦᱤᱞᱟ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱟᱹᱜᱩᱭᱟᱭ᱾ ᱟᱢᱟᱜ ᱱᱤᱛᱚᱜ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱨᱤᱠᱚᱵᱷᱟᱨᱤ ᱠᱚᱯᱤ ᱞᱮᱠᱟ ᱛᱟᱦᱮᱱ ᱠᱟᱱᱟ᱾</string>
+    <string name="brink_msg_the_backup_from_contains_and_with_your_l_e26adc">%1$s ᱨᱮᱭᱟᱜ ᱵᱮᱠᱚᱯ ᱨᱮ %2$s, %3$s ᱟᱨ %4$s ᱢᱮᱱᱟᱜᱼᱟ, ᱟᱢᱟᱜ ᱥᱟᱰᱮ ᱯᱨᱚᱜᱨᱮᱥ ᱥᱟᱶᱛᱮ᱾ ᱮᱯᱤᱥᱳᱰ ᱞᱤᱥᱴ ᱠᱚ ᱥᱳ ᱨᱮᱭᱟᱜ ᱯᱷᱤᱰ ᱠᱷᱚᱱ ᱫᱚᱦᱲᱟ ᱞᱚᱰ ᱦᱩᱭᱟᱭ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ, ᱯᱨᱚᱯᱷᱟᱤᱞ ᱟᱨ ᱯᱨᱤᱯᱷᱟᱨᱮᱱᱥ ᱵᱚᱫᱚᱞ ᱠᱟᱱᱟ᱾ ᱟᱢᱟᱜ ᱱᱤᱛᱚᱜ ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱨᱤᱠᱚᱵᱷᱟᱨᱤ ᱠᱚᱯᱤ ᱞᱮᱠᱟ ᱛᱟᱦᱮᱱ ᱠᱟᱱᱟ᱾ ᱚᱰᱤᱭᱳ ᱯᱷᱟᱤᱞ ᱠᱚ ᱱᱚᱣᱟ ᱯᱷᱳᱱ ᱨᱮ ᱛᱟᱦᱮᱱᱟ᱾</string>
+    <string name="brink_msg_recover_4addbf">ᱨᱤᱠᱚᱵᱷᱟᱨ</string>
+    <string name="brink_msg_replace_library_d569e7">ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ ᱵᱚᱫᱚᱞ ᱢᱮ</string>
+    <plurals name="brink_msg_episodes_archived_5adcaf">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱨᱠᱟᱭᱤᱵᱷ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱨᱠᱟᱭᱤᱵᱷ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱨᱠᱟᱭᱤᱵᱷ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unarchived_887c5d">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱨᱠᱟᱭᱤᱵᱷ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱨᱠᱟᱭᱤᱵᱷ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱨᱠᱟᱭᱤᱵᱷ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_playing_next_0b2a36">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱛᱟᱭᱚᱢ ᱨᱮ ᱪᱟᱹᱞᱩ ᱦᱩᱭᱟᱭ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱛᱟᱭᱚᱢ ᱨᱮ ᱪᱟᱹᱞᱩ ᱦᱩᱭᱟᱭ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱛᱟᱭᱚᱢ ᱨᱮ ᱪᱟᱹᱞᱩ ᱦᱩᱭᱟᱭ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_as_played_af217e">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱵᱟᱝ ᱪᱟᱹᱞᱩ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱵᱟᱝ ᱪᱟᱹᱞᱩ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱵᱟᱝ ᱪᱟᱹᱞᱩ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_liked_a2d6c5">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱞᱟᱭᱠ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱞᱟᱭᱠ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱞᱟᱭᱠ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_episodes_unliked_612f55">
+        <item quantity="one">ᱮᱯᱤᱥᱳᱰ %1$d ᱞᱟᱭᱠ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱮᱯᱤᱥᱳᱰ %1$d ᱞᱟᱭᱠ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱮᱯᱤᱥᱳᱰ %1$d ᱞᱟᱭᱠ ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_added_b4f733">
+        <item quantity="one">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_removed_999218">
+        <item quantity="one">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_kept_for_playback_59a34e">
+        <item quantity="one">%1$d ᱪᱟᱹᱞᱩ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">%1$d ᱪᱟᱹᱞᱩ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">%1$d ᱪᱟᱹᱞᱩ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_downloads_updated_7c31d8">
+        <item quantity="one">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱟᱯᱰᱮᱴ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱟᱯᱰᱮᱴ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱟᱯᱰᱮᱴ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_moved_downloads_0ca289">
+        <item quantity="one">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱛᱟᱲᱟᱣ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱛᱟᱲᱟᱣ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱰᱟᱩᱱᱞᱳᱰ %1$d ᱛᱟᱲᱟᱣ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_stayed_in_their_original_location_273886">
+        <item quantity="one">%1$d ᱯᱟᱦᱤᱞᱟ ᱴᱷᱟᱶ ᱨᱮ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">%1$d ᱯᱟᱦᱤᱞᱟ ᱴᱷᱟᱶ ᱨᱮ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">%1$d ᱯᱟᱦᱤᱞᱟ ᱴᱷᱟᱶ ᱨᱮ ᱛᱟᱦᱮᱱ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_added_to_up_next_508a7b">
+        <item quantity="one">ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
+        <item quantity="one">ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ ᱮᱯᱤᱥᱳᱰ %1$d ᱥᱠᱤᱯ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ ᱮᱯᱤᱥᱳᱰ %1$d ᱥᱠᱤᱯ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ ᱮᱯᱤᱥᱳᱰ %1$d ᱥᱠᱤᱯ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_new_episodes_aec25b">
+        <item quantity="one">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱳᱰ %1$d</item>
+        <item quantity="two">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱳᱰ %1$d</item>
+        <item quantity="other">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱳᱰ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
+        <item quantity="one">%1$d ᱥᱠᱤᱯ ᱥᱮ ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ</item>
+        <item quantity="two">%1$d ᱥᱠᱤᱯ ᱥᱮ ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ</item>
+        <item quantity="other">%1$d ᱥᱠᱤᱯ ᱥᱮ ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ</item>
+    </plurals>
+    <plurals name="brink_msg_added_episodes_to_e4e149">
+        <item quantity="one">%2$s ᱨᱮ ᱮᱯᱤᱥᱳᱰ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">%2$s ᱨᱮ ᱮᱯᱤᱥᱳᱰ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">%2$s ᱨᱮ ᱮᱯᱤᱥᱳᱰ %1$d ᱛᱮᱞ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_saved_episodes_to_31dd81">
+        <item quantity="one">“%2$s” ᱨᱮ ᱮᱯᱤᱥᱳᱰ %1$d ᱥᱮᱛᱟᱭ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">“%2$s” ᱨᱮ ᱮᱯᱤᱥᱳᱰ %1$d ᱥᱮᱛᱟᱭ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">“%2$s” ᱨᱮ ᱮᱯᱤᱥᱳᱰ %1$d ᱥᱮᱛᱟᱭ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_shows_6d8dbb">
+        <item quantity="one">ᱥᱳ %1$d</item>
+        <item quantity="two">ᱥᱳ %1$d</item>
+        <item quantity="other">ᱥᱳ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_playlists_35311e">
+        <item quantity="one">ᱯᱞᱮᱞᱤᱥᱴ %1$d</item>
+        <item quantity="two">ᱯᱞᱮᱞᱤᱥᱴ %1$d</item>
+        <item quantity="other">ᱯᱞᱮᱞᱤᱥᱴ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_bookmarks_03c6f2">
+        <item quantity="one">ᱵᱩᱠᱢᱟᱨᱠ %1$d</item>
+        <item quantity="two">ᱵᱩᱠᱢᱟᱨᱠ %1$d</item>
+        <item quantity="other">ᱵᱩᱠᱢᱟᱨᱠ %1$d</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_f6c5a5">
+        <item quantity="one">ᱯᱚᱰᱠᱟᱥᱴ %1$d ᱯᱤᱪᱩ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱯᱚᱰᱠᱟᱥᱴ %1$d ᱯᱤᱪᱩ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱯᱚᱰᱠᱟᱥᱴ %1$d ᱯᱤᱪᱩ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_already_followed_96bea3">
+        <item quantity="one">%1$d ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱯᱤᱪᱩ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">%1$d ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱯᱤᱪᱩ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">%1$d ᱯᱟᱦᱤᱞᱟ ᱠᱷᱚᱱ ᱯᱤᱪᱩ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_unavailable_4680f3">
+        <item quantity="one">%1$d ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ</item>
+        <item quantity="two">%1$d ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ</item>
+        <item quantity="other">%1$d ᱵᱟᱝ ᱧᱟᱢ ᱠᱟᱱ</item>
+    </plurals>
+    <plurals name="brink_msg_files_deleted_7011d7">
+        <item quantity="one">ᱯᱷᱟᱤᱞ %1$d ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱯᱷᱟᱤᱞ %1$d ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱯᱷᱟᱤᱞ %1$d ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_updated_of_shows_9571b8">
+        <item quantity="one">ᱥᱳ %2$d ᱠᱷᱚᱱ %1$d ᱟᱯᱰᱮᱴ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="two">ᱥᱳ %2$d ᱠᱷᱚᱱ %1$d ᱟᱯᱰᱮᱴ ᱟᱠᱟᱱᱟ</item>
+        <item quantity="other">ᱥᱳ %2$d ᱠᱷᱚᱱ %1$d ᱟᱯᱰᱮᱴ ᱟᱠᱟᱱᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_already_refreshing_38aeb4">
+        <item quantity="one">%1$d ᱨᱤᱯᱷᱨᱮᱥ ᱦᱩᱭᱠᱚᱜᱼᱟ</item>
+        <item quantity="two">%1$d ᱨᱤᱯᱷᱨᱮᱥ ᱦᱩᱭᱠᱚᱜᱼᱟ</item>
+        <item quantity="other">%1$d ᱨᱤᱯᱷᱨᱮᱥ ᱦᱩᱭᱠᱚᱜᱼᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_have_no_publisher_feed_8523c7">
+        <item quantity="one">%1$d ᱨᱮ ᱯᱚᱵᱞᱤᱥᱟᱨ ᱯᱷᱤᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</item>
+        <item quantity="two">%1$d ᱨᱮ ᱯᱚᱵᱞᱤᱥᱟᱨ ᱯᱷᱤᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</item>
+        <item quantity="other">%1$d ᱨᱮ ᱯᱚᱵᱞᱤᱥᱟᱨ ᱯᱷᱤᱰ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</item>
+    </plurals>
+    <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
+        <item quantity="one">ᱯᱚᱰᱠᱟᱥᱴ ᱥᱟᱵᱥᱠᱨᱤᱯᱥᱚᱱ %1$d ᱮᱠᱥᱯᱳᱨᱴ ᱟᱠᱟᱱᱟ᱾</item>
+        <item quantity="two">ᱯᱚᱰᱠᱟᱥᱴ ᱥᱟᱵᱥᱠᱨᱤᱯᱥᱚᱱ %1$d ᱮᱠᱥᱯᱳᱨᱴ ᱟᱠᱟᱱᱟ᱾</item>
+        <item quantity="other">ᱯᱚᱰᱠᱟᱥᱴ ᱥᱟᱵᱥᱠᱨᱤᱯᱥᱚᱱ %1$d ᱮᱠᱥᱯᱳᱨᱴ ᱟᱠᱟᱱᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_msg_followed_podcasts_d85a72">
+        <item quantity="one">ᱯᱤᱪᱩ ᱟᱠᱟᱱ ᱯᱚᱰᱠᱟᱥᱴ %1$d</item>
+        <item quantity="two">ᱯᱤᱪᱩ ᱟᱠᱟᱱ ᱯᱚᱰᱠᱟᱥᱴ %1$d</item>
+        <item quantity="other">ᱯᱤᱪᱩ ᱟᱠᱟᱱ ᱯᱚᱰᱠᱟᱥᱴ %1$d</item>
+    </plurals>
+</resources>

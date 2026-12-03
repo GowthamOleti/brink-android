@@ -87,7 +87,7 @@ class BrinkCastSearchSonosTest {
         assertEquals("<ok/>", BrinkSonos.response("HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\n<ok/>".toByteArray()))
         assertEquals("<a>hello</a>", BrinkSonos.response("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\n<a>he\r\n7\r\nllo</a>\r\n0\r\n\r\n".toByteArray()))
         val grouped = runCatching { BrinkSonos.response("HTTP/1.1 500 Error\r\n\r\n<errorCode>800</errorCode>".toByteArray()) }.exceptionOrNull()
-        assertTrue(grouped?.message.orEmpty().contains("main speaker"))
+        assertEquals(BrinkNotice.text(R.string.brink_ui2_sonos_group_leader), grouped?.brinkNotice())
         assertTrue(runCatching { BrinkSonos.response("garbage".toByteArray()) }.isFailure)
     }
 }
