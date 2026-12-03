@@ -510,6 +510,9 @@
     <string name="brink_profile_view_stats">Peržiūrėk klausymosi statistiką</string>
     <string name="brink_publisher_ad_skip">Praleisti leidėjo pažymėtą skelbimą</string>
     <string name="brink_publisher_ad_undo">Anuliuoti skelbimo praleidimą</string>
+    <string name="brink_publisher_ad_auto">Praleisti leidėjo pažymėtus skelbimus</string>
+    <string name="brink_publisher_ad_auto_help">Praleidžia skyrius, kuriuos leidėjas pažymi kaip skelbimus. Nepažymėti skelbimai vis tiek atkuriami.</string>
+    <string name="brink_publisher_ad_skipped">Praleistas leidėjo pažymėtas skelbimas</string>
     <string name="brink_queue_hide_search">Slėpti paiešką</string>
     <string name="brink_queue_history_add_missing">Pridėkite trūkstamas serijas</string>
     <string name="brink_queue_history_replace">Pakeisk eilę „Toliau“</string>

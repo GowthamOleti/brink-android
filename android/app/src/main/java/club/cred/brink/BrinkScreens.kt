@@ -833,6 +833,10 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                         stringResource(R.string.brink_playback_notifications), state.playbackSettings.playOverNotifications,
                         BrinkPlayOverNotifications.entries, interruptionLabels::getValue, enabled,
                     ) { value -> model.updatePlaybackSettings { it.copy(playOverNotifications = value) } }
+                    BrinkSettingsSwitch(
+                        stringResource(R.string.brink_publisher_ad_auto), stringResource(R.string.brink_publisher_ad_auto_help),
+                        state.playbackSettings.skipPublisherAds, enabled,
+                    ) { value -> model.updatePlaybackSettings { it.copy(skipPublisherAds = value) } }
                 } }
             }
             BrinkSettingsCategory.Notifications -> item { BrinkNotificationSettingsSection(state, model, enabled) }

@@ -499,6 +499,9 @@
     <string name="brink_profile_view_stats">Погледајте статистику слушања</string>
     <string name="brink_publisher_ad_skip">Прескочи оглас који је означио издавач</string>
     <string name="brink_publisher_ad_undo">Опозовите прескакање огласа</string>
+    <string name="brink_publisher_ad_auto">Прескочи огласе које је означио издавач</string>
+    <string name="brink_publisher_ad_auto_help">Прескочи поглавља која издавач означи као огласе. Неозначени огласи се и даље репродукују.</string>
+    <string name="brink_publisher_ad_skipped">Прескочен је оглас који је означио издавач</string>
     <string name="brink_queue_hide_search">Сакриј претрагу</string>
     <string name="brink_queue_history_add_missing">Додајте епизоде које недостају</string>
     <string name="brink_queue_history_replace">Замени „На реду“</string>

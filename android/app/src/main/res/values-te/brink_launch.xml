@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">వినే గణాంకాలను వీక్షించండి</string>
     <string name="brink_publisher_ad_skip">పబ్లిషర్ మార్క్ చేసిన ప్రకటనను దాటవేయి</string>
     <string name="brink_publisher_ad_undo">ప్రకటన దాటవేయడాన్ని రద్దు చేయండి</string>
+    <string name="brink_publisher_ad_auto">పబ్లిషర్ మార్క్ చేసిన ప్రకటనలను దాటవేయి</string>
+    <string name="brink_publisher_ad_auto_help">పబ్లిషర్ ప్రకటనలుగా మార్క్ చేసిన అధ్యాయాలను దాటవేయి. మార్క్ చేయని ప్రకటనలు ఇప్పటికీ ప్లే అవుతాయి.</string>
+    <string name="brink_publisher_ad_skipped">పబ్లిషర్ మార్క్ చేసిన ప్రకటన దాటవేయబడింది</string>
     <string name="brink_queue_hide_search">శోధనను దాచు</string>
     <string name="brink_queue_history_add_missing">తప్పిపోయిన ఎపిసోడ్‌లను జోడించండి</string>
     <string name="brink_queue_history_replace">“తదుపరి”ని భర్తీ చేయండి</string>

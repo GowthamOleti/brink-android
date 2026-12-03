@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Viôt lis statistichis dal ascult</string>
     <string name="brink_publisher_ad_skip">Saltâ l\'anunç segnât dal editôr</string>
     <string name="brink_publisher_ad_undo">Annulâ il salt dal anunci</string>
+    <string name="brink_publisher_ad_auto">Saltâ i anuncis segnâts dal editôr</string>
+    <string name="brink_publisher_ad_auto_help">Salte i cjapitui che l\'editôr al segne come anuncis. I anuncis cence segn a vegnin riprodots distès.</string>
+    <string name="brink_publisher_ad_skipped">Saltât un anunç segnât dal editôr</string>
     <string name="brink_queue_hide_search">Scuindi la ricercje</string>
     <string name="brink_queue_history_add_missing">Azontâ episodi mancjants</string>
     <string name="brink_queue_history_replace">Rimplaçâ Su Sucessîf</string>

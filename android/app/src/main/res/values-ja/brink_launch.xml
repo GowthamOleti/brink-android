@@ -433,6 +433,9 @@
     <string name="brink_profile_view_stats">再生の統計を見る</string>
     <string name="brink_publisher_ad_skip">配信者がマークした広告をスキップ</string>
     <string name="brink_publisher_ad_undo">広告スキップを元に戻す</string>
+    <string name="brink_publisher_ad_auto">配信者がマークした広告を自動でスキップ</string>
+    <string name="brink_publisher_ad_auto_help">配信者が広告としてマークしたチャプターをスキップします。マークのない広告はそのまま再生されます。</string>
+    <string name="brink_publisher_ad_skipped">配信者がマークした広告をスキップしました</string>
     <string name="brink_queue_hide_search">検索を非表示にする</string>
     <string name="brink_queue_history_add_missing">不足しているエピソードを追加する</string>
     <string name="brink_queue_history_replace">「次に再生」を置き換える</string>

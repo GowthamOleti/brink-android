@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Vede statistiche d\'ascoltu</string>
     <string name="brink_publisher_ad_skip">Saltà l\'annunziu marcatu da l\'editore</string>
     <string name="brink_publisher_ad_undo">Annulla l\'annunziu di salta</string>
+    <string name="brink_publisher_ad_auto">Saltà l\'annunzii marcati da l\'editore</string>
+    <string name="brink_publisher_ad_auto_help">Salta i capituli chì l\'editore marca cum\'è annunzii. L\'annunzii senza marca sò sempre letti.</string>
+    <string name="brink_publisher_ad_skipped">Annunziu marcatu da l\'editore saltatu</string>
     <string name="brink_queue_hide_search">Oculta a ricerca</string>
     <string name="brink_queue_history_add_missing">Aggiungi episodi mancanti</string>
     <string name="brink_queue_history_replace">Sustituisci Up Next</string>

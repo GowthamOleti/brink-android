@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">खोनानाय अनजिमाफोरखौ नाय</string>
     <string name="brink_publisher_ad_skip">फोसावगिरि - सिनगोनां फोसावथाइखौ नागार</string>
     <string name="brink_publisher_ad_undo">एड स्किपखौ बोखार</string>
+    <string name="brink_publisher_ad_auto">फोसावगिरि - सिनगोनां फोसावथाइफोरखौ नागार</string>
+    <string name="brink_publisher_ad_auto_help">फोसावगिरिआ फोसावथाइ होन्नानै सिन होनाय चेप्टारफोरखौ नागार। सिन होयै फोसावथाइफोरा जेबो बाजिनो थागोन।</string>
+    <string name="brink_publisher_ad_skipped">फोसावगिरि - सिनगोनां फोसावथाइखौ नागारबाय</string>
     <string name="brink_queue_hide_search">नागिरनायखौ दोनखो</string>
     <string name="brink_queue_history_add_missing">गोयि एपिसोदफोरखौ हो</string>
     <string name="brink_queue_history_replace">उननिखौ सोलाय</string>

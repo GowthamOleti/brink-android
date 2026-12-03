@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Se lyttestatistik</string>
     <string name="brink_publisher_ad_skip">Spring over udgivermærket annonce</string>
     <string name="brink_publisher_ad_undo">Fortryd annoncespring</string>
+    <string name="brink_publisher_ad_auto">Spring over udgivermærkede annoncer</string>
+    <string name="brink_publisher_ad_auto_help">Spring over kapitler, som udgiveren markerer som annoncer. Annoncer uden mærkning afspilles stadig.</string>
+    <string name="brink_publisher_ad_skipped">Sprang over en udgivermærket annonce</string>
     <string name="brink_queue_hide_search">Skjul søgning</string>
     <string name="brink_queue_history_add_missing">Tilføj manglende afsnit</string>
     <string name="brink_queue_history_replace">Erstat køen</string>

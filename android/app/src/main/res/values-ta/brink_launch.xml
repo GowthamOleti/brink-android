@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">கேட்கும் புள்ளிவிவரங்களைக் காண்க</string>
     <string name="brink_publisher_ad_skip">வெளியீட்டாளர் குறிக்கப்பட்ட விளம்பரத்தைத் தவிர்க்கவும்</string>
     <string name="brink_publisher_ad_undo">விளம்பரத் தவிர்ப்பை செயல்தவிர்க்கவும்</string>
+    <string name="brink_publisher_ad_auto">வெளியீட்டாளர் குறிக்கப்பட்ட விளம்பரங்களைத் தவிர்க்கவும்</string>
+    <string name="brink_publisher_ad_auto_help">வெளியீட்டாளர் விளம்பரங்களாகக் குறிக்கும் அத்தியாயங்களைத் தாண்டிச் செல்லவும். குறிக்கப்படாத விளம்பரங்கள் இன்னும் இயங்கும்.</string>
+    <string name="brink_publisher_ad_skipped">வெளியீட்டாளர் குறிக்கப்பட்ட விளம்பரம் தவிர்க்கப்பட்டது</string>
     <string name="brink_queue_hide_search">தேடலை மறை</string>
     <string name="brink_queue_history_add_missing">விடுபட்ட அத்தியாயங்களைச் சேர்க்கவும்</string>
     <string name="brink_queue_history_replace">“அடுத்தது” பட்டியலை மாற்றவும்</string>

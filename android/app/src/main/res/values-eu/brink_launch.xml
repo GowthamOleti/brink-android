@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Ikusi entzuteko estatistikak</string>
     <string name="brink_publisher_ad_skip">Saltatu argitaletxeek markatutako iragarkia</string>
     <string name="brink_publisher_ad_undo">Desegin iragarkiak saltea</string>
+    <string name="brink_publisher_ad_auto">Saltatu argitaletxeek markatutako iragarkiak</string>
+    <string name="brink_publisher_ad_auto_help">Saltatu argitaletxeak iragarki gisa markatutako kapituluak. Markatu gabeko iragarkiak erreproduzitu egingo dira hala ere.</string>
+    <string name="brink_publisher_ad_skipped">Argitaletxeak markatutako iragarki bat saltatu da</string>
     <string name="brink_queue_hide_search">Ezkutatu bilaketa</string>
     <string name="brink_queue_history_add_missing">Gehitu falta diren pasarteak</string>
     <string name="brink_queue_history_replace">Ordeztu Hurrengoa</string>

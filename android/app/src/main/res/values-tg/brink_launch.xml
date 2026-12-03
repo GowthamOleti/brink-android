@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Дидани омори гӯш</string>
     <string name="brink_publisher_ad_skip">Гузаронидани таблиғи аз ҷониби ношир нишондодашуда</string>
     <string name="brink_publisher_ad_undo">Гузаронидани таблиғро бекор кунед</string>
+    <string name="brink_publisher_ad_auto">Гузаронидани таблиғҳои аз ҷониби ношир нишондодашуда</string>
+    <string name="brink_publisher_ad_auto_help">Бобҳоеро, ки ношир ҳамчун таблиғ нишон медиҳад, мегузаронад. Таблиғҳои бенишон ҳамоно пахш мешаванд.</string>
+    <string name="brink_publisher_ad_skipped">Таблиғи аз ҷониби ношир нишондодашуда гузаронида шуд</string>
     <string name="brink_queue_hide_search">Ҷустуҷӯро пинҳон кунед</string>
     <string name="brink_queue_history_add_missing">Илова кардани эпизодҳои гумшуда</string>
     <string name="brink_queue_history_replace">Баъдро иваз кунед</string>

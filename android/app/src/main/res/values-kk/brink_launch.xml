@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Тыңдау статистикасын көру</string>
     <string name="brink_publisher_ad_skip">Баспагер белгілеген жарнаманы өткізіп жіберу</string>
     <string name="brink_publisher_ad_undo">Жарнаманы өткізіп жіберуді болдырмау</string>
+    <string name="brink_publisher_ad_auto">Баспагер белгілеген жарнамаларды өткізіп жіберу</string>
+    <string name="brink_publisher_ad_auto_help">Баспагер жарнама деп белгілеген тарауларды өткізіп жібереді. Белгіленбеген жарнамалар бәрібір ойнатылады.</string>
+    <string name="brink_publisher_ad_skipped">Баспагер белгілеген жарнама өткізіп жіберілді</string>
     <string name="brink_queue_hide_search">Іздеуді жасыру</string>
     <string name="brink_queue_history_add_missing">Жетіспейтін эпизодтарды қосыңыз</string>
     <string name="brink_queue_history_replace">Келесіні ауыстырыңыз</string>

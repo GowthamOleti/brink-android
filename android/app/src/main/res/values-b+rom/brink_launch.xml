@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Dikh e statistike pal-o aśunipen</string>
     <string name="brink_publisher_ad_skip">Nakhav o reklamo markisardo katar o publikatoro</string>
     <string name="brink_publisher_ad_undo">Keren o nakhavipen e reklamengo</string>
+    <string name="brink_publisher_ad_auto">Nakhav e reklame markisarde katar o publikatoro</string>
+    <string name="brink_publisher_ad_auto_help">Nakhav e kapitola save o publikatoro markisarel sar reklame. E reklame bi markako vi akana bašaven pe.</string>
+    <string name="brink_publisher_ad_skipped">Nakhlo pe jekh reklamo markisardo katar o publikatoro</string>
     <string name="brink_queue_hide_search">Garav o rodipe</string>
     <string name="brink_queue_history_add_missing">Thov epizode save xasajle</string>
     <string name="brink_queue_history_replace">Te paruves maj dur</string>

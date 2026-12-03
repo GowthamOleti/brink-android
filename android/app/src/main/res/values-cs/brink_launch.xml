@@ -510,6 +510,9 @@
     <string name="brink_profile_view_stats">Zobraz statistiky poslechu</string>
     <string name="brink_publisher_ad_skip">Přeskočit reklamu označenou majitelem stránek</string>
     <string name="brink_publisher_ad_undo">Vrátit přeskočení reklamy</string>
+    <string name="brink_publisher_ad_auto">Přeskakovat reklamy označené vydavatelem</string>
+    <string name="brink_publisher_ad_auto_help">Přeskočí kapitoly, které vydavatel označí jako reklamy. Neoznačené reklamy se budou dál přehrávat.</string>
+    <string name="brink_publisher_ad_skipped">Přeskočena reklama označená vydavatelem</string>
     <string name="brink_queue_hide_search">Skrýt vyhledávání</string>
     <string name="brink_queue_history_add_missing">Přidejte chybějící epizody</string>
     <string name="brink_queue_history_replace">Nahraď nadcházející</string>

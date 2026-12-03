@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">عرض إحصاءات الاستماع</string>
     <string name="brink_publisher_ad_skip">تخطي الإعلان الذي يحمل علامة الناشر</string>
     <string name="brink_publisher_ad_undo">التراجع عن تخطي الإعلان</string>
+    <string name="brink_publisher_ad_auto">تخطي الإعلانات التي تحمل علامة الناشر</string>
+    <string name="brink_publisher_ad_auto_help">تخطي الفصول التي يصنّفها الناشر كإعلانات. يستمر تشغيل الإعلانات غير المصنّفة.</string>
+    <string name="brink_publisher_ad_skipped">تم تخطي إعلان يحمل علامة الناشر</string>
     <string name="brink_queue_hide_search">إخفاء البحث</string>
     <string name="brink_queue_history_add_missing">إضافة الحلقات المفقودة</string>
     <string name="brink_queue_history_replace">استبدال \"التالي\"</string>

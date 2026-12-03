@@ -433,6 +433,9 @@
     <string name="brink_profile_view_stats">청취 통계 보기</string>
     <string name="brink_publisher_ad_skip">게시자가 표시한 광고 건너뛰기</string>
     <string name="brink_publisher_ad_undo">광고 건너뛰기 취소</string>
+    <string name="brink_publisher_ad_auto">게시자가 표시한 광고 자동 건너뛰기</string>
+    <string name="brink_publisher_ad_auto_help">게시자가 광고로 표시한 챕터를 건너뜁니다. 표시되지 않은 광고는 그대로 재생됩니다.</string>
+    <string name="brink_publisher_ad_skipped">게시자가 표시한 광고를 건너뛰었습니다</string>
     <string name="brink_queue_hide_search">검색 숨기기</string>
     <string name="brink_queue_history_add_missing">누락된 에피소드 추가</string>
     <string name="brink_queue_history_replace">다음 재생 바꾸기</string>

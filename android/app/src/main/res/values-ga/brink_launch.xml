@@ -521,6 +521,9 @@
     <string name="brink_profile_view_stats">Féach ar staitisticí éisteachta</string>
     <string name="brink_publisher_ad_skip">Léim amach fógra foilsitheoir-mharcáilte</string>
     <string name="brink_publisher_ad_undo">Cealaigh scipeáil fógraíochta</string>
+    <string name="brink_publisher_ad_auto">Léim amach fógraí foilsitheoir-mharcáilte</string>
+    <string name="brink_publisher_ad_auto_help">Léim thar chaibidlí a mharcálann an foilsitheoir mar fhógraí. Seinnfear fógraí gan lipéad fós.</string>
+    <string name="brink_publisher_ad_skipped">Léimeadh thar fhógra foilsitheoir-mharcáilte</string>
     <string name="brink_queue_hide_search">Folaigh cuardach</string>
     <string name="brink_queue_history_add_missing">Cuir eipeasóid ar iarraidh leis</string>
     <string name="brink_queue_history_replace">Ionadaigh Suas Ar Aghaidh</string>

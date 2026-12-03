@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Tinglash statistikasini ko\'ring</string>
     <string name="brink_publisher_ad_skip">Noshir tomonidan belgilangan reklamani o‘tkazib yuboring</string>
     <string name="brink_publisher_ad_undo">Reklamani o\'tkazib yuborishni bekor qilish</string>
+    <string name="brink_publisher_ad_auto">Noshir tomonidan belgilangan reklamalarni o‘tkazib yuborish</string>
+    <string name="brink_publisher_ad_auto_help">Noshir reklama deb belgilagan boblarni o‘tkazib yuborish. Belgilanmagan reklamalar baribir ijro etiladi.</string>
+    <string name="brink_publisher_ad_skipped">Noshir tomonidan belgilangan reklama o‘tkazib yuborildi</string>
     <string name="brink_queue_hide_search">Qidiruvni yashirish</string>
     <string name="brink_queue_history_add_missing">Yo\'qolgan epizodlarni qo\'shing</string>
     <string name="brink_queue_history_replace">Keyingisini almashtiring</string>

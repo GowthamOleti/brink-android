@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">न्यनेगु तथ्यांक स्व</string>
     <string name="brink_publisher_ad_skip">प्रकाशकं चिं तयातःगु विज्ञापन त्वःति</string>
     <string name="brink_publisher_ad_undo">विज्ञापन त्वःताः लित का</string>
+    <string name="brink_publisher_ad_auto">प्रकाशकं चिं तयातःगु विज्ञापनत त्वःति</string>
+    <string name="brink_publisher_ad_auto_help">प्रकाशकं विज्ञापन धकाः चिं तयातःगु अध्यायत त्वःति। चिं मतःगु विज्ञापनत अझ नं न्ह्याइ।</string>
+    <string name="brink_publisher_ad_skipped">प्रकाशकं चिं तयातःगु विज्ञापन त्वःतल</string>
     <string name="brink_queue_hide_search">मालेगु सुचुकि</string>
     <string name="brink_queue_history_add_missing">तनाच्वंगु ब्व तनादिसँ</string>
     <string name="brink_queue_history_replace">लिपा हिलादिसँ</string>

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Kuckt d\'Nolauschterstatistiken</string>
     <string name="brink_publisher_ad_skip">Verëffentlechungsmarkéiert Annonce iwwersprangen</string>
     <string name="brink_publisher_ad_undo">Annoncéieren iwwersprangen</string>
+    <string name="brink_publisher_ad_auto">Verëffentlechungsmarkéiert Annoncen iwwersprangen</string>
+    <string name="brink_publisher_ad_auto_help">Kapitelen iwwersprangen, déi de Verlag als Annonce markéiert. Net markéiert Annonce ginn nach ëmmer ofgespillt.</string>
+    <string name="brink_publisher_ad_skipped">Verëffentlechungsmarkéiert Annonce iwwersprongen</string>
     <string name="brink_queue_hide_search">Sich verstoppen</string>
     <string name="brink_queue_history_add_missing">Füügt fehlend Episoden</string>
     <string name="brink_queue_history_replace">Ersetzen Up Next</string>

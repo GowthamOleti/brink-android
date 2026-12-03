@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">ٻڌڻ جا انگ اکر ڏسو</string>
     <string name="brink_publisher_ad_skip">پبلشر جي نشان لڳل اشتهار کي ڇڏي ڏيو</string>
     <string name="brink_publisher_ad_undo">اشتھار اسڪيپ کي واپس ڪريو</string>
+    <string name="brink_publisher_ad_auto">پبلشر جي نشان لڳل اشتهارن کي ڇڏي ڏيو</string>
+    <string name="brink_publisher_ad_auto_help">جن بابن کي پبلشر اشتهار طور نشان لڳائي ٿو، انهن کي ٽپي وڃو. نشان کانسواءِ اشتهار اڃا به هلندا.</string>
+    <string name="brink_publisher_ad_skipped">پبلشر جي نشان لڳل اشتهار ڇڏيو ويو</string>
     <string name="brink_queue_hide_search">ڳولها لڪايو</string>
     <string name="brink_queue_history_add_missing">غائب قسطون شامل ڪريو</string>
     <string name="brink_queue_history_replace">تبديل ڪريو اڳيون</string>

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">የማዳመጥ ስታቲስቲክስን ይመልከቱ</string>
     <string name="brink_publisher_ad_skip">በአታሚ ምልክት የተደረገበትን ማስታወቂያ ዝለል</string>
     <string name="brink_publisher_ad_undo">የማስታወቂያ መዝለልን ቀልብስ</string>
+    <string name="brink_publisher_ad_auto">በአታሚ ምልክት የተደረገባቸውን ማስታወቂያዎች ዝለል</string>
+    <string name="brink_publisher_ad_auto_help">አታሚው ማስታወቂያ ብሎ ምልክት ያደረገባቸውን ምዕራፎች ዝለል። ምልክት ያልተደረገባቸው ማስታወቂያዎች አሁንም ይጫወታሉ።</string>
+    <string name="brink_publisher_ad_skipped">በአታሚ ምልክት የተደረገበት ማስታወቂያ ተዘሏል</string>
     <string name="brink_queue_hide_search">ፍለጋን ደብቅ</string>
     <string name="brink_queue_history_add_missing">የጎደሉ ክፍሎችን ያክሉ</string>
     <string name="brink_queue_history_replace">በቀጣይ ተካ</string>

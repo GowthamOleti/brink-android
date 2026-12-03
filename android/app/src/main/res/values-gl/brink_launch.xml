@@ -499,6 +499,9 @@
     <string name="brink_profile_view_stats">Consulta as estatísticas de audición</string>
     <string name="brink_publisher_ad_skip">Omitir anuncio marcado polo editor</string>
     <string name="brink_publisher_ad_undo">Desfacer o salto de anuncios</string>
+    <string name="brink_publisher_ad_auto">Omitir anuncios marcados polo editor</string>
+    <string name="brink_publisher_ad_auto_help">Salta os capítulos que o editor marca como anuncios. Os anuncios sen marcar seguen reproducíndose.</string>
+    <string name="brink_publisher_ad_skipped">Omitiuse un anuncio marcado polo editor</string>
     <string name="brink_queue_hide_search">Ocultar a busca</string>
     <string name="brink_queue_history_add_missing">Engade episodios que faltan</string>
     <string name="brink_queue_history_replace">Substituír A continuación</string>

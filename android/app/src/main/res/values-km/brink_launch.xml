@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">មើលស្ថិតិនៃការស្តាប់</string>
     <string name="brink_publisher_ad_skip">រំលងការផ្សាយពាណិជ្ជកម្មដែលសម្គាល់អ្នកបោះពុម្ពផ្សាយ</string>
     <string name="brink_publisher_ad_undo">បោះបង់ការរំលងការផ្សាយពាណិជ្ជកម្ម</string>
+    <string name="brink_publisher_ad_auto">រំលងការផ្សាយពាណិជ្ជកម្មដែលអ្នកបោះពុម្ពផ្សាយបានសម្គាល់</string>
+    <string name="brink_publisher_ad_auto_help">រំលងជំពូកដែលអ្នកបោះពុម្ពផ្សាយសម្គាល់ថាជាការផ្សាយពាណិជ្ជកម្ម។ ការផ្សាយពាណិជ្ជកម្មដែលមិនបានសម្គាល់នៅតែចាក់។</string>
+    <string name="brink_publisher_ad_skipped">បានរំលងការផ្សាយពាណិជ្ជកម្មដែលអ្នកបោះពុម្ពផ្សាយបានសម្គាល់</string>
     <string name="brink_queue_hide_search">លាក់ការស្វែងរក</string>
     <string name="brink_queue_history_add_missing">បន្ថែមភាគដែលបាត់</string>
     <string name="brink_queue_history_replace">ជំនួសបន្ទាប់</string>

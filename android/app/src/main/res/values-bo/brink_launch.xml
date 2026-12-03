@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">ཉན་པའི་གྲངས་གཞི་ལ་གཟིགས།</string>
     <string name="brink_publisher_ad_skip">དཔེ་སྐྲུན་པས་རྟགས་བཀོད་པའི་ཁྱབ་བསྒྲགས་མཆོང་།</string>
     <string name="brink_publisher_ad_undo">ཁྱབ་བསྒྲགས་བརྒལ་བ་ཕྱིར་འཐེན་བྱེད་པ།</string>
+    <string name="brink_publisher_ad_auto">དཔེ་སྐྲུན་པས་རྟགས་བཀོད་པའི་ཁྱབ་བསྒྲགས་རྣམས་མཆོང་།</string>
+    <string name="brink_publisher_ad_auto_help">དཔེ་སྐྲུན་པས་ཁྱབ་བསྒྲགས་སུ་རྟགས་བཀོད་པའི་ལེའུ་རྣམས་མཆོང་། རྟགས་མ་བཀོད་པའི་ཁྱབ་བསྒྲགས་ད་དུང་གཏོང་གི་རེད།</string>
+    <string name="brink_publisher_ad_skipped">དཔེ་སྐྲུན་པས་རྟགས་བཀོད་པའི་ཁྱབ་བསྒྲགས་ཤིག་མཆོངས་ཟིན།</string>
     <string name="brink_queue_hide_search">འཚོལ་བཤེར་སྦས།</string>
     <string name="brink_queue_history_add_missing">བརླག་པའི་ལེའུ་ཁ་སྣོན།</string>
     <string name="brink_queue_history_replace">རྗེས་མ་བརྗེ་དགོས།</string>

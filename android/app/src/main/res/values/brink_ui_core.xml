@@ -20,6 +20,9 @@
     <string name="brink_ui_widget_description" formatted="false">Resume your podcast, pause, or skip without opening Brink.</string>
     <string name="brink_publisher_ad_skip">Skip publisher-marked ad</string>
     <string name="brink_publisher_ad_undo">Undo ad skip</string>
+    <string name="brink_publisher_ad_auto">Skip publisher-marked ads</string>
+    <string name="brink_publisher_ad_auto_help">Jump past chapters the publisher labels as ads. Unlabeled ads still play.</string>
+    <string name="brink_publisher_ad_skipped">Skipped a publisher-marked ad</string>
     <string name="brink_player_prioritize_more_actions">Prioritize More actions</string>
     <string name="brink_player_prioritize_more_actions_hint">Choose which shortcuts appear first in More.</string>
     <string name="brink_library_your_podcasts">Your podcasts</string>

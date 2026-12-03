@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">ดูสถิติการฟัง</string>
     <string name="brink_publisher_ad_skip">ข้ามโฆษณาที่ทำเครื่องหมายโดยผู้เผยแพร่</string>
     <string name="brink_publisher_ad_undo">เลิกทำการข้ามโฆษณา</string>
+    <string name="brink_publisher_ad_auto">ข้ามโฆษณาที่ผู้เผยแพร่ทำเครื่องหมายไว้</string>
+    <string name="brink_publisher_ad_auto_help">ข้ามบทที่ผู้เผยแพร่ทำเครื่องหมายว่าเป็นโฆษณา โฆษณาที่ไม่มีเครื่องหมายจะยังคงเล่นตามปกติ</string>
+    <string name="brink_publisher_ad_skipped">ข้ามโฆษณาที่ผู้เผยแพร่ทำเครื่องหมายไว้แล้ว</string>
     <string name="brink_queue_hide_search">ซ่อนการค้นหา</string>
     <string name="brink_queue_history_add_missing">เพิ่มตอนที่หายไป</string>
     <string name="brink_queue_history_replace">แทนที่คิวถัดไป</string>

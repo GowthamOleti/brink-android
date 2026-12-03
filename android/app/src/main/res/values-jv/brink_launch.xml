@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Deleng statistik ngrungokake</string>
     <string name="brink_publisher_ad_skip">Skip iklan sing ditandhani penerbit</string>
     <string name="brink_publisher_ad_undo">Mbusak iklan skip</string>
+    <string name="brink_publisher_ad_auto">Skip otomatis iklan sing ditandhani penerbit</string>
+    <string name="brink_publisher_ad_auto_help">Liwati bab sing ditandhani penerbit minangka iklan. Iklan sing ora ditandhani tetep diputer.</string>
+    <string name="brink_publisher_ad_skipped">Iklan sing ditandhani penerbit wis di-skip</string>
     <string name="brink_queue_hide_search">Singidaken telusuran</string>
     <string name="brink_queue_history_add_missing">Tambah episode ilang</string>
     <string name="brink_queue_history_replace">Ganti Sabanjure</string>

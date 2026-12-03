@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Виж статистиката на слушането</string>
     <string name="brink_publisher_ad_skip">Пропускане на маркирана от издател реклама</string>
     <string name="brink_publisher_ad_undo">Отмяна на пропускането на рекламата</string>
+    <string name="brink_publisher_ad_auto">Пропускане на маркирани от издателя реклами</string>
+    <string name="brink_publisher_ad_auto_help">Прескачане на главите, които издателят маркира като реклами. Немаркираните реклами пак се възпроизвеждат.</string>
+    <string name="brink_publisher_ad_skipped">Пропусната е реклама, маркирана от издателя</string>
     <string name="brink_queue_hide_search">Скриване на търсенето</string>
     <string name="brink_queue_history_add_missing">Добавяне на липсващи епизоди</string>
     <string name="brink_queue_history_replace">Замени Следващи</string>

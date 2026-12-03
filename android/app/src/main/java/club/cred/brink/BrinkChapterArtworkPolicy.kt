@@ -40,6 +40,11 @@ internal object BrinkChapterArtworkPolicy {
     fun activeArtwork(chapters: List<Chapter>, positionMs: Long, durationMs: Long): String? {
         val current = prepared.get()?.takeIf { it.source === chapters && it.duration == durationMs }
             ?: Prepared(chapters, durationMs, BrinkChapterTimeline(chapters, durationMs)).also(prepared::set)
-        return current.timeline.at(positionMs).current?.artworkUrl?.let(::remoteUrl)
+        val list = current.timeline.chapters
+        // An ad chapter's own image (usually the sponsor's) recoloured the whole player for the ad, and again when
+        // it was skipped. Ads keep the image of the content before them; a leading ad keeps the episode artwork.
+        val index = current.timeline.at(positionMs).index
+        val shown = (index downTo 0).firstOrNull { !BrinkPublisherAdPolicy.marked(list[it].title) } ?: return null
+        return list[shown].artworkUrl.let(::remoteUrl)
     }
 }

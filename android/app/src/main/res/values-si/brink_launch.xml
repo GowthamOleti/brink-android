@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">සවන්දීමේ සංඛ්‍යාලේඛන බලන්න</string>
     <string name="brink_publisher_ad_skip">ප්‍රකාශක සලකුණු කළ දැන්වීම මඟ හරින්න</string>
     <string name="brink_publisher_ad_undo">දැන්වීම් මඟ හැරීම අස් කරන්න</string>
+    <string name="brink_publisher_ad_auto">ප්‍රකාශක සලකුණු කළ දැන්වීම් මඟ හරින්න</string>
+    <string name="brink_publisher_ad_auto_help">ප්‍රකාශකයා දැන්වීම් ලෙස සලකුණු කරන පරිච්ඡේද මඟ හරින්න. සලකුණු නොකළ දැන්වීම් තවමත් වාදනය වේ.</string>
+    <string name="brink_publisher_ad_skipped">ප්‍රකාශක සලකුණු කළ දැන්වීමක් මඟ හරින ලදී</string>
     <string name="brink_queue_hide_search">සෙවීම සඟවන්න</string>
     <string name="brink_queue_history_add_missing">නැතිවූ කථාංග එක් කරන්න</string>
     <string name="brink_queue_history_replace">ඊළඟට ප්‍රතිස්ථාපනය කරන්න</string>

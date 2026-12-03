@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Ngaithla stats en rawh</string>
     <string name="brink_publisher_ad_skip">Publisher-in a chhinchhiahna ad chu skip rawh</string>
     <string name="brink_publisher_ad_undo">Ad skip kha undo rawh</string>
+    <string name="brink_publisher_ad_auto">Publisher-in a chhinchhiah ad te chu skip rawh</string>
+    <string name="brink_publisher_ad_auto_help">Publisher-in ad anga a chhinchhiah chapter te chu kalpelh rawh. Chhinchhiah loh ad te chu a la play reng ang.</string>
+    <string name="brink_publisher_ad_skipped">Publisher-in a chhinchhiah ad chu skip a ni</string>
     <string name="brink_queue_hide_search">Hmuh thup rawh</string>
     <string name="brink_queue_history_add_missing">Episode awm lo te pawh dah tel bawk ang che</string>
     <string name="brink_queue_history_replace">Replace Up Next a ni</string>

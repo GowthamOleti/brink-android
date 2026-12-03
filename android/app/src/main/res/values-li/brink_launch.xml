@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Bekijk luisterstatistieke</string>
     <string name="brink_publisher_ad_skip">Sjlaag door de oetgever gemarkeerde advertensie euver</string>
     <string name="brink_publisher_ad_undo">Advertensie euversjlaon ongedaon</string>
+    <string name="brink_publisher_ad_auto">Sjlaag door de oetgever gemarkeerde advertensies euver</string>
+    <string name="brink_publisher_ad_auto_help">Sjlaag hoofstökke euver die de oetgever as advertensie markeert. Ongemarkeerde advertensies weure gewoen aafgespeeld.</string>
+    <string name="brink_publisher_ad_skipped">Door de oetgever gemarkeerde advertensie euvergesjlage</string>
     <string name="brink_queue_hide_search">Zoek verberg</string>
     <string name="brink_queue_history_add_missing">Voeg ontbrekende aafleveringe toe</string>
     <string name="brink_queue_history_replace">Vervang Up Next</string>

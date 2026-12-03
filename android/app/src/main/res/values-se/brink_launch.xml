@@ -499,6 +499,9 @@
     <string name="brink_profile_view_stats">Geahča guldaleami statistihkaid</string>
     <string name="brink_publisher_ad_skip">Váldde eret almmuheaddji merkejuvvon rekláma</string>
     <string name="brink_publisher_ad_undo">Heaittihit rekláma hilguma</string>
+    <string name="brink_publisher_ad_auto">Váldde eret almmuheaddji merkejuvvon reklámaid</string>
+    <string name="brink_publisher_ad_auto_help">Njuike badjel kapihttaliid maid almmuheaddji merke reklámán. Merkekeahtes reklámat čuojahuvvojit ain.</string>
+    <string name="brink_publisher_ad_skipped">Almmuheaddji merkejuvvon rekláma váldojuvvui eret</string>
     <string name="brink_queue_hide_search">Čuohpa ohcama</string>
     <string name="brink_queue_history_add_missing">Lasit váilon episohttaid</string>
     <string name="brink_queue_history_replace">Ođasmahttit čuovvovaččat</string>

@@ -20,6 +20,32 @@ class BrinkPublisherAdSkipTest {
             90_000, 90_000, 25_000, 20_000))
     }
 
+    @Test fun automaticSpansUseTheManualChecks() {
+        val episode = chapters + listOf(Chapter(60_000, "Ad"), Chapter(70_000, "Ad break"), Chapter(80_000, "Outro"),
+            Chapter(85_000, "Ads"))
+        // The ad before another ad and the trailing ad have no content chapter to land on.
+        assertEquals(listOf(BrinkAdSpan(20_000, 50_000), BrinkAdSpan(70_000, 80_000)),
+            BrinkPublisherAdPolicy.spans(episode, 90_000, 90_000))
+        assertEquals(emptyList<BrinkAdSpan>(), BrinkPublisherAdPolicy.spans(episode, 90_000, 120_000))
+        assertEquals(emptyList<BrinkAdSpan>(), BrinkPublisherAdPolicy.spans(
+            listOf(Chapter(0, "Ad"), Chapter(400_000, "Interview")), 900_000, 900_000))
+    }
+
+    @Test fun automaticSkipJumpsEachAdOnceAndLeavesClearedChaptersAlone() {
+        val auto = BrinkPublisherAdAutoSkip(listOf(BrinkAdSpan(20_000, 50_000), BrinkAdSpan(70_000, 80_000)))
+        assertNull(auto.take(19_999, emptySet()))
+        assertEquals(1L, auto.untilNext(19_999, emptySet()))
+        assertEquals(BrinkAdSpan(20_000, 50_000), auto.take(20_100, emptySet()))
+        // After Undo, or a seek back into it, the same ad plays.
+        assertNull(auto.take(20_100, emptySet()))
+        assertEquals(20_000L, auto.untilNext(50_000, emptySet()))
+        assertNull(auto.take(79_500, emptySet()))
+        assertNull(auto.take(72_000, setOf(70_000L)))
+        assertNull(auto.untilNext(50_000, setOf(70_000L)))
+        assertEquals(BrinkAdSpan(70_000, 80_000), auto.take(72_000, emptySet()))
+        assertNull(auto.untilNext(72_000, emptySet()))
+    }
+
     @Test fun oneUseUndoBoundToCurrentTransportSeekAndDeadline() {
         val undo = BrinkPublisherAdUndo()
         val replaced = undo.offer("episode-A/transport-1", 4, 20_000, 50_000, 1)

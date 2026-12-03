@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Wo awọn iṣiro gbigbọ</string>
     <string name="brink_publisher_ad_skip">Rekọja ipolowo ti samisi olutẹjade</string>
     <string name="brink_publisher_ad_undo">Mu ipolowo fo kuro</string>
+    <string name="brink_publisher_ad_auto">Rekọja awọn ipolowo ti olutẹjade samisi</string>
+    <string name="brink_publisher_ad_auto_help">Rekọja awọn ipin ti olutẹjade samisi gẹgẹbi ipolowo. Awọn ipolowo ti a ko samisi yoo tun ṣiṣẹ.</string>
+    <string name="brink_publisher_ad_skipped">A ti rekọja ipolowo ti olutẹjade samisi</string>
     <string name="brink_queue_hide_search">Tọju wiwa</string>
     <string name="brink_queue_history_add_missing">Ṣafikun awọn iṣẹlẹ ti o padanu</string>
     <string name="brink_queue_history_replace">Rọpo Up Next</string>

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Buka izibalo zokulalela</string>
     <string name="brink_publisher_ad_skip">Yeqa isikhangiso esimakwe umshicileli</string>
     <string name="brink_publisher_ad_undo">Hlehlisa ukweqa isikhangiso</string>
+    <string name="brink_publisher_ad_auto">Yeqa izikhangiso ezimakwe umshicileli</string>
+    <string name="brink_publisher_ad_auto_help">Yeqa izahluko umshicileli azimaka njengezikhangiso. Izikhangiso ezingamakiwe zisazodlala.</string>
+    <string name="brink_publisher_ad_skipped">Kweqiwe isikhangiso esimakwe umshicileli</string>
     <string name="brink_queue_hide_search">Fihla ukusesha</string>
     <string name="brink_queue_history_add_missing">Engeza iziqephu ezingekho</string>
     <string name="brink_queue_history_replace">Faka esikhundleni Okulandelayo</string>

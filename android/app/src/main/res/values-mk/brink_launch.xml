@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Погледнете ја статистиката за слушање</string>
     <string name="brink_publisher_ad_skip">Прескокнете ја рекламата означена од издавачот</string>
     <string name="brink_publisher_ad_undo">Вратете го прескокнувањето на рекламата</string>
+    <string name="brink_publisher_ad_auto">Прескокнете ги рекламите означени од издавачот</string>
+    <string name="brink_publisher_ad_auto_help">Прескокнете ги поглавјата што издавачот ги означува како реклами. Неозначените реклами сè уште се пуштаат.</string>
+    <string name="brink_publisher_ad_skipped">Прескокната е реклама означена од издавачот</string>
     <string name="brink_queue_hide_search">Скриј пребарување</string>
     <string name="brink_queue_history_add_missing">Додајте епизоди што недостасуваат</string>
     <string name="brink_queue_history_replace">Заменете го Следно</string>

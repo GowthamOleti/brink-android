@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">ئاڭلاش ستاتىستىكىسىنى كۆرۈڭ</string>
     <string name="brink_publisher_ad_skip">نەشرىيات بەلگىسى قويۇلغان ئېلاندىن ئاتلاڭ</string>
     <string name="brink_publisher_ad_undo">ئېلان ئاتلاشنى ئەمەلدىن قالدۇرۇڭ</string>
+    <string name="brink_publisher_ad_auto">نەشرىيات بەلگىسى قويۇلغان ئېلانلاردىن ئاتلاڭ</string>
+    <string name="brink_publisher_ad_auto_help">نەشرىيات ئېلان دەپ بەلگە قويغان بابلاردىن ئاتلاڭ. بەلگە قويۇلمىغان ئېلانلار يەنىلا قويۇلىدۇ.</string>
+    <string name="brink_publisher_ad_skipped">نەشرىيات بەلگىسى قويۇلغان ئېلاندىن ئاتلاندى</string>
     <string name="brink_queue_hide_search">ئىزدەشنى يوشۇرۇش</string>
     <string name="brink_queue_history_add_missing">يوقاپ كەتكەن قىسىملارنى قوشۇڭ</string>
     <string name="brink_queue_history_replace">كېيىنكى ئورۇنغا ئالماشتۇرۇڭ</string>

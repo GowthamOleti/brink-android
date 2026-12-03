@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">સાંભળવાના આંકડા જુઓ</string>
     <string name="brink_publisher_ad_skip">પ્રકાશક-ચિહ્નિત જાહેરાત છોડો</string>
     <string name="brink_publisher_ad_undo">જાહેરાત છોડવાનું પૂર્વવત્ કરો</string>
+    <string name="brink_publisher_ad_auto">પ્રકાશક-ચિહ્નિત જાહેરાતો છોડો</string>
+    <string name="brink_publisher_ad_auto_help">પ્રકાશક જે પ્રકરણોને જાહેરાત તરીકે ચિહ્નિત કરે છે તેને છોડી દો. ચિહ્ન વિનાની જાહેરાતો હજુ પણ વાગશે.</string>
+    <string name="brink_publisher_ad_skipped">પ્રકાશક-ચિહ્નિત જાહેરાત છોડી દેવાઈ</string>
     <string name="brink_queue_hide_search">શોધ છુપાવો</string>
     <string name="brink_queue_history_add_missing">ગુમ થયેલ એપિસોડ્સ ઉમેરો</string>
     <string name="brink_queue_history_replace">અપ નેક્સ્ટ બદલો</string>

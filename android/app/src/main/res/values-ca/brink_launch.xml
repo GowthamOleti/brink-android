@@ -455,6 +455,9 @@
     <string name="brink_profile_view_stats">Mostra les estadístiques d\'escolta</string>
     <string name="brink_publisher_ad_skip">Omet l\'anunci marcat per l\'editor</string>
     <string name="brink_publisher_ad_undo">Desfer l\'omissió d\'anuncis</string>
+    <string name="brink_publisher_ad_auto">Omet els anuncis marcats per l\'editor</string>
+    <string name="brink_publisher_ad_auto_help">Salta els capítols que l\'editor marca com a anuncis. Els anuncis sense marcar es continuen reproduint.</string>
+    <string name="brink_publisher_ad_skipped">S\'ha omès un anunci marcat per l\'editor</string>
     <string name="brink_queue_hide_search">Amaga la cerca</string>
     <string name="brink_queue_history_add_missing">Afegeix els episodis que falten</string>
     <string name="brink_queue_history_replace">Substitueix A continuació</string>

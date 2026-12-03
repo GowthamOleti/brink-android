@@ -521,6 +521,9 @@
     <string name="brink_profile_view_stats">Ara l-istatistiċi tas-smigħ</string>
     <string name="brink_publisher_ad_skip">Aqbeż reklam immarkat mill-pubblikatur</string>
     <string name="brink_publisher_ad_undo">Aqbeż ir-reklami</string>
+    <string name="brink_publisher_ad_auto">Aqbeż reklami mmarkati mill-pubblikatur</string>
+    <string name="brink_publisher_ad_auto_help">Aqbeż il-kapitli li l-pubblikatur jimmarka bħala reklami. Ir-reklami mhux immarkati xorta jindaqqu.</string>
+    <string name="brink_publisher_ad_skipped">Inqabeż reklam immarkat mill-pubblikatur</string>
     <string name="brink_queue_hide_search">Aħbi t-tfittxija</string>
     <string name="brink_queue_history_add_missing">Żid episodji nieqsa</string>
     <string name="brink_queue_history_replace">Ibdel Up Next</string>

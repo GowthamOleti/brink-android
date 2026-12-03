@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">د اوریدلو احصایې وګورئ</string>
     <string name="brink_publisher_ad_skip">د خپرونکي په نښه شوي اعلان پریږدئ</string>
     <string name="brink_publisher_ad_undo">د اعلان پریښودل بیرته راګرځول</string>
+    <string name="brink_publisher_ad_auto">د خپرونکي په نښه شوي اعلانونه پریږدئ</string>
+    <string name="brink_publisher_ad_auto_help">هغه فصلونه پریږدئ چې خپرونکی یې د اعلان په توګه نښه کوي. بې نښې اعلانونه به بیا هم غږېږي.</string>
+    <string name="brink_publisher_ad_skipped">د خپرونکي په نښه شوی اعلان پرېښودل شو</string>
     <string name="brink_queue_hide_search">لټون پټ کړئ</string>
     <string name="brink_queue_history_add_missing">ورک شوي قسطونه اضافه کړئ</string>
     <string name="brink_queue_history_replace">بیا ځای په ځای کړئ</string>

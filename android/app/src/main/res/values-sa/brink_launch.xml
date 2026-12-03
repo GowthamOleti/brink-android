@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">श्रवणस्य आँकडानि पश्यन्तु</string>
     <string name="brink_publisher_ad_skip">प्रकाशक-चिह्नितं विज्ञापनं त्यजन्तु</string>
     <string name="brink_publisher_ad_undo">विज्ञापनं त्यक्त्वा पूर्ववतं कुर्वन्तु</string>
+    <string name="brink_publisher_ad_auto">प्रकाशक-चिह्नितानि विज्ञापनानि त्यजन्तु</string>
+    <string name="brink_publisher_ad_auto_help">प्रकाशकः यान् अध्यायान् विज्ञापनरूपेण चिह्नयति, तान् अतिक्रामन्तु। अचिह्नितानि विज्ञापनानि तथापि वादयिष्यन्ते।</string>
+    <string name="brink_publisher_ad_skipped">प्रकाशक-चिह्नितं विज्ञापनं त्यक्तम्</string>
     <string name="brink_queue_hide_search">अन्वेषणं गोपयन्तु</string>
     <string name="brink_queue_history_add_missing">अनुपलब्धाः प्रकरणाः योजयन्तु</string>
     <string name="brink_queue_history_replace">Replace Up Next इति</string>

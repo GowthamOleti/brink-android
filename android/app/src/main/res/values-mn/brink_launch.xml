@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Сонсох статистикийг харах</string>
     <string name="brink_publisher_ad_skip">Нийтлэгчийн тэмдэглэсэн зарыг алгасах</string>
     <string name="brink_publisher_ad_undo">Зар сурталчилгаа алгасах үйлдлийг буцаах</string>
+    <string name="brink_publisher_ad_auto">Нийтлэгчийн тэмдэглэсэн заруудыг алгасах</string>
+    <string name="brink_publisher_ad_auto_help">Нийтлэгчийн зар гэж тэмдэглэсэн бүлгүүдийг алгасах. Тэмдэглээгүй зарууд тоглогдсоор байна.</string>
+    <string name="brink_publisher_ad_skipped">Нийтлэгчийн тэмдэглэсэн зарыг алгаслаа</string>
     <string name="brink_queue_hide_search">Хайлтыг нуух</string>
     <string name="brink_queue_history_add_missing">Алга болсон ангиудыг нэмнэ үү</string>
     <string name="brink_queue_history_replace">Дараа нь солих</string>

@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">နားထောင်မှု ကိန်းဂဏာန်းများကို ကြည့်ပါ။</string>
     <string name="brink_publisher_ad_skip">ထုတ်ဝေသူ အမှတ်အသားပြုထားသော ကြော်ငြာကို ကျော်ပါ။</string>
     <string name="brink_publisher_ad_undo">ကြော်ငြာကျော်သွားခြင်းကို ပြန်ဖျက်ပါ။</string>
+    <string name="brink_publisher_ad_auto">ထုတ်ဝေသူ အမှတ်အသားပြုထားသော ကြော်ငြာများကို ကျော်ပါ</string>
+    <string name="brink_publisher_ad_auto_help">ထုတ်ဝေသူက ကြော်ငြာအဖြစ် အမှတ်အသားပြုထားသော အခန်းများကို ကျော်ပါ။ အမှတ်အသားမပြုထားသော ကြော်ငြာများကို ဆက်ဖွင့်ပါမည်။</string>
+    <string name="brink_publisher_ad_skipped">ထုတ်ဝေသူ အမှတ်အသားပြုထားသော ကြော်ငြာကို ကျော်လိုက်ပြီ</string>
     <string name="brink_queue_hide_search">ရှာဖွေမှုကို ဖျောက်ပါ။</string>
     <string name="brink_queue_history_add_missing">ပျောက်နေသောအပိုင်းများကိုထည့်ပါ။</string>
     <string name="brink_queue_history_replace">နောက်သို့ အစားထိုးပါ။</string>

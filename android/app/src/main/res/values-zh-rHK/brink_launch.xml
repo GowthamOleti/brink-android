@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">查看收聽統計</string>
     <string name="brink_publisher_ad_skip">跳過發布商標記的廣告</string>
     <string name="brink_publisher_ad_undo">撤銷廣告跳過</string>
+    <string name="brink_publisher_ad_auto">自動跳過發布商標記的廣告</string>
+    <string name="brink_publisher_ad_auto_help">跳過發布商標記為廣告的章節。未標記的廣告仍會播放。</string>
+    <string name="brink_publisher_ad_skipped">已跳過發布商標記的廣告</string>
     <string name="brink_queue_hide_search">隱藏搜尋</string>
     <string name="brink_queue_history_add_missing">加入缺少的劇集</string>
     <string name="brink_queue_history_replace">取代「接下來播放」</string>

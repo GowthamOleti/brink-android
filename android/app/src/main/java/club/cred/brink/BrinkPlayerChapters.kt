@@ -199,8 +199,9 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
             val start = progress.current?.takeIf { BrinkPublisherAdPolicy.marked(it.title) && it.startMs !in cleared &&
                 progress.next?.let { next -> !BrinkPublisherAdPolicy.marked(next.title) && next.startMs !in cleared } == true }?.startMs
             val adAction = state.connected && state.current?.id == episode.id && (adUndo != null || (!loading && start != null))
+            val hasAds = remember(timeline) { timeline.chapters.any { BrinkPublisherAdPolicy.marked(it.title) } }
             // Rows like Settings, with their own container and ink: the lone tonal button showed as a blank white pill.
-            if (adAction) BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh,
+            if (adAction || hasAds) BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh,
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 12.dp)) {
                 if (adAction) ListItem(
                     onClick = {
@@ -219,6 +220,10 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                     },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 ) { Text(stringResource(if (adUndo != null) R.string.brink_publisher_ad_undo else R.string.brink_publisher_ad_skip)) }
+                if (hasAds) BrinkSettingsSwitch(stringResource(R.string.brink_publisher_ad_auto),
+                    stringResource(R.string.brink_publisher_ad_auto_help), state.playbackSettings.skipPublisherAds,
+                    state.loaded && !state.restoring && !state.loadFailed,
+                ) { value -> model.updatePlaybackSettings { it.copy(skipPublisherAds = value) } }
             }
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false), state = listState,
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),

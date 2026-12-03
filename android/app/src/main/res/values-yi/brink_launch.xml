@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">קוק צוגעהערט סטאַטיסטיק</string>
     <string name="brink_publisher_ad_skip">האָפּקען אַרויסגעבער-געצייכנט אַד</string>
     <string name="brink_publisher_ad_undo">ופמאַכן אַד האָפּקען</string>
+    <string name="brink_publisher_ad_auto">איבערשפּרינגען אַרויסגעבער־באַצייכנטע רעקלאַמעס</string>
+    <string name="brink_publisher_ad_auto_help">שפּרינגט איבער קאַפּיטלען וואָס דער אַרויסגעבער באַצייכנט ווי רעקלאַמעס. ניט־באַצייכנטע רעקלאַמעס שפּילן זיך ווייטער.</string>
+    <string name="brink_publisher_ad_skipped">איבערגעשפּרונגען אַן אַרויסגעבער־באַצייכנטע רעקלאַמע</string>
     <string name="brink_queue_hide_search">באַהאַלטן זוכן</string>
     <string name="brink_queue_history_add_missing">לייג פעלנדיק עפּיסאָודז</string>
     <string name="brink_queue_history_replace">פאַרבייַטן אַרויף ווייַטער</string>

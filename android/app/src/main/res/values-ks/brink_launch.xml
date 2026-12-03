@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">بوزنٕکہ اعدادوشمٲعی وٗچھو</string>
     <string name="brink_publisher_ad_skip">پبلشر نشان زد اشتہار چھوڑیں</string>
     <string name="brink_publisher_ad_undo">اشتہار چھڑاو واپس</string>
+    <string name="brink_publisher_ad_auto">پبلشر نشان زد اشتہارات چھوڑیں</string>
+    <string name="brink_publisher_ad_auto_help">جن ابواب کو پبلشر اشتہار کے طور پر نشان زد کرے، انہیں چھوڑیں۔ بغیر نشان والے اشتہار پھر بھی چلیں گے۔</string>
+    <string name="brink_publisher_ad_skipped">پبلشر نشان زد اشتہار چھوڑا گیا</string>
     <string name="brink_queue_hide_search">تلاش کر چھپ ۔</string>
     <string name="brink_queue_history_add_missing">گمشدٕ اقساط کٔرو شٲمل</string>
     <string name="brink_queue_history_replace">پتہٕ بدلاو ۔</string>

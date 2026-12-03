@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Statîstîkên guhdarîkirinê bibînin</string>
     <string name="brink_publisher_ad_skip">Reklama nîşankirî ya weşanger derbas bikin</string>
     <string name="brink_publisher_ad_undo">Derketina reklamê betal bike</string>
+    <string name="brink_publisher_ad_auto">Reklamên nîşankirî yên weşanger derbas bikin</string>
+    <string name="brink_publisher_ad_auto_help">Beşên ku weşanger wek reklam nîşan dike derbas bike. Reklamên bê nîşan dîsa jî tên lêdan.</string>
+    <string name="brink_publisher_ad_skipped">Reklameke nîşankirî ya weşanger hate derbaskirin</string>
     <string name="brink_queue_hide_search">Lêgerînê veşêre</string>
     <string name="brink_queue_history_add_missing">Beşên winda zêde bikin</string>
     <string name="brink_queue_history_replace">Li şûna Up Next</string>

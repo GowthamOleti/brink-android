@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">सुनय के आंकड़ा देखौ</string>
     <string name="brink_publisher_ad_skip">प्रकाशक-चिह्नित विज्ञापन छोड़ौ</string>
     <string name="brink_publisher_ad_undo">विज्ञापन छोड़ब पूर्ववत करा</string>
+    <string name="brink_publisher_ad_auto">प्रकाशक-चिह्नित विज्ञापनन का छोड़ौ</string>
+    <string name="brink_publisher_ad_auto_help">जउन अध्याय प्रकाशक विज्ञापन बतावत है, ओनका पार करौ। बिना निशान वाले विज्ञापन तबहूँ बजिहैं।</string>
+    <string name="brink_publisher_ad_skipped">प्रकाशक-चिह्नित विज्ञापन छोड़ दीन गवा</string>
     <string name="brink_queue_hide_search">खोज छुपावा</string>
     <string name="brink_queue_history_add_missing">लापता एपिसोड जोड़ौ</string>
     <string name="brink_queue_history_replace">अगला ऊपर बदलौ</string>

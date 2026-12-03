@@ -444,6 +444,9 @@
     <string name="brink_profile_view_stats">Visa lyssningsstatistik</string>
     <string name="brink_publisher_ad_skip">Hoppa över förlagsmärkt annons</string>
     <string name="brink_publisher_ad_undo">Ångra hoppa över annonsen</string>
+    <string name="brink_publisher_ad_auto">Hoppa över förlagsmärkta annonser</string>
+    <string name="brink_publisher_ad_auto_help">Hoppar över kapitel som förlaget märker som annonser. Omärkta annonser spelas fortfarande upp.</string>
+    <string name="brink_publisher_ad_skipped">Hoppade över en förlagsmärkt annons</string>
     <string name="brink_queue_hide_search">Dölj sökning</string>
     <string name="brink_queue_history_add_missing">Lägg till saknade avsnitt</string>
     <string name="brink_queue_history_replace">Ersätt Näst på tur</string>

@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Lelee stats ege ntị</string>
     <string name="brink_publisher_ad_skip">Mafee mgbasa ozi nwere akara</string>
     <string name="brink_publisher_ad_undo">Megharịa mgbasa ozi mafe</string>
+    <string name="brink_publisher_ad_auto">Mafee mgbasa ozi onye mbipụta kara akara</string>
+    <string name="brink_publisher_ad_auto_help">Mafee isi ndị onye mbipụta kara akara dị ka mgbasa ozi. Mgbasa ozi na-enweghị akara ga-akpọ ka.</string>
+    <string name="brink_publisher_ad_skipped">Amafeela mgbasa ozi onye mbipụta kara akara</string>
     <string name="brink_queue_hide_search">Zoo ọchụchọ</string>
     <string name="brink_queue_history_add_missing">Tinye mmemme na-efu</string>
     <string name="brink_queue_history_replace">Dochie na-esote</string>

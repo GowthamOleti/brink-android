@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">ꯇꯥꯕꯥ ꯁ꯭ꯇꯦꯇꯁ ꯌꯦꯡꯎ꯫</string>
     <string name="brink_publisher_ad_skip">ꯄꯕ꯭ꯂꯤꯁꯥꯔ-ꯃꯥꯔꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯗ ꯑꯗꯨ ꯊꯥꯗꯣꯀꯎ꯫</string>
     <string name="brink_publisher_ad_undo">ꯑꯦꯗ ꯁ꯭ꯀꯤꯞ ꯑꯗꯨ ꯑꯟꯗꯣ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_publisher_ad_auto">ꯄꯕ꯭ꯂꯤꯁꯥꯔ-ꯃꯥꯔꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯗꯁꯤꯡ ꯊꯥꯗꯣꯀꯎ</string>
+    <string name="brink_publisher_ad_auto_help">ꯄꯕ꯭ꯂꯤꯁꯥꯔꯅꯥ ꯑꯦꯗ ꯍꯥꯌꯅꯥ ꯃꯥꯔꯛ ꯇꯧꯕꯥ ꯆꯦꯞꯇꯔꯁꯤꯡ ꯊꯥꯗꯣꯀꯎ꯫ ꯃꯥꯔꯛ ꯇꯧꯗꯕꯥ ꯑꯦꯗꯁꯤꯡꯗꯤ ꯍꯧꯖꯤꯛꯁꯨ ꯄ꯭ꯂꯦ ꯇꯧꯒꯅꯤ꯫</string>
+    <string name="brink_publisher_ad_skipped">ꯄꯕ꯭ꯂꯤꯁꯥꯔ-ꯃꯥꯔꯛ ꯇꯧꯔꯕꯥ ꯑꯦꯗ ꯑꯃꯥ ꯊꯥꯗꯣꯛꯈ꯭ꯔꯦ</string>
     <string name="brink_queue_hide_search">ꯁꯥꯔꯆ ꯂꯣꯠꯁꯤꯜꯂꯨ꯫</string>
     <string name="brink_queue_history_add_missing">ꯃꯥꯡꯈꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯍꯥꯄꯆꯤꯜꯂꯨ꯫</string>
     <string name="brink_queue_history_replace">ꯔꯤꯞꯂꯦꯁ ꯑꯞ ꯅꯦꯛꯁꯇꯥ꯫</string>

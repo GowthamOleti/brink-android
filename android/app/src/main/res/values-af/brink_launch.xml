@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Kyk na luisterstatistieke</string>
     <string name="brink_publisher_ad_skip">Slaan uitgewer-gemerkte advertensie oor</string>
     <string name="brink_publisher_ad_undo">Ontdoen advertensie oorslaan</string>
+    <string name="brink_publisher_ad_auto">Slaan uitgewer-gemerkte advertensies oor</string>
+    <string name="brink_publisher_ad_auto_help">Spring oor hoofstukke wat die uitgewer as advertensies merk. Ongemerkte advertensies speel steeds.</string>
+    <string name="brink_publisher_ad_skipped">Uitgewer-gemerkte advertensie oorgeslaan</string>
     <string name="brink_queue_hide_search">Versteek soektog</string>
     <string name="brink_queue_history_add_missing">Voeg ontbrekende episodes by</string>
     <string name="brink_queue_history_replace">Vervang Volgende</string>

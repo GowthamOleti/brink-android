@@ -499,6 +499,9 @@
     <string name="brink_profile_view_stats">Skatīt klausīšanās statistiku</string>
     <string name="brink_publisher_ad_skip">Izlaist izdevēja atzīmēto reklāmu</string>
     <string name="brink_publisher_ad_undo">Atsaukt reklāmas izlaišanu</string>
+    <string name="brink_publisher_ad_auto">Izlaist izdevēja atzīmētās reklāmas</string>
+    <string name="brink_publisher_ad_auto_help">Izlaiž nodaļas, kuras izdevējs atzīmē kā reklāmu. Neatzīmētās reklāmas joprojām tiek atskaņotas.</string>
+    <string name="brink_publisher_ad_skipped">Izlaista izdevēja atzīmēta reklāma</string>
     <string name="brink_queue_hide_search">Slēpt meklēšanu</string>
     <string name="brink_queue_history_add_missing">Pievienojiet trūkstošās sērijas</string>
     <string name="brink_queue_history_replace">Aizstāt uz augšu Nākamais</string>

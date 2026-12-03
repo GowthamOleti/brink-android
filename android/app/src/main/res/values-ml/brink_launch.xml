@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">കേൾക്കുന്ന സ്ഥിതിവിവരക്കണക്കുകൾ കാണുക</string>
     <string name="brink_publisher_ad_skip">പ്രസാധകർ അടയാളപ്പെടുത്തിയ പരസ്യം ഒഴിവാക്കുക</string>
     <string name="brink_publisher_ad_undo">പരസ്യം ഒഴിവാക്കൽ പഴയപടിയാക്കുക</string>
+    <string name="brink_publisher_ad_auto">പ്രസാധകർ അടയാളപ്പെടുത്തിയ പരസ്യങ്ങൾ ഒഴിവാക്കുക</string>
+    <string name="brink_publisher_ad_auto_help">പ്രസാധകർ പരസ്യമായി അടയാളപ്പെടുത്തുന്ന അധ്യായങ്ങൾ മറികടക്കുക. അടയാളപ്പെടുത്താത്ത പരസ്യങ്ങൾ തുടർന്നും പ്ലേ ചെയ്യും.</string>
+    <string name="brink_publisher_ad_skipped">പ്രസാധകർ അടയാളപ്പെടുത്തിയ ഒരു പരസ്യം ഒഴിവാക്കി</string>
     <string name="brink_queue_hide_search">തിരയൽ മറയ്ക്കുക</string>
     <string name="brink_queue_history_add_missing">വിട്ടുപോയ എപ്പിസോഡുകൾ ചേർക്കുക</string>
     <string name="brink_queue_history_replace">അടുത്തത് മാറ്റിസ്ഥാപിക്കുക</string>

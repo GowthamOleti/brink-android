@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">आयकुपाची आकडेवारी पळयात</string>
     <string name="brink_publisher_ad_skip">प्रकाशक चिन्न केल्ली जाहिरात वगडावची</string>
     <string name="brink_publisher_ad_undo">जाहिरात वगडावप पूर्ववत करचें</string>
+    <string name="brink_publisher_ad_auto">प्रकाशक चिन्न केल्ल्यो जाहिराती वगडावच्यो</string>
+    <string name="brink_publisher_ad_auto_help">प्रकाशकान जाहिरात म्हूण चिन्न केल्ले अध्याय वगडायात. चिन्न नाशिल्ल्यो जाहिराती तरीय वाजतल्यो.</string>
+    <string name="brink_publisher_ad_skipped">प्रकाशक चिन्न केल्ली जाहिरात वगडायली</string>
     <string name="brink_queue_hide_search">सोद लिपोवप</string>
     <string name="brink_queue_history_add_missing">गळून पडपी एपिसोड जोडात</string>
     <string name="brink_queue_history_replace">फुडें वयर बदलचें</string>

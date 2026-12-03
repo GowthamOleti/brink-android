@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Eeg heerka dhegeysiga</string>
     <string name="brink_publisher_ad_skip">Ka bood xayaysiiska daabacaha ku calaamadsan</string>
     <string name="brink_publisher_ad_undo">Ka noqo xayaysiiska booda</string>
+    <string name="brink_publisher_ad_auto">Ka bood xayaysiisyada daabacaha ku calaamadsan</string>
+    <string name="brink_publisher_ad_auto_help">Ka bood cutubyada uu daabacuhu u calaamadeeyo xayaysiis. Xayaysiisyada aan calaamadsanayn weli way shidmayaan.</string>
+    <string name="brink_publisher_ad_skipped">Waa laga booday xayaysiis daabacaha ku calaamadsan</string>
     <string name="brink_queue_hide_search">Qari raadinta</string>
     <string name="brink_queue_history_add_missing">Ku dar qaybaha maqan</string>
     <string name="brink_queue_history_replace">Bedel Ku Xiga</string>

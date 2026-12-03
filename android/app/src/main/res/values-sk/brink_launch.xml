@@ -510,6 +510,9 @@
     <string name="brink_profile_view_stats">Zobraz štatistiky počúvania</string>
     <string name="brink_publisher_ad_skip">Preskočiť reklamu označenú vydavateľom</string>
     <string name="brink_publisher_ad_undo">Vrátiť späť preskočenie reklamy</string>
+    <string name="brink_publisher_ad_auto">Preskakovať reklamy označené vydavateľom</string>
+    <string name="brink_publisher_ad_auto_help">Preskakuje kapitoly, ktoré vydavateľ označí ako reklamy. Neoznačené reklamy sa naďalej prehrávajú.</string>
+    <string name="brink_publisher_ad_skipped">Reklama označená vydavateľom bola preskočená</string>
     <string name="brink_queue_hide_search">Skryť vyhľadávanie</string>
     <string name="brink_queue_history_add_missing">Pridajte chýbajúce epizódy</string>
     <string name="brink_queue_history_replace">Nahraď Nasledujúce</string>

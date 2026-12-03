@@ -51,6 +51,8 @@ data class BrinkPlaybackSettings(
     val warnBeforeStreaming: Boolean = false,
     /** Play video podcasts as audio only (no video decoding). */
     val videoAsAudio: Boolean = false,
+    /** Jump past chapters the publisher labels as ads (see [BrinkPublisherAdPolicy]). */
+    val skipPublisherAds: Boolean = false,
 ) {
     val skipSilence: Boolean get() = trimMode != BrinkTrimMode.Off
     fun validated(): BrinkPlaybackSettings = apply {
@@ -125,7 +127,8 @@ class BrinkPlaybackSettingsStore(context: Context) {
             preferences.getBoolean("lockScreenArtwork", true),
             BrinkOrderedChoices.decode(preferences.getString("shelf", null), BrinkShelfItem.defaultOrder),
             BrinkOrderedChoices.decode(preferences.getString("newEpisodeActions", null), BrinkNewEpisodeAction.defaultSelection).take(BrinkNewEpisodeAction.MAX),
-            preferences.getBoolean("warnBeforeStreaming", false), preferences.getBoolean("videoAsAudio", false))
+            preferences.getBoolean("warnBeforeStreaming", false), preferences.getBoolean("videoAsAudio", false),
+            preferences.getBoolean("skipPublisherAds", false))
     }
     fun save(value: BrinkPlaybackSettings) {
         value.validated()
@@ -146,7 +149,8 @@ class BrinkPlaybackSettingsStore(context: Context) {
             .putBoolean("skipButtonsInNotification", value.skipButtonsInNotification).putBoolean("hideNotificationOnPause", value.hideNotificationOnPause)
             .putBoolean("lockScreenArtwork", value.lockScreenArtwork).putString("shelf", BrinkOrderedChoices.encode(value.shelf))
             .putString("newEpisodeActions", BrinkOrderedChoices.encode(value.newEpisodeActions))
-            .putBoolean("warnBeforeStreaming", value.warnBeforeStreaming).putBoolean("videoAsAudio", value.videoAsAudio).commit()) { "Playback settings could not be saved" }
+            .putBoolean("warnBeforeStreaming", value.warnBeforeStreaming).putBoolean("videoAsAudio", value.videoAsAudio)
+            .putBoolean("skipPublisherAds", value.skipPublisherAds).commit()) { "Playback settings could not be saved" }
     }
 }
 

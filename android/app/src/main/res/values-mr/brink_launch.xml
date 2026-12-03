@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">ऐकण्याची आकडेवारी पहा</string>
     <string name="brink_publisher_ad_skip">प्रकाशकाने चिन्हांकित केलेली जाहिरात वगळा</string>
     <string name="brink_publisher_ad_undo">जाहिरात वगळणे पूर्ववत करा</string>
+    <string name="brink_publisher_ad_auto">प्रकाशकाने चिन्हांकित केलेल्या जाहिराती वगळा</string>
+    <string name="brink_publisher_ad_auto_help">प्रकाशक ज्या अध्यायांना जाहिरात म्हणून चिन्हांकित करतो ते वगळा. चिन्हांकित न केलेल्या जाहिराती तरीही वाजतील.</string>
+    <string name="brink_publisher_ad_skipped">प्रकाशकाने चिन्हांकित केलेली जाहिरात वगळली</string>
     <string name="brink_queue_hide_search">शोध लपवा</string>
     <string name="brink_queue_history_add_missing">गहाळ भाग जोडा</string>
     <string name="brink_queue_history_replace">अप नेक्स्ट बदला</string>

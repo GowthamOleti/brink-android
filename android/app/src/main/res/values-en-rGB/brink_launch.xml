@@ -444,6 +444,9 @@
     <string name="brink_profile_view_stats">View listening stats</string>
     <string name="brink_publisher_ad_skip">Skip publisher-marked ad</string>
     <string name="brink_publisher_ad_undo">Undo ad skip</string>
+    <string name="brink_publisher_ad_auto">Skip publisher-marked ads</string>
+    <string name="brink_publisher_ad_auto_help">Jump past chapters the publisher labels as ads. Unlabelled ads still play.</string>
+    <string name="brink_publisher_ad_skipped">Skipped a publisher-marked ad</string>
     <string name="brink_queue_hide_search">Hide search</string>
     <string name="brink_queue_history_add_missing">Add missing episodes</string>
     <string name="brink_queue_history_replace">Replace Up Next</string>

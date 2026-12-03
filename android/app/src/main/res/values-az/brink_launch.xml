@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Dinləmə statistikasına baxın</string>
     <string name="brink_publisher_ad_skip">Naşir tərəfindən işarələnmiş reklamı keçin</string>
     <string name="brink_publisher_ad_undo">Reklamın keçməsini ləğv edin</string>
+    <string name="brink_publisher_ad_auto">Naşir tərəfindən işarələnmiş reklamları keçin</string>
+    <string name="brink_publisher_ad_auto_help">Naşirin reklam kimi işarələdiyi fəsilləri keçin. İşarələnməmiş reklamlar yenə də səsləndirilir.</string>
+    <string name="brink_publisher_ad_skipped">Naşir tərəfindən işarələnmiş reklam keçildi</string>
     <string name="brink_queue_hide_search">Axtarışı gizlədin</string>
     <string name="brink_queue_history_add_missing">Çatışmayan epizodları əlavə edin</string>
     <string name="brink_queue_history_replace">Sonrakı Əvəz et</string>

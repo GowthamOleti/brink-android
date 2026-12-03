@@ -444,6 +444,9 @@
     <string name="brink_profile_view_stats">Hörstatistik ansehen</string>
     <string name="brink_publisher_ad_skip">Vom Publisher markierte Anzeige überspringen</string>
     <string name="brink_publisher_ad_undo">Anzeigenüberspringen rückgängig machen</string>
+    <string name="brink_publisher_ad_auto">Vom Publisher markierte Anzeigen überspringen</string>
+    <string name="brink_publisher_ad_auto_help">Kapitel überspringen, die der Publisher als Anzeigen kennzeichnet. Nicht gekennzeichnete Anzeigen werden weiterhin abgespielt.</string>
+    <string name="brink_publisher_ad_skipped">Vom Publisher markierte Anzeige übersprungen</string>
     <string name="brink_queue_hide_search">Suche ausblenden</string>
     <string name="brink_queue_history_add_missing">Fehlende Episoden hinzufügen</string>
     <string name="brink_queue_history_replace">„Als Nächstes“ ersetzen</string>

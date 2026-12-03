@@ -444,6 +444,9 @@
     <string name="brink_profile_view_stats">Προβολή στατιστικών ακρόασης</string>
     <string name="brink_publisher_ad_skip">Παράβλεψη διαφήμισης με σήμανση εκδότη</string>
     <string name="brink_publisher_ad_undo">Αναίρεση παράβλεψης διαφήμισης</string>
+    <string name="brink_publisher_ad_auto">Παράβλεψη διαφημίσεων με σήμανση εκδότη</string>
+    <string name="brink_publisher_ad_auto_help">Παράβλεψη κεφαλαίων που ο εκδότης επισημαίνει ως διαφημίσεις. Οι διαφημίσεις χωρίς σήμανση εξακολουθούν να αναπαράγονται.</string>
+    <string name="brink_publisher_ad_skipped">Έγινε παράβλεψη διαφήμισης με σήμανση εκδότη</string>
     <string name="brink_queue_hide_search">Απόκρυψη αναζήτησης</string>
     <string name="brink_queue_history_add_missing">Προσθήκη επεισοδίων που λείπουν</string>
     <string name="brink_queue_history_replace">Αντικατάσταση Επόμενου</string>

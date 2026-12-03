@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">শোনার স্তেতিস্তিক্স য়েংসি</string>
     <string name="brink_publisher_ad_skip">পাবলিসরনা মার্ক তৌবা এদ অদু থাদোক্লকউ</string>
     <string name="brink_publisher_ad_undo">এদ স্কিপ অদু লৌথোক্লো</string>
+    <string name="brink_publisher_ad_auto">পাবলিসরনা মার্ক তৌবা এদশিং থাদোক্লকউ</string>
+    <string name="brink_publisher_ad_auto_help">পাবলিসরনা এদ হায়না মার্ক তৌবা চ্যাপ্তরশিং থাদোক্লকউ। মার্ক তৌদবা এদশিংদি হৌজিকসু প্লে তৌগনি।</string>
+    <string name="brink_publisher_ad_skipped">পাবলিসরনা মার্ক তৌবা এদ অমা থাদোকখ্রে</string>
     <string name="brink_queue_hide_search">থিবিয়ু</string>
     <string name="brink_queue_history_add_missing">য়াওদবা এপিসোদশিং হাপচিনবা</string>
     <string name="brink_queue_history_replace">অকোনবদা অমুক হন্না শেম - শাবা</string>

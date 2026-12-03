@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Lihat statistik mendengarkan</string>
     <string name="brink_publisher_ad_skip">Lewati iklan yang ditandai penerbit</string>
     <string name="brink_publisher_ad_undo">Batalkan lompatan iklan</string>
+    <string name="brink_publisher_ad_auto">Lewati otomatis iklan yang ditandai penerbit</string>
+    <string name="brink_publisher_ad_auto_help">Lompati bab yang ditandai penerbit sebagai iklan. Iklan tanpa tanda tetap diputar.</string>
+    <string name="brink_publisher_ad_skipped">Iklan yang ditandai penerbit dilewati</string>
     <string name="brink_queue_hide_search">Sembunyikan pencarian</string>
     <string name="brink_queue_history_add_missing">Tambahkan episode yang hilang</string>
     <string name="brink_queue_history_replace">Ganti Berikutnya</string>

@@ -455,6 +455,9 @@
     <string name="brink_profile_view_stats">Vedi le statistiche d\'ascolto</string>
     <string name="brink_publisher_ad_skip">Salta l\'annuncio contrassegnato dall\'editore</string>
     <string name="brink_publisher_ad_undo">Annulla il salto dell\'annuncio</string>
+    <string name="brink_publisher_ad_auto">Salta gli annunci contrassegnati dall\'editore</string>
+    <string name="brink_publisher_ad_auto_help">Salta i capitoli che l\'editore contrassegna come annunci. Gli annunci non contrassegnati vengono comunque riprodotti.</string>
+    <string name="brink_publisher_ad_skipped">Annuncio contrassegnato dall\'editore saltato</string>
     <string name="brink_queue_hide_search">Nascondi ricerca</string>
     <string name="brink_queue_history_add_missing">Aggiungi gli episodi mancanti</string>
     <string name="brink_queue_history_replace">Sostituisci la coda</string>

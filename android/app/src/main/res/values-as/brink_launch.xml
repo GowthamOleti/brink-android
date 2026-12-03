@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">শুনা পৰিসংখ্যা চাওক</string>
     <string name="brink_publisher_ad_skip">প্ৰকাশক-চিহ্নিত বিজ্ঞাপন এৰি দিয়ক</string>
     <string name="brink_publisher_ad_undo">বিজ্ঞাপন এৰি যোৱাটো বাতিল কৰক</string>
+    <string name="brink_publisher_ad_auto">প্ৰকাশক-চিহ্নিত বিজ্ঞাপনসমূহ এৰি দিয়ক</string>
+    <string name="brink_publisher_ad_auto_help">প্ৰকাশকে বিজ্ঞাপন বুলি চিহ্নিত কৰা অধ্যায়সমূহ এৰি যাওক। চিহ্নিত নকৰা বিজ্ঞাপন তথাপি বাজিব।</string>
+    <string name="brink_publisher_ad_skipped">প্ৰকাশক-চিহ্নিত এটা বিজ্ঞাপন এৰি দিয়া হৈছে</string>
     <string name="brink_queue_hide_search">সন্ধান লুকুৱাওক</string>
     <string name="brink_queue_history_add_missing">হেৰাই যোৱা খণ্ড যোগ কৰক</string>
     <string name="brink_queue_history_replace">পৰৱৰ্তী সলনি কৰক</string>

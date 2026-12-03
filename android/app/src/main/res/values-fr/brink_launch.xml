@@ -455,6 +455,9 @@
     <string name="brink_profile_view_stats">Voir les statistiques d’écoute</string>
     <string name="brink_publisher_ad_skip">Ignorer l\'annonce marquée par l\'éditeur</string>
     <string name="brink_publisher_ad_undo">Annuler le saut d\'annonce</string>
+    <string name="brink_publisher_ad_auto">Ignorer les annonces marquées par l\'éditeur</string>
+    <string name="brink_publisher_ad_auto_help">Passe les chapitres que l\'éditeur marque comme annonces. Les annonces non marquées sont toujours lues.</string>
+    <string name="brink_publisher_ad_skipped">Annonce marquée par l\'éditeur ignorée</string>
     <string name="brink_queue_hide_search">Masquer la recherche</string>
     <string name="brink_queue_history_add_missing">Ajouter des épisodes manquants</string>
     <string name="brink_queue_history_replace">Remplacer À suivre</string>

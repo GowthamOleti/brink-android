@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">ಕೇನ್ಪುನ ಅಂಕಿ ಅಂಶೊಲೆನ್ ತೂಲೆ</string>
     <string name="brink_publisher_ad_skip">ಪ್ರಕಾಶಕೆರ್ ಗುರುತು ಪಾಡ್ದಿನ ಜಾಹೀರಾತುನ್ ಬುಡ್ಲೆ</string>
     <string name="brink_publisher_ad_undo">ಜಾಹೀರಾತು ಬುಡುದು ರದ್ದು ಮಲ್ಪುಲೆ</string>
+    <string name="brink_publisher_ad_auto">ಪ್ರಕಾಶಕೆರ್ ಗುರುತು ಪಾಡ್ದಿನ ಜಾಹೀರಾತುಲೆನ್ ಬುಡ್ಲೆ</string>
+    <string name="brink_publisher_ad_auto_help">ಪ್ರಕಾಶಕೆರ್ ಜಾಹೀರಾತು ಪಂದ್ ಗುರುತು ಪಾಡ್ದಿನ ಅಧ್ಯಾಯೊಲೆನ್ ದಾಂಟುಲೆ. ಗುರುತು ಪಾಡಂದಿನ ಜಾಹೀರಾತುಲು ಆಂಡಲಾ ಪ್ಲೇ ಆಪುಂಡು.</string>
+    <string name="brink_publisher_ad_skipped">ಪ್ರಕಾಶಕೆರ್ ಗುರುತು ಪಾಡ್ದಿನ ಜಾಹೀರಾತು ಬುಡ್ದು ಆಂಡ್</string>
     <string name="brink_queue_hide_search">ಸರ್ಚ್ ನ್ ಮುಚ್ಚಿಲೆ</string>
     <string name="brink_queue_history_add_missing">ಕಳೆದು ಪೋಯಿನ ಕಂತುಲೆನ್ ಸೇರಾವೊಡು</string>
     <string name="brink_queue_history_replace">ದುಂಬುಗು ಬದಲಾವಣೆ ಮಲ್ಪುಲೆ</string>

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Duba ƙididdigar saurare</string>
     <string name="brink_publisher_ad_skip">Tsallake talla mai alama</string>
     <string name="brink_publisher_ad_undo">Gyara tsallake talla</string>
+    <string name="brink_publisher_ad_auto">Tsallake tallace-tallace masu alamar mawallafi</string>
+    <string name="brink_publisher_ad_auto_help">Tsallake babukan da mawallafi ya yi wa alamar talla. Tallace-tallace marasa alama za su ci gaba da kunnawa.</string>
+    <string name="brink_publisher_ad_skipped">An tsallake talla mai alamar mawallafi</string>
     <string name="brink_queue_hide_search">Ɓoye bincike</string>
     <string name="brink_queue_history_add_missing">Ƙara abubuwan da suka ɓace</string>
     <string name="brink_queue_history_replace">Sauya Sama Na gaba</string>

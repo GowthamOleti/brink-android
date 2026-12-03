@@ -510,6 +510,9 @@
     <string name="brink_profile_view_stats">Статистика прослуховування</string>
     <string name="brink_publisher_ad_skip">Пропустити оголошення з позначкою видавця</string>
     <string name="brink_publisher_ad_undo">Скасувати пропуск реклами</string>
+    <string name="brink_publisher_ad_auto">Пропускати рекламу з позначкою видавця</string>
+    <string name="brink_publisher_ad_auto_help">Перескакувати розділи, які видавець позначає як рекламу. Реклама без позначки й надалі відтворюється.</string>
+    <string name="brink_publisher_ad_skipped">Пропущено рекламу з позначкою видавця</string>
     <string name="brink_queue_hide_search">Приховати пошук</string>
     <string name="brink_queue_history_add_missing">Додайте відсутні епізоди</string>
     <string name="brink_queue_history_replace">Замінити чергу</string>

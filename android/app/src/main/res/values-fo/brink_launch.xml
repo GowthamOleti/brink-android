@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Síggj lurtihagtøl</string>
     <string name="brink_publisher_ad_skip">Hopp um útgevaramerkta lýsing</string>
     <string name="brink_publisher_ad_undo">Angra lýsingarhopp</string>
+    <string name="brink_publisher_ad_auto">Hopp um útgevaramerktar lýsingar</string>
+    <string name="brink_publisher_ad_auto_help">Hoppar um kapitlar, sum útgevarin merkir sum lýsingar. Ómerktar lýsingar verða framvegis spældar.</string>
+    <string name="brink_publisher_ad_skipped">Hoppaði um útgevaramerkta lýsing</string>
     <string name="brink_queue_hide_search">Fjal leitingina</string>
     <string name="brink_queue_history_add_missing">Legg vantandi sendingar til</string>
     <string name="brink_queue_history_replace">Skift upp næst</string>

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Vaadake kuulamisstatistikat</string>
     <string name="brink_publisher_ad_skip">Jäta väljaandja märgitud reklaam vahele</string>
     <string name="brink_publisher_ad_undo">Tühista reklaami vahelejätmine</string>
+    <string name="brink_publisher_ad_auto">Jäta väljaandja märgitud reklaamid vahele</string>
+    <string name="brink_publisher_ad_auto_help">Jätab vahele peatükid, mille väljaandja märgib reklaamiks. Märgistamata reklaamid esitatakse endiselt.</string>
+    <string name="brink_publisher_ad_skipped">Väljaandja märgitud reklaam jäeti vahele</string>
     <string name="brink_queue_hide_search">Peida otsing</string>
     <string name="brink_queue_history_add_missing">Lisage puuduvad episoodid</string>
     <string name="brink_queue_history_replace">Asenda Üles Järgmine</string>

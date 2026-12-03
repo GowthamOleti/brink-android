@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Diňleýiş statistikasyny görüň</string>
     <string name="brink_publisher_ad_skip">Neşirçiniň bellän mahabatyndan geçiň</string>
     <string name="brink_publisher_ad_undo">Mahabaty yzyna al</string>
+    <string name="brink_publisher_ad_auto">Neşirçiniň bellän mahabatlaryndan geçiň</string>
+    <string name="brink_publisher_ad_auto_help">Neşirçiniň mahabat hökmünde bellän bölümlerinden geçiň. Bellenmedik mahabatlar barybir oýnadylýar.</string>
+    <string name="brink_publisher_ad_skipped">Neşirçiniň bellän mahabatyndan geçildi</string>
     <string name="brink_queue_hide_search">Gözlegi gizläň</string>
     <string name="brink_queue_history_add_missing">Missingitirilen bölümleri goşuň</string>
     <string name="brink_queue_history_replace">Indiki çalyşyň</string>

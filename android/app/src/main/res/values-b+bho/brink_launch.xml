@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">सुनला के आँकड़ा देखल जाव</string>
     <string name="brink_publisher_ad_skip">प्रकाशक के चिन्हित विज्ञापन छोड़ दीं</string>
     <string name="brink_publisher_ad_undo">विज्ञापन छोड़ के पूर्ववत करीं</string>
+    <string name="brink_publisher_ad_auto">प्रकाशक के चिन्हित विज्ञापनन के छोड़ दीं</string>
+    <string name="brink_publisher_ad_auto_help">जवना अध्याय के प्रकाशक विज्ञापन बतावेला, ओकरा के पार कर दीं। बिना निशान वाला विज्ञापन तबो बाजी।</string>
+    <string name="brink_publisher_ad_skipped">प्रकाशक के चिन्हित एगो विज्ञापन छोड़ दिहल गइल</string>
     <string name="brink_queue_hide_search">खोज के छिपावे के बा</string>
     <string name="brink_queue_history_add_missing">गायब एपिसोड जोड़ल जाव</string>
     <string name="brink_queue_history_replace">रिप्लेस अप नेक्स्ट के बा</string>

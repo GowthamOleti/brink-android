@@ -444,6 +444,9 @@
     <string name="brink_profile_view_stats">Luisterstatistieken bekijken</string>
     <string name="brink_publisher_ad_skip">Door de uitgever gemarkeerde advertentie overslaan</string>
     <string name="brink_publisher_ad_undo">Het overslaan van advertenties ongedaan maken</string>
+    <string name="brink_publisher_ad_auto">Door de uitgever gemarkeerde advertenties overslaan</string>
+    <string name="brink_publisher_ad_auto_help">Slaat hoofdstukken over die de uitgever als advertentie markeert. Niet-gemarkeerde advertenties worden nog steeds afgespeeld.</string>
+    <string name="brink_publisher_ad_skipped">Door de uitgever gemarkeerde advertentie overgeslagen</string>
     <string name="brink_queue_hide_search">Zoekopdracht verbergen</string>
     <string name="brink_queue_history_add_missing">Voeg ontbrekende afleveringen toe</string>
     <string name="brink_queue_history_replace">‘Hierna’ vervangen</string>

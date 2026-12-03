@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">सुन्ने तथ्याङ्कहरू हेर्नुहोस्</string>
     <string name="brink_publisher_ad_skip">प्रकाशक-चिह्नित विज्ञापन छोड्नुहोस्</string>
     <string name="brink_publisher_ad_undo">विज्ञापन स्किप अनडू गर्नुहोस्</string>
+    <string name="brink_publisher_ad_auto">प्रकाशक-चिह्नित विज्ञापनहरू छोड्नुहोस्</string>
+    <string name="brink_publisher_ad_auto_help">प्रकाशकले विज्ञापन भनी चिह्नित गरेका अध्यायहरू नाघ्नुहोस्। चिह्न नभएका विज्ञापनहरू अझै बज्नेछन्।</string>
+    <string name="brink_publisher_ad_skipped">प्रकाशक-चिह्नित एउटा विज्ञापन छोडियो</string>
     <string name="brink_queue_hide_search">खोज लुकाउनुहोस्</string>
     <string name="brink_queue_history_add_missing">छुटेका एपिसोडहरू थप्नुहोस्</string>
     <string name="brink_queue_history_replace">अर्को बदल्नुहोस्</string>

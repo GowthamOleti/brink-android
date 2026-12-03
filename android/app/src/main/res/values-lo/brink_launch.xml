@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">ເບິ່ງສະຖິຕິການຟັງ</string>
     <string name="brink_publisher_ad_skip">ຂ້າມໂຄສະນາທີ່ໝາຍເຖິງຜູ້ເຜີຍແຜ່</string>
     <string name="brink_publisher_ad_undo">ຍົກເລີກການຂ້າມໂຄສະນາ</string>
+    <string name="brink_publisher_ad_auto">ຂ້າມໂຄສະນາທີ່ຜູ້ເຜີຍແຜ່ໝາຍໄວ້</string>
+    <string name="brink_publisher_ad_auto_help">ຂ້າມບົດທີ່ຜູ້ເຜີຍແຜ່ໝາຍວ່າເປັນໂຄສະນາ. ໂຄສະນາທີ່ບໍ່ໄດ້ໝາຍໄວ້ຍັງຄົງຫຼິ້ນຢູ່.</string>
+    <string name="brink_publisher_ad_skipped">ຂ້າມໂຄສະນາທີ່ຜູ້ເຜີຍແຜ່ໝາຍໄວ້ແລ້ວ</string>
     <string name="brink_queue_hide_search">ເຊື່ອງການຄົ້ນຫາ</string>
     <string name="brink_queue_history_add_missing">ເພີ່ມຕອນທີ່ຂາດຫາຍໄປ</string>
     <string name="brink_queue_history_replace">ແທນທີ່ຕໍ່ໄປ</string>

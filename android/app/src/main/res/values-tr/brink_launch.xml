@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Dinleme istatistiklerini gör</string>
     <string name="brink_publisher_ad_skip">Yayıncı tarafından işaretlenen reklamı atla</string>
     <string name="brink_publisher_ad_undo">Reklam atlama işlemini geri al</string>
+    <string name="brink_publisher_ad_auto">Yayıncı tarafından işaretlenen reklamları atla</string>
+    <string name="brink_publisher_ad_auto_help">Yayıncının reklam olarak işaretlediği bölümleri atla. İşaretlenmemiş reklamlar yine de oynatılır.</string>
+    <string name="brink_publisher_ad_skipped">Yayıncı tarafından işaretlenen bir reklam atlandı</string>
     <string name="brink_queue_hide_search">Aramayı gizle</string>
     <string name="brink_queue_history_add_missing">Eksik bölümleri ekleyin</string>
     <string name="brink_queue_history_replace">Sırada listesini değiştir</string>

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">শোনার পরিসংখ্যান দেখুন</string>
     <string name="brink_publisher_ad_skip">প্রকাশক-চিহ্নিত বিজ্ঞাপন এড়িয়ে যান</string>
     <string name="brink_publisher_ad_undo">বিজ্ঞাপন এড়িয়ে যাওয়া পূর্বাবস্থায় ফেরান</string>
+    <string name="brink_publisher_ad_auto">প্রকাশক-চিহ্নিত বিজ্ঞাপনগুলো এড়িয়ে যান</string>
+    <string name="brink_publisher_ad_auto_help">প্রকাশক যেসব অধ্যায়কে বিজ্ঞাপন হিসেবে চিহ্নিত করেন, সেগুলো পেরিয়ে যান। চিহ্নহীন বিজ্ঞাপন তবুও চলবে।</string>
+    <string name="brink_publisher_ad_skipped">প্রকাশক-চিহ্নিত একটি বিজ্ঞাপন এড়িয়ে যাওয়া হয়েছে</string>
     <string name="brink_queue_hide_search">অনুসন্ধান লুকান</string>
     <string name="brink_queue_history_add_missing">অনুপস্থিত পর্ব যোগ করুন</string>
     <string name="brink_queue_history_replace">আপ নেক্সট প্রতিস্থাপন করুন</string>

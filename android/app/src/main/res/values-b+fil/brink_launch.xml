@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Tingnan ang mga istatistika ng pakikinig</string>
     <string name="brink_publisher_ad_skip">Laktawan ang ad na may marka ng publisher</string>
     <string name="brink_publisher_ad_undo">I-undo ang paglaktaw ng ad</string>
+    <string name="brink_publisher_ad_auto">Laktawan ang mga ad na may marka ng publisher</string>
+    <string name="brink_publisher_ad_auto_help">Laktawan ang mga kabanatang minarkahan ng publisher bilang ad. Magpe-play pa rin ang mga ad na walang marka.</string>
+    <string name="brink_publisher_ad_skipped">Nilaktawan ang ad na may marka ng publisher</string>
     <string name="brink_queue_hide_search">Itago ang paghahanap</string>
     <string name="brink_queue_history_add_missing">Magdagdag ng mga nawawalang episode</string>
     <string name="brink_queue_history_replace">Palitan ang Susunod</string>

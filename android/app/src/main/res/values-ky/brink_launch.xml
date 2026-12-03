@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Угуу статистикасын көрүү</string>
     <string name="brink_publisher_ad_skip">Жарыялоочу белгилеген жарнаманы өткөрүп жиберүү</string>
     <string name="brink_publisher_ad_undo">Жарнаманы өткөрүп жиберүүнү жокко чыгаруу</string>
+    <string name="brink_publisher_ad_auto">Жарыялоочу белгилеген жарнамаларды өткөрүп жиберүү</string>
+    <string name="brink_publisher_ad_auto_help">Жарыялоочу жарнама деп белгилеген бөлүмдөрдү өткөрүп жиберет. Белгиленбеген жарнамалар баары бир ойнотулат.</string>
+    <string name="brink_publisher_ad_skipped">Жарыялоочу белгилеген жарнама өткөрүлүп жиберилди</string>
     <string name="brink_queue_hide_search">Издөөнү жашыруу</string>
     <string name="brink_queue_history_add_missing">Жетишпеген эпизоддорду кошуңуз</string>
     <string name="brink_queue_history_replace">Кийинкиге алмаштыруу</string>

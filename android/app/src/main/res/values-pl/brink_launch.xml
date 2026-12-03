@@ -510,6 +510,9 @@
     <string name="brink_profile_view_stats">Zobacz statystyki słuchania</string>
     <string name="brink_publisher_ad_skip">Pomiń reklamę oznaczoną przez wydawcę</string>
     <string name="brink_publisher_ad_undo">Cofnij pominięcie reklamy</string>
+    <string name="brink_publisher_ad_auto">Pomijaj reklamy oznaczone przez wydawcę</string>
+    <string name="brink_publisher_ad_auto_help">Przeskakuje rozdziały, które wydawca oznaczył jako reklamy. Nieoznaczone reklamy są nadal odtwarzane.</string>
+    <string name="brink_publisher_ad_skipped">Pominięto reklamę oznaczoną przez wydawcę</string>
     <string name="brink_queue_hide_search">Ukryj wyszukiwanie</string>
     <string name="brink_queue_history_add_missing">Dodaj brakujące odcinki</string>
     <string name="brink_queue_history_replace">Zastąp Następne</string>

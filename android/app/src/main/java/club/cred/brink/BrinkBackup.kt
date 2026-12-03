@@ -257,6 +257,7 @@ internal object BrinkPlaybackSettingsBackupCodec {
             .put("lockScreenArtwork", value.lockScreenArtwork).put("shelf", org.json.JSONArray(value.shelf.map { it.name }))
             .put("newEpisodeActions", org.json.JSONArray(value.newEpisodeActions.map { it.name }))
             .put("warnBeforeStreaming", value.warnBeforeStreaming).put("videoAsAudio", value.videoAsAudio)
+            .put("skipPublisherAds", value.skipPublisherAds)
     }
     fun decode(value: JSONObject): BrinkPlaybackSettings {
         fun number(key: String, default: Number): Number {
@@ -298,7 +299,8 @@ internal object BrinkPlaybackSettingsBackupCodec {
             lockScreenArtwork = flag("lockScreenArtwork", true),
             shelf = names("shelf")?.let { BrinkOrderedChoices.strict<BrinkShelfItem>(it) } ?: BrinkShelfItem.defaultOrder,
             newEpisodeActions = names("newEpisodeActions")?.let { BrinkOrderedChoices.strict<BrinkNewEpisodeAction>(it) } ?: BrinkNewEpisodeAction.defaultSelection,
-            warnBeforeStreaming = flag("warnBeforeStreaming", false), videoAsAudio = flag("videoAsAudio", false)).validated()
+            warnBeforeStreaming = flag("warnBeforeStreaming", false), videoAsAudio = flag("videoAsAudio", false),
+            skipPublisherAds = flag("skipPublisherAds", false)).validated()
     }
     fun fromDocument(document: JSONObject): BrinkPlaybackSettings {
         if (document.has("playbackSettings")) return decode(document.opt("playbackSettings") as? JSONObject

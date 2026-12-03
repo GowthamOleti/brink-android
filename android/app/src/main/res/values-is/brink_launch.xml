@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Skoða hlustunartölfræði</string>
     <string name="brink_publisher_ad_skip">Slepptu útgefandamerktri auglýsingu</string>
     <string name="brink_publisher_ad_undo">Afturkalla auglýsingasleppingu</string>
+    <string name="brink_publisher_ad_auto">Sleppa útgefandamerktum auglýsingum</string>
+    <string name="brink_publisher_ad_auto_help">Hoppar yfir kafla sem útgefandinn merkir sem auglýsingar. Ómerktar auglýsingar spilast samt.</string>
+    <string name="brink_publisher_ad_skipped">Útgefandamerktri auglýsingu sleppt</string>
     <string name="brink_queue_hide_search">Fela leit</string>
     <string name="brink_queue_history_add_missing">Bæta við þáttum sem vantar</string>
     <string name="brink_queue_history_replace">Skipta út Næst</string>

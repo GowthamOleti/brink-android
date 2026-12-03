@@ -532,6 +532,9 @@
     <string name="brink_profile_view_stats">Gweld ystadegau gwrando</string>
     <string name="brink_publisher_ad_skip">Hepgor hysbyseb wedi\'i farcio gan y cyhoeddwr</string>
     <string name="brink_publisher_ad_undo">Dad-wneud sgip hysbysebu</string>
+    <string name="brink_publisher_ad_auto">Hepgor hysbysebion wedi\'u marcio gan y cyhoeddwr</string>
+    <string name="brink_publisher_ad_auto_help">Neidio heibio i benodau mae\'r cyhoeddwr yn eu labelu fel hysbysebion. Bydd hysbysebion heb label yn dal i chwarae.</string>
+    <string name="brink_publisher_ad_skipped">Hepgorwyd hysbyseb wedi\'i farcio gan y cyhoeddwr</string>
     <string name="brink_queue_hide_search">Cuddio chwilio</string>
     <string name="brink_queue_history_add_missing">Ychwanegu penodau coll</string>
     <string name="brink_queue_history_replace">Amnewid Up Next</string>

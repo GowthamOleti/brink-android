@@ -466,6 +466,9 @@
     <string name="brink_profile_view_stats">Статистика прослушивания</string>
     <string name="brink_publisher_ad_skip">Пропустить объявление с пометкой издателя</string>
     <string name="brink_publisher_ad_undo">Отменить пропуск рекламы</string>
+    <string name="brink_publisher_ad_auto">Пропускать рекламу с пометкой издателя</string>
+    <string name="brink_publisher_ad_auto_help">Перескакивать главы, которые издатель помечает как рекламу. Реклама без пометки по-прежнему воспроизводится.</string>
+    <string name="brink_publisher_ad_skipped">Пропущена реклама с пометкой издателя</string>
     <string name="brink_queue_hide_search">Скрыть поиск</string>
     <string name="brink_queue_history_add_missing">Добавить недостающие серии</string>
     <string name="brink_queue_history_replace">Заменить «Далее»</string>

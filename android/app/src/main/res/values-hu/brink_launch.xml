@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Hallgatási statisztika megtekintése</string>
     <string name="brink_publisher_ad_skip">Kiadó által megjelölt hirdetés kihagyása</string>
     <string name="brink_publisher_ad_undo">A hirdetés kihagyásának visszavonása</string>
+    <string name="brink_publisher_ad_auto">Kiadó által megjelölt hirdetések kihagyása</string>
+    <string name="brink_publisher_ad_auto_help">Átugorja azokat a fejezeteket, amelyeket a kiadó hirdetésként jelöl. A jelöletlen hirdetések továbbra is lejátszódnak.</string>
+    <string name="brink_publisher_ad_skipped">Kiadó által megjelölt hirdetés kihagyva</string>
     <string name="brink_queue_hide_search">Keresés elrejtése</string>
     <string name="brink_queue_history_add_missing">Adja hozzá a hiányzó epizódokat</string>
     <string name="brink_queue_history_replace">Következők lecserélése</string>

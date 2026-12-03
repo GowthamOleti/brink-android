@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">بینینی ئاماری گوێگرتن</string>
     <string name="brink_publisher_ad_skip">ڕیکلام کە بە بڵاوکەرەوە نیشانە کراوە بەجێبهێڵە</string>
     <string name="brink_publisher_ad_undo">هەڵوەشاندنەوەی ad skip</string>
+    <string name="brink_publisher_ad_auto">ڕیکلامەکانی نیشانەکراو لەلایەن بڵاوکەرەوە بەجێبهێڵە</string>
+    <string name="brink_publisher_ad_auto_help">ئەو بەشانە تێپەڕێنە کە بڵاوکەرەوە وەک ڕیکلام نیشانەی کردوون. ڕیکلامە نیشانەنەکراوەکان هێشتا لێدەدرێن.</string>
+    <string name="brink_publisher_ad_skipped">ڕیکلامێکی نیشانەکراو لەلایەن بڵاوکەرەوە تێپەڕێنرا</string>
     <string name="brink_queue_hide_search">گەڕان بشارەوە</string>
     <string name="brink_queue_history_add_missing">ئەڵقەی ونبوو زیاد بکە</string>
     <string name="brink_queue_history_replace">گۆڕینی Up Next</string>

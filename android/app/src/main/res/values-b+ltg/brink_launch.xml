@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Skatīt klauseišonuos statistiku</string>
     <string name="brink_publisher_ad_skip">Izlaist izdevieja markietu reklamu</string>
     <string name="brink_publisher_ad_undo">Atsaukt reklamys izlaišonu</string>
+    <string name="brink_publisher_ad_auto">Izlaist izdevieja markietys reklamys</string>
+    <string name="brink_publisher_ad_auto_help">Izlaist nūdaļys, kuras izdeviejs atzeimiejs kai reklamu. Naatzeimietys reklamys vys tik tiek atskaņuotys.</string>
+    <string name="brink_publisher_ad_skipped">Izlaista izdevieja markieta reklama</string>
     <string name="brink_queue_hide_search">Slēpt mekliešonu</string>
     <string name="brink_queue_history_add_missing">Pīvīnojit tryukstūšuos epizodis .</string>
     <string name="brink_queue_history_replace">Aizvītuot iz augšu nuokušajā .</string>

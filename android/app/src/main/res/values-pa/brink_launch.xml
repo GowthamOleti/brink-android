@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">ਸੁਣਨ ਦੇ ਅੰਕੜੇ ਦੇਖੋ</string>
     <string name="brink_publisher_ad_skip">ਪ੍ਰਕਾਸ਼ਕ ਦੁਆਰਾ ਚਿੰਨ੍ਹਿਤ ਵਿਗਿਆਪਨ ਨੂੰ ਛੱਡੋ</string>
     <string name="brink_publisher_ad_undo">ਵਿਗਿਆਪਨ ਛੱਡਣ ਨੂੰ ਅਣਡੂ ਕਰੋ</string>
+    <string name="brink_publisher_ad_auto">ਪ੍ਰਕਾਸ਼ਕ ਦੁਆਰਾ ਚਿੰਨ੍ਹਿਤ ਵਿਗਿਆਪਨਾਂ ਨੂੰ ਛੱਡੋ</string>
+    <string name="brink_publisher_ad_auto_help">ਜਿਨ੍ਹਾਂ ਅਧਿਆਇਆਂ ਨੂੰ ਪ੍ਰਕਾਸ਼ਕ ਵਿਗਿਆਪਨ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰਦਾ ਹੈ, ਉਨ੍ਹਾਂ ਨੂੰ ਪਾਰ ਕਰੋ। ਬਿਨਾਂ ਚਿੰਨ੍ਹ ਵਾਲੇ ਵਿਗਿਆਪਨ ਫਿਰ ਵੀ ਚੱਲਣਗੇ।</string>
+    <string name="brink_publisher_ad_skipped">ਪ੍ਰਕਾਸ਼ਕ ਦੁਆਰਾ ਚਿੰਨ੍ਹਿਤ ਇੱਕ ਵਿਗਿਆਪਨ ਛੱਡਿਆ ਗਿਆ</string>
     <string name="brink_queue_hide_search">ਖੋਜ ਲੁਕਾਓ</string>
     <string name="brink_queue_history_add_missing">ਗੁੰਮ ਹੋਏ ਐਪੀਸੋਡ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="brink_queue_history_replace">“ਅੱਗੇ” ਬਦਲੋ</string>

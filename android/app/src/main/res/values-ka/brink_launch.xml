@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">მოსმენის სტატისტიკის ნახვა</string>
     <string name="brink_publisher_ad_skip">გამომცემლის მიერ მონიშნული რეკლამის გამოტოვება</string>
     <string name="brink_publisher_ad_undo">რეკლამის გამოტოვების გაუქმება</string>
+    <string name="brink_publisher_ad_auto">გამომცემლის მიერ მონიშნული რეკლამების გამოტოვება</string>
+    <string name="brink_publisher_ad_auto_help">გამოტოვებს თავებს, რომლებსაც გამომცემელი რეკლამად მონიშნავს. მოუნიშნავი რეკლამები მაინც დაიკვრება.</string>
+    <string name="brink_publisher_ad_skipped">გამომცემლის მიერ მონიშნული რეკლამა გამოტოვებულია</string>
     <string name="brink_queue_hide_search">ძიების დამალვა</string>
     <string name="brink_queue_history_add_missing">დაამატეთ დაკარგული ეპიზოდები</string>
     <string name="brink_queue_history_replace">ჩაანაცვლეთ შემდეგი</string>

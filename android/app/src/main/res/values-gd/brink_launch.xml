@@ -510,6 +510,9 @@
     <string name="brink_profile_view_stats">Thoir sùil air staitistig èisteachd</string>
     <string name="brink_publisher_ad_skip">Thoir leum air sanas le comharra foillsichear</string>
     <string name="brink_publisher_ad_undo">Thoir air falbh sgiob sanasachd</string>
+    <string name="brink_publisher_ad_auto">Thoir leum air sanasan le comharra foillsichear</string>
+    <string name="brink_publisher_ad_auto_help">Leum thairis air caibidealan a tha am foillsichear a\' comharrachadh mar shanasan. Thèid sanasan gun chomharra a chluich fhathast.</string>
+    <string name="brink_publisher_ad_skipped">Chaidh leum a thoirt air sanas le comharra foillsichear</string>
     <string name="brink_queue_hide_search">Falaich rannsachadh</string>
     <string name="brink_queue_history_add_missing">Cuir ris na tachartasan a tha a dhìth</string>
     <string name="brink_queue_history_replace">Cuir an àite Up Next</string>

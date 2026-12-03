@@ -214,6 +214,14 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     if (mutableState.value.loaded && !mutableState.value.restoring && !mutableState.value.loadFailed)
                         message(R.string.brink_msg_this_playback_request_couldn_t_be_comple_22c445)
                 }
+                override fun onCustomCommand(controller: MediaController, command: androidx.media3.session.SessionCommand,
+                    args: android.os.Bundle): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
+                    if (command.customAction != BrinkPublisherAdCommands.SKIPPED) return super.onCustomCommand(controller, command, args)
+                    val id = args.getString("episode"); val receipt = args.getString("undo")
+                    if (id != null && receipt != null) offerPublisherAdUndo(id, receipt)
+                    return com.google.common.util.concurrent.Futures.immediateFuture(
+                        androidx.media3.session.SessionResult(androidx.media3.session.SessionResult.RESULT_SUCCESS))
+                }
             }).buildAsync()
         controllerFuture = future
         future.addListener({
@@ -1747,6 +1755,19 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             } else { syncPlayer(); outcome.extras.getString("undo") }
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { message(R.string.brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea); null }
+    }
+    /**
+     * The service jumped past a publisher-marked ad on its own. Undo goes when the service's receipt expires, even if
+     * the app was in the background, so it never reappears later as a button that cannot work.
+     */
+    private fun offerPublisherAdUndo(id: String, receipt: String) {
+        val state = mutableState.value
+        if (!state.loaded || state.restoring || state.current?.id != id) return
+        val item = BrinkUndo(R.string.brink_publisher_ad_skipped, BrinkStorage.restoreEpoch()) {
+            viewModelScope.launch { publisherAdAction(id, undo = receipt) }
+        }
+        mutableUndo.value = item
+        viewModelScope.launch { kotlinx.coroutines.delay(9_500); mutableUndo.compareAndSet(item, null) }
     }
     internal suspend fun openPlayerMenu(id: String): BrinkPlayerMenuView? {
         val state = mutableState.value

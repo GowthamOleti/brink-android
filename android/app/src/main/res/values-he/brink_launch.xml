@@ -499,6 +499,9 @@
     <string name="brink_profile_view_stats">צפה בסטטיסטיקה של האזנה</string>
     <string name="brink_publisher_ad_skip">דלג על מודעה שסומנה על ידי בעל אתר</string>
     <string name="brink_publisher_ad_undo">בטל דילוג על מודעה</string>
+    <string name="brink_publisher_ad_auto">דילוג על מודעות שסומנו על ידי המוציא לאור</string>
+    <string name="brink_publisher_ad_auto_help">דילוג על קטעים שהמוציא לאור מסמן כמודעות. מודעות ללא סימון ימשיכו להתנגן.</string>
+    <string name="brink_publisher_ad_skipped">בוצע דילוג על מודעה שסומנה על ידי המוציא לאור</string>
     <string name="brink_queue_hide_search">הסתר את החיפוש</string>
     <string name="brink_queue_history_add_missing">הוסף פרקים חסרים</string>
     <string name="brink_queue_history_replace">החלף את תור ההשמעה</string>

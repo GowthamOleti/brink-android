@@ -499,6 +499,9 @@
     <string name="brink_profile_view_stats">Vezi statisticile de ascultare</string>
     <string name="brink_publisher_ad_skip">Omiteți anunțul marcat de editor</string>
     <string name="brink_publisher_ad_undo">Anulați omiterea anunțurilor</string>
+    <string name="brink_publisher_ad_auto">Omiteți anunțurile marcate de editor</string>
+    <string name="brink_publisher_ad_auto_help">Sare peste capitolele pe care editorul le marchează ca anunțuri. Anunțurile nemarcate sunt redate în continuare.</string>
+    <string name="brink_publisher_ad_skipped">S-a omis un anunț marcat de editor</string>
     <string name="brink_queue_hide_search">Ascunde căutarea</string>
     <string name="brink_queue_history_add_missing">Adăugați episoadele lipsă</string>
     <string name="brink_queue_history_replace">Înlocuiește Urmează</string>

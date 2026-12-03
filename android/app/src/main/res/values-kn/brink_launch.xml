@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">ಆಲಿಸುವ ಅಂಕಿಅಂಶಗಳನ್ನು ವೀಕ್ಷಿಸಿ</string>
     <string name="brink_publisher_ad_skip">ಪ್ರಕಾಶಕರು ಗುರುತಿಸಿದ ಜಾಹೀರಾತನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
     <string name="brink_publisher_ad_undo">ಜಾಹೀರಾತು ಸ್ಕಿಪ್ ಅನ್ನು ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="brink_publisher_ad_auto">ಪ್ರಕಾಶಕರು ಗುರುತಿಸಿದ ಜಾಹೀರಾತುಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="brink_publisher_ad_auto_help">ಪ್ರಕಾಶಕರು ಜಾಹೀರಾತು ಎಂದು ಗುರುತಿಸಿದ ಅಧ್ಯಾಯಗಳನ್ನು ದಾಟಿ. ಗುರುತಿಸದ ಜಾಹೀರಾತುಗಳು ಈಗಲೂ ಪ್ಲೇ ಆಗುತ್ತವೆ.</string>
+    <string name="brink_publisher_ad_skipped">ಪ್ರಕಾಶಕರು ಗುರುತಿಸಿದ ಜಾಹೀರಾತನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ</string>
     <string name="brink_queue_hide_search">ಹುಡುಕಾಟವನ್ನು ಮರೆಮಾಡಿ</string>
     <string name="brink_queue_history_add_missing">ಕಾಣೆಯಾದ ಸಂಚಿಕೆಗಳನ್ನು ಸೇರಿಸಿ</string>
     <string name="brink_queue_history_replace">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬದಲಾಯಿಸಿ</string>

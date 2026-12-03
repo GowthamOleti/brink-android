@@ -137,6 +137,84 @@ class BrinkPlaybackService : MediaLibraryService() {
             catch (failure: Exception) { android.util.Log.w("BrinkPlayback", "Chapter choices unavailable for this episode", failure) }
         }
     }
+    // Publisher-marked ads skipped automatically (Settings, Playback). As with the manual jump in the Chapters sheet,
+    // only the parser's inline chapters for this exact transport count, once the real duration matches the feed's.
+    private class PublisherAdSource(val id: String, val audio: String, val chapters: List<Chapter>, val declaredMs: Long)
+    private var publisherAdId: String? = null
+    private var publisherAdSource: PublisherAdSource? = null
+    private var publisherAdAuto: BrinkPublisherAdAutoSkip? = null
+    private var publisherAdJob: Job? = null
+    private var publisherAdSerial = 0L
+    private val publisherAdTick = Runnable { checkPublisherAd() }
+    private fun loadPublisherAds(force: Boolean = false) {
+        val id = engine?.currentMediaItem?.mediaId
+        if (!force && id == publisherAdId) return
+        val token = ++publisherAdSerial
+        handler.removeCallbacks(publisherAdTick)
+        publisherAdJob?.cancel()
+        publisherAdId = id; publisherAdSource = null; publisherAdAuto = null
+        if (id == null || closing || !playbackSettings.snapshot().skipPublisherAds) return
+        publisherAdJob = serviceScope.launch {
+            try {
+                val app = this@BrinkPlaybackService
+                val episode = BrinkPersistenceExecutor.submit { BrinkCatalogStore.episode(app, id) }.awaitResult() ?: return@launch
+                // Most episodes have no ad chapter; they keep nothing and never schedule a check.
+                if (token != publisherAdSerial || closing || episode.chapters.none { BrinkPublisherAdPolicy.marked(it.title) }) return@launch
+                publisherAdSource = PublisherAdSource(id, episode.audio, episode.chapters,
+                    episode.durationSeconds.coerceIn(0L, Long.MAX_VALUE / 1000) * 1000)
+                armPublisherAds()
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) { android.util.Log.w("BrinkPlayback", "Ad chapters unavailable for this episode", failure) }
+        }
+    }
+    private fun armPublisherAds() {
+        handler.removeCallbacks(publisherAdTick)
+        if (publisherAdSource != null && engine?.isPlaying == true && !closing) handler.post(publisherAdTick)
+    }
+    /** Runs only while playing an episode with ad chapters, and sleeps until the next one is near. */
+    private fun checkPublisherAd() {
+        val player = engine ?: return
+        val source = publisherAdSource ?: return
+        val item = player.currentMediaItem
+        if (closing || !player.isPlaying || item?.mediaId != source.id) return
+        // A publisher video or another alternate transport has its own timing; local files are not feed audio.
+        val uri = item.localConfiguration?.uri?.toString()
+            ?.takeIf { it == source.audio && (it.startsWith("https://") || it.startsWith("http://")) } ?: return
+        val auto = publisherAdAuto ?: run {
+            val duration = player.duration
+            // Duration is often unknown right after a transition.
+            if (duration <= 0) { handler.postDelayed(publisherAdTick, 1_000); return }
+            BrinkPublisherAdAutoSkip(BrinkPublisherAdPolicy.spans(source.chapters, duration, source.declaredMs)).also { publisherAdAuto = it }
+        }
+        if (auto.isEmpty) { publisherAdSource = null; return }
+        val cleared = if (chapterSkipId == source.id) chapterSkips else emptySet()
+        if (!advancing && !BrinkStorage.restoring && persistenceReady && player.isCurrentMediaItemSeekable &&
+            player.deviceInfo.playbackType == androidx.media3.common.DeviceInfo.PLAYBACK_TYPE_LOCAL &&
+            sleepTimer?.blocksChapterJump() != true) {
+            val position = player.currentPosition
+            auto.take(position, cleared)?.let { span ->
+                val epoch = BrinkStorage.restoreEpoch(); val transition = transitionSerial
+                statsRecorder?.markAutoSkip(span.end)
+                seekIntentSerial++
+                player.seekTo(span.end)
+                val receipt = publisherAdUndo.offer(publisherAdReceiptKey(epoch, transition, source.id, uri),
+                    seekIntentSerial, position, span.end, SystemClock.elapsedRealtime())
+                announcePublisherAdSkip(source.id, receipt)
+            }
+        }
+        val wait = auto.untilNext(player.currentPosition, cleared) ?: return
+        val speed = player.playbackParameters.speed.takeIf { it > 0f } ?: 1f
+        handler.postDelayed(publisherAdTick, ((wait / speed).toLong() - 200).coerceIn(250L, 5_000L))
+    }
+    /** Brink's own screens offer Undo. Cars, watches and the media notification are not told. */
+    private fun announcePublisherAdSkip(id: String, receipt: String) {
+        val session = session ?: return
+        val args = BrinkPublisherAdCommands.args(id, null, receipt)
+        for (controller in session.connectedControllers) {
+            if (controller.packageName == packageName && !session.isMediaNotificationController(controller))
+                session.sendCustomCommand(controller, BrinkPublisherAdCommands.skipped, args)
+        }
+    }
     private val showReload = Runnable { if (!closing) reloadShowPreferences() }
     private fun scheduleShowReload() {
         if (closing) return
@@ -187,6 +265,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             "cacheWholeEpisode" -> scheduleWholeEpisodeCache()
             "mediaActionsVisible", "mediaActions", "skipButtonsInNotification", "liked", "skipBackSeconds", "skipForwardSeconds" -> refreshMediaButtons()
             "lockScreenArtwork", "videoAsAudio" -> applyEffects()
+            "skipPublisherAds" -> loadPublisherAds(force = true)
             "hideNotificationOnPause" -> triggerNotificationUpdate()
             "followed" -> scheduleAutoQueueDrain()
         }
@@ -300,6 +379,8 @@ class BrinkPlaybackService : MediaLibraryService() {
     }
 
     private val publisherAdUndo = BrinkPublisherAdUndo()
+    /** An Undo receipt is good only for this restore, transition, episode and transport. */
+    private fun publisherAdReceiptKey(epoch: Long, transition: Long, id: String, uri: String) = "$epoch:$transition:$id:$uri"
     private fun publisherAdCommand(args: android.os.Bundle):
         com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
         fun invalid() = androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE)
@@ -310,7 +391,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         val epoch = BrinkStorage.restoreEpoch()
         val transition = transitionSerial
         val seek = seekIntentSerial
-        val source = "$epoch:$transition:$id:$uri"
+        val source = publisherAdReceiptKey(epoch, transition, id, uri)
         fun current() = !closing && !advancing && !BrinkStorage.restoring &&
             epoch == BrinkStorage.restoreEpoch() && transition == transitionSerial && seek == seekIntentSerial &&
             engine === player && player.currentMediaItem?.mediaId == id &&
@@ -336,14 +417,17 @@ class BrinkPlaybackService : MediaLibraryService() {
                     BrinkCatalogStore.episode(this@BrinkPlaybackService, id)
                 }.awaitResult()
                 ensureActive()
-                if (episode == null || episode.audio != uri || !current() || chapterSkips.isNotEmpty()) {
+                if (episode == null || episode.audio != uri || !current()) {
                     result.set(invalid()); return@launch
                 }
                 val position = player.currentPosition
                 val target = BrinkPublisherAdPolicy.target(episode.chapters, player.duration,
                     episode.durationSeconds.coerceIn(0L, Long.MAX_VALUE / 1000) * 1000,
                     position, expected)
-                if (target == null) { result.set(invalid()); return@launch }
+                // Chapters cleared in the sheet have their own skip. Any other cleared chapter used to refuse this
+                // jump; only the ad and the chapter it lands on matter, or Undo would land somewhere else.
+                val cleared = if (chapterSkipId == id) chapterSkips else emptySet()
+                if (target == null || expected in cleared || target in cleared) { result.set(invalid()); return@launch }
                 seekIntentSerial++
                 player.seekTo(target)
                 val receipt = publisherAdUndo.offer(source, seekIntentSerial, position, target, SystemClock.elapsedRealtime())
@@ -1464,6 +1548,9 @@ class BrinkPlaybackService : MediaLibraryService() {
                     handler.removeCallbacks(ticker); handler.postDelayed(ticker, 2_000)
                     if (chapterSkips.isNotEmpty()) { handler.removeCallbacks(chapterSkipTick); handler.post(chapterSkipTick) }
                 }
+                // Seeks and speed changes move the next ad; a pause stops the checks until playback resumes.
+                if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_POSITION_DISCONTINUITY,
+                        Player.EVENT_PLAYBACK_PARAMETERS_CHANGED)) armPublisherAds()
             }
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
                 alwaysFocus?.onPlayWhenReadyChanged(playWhenReady)
@@ -1471,6 +1558,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
                 autoPlayJob?.cancel(); autoPlayJob = null
                 loadChapterSkips()
+                loadPublisherAds()
                 publishDownloadProtection()
                 sleepTimer?.onTransition(mediaItem?.mediaId, reason)
                 val token = ++transitionSerial
@@ -1576,6 +1664,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         statsRecorder?.release(); statsRecorder = null
         chapterSkipPreferences.unregisterOnSharedPreferenceChangeListener(chapterSkipListener)
         chapterSkipJob?.cancel(); chapterSkipJob = null
+        publisherAdJob?.cancel(); publisherAdJob = null
         autoPlayJob?.cancel(); autoPlayJob = null
         BrinkShowPreferencesEvents.removeRestoreListener(showRestoreListener)
         serviceScope.cancel()

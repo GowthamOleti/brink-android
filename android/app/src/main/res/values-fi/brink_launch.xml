@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Katso kuuntelutilastot</string>
     <string name="brink_publisher_ad_skip">Ohita julkaisijan merkitsemä mainos</string>
     <string name="brink_publisher_ad_undo">Kumoa mainoksen ohitus</string>
+    <string name="brink_publisher_ad_auto">Ohita julkaisijan merkitsemät mainokset</string>
+    <string name="brink_publisher_ad_auto_help">Ohittaa luvut, jotka julkaisija merkitsee mainoksiksi. Merkitsemättömät mainokset toistetaan edelleen.</string>
+    <string name="brink_publisher_ad_skipped">Julkaisijan merkitsemä mainos ohitettiin</string>
     <string name="brink_queue_hide_search">Piilota haku</string>
     <string name="brink_queue_history_add_missing">Lisää puuttuvat jaksot</string>
     <string name="brink_queue_history_replace">Korvaa Seuraavaksi</string>

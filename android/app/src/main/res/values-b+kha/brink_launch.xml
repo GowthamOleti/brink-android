@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Peit ia ki jingkhein jingdiah</string>
     <string name="brink_publisher_ad_skip">Lait noh ia ka jingpynbna ba la buh dak da u nongpynmih</string>
     <string name="brink_publisher_ad_undo">Pynphai noh ia ka jingpynbna</string>
+    <string name="brink_publisher_ad_auto">Lait noh ia ki jingpynbna ba la buh dak da u nongpynmih</string>
+    <string name="brink_publisher_ad_auto_help">Lait noh ia ki lynnong kiba u nongpynmih u buh dak kum jingpynbna. Ki jingpynbna kiba khlem dak kin dang pynsawa hi.</string>
+    <string name="brink_publisher_ad_skipped">La lait noh ia ka jingpynbna ba la buh dak da u nongpynmih</string>
     <string name="brink_queue_hide_search">Burieh ia ka jingwad</string>
     <string name="brink_queue_history_add_missing">Pynrung ia ki bynta ba la jah</string>
     <string name="brink_queue_history_replace">Pynkylla noh hadien</string>

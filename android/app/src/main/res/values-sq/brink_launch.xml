@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Shikoni statistikat e dëgjimit</string>
     <string name="brink_publisher_ad_skip">Kapërce reklamën e shënuar nga botuesi</string>
     <string name="brink_publisher_ad_undo">Zhbër kapërcimin e reklamës</string>
+    <string name="brink_publisher_ad_auto">Kapërce reklamat e shënuara nga botuesi</string>
+    <string name="brink_publisher_ad_auto_help">Kapërce kapitujt që botuesi i shënon si reklama. Reklamat pa shënim vazhdojnë të luhen.</string>
+    <string name="brink_publisher_ad_skipped">U kapërce një reklamë e shënuar nga botuesi</string>
     <string name="brink_queue_hide_search">Fshih kërkimin</string>
     <string name="brink_queue_history_add_missing">Shto episodet që mungojnë</string>
     <string name="brink_queue_history_replace">Replace Up Next</string>

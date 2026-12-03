@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Veire las estatisticas d\'escota</string>
     <string name="brink_publisher_ad_skip">Sautar l\'anóncia marcada per l\'editor</string>
     <string name="brink_publisher_ad_undo">Desfar lo saut de l\'anóncia</string>
+    <string name="brink_publisher_ad_auto">Sautar las anóncias marcadas per l\'editor</string>
+    <string name="brink_publisher_ad_auto_help">Sauta los capítols que l\'editor marca coma anóncias. Las anóncias sens marca son totjorn legidas.</string>
+    <string name="brink_publisher_ad_skipped">Anóncia marcada per l\'editor sautada</string>
     <string name="brink_queue_hide_search">Amagar la recèrca</string>
     <string name="brink_queue_history_add_missing">Apondre los episòdis mancants</string>
     <string name="brink_queue_history_replace">Remplaçar en naut après</string>

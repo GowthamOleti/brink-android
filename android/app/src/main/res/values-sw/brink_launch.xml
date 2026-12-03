@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Tazama takwimu za usikilizaji</string>
     <string name="brink_publisher_ad_skip">Ruka tangazo lenye alama ya mchapishaji</string>
     <string name="brink_publisher_ad_undo">Tendua kuruka tangazo</string>
+    <string name="brink_publisher_ad_auto">Ruka matangazo yenye alama ya mchapishaji</string>
+    <string name="brink_publisher_ad_auto_help">Ruka sura ambazo mchapishaji anaziwekea alama kuwa matangazo. Matangazo yasiyo na alama bado yatachezwa.</string>
+    <string name="brink_publisher_ad_skipped">Tangazo lenye alama ya mchapishaji limerukwa</string>
     <string name="brink_queue_hide_search">Ficha utafutaji</string>
     <string name="brink_queue_history_add_missing">Ongeza vipindi vinavyokosekana</string>
     <string name="brink_queue_history_replace">Badilisha Inayofuata</string>

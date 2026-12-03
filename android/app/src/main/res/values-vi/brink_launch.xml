@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Xem số liệu thống kê nghe</string>
     <string name="brink_publisher_ad_skip">Bỏ qua quảng cáo do nhà xuất bản đánh dấu</string>
     <string name="brink_publisher_ad_undo">Hoàn tác bỏ qua quảng cáo</string>
+    <string name="brink_publisher_ad_auto">Bỏ qua các quảng cáo do nhà xuất bản đánh dấu</string>
+    <string name="brink_publisher_ad_auto_help">Bỏ qua các chương mà nhà xuất bản đánh dấu là quảng cáo. Quảng cáo không được đánh dấu vẫn sẽ phát.</string>
+    <string name="brink_publisher_ad_skipped">Đã bỏ qua một quảng cáo do nhà xuất bản đánh dấu</string>
     <string name="brink_queue_hide_search">Ẩn tìm kiếm</string>
     <string name="brink_queue_history_add_missing">Thêm các tập còn thiếu</string>
     <string name="brink_queue_history_replace">Thay thế Tiếp theo</string>

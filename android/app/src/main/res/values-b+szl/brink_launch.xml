@@ -477,6 +477,9 @@
     <string name="brink_profile_view_stats">Przejzdrzij statystyki ôsłuchowanio</string>
     <string name="brink_publisher_ad_skip">Pōminij reklama ôznaczōno bez wydowcy</string>
     <string name="brink_publisher_ad_undo">Cofnij przeskoczynie reklamy</string>
+    <string name="brink_publisher_ad_auto">Pōminij reklamy ôznaczōne bez wydowcy</string>
+    <string name="brink_publisher_ad_auto_help">Przeskakuj rozdziały, kere wydowca ôznaczył za reklamy. Niyôznaczōne reklamy bydōm dalij grane.</string>
+    <string name="brink_publisher_ad_skipped">Pōminyto reklama ôznaczōno bez wydowcy</string>
     <string name="brink_queue_hide_search">Ukryj wyszukowanie</string>
     <string name="brink_queue_history_add_missing">Przidej brakujōnce tajliki</string>
     <string name="brink_queue_history_replace">Zamiyń Dalij</string>

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">مشاهده آمار گوش دادن</string>
     <string name="brink_publisher_ad_skip">از آگهی علامت گذاری شده توسط ناشر رد شوید</string>
     <string name="brink_publisher_ad_undo">لغو پرش آگهی</string>
+    <string name="brink_publisher_ad_auto">رد شدن از آگهی‌های علامت‌گذاری‌شده توسط ناشر</string>
+    <string name="brink_publisher_ad_auto_help">از فصل‌هایی که ناشر به‌عنوان آگهی برچسب می‌زند رد شوید. آگهی‌های بدون برچسب همچنان پخش می‌شوند.</string>
+    <string name="brink_publisher_ad_skipped">از آگهی علامت‌گذاری‌شده توسط ناشر رد شد</string>
     <string name="brink_queue_hide_search">پنهان کردن جستجو</string>
     <string name="brink_queue_history_add_missing">اضافه کردن قسمت های از دست رفته</string>
     <string name="brink_queue_history_replace">جایگزینی صف پخش</string>

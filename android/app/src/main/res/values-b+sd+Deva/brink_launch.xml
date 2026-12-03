@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">सुणु जा आँकड़ा ॾांहुं</string>
     <string name="brink_publisher_ad_skip">पब्लिशर मार्केड एड खे छोडो</string>
     <string name="brink_publisher_ad_undo">विज्ञापन स्किप खे वापस कर्यो</string>
+    <string name="brink_publisher_ad_auto">पब्लिशर मार्केड एड्स खे छोडो</string>
+    <string name="brink_publisher_ad_auto_help">जिन बाबन खे पब्लिशर एड तौर मार्क करे थो, उन्हन खे टपे वञो। बिना मार्क वारा एड पोइ बि हलंदा।</string>
+    <string name="brink_publisher_ad_skipped">पब्लिशर मार्केड एड छडियो वियो</string>
     <string name="brink_queue_hide_search">खोजो छुपाउ</string>
     <string name="brink_queue_history_add_missing">गुम एपिसोड जो जोड़</string>
     <string name="brink_queue_history_replace">पोइ बदलो</string>

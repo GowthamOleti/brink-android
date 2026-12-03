@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Tan-awa ang mga istatistika sa pagpaminaw</string>
     <string name="brink_publisher_ad_skip">Laktawan ang ad nga gimarkahan sa publisher</string>
     <string name="brink_publisher_ad_undo">I-undo ang paglaktaw sa ad</string>
+    <string name="brink_publisher_ad_auto">Laktawan ang mga ad nga gimarkahan sa publisher</string>
+    <string name="brink_publisher_ad_auto_help">Laktawan ang mga kapitulo nga gimarkahan sa publisher isip ad. Mopatugtog gihapon ang mga ad nga walay marka.</string>
+    <string name="brink_publisher_ad_skipped">Gilaktawan ang ad nga gimarkahan sa publisher</string>
     <string name="brink_queue_hide_search">Tagoa ang pagpangita</string>
     <string name="brink_queue_history_add_missing">Idugang ang nawala nga mga yugto</string>
     <string name="brink_queue_history_replace">Ilisan ang Sunod</string>

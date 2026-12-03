@@ -499,6 +499,9 @@
     <string name="brink_profile_view_stats">Prikaži statistiku slušanja</string>
     <string name="brink_publisher_ad_skip">Preskoči oglas s oznakom izdavača</string>
     <string name="brink_publisher_ad_undo">Poništi preskakanje oglasa</string>
+    <string name="brink_publisher_ad_auto">Preskoči oglase s oznakom izdavača</string>
+    <string name="brink_publisher_ad_auto_help">Preskoči poglavlja koja izdavač označi kao oglase. Neoznačeni oglasi i dalje se reproduciraju.</string>
+    <string name="brink_publisher_ad_skipped">Preskočen je oglas s oznakom izdavača</string>
     <string name="brink_queue_hide_search">Sakrij pretragu</string>
     <string name="brink_queue_history_add_missing">Dodajte epizode koje nedostaju</string>
     <string name="brink_queue_history_replace">Zamijeni Sljedeće na redu</string>

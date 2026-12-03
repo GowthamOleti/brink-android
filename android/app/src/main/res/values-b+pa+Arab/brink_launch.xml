@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">سنن دے اعدادوشمار ویکھو</string>
     <string name="brink_publisher_ad_skip">پبلشر دے نشان آلے اشتہار نو چھڈ دیو</string>
     <string name="brink_publisher_ad_undo">اشتہار چھڈن نوں کالعدم کرو</string>
+    <string name="brink_publisher_ad_auto">پبلشر دے نشان آلے اشتہاراں نوں چھڈ دیو</string>
+    <string name="brink_publisher_ad_auto_help">جنہاں باباں نوں پبلشر اشتہار دسدا اے، اوہناں نوں ٹپ جاؤ۔ بغیر نشان آلے اشتہار فیر وی چلدے رہن گے۔</string>
+    <string name="brink_publisher_ad_skipped">پبلشر دے نشان آلا اشتہار چھڈ دتا گیا</string>
     <string name="brink_queue_hide_search">تلاش لُکا لوو</string>
     <string name="brink_queue_history_add_missing">گمشدہ قسطاں شامل کرو</string>
     <string name="brink_queue_history_replace">اگلا بدلو</string>

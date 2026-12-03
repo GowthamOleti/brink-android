@@ -521,6 +521,9 @@
     <string name="brink_profile_view_stats">Gwelet ar stadegoù selaou</string>
     <string name="brink_publisher_ad_skip">Dilezel ar bruderezh merket gant an embanner</string>
     <string name="brink_publisher_ad_undo">Dilemel ar bruderezh</string>
+    <string name="brink_publisher_ad_auto">Dilezel emgefre ar bruderezh merket gant an embanner</string>
+    <string name="brink_publisher_ad_auto_help">Lammat a ra dreist ar pennadoù merket evel bruderezh gant an embanner. Ar bruderezh n\'eo ket merket a vo lennet c\'hoazh.</string>
+    <string name="brink_publisher_ad_skipped">Dilezet eo bet ur bruderezh merket gant an embanner</string>
     <string name="brink_queue_hide_search">Kuzhat ar c\'hlask</string>
     <string name="brink_queue_history_add_missing">Ouzhpennañ rannoù mankout</string>
     <string name="brink_queue_history_replace">Erlec\'hiañ war-lerc\'h</string>

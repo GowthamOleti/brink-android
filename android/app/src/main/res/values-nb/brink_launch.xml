@@ -444,6 +444,9 @@
     <string name="brink_profile_view_stats">Se lyttestatistikk</string>
     <string name="brink_publisher_ad_skip">Hopp over utgivermerket annonse</string>
     <string name="brink_publisher_ad_undo">Angre annonsehopp</string>
+    <string name="brink_publisher_ad_auto">Hopp over utgivermerkede annonser</string>
+    <string name="brink_publisher_ad_auto_help">Hopp over kapitler som utgiveren merker som annonser. Annonser uten merking spilles fortsatt av.</string>
+    <string name="brink_publisher_ad_skipped">Hoppet over en utgivermerket annonse</string>
     <string name="brink_queue_hide_search">Skjul søk</string>
     <string name="brink_queue_history_add_missing">Legg til manglende episoder</string>
     <string name="brink_queue_history_replace">Erstatt Neste-køen</string>

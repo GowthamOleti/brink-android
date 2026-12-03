@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">Դիտեք լսումների վիճակագրությունը</string>
     <string name="brink_publisher_ad_skip">Բաց թողնել հրատարակչի կողմից նշված գովազդը</string>
     <string name="brink_publisher_ad_undo">Հետարկել գովազդի բաց թողնելը</string>
+    <string name="brink_publisher_ad_auto">Բաց թողնել հրատարակչի կողմից նշված գովազդները</string>
+    <string name="brink_publisher_ad_auto_help">Բաց թողնել այն գլուխները, որոնք հրատարակիչը նշում է որպես գովազդ։ Չնշված գովազդները դեռ կնվագարկվեն։</string>
+    <string name="brink_publisher_ad_skipped">Հրատարակչի կողմից նշված գովազդը բաց թողնվեց</string>
     <string name="brink_queue_hide_search">Թաքցնել որոնումը</string>
     <string name="brink_queue_history_add_missing">Ավելացնել բաց թողնված դրվագներ</string>
     <string name="brink_queue_history_replace">Փոխարինեք հաջորդը</string>

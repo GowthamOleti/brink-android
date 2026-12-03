@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">ଶୁଣିବା ପରିସଂଖ୍ୟାନ ଦେଖନ୍ତୁ</string>
     <string name="brink_publisher_ad_skip">ପ୍ରକାଶକ ଚିହ୍ନିତ ବିଜ୍ଞାପନକୁ ଛାଡିଦିଅ</string>
     <string name="brink_publisher_ad_undo">ବିଜ୍ଞାପନ ସ୍କିପ୍ ପୂର୍ବବତ୍ କରନ୍ତୁ</string>
+    <string name="brink_publisher_ad_auto">ପ୍ରକାଶକ ଚିହ୍ନିତ ବିଜ୍ଞାପନଗୁଡ଼ିକୁ ଛାଡିଦିଅ</string>
+    <string name="brink_publisher_ad_auto_help">ପ୍ରକାଶକ ବିଜ୍ଞାପନ ଭାବେ ଚିହ୍ନିତ କରିଥିବା ଅଧ୍ୟାୟଗୁଡ଼ିକୁ ଡେଇଁଯାଆନ୍ତୁ। ଚିହ୍ନ ନଥିବା ବିଜ୍ଞାପନ ତଥାପି ବାଜିବ।</string>
+    <string name="brink_publisher_ad_skipped">ପ୍ରକାଶକ ଚିହ୍ନିତ ଏକ ବିଜ୍ଞାପନ ଛାଡି ଦିଆଗଲା</string>
     <string name="brink_queue_hide_search">ସନ୍ଧାନ ଲୁଚାନ୍ତୁ</string>
     <string name="brink_queue_history_add_missing">ନିଖୋଜ ଏପିସୋଡ୍ ଯୋଡନ୍ତୁ</string>
     <string name="brink_queue_history_replace">ପରବର୍ତ୍ତୀକୁ ବଦଳାନ୍ତୁ</string>

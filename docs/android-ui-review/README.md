@@ -344,6 +344,8 @@ Record feedback against the row ID. Keep the original PNG in `baseline/`. After 
 - [ ] Chapter navigation in the player, no chapters, current chapter and changed artwork.
 - [ ] Chapter inclusion checkbox and its selected/skipped labels.
 - [ ] Publisher-marked ad chapter Skip and Undo when offered.
+- [ ] Ad chapters keep the artwork and colours of the content before them, including after Skip and Undo.
+- [ ] Settings › Playback › Skip publisher-marked ads: jumps once per ad, "Skipped a publisher-marked ad" with Undo for about 10 seconds, ad plays after Undo or a seek back into it; no jump on Cast, publisher video or a chapter sleep timer.
 - [ ] Player Episode info and player Up Next.
 - [ ] Transcript page with synced/unsynced, loading/failed/unavailable, search, count, previous/next match, follow-scroll and seek states.
 - [ ] Transcript passage Bookmark and Share actions, sheet transitions and restoration of reading position.

@@ -488,6 +488,9 @@
     <string name="brink_profile_view_stats">سننے کے اعدادوشمار دیکھیں</string>
     <string name="brink_publisher_ad_skip">پبلشر کے نشان والے اشتہار کو چھوڑ دیں۔</string>
     <string name="brink_publisher_ad_undo">اشتہاری اسکیپ کو کالعدم کریں۔</string>
+    <string name="brink_publisher_ad_auto">پبلشر کے نشان والے اشتہارات چھوڑ دیں</string>
+    <string name="brink_publisher_ad_auto_help">جن ابواب کو پبلشر اشتہار کے طور پر نشان زد کرتا ہے، انہیں چھوڑ کر آگے بڑھیں۔ بغیر نشان والے اشتہارات پھر بھی چلیں گے۔</string>
+    <string name="brink_publisher_ad_skipped">پبلشر کے نشان والا اشتہار چھوڑ دیا گیا</string>
     <string name="brink_queue_hide_search">تلاش چھپائیں۔</string>
     <string name="brink_queue_history_add_missing">گمشدہ اقساط شامل کریں۔</string>
     <string name="brink_queue_history_replace">اگلا تبدیل کریں۔</string>
