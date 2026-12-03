@@ -26,8 +26,8 @@ class BrinkRepository(context: Context) {
     internal fun normalizedFeedUrl(raw: String): String = https(raw)
     private fun https(raw: String): String {
         val uri = URI(raw.trim())
-        require(uri.scheme.equals("https", true) || uri.scheme.equals("http", true)) { "Enter an HTTP or HTTPS feed URL" }
-        require(!uri.host.isNullOrBlank() && uri.userInfo == null) { "Invalid podcast URL" }
+        brinkRequire(uri.scheme.equals("https", true) || uri.scheme.equals("http", true), R.string.brink_ui2_feed_url_scheme)
+        brinkRequire(!uri.host.isNullOrBlank() && uri.userInfo == null, R.string.brink_ui2_feed_url_invalid)
         return URI("https", null, uri.host, if (uri.port == 80) -1 else uri.port, uri.path, uri.query, null).toASCIIString()
     }
     private fun fetch(raw: String, register: (HttpURLConnection) -> Unit = {}): String {
@@ -43,18 +43,18 @@ class BrinkRepository(context: Context) {
                 register(connection)
                 val status = connection.responseCode
                 if (status in 300..399) {
-                    val location = connection.getHeaderField("Location") ?: error("Podcast redirect has no destination")
+                    val location = connection.getHeaderField("Location") ?: brinkFail(R.string.brink_ui2_feed_redirect_missing)
                     target = https(URI(target).resolve(location).toString())
                 } else {
-                    check(status in 200..299) { "Podcast server returned HTTP $status" }
-                    require(connection.contentLengthLong <= GENERIC_RESPONSE_BYTES) { "Podcast metadata response is too large" }
+                    brinkCheck(status in 200..299, R.string.brink_ui2_feed_http_status, status)
+                    brinkRequire(connection.contentLengthLong <= GENERIC_RESPONSE_BYTES, R.string.brink_ui2_feed_too_large)
                     return connection.inputStream.use { input ->
                         BrinkBoundedFeedInputStream(input, GENERIC_RESPONSE_BYTES).reader(Charsets.UTF_8).use { it.readText() }
                     }
                 }
             } finally { connection.disconnect() }
         }
-        error("Too many podcast redirects")
+        brinkFail(R.string.brink_ui2_feed_too_many_redirects)
     }
     private fun fetchFeed(raw: String, original: Show, register: (HttpURLConnection) -> Unit,
         catalogFingerprint: (() -> String)? = null, existingIdLookup: ((String, String, String) -> String?)? = null,
@@ -104,20 +104,21 @@ class BrinkRepository(context: Context) {
                     return original
                 }
                 if (status in 300..399) {
-                    val location = connection.getHeaderField("Location") ?: error("Podcast redirect has no destination")
+                    val location = connection.getHeaderField("Location") ?: brinkFail(R.string.brink_ui2_feed_redirect_missing)
                     target = https(URI(target).resolve(location).toString())
                 } else {
-                    check(status in 200..299) { "Podcast server returned HTTP $status" }
-                    require(connection.contentLengthLong <= 12L * 1024 * 1024) { "Podcast response is too large" }
+                    brinkCheck(status in 200..299, R.string.brink_ui2_feed_http_status, status)
                     val charsetName = Regex("charset\\s*=\\s*['\"]?([^;\\s'\"]+)", RegexOption.IGNORE_CASE)
                         .find(connection.contentType.orEmpty())?.groupValues?.get(1)
                     val charset = charsetName?.let { runCatching { java.nio.charset.Charset.forName(it) }.getOrNull() } ?: Charsets.UTF_8
                     val stage = publish?.let { BrinkFeedEpisodeSpool.open(app.cacheDir) }
                     stage.use { spool ->
                         val parsed = connection.inputStream.use { input ->
-                            BrinkBoundedFeedInputStream(input).reader(charset).use { reader ->
-                                if (spool == null) BrinkFeedParser.parse(reader, original, existingIdLookup, retainBody ?: { true })
-                                else BrinkFeedParser.parseEpisodes(reader, original, existingIdLookup) { episode ->
+                            val bounded = BrinkBoundedFeedInputStream(input, truncate = true)
+                            bounded.reader(charset).use { reader ->
+                                if (spool == null) BrinkFeedParser.parse(reader, original, existingIdLookup, bounded::truncated,
+                                    retainBody ?: { true })
+                                else BrinkFeedParser.parseEpisodes(reader, original, existingIdLookup, bounded::truncated) { episode ->
                                     checkCurrent()
                                     spool.append(boundedEpisode(episode))
                                 }
@@ -144,7 +145,7 @@ class BrinkRepository(context: Context) {
                 }
             } finally { connection.disconnect() }
         }
-        error("Too many podcast redirects")
+        brinkFail(R.string.brink_ui2_feed_too_many_redirects)
     }
     private fun saveFeedValidator(validators: SharedPreferences, key: String, entry: JSONObject) {
         synchronized(feedValidatorLock) {
@@ -169,7 +170,7 @@ class BrinkRepository(context: Context) {
     fun saveShows(shows: List<Show>) { BrinkCatalogStore.save(app, shows) }
     fun episodeDetails(id: String): Episode? = BrinkCatalogStore.episode(app, id)
     suspend fun refresh(show: Show): Show = cancellablePublisherRequest { register ->
-        require(show.feedUrl.isNotBlank()) { "This show has no publisher feed" }
+        brinkRequire(show.feedUrl.isNotBlank(), R.string.brink_ui2_show_no_feed)
         val fetched = fetchFeed(show.feedUrl, show, register, refreshGenreMetadata = show.genres.isEmpty())
         if (fetched === show) return@cancellablePublisherRequest show
         val updated = boundedShow(fetched)
@@ -237,18 +238,18 @@ class BrinkRepository(context: Context) {
             Triple(BrinkCatalogCodec.show(header, recent), FeedIdentityVersion(BrinkStorage.databaseGeneration, epoch, showId, version),
                 BrinkStorage.playbackRevision().library)
         }
-        require(original.feedUrl.isNotBlank()) { "This show has no publisher feed" }
+        brinkRequire(original.feedUrl.isNotBlank(), R.string.brink_ui2_show_no_feed)
         // Shows refresh several at a time, so the library revision moves whenever another show commits. Only this
         // show's saved episodes, which the identity index and the merge are built from, have to be unchanged; any
         // other catalogue write used to fail this refresh after its whole feed had been downloaded and parsed.
         var accepted = revision
         fun checkCurrent() {
             checkActive()
-            check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch()) { "The saved library changed during podcast refresh" }
+            brinkCheck(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch(), R.string.brink_ui2_refresh_library_changed)
             val now = BrinkStorage.playbackRevision().library
             if (now != accepted) {
-                check(BrinkStorage.databaseGeneration == key.database && key.episodeVersion.isNotEmpty() &&
-                    BrinkCatalogStore.showEpisodeVersion(app, showId) == key.episodeVersion) { "The saved library changed during podcast refresh" }
+                brinkCheck(BrinkStorage.databaseGeneration == key.database && key.episodeVersion.isNotEmpty() &&
+                    BrinkCatalogStore.showEpisodeVersion(app, showId) == key.episodeVersion, R.string.brink_ui2_refresh_library_changed)
                 accepted = now
             }
         }
@@ -309,7 +310,7 @@ class BrinkRepository(context: Context) {
         val normalized = https(url)
         fun checkCurrent() {
             task.ensureActive()
-            check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch()) { "The saved library changed during podcast refresh" }
+            brinkCheck(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch(), R.string.brink_ui2_refresh_library_changed)
         }
         val existing = withContext(Dispatchers.IO) { cachedHeaders().firstOrNull { it.feedUrl == normalized } }
         checkCurrent()
@@ -446,7 +447,7 @@ class BrinkRepository(context: Context) {
 
     suspend fun chapters(summary: Episode): List<Chapter> = cancellablePublisherRequest { register ->
         val episode = if (summary.detailsLoaded) summary else episodeDetails(summary.id)
-            ?: error("Episode details are unavailable. Refresh the show and retry.")
+            ?: brinkFail(R.string.brink_ui2_episode_details_unavailable)
         val duration = episode.durationSeconds.coerceIn(0L, Long.MAX_VALUE / 1000) * 1000
         val inline = BrinkChapterTimeline(episode.chapters, duration).chapters
         if (inline.isNotEmpty() && !BrinkChapterArtworkPolicy.needsRemoteArtwork(inline)) return@cancellablePublisherRequest inline

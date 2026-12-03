@@ -48,6 +48,13 @@ class BrinkFeedParserTest {
         val unclosed = "<".repeat(100_000)
         assertEquals("Title <> notes $unclosed", BrinkFeedParser.clean("<b>Title</b> <> <i>notes</i> $unclosed"))
     }
+    @Test fun plainSummariesDecodeHtmlEntitiesOnce() {
+        assertEquals("Now .\") SOURCES: It’s “quoted” — fine… é",
+            BrinkFeedParser.clean("Now .\")&nbsp;&nbsp; SOURCES: It&#8217;s &ldquo;quoted&rdquo; &mdash; fine&hellip; &#xE9;"))
+        assertEquals("A B", BrinkFeedParser.clean("A&#160;B"))
+        // Escaped markup stays text, and unknown or malformed entities are left as written.
+        assertEquals("&lt;b&gt; & &bogus; &#xD800; &", BrinkFeedParser.clean("&amp;lt;b&amp;gt; &amp; &bogus; &#xD800; &"))
+    }
     @Test fun refreshKeepsExistingLibraryIdWhenAudioMatches() {
         val original = BrinkFeedParser.parse(rss, show()).episodes.single().copy(id = "starter-episode")
         assertEquals("starter-episode", BrinkFeedParser.parse(rss, show(listOf(original))).episodes.single().id)

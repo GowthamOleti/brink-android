@@ -404,17 +404,29 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         text = { Text(stringResource(R.string.brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a)) },
         confirmButton = { TextButton(onClick = { clearingHistory = false; model.clearSearchHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
         dismissButton = { TextButton(onClick = { clearingHistory = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
-    if (addingFeed) BrinkAlertDialog(onDismissRequest = { addingFeed = false }, title = { Text(stringResource(R.string.brink_ui_follow_an_rss_feed_2c49dc)) },
-        text = { OutlinedTextField(value = feedUrl, onValueChange = { feedUrl = it }, label = { Text(stringResource(R.string.brink_ui_https_ab04e2)) }, singleLine = true) },
+    if (addingFeed) {
+        val source = remember(feedUrl) { BrinkYouTubeCatalog.source(feedUrl) }
+        val normalizedFeed = remember(feedUrl) { BrinkFeedUrlPolicy.normalize(feedUrl) }
+        val submit = {
+            haptic(true)
+            if (source != null) { youtubeTitle = null; youtubeUrl = source.url } else normalizedFeed?.let(model::addFeed)
+            addingFeed = false; feedUrl = ""
+        }
+        val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+        LaunchedEffect(Unit) { focus.requestFocus() }
+        BrinkAlertDialog(onDismissRequest = { addingFeed = false }, title = { Text(stringResource(R.string.brink_ui_follow_an_rss_feed_2c49dc)) },
+        text = { OutlinedTextField(value = feedUrl, onValueChange = { feedUrl = it.take(2048) }, label = { Text(stringResource(R.string.brink_ui_https_ab04e2)) },
+            singleLine = true, modifier = Modifier.focusRequester(focus),
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri,
+                imeAction = androidx.compose.ui.text.input.ImeAction.Done, autoCorrectEnabled = false),
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (source != null || normalizedFeed != null) submit() })) },
         confirmButton = {
-            val source = remember(feedUrl) { BrinkYouTubeCatalog.source(feedUrl) }
-            TextButton(enabled = source != null || feedUrl.startsWith("https://"), onClick = {
-                haptic(true)
-                if (source != null) { youtubeTitle = null; youtubeUrl = source.url } else model.addFeed(feedUrl)
-                addingFeed = false; feedUrl = ""
-            }) { Text(stringResource(if (source == null) R.string.brink_ui_follow_641d1e else R.string.brink_youtube_lookup)) }
+            TextButton(enabled = source != null || normalizedFeed != null, onClick = submit) {
+                Text(stringResource(if (source == null) R.string.brink_ui_follow_641d1e else R.string.brink_youtube_lookup))
+            }
         },
         dismissButton = { TextButton(onClick = { addingFeed = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    }
     if (addingYouTube) BrinkYouTubeLinkDialog(youtubeSource?.url.orEmpty(), onOpen = { source ->
         addingYouTube = false; youtubeTitle = null; youtubeUrl = source.url
     }, onDismiss = { addingYouTube = false })

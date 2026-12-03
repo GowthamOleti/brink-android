@@ -33,9 +33,35 @@ object BrinkFeedParser {
         "description", "encoded", "summary", "content", "subtitle", "link", "logo", "icon")
     private val richTags = setOf("description", "encoded", "summary", "content")
     private val mediaMediums = setOf("audio", "video")
-    fun clean(raw: String): String = withoutMarkup(raw).replace("&amp;", "&")
-        .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'")
-        .replace(whitespace, " ").trim()
+    fun clean(raw: String): String = decodeEntities(withoutMarkup(raw)).replace(whitespace, " ").trim()
+
+    private val entity = Regex("&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,31});")
+    // Publisher notes carry HTML entities in CDATA. Only five were decoded, so summaries showed "&nbsp;", "&#8217;"
+    // and "&rsquo;" as typed. Non-breaking spaces become plain spaces so they collapse with the other whitespace.
+    private val namedEntities = mapOf(
+        "amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'", "nbsp" to " ", "ensp" to " ", "emsp" to " ",
+        "thinsp" to " ", "rsquo" to "\u2019", "lsquo" to "\u2018", "rdquo" to "\u201D", "ldquo" to "\u201C", "sbquo" to "\u201A",
+        "bdquo" to "\u201E", "mdash" to "\u2014", "ndash" to "\u2013", "hellip" to "\u2026", "bull" to "\u2022", "middot" to "\u00B7",
+        "copy" to "\u00A9", "reg" to "\u00AE", "trade" to "\u2122", "deg" to "\u00B0", "euro" to "\u20AC", "pound" to "\u00A3",
+        "yen" to "\u00A5", "cent" to "\u00A2", "times" to "\u00D7", "divide" to "\u00F7", "laquo" to "\u00AB", "raquo" to "\u00BB",
+        "iexcl" to "\u00A1", "iquest" to "\u00BF", "shy" to "", "zwj" to "", "zwnj" to "",
+        "aacute" to "\u00E1", "eacute" to "\u00E9", "iacute" to "\u00ED", "oacute" to "\u00F3", "uacute" to "\u00FA",
+        "Aacute" to "\u00C1", "Eacute" to "\u00C9", "Iacute" to "\u00CD", "Oacute" to "\u00D3", "Uacute" to "\u00DA",
+        "agrave" to "\u00E0", "egrave" to "\u00E8", "ograve" to "\u00F2", "auml" to "\u00E4", "ouml" to "\u00F6",
+        "uuml" to "\u00FC", "Auml" to "\u00C4", "Ouml" to "\u00D6", "Uuml" to "\u00DC", "szlig" to "\u00DF",
+        "ntilde" to "\u00F1", "Ntilde" to "\u00D1", "ccedil" to "\u00E7", "Ccedil" to "\u00C7", "acirc" to "\u00E2",
+        "ecirc" to "\u00EA", "ocirc" to "\u00F4", "oslash" to "\u00F8", "aring" to "\u00E5",
+    )
+
+    /** One pass, so "&amp;lt;" becomes the text "&lt;" rather than "<". Unknown entities stay as written. */
+    internal fun decodeEntities(text: String): String = if ('&' !in text) text else entity.replace(text) { match ->
+        val body = match.groupValues[1]
+        if (body[0] != '#') return@replace namedEntities[body] ?: match.value
+        val hex = body.length > 1 && (body[1] == 'x' || body[1] == 'X')
+        val point = (if (hex) body.substring(2).toIntOrNull(16) else body.substring(1).toIntOrNull())
+            ?.takeIf { it in 1..0x10FFFF && it !in 0xD800..0xDFFF } ?: return@replace match.value
+        if (point == 0xA0) " " else String(Character.toChars(point))
+    }
 
     private fun withoutMarkup(raw: String): String {
         var open = raw.indexOf('<')
@@ -90,7 +116,8 @@ object BrinkFeedParser {
             for (i in 0 until count.coerceAtLeast(0)) inspect(buffer[offset + i])
         }
     }
-    private fun read(reader: Reader, handler: DefaultHandler) {
+    /** [truncated] true means the transfer budget cut the document short: keep what was parsed instead of failing. */
+    private fun read(reader: Reader, handler: DefaultHandler, truncated: () -> Boolean = { false }) {
         val factory = SAXParserFactory.newInstance().apply { isNamespaceAware = true }
         for (feature in listOf("http://xml.org/sax/features/external-general-entities", "http://xml.org/sax/features/external-parameter-entities",
             "http://apache.org/xml/features/nonvalidating/load-external-dtd")) runCatching { factory.setFeature(feature, false) }
@@ -100,7 +127,10 @@ object BrinkFeedParser {
         parser.errorHandler = handler
         parser.entityResolver = org.xml.sax.EntityResolver { _, _ -> throw SAXException("External entities are disabled") }
         try { parser.parse(InputSource(GuardedReader(reader))) }
-        catch (failure: SAXException) { throw IllegalArgumentException("This document is not supported podcast XML", failure) }
+        catch (failure: SAXException) {
+            if (truncated()) return
+            throw BrinkUserArgumentFailure(R.string.brink_ui2_feed_unsupported_xml).apply { initCause(failure) }
+        }
     }
     fun parse(xml: String, original: Show): Show = parse(StringReader(xml), original)
     fun parse(reader: Reader, original: Show): Show = parse(reader, original, null)
@@ -114,9 +144,9 @@ object BrinkFeedParser {
      * callers never hold a whole feed's bodies (up to 700k characters per entry) in memory.
      */
     internal fun parse(reader: Reader, original: Show, existingIdLookup: ((String, String, String) -> String?)?,
-        retainBody: (Episode) -> Boolean): Show {
+        truncated: () -> Boolean = { false }, retainBody: (Episode) -> Boolean): Show {
         val episodes = ArrayList<Episode>()
-        val header = parseEpisodes(reader, original, existingIdLookup) {
+        val header = parseEpisodes(reader, original, existingIdLookup, truncated) {
             episodes.add(if (retainBody(it)) it else it.copy(description = "", notesHtml = ""))
         }
         return header.copy(episodes = episodes.distinctBy(Episode::id).sortedByDescending(Episode::publishedAt).map { episode ->
@@ -124,11 +154,14 @@ object BrinkFeedParser {
         })
     }
 
-    /** Emits entries in publisher order, then returns the final header, including metadata after items. */
+    /**
+     * Emits entries in publisher order, then returns the final header, including metadata after items. When [truncated]
+     * reports a budget cut, the entries completed before it are kept and the unfinished one is dropped.
+     */
     internal fun parseEpisodes(reader: Reader, original: Show, existingIdLookup: ((String, String, String) -> String?)?,
-        onEpisode: (Episode) -> Unit): Show {
+        truncated: () -> Boolean = { false }, onEpisode: (Episode) -> Unit): Show {
         val handler = FeedHandler(original, existingIdLookup, onEpisode)
-        read(reader, handler)
+        read(reader, handler, truncated)
         return handler.result()
     }
 
@@ -211,7 +244,7 @@ object BrinkFeedParser {
             val tag = name(localName, qName)
             if (depth == 1) {
                 root = tag
-                require(root == "rss" || root == "feed") { "This URL does not contain a supported RSS or Atom podcast feed" }
+                brinkRequire(root == "rss" || root == "feed", R.string.brink_ui2_feed_unsupported_url)
                 if (root == "feed") channelDepth = 1
             }
             if (root == "rss" && depth == 2 && tag == "channel") channelDepth = 2
@@ -359,7 +392,7 @@ object BrinkFeedParser {
             onEpisode(episode)
         }
         fun result(): Show {
-            require(channelDepth > 0) { "This RSS document has no podcast channel" }
+            brinkRequire(channelDepth > 0, R.string.brink_ui2_feed_no_channel)
             val title = clean(values["title"].orEmpty()).ifBlank { original.title }
             val image = BrinkChapterArtworkPolicy.resolveUrl(showImage.ifBlank { values["logo"].orEmpty().ifBlank { values["icon"].orEmpty() } }, original.feedUrl)
                 ?: BrinkChapterArtworkPolicy.resolveUrl(original.artworkUrl, original.feedUrl).orEmpty()
@@ -380,7 +413,7 @@ object BrinkFeedParser {
             override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
                 depth++
                 val tag = name(localName, qName)
-                if (depth == 1) require(tag == "opml") { "Choose a valid OPML subscriptions file" }
+                if (depth == 1) brinkRequire(tag == "opml", R.string.brink_ui2_opml_invalid_file)
                 if (tag == "outline") attributes.attr("xmlUrl").takeIf { it.startsWith("https://") || it.startsWith("http://") }?.let(urls::add)
             }
             override fun endElement(uri: String?, localName: String?, qName: String?) { depth-- }
