@@ -1,6 +1,6 @@
 # Brink Material 3 internal catalog
 
-Local component reference library for discussing Brink's Android design. It covers Material 3 component families and major variants, including Expressive studies; it is not an exhaustive catalog of every Compose API overload. The app currently targets `androidx.compose.material3` 1.5.0-rc01. Confirm exact signatures against that artifact before implementing an integration sketch.
+This local reference library covers Material 3 component families and major variants for Brink's Android design, including Expressive studies. Confirm API signatures against the stable `androidx.compose.material3` 1.5.0 artifact used by the app before implementing a sketch.
 
 Run from this directory:
 

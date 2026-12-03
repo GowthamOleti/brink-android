@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "club.cred.brink.wear"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     buildToolsVersion = "36.0.0"
 
     defaultConfig {

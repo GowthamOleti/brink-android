@@ -20,7 +20,9 @@ val phoneVersionName = "0.1.0"
 android {
     // Same namespace as :app so shared code resolves club.cred.brink.R unchanged.
     namespace = "club.cred.brink"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     buildToolsVersion = "36.0.0"
 
     defaultConfig {

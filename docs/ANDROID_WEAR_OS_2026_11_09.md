@@ -29,7 +29,7 @@ Updated: 9 November 2026. Status: **Partial**. The phone remote and saved-episod
 - **The phone's existing downloads are not copied over.** The watch fetches publisher audio itself. Copying a phone file over `ChannelClient` is a possible follow-up but would hold Bluetooth bandwidth for minutes.
 - **No tiles, complications, ongoing activity, ambient mode, speed, sleep timer or chapters on the watch yet.**
 - **A failed watch command shows on the launcher widget.** It goes through the widget receiver, so the widget briefly shows its "tap play to retry" state, which matches the phone's real state.
-- **CI:** `android/ci-checks.sh` still runs only the `:app` tasks pinned by its shell contract tests. Wear checks have to be run locally (below) until the CI contract is extended.
+- **CI:** since 2026-12-03, `android/ci-checks.sh form-factors` builds `:wear` and runs `:wear:testDebugUnitTest` and `:wear:protocol:test` in its own CI job, alongside TV and Automotive.
 
 ## Verification
 

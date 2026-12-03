@@ -1,16 +1,37 @@
 #!/usr/bin/env bash
 # Run from android/. Keep failure logs in the existing uploaded reports directory.
+# Usage: ci-checks.sh [phone|checks|benchmark|release|form-factors]   (default: phone, every phone check in one run)
+# CI runs checks, benchmark, release and form-factors as parallel jobs. In one job they took about 33 minutes,
+# mostly two R8 passes (benchmark and release, about 6.5 minutes each), and hit the 30-minute job limit.
 set -euo pipefail
 retry_delay=${BRINK_CI_RETRY_DELAY_SECONDS:-20}
 if [[ ! "$retry_delay" =~ ^([0-9]|[1-5][0-9]|60)$ ]]; then
   echo 'BRINK_CI_RETRY_DELAY_SECONDS must be between 0 and 60' >&2
   exit 2
 fi
+target=${1:-phone}
+log_prefix=ci-gradle-${target}-attempt
+case "$target" in
+  phone)
+    log_prefix=ci-gradle-attempt
+    tasks=(:app:assembleBenchmark :app:testDebugUnitTest :app:lintDebug :app:bundleRelease) ;;
+  checks) tasks=(:app:testDebugUnitTest :app:lintDebug) ;;
+  benchmark) tasks=(:app:assembleBenchmark) ;;
+  release) tasks=(:app:bundleRelease) ;;
+  form-factors)
+    # TV and Automotive compile the phone app's sources, so a phone-only change can break them without touching
+    # their folders.
+    tasks=(:tv:testDebugUnitTest :tv:assembleDebug :automotive:assembleDebug
+      :wear:protocol:test :wear:testDebugUnitTest :wear:assembleDebug) ;;
+  *)
+    echo "Unknown check target '$target'; use phone, checks, benchmark, release or form-factors" >&2
+    exit 2 ;;
+esac
 mkdir -p build/reports
 for attempt in 1 2 3; do
-  log="build/reports/ci-gradle-attempt-${attempt}.log"
+  log="build/reports/${log_prefix}-${attempt}.log"
   if ./gradlew --no-daemon --stacktrace --console=plain --continue --max-workers=1 \
-      :app:assembleBenchmark :app:testDebugUnitTest :app:lintDebug :app:bundleRelease 2>&1 | tee "$log"; then
+      "${tasks[@]}" 2>&1 | tee "$log"; then
     exit 0
   else
     gradle_status=$?

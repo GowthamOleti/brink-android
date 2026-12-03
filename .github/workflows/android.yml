@@ -21,10 +21,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # One job per check, in parallel. Run as one job they took about 33 minutes (mostly the benchmark and release
+  # R8 passes, about 6.5 minutes each) and hit the 30-minute limit. TV and Automotive compile the phone app's
+  # sources, so phone-only changes can break them; they build in their own leg.
   android-checks:
-    name: Android build and checks
+    name: Android ${{ matrix.label }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: checks
+            label: JVM tests and lint
+          - target: benchmark
+            label: benchmark APK
+          - target: release
+            label: unsigned release bundle
+          - target: form-factors
+            label: TV, Automotive and Wear
     defaults:
       run:
         working-directory: android
@@ -47,7 +62,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
 
       - name: Install pinned SDK packages
-        run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
+        run: sdkmanager 'platforms;android-37.1' 'build-tools;36.0.0'
 
       - name: Set up Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
@@ -55,33 +70,49 @@ jobs:
           cache-provider: basic
 
       - name: Check bounded CI transport retries
+        if: matrix.target == 'checks'
         run: python3 -B -m unittest discover -s ci-tests -v
 
       - name: Check Android localization resources
+        if: matrix.target == 'checks'
         run: python3 -B localization/check.py --launch
 
-      - name: Build, run JVM tests, lint and prepare unsigned release bundle
-        run: bash ci-checks.sh
+      - name: Run ${{ matrix.label }}
+        run: bash ci-checks.sh ${{ matrix.target }}
 
       - name: Upload test and lint reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: android-check-reports
+          name: android-check-reports-${{ matrix.target }}
           path: |
             android/app/build/reports/
             android/app/build/test-results/
+            android/tv/build/reports/
+            android/tv/build/test-results/
+            android/automotive/build/reports/
+            android/wear/build/reports/
+            android/wear/build/test-results/
+            android/wear/protocol/build/reports/
+            android/wear/protocol/build/test-results/
             android/build/reports/
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Upload development build artifacts
-        if: success()
+      - name: Upload benchmark APK
+        if: success() && matrix.target == 'benchmark'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: android-development-builds
-          path: |
-            android/app/build/outputs/apk/benchmark/app-benchmark.apk
-            android/app/build/outputs/bundle/release/app-release.aab
+          name: android-benchmark-apk
+          path: android/app/build/outputs/apk/benchmark/app-benchmark.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload unsigned release bundle
+        if: success() && matrix.target == 'release'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: android-release-bundle
+          path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7

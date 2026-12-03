@@ -126,7 +126,7 @@ The repository can build an Android development APK; it should not yet be descri
 
 ## Build
 
-Install Android SDK Platform **37.0** and Build Tools **36.0.0**. The project uses Gradle **9.3.1**, AGP **9.1.1**, and Kotlin **2.4.21**. Material 3 Expressive and Compose require SDK 37 and AGP 9.1 or newer. Set Android Studio's **Gradle JDK** or `JAVA_HOME` to JDK **21** (used for development); this wrapper also supports the installed Studio Java 25 runtime.
+Install Android SDK Platform **37.1** and Build Tools **36.0.0**. The project uses Gradle **9.3.1**, AGP **9.1.1**, and Kotlin **2.4.21**. Set Android Studio's **Gradle JDK** or `JAVA_HOME` to JDK **21** (used for development). The wrapper also supports the installed Studio Java 25 runtime.
 
 The installed Android Studio runtime works for this checkout: set `JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"` on this Mac. The old temporary JDK 21 path is incomplete and should not be used.
 
@@ -136,7 +136,15 @@ The installed Android Studio runtime works for this checkout: set `JAVA_HOME="/A
 
 Use `app/build/outputs/apk/benchmark/app-benchmark.apk` from a single build for design checks across phones and emulators. The APK includes the shared phone and tablet UI with release optimizations. Its local debug signature allows an in-place update of a Brink install signed with the same key. Version labels can match across builds, so compare the APK's SHA-256 checksum when checking whether two devices have the same package.
 
-Material 3 is pinned to `1.5.0-rc01` for the Expressive APIs. The Compose compiler plugin matches Kotlin; AGP's built-in Kotlin and new DSL are disabled to retain that explicitly versioned compiler pair. The wrapper verifies its official distribution SHA-256. Coil renders remote artwork.
+For first-launch performance checks, sideload the APK and its matching Baseline Profile together so Android compiles startup and scroll paths at install time. This command uses the profile for Android 12 and later. For Android 9–11, use the `baselineProfiles/1` path listed in `output-metadata.json`. [Android Baseline Profile installation](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure)
+
+```sh
+adb -s DEVICE_SERIAL install-multiple -r \
+  app/build/outputs/apk/benchmark/app-benchmark.apk \
+  app/build/outputs/apk/benchmark/baselineProfiles/0/app-benchmark.dm
+```
+
+Material 3 is pinned to `1.5.0` for the Expressive APIs, and Compose `1.13.0` provides progressive blur. The Compose compiler plugin matches Kotlin. AGP's built-in Kotlin and new DSL are disabled to retain that versioned compiler pair. The wrapper verifies its official distribution SHA-256. Coil renders remote artwork.
 
 ## Android 17
 
@@ -150,9 +158,15 @@ An opt-in debug build with `-PbrinkPlatformProfiling=true` registers Android 17 
 
 ## Continuous integration
 
-The [Android checks workflow](../.github/workflows/android.yml) runs on Android changes, root agent-instruction changes, workflow changes, and manual dispatch. It uses JDK 21, SDK Platform 37, Build Tools 36.0.0, and the checked-in Gradle wrapper. Third-party actions are pinned to commit hashes; Gradle uses the open-source GitHub cache provider and validates the wrapper.
+The [Android checks workflow](../.github/workflows/android.yml) runs on Android changes, root agent-instruction changes, workflow changes, and manual dispatch. It uses JDK 21, SDK Platform 37.1, Build Tools 36.0.0, and the checked-in Gradle wrapper. Third-party actions are pinned to commit hashes. Gradle uses the open-source GitHub cache provider and validates the wrapper.
 
-CI runs `:app:assembleBenchmark`, `:app:testDebugUnitTest`, `:app:lintDebug`, and `:app:bundleRelease`. Test and lint reports are retained for 14 days even when checks fail. Successful runs retain the optimized test APK and unsigned release AAB for seven days. The release bundle is a compilation check. Production signing, Play distribution, Google account access, and device behavior require separate verification.
+CI runs four parallel jobs through `ci-checks.sh`:
+- `checks`: `:app:testDebugUnitTest` and `:app:lintDebug`.
+- `benchmark`: `:app:assembleBenchmark`.
+- `release`: `:app:bundleRelease`.
+- `form-factors`: TV, Automotive and Wear builds and their JVM tests. TV and Automotive compile the phone sources.
+
+One job running all of them took about 33 minutes, past the 30-minute limit. `bash ci-checks.sh` with no argument still runs every phone check in one Gradle run. Test and lint reports are retained for 14 days even when checks fail. Successful runs retain the optimized test APK (`android-benchmark-apk`) and unsigned release AAB (`android-release-bundle`) for seven days. The release bundle is a compilation check. Production signing, Play distribution, Google account access, and device behavior require separate verification.
 
 The workflow does not install or launch the app, use an emulator/simulator, run UI suites, or require signing credentials. Device and UI acceptance remains manual. Repository administrators can require the **Android build and checks** status check in branch protection after its first workflow run.
 
