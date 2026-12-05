@@ -12,11 +12,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Play requires every artifact in one listing to use a unique versionCode. Keep the phone
-// base in sync with :app's versionCode/versionName when releasing.
-val phoneVersionCode = 1
-val phoneVersionName = "0.1.0"
-
 android {
     // Same namespace as :app so shared code resolves club.cred.brink.R unchanged.
     namespace = "club.cred.brink"
@@ -35,8 +30,8 @@ android {
         // Automotive OS media apps need API 28+ (Android 9 is the first Automotive OS release).
         minSdk = 28
         targetSdk = 37
-        versionCode = 10_000_000 + phoneVersionCode
-        versionName = "$phoneVersionName-automotive"
+        versionCode = 10_000_000 + providers.gradleProperty("brink.phoneVersionCode").get().toInt()
+        versionName = providers.gradleProperty("brink.phoneVersionName").get() + "-automotive"
         val googleSyncClient = providers.gradleProperty("brinkGoogleSyncClientId")
             .orElse(providers.environmentVariable("BRINK_GOOGLE_SYNC_CLIENT_ID")).orElse("").get().trim()
         require(googleSyncClient.isEmpty() || googleSyncClient.matches(Regex("[A-Za-z0-9-]+\\.apps\\.googleusercontent\\.com"))) {

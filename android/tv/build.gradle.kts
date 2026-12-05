@@ -11,11 +11,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Play requires every artifact in one listing to use a unique versionCode. Keep the phone
-// base in sync with :app's versionCode/versionName when releasing.
-val phoneVersionCode = 1
-val phoneVersionName = "0.1.0"
-
 android {
     // Same namespace as :app so shared code resolves club.cred.brink.R unchanged.
     namespace = "club.cred.brink"
@@ -33,8 +28,8 @@ android {
         resValue("string", "brink_android_application_id", checkNotNull(applicationId))
         minSdk = 26
         targetSdk = 37
-        versionCode = 20_000_000 + phoneVersionCode
-        versionName = "$phoneVersionName-tv"
+        versionCode = 20_000_000 + providers.gradleProperty("brink.phoneVersionCode").get().toInt()
+        versionName = providers.gradleProperty("brink.phoneVersionName").get() + "-tv"
         buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"\"")
 
     }

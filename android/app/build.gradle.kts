@@ -27,8 +27,8 @@ android {
         resValue("string", "brink_android_application_id", checkNotNull(applicationId))
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = providers.gradleProperty("brink.phoneVersionCode").get().toInt()
+        versionName = providers.gradleProperty("brink.phoneVersionName").get()
         val castReceiver = providers.gradleProperty("brinkCastReceiverId").orElse("").get().trim()
         require(castReceiver.isEmpty() || castReceiver.matches(Regex("[0-9A-Fa-f]{8}"))) { "Invalid Brink Cast receiver ID" }
         manifestPlaceholders["brinkCastReceiverId"] = "receiver:$castReceiver"
