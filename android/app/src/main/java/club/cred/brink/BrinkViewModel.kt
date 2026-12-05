@@ -872,6 +872,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         episodeResolution = null
         mutableState.update { if (it.linkStart == null) it else it.copy(linkStart = null) }
     }
+    /** True while a tapped directory episode or link is still being looked up; Back then drops it and stays put. */
+    internal val openingEpisode: Boolean get() = episodeResolution?.isActive == true
     /** Opens a directory episode: from the library when followed, otherwise by loading its publisher feed. */
     internal fun openRemoteEpisode(row: BrinkRemoteEpisode, open: (String) -> Unit) = resolveLink(row.request, open = open)
     internal fun resolveLink(link: BrinkShareLinks.Request, openShow: (String) -> Unit = {}, open: (String) -> Unit) {

@@ -28,7 +28,9 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
     val position = remember(episode.id, page, current) { if (current) live.value else 0L }
     val feedback = LocalBrinkFeedback.current
     BrinkPlaybackModalSheet(stringResource(when (page) { "card" -> R.string.brink_ui_share_card_61f132; "qr" -> R.string.brink_ui_qr_code_2c24d3
-        "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss) { dismiss ->
+        "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss,
+        // Back from the card, QR or clip page returns to the share options; it closed the whole sheet.
+        onBack = { page = "menu" }.takeIf { page != "menu" }) { dismiss ->
         when (page) {
             "card" -> item { BrinkShareCardEditor(BrinkCardContent(episode), state.sharing) { format, caption, style ->
                 model.shareCard(episode, format, caption, style = style); dismiss()

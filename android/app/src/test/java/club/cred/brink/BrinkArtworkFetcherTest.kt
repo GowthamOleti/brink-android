@@ -30,6 +30,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okio.Buffer
+import okio.buffer
 import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -208,7 +209,64 @@ class BrinkArtworkFetcherTest {
         assertFalse("a few cancellations are ordinary navigation", guard.holding(200))
         guard.cancelled(300)
         assertTrue(guard.holding(400))
+        assertTrue(guard.holding(300 + BrinkArtworkFlingGuard.HOLD_MS))
+        assertFalse("rows the list stops on do not wait once cancellations stop landing",
+            guard.holding(301 + BrinkArtworkFlingGuard.HOLD_MS))
         assertFalse("the burst ends once scrolling stops", guard.holding(1_400))
+    }
+
+    @Test fun rowsCarriedPastStopReadingTheirOriginal() = runBlocking {
+        val url = "https://megaphone-images.spotifycdn.com/podcasts/a/image/c.png?max-w=3000"
+        val total = 4L * 1024 * 1024
+        var read = 0L
+        lateinit var row: kotlinx.coroutines.Job
+        val slow = object : NetworkClient {
+            override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (response: NetworkResponse) -> T): T {
+                val body = object : okio.Source {
+                    override fun read(sink: Buffer, byteCount: Long): Long {
+                        if (read >= total) return -1
+                        // The row scrolls off once the first part of the original has arrived.
+                        if (read >= 64 * 1024) row.cancel()
+                        val chunk = minOf(byteCount, 8_192L, total - read)
+                        sink.write(ByteArray(chunk.toInt()))
+                        read += chunk
+                        return chunk
+                    }
+                    override fun timeout() = okio.Timeout.NONE
+                    override fun close() = Unit
+                }
+                return block(NetworkResponse(code = 200, body = NetworkResponseBody(body.buffer())))
+            }
+        }
+        val streaming = BrinkArtworkFetcher.Factory(context, { slow }, offlineFallback, constrained = false)
+        row = launch(Dispatchers.IO) { streaming.create(url.toUri(), Options(context, size = Size(147, 147)), loader)!!.fetch() }
+        row.join()
+        assertTrue("read $read of $total bytes", read < 256 * 1024)
+        assertNull(BrinkArtworkFetcher.openCached(cache, url, 147))
+        assertTrue(File(context.cacheDir, "artwork-staging").listFiles().orEmpty().isEmpty())
+    }
+
+    @Test fun coversStillOnScreenAreShrunkBeforeRowsCarriedPast() = runBlocking {
+        val gate = BrinkArtworkShrinkGate(1)
+        val release = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val order = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val passingLeft = java.util.concurrent.atomic.AtomicBoolean(false)
+        val busy = launch(Dispatchers.IO) { gate.run({ false }) { runBlocking { release.await() }; order += "busy" } }
+        delay(50)
+        // Queued while its row was on screen, then carried past before a permit freed up.
+        val passing = async(Dispatchers.IO) { gate.run({ passingLeft.get() }) { order += "passing" } }
+        delay(50)
+        val visible = async(Dispatchers.IO) { gate.run({ false }) { order += "visible" } }
+        delay(50)
+        passingLeft.set(true)
+        release.complete(Unit)
+        busy.join()
+        assertFalse("the passing row hands its permit to the visible one", passing.await())
+        assertTrue(visible.await())
+        assertEquals(listOf("busy", "visible"), order)
+        // With nothing waiting, a finished download for a row carried past is still kept.
+        assertTrue(gate.run({ true }) { order += "idle" })
+        assertEquals("idle", order.last())
     }
 
     @Test fun rowsCancelledDuringAFlingNeverReachTheNetwork() = runBlocking {

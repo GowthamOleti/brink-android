@@ -21,6 +21,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -438,16 +445,49 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
         }
         val playTint = if (playControl) rememberEpisodePlayTint(episode.artwork, artworkUrl, MaterialTheme.colorScheme.surface) else null
         val shape = RoundedCornerShape(28.dp)
-        Surface(modifier.fillMaxWidth().brinkContextClick(!selectionMode && selectionEnabled) { haptic(false); menu = true },
+        val swipeEnabled = model != null && !selectionMode && ui.loaded && selectionEnabled && ui.connected
+        val rowEnabled = selectionEnabled && (selectionMode || openDetails != null || ui.connected)
+        val showPrimaryLabel = primaryPlayLabel ?: stringResource(when (primary) {
+            PocketCastsEpisodeRowAction.Play -> R.string.brink_ui_play_9507b9
+            PocketCastsEpisodeRowAction.Pause -> R.string.brink_ui_pause_48f9cd
+            PocketCastsEpisodeRowAction.RetryPlayback -> R.string.brink_ui_retry_playback_dfd701
+            PocketCastsEpisodeRowAction.MarkUnplayed -> R.string.brink_ui_mark_unplayed_471737
+            PocketCastsEpisodeRowAction.Download -> R.string.brink_ui_download_77eb17
+            PocketCastsEpisodeRowAction.CancelDownload -> R.string.brink_ui_cancel_download_929897
+        }, episode.title)
+        val optionsLabel = stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title)
+        val rowLabel = brinkShowEpisodeRowLabel(episode.title, status, ui, downloadStatus == DownloadManager.STATUS_SUCCESSFUL)
+        val selectLabel = stringResource(R.string.brink_ui_select_episode_1060cc)
+        // One accessibility node per row. A row used to expose about ten (title, status, flag icons, cover, play, more,
+        // progress, swipe actions), and an accessibility service or the system's content capture walked every one of
+        // them on each scrolled frame: about a quarter of the main thread while flinging a long show. Everything the
+        // children offered is here as the row's label, click, long click and custom actions.
+        val rowSemantics = Modifier.clearAndSetSemantics {
+            contentDescription = rowLabel
+            if (selectionMode) this.selected = selected
+            if (!rowEnabled) disabled()
+            onClick { if (!rowEnabled) false else { if (selectionMode) selectEpisode() else { haptic(false); (openDetails ?: onPlay)() }; true } }
+            selection?.takeIf { selectionEnabled && !selectionMode }?.let { owner ->
+                onLongClick(selectLabel) { feedback(BrinkHaptic.Selection); owner.start(episode.id); true }
+            }
+            if (!selectionMode) customActions = buildList {
+                if (primaryEnabled) add(CustomAccessibilityAction(showPrimaryLabel) { haptic(false); onPrimary(); true })
+                if (selectionEnabled) add(CustomAccessibilityAction(optionsLabel) { haptic(false); menu = true; true })
+                if (swipeEnabled) (leadingTray + trailingTray).forEach { action ->
+                    add(CustomAccessibilityAction(brinkUiLabel(context, action.label)) { feedback(BrinkHaptic.Confirm); action.run(); true })
+                }
+            }
+        }
+        Surface(modifier.fillMaxWidth().then(rowSemantics).brinkContextClick(!selectionMode && selectionEnabled) { haptic(false); menu = true },
             shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-            BrinkEpisodeSwipe(enabled = model != null && !selectionMode && ui.loaded && selectionEnabled && ui.connected,
+            BrinkEpisodeSwipe(enabled = swipeEnabled,
                 episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), leading = leadingTray, trailing = trailingTray,
                 shape = shape, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                 PocketEpisodeRow(
                     // Every row on a show page is that show's: its name above each title only repeated the page heading.
                     title = episode.title, header = "", status = status,
                     active = active, inQueue = ui.queued, downloaded = downloadStatus == DownloadManager.STATUS_SUCCESSFUL,
-                    completed = ui.completed, enabled = selectionEnabled && (selectionMode || openDetails != null || ui.connected),
+                    completed = ui.completed, enabled = rowEnabled,
                     selected = selected, statusLines = 3, showDivider = false,
                     onLongClick = selection?.let { { if (selectionEnabled) { feedback(BrinkHaptic.Selection); it.start(episode.id) } } },
                     onClick = { if (selectionMode) selectEpisode() else { haptic(false); (openDetails ?: onPlay)() } },
@@ -474,17 +514,10 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                                 PocketCastsEpisodeRowAction.MarkUnplayed -> BrinkSymbols.CheckCircle
                                 PocketCastsEpisodeRowAction.Download -> BrinkSymbols.Download
                                 PocketCastsEpisodeRowAction.CancelDownload -> BrinkSymbols.Close
-                            }, primaryPlayLabel ?: stringResource(when (primary) {
-                                PocketCastsEpisodeRowAction.Play -> R.string.brink_ui_play_9507b9
-                                PocketCastsEpisodeRowAction.Pause -> R.string.brink_ui_pause_48f9cd
-                                PocketCastsEpisodeRowAction.RetryPlayback -> R.string.brink_ui_retry_playback_dfd701
-                                PocketCastsEpisodeRowAction.MarkUnplayed -> R.string.brink_ui_mark_unplayed_471737
-                                PocketCastsEpisodeRowAction.Download -> R.string.brink_ui_download_77eb17
-                                PocketCastsEpisodeRowAction.CancelDownload -> R.string.brink_ui_cancel_download_929897
-                            }, episode.title), primaryEnabled) {
+                            }, showPrimaryLabel, primaryEnabled) {
                                 haptic(false); onPrimary()
                             },
-                            BrinkIconAction(BrinkSymbols.MoreVert, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title), selectionEnabled) { haptic(false); menu = true },
+                            BrinkIconAction(BrinkSymbols.MoreVert, optionsLabel, selectionEnabled) { haptic(false); menu = true },
                         ), primaryColor = playTint, primaryPlaying = (primary == PocketCastsEpisodeRowAction.Pause).takeIf { playControl }) {
                             menuContent()
                         }
@@ -555,4 +588,22 @@ internal fun brinkReleaseDateFormat(locale: java.util.Locale): java.time.format.
     return releaseDateFormats.getOrPut(locale to zone) {
         java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale).withZone(zone)
     }
+}
+
+/**
+ * What a show-page row says as one accessibility node: title, status, the flags its icons show, and saved progress.
+ * The playing row leaves progress out, so its label does not change every second.
+ */
+@Composable
+private fun brinkShowEpisodeRowLabel(title: String, status: String, ui: BrinkEpisodeRowUi, downloaded: Boolean): String {
+    val parts = mutableListOf(title, status)
+    if (ui.queued) parts += stringResource(R.string.brink_ui_in_up_next_102205)
+    if (downloaded) parts += stringResource(R.string.brink_ui_downloaded_c61970)
+    if (ui.completed) parts += stringResource(R.string.brink_ui_played_900b1e)
+    else if (!ui.active && ui.resumePositionMs > 0) {
+        val listened = brinkDuration(if (ui.durationMs > 0) minOf(ui.resumePositionMs, ui.durationMs) else ui.resumePositionMs)
+        parts += if (ui.durationMs > 0) stringResource(R.string.brink_show_listened, listened, brinkDuration(ui.durationMs))
+            else stringResource(R.string.brink_show_listened_unknown_duration, listened)
+    }
+    return parts.distinct().joinToString(", ")
 }
