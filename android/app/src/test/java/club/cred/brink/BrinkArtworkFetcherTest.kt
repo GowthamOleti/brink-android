@@ -271,7 +271,11 @@ class BrinkArtworkFetcherTest {
             }
         }
         val streaming = BrinkArtworkFetcher.Factory(context, { slow }, offlineFallback, constrained = false)
-        row = launch(Dispatchers.IO) { streaming.create(url.toUri(), Options(context, size = Size(147, 147)), loader)!!.fetch() }
+        // Started only once assigned: the body is read on an IO thread, and its cancel hook reads [row].
+        row = launch(Dispatchers.IO, start = kotlinx.coroutines.CoroutineStart.LAZY) {
+            streaming.create(url.toUri(), Options(context, size = Size(147, 147)), loader)!!.fetch()
+        }
+        row.start()
         row.join()
         assertTrue("read $read of $total bytes", read < 256 * 1024)
         assertNull(BrinkArtworkFetcher.openCached(cache, url, 147))
