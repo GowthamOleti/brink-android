@@ -6,14 +6,23 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings as AndroidSettings
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
@@ -129,8 +138,8 @@ private class BrinkListPlace {
 /** One swing from side to side; the sway goes back and forth for as long as the empty state is shown. */
 private const val EmptySwayMs = 4200
 /**
- * Pause between sway updates, about 28 a second. The page is the frosted toolbar's blur source, so every update
- * re-renders that blur; the slow swing looks the same at this rate and costs about a third of a full-rate one.
+ * Pause between sway updates, about 28 a second. The slow swing looks the same at this rate as at the full frame
+ * rate, and each update still costs a frame on both threads.
  */
 private const val EmptySwayStepMs = 28L
 private val EmptySwayEasing = FastOutSlowInEasing
@@ -141,6 +150,30 @@ internal fun brinkEmptySway(elapsedMs: Long): Float {
     return if (phase < 1f) -1f + 2f * EmptySwayEasing.transform(phase) else 1f - 2f * EmptySwayEasing.transform(phase - 1f)
 }
 
+/**
+ * The top-left corner of a [shape]-pixel square placed in a [box]-pixel square: centred, or in a corner inset by
+ * [pad]. It rounds the way Box alignment and padding do, so the drawn shapes land on the pixels the old child boxes
+ * used. [end] corners swap sides in right-to-left layouts, like [Alignment.TopEnd].
+ */
+internal fun brinkEmptyShapeOffset(box: Int, shape: Int, pad: Int = 0, corner: BrinkEmptyCorner?, rtl: Boolean): IntOffset {
+    if (corner == null) return IntOffset(((box - shape) / 2f).roundToInt(), ((box - shape) / 2f).roundToInt())
+    val near = pad
+    val far = box - shape - pad
+    val atEnd = corner.end != rtl
+    return IntOffset(if (atEnd) far else near, if (corner.top) near else far)
+}
+
+internal enum class BrinkEmptyCorner(val top: Boolean, val end: Boolean) { TopEnd(true, true), BottomStart(false, false) }
+
+/**
+ * The three shapes are drawn by one node inside its own small layer, and the sway is read only while drawing.
+ *
+ * They used to be three child boxes whose graphicsLayer rotation and translation followed the sway. Those are
+ * positional layer properties: every update made Compose call Owner.onLayoutChange for each box, which marks the
+ * window's accessibility and content-capture semantics stale and recomputes the rects of the boxes. Rotating the
+ * canvas while drawing changes only this layer's display list: no layout, semantics or rect work, and the page's
+ * blur source is not recorded again because the page sits in its own layer (see [brinkBackdropSource]).
+ */
 @Composable
 private fun BrinkEmptyShapes(icon: ImageVector, style: BrinkEmptyStyle, compact: Boolean) {
     val (container, ink) = brinkPastelPair(style.pastel)
@@ -158,26 +191,42 @@ private fun BrinkEmptyShapes(icon: ImageVector, style: BrinkEmptyStyle, compact:
             delay(EmptySwayStepMs)
         }
     }
-    val size = if (compact) 72.dp else 120.dp
+    val extent = if (compact) 72.dp else 120.dp
     val main = style.shape.toShape()
     val (firstPolygon, secondPolygon) = style.accents
     val first = firstPolygon.toShape()
     val second = secondPolygon.toShape()
     val firstColor = brinkPastelAccent(style.pastel + 1)
     val secondColor = brinkPastelAccent(style.pastel + 3)
-    Box(Modifier.size(size * 1.4f).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-        Box(Modifier.size(size).graphicsLayer { rotationZ = sway.floatValue * 10f }.background(container, main))
-        Icon(icon, null, Modifier.size(size * .4f), tint = ink)
-        Box(Modifier.align(Alignment.TopEnd).padding(size * .05f).size(size * .32f).graphicsLayer {
+    Box(Modifier.size(extent * 1.4f).clearAndSetSemantics { }.graphicsLayer().drawWithCache {
+        val box = this.size.width.roundToInt()
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        val extentPx = extent.toPx()
+        val mainSide = extent.roundToPx()
+        val firstSide = (extent * .32f).roundToPx()
+        val secondSide = (extent * .22f).roundToPx()
+        val mainAt = brinkEmptyShapeOffset(box, mainSide, corner = null, rtl = rtl)
+        val firstAt = brinkEmptyShapeOffset(box, firstSide, (extent * .05f).roundToPx(), BrinkEmptyCorner.TopEnd, rtl)
+        val secondAt = brinkEmptyShapeOffset(box, secondSide, (extent * .08f).roundToPx(), BrinkEmptyCorner.BottomStart, rtl)
+        val mainOutline = main.createOutline(Size(mainSide.toFloat(), mainSide.toFloat()), layoutDirection, this)
+        val firstOutline = first.createOutline(Size(firstSide.toFloat(), firstSide.toFloat()), layoutDirection, this)
+        val secondOutline = second.createOutline(Size(secondSide.toFloat(), secondSide.toFloat()), layoutDirection, this)
+        // Each shape turns about its own centre after its vertical shift, as its graphicsLayer did.
+        fun DrawScope.shape(outline: Outline, at: IntOffset, side: Int, color: Color, shiftY: Float, degrees: Float) {
+            withTransform({
+                translate(at.x.toFloat(), at.y + shiftY)
+                rotate(degrees, Offset(side / 2f, side / 2f))
+            }) { drawOutline(outline, color) }
+        }
+        onDrawWithContent {
             val swing = sway.floatValue
-            translationY = swing * size.toPx() * .03f
-            rotationZ = 12f - swing * 24f
-        }.background(firstColor, first))
-        Box(Modifier.align(Alignment.BottomStart).padding(size * .08f).size(size * .22f).graphicsLayer {
-            val swing = sway.floatValue
-            translationY = -swing * size.toPx() * .025f
-            rotationZ = swing * 30f
-        }.background(secondColor, second))
+            shape(mainOutline, mainAt, mainSide, container, 0f, swing * 10f)
+            drawContent()
+            shape(firstOutline, firstAt, firstSide, firstColor, swing * extentPx * .03f, 12f - swing * 24f)
+            shape(secondOutline, secondAt, secondSide, secondColor, -swing * extentPx * .025f, swing * 30f)
+        }
+    }, contentAlignment = Alignment.Center) {
+        Icon(icon, null, Modifier.size(extent * .4f), tint = ink)
     }
 }
 

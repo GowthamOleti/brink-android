@@ -13,6 +13,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
@@ -89,9 +90,12 @@ internal fun BrinkSkeletonRow(
             if (trailing) BrinkSkeletonBlock(Modifier.size(if (episode) 40.dp else 24.dp))
         }
     }
+    // The card is a plain clipped box rather than a Surface: Surface adds a semantics node (a traversal group), and a
+    // show page fills a fast fling with these placeholders, each one an empty node that accessibility services and
+    // content capture walked, sorted and compared on every scrolled frame. It draws the same.
     if (card) {
-        Surface(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
-            shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow, content = row)
+        Box(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)
+            .clip(MaterialTheme.shapes.extraLarge).background(MaterialTheme.colorScheme.surfaceContainerLow)) { row() }
     } else row()
 }
 

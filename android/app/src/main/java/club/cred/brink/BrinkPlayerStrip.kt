@@ -44,6 +44,8 @@ private fun View.brinkBottomCornerRadius(position: Int, fallback: Float): Float 
     else fallback
 
 private val StripFallbackCornerRadius = 39.dp
+/** The play button's ring is at most 40 dp across, about 350 px of arc: 500 steps are each under a pixel. */
+private const val BrinkRingProgressSteps = 500
 
 /** Paint the cutouts of the page's bottom corners above the plate without changing its measured height. */
 @Composable
@@ -220,14 +222,18 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
                 val modifier = Modifier.weight(1f).then(widthMotion)
                     .height(48.dp).semantics { contentDescription = label }
                 if (playButton) {
-                    // The tick is read by the progress indicator's draw/semantics lambdas only.
+                    // The tick is read by the progress indicator's draw/semantics lambdas only, in steps of under a
+                    // pixel of the ring (see brinkProgressStep), so its semantics do not change on every tick.
                     val elapsed = LocalBrinkPlaybackPosition.current
+                    val ring = remember(elapsed, durationMs) {
+                        derivedStateOf { brinkProgressStep(elapsed.value, durationMs, BrinkRingProgressSteps) }
+                    }
                     FilledIconButton(onClick = action, enabled = enabled, modifier = modifier,
                         colors = playColors, interactionSource = source, shapes = shapes) {
                         Box(Modifier.widthIn(max = 40.dp).aspectRatio(1f), contentAlignment = Alignment.Center) {
                             val ink = LocalContentColor.current
                             if (durationMs > 0) CircularProgressIndicator(
-                                progress = { (elapsed.value.toFloat() / durationMs).coerceIn(0f, 1f) },
+                                progress = { ring.value },
                                 modifier = Modifier.fillMaxSize(), color = ink, trackColor = ink.copy(alpha = .3f),
                                 strokeWidth = 2.dp, gapSize = 0.dp)
                             BrinkTransportGlyph(playing, buffering, size = 24.dp, loadingSize = 22.dp)

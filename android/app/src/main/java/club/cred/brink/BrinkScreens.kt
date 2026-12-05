@@ -8,6 +8,9 @@ import android.os.Build
 import club.cred.brink.thirdparty.PocketPodcastGrid
 import androidx.compose.foundation.background
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import android.app.DownloadManager
@@ -252,7 +255,12 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     // Library episodes are ready within a beat; the directory's shows take seconds and used to land above them,
     // pushing the episode the listener was reading down the page. Their section is held open while they load.
     val showsPending = searchable && remoteLoading && failure == null && !linkOwnsResults && anyEpisodes
-    val mixedResults = query.isNotEmpty() && (shows.isNotEmpty() || showsPending) && anyEpisodes
+    // The Shows preview's held loading space (see BrinkHeldSection); a new query, filter or category starts again.
+    val showsHold = remember(query, resultsFilter, category) { BrinkHeldSectionState() }
+    showsHold.pending = showsPending
+    // The type chips stay while the preview holds its space, so an answer with no shows doesn't drop them from
+    // above the episodes either; they go with the held space, once it is off screen.
+    val mixedResults = query.isNotEmpty() && (shows.isNotEmpty() || showsPending || showsHold.holding) && anyEpisodes
     val activeFilter = if (mixedResults) resultsFilter else SearchResultsFilter.All
     val hasResults = shows.isNotEmpty() || anyEpisodes || youtubeChannels.isNotEmpty() || linkOwnsResults
     val retry: () -> Unit = { model.searchRemote(query, immediate = true) }
@@ -333,29 +341,53 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         // The first show heads the page when the listener plainly named it, typos and all.
         val topShow = shows.firstOrNull()?.takeIf { activeFilter != SearchResultsFilter.Episodes && ready &&
             listOfNotNull(query, correction).any { typed -> BrinkSearchUnderstanding.leads(typed, BrinkSearchPolicy.normalizedText(it.title)) } }
-        if (topShow != null) item(key = "top-result-${topShow.id}") {
-            BrinkSearchTopResult(topShow, highlight, searchFollowActions)
-        }
         val allShows = if (topShow != null) shows.drop(1) else shows
         // Beside episodes, All shows a fixed handful of shows (Shows lists them all), so the section is the same
         // height whether it is loading, holds library matches or holds the directory's answer.
         val preview = activeFilter == SearchResultsFilter.All && anyEpisodes
-        val listedShows = if (preview) allShows.take((SEARCH_SHOW_PREVIEW - (if (topShow != null) 1 else 0)).coerceAtLeast(0)) else allShows
-        val reservedShows = if (showsPending && topShow == null && activeFilter != SearchResultsFilter.Episodes) {
-            (if (preview) SEARCH_SHOW_PREVIEW else 1) - listedShows.size
-        } else 0
-        if ((listedShows.isNotEmpty() || reservedShows > 0) && activeFilter != SearchResultsFilter.Episodes) {
-            item(key = "search-shows-title") {
-                val title = stringResource(if (topShow != null) R.string.brink_design_search_more_shows else R.string.brink_design_search_shows)
-                SectionHeading(title, topSpacing = BrinkSpacing.space200,
-                    action = if (preview && allShows.size > listedShows.size) ({ feedback(BrinkHaptic.Selection); resultsFilter = SearchResultsFilter.Shows }) else null)
+        val showsTitle = R.string.brink_design_search_more_shows.takeIf { topShow != null || preview && showsPending }
+            ?: R.string.brink_design_search_shows
+        if (preview) {
+            // One item, so it can keep its loading height. While the directory answers it is shaped like the
+            // tallest answer: a top result (its card skeleton until one is known), the heading and two rows. A
+            // shorter answer (no top result, or no shows at all) keeps that space until it can go unseen: once the
+            // section is off screen, or with the motion scheme when the listener scrolls. Typing starts again.
+            val topSlot = topShow != null || showsPending
+            val listedShows = allShows.take(if (topSlot) SEARCH_SHOW_PREVIEW - 1 else SEARCH_SHOW_PREVIEW)
+            val reservedShows = if (showsPending) (SEARCH_SHOW_PREVIEW - 1 - listedShows.size).coerceAtLeast(0) else 0
+            val showsHeading = listedShows.isNotEmpty() || reservedShows > 0
+            if (topSlot || showsHeading || showsHold.holding) item(key = "search-shows-preview") {
+                BrinkHeldSection(showsHold) {
+                    if (topShow != null) BrinkSearchTopResult(topShow, highlight, searchFollowActions)
+                    else if (showsPending) BrinkSearchTopResultSkeleton()
+                    if (showsHeading) {
+                        val title = stringResource(showsTitle)
+                        // The heading always keeps room for its See all button, which arrives with the answer.
+                        SectionHeading(title, topSpacing = BrinkSpacing.space200, minHeight = BrinkSectionActionHeight,
+                            action = if (allShows.size > listedShows.size) ({ feedback(BrinkHaptic.Selection); resultsFilter = SearchResultsFilter.Shows }) else null)
+                    }
+                    listedShows.forEach { show -> key(show.id) { ShowRow(show, openShow, follow = searchFollowActions, highlight = highlight) } }
+                    // Same footprint as a show row with its follow button, so arrival swaps rows in place.
+                    if (reservedShows > 0) BrinkRowSkeletons(count = reservedShows, trailing = true)
+                }
             }
-            items(listedShows, key = { row -> "show-${row.id}" }) { show ->
-                ShowRow(show, openShow, follow = searchFollowActions, highlight = highlight)
+        } else {
+            if (topShow != null) item(key = "top-result-${topShow.id}") {
+                BrinkSearchTopResult(topShow, highlight, searchFollowActions)
             }
-            // Same footprint as a show row with its follow button, so arrival swaps rows in place.
-            if (reservedShows > 0) item(key = "search-shows-pending") {
-                BrinkRowSkeletons(count = reservedShows, trailing = true)
+            val reservedShows = if (showsPending && topShow == null && activeFilter != SearchResultsFilter.Episodes) {
+                (1 - allShows.size).coerceAtLeast(0)
+            } else 0
+            if ((allShows.isNotEmpty() || reservedShows > 0) && activeFilter != SearchResultsFilter.Episodes) {
+                item(key = "search-shows-title") {
+                    SectionHeading(stringResource(showsTitle), topSpacing = BrinkSpacing.space200)
+                }
+                items(allShows, key = { row -> "show-${row.id}" }) { show ->
+                    ShowRow(show, openShow, follow = searchFollowActions, highlight = highlight)
+                }
+                if (reservedShows > 0) item(key = "search-shows-pending") {
+                    BrinkRowSkeletons(count = reservedShows, trailing = true)
+                }
             }
         }
         if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item(key = "search-episodes-title") { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${derived.results.episodeMatches} results") }
@@ -390,6 +422,13 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     }
     val searchList = rememberLazyListState()
     val expandedResultsList = rememberLazyListState()
+    val holdSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    LaunchedEffect(showsHold, searchList, expandedResultsList, showsPending) {
+        // The answer may have come in while the section was off screen; then its space goes at once.
+        showsHold.update(scrolling = false, holdSpec)
+        snapshotFlow { searchList.isScrollInProgress || expandedResultsList.isScrollInProgress }
+            .collect { scrolling -> if (scrolling) showsHold.update(scrolling = true, holdSpec) }
+    }
     val searchInput: @Composable () -> Unit = {
         val inputKeyboard = LocalSoftwareKeyboardController.current
         SearchBarDefaults.InputField(textFieldState = input, searchBarState = searchBar,
@@ -580,9 +619,14 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
     val bottomInset = LocalBrinkPageBottomInset.current
     var selectionHeight by remember(selection.active, density) { mutableIntStateOf(0) }
     val selectionInset = with(density) { selectionHeight.toDp() }
+    // The bar floats over the top of the list, so by geometry alone its buttons tied with the list (both start at the
+    // top edge) and the order screen readers walk changed as rows scrolled beneath it. As its own traversal group
+    // placed first, Back, Play and More always come before the page and are sorted on their own.
     val toolbar: @Composable (Boolean) -> Unit = { scrolled ->
-        BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset, scrolled = scrolled, transparent = true) {
-            BrinkShowPageActions(show, state, model, hasEpisodes) { playEpisode(it) }
+        Box(Modifier.semantics { isTraversalGroup = true; traversalIndex = -1f }) {
+            BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset, scrolled = scrolled, transparent = true) {
+                BrinkShowPageActions(show, state, model, hasEpisodes) { playEpisode(it) }
+            }
         }
     }
     val header: @Composable () -> Unit = {

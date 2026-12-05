@@ -246,10 +246,15 @@ private fun isTransientArtworkFailure(failure: Throwable): Boolean = when (failu
     else -> false
 }
 
+/** The height a [SectionHeading]'s action button takes: an icon button's minimum touch target. */
+internal val BrinkSectionActionHeight = 48.dp
+
+/** [minHeight] keeps the heading as tall with or without its action, for sections whose action arrives later. */
 @Composable
 internal fun SectionHeading(title: String, subtitle: String? = null, action: (() -> Unit)? = null,
-    topSpacing: Dp = BrinkSpacing.space200, horizontal: Dp = BrinkSpacing.space200) {
-    Row(Modifier.fillMaxWidth().padding(start = horizontal, end = horizontal, top = topSpacing, bottom = BrinkSpacing.space100),
+    topSpacing: Dp = BrinkSpacing.space200, horizontal: Dp = BrinkSpacing.space200, minHeight: Dp = 0.dp) {
+    Row(Modifier.fillMaxWidth().padding(start = horizontal, end = horizontal, top = topSpacing, bottom = BrinkSpacing.space100)
+        .heightIn(min = minHeight),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             Text(title, Modifier.semantics { heading() },
@@ -482,7 +487,9 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
             BrinkEpisodeSwipe(enabled = swipeEnabled,
                 episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), leading = leadingTray, trailing = trailingTray,
-                shape = shape, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+                shape = shape, containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                // The row's own node already offers the swipe actions; a second, cleared copy only cost work.
+                announceActions = false) {
                 PocketEpisodeRow(
                     // Every row on a show page is that show's: its name above each title only repeated the page heading.
                     title = episode.title, header = "", status = status,

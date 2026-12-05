@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
@@ -132,9 +133,19 @@ internal fun rememberBrinkBackdropBlurState(): BrinkBackdropBlurState {
     return state
 }
 
-/** Apply only to page content beneath floating surfaces, never their controls. No shared full-screen buffer. */
+/**
+ * Apply only to page content beneath floating surfaces, never their controls. No shared full-screen buffer.
+ *
+ * Haze samples the page again only when the source node draws: it records the page, bumps the area's content
+ * version and, on the next frame, every frosted surface re-records its blur, so the bars' blurred layers are
+ * rendered again. Without a layer of its own the page was recorded straight into the window's display list, and any
+ * draw change anywhere in the window (a layer invalidation calls AndroidComposeView.invalidate()) ran the source
+ * again and re-blurred both bars, even for changes nowhere near them. The plain layer in front of the source keeps
+ * the page in its own display list: it is recorded again only when the page itself changes. It has no offscreen
+ * buffer (the compositing strategy stays Auto), so it costs one RenderNode.
+ */
 internal fun Modifier.brinkBackdropSource(state: BrinkBackdropBlurState): Modifier =
-    if (state.enabled) hazeSource(state.haze) else this
+    if (state.enabled) graphicsLayer().hazeSource(state.haze) else this
 
 @Composable
 private fun backdropAvailable(state: BrinkBackdropBlurState): Boolean =

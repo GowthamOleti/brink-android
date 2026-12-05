@@ -62,6 +62,7 @@ internal object BrinkSwipeTrayPolicy {
 internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
     leading: List<BrinkSwipeAction>, trailing: List<BrinkSwipeAction>, shape: Shape = RectangleShape,
     containerColor: Color = MaterialTheme.colorScheme.surface,
+    announceActions: Boolean = true,
     content: @Composable () -> Unit) {
     val active = enabled && (leading.isNotEmpty() || trailing.isNotEmpty())
     key(episodeId, epoch) {
@@ -148,11 +149,11 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
         Box(Modifier.fillMaxWidth().onSizeChanged {
             val next = it.width.toFloat()
             if (next != width) { width = next; applyAnchors() }
-        }.semantics {
+        }.then(if (!announceActions) Modifier else Modifier.semantics {
             if (active) customActions = (leading + trailing).map { action ->
                 CustomAccessibilityAction(brinkUiLabel(labelContext, action.label)) { feedback(BrinkHaptic.Confirm); action.run(); true }
             }
-        }) {
+        })) {
             // Tray buttons sit behind the row; leading actions on the start edge, trailing on the end.
             val showingLeading = side > 0
             val actions = if (showingLeading) leading else trailing
