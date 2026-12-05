@@ -409,6 +409,7 @@
     <string name="brink_bookmark_note_discard">Discard</string>
     <string name="brink_bookmark_note_play_clip">Play clip</string>
     <string name="brink_bookmark_note_play_in_episode">Play in episode</string>
+    <string name="brink_bookmark_note_saved">Note saved</string>
     <string name="brink_collection_offline">SAVED FOR OFFLINE</string>
     <string name="brink_collection_cleanup">Clean Up</string>
     <string name="brink_collection_ready_offline">Ready offline</string>

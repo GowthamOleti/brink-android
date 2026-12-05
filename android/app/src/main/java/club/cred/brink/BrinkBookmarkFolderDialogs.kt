@@ -72,7 +72,7 @@ internal fun BrinkBookmarkFolderPicker(bookmark: Bookmark, folders: List<BrinkBo
     val feedback = LocalBrinkFeedback.current
     BrinkPlaybackModalSheet(stringResource(R.string.brink_bookmark_move_to_folder), onDismiss, centeredTitle = true) { dismiss ->
         if (readingFailed || failed) item(key = "folder-move-error") {
-            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 Text(stringResource(R.string.brink_bookmark_folder_move_failed))
                 if (readingFailed) TextButton(onClick = { retry++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }

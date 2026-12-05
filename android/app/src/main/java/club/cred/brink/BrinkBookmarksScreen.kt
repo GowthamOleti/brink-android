@@ -274,11 +274,11 @@ internal fun BrinkBookmarksScreen(
         LazyColumn(
             Modifier.brinkReadableWidth(640.dp),
             state = listState,
-            contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large, top = 0.dp),
-            verticalArrangement = Arrangement.spacedBy(if (show == null) BrinkSpacing.small else BrinkSpacing.medium),
+            contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.space200, top = 0.dp),
+            verticalArrangement = Arrangement.spacedBy(if (show == null) BrinkSpacing.space50 else BrinkSpacing.space100),
         ) {
             item(key = "header") {
-                Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                     val title = stringResource(R.string.brink_ui_bookmarks_96316f)
                     if (onClose != null) BrinkDetailTopBar(title, onClose, edgePadding = 0.dp, actions = options)
                     else BrinkCollectionToolbar(title, onClose = null, actions = options)
@@ -310,8 +310,8 @@ internal fun BrinkBookmarksScreen(
                     }
                     if (show == null && writable) {
                         Row(verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                            LazyRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small),
+                            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+                            LazyRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50),
                                 verticalAlignment = Alignment.CenterVertically) {
                                 item(key = "all-bookmarks") {
                                     BrinkFilterPill(selectedFolder == null, { selectedFolderId = null },
@@ -339,7 +339,7 @@ internal fun BrinkBookmarksScreen(
                 state.restoring -> item { Text(stringResource(R.string.brink_ui_restoring_your_library_3400af)) }
                 state.loadFailed -> item { Text(stringResource(R.string.brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb)) }
                 indexError -> item(key = "bookmarks-index-error") {
-                    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         Text(stringResource(R.string.brink_onboarding_error))
                         TextButton(onClick = { retry++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                     }
@@ -350,7 +350,7 @@ internal fun BrinkBookmarksScreen(
                 order.isEmpty() && (query.isNotBlank() || notesOnly) -> item {
                     EmptyCollection(stringResource(R.string.brink_ui_no_matching_bookmarks_aaf651),
                         stringResource(R.string.brink_empty_bookmarks_search_support), BrinkSymbols.Search,
-                        BrinkEmptyStyle.Search, compact = true) {
+                        BrinkEmptyStyle.Search, centerInList = true) {
                         BrinkEmptyAction(stringResource(if (notesOnly) R.string.brink_empty_clear_filters else R.string.brink_ui_clear_search_3b7ea5)) {
                             query = ""
                             notesOnly = false
@@ -359,11 +359,11 @@ internal fun BrinkBookmarksScreen(
                 }
                 order.isEmpty() && selectedFolder != null -> item {
                     EmptyCollection(stringResource(R.string.brink_bookmark_folder_empty),
-                        stringResource(R.string.brink_bookmark_folder_empty_support), BrinkSymbols.Folder, compact = true)
+                        stringResource(R.string.brink_bookmark_folder_empty_support), BrinkSymbols.Folder, centerInList = true)
                 }
                 order.isEmpty() -> item {
                     EmptyCollection(stringResource(R.string.brink_empty_bookmarks),
-                        stringResource(R.string.brink_empty_bookmarks_support), BrinkSymbols.BookmarkBorder, compact = true)
+                        stringResource(R.string.brink_empty_bookmarks_support), BrinkSymbols.BookmarkBorder, centerInList = true)
                 }
                 else -> {
                     items(order.size, key = { result ->
@@ -465,20 +465,21 @@ internal fun BrinkBookmarksScreen(
         val bookmark = entry.bookmark
         val episode = entry.episode
         val position = bookmarkPlaybackTimeMs(bookmark.positionMs)
-        BrinkBookmarkNotePage(bookmark, episode, writable && bookmark in state.bookmarks,
+        // The sheet follows the saved row in state.bookmarks and hands back the row as it last wrote it.
+        BrinkBookmarkNoteSheet(bookmark, state.bookmarks, episode, writable,
             playbackAvailable = state.connected && writable && episode != null,
-            onSave = { note, excerpt -> model.editBookmark(bookmark, note, excerpt) },
+            onSave = { original, note, excerpt -> model.editBookmark(original, note, excerpt) },
             onPlayClip = { if (episode != null) model.previewClip(episode, position, position + BRINK_BOOKMARK_CLIP_MS) },
-            onPlayInEpisode = {
+            onPlayInEpisode = { latest ->
                 if (episode != null) {
-                    activeBookmark = bookmark
+                    activeBookmark = latest
                     model.play(episode, position, source = BrinkAutoPlaySource.None)
                     onPlay()
                 }
             },
-            onShare = if (episode != null && BrinkBookmarkSharing.canShare(episode)) ({ model.shareBookmark(episode, bookmark) }) else null,
-            onMove = { moving = bookmark },
-            onDelete = { deleting = bookmark },
+            onShare = if (episode != null && BrinkBookmarkSharing.canShare(episode)) ({ latest -> model.shareBookmark(episode, latest) }) else null,
+            onMove = { latest -> moving = latest },
+            onDelete = { latest -> deleting = latest },
             onDismiss = { editing = null })
     }
     deleting?.let { bookmark ->
@@ -486,8 +487,8 @@ internal fun BrinkBookmarksScreen(
             onDismiss = { deleting = null }, onDelete = {
                 model.removeBookmark(bookmark)
                 deleting = null
-                // Deleted from its own page: the page has nothing left to show.
-                if (editing?.bookmark == bookmark) editing = null
+                // Deleted from its note sheet: the sheet has nothing left to show. Its copy may predate an edit.
+                if (editing?.bookmark?.sameMoment(bookmark) == true) editing = null
             })
     }
 }
@@ -524,19 +525,19 @@ private fun BrinkLibraryBookmarkRow(
         ?: MaterialTheme.colorScheme.primary
     val details: @Composable (Modifier) -> Unit = { width ->
         Row(
-            width.heightIn(min = 48.dp).combinedClickable(
+            width.heightIn(min = 48.dp).brinkContextClick(writable) { feedback(BrinkHaptic.Selection); menu = true }.combinedClickable(
                 enabled = writable, role = Role.Button, onClickLabel = detailsLabel,
                 onLongClickLabel = stringResource(R.string.brink_bookmark_options),
                 onLongClick = { feedback(BrinkHaptic.Selection); menu = true },
                 onClick = { feedback(BrinkHaptic.Press); onOpen() },
             ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
         ) {
             val decodeSize = with(LocalDensity.current) { 44.dp.roundToPx().coerceIn(1, 176) }
             Cover(episode?.artwork ?: 0, size = 44.dp, cornerRadius = 10.dp,
                 artworkUrl = artworkUrl, decodeSizePx = decodeSize, sampleColorsFromImage = episode != null)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                 Text(episode?.title ?: stringResource(R.string.brink_ui_episode_unavailable_76c9fe),
                     style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (episode != null && episode.showTitle.isNotBlank()) {
@@ -560,7 +561,7 @@ private fun BrinkLibraryBookmarkRow(
                 shapes = ButtonDefaults.shapes(shape = rememberBrinkPlayPauseShape(playing, pressed, 48.dp)),
                 interactionSource = interaction,
                 colors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = BrinkArtworkTones.ink(playFill)),
-                contentPadding = PaddingValues(horizontal = 14.dp),
+                contentPadding = PaddingValues(horizontal = BrinkSpacing.space200),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Icon(if (playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow, playbackLabel, Modifier.size(20.dp))
@@ -580,11 +581,11 @@ private fun BrinkLibraryBookmarkRow(
                 BrinkSwipeAction(moveLabel, BrinkSymbols.Folder, run = onMove)),
             containerColor = card,
         ) {
-            if (stackActions) Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+            if (stackActions) Column(Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space125)) {
                 details(Modifier.fillMaxWidth())
                 Box(Modifier.align(Alignment.End)) { playback() }
-            } else Row(Modifier.padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+            } else Row(Modifier.padding(start = BrinkSpacing.space150, end = BrinkSpacing.space125, top = BrinkSpacing.space125, bottom = BrinkSpacing.space125),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 details(Modifier.weight(1f))
                 playback()
             }
