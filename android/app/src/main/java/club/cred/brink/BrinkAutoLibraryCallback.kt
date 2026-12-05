@@ -162,9 +162,10 @@ internal class BrinkAutoLibraryCallback(
     override fun onGetChildren(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         parentId: String, page: Int, pageSize: Int, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
         library {
-            val setup = if (parentId == BrinkAutoBrowseRepository.ROOT) BrinkCarSetup.error(context) else null
+            val setup = if (parentId == BrinkAutoBrowseRepository.ROOT)
+                BrinkCarSetup.error(context, projected = session.isAutoCompanionController(browser)) else null
             if (setup != null) LibraryResult.ofError(setup)
-            else LibraryResult.ofItemList(brinkBrowserPage(repository.children(parentId), page, pageSize), params)
+            else LibraryResult.ofItemList(repository.badged(brinkBrowserPage(repository.children(parentId), page, pageSize)), params)
         }
     override fun onGetItem(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         mediaId: String): ListenableFuture<LibraryResult<MediaItem>> = library {
@@ -206,7 +207,7 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onGetSearchResult(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         query: String, page: Int, pageSize: Int, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
-        library { LibraryResult.ofItemList(brinkBrowserPage(repository.search(query), page, pageSize), params) }
+        library { LibraryResult.ofItemList(repository.badged(brinkBrowserPage(repository.search(query), page, pageSize)), params) }
     private fun valid(epoch: Long, intent: Long, request: Long): Boolean = request == generation &&
         Policy.canApply(epoch, BrinkStorage.restoreEpoch(), intent, intentVersion(), BrinkStorage.restoring, closing())
     private suspend fun resolved(items: List<MediaItem>, own: Boolean, stillCurrent: () -> Boolean): List<MediaItem> {

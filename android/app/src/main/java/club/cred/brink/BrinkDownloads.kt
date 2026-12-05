@@ -91,6 +91,17 @@ class BrinkDownloads(private val context: Context) {
         }.toMap()
         return snapshot(requested, display = true).mapValues { (id, value) -> value.copy(automatic = active.getValue(id).automatic) }
     }
+    /** Car browse badges for one returned page: a single platform query over at most that page's owned transfers. */
+    internal fun pageStatuses(episodeIds: Collection<String>): Map<String, Int> {
+        if (episodeIds.isEmpty()) return emptyMap()
+        val owned = ids()
+        val requested = episodeIds.asSequence().mapNotNull { id -> owned[id]?.takeIf { it >= 0 }?.let { id to it } }.toMap()
+        val pending = pendingRecords()
+        val result = HashMap<String, Int>()
+        episodeIds.forEach { if (pending.has(it)) result[it] = DownloadManager.STATUS_PENDING }
+        snapshot(requested).forEach { (id, row) -> result[id] = row.status }
+        return result
+    }
     internal fun hasPending(): Boolean = pendingRecords().length() > 0
     internal fun hasInterruptedTransfer(): Boolean = journal.hasEntries()
     private fun pendingRecords() = JSONObject(prefs.getString("pending", "{}")!!)

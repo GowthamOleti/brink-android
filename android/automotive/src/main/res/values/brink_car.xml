@@ -3,9 +3,9 @@
     <string name="brink_car_settings_label" translatable="false">@string/brink_ui_settings_74a883</string>
     <string name="brink_car_sync_unavailable">Google library sync is unavailable in this build.</string>
     <string name="brink_car_sync_description">Use the same Google account as on your phone to sync your podcasts, playlists and listening progress.</string>
-    <string name="brink_car_connect_drive">Connect Google Drive</string>
-    <string name="brink_car_sync_now">Sync now</string>
-    <string name="brink_car_import_podcasts">Import podcasts</string>
+    <string name="brink_car_connect_drive" translatable="false">@string/brink_ui_connect_google_drive_4406cf</string>
+    <string name="brink_car_sync_now" translatable="false">@string/brink_sync_now</string>
+    <string name="brink_car_import_podcasts" translatable="false">@string/brink_ui_import_podcasts_1449e5</string>
     <string name="brink_car_opml_link">HTTPS link to an OPML file</string>
     <style name="Theme.BrinkCar" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>

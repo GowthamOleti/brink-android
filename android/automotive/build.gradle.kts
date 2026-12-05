@@ -72,6 +72,8 @@ android {
     }
 
     buildFeatures { compose = true; buildConfig = true; resValues = true }
+    // Let Android map Google Sans Flex from the APK during first draw.
+    androidResources { noCompress += "ttf" }
 
     lint {
         // Shared phone sources are linted by :app. Here, focus on car manifest/quality checks.

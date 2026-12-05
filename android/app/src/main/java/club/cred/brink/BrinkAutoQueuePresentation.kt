@@ -91,7 +91,7 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
         BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_automatic_up_next_podcasts_391609), { choosingShows = false }) {
             item {
                 OutlinedTextField(query, { query = it.take(120) }, label = { Text(stringResource(R.string.brink_ui_find_a_followed_podcast_43f99d)) }, singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp))
+                    modifier = Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space200))
             }
             when {
                 current?.failed == true -> item { AutoQueueLoadFailure { retry++ } }
@@ -164,10 +164,10 @@ private fun AutoQueueStatus(message: String, loading: Boolean = false) {
 
 @Composable
 private fun AutoQueueLoadFailure(retry: () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         Text(stringResource(R.string.brink_ui_automatic_queue_settings_could_not_load_ebc001), style = MaterialTheme.typography.bodyMedium)
         FilledTonalButton(onClick = retry, shapes = ButtonDefaults.shapes()) {
-            Icon(BrinkSymbols.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_retry_942087))
+            Icon(BrinkSymbols.Refresh, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_retry_942087))
         }
     }
 }

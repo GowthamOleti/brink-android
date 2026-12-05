@@ -85,7 +85,9 @@ internal object BrinkAutoQueuePolicy {
 
     fun eligible(releases: List<Episode>, showId: String, mode: BrinkAutoQueueMode, context: BrinkAutoQueueEligibility): List<Episode> {
         if (mode == BrinkAutoQueueMode.Off) return emptyList()
-        return releases.asSequence().filter { it.showId == showId && allowed(showId, it.id, context) && it.id !in context.queuedIds }
+        // YouTube videos play only in the embedded player, never from the audio queue.
+        return releases.asSequence().filter { it.showId == showId && allowed(showId, it.id, context) && it.id !in context.queuedIds &&
+            !BrinkYouTubeFeedUrl.isWatch(it) }
             .distinctBy { it.id }.sortedWith(episodeOrder).toList()
     }
 

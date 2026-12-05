@@ -12,6 +12,7 @@
     <string name="brink_ui2_auto_no_search_match">No matching local podcast or episode. Try a followed show\'s name.</string>
     <string name="brink_ui2_auto_episode_unavailable">This episode is unavailable. Choose another item.</string>
     <string name="brink_ui2_car_add_podcasts">Add podcasts</string>
+    <string name="brink_ui2_auto_setup_required">Open Brink on your phone and follow a podcast to see it here.</string>
     <string name="brink_ui2_car_setup_required">Add podcasts in Brink settings while parked to build your library.</string>
     <string name="brink_ui2_google_sign_in_cancelled">Google sign-in was cancelled.</string>
     <string name="brink_ui2_google_offline">You\'re offline. Connect to the internet, then try signing in again.</string>

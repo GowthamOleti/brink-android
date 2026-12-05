@@ -55,13 +55,23 @@ Source: https://developer.android.com/docs/quality-guidelines/car-app-quality, r
 | IN-1 | Only driver-relevant notifications | No `POST_NOTIFICATIONS` declared, so new-episode notifications cannot post on API 33+ cars. **Gap:** API 28–32 cars could still post them if show notifications were restored from a backup. Gate `BrinkShowUpdates` on `FEATURE_AUTOMOTIVE` in a follow-up |
 | VC-1 | Gemini / Assistant voice commands | Meets in code: shared `onAddMediaItems` search-query path plus carassistant/GSA trust. Voice acceptance not run |
 | DR-1/2/3 | Buttons <2 s, launch <10 s, content <10 s | Not measured. Browse pages are bounded (≤49 rows, 96 KiB) |
-| VD-1/2/3 | Contrast, white icon sets, system-tintable colours | Default Media3 actions only; monochrome app icon |
+| VD-1/2/3 | Contrast, white icon sets, system-tintable colours | Default Media3 actions; monochrome app icon; white vector root-tab icons (`brink_car_tab_*`, 5 Dec) |
 | GB-1 | Disabled elements are non-functional | No disabled custom actions |
 | MA-1 | No autoplay without user action | Shared service only resumes on an explicit play/resume request |
 | LS-U1/U3 | Ultrawide layouts and touch targets | Two-pane settings, ≥76 dp targets. Not tested on the Automotive Ultrawide profile |
 | DL-2 (Tier 1) | Deep links | Not implemented |
 
 **Known gap, first-run empty state.** On a fresh car with no restored backup, Podcasts and Up Next are empty until the driver adds shows in settings while parked. The media center shows the settings button, but no in-browse message points to it. The recommended fix needs `BrinkPlaybackService` or `BrinkAutoLibraryCallback`, which the uncommitted Batch 1–6 work also edits: when the library is empty on `FEATURE_AUTOMOTIVE`, publish a non-fatal session error ("Add podcasts in Brink settings") whose resolution `PendingIntent` opens `BrinkCarSettingsActivity`, using `MediaConstants.EXTRAS_KEY_ERROR_RESOLUTION_ACTION_LABEL_COMPAT` / `..._INTENT_COMPAT`. Android Backup restore (same package, `allowBackup=true`) can also bring a phone library onto a car signed into the same Google account. That path is untested.
+
+### 5 December car completion pass
+
+Applies to both projected Android Auto and Automotive OS, through the shared browse callback:
+- **Root tab icons.** Up Next, Podcasts, Playlists and Library publish white vector `android.resource` icons that the host tints. Podcasts asks for a grid of show artwork; the others are lists.
+- **Download badges.** Each returned page (browse and search) marks episodes as downloaded or downloading (`EXTRAS_KEY_DOWNLOAD_STATUS`). It makes at most one DownloadManager query for that page's owned transfers. Wear and the bounded browse scans don't pay that cost.
+- **Empty library on projected Android Auto.** When nothing is followed, queued, imported or in a playlist, the Auto root returns `ERROR_SESSION_SETUP_REQUIRED`, "Open Brink on your phone and follow a podcast to see it here". It offers no resolution activity, because Auto doesn't allow phone UI on the car screen. Automotive keeps its parked settings resolution.
+- **Automotive manifest.** `android.hardware.fingerprint` is declared not required, because androidx.biometric merges `USE_FINGERPRINT`. This stops Play from filtering head units without a sensor.
+
+Not changed: explicit badges (feeds don't record `itunes:explicit` yet) and DL-2 deep links (Tier 1 only). Desktop Head Unit, Automotive emulator, voice and real-car acceptance are still manual.
 
 ## Android TV (A08)
 

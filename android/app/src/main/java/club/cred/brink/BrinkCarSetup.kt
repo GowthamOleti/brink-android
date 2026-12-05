@@ -11,13 +11,19 @@ import androidx.media3.session.SessionError
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal object BrinkCarSetup {
     fun needsSetup(followed: Boolean, files: Boolean, pending: Boolean, playlists: Boolean): Boolean = !followed && !files && !pending && !playlists
-    fun error(context: Context): SessionError? {
-        if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)) return null
+    /**
+     * An empty library on the car: Automotive offers its parked settings screen; projected Android Auto points
+     * to the phone app, because Auto forbids phone UI on the car screen.
+     */
+    fun error(context: Context, projected: Boolean = false): SessionError? {
+        val automotive = context.packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
+        if (!automotive && !projected) return null
         val native = BrinkStorage.preferences(context, "brink-native")
         val playback = BrinkPlaybackStore(context).snapshot()
         val files = BrinkCatalogStore.containsShow(context, "local-files") && BrinkCatalogStore.showPreviewPage(context, "local-files", 0, 1).total > 0
         if (!needsSetup(native.getStringSet("followed", emptySet()).orEmpty().isNotEmpty(), files,
                 playback.currentId != null || playback.queue.isNotEmpty(), native.getString("playlists", "[]") != "[]")) return null
+        if (!automotive) return SessionError(SessionError.ERROR_SESSION_SETUP_REQUIRED, context.getString(R.string.brink_ui2_auto_setup_required))
         val intent = Intent(Intent.ACTION_APPLICATION_PREFERENCES).setClassName(context.packageName, "club.cred.brink.automotive.BrinkCarSettingsActivity")
         val extras = Bundle()
         if (intent.resolveActivity(context.packageManager) != null) {

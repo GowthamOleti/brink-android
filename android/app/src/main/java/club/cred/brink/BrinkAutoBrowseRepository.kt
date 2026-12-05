@@ -52,6 +52,40 @@ internal class BrinkAutoBrowseRepository(context: Context) {
                 putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM)
             })
             .setIsBrowsable(true).setIsPlayable(false).build()).build()
+    /** Root tabs carry a white vector icon the host tints; Android Auto and Automotive show it in the tab bar. */
+    private fun tab(kind: String, title: String, icon: Int): MediaItem = MediaItem.Builder().setMediaId(node(kind))
+        .setMediaMetadata(MediaMetadata.Builder().setTitle(title)
+            .setArtworkUri(Uri.parse("android.resource://${app.packageName}/drawable/${app.resources.getResourceEntryName(icon)}"))
+            .setExtras(android.os.Bundle().apply {
+                putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE, if (kind == "podcasts")
+                    MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM else MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM)
+                putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM)
+            })
+            .setIsBrowsable(true).setIsPlayable(false).build()).build()
+    /**
+     * Adds downloaded/downloading badges to one page the car is about to show. Kept out of [children] so Wear
+     * and the bounded scans never touch DownloadManager; at most one platform query per returned page.
+     */
+    fun badged(rows: List<MediaItem>): List<MediaItem> {
+        val ids = rows.mapNotNull { item ->
+            if (item.mediaMetadata.isPlayable != true) null else parse(item.mediaId)?.takeIf { it.kind == "episode" }?.id
+        }
+        if (ids.isEmpty()) return rows
+        val statuses = runCatching { BrinkDownloads(app).pageStatuses(ids) }.getOrDefault(emptyMap())
+        if (statuses.isEmpty()) return rows
+        return rows.map { item ->
+            val id = parse(item.mediaId)?.takeIf { it.kind == "episode" }?.id ?: return@map item
+            val badge = when (statuses[id]) {
+                DownloadManager.STATUS_SUCCESSFUL -> MediaConstants.EXTRAS_VALUE_STATUS_DOWNLOADED
+                DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PAUSED ->
+                    MediaConstants.EXTRAS_VALUE_STATUS_DOWNLOADING
+                else -> return@map item
+            }
+            item.buildUpon().setMediaMetadata(item.mediaMetadata.buildUpon().setExtras(android.os.Bundle(item.mediaMetadata.extras ?: android.os.Bundle.EMPTY).apply {
+                putLong(MediaConstants.EXTRAS_KEY_DOWNLOAD_STATUS, badge)
+            }).build()).build()
+        }
+    }
     fun root(recent: Boolean = false): MediaItem = rootItem(recent)
     private fun playable(episode: Episode, progress: ListeningSnapshot = BrinkProgress(app).snapshot(), browse: Boolean = true): MediaItem {
         val complete = episode.id in progress.completed
@@ -74,7 +108,9 @@ internal class BrinkAutoBrowseRepository(context: Context) {
                 }
             }
             .setArtworkUri(BrinkAutoArtworkProvider.episodeUri(app, episode.id)).setExtras(extras)
-            .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE).setIsBrowsable(false).setIsPlayable(true).build()).build()
+            .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE).setIsBrowsable(false)
+            // YouTube videos play only in YouTube's player on the phone screen, never in a car or watch.
+            .setIsPlayable(!BrinkYouTubeFeedUrl.isWatch(episode)).build()).build()
     }
     fun item(id: String): MediaItem? {
         if (id == ROOT) return root()
@@ -166,9 +202,12 @@ internal class BrinkAutoBrowseRepository(context: Context) {
         return result
     }
     fun children(parentId: String, includePlayed: Boolean? = null): List<MediaItem> {
-        if (parentId == ROOT) return listOf("upnext" to R.string.brink_ui_up_next_f9730e, "podcasts" to R.string.brink_ui2_podcasts,
-            "playlists" to R.string.brink_ui_playlists_dcd0a4, "library" to R.string.brink_ui_library_dc20b3)
-            .map { folder(node(it.first), app.getString(it.second)) }
+        if (parentId == ROOT) return listOf(
+            Triple("upnext", R.string.brink_ui_up_next_f9730e, R.drawable.brink_car_tab_up_next),
+            Triple("podcasts", R.string.brink_ui2_podcasts, R.drawable.brink_car_tab_podcasts),
+            Triple("playlists", R.string.brink_ui_playlists_dcd0a4, R.drawable.brink_car_tab_playlists),
+            Triple("library", R.string.brink_ui_library_dc20b3, R.drawable.brink_car_tab_library),
+        ).map { (kind, label, icon) -> tab(kind, app.getString(label), icon) }
         val n = parse(parentId) ?: throw IllegalArgumentException("Unknown browse item")
         val followed = native.getStringSet("followed", emptySet()).orEmpty()
         val saved by lazy(LazyThreadSafetyMode.NONE) { collections.snapshot() }

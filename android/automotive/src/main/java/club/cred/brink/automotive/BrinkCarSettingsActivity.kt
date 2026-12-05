@@ -36,9 +36,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import club.cred.brink.BrinkState
+import club.cred.brink.BrinkGoogleAuthorizationHost
 import club.cred.brink.BrinkGoogleSync
+import club.cred.brink.BrinkRestoreConfirmation
 import club.cred.brink.BrinkSegmentedColumn
+import club.cred.brink.BrinkState
 import club.cred.brink.BrinkTheme
 import club.cred.brink.BrinkTrimMode
 import club.cred.brink.BrinkViewModel
@@ -68,9 +70,14 @@ class BrinkCarSettingsActivity : ComponentActivity() {
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { BrinkGoogleSync.observe(application, model) } }
         setContent {
+            BrinkGoogleAuthorizationHost()
+            BrinkCarDriveAuthorizationHost()
             val state by model.state.collectAsStateWithLifecycle()
             val playbackPosition = model.playbackPosition.collectAsStateWithLifecycle()
-            BrinkTheme(state, playbackPosition) { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { CarSettings(model, state) } }
+            BrinkTheme(state, playbackPosition) {
+                BrinkRestoreConfirmation(state, model, minActionHeight = 76.dp)
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { CarSettings(model, state) }
+            }
         }
     }
 }

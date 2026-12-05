@@ -61,6 +61,40 @@ class BrinkAutoBrowseTest {
         assertEquals(source.map { it.id }, all)
         assertEquals(all.size, all.distinct().size)
     }
+    @Test fun rootTabsPublishWhiteResourceIconsAndPodcastsPreferGrid() {
+        seed(1)
+        val root = repository.children(BrinkAutoBrowseRepository.ROOT)
+        root.forEach { tab ->
+            val uri = requireNotNull(tab.mediaMetadata.artworkUri)
+            assertEquals("android.resource", uri.scheme)
+            assertTrue(uri.toString().contains("/drawable/brink_car_tab_"))
+        }
+        val podcasts = root.first { BrinkAutoBrowseRepository.parse(it.mediaId)?.kind == "podcasts" }
+        assertEquals(MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM,
+            podcasts.mediaMetadata.extras?.getInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE))
+    }
+    @Test fun badgesOnlyMarkQueuedDownloadsAndLeaveFoldersAlone() {
+        seed(3)
+        BrinkStorage.preferences(context, "brink-downloads").edit()
+            .putString("pending", JSONObject().put("episode-1", JSONObject().put("automatic", false)).toString()).commit()
+        val rows = repository.badged(repository.children(BrinkAutoBrowseRepository.node("show", "show")))
+        val status = rows.filter { it.mediaMetadata.isPlayable == true }.associate {
+            requireNotNull(BrinkAutoBrowseRepository.parse(it.mediaId)).id to
+                it.mediaMetadata.extras?.getLong(MediaConstants.EXTRAS_KEY_DOWNLOAD_STATUS, -1L)
+        }
+        assertEquals(MediaConstants.EXTRAS_VALUE_STATUS_DOWNLOADING, status["episode-1"])
+        assertEquals(-1L, status["episode-0"])
+        val root = repository.children(BrinkAutoBrowseRepository.ROOT)
+        assertSame(root, repository.badged(root))
+    }
+    @Test fun projectedAutoExplainsAnEmptyLibraryWithoutAParkedActivity() {
+        assertNull(BrinkCarSetup.error(context))
+        val error = requireNotNull(BrinkCarSetup.error(context, projected = true))
+        assertEquals(androidx.media3.session.SessionError.ERROR_SESSION_SETUP_REQUIRED, error.code)
+        assertNull(error.extras.getParcelable<android.app.PendingIntent>(MediaConstants.EXTRAS_KEY_ERROR_RESOLUTION_ACTION_INTENT_COMPAT))
+        seed(1)
+        assertNull(BrinkCarSetup.error(context, projected = true))
+    }
     @Test fun filtersHidePlayedAndArchivedButExplicitQueueRetainsCurrentEpisode() {
         seed(10)
         BrinkProgress(context).markCompleted("episode-0", true)

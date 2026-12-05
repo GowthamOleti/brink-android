@@ -31,20 +31,11 @@ import club.cred.brink.R
 import club.cred.brink.rememberBrinkGoogleSignIn
 import com.google.android.gms.auth.api.identity.Identity
 
-/** Parked-only setup reuses the account, Drive consent and incremental library-sync pipeline. */
 @Composable
-internal fun BrinkCarSync(model: BrinkViewModel) {
-    if (!BrinkGoogleSyncClient.available) {
-        CarMessage(stringResource(R.string.brink_car_sync_unavailable))
-        return
-    }
+internal fun BrinkCarDriveAuthorizationHost() {
     val context = LocalContext.current
-    val accounts: BrinkAccountViewModel = viewModel()
     val drive: BrinkDriveViewModel = viewModel()
-    val account by accounts.state.collectAsStateWithLifecycle()
     val storage by drive.state.collectAsStateWithLifecycle()
-    val phase by BrinkGoogleSync.status.collectAsStateWithLifecycle()
-    val signIn = rememberBrinkGoogleSignIn("automotive-settings")
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) drive.cancelled()
         else try {
@@ -58,6 +49,21 @@ internal fun BrinkCarSync(model: BrinkViewModel) {
         drive.resolutionLaunched()
         try { launcher.launch(request) } catch (error: Exception) { drive.failed(error) }
     }
+}
+
+/** Parked-only setup reuses the account, Drive consent and incremental library-sync pipeline. */
+@Composable
+internal fun BrinkCarSync(model: BrinkViewModel) {
+    if (!BrinkGoogleSyncClient.available) {
+        CarMessage(stringResource(R.string.brink_car_sync_unavailable))
+        return
+    }
+    val accounts: BrinkAccountViewModel = viewModel()
+    val drive: BrinkDriveViewModel = viewModel()
+    val account by accounts.state.collectAsStateWithLifecycle()
+    val storage by drive.state.collectAsStateWithLifecycle()
+    val phase by BrinkGoogleSync.status.collectAsStateWithLifecycle()
+    val signIn = rememberBrinkGoogleSignIn("automotive-settings")
     val ready = !account.busy && !storage.busy
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { CarMessage(stringResource(R.string.brink_car_sync_description)) }
