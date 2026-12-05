@@ -2488,6 +2488,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private val refreshedShows = mutableMapOf<String, Long>()
+    /** Keepers refreshed this launch because a duplicate follow's merge found an episode missing on them. */
+    private val duplicateKeeperRefreshes = HashSet<String>()
     private var visibleShowId: String? = null
     private var visibleShowJob: Job? = null
     private var visibleLoadingId: String? = null
@@ -3009,10 +3011,22 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         for (merge in found) {
             if (!current()) return
             val task = currentCoroutineContext()
-            val decision = withContext(Dispatchers.IO) {
+            suspend fun decide() = withContext(Dispatchers.IO) {
                 runCatching { duplicateFollowStore.plan(merge) { task.ensureActive() } }.getOrNull()
             }
-            val plan = (decision as? BrinkDuplicateFollowMerge.Decision.Merge)?.plan ?: continue
+            var decision = decide()
+            // Once per keeper per launch: a feed whose missing episode is truly gone costs one conditional fetch.
+            if (BrinkDuplicateFollowMerge.refreshKeeperFirst(decision) && duplicateKeeperRefreshes.add(merge.keep)) {
+                android.util.Log.i(DUPLICATE_TAG, "Refreshing ${merge.keep} before merging ${merge.drop}: $decision")
+                val refreshed = runCatching { repository.refreshCatalogShow(merge.keep) }
+                if (refreshed.isSuccess) { readBackgroundCatalogUpdates(); refreshedShows[merge.keep] = android.os.SystemClock.elapsedRealtime() }
+                if (!current()) return
+                decision = decide()
+            }
+            val plan = (decision as? BrinkDuplicateFollowMerge.Decision.Merge)?.plan ?: run {
+                android.util.Log.i(DUPLICATE_TAG, "Left ${merge.drop} followed beside ${merge.keep}: ${decision ?: "a copy is still being saved"}")
+                null
+            } ?: continue
             val timeline = duplicateTimeline(plan)
             if (!current()) return
             ++followedEditGeneration
@@ -3021,6 +3035,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { null }
             if (outcome == BrinkDuplicateFollowStore.Outcome.Merged) kept += plan.keep
+            android.util.Log.i(DUPLICATE_TAG, "Merging ${plan.drop} into ${plan.keep}: ${outcome ?: "failed"}")
         }
         if (kept.isEmpty() || !current()) return
         mutableState.update { it.copy(followed = BrinkStorage.stringSet(getApplication(), "brink-native", "followed")) }
@@ -4205,3 +4220,5 @@ internal object BrinkStreamingPolicy {
         context.getSystemService(android.net.ConnectivityManager::class.java).isActiveNetworkMetered
     }.getOrDefault(false)
 }
+
+private const val DUPLICATE_TAG = "BrinkDuplicateFollow"

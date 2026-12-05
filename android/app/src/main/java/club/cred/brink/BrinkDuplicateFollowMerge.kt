@@ -98,6 +98,15 @@ internal object BrinkDuplicateFollowMerge {
     }
 
     /**
+     * Whether refreshing the kept copy's feed could turn [decision] into a merge. Copies are refreshed apart, so the
+     * kept one can lag the dropped one by a few new episodes; when a liked or played one of those is missing on the
+     * keeper, the feed was left followed twice for good (Lenny's Podcast: 372 episodes against 374). An ambiguous
+     * match is the feed's own data and a refresh won't change it.
+     */
+    fun refreshKeeperFirst(decision: Decision?): Boolean =
+        decision is Decision.LeaveAlone && decision.reason == Match.Missing
+
+    /**
      * Decides whether a feed can be merged. [stateful] holds, for each dropped copy, its episodes that carry listening
      * state. Every one must land on exactly one kept episode, or nothing is merged: an unfollowed copy would otherwise
      * keep that state off the show page. Two stateful episodes of one copy landing on the same kept episode by title

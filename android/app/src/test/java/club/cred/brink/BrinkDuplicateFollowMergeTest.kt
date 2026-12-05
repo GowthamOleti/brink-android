@@ -27,6 +27,23 @@ class BrinkDuplicateFollowMergeTest {
         Show(id, "Lenny's Podcast", "Lenny", "Business", if (artwork.isEmpty()) "" else "About",
             R.drawable.brink_podcast_placeholder, emptyList(), feed, artwork)
 
+    @Test fun aKeeperThatLagsTheFeedIsRefreshedBeforeTheMergeGivesUp() {
+        // The dropped copy was refreshed later and has a newer episode the listener already played.
+        val newest = key(id(http, "g374"), guid = "g374")
+        val stale = kept(key(id(https, "g1"), guid = "g1"))
+        val first = BrinkDuplicateFollowMerge.decide("itunes-1", mapOf("feed-z" to listOf(newest)), stale)
+        assertEquals(Decision.LeaveAlone(newest.id, Match.Missing), first)
+        assertTrue(BrinkDuplicateFollowMerge.refreshKeeperFirst(first))
+        // After the keeper's feed is fetched again it has that episode, and the feed merges.
+        stale.add(key(id(https, "g374"), guid = "g374"))
+        val second = BrinkDuplicateFollowMerge.decide("itunes-1", mapOf("feed-z" to listOf(newest)), stale)
+        assertEquals(mapOf(newest.id to id(https, "g374")), merge(second).moves)
+        assertTrue(!BrinkDuplicateFollowMerge.refreshKeeperFirst(second))
+        // Ambiguity is the feed's own data and a missing record waits for the save: neither fetches.
+        assertTrue(!BrinkDuplicateFollowMerge.refreshKeeperFirst(Decision.LeaveAlone("x", Match.Ambiguous)))
+        assertTrue(!BrinkDuplicateFollowMerge.refreshKeeperFirst(null))
+    }
+
     @Test fun differentlySpelledFeedsAreOneFeedWithDifferentEpisodeIds() {
         val bare = show("feed-z", http)
         val full = show("itunes-1", https, artwork = "https://img/a.jpg")
