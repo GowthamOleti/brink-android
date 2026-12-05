@@ -69,9 +69,9 @@ private fun OnboardingImportHub(ready: Boolean, chooseOpml: () -> Unit, openScre
     val openHelp = { help = true }
     Column(Modifier.fillMaxSize()) {
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = BrinkSpacing.gutter),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = BrinkSpacing.space300),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300),
         ) {
             OnboardingImportHero()
             OnboardingImportHeading(
@@ -79,7 +79,7 @@ private fun OnboardingImportHub(ready: Boolean, chooseOpml: () -> Unit, openScre
                 stringResource(R.string.brink_onboarding_import_detail),
                 alignStart = true,
             )
-            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 OnboardingImportAction(BrinkSymbols.Description, stringResource(R.string.brink_onboarding_choose),
                     stringResource(R.string.brink_onboarding_opml_card_detail), ready, chooseOpml)
                 OnboardingImportAction(BrinkSymbols.PhotoLibrary, stringResource(R.string.brink_onboarding_screenshot_title),
@@ -87,12 +87,13 @@ private fun OnboardingImportHub(ready: Boolean, chooseOpml: () -> Unit, openScre
             }
             TextButton(onClick = openHelp, shapes = ButtonDefaults.shapes()) {
                 Icon(BrinkSymbols.Info, null, Modifier.size(16.dp))
-                Spacer(Modifier.width(BrinkSpacing.medium))
+                Spacer(Modifier.width(BrinkSpacing.space100))
                 Text(stringResource(R.string.brink_onboarding_opml_help))
             }
         }
         OnboardingActions {
-            OutlinedButton(onClick = skip, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) {
+            // The same size as Continue on the other onboarding pages.
+            OutlinedButton(onClick = skip, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(if (returning) R.string.brink_onboarding_return_to_picks else R.string.brink_onboarding_import_skip))
             }
         }
@@ -104,7 +105,7 @@ private fun OnboardingImportHub(ready: Boolean, chooseOpml: () -> Unit, openScre
 private fun OnboardingImportHero() {
     BoxWithConstraints(Modifier.fillMaxWidth().height(156.dp), contentAlignment = Alignment.Center) {
         val scale = (maxWidth / 224.dp).coerceAtMost(1f)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium * scale)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100 * scale)) {
             OnboardingPocketCastsIcon(68.dp * scale)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 repeat(3) { position ->
@@ -129,7 +130,7 @@ private fun OnboardingImportHeading(title: String, detail: String, alignStart: B
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = if (alignStart) Alignment.Start else Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
     ) {
         Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLargeEmphasized, textAlign = textAlign)
         Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -141,11 +142,11 @@ private fun OnboardingImportHeading(title: String, detail: String, alignStart: B
 private fun OnboardingImportAction(icon: ImageVector, title: String, detail: String, enabled: Boolean, onClick: () -> Unit) {
     Surface(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainer) {
-        Row(Modifier.padding(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        Row(Modifier.padding(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             Box(Modifier.size(44.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest, CircleShape),
                 contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(22.dp)) }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 Text(title, style = MaterialTheme.typography.titleMediumEmphasized)
                 Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -158,8 +159,8 @@ private fun OnboardingImportAction(icon: ImageVector, title: String, detail: Str
 @Composable
 private fun OnboardingOpmlHelp(onClose: () -> Unit, chooseOpml: (() -> Unit)?) {
     BrinkBottomSheet(stringResource(R.string.brink_onboarding_opml_help_title), onClose) { dismiss ->
-        Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 OnboardingPocketCastsIcon(52.dp)
                 Text(stringResource(R.string.brink_onboarding_pocket_casts), style = MaterialTheme.typography.titleLargeEmphasized)
             }
@@ -195,8 +196,8 @@ private fun OnboardingOpmlHelp(onClose: () -> Unit, chooseOpml: (() -> Unit)?) {
 @Composable
 private fun OnboardingScreenshotInstructions(ready: Boolean, choose: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.gutter),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter)) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.space300),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300)) {
             Surface(Modifier.size(84.dp), color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
                 Box(contentAlignment = Alignment.Center) { Icon(BrinkSymbols.PhotoLibrary, null, Modifier.size(42.dp)) }
             }
@@ -226,8 +227,8 @@ private fun OnboardingOpmlReview(stage: BrinkOnboardingImport.Review, ready: Boo
     val unchecked = remember(excluded) { excluded.toHashSet() }
     val count = stage.urls.size - unchecked.size
     Column(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(BrinkSpacing.large),
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(BrinkSpacing.space200),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             item {
                 OnboardingHeading(stringResource(R.string.brink_onboarding_review),
                     pluralStringResource(R.plurals.brink_onboarding_review_count, stage.urls.size, stage.urls.size))
@@ -263,8 +264,8 @@ private fun OnboardingScreenshotReview(
 ) {
     var selected by rememberSaveable(review.matches) { mutableStateOf(ArrayList<String>()) }
     Column(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(BrinkSpacing.large),
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(BrinkSpacing.space200),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             item {
                 OnboardingHeading(stringResource(R.string.brink_onboarding_screenshot_review),
                     stringResource(R.string.brink_onboarding_screenshot_review_detail))

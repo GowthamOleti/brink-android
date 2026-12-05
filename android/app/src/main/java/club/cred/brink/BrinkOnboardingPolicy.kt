@@ -44,8 +44,7 @@ internal object BrinkOnboardingPolicy {
             catalog.filterNot { it.name in featured }.sortedBy(BrinkOnboardingTopic::name)
     }
 
-    // First-run personalization is optional; replay can be dismissed without saving changes.
-    fun offersTopicSkip(replay: Boolean) = !replay
+    // Topics can't be skipped: Continue waits for [MinimumTopics]. Replay can still be dismissed without saving changes.
 
     fun followTarget(replay: Boolean) = if (replay) PersonalizationFollows else RequiredFollows
 

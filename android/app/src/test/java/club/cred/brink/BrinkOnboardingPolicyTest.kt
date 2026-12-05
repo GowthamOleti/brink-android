@@ -18,9 +18,7 @@ class BrinkOnboardingPolicyTest {
         assertEquals(BrinkOnboardingPage.Topics, policy.back(BrinkOnboardingPage.Suggestions, replay = true))
     }
 
-    @Test fun newListenersCanSkipPersonalizationWithoutClearingRestoredTopics() {
-        assertTrue(policy.offersTopicSkip(replay = false))
-        assertFalse(policy.offersTopicSkip(replay = true))
+    @Test fun firstRunPickDoesNotClearRestoredTopics() {
         val restored = setOf("True Crime", "History")
         assertEquals(restored, policy.mergeTopics(restored, emptyList(), replay = false))
     }
