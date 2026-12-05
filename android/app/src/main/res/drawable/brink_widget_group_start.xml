@@ -1,0 +1,3 @@
+<!-- Leading connected button: round outer corners, tight inner corners. Kept LTR like all media controls. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/brink_widget_button"/>
+    <corners android:topLeftRadius="28dp" android:bottomLeftRadius="28dp" android:topRightRadius="8dp" android:bottomRightRadius="8dp"/></shape>

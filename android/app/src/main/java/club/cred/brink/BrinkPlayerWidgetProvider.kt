@@ -126,9 +126,11 @@ internal object BrinkPlayerWidgets {
                             showTitle = context.getString(R.string.brink_ui2_widget_player_unavailable), phase = BrinkWidgetPhase.Error) }
                     val art = if (state.phase == BrinkWidgetPhase.Restoring) null else BrinkSurfaceArtwork.load(context, state.artworkUrl, state.artworkRes, 160)
                     if (epoch != BrinkStorage.restoreEpoch() || ticket != revision.get()) continue
+                    val palette = palette(context, art)
+                    val shaped = if (wide.isEmpty()) null else art?.let(BrinkWidgetArt::cookie)
                     compact.forEach { id ->
                         if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) updateWidget(manager, id, art) {
-                            views(context, id, state, it, compact = true, tall = false)
+                            views(context, id, state, it, compact = true, tall = false, palette = palette)
                         }
                     }
                     wide.forEach { id ->
@@ -136,8 +138,8 @@ internal object BrinkPlayerWidgets {
                         val tall = height >= 160
                         if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) {
                             val showArt = tall || width >= 300
-                            updateWidget(manager, id, art.takeIf { showArt }) { bitmap ->
-                                views(context, id, state, bitmap, compact = false, tall = tall).apply {
+                            updateWidget(manager, id, (shaped ?: art).takeIf { showArt }) { bitmap ->
+                                views(context, id, state, bitmap, compact = false, tall = tall, palette = palette).apply {
                                     if (!showArt) setViewVisibility(R.id.widget_art, View.GONE)
                                 }
                             }
@@ -176,25 +178,50 @@ internal object BrinkPlayerWidgets {
         }
     }
 
-    internal fun views(context: Context, id: Int, state: BrinkWidgetState, bitmap: android.graphics.Bitmap?, compact: Boolean, tall: Boolean): RemoteViews {
+    /** Wallpaper tones when chosen in Appearance, else artwork tones on Android 12+, else the monochrome XML colours. */
+    private fun palette(context: Context, art: android.graphics.Bitmap?): BrinkWidgetPalette? {
+        if (android.os.Build.VERSION.SDK_INT < 31) return null
+        val night = BrinkWidgetArt.night(context)
+        if (BrinkWidgetColors.enabled(context)) return BrinkWidgetArt.wallpaper(context, night)
+        return art?.let { BrinkWidgetArt.palette(it, night) }
+    }
+
+    @androidx.annotation.RequiresApi(31)
+    private fun RemoteViews.tint(palette: BrinkWidgetPalette, compact: Boolean) {
+        fun tint(view: Int, method: String, color: Int) =
+            setColorStateList(view, method, android.content.res.ColorStateList.valueOf(color))
+        tint(R.id.widget_root, "setBackgroundTintList", palette.surface)
+        tint(R.id.widget_play, "setBackgroundTintList", palette.accent)
+        tint(R.id.widget_play, "setImageTintList", palette.onAccent)
+        if (compact) return
+        setTextColor(R.id.widget_title, palette.ink)
+        setTextColor(R.id.widget_detail, palette.muted)
+        listOf(R.id.widget_back, R.id.widget_forward).forEach {
+            tint(it, "setBackgroundTintList", palette.container)
+            tint(it, "setImageTintList", palette.ink)
+        }
+        tint(R.id.widget_progress, "setProgressTintList", palette.accent)
+        tint(R.id.widget_progress, "setProgressBackgroundTintList", palette.container)
+    }
+
+    internal fun views(context: Context, id: Int, state: BrinkWidgetState, bitmap: android.graphics.Bitmap?, compact: Boolean, tall: Boolean,
+        palette: BrinkWidgetPalette? = null): RemoteViews {
         val layout = if (compact) R.layout.brink_widget_compact else if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
         return RemoteViews(context.packageName, layout).apply {
             val open = BrinkWidgetIntents.open(context, id, state.episodeId)
             setOnClickPendingIntent(R.id.widget_root, open)
-            if (BrinkWidgetColors.enabled(context) && android.os.Build.VERSION.SDK_INT >= 31) {
-                // Wallpaper (Material You) tones instead of the monochrome widget surface, only when chosen in Appearance.
-                setColorStateList(R.id.widget_root, "setBackgroundTintList", android.content.res.ColorStateList.valueOf(context.getColor(android.R.color.system_accent1_100)))
-                setColorStateList(R.id.widget_play, "setBackgroundTintList", android.content.res.ColorStateList.valueOf(context.getColor(android.R.color.system_accent1_600)))
-                if (!compact) {
-                    setTextColor(R.id.widget_title, context.getColor(android.R.color.system_accent1_900))
-                    setTextColor(R.id.widget_detail, context.getColor(android.R.color.system_accent1_700))
-                }
-            }
+            if (palette != null && android.os.Build.VERSION.SDK_INT >= 31) tint(palette, compact)
             setOnClickPendingIntent(R.id.widget_art, open)
             setContentDescription(R.id.widget_art, if (state.episodeId == null) context.getString(R.string.brink_ui_open_brink_e18465)
                 else context.getString(R.string.brink_ui_open_416b51, state.title))
             if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.ic_launcher_monochrome)
             setImageViewResource(R.id.widget_play, if (state.pause) R.drawable.brink_widget_pause_icon else R.drawable.brink_widget_play_icon)
+            // M3 Expressive selected-shape morph: round (cookie or pill) while paused, a rounded square while playing.
+            setInt(R.id.widget_play, "setBackgroundResource", when {
+                state.pause -> R.drawable.brink_widget_pause_shape
+                compact -> R.drawable.brink_widget_play_cookie
+                else -> R.drawable.brink_widget_play
+            })
             setContentDescription(R.id.widget_play, context.getString(when {
                 state.phase == BrinkWidgetPhase.Restoring -> R.string.brink_ui_library_restoring_896307
                 state.episodeId == null -> R.string.brink_ui_open_brink_e18465

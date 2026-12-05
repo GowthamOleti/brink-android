@@ -1,0 +1,139 @@
+package club.cred.brink
+
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.BitmapShader
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Shader
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
+import java.lang.ref.WeakReference
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+
+/** Widget colours as ARGB ints, ready for RemoteViews tint calls. */
+internal data class BrinkWidgetPalette(
+    val surface: Int, val ink: Int, val muted: Int, val container: Int, val accent: Int, val onAccent: Int,
+)
+
+/**
+ * Material 3 Expressive dressing for the RemoteViews widgets: artwork clipped to a cookie shape and a palette taken
+ * from the artwork. Both are computed once per artwork bitmap and kept only for the last one, so a widget refresh
+ * costs one small sample and at most one extra bitmap the size of the widget artwork (160 px).
+ */
+internal object BrinkWidgetArt {
+    const val ART_LOBES = 12
+    const val ART_DEPTH = .08f
+    private const val SAMPLE = 24
+
+    private var shapedFor: WeakReference<Bitmap>? = null
+    private var shaped: Bitmap? = null
+    private var paletteFor: WeakReference<Bitmap>? = null
+    private var paletteNight = false
+    private var palette: BrinkWidgetPalette? = null
+
+    /**
+     * Radius r(t) = c · (1 − depth · (1 − cos(lobes · t)) / 2), a lobe pointing up. The vector drawables
+     * brink_widget_art_cookie and brink_widget_play_cookie were generated from the same formula.
+     */
+    fun cookiePath(size: Float, lobes: Int, depth: Float): Path {
+        val path = Path()
+        val c = size / 2f
+        val steps = lobes * 12
+        for (i in 0 until steps) {
+            val a = 2.0 * PI * i / steps
+            val r = c * (1 - depth * (1 - cos(lobes * a)) / 2)
+            val t = a - PI / 2
+            val x = (c + r * cos(t)).toFloat()
+            val y = (c + r * sin(t)).toFloat()
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        path.close()
+        return path
+    }
+
+    @Synchronized fun cookie(source: Bitmap): Bitmap? {
+        if (shapedFor?.get() === source) shaped?.let { return it }
+        val size = minOf(source.width, source.height)
+        if (size <= 0) return null
+        val out = runCatching { Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888) }.getOrNull() ?: return null
+        val shader = BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+            // Centre-crop non-square covers.
+            setLocalMatrix(android.graphics.Matrix().apply {
+                setTranslate(-(source.width - size) / 2f, -(source.height - size) / 2f)
+            })
+        }
+        Canvas(out).drawPath(cookiePath(size.toFloat(), ART_LOBES, ART_DEPTH), Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader })
+        shaped = out
+        shapedFor = WeakReference(source)
+        return out
+    }
+
+    fun night(context: Context): Boolean =
+        context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+    /** Artwork tones, or null for neutral covers so the widget keeps its monochrome surface. */
+    @Synchronized fun palette(source: Bitmap, night: Boolean): BrinkWidgetPalette? {
+        if (paletteFor?.get() === source && paletteNight == night) return palette
+        val result = runCatching { sample(source, night) }.getOrNull()
+        palette = result
+        paletteFor = WeakReference(source)
+        paletteNight = night
+        return result
+    }
+
+    private fun sample(source: Bitmap, night: Boolean): BrinkWidgetPalette? {
+        val small = Bitmap.createScaledBitmap(source, SAMPLE, SAMPLE, true)
+        val pixels = IntArray(SAMPLE * SAMPLE)
+        small.getPixels(pixels, 0, SAMPLE, 0, 0, SAMPLE, SAMPLE)
+        if (small !== source) small.recycle()
+        val swatch = BrinkArtworkTones.sample(pixels, SAMPLE, SAMPLE, 1f) ?: return null
+        val family = swatch.playerAmbient ?: return null
+        return fromFamily(family, swatch.background, swatch.accent, night)
+    }
+
+    internal fun fromFamily(family: Color, pastel: Color, lightAccent: Color, night: Boolean): BrinkWidgetPalette {
+        val hue = BrinkArtworkTones.hue(family)
+        val high = maxOf(family.red, family.green, family.blue)
+        val saturation = if (high <= 0f) 0f else (high - minOf(family.red, family.green, family.blue)) / high
+        val surface: Color
+        var accent: Color
+        if (night) {
+            surface = Color.hsv(hue, (saturation * .7f).coerceAtMost(.42f), .20f)
+            accent = Color.hsv(hue, saturation.coerceAtMost(.45f), .90f)
+        } else {
+            surface = pastel
+            accent = lightAccent
+        }
+        accent = BrinkArtworkTones.actionFill(surface, accent)
+        val ink = BrinkArtworkTones.ink(surface)
+        return BrinkWidgetPalette(
+            surface = surface.toArgb(),
+            ink = ink.toArgb(),
+            muted = lerp(ink, surface, .32f).toArgb(),
+            container = lerp(surface, accent, if (night) .22f else .16f).toArgb(),
+            accent = accent.toArgb(),
+            onAccent = BrinkArtworkTones.ink(accent).toArgb(),
+        )
+    }
+
+    /** Wallpaper tones for the opt-in Appearance setting (Android 12+ only). */
+    fun wallpaper(context: Context, night: Boolean): BrinkWidgetPalette? {
+        if (android.os.Build.VERSION.SDK_INT < 31) return null
+        fun c(id: Int) = context.getColor(id)
+        return if (night) BrinkWidgetPalette(
+            surface = c(android.R.color.system_accent2_800), ink = c(android.R.color.system_accent1_50),
+            muted = c(android.R.color.system_accent1_200), container = c(android.R.color.system_accent2_700),
+            accent = c(android.R.color.system_accent1_200), onAccent = c(android.R.color.system_accent1_900),
+        ) else BrinkWidgetPalette(
+            surface = c(android.R.color.system_accent1_100), ink = c(android.R.color.system_accent1_900),
+            muted = c(android.R.color.system_accent1_700), container = c(android.R.color.system_accent1_200),
+            accent = c(android.R.color.system_accent1_600), onAccent = c(android.R.color.system_accent1_0),
+        )
+    }
+}

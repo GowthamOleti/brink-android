@@ -1,1 +1,2 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/brink_widget_accent"/><corners android:radius="18dp"/></shape>
+<!-- Paused: full pill inside the connected group. Playing swaps to brink_widget_pause_shape (M3E selected-shape morph). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/brink_widget_accent"/><corners android:radius="28dp"/></shape>
