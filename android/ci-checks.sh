@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Run from android/. Keep failure logs in the existing uploaded reports directory.
-# Usage: ci-checks.sh [phone|checks|benchmark|release|form-factors]   (default: phone, every phone check in one run)
-# CI runs checks, benchmark, release and form-factors as parallel jobs. In one job they took about 33 minutes,
-# mostly two R8 passes (benchmark and release, about 6.5 minutes each), and hit the 30-minute job limit.
+# Usage: ci-checks.sh [phone|checks|benchmark|release|form-factors|tv-release|automotive-release|wear-release]
+# The default runs the phone checks. CI runs optimized builds in separate jobs so R8 stays within the job limit.
 set -euo pipefail
 retry_delay=${BRINK_CI_RETRY_DELAY_SECONDS:-20}
 if [[ ! "$retry_delay" =~ ^([0-9]|[1-5][0-9]|60)$ ]]; then
@@ -21,10 +20,14 @@ case "$target" in
   form-factors)
     # TV and Automotive compile the phone app's sources, so a phone-only change can break them without touching
     # their folders.
-    tasks=(:tv:testDebugUnitTest :tv:assembleDebug :automotive:assembleDebug
-      :wear:protocol:test :wear:testDebugUnitTest :wear:assembleDebug) ;;
+    tasks=(:tv:testDebugUnitTest :tv:assembleDebug :tv:lintDebug
+      :automotive:assembleDebug :automotive:lintDebug
+      :wear:protocol:test :wear:testDebugUnitTest :wear:assembleDebug :wear:lintDebug) ;;
+  tv-release) tasks=(:tv:bundleRelease) ;;
+  automotive-release) tasks=(:automotive:bundleRelease) ;;
+  wear-release) tasks=(:wear:bundleRelease) ;;
   *)
-    echo "Unknown check target '$target'; use phone, checks, benchmark, release or form-factors" >&2
+    echo "Unknown check target '$target'; use phone, checks, benchmark, release, form-factors, tv-release, automotive-release or wear-release" >&2
     exit 2 ;;
 esac
 mkdir -p build/reports

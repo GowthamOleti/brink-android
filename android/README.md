@@ -204,15 +204,16 @@ It uses Jetpack XR Compose `1.0.0-rc01` with SceneCore pinned to `1.0.0`, becaus
 
 The [Android checks workflow](../.github/workflows/android.yml) runs on Android changes, root agent-instruction changes, workflow changes, and manual dispatch. It uses JDK 21, SDK Platform 37.1, Build Tools 36.0.0, and the checked-in Gradle wrapper. Third-party actions are pinned to commit hashes. Gradle uses the open-source GitHub cache provider and validates the wrapper.
 
-CI runs four parallel jobs through `ci-checks.sh`:
+CI checks launch localization in its own job and runs the Gradle checks in parallel through `ci-checks.sh`:
 - `checks`: `:app:testDebugUnitTest` and `:app:lintDebug`.
 - `benchmark`: `:app:assembleBenchmark`.
 - `release`: `:app:bundleRelease`.
-- `form-factors`: TV, Automotive and Wear builds and their JVM tests. TV and Automotive compile the phone sources.
+- `form-factors`: TV, Automotive and Wear debug builds and lint, plus TV and Wear JVM tests. TV and Automotive compile the phone sources.
+- `tv-release`, `automotive-release` and `wear-release`: separate unsigned companion bundles.
 
-One job running all of them took about 33 minutes, past the 30-minute limit. `bash ci-checks.sh` with no argument still runs every phone check in one Gradle run. Test and lint reports are retained for 14 days even when checks fail. Successful runs retain the optimized test APK (`android-benchmark-apk`) and unsigned release AAB (`android-release-bundle`) for seven days. The release bundle is a compilation check. Production signing, Play distribution, Google account access, and device behavior require separate verification.
+The original combined phone job took about 33 minutes, past the 30-minute limit. `bash ci-checks.sh` with no argument runs every phone check in one Gradle run. Test and lint reports are retained for 14 days even when checks fail. Successful runs retain the optimized test APK and the unsigned phone and companion bundles for seven days. Production signing, Play distribution, Google account access, and device behavior require separate verification.
 
-The workflow does not install or launch the app, use an emulator/simulator, run UI suites, or require signing credentials. Device and UI acceptance remains manual. Repository administrators can require the **Android build and checks** status check in branch protection after its first workflow run.
+Device and UI acceptance is manual. In branch protection, the **Android launch localization** check tracks locale coverage independently of the Android Gradle matrix checks.
 
 ## Verification
 

@@ -45,8 +45,18 @@ raise SystemExit(v['codes'][min(i,len(v['codes'])-1)])
                                                  log_glob='ci-gradle-form-factors-attempt-*.log', with_args=True)
         self.assertEqual((code, calls, len(logs)), (0, 1, 1))
         tasks = [arg for arg in args if arg.startswith(':')]
-        self.assertEqual(tasks, [':tv:testDebugUnitTest', ':tv:assembleDebug', ':automotive:assembleDebug',
-                                 ':wear:protocol:test', ':wear:testDebugUnitTest', ':wear:assembleDebug'])
+        self.assertEqual(tasks, [':tv:testDebugUnitTest', ':tv:assembleDebug', ':tv:lintDebug',
+                                 ':automotive:assembleDebug', ':automotive:lintDebug',
+                                 ':wear:protocol:test', ':wear:testDebugUnitTest', ':wear:assembleDebug', ':wear:lintDebug'])
+
+    def test_each_companion_release_leg_builds_and_logs_its_bundle(self):
+        for module in ('tv', 'automotive', 'wear'):
+            target = f'{module}-release'
+            code, calls, logs, args = self.run_check(
+                ['BUILD SUCCESSFUL'], [0], target=target,
+                log_glob=f'ci-gradle-{target}-attempt-*.log', with_args=True)
+            self.assertEqual((code, calls, len(logs)), (0, 1, 1), module)
+            self.assertEqual([arg for arg in args if arg.startswith(':')], [f':{module}:bundleRelease'])
 
     def test_ci_legs_split_the_phone_tasks_without_dropping_any(self):
         legs = {'checks': [':app:testDebugUnitTest', ':app:lintDebug'],

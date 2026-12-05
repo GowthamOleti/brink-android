@@ -21,6 +21,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  localization-checks:
+    name: Android launch localization
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check Android localization resources
+        working-directory: android
+        run: python3 -B localization/check.py --launch
+
   # One job per check, in parallel. Run as one job they took about 33 minutes (mostly the benchmark and release
   # R8 passes, about 6.5 minutes each) and hit the 30-minute limit. TV and Automotive compile the phone app's
   # sources, so phone-only changes can break them; they build in their own leg.
@@ -38,8 +51,22 @@ jobs:
             label: benchmark APK
           - target: release
             label: unsigned release bundle
+            bundle_path: android/app/build/outputs/bundle/release/app-release.aab
+            bundle_artifact: android-release-bundle
           - target: form-factors
-            label: TV, Automotive and Wear
+            label: TV, Automotive and Wear debug checks
+          - target: tv-release
+            label: TV unsigned release bundle
+            bundle_path: android/tv/build/outputs/bundle/release/tv-release.aab
+            bundle_artifact: android-tv-release-bundle
+          - target: automotive-release
+            label: Automotive unsigned release bundle
+            bundle_path: android/automotive/build/outputs/bundle/release/automotive-release.aab
+            bundle_artifact: android-automotive-release-bundle
+          - target: wear-release
+            label: Wear unsigned release bundle
+            bundle_path: android/wear/build/outputs/bundle/release/wear-release.aab
+            bundle_artifact: android-wear-release-bundle
     defaults:
       run:
         working-directory: android
@@ -73,9 +100,9 @@ jobs:
         if: matrix.target == 'checks'
         run: python3 -B -m unittest discover -s ci-tests -v
 
-      - name: Check Android localization resources
+      - name: Check Cast receiver JavaScript
         if: matrix.target == 'checks'
-        run: python3 -B localization/check.py --launch
+        run: node --check cast-receiver/receiver.js
 
       - name: Run ${{ matrix.label }}
         run: bash ci-checks.sh ${{ matrix.target }}
@@ -109,10 +136,10 @@ jobs:
           retention-days: 7
 
       - name: Upload unsigned release bundle
-        if: success() && matrix.target == 'release'
+        if: success() && matrix.bundle_path
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: android-release-bundle
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          name: ${{ matrix.bundle_artifact }}
+          path: ${{ matrix.bundle_path }}
           if-no-files-found: error
           retention-days: 7
