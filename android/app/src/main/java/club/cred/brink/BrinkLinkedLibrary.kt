@@ -27,6 +27,8 @@ internal object BrinkLinkedLibrary {
     private const val MAX_QUEUE = 2 * 1024 * 1024
     private const val MAX_OUTBOX = 20
     private const val SEED_TIME = "2000-01-01T00:00:00.000Z"
+    /** Marks a feed-identity entry among wire keys in [Pass.captureRemovals]; no wire key starts with a NUL. */
+    private const val IDENTITY = "\u0000identity:"
     private val timestamp = DateTimeFormatterBuilder().appendInstant(3).toFormatter()
     private val generation = AtomicLong()
 
@@ -113,6 +115,19 @@ internal object BrinkLinkedLibrary {
         }
     }
 
+    /**
+     * Points shared-library items at the kept copy when a feed followed twice is folded into one (see
+     * [BrinkDuplicateFollowMerge]). Runs inside the merge's transaction. The moved like, position or bookmark then still
+     * has its shared item, so the next pass neither deletes it (other phones would unlike the episode, since they match
+     * both spellings to one episode) nor sends it again; the item's wire identity names the same episode either way.
+     */
+    internal fun repointLocal(context: Context, episodes: Map<String, String>, shows: Map<String, String>) =
+        BrinkStorage.linkedLibrary(context) { db ->
+            for ((from, to) in episodes) db.execSQL("UPDATE linked_library_items SET local_id = ? WHERE kind IN ('episode', 'history', 'bookmark') AND local_id = ?",
+                arrayOf(to, from))
+            for ((from, to) in shows) db.execSQL("UPDATE linked_library_items SET local_id = ? WHERE kind = 'follow' AND local_id = ?", arrayOf(to, from))
+        }
+
     internal data class PendingQueue(val revision: String, val expected: List<String>, val episodes: List<String>)
 
     internal class Pass(val context: Context, val db: SQLiteDatabase, val scope: String) {
@@ -177,6 +192,7 @@ internal object BrinkLinkedLibrary {
                 if (id == "local-files" || !BrinkCatalogStore.containsShow(context, id)) continue
                 val show = BrinkCatalogStore.header(context, id)
                 val feed = show.optString("feedUrl")
+                BrinkFeedIdentity.key(feed)?.let { followedFeeds.putIfAbsent(IDENTITY + it, id) }
                 val key = feedKey(feed)?.takeIf { it.length <= 512 } ?: continue
                 val payload = JSONObject().put("kind", "follow").put("feedURL", feed)
                     .put("title", show.optString("title").take(1000)).put("artistName", show.optString("publisher").take(1000))
@@ -235,9 +251,12 @@ internal object BrinkLinkedLibrary {
         }
 
         /**
-         * [liveKeys] maps a still-followed feed to the show that follows it. Unfollowing one copy of a feed saved twice
-         * (or the duplicate cleanup) must not unfollow the feed everywhere while another copy is still followed; the
-         * item moves to that copy instead.
+         * [liveKeys] maps a still-followed feed to the show that follows it, by wire key and by feed identity. Unfollowing
+         * one copy of a feed saved twice (or the duplicate cleanup) must not unfollow the feed everywhere while another
+         * copy is still followed; the item moves to that copy instead. The identity entry matters when the copies' wire
+         * keys differ (one spelled with a default port, say): a delete sent for one spelling reaches phones that match
+         * both spellings to their one followed copy, and two phones that each kept a different copy would unfollow the
+         * feed on both.
          */
         private fun captureRemovals(kind: String, live: Set<String>, liveKeys: Map<String, String> = emptyMap()) {
             db.rawQuery("SELECT id, local_id, value FROM linked_library_items WHERE scope = ? AND kind = ? AND value IS NOT NULL", arrayOf(scope, kind)).use { rows ->
@@ -245,7 +264,8 @@ internal object BrinkLinkedLibrary {
                     while (rows.moveToNext()) if (rows.getString(1) !in live) add(Triple(rows.getString(0), rows.getString(1), rows.getString(2)))
                 }
                 for ((id, local, value) in deleted) {
-                    val keeper = liveKeys[id]
+                    val keeper = liveKeys[id] ?: if (kind != "follow" || liveKeys.isEmpty()) null else
+                        BrinkFeedIdentity.key(JSONObject(value).optString("feedURL"))?.let { liveKeys[IDENTITY + it] }
                     if (keeper != null) {
                         item(kind, id)?.let { put(kind, id, it.copy(local = keeper)) }
                         continue

@@ -77,6 +77,18 @@ internal class BrinkBookmarksStore(context: Context) {
         }
     }
 
+    /** Bookmarks re-keyed onto the kept copy of a feed followed twice; folder memberships follow each bookmark. */
+    internal fun applyMoves(plan: BrinkDuplicateFollowMerge.BookmarkPlan) = BrinkStorage.transaction(app) {
+        val folders = BrinkBookmarkFolderStore(app)
+        val live = folders.folders().mapTo(HashSet()) { it.id }
+        for (move in plan.moved) {
+            val folder = folders.folderFor(move.from.episodeId, move.from.positionMs) ?: continue
+            if (folder in live && folders.folderFor(move.to.episodeId, move.to.positionMs) == null) folders.move(move.to, folder)
+            folders.removeMembership(move.from)
+        }
+        save(plan.rows)
+    }
+
     private fun clearFolderIfRemoved(bookmark: Bookmark, remaining: List<Bookmark>) {
         if (remaining.none { it.episodeId == bookmark.episodeId && it.positionMs == bookmark.positionMs })
             BrinkBookmarkFolderStore(app).removeMembership(bookmark)

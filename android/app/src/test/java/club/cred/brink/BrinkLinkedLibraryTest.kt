@@ -59,6 +59,25 @@ class BrinkLinkedLibraryTest {
         pass { apply(page(2), JSONArray().put(deletion)); assertEquals(0, pending().length()) }
     }
 
+    @Test fun droppingOneSpellingOfAFeedStillFollowedSendsNoUnfollow() {
+        // One feed saved with and without its default port, both followed: two shared items, since the wire key keeps
+        // that spelling while feed identity does not.
+        fun show(id: String, url: String) = Show(id, "Lenny's Podcast", "Lenny", "Business", "", R.drawable.brink_podcast_placeholder, emptyList(), url)
+        BrinkCatalogStore.save(context, listOf(show("x", "https://feeds.example.invalid/lenny"), show("y", "http://feeds.example.invalid:443/lenny")))
+        val prefs = BrinkStorage.preferences(context, "brink-native")
+        prefs.edit().putStringSet("followed", setOf("x", "y")).commit()
+        pass { capture(); apply(page(1), pending()) }
+        // The duplicate cleanup (or the listener) drops y while x still follows the feed. A delete for y's spelling would
+        // reach phones that match both spellings to one copy and unfollow the feed there.
+        prefs.edit().putStringSet("followed", setOf("x")).commit()
+        assertEquals(0, pass { capture(); pending().length() })
+        // Unfollowing the feed itself still reaches every phone, under both spellings.
+        prefs.edit().putStringSet("followed", emptySet()).commit()
+        val deletes = pass { capture(); pending() }
+        assertEquals(2, deletes.length())
+        assertTrue((0 until deletes.length()).all { deletes.getJSONObject(it).getString("operation") == "delete" })
+    }
+
     @Test fun driveFreeOwnershipRejectsAnotherAccountEvenAfterRestart() {
         pass { BrinkLinkedLibrary.requireLocalOwner(context, "google-owner") }
         BrinkStorage.closeForTests()

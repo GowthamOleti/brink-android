@@ -129,6 +129,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = BrinkRepository(application)
     private val showPreferencesStore by lazy { BrinkShowPreferencesStore(application) }
     private val downloadStore by lazy { BrinkDownloads(application) }
+    private val duplicateFollowStore by lazy { BrinkDuplicateFollowStore(application, downloadStore) }
+    private var duplicateFollowJob: Job? = null
     private val downloadPolling = Mutex()
     private val mutableDownloadProgress = MutableStateFlow<Map<String, OfflineDownload>>(emptyMap())
     internal val downloadProgress = mutableDownloadProgress.asStateFlow()
@@ -2988,89 +2990,129 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         saveCollections(BrinkCollections(state.folders, values))
     }
     /**
-     * Unfollows extra copies of a feed that was followed under more than one show ID (see [BrinkFeedIdentity]). Runs
-     * at launch; once the library has no duplicates it finds nothing to do. Only the follow and its date move:
-     * nothing is deleted from the catalog, and progress, likes, bookmarks, notes, downloads and Up Next are keyed by
-     * episode. A copy is dropped only when every episode of it with such state is also the kept copy's episode, so
-     * nothing ends up on an unfollowed show. The kept copy is refreshed so its page lists every episode.
-     * The choice of copy uses synced data only, so another phone running this unfollows the same copies and the sync
-     * merge sees matching removals rather than fighting over which copy survives.
+     * Folds a feed followed under more than one show ID into one follow (see [BrinkFeedIdentity] and
+     * [BrinkDuplicateFollowMerge]). Runs at launch and after a sync or restore applies; once the library has no
+     * duplicates it finds nothing to do. Copies spelled differently hold the same episode under different IDs, so each
+     * dropped copy's stateful episodes are matched to the kept copy's (guid, then audio URL, then title and date) and
+     * their likes, progress, History, bookmarks, archive choices, downloads, playlists and Up Next places move first. A
+     * feed with an episode that can't be matched, a dropped episode playing now, or a download still running is left
+     * followed as it is and tried again later. One feed at a time, each in one transaction.
+     *
+     * The keeper is chosen from synced data only, so another phone running this keeps the same copy and its moves are
+     * the same edits; the sync merge then sees matching changes rather than fighting over which copy survives.
      */
-    private fun mergeDuplicateFollows() {
+    private fun mergeDuplicateFollows(followedBeforeSync: Set<String>? = null) {
         val state = mutableState.value
-        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking || state.followed.size < 2) return
+        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking) return
+        if (duplicateFollowJob?.isActive == true && followedBeforeSync == null) return
         val epoch = BrinkStorage.restoreEpoch()
-        viewModelScope.launch {
-            val merges = withContext(Dispatchers.Default) {
-                val inFolders = state.folders.flatMapTo(HashSet()) { it.showIds }
-                val inSmart = state.smartPlaylists.flatMapTo(HashSet()) { it.rules.showIds }
-                BrinkFeedIdentity.duplicateFollows(state.shows, state.followed) { id ->
-                    id in state.showPreferences || id in state.showRetention || id in inFolders || id in inSmart
-                }
-            }.let { found ->
-                if (found.isEmpty()) return@let found
-                // Episode IDs come from each copy's own saved episodes, so copies whose links were spelled
-                // differently can hold the same episode under two IDs. Unfollowing a copy whose episodes carry
-                // listening state the kept copy doesn't share would leave that progress or like off the show page, so
-                // such a feed is left followed twice. Reads episode IDs only, one show at a time.
-                val stateful = HashSet<String>().apply {
-                    addAll(state.liked); addAll(state.completed); addAll(state.resumes.keys); addAll(state.archived)
-                    addAll(state.queue); state.current?.id?.let(::add); addAll(state.downloads.keys)
-                    state.bookmarks.mapTo(this) { it.episodeId }; state.history.mapTo(this) { it.episodeId }
-                    state.playlists.forEach { addAll(it.episodeIds) }
-                }
-                withContext(Dispatchers.IO) {
-                    runCatching {
-                        BrinkStorage.transaction(getApplication()) {
-                            found.filter { merge ->
-                                val kept = BrinkCatalogStore.episodeIds(getApplication(), merge.keep).filterTo(HashSet()) { it in stateful }
-                                merge.drop.all { id ->
-                                    BrinkCatalogStore.episodeIds(getApplication(), id).none { it in stateful && it !in kept }
-                                }
-                            }
-                        }
-                    }.getOrDefault(emptyList())
-                }
-            }
-            if (merges.isEmpty() || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring || mutableState.value.followed != state.followed) return@launch
-            val drop = merges.flatMapTo(HashSet()) { it.drop }
-            val ticket = ++followedEditGeneration
-            mutableState.update { it.copy(followed = it.followed - drop) }
-            val write = enqueueMutation {
-                val current = BrinkStorage.stringSet(getApplication(), "brink-native", "followed")
-                // A copy unfollowed or a keeper changed meanwhile: only drop a copy whose keeper is still followed.
-                val removable = merges.filter { it.keep in current }.flatMapTo(HashSet()) { it.drop }
-                if (removable.isEmpty()) return@enqueueMutation
-                check(preferences.edit().putStringSet("followed", current - removable).commit())
-                val settings = librarySettingsStore.snapshot()
-                var followedAt = settings.followedAt
-                var order = settings.customOrder
-                for (merge in merges) {
-                    if (merge.keep !in current) continue
-                    // The kept copy takes the earliest follow date and, if it had none, a dropped copy's place in a
-                    // custom order.
-                    val group = listOf(merge.keep) + merge.drop
-                    group.mapNotNull { followedAt[it] }.minOrNull()?.let { followedAt = followedAt + (merge.keep to it) }
-                    if (merge.keep !in order) order.indexOfFirst { it in merge.drop }.takeIf { it >= 0 }?.let { at ->
-                        order = order.toMutableList().apply { set(at, merge.keep) }
-                    }
-                }
-                followedAt = followedAt - removable
-                order = order.filterNot { it in removable }
-                if (followedAt != settings.followedAt || order != settings.customOrder)
-                    librarySettingsStore.save(settings.copy(followedAt = followedAt, customOrder = order))
-            }
-            try { write.awaitDurably() }
+        val previous = duplicateFollowJob
+        duplicateFollowJob = viewModelScope.launch {
+            previous?.join()
+            try { foldDuplicateFollows(epoch, followedBeforeSync) }
             catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { /* enqueueMutation reports the write failure. */ }
-            finally {
-                if (ticket == followedEditGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
-                    mutableState.update { it.copy(followed = BrinkStorage.stringSet(getApplication(), "brink-native", "followed")) }
-                    readLibrarySettings()
-                }
-            }
-            merges.forEach { if (it.keep in mutableState.value.followed) refreshShow(it.keep) }
+            // A failed step committed nothing (each feed is one transaction); the next launch tries again.
+            catch (_: Exception) { }
         }
+    }
+
+    /**
+     * [followedBeforeSync] is the follow list before a sync version applied. A copy that version unfollowed while the
+     * same feed stays followed is another phone's merge; this phone's own unsynced state on that copy came along in the
+     * merged version and is moved onto the keeper too, instead of staying on a show nobody follows.
+     */
+    private suspend fun foldDuplicateFollows(epoch: Long, followedBeforeSync: Set<String>?) {
+        fun current() = epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring && !mutableState.value.loadFailed
+        settleDuplicateQueue(epoch)
+        val state = mutableState.value
+        if (state.followed.isEmpty() || !current()) return
+        val found = withContext(Dispatchers.Default) {
+            val inFolders = state.folders.flatMapTo(HashSet()) { it.showIds }
+            val inSmart = state.smartPlaylists.flatMapTo(HashSet()) { it.rules.showIds }
+            val duplicates = if (state.followed.size < 2) emptyList() else BrinkFeedIdentity.duplicateFollows(state.shows, state.followed) { id ->
+                id in state.showPreferences || id in state.showRetention || id in inFolders || id in inSmart
+            }
+            val unfollowed = followedBeforeSync.orEmpty() - state.followed
+            if (unfollowed.isEmpty()) return@withContext duplicates
+            val keepers = BrinkFeedIdentity.ids(state.shows.filter { it.id in state.followed }, state.followed)
+            val byId = state.shows.associateBy(Show::id)
+            duplicates + unfollowed.mapNotNull { id -> byId[id]?.feedUrl?.let(BrinkFeedIdentity::key)?.let(keepers::get)?.let { it to id } }
+                .groupBy({ it.first }, { it.second }).map { (keep, drop) -> BrinkFeedIdentity.DuplicateFollow(keep, drop.sorted()) }
+        }
+        val kept = ArrayList<String>()
+        for (merge in found) {
+            if (!current()) return
+            val task = currentCoroutineContext()
+            val decision = withContext(Dispatchers.IO) {
+                runCatching { duplicateFollowStore.plan(merge) { task.ensureActive() } }.getOrNull()
+            }
+            val plan = (decision as? BrinkDuplicateFollowMerge.Decision.Merge)?.plan ?: continue
+            val timeline = duplicateTimeline(plan)
+            if (!current()) return
+            ++followedEditGeneration
+            val outcome = try {
+                BrinkPersistenceExecutor.mutate(getApplication(), epoch) { duplicateFollowStore.apply(plan, timeline) }.awaitDurably()
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { null }
+            if (outcome == BrinkDuplicateFollowStore.Outcome.Merged) kept += plan.keep
+        }
+        if (kept.isEmpty() || !current()) return
+        mutableState.update { it.copy(followed = BrinkStorage.stringSet(getApplication(), "brink-native", "followed")) }
+        readPreferences(); readProgress(force = true); readArchiveState(force = true); pollDownloads(); readLibrarySettings()
+        settleDuplicateQueue(epoch)
+        // The kept copy is refreshed so its page lists every episode.
+        kept.forEach { if (it in mutableState.value.followed) refreshShow(it) }
+    }
+
+    /**
+     * Who owns Up Next for a feed whose dropped episodes are queued. With a session loaded the service owns it, and the
+     * merge needs the controller to replace those items afterwards; at launch the session may still be restoring, so
+     * this waits a few seconds for it.
+     */
+    private suspend fun duplicateTimeline(plan: BrinkDuplicateFollowMerge.FeedPlan): BrinkDuplicateFollowStore.Timeline {
+        val saved = BrinkPersistenceExecutor.submit { playbackStore.snapshot() }.awaitDurably()
+        if (saved.currentId == null) return if (controller?.currentMediaItem == null) BrinkDuplicateFollowStore.Timeline.Detached
+            else BrinkDuplicateFollowStore.Timeline.Unavailable
+        if (saved.queue.none { it in plan.moves }) return BrinkDuplicateFollowStore.Timeline.Active
+        val player = withTimeoutOrNull(5_000) {
+            var ready: MediaController? = null
+            while (ready == null) { ready = controller?.takeIf { it.currentMediaItem != null }; if (ready == null) delay(100) }
+            ready
+        } ?: return BrinkDuplicateFollowStore.Timeline.Unavailable
+        return if (player.currentMediaItem?.mediaId == saved.currentId) BrinkDuplicateFollowStore.Timeline.Active
+            else BrinkDuplicateFollowStore.Timeline.Unavailable
+    }
+
+    /**
+     * Applies Up Next moves a merge left for the playback service (see [BrinkDuplicateFollowStore]): the queued
+     * dropped episodes are replaced by the kept ones through the controller, as a linked queue is, and once the service
+     * has saved the new queue the moves are settled. With no session loaded the saved queue is rewritten directly.
+     */
+    private suspend fun settleDuplicateQueue(epoch: Long) {
+        val moves = BrinkPersistenceExecutor.submit { duplicateFollowStore.queueMoves() }.awaitDurably()
+        if (moves.isEmpty() || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return
+        val player = controller
+        if (player == null || player.currentMediaItem == null) {
+            if (BrinkPersistenceExecutor.mutate(getApplication(), epoch) { duplicateFollowStore.settleDetachedQueue() }.awaitDurably() == true)
+                refreshDetachedQueue()
+            return
+        }
+        val start = player.currentMediaItemIndex + 1
+        val pending = (start until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+        val target = BrinkDuplicateFollowMerge.moveQueue(pending, player.currentMediaItem?.mediaId, moves)
+        if (target != pending) {
+            // Offline copies moved with the merge; their media items must name the kept episode's file.
+            pollDownloads()
+            val episodes = readEpisodePreviews(target)
+            if (episodes.map(Episode::id) != target || controller !== player || epoch != BrinkStorage.restoreEpoch()) return
+            val now = (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+            if (player.currentMediaItemIndex + 1 != start || now != pending) return
+            player.replaceMediaItems(start, player.mediaItemCount, episodes.map(::mediaItem))
+            withTimeoutOrNull(3_000) {
+                while (BrinkPersistenceExecutor.submit { playbackStore.snapshot().queue }.awaitDurably() != target) delay(50)
+            }
+        }
+        BrinkPersistenceExecutor.mutate(getApplication(), epoch) { duplicateFollowStore.settleQueue() }.awaitDurably()
     }
     /** A suggested smart playlist, saved under its fixed ID; a second tap or an existing copy adds nothing. */
     internal fun addSmartPlaylistTemplate(template: BrinkSmartPlaylistDefaults.Template, name: String) {
@@ -3701,6 +3743,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         saveRecovery: Boolean = true,
         refillFeeds: Boolean = iphone == null && expectedRevision == null && !recovery,
     ) {
+        val followedBefore = mutableState.value.followed
         bulkJob?.cancel()
         ++collectionEditGeneration
         mutableState.update { it.copy(restoring = true) }
@@ -3838,6 +3881,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             if (!BrinkStorage.restoring) mutableState.update { it.copy(restoring = false) }
         }
         if (refreshFeeds) refreshLibrary(announce = false)
+        // A merged sync version can follow a feed twice again: another phone followed it under a new spelling, or the
+        // zero-followed guard kept both phones' copies. Fold it now rather than at the next launch. It can also carry
+        // another phone's merge, which leaves this phone's own state on the copy it dropped.
+        mergeDuplicateFollows(followedBefore.takeIf { expectedRevision != null })
     }
     fun importDocument(uri: Uri) {
         val ticket = ++backupPreviewGeneration

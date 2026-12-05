@@ -22,7 +22,11 @@ internal object BrinkCloudLibraryMerge {
         preserveLinkedFamilies: Boolean = false,
         checkActive: () -> Unit,
     ): BrinkPreparedBackup {
-        val fields = metadata(baseline?.metadata, local.metadata, remote.metadata)
+        // Feed identity of a followed show, from either side's header, for the zero-followed guard in [metadata].
+        val identities = HashMap<String, String?>()
+        val fields = metadata(baseline?.metadata, local.metadata, remote.metadata) { id ->
+            identities.getOrPut(id) { (local.show(id) ?: remote.show(id))?.optString("feedUrl")?.let(BrinkFeedIdentity::key) }
+        }
         if (preserveLinkedFamilies) {
             for (key in listOf("followed", "liked", "folders", "queue", "playback", "bookmarks", "playlists")) {
                 val value = local.metadata.opt(key)
@@ -77,11 +81,14 @@ internal object BrinkCloudLibraryMerge {
         }
     }
 
-    internal fun metadata(base: JSONObject?, local: JSONObject, remote: JSONObject): JSONObject {
+    /** [feedIdentity] names the feed a followed show ID belongs to, when the headers are at hand (see [guardFollowed]). */
+    internal fun metadata(base: JSONObject?, local: JSONObject, remote: JSONObject,
+        feedIdentity: ((String) -> String?)? = null): JSONObject {
         val times = BrinkSyncEditTimes.of(local, remote)
         val merged = merge("", base, local, remote, initial = base == null, times) as JSONObject
         val result = JSONObject()
         merged.keys().forEach { result.put(it, merged.get(it)) }
+        feedIdentity?.let { guardFollowed(result, local, remote, it) }
         result.put(BrinkSyncEditTimes.FIELD, times.merged())
         normalizeFolders(result, base, local, remote, times)
         combineSameNameFolders(result, remote)
@@ -110,6 +117,20 @@ internal object BrinkCloudLibraryMerge {
         } else result.remove("playback")
         result.put("createdAt", System.currentTimeMillis())
         return result
+    }
+
+    /**
+     * Two phones that each folded a feed followed twice, before their show headers agreed, can keep different copies;
+     * the follow list's three-way merge then takes both removals and the feed would be followed nowhere. Any feed both
+     * sides still follow stays followed (see [BrinkDuplicateFollowMerge.guardFollowed]).
+     */
+    private fun guardFollowed(result: JSONObject, local: JSONObject, remote: JSONObject, identity: (String) -> String?) {
+        fun ids(document: JSONObject): Set<String> = document.optJSONArray("followed")?.let { rows ->
+            (0 until rows.length()).mapTo(LinkedHashSet()) { rows.getString(it) }
+        }.orEmpty()
+        val merged = ids(result)
+        val guarded = BrinkDuplicateFollowMerge.guardFollowed(ids(local), ids(remote), merged, identity)
+        if (guarded.size != merged.size) result.put("followed", JSONArray(guarded.toList()))
     }
 
     /** The current episode and its position, without the queue the playback snapshot also carries. */
