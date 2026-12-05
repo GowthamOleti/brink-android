@@ -89,6 +89,19 @@ class BrinkDuplicateFollowMergeTest {
         assertEquals(Decision.LeaveAlone("d9", Match.Ambiguous), decision)
     }
 
+    @Test fun oneEpisodeSavedTwiceOnTheKeptCopyIsNotAmbiguous() {
+        // Lenny's Podcast: the kept copy held one publisher episode under two IDs with the same guid, audio and title.
+        val audio = "https://pscrb.fm/rss/p/api.substack.com/feed/podcast/224503136/a.mp3"
+        fun copy(id: String) = key(id, guid = "substack:post:224503136", audio = audio, title = "First principles", at = 1_000)
+        val index = kept(copy("k-old"), copy("k-new"), key("k3", guid = "g3", audio = "https://cdn/3.mp3"))
+        // The smallest ID takes the state, so every phone picks the same row.
+        assertEquals(Match.Found("k-new", Tier.Guid), index.match(copy("d1")))
+        assertEquals(mapOf("d1" to "k-new"), merge(BrinkDuplicateFollowMerge.decide("keep", mapOf("drop" to listOf(copy("d1"))), index)).moves)
+        // A reused guid on two different episodes (different audio) is still a collision.
+        val reused = kept(key("k1", guid = "g1", audio = "https://cdn/1.mp3"), key("k2", guid = "g1", audio = "https://cdn/2.mp3"))
+        assertEquals(Match.Ambiguous, reused.match(key("d1", guid = "g1", audio = "https://cdn/9.mp3")))
+    }
+
     @Test fun anAmbiguousOrMissingMatchLeavesTheWholeFeedAlone() {
         val index = kept(key("k1", guid = "g1"), key("k2", guid = "g1"), key("k3", guid = "g3"))
         assertEquals(Match.Ambiguous, index.match(key("d1", guid = "g1")))

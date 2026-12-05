@@ -38,10 +38,19 @@ internal object BrinkDuplicateFollowMerge {
         private val byGuid = HashMap<String, String>()
         private val byAudio = HashMap<String, String>()
         private val byTitle = HashMap<String, String>()
-        private val ambiguous = HashSet<String>()
+        /** Every kept ID behind a key two kept episodes share (prefix + key), for telling copies from collisions. */
+        private val ambiguous = HashMap<String, MutableSet<String>>()
+        /**
+         * A hash of each kept episode's guid, audio and title keys, equal for one episode saved twice. Only episodes
+         * with an audio URL get one: without it, a shared guid or title is too little to call two rows one episode.
+         */
+        private val signatures = HashMap<String, Int>()
 
         fun add(episode: EpisodeKey) {
             ids += episode.id
+            audioKey(episode.audio)?.let { audio ->
+                signatures[episode.id] = listOf(guidKey(episode.guid), audio, titleKey(episode)).hashCode()
+            }
             guidKey(episode.guid)?.let { put(byGuid, "g:", it, episode.id) }
             audioKey(episode.audio)?.let { put(byAudio, "a:", it, episode.id) }
             titleKey(episode)?.let { put(byTitle, "t:", it, episode.id) }
@@ -49,26 +58,40 @@ internal object BrinkDuplicateFollowMerge {
 
         private fun put(map: HashMap<String, String>, prefix: String, key: String, id: String) {
             val previous = map.putIfAbsent(key, id)
-            if (previous != null && previous != id) ambiguous += prefix + key
+            if (previous != null && previous != id) ambiguous.getOrPut(prefix + key) { linkedSetOf(previous) } += id
+        }
+
+        /**
+         * The kept copy can hold one publisher episode twice under two IDs (an older ID scheme beside the current
+         * one), with the same guid, audio and title. That is one episode, not a collision: the smallest ID takes the
+         * state, so every phone picks the same row. Lenny's Podcast stayed followed twice over one such pair. Keys
+         * shared by episodes that differ anywhere stay ambiguous.
+         */
+        private fun resolve(key: String): Match {
+            val candidates = ambiguous.getValue(key)
+            val shapes = candidates.mapTo(HashSet()) { signatures[it] }
+            return if (shapes.size == 1 && null !in shapes) Match.Found(candidates.min(), Tier.Guid)
+            else Match.Ambiguous
         }
 
         /**
          * The guid is the publisher's own episode identity and wins. Without one (or when the kept copy has no episode
          * with it) the enclosure URL is compared, spelled the way [BrinkFeedIdentity] compares feeds. Title and date
-         * are a last resort. A key two kept episodes share is ambiguous and stops the search rather than guessing.
+         * are a last resort. A key two different kept episodes share is ambiguous and stops the search rather than
+         * guessing.
          */
         fun match(episode: EpisodeKey): Match {
             if (episode.id in ids) return Match.Found(episode.id, Tier.SameId)
             guidKey(episode.guid)?.let { key ->
-                if ("g:$key" in ambiguous) return Match.Ambiguous
+                if ("g:$key" in ambiguous) return resolve("g:$key").let { if (it is Match.Found) it.copy(tier = Tier.Guid) else it }
                 byGuid[key]?.let { return Match.Found(it, Tier.Guid) }
             }
             audioKey(episode.audio)?.let { key ->
-                if ("a:$key" in ambiguous) return Match.Ambiguous
+                if ("a:$key" in ambiguous) return resolve("a:$key").let { if (it is Match.Found) it.copy(tier = Tier.Audio) else it }
                 byAudio[key]?.let { return Match.Found(it, Tier.Audio) }
             }
             titleKey(episode)?.let { key ->
-                if ("t:$key" in ambiguous) return Match.Ambiguous
+                if ("t:$key" in ambiguous) return resolve("t:$key").let { if (it is Match.Found) it.copy(tier = Tier.TitleAndDate) else it }
                 byTitle[key]?.let { return Match.Found(it, Tier.TitleAndDate) }
             }
             return Match.Missing
