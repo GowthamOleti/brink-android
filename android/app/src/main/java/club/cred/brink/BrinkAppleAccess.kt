@@ -69,6 +69,13 @@ internal class BrinkAppleAccessViewModel(
     private var signedInJustNow = false
     private val sessionGeneration = AtomicLong()
 
+    /** Make existing account controls available before a browser sign-in or entitlement refresh. */
+    fun loadSavedSession() {
+        if (loadSession) runRequest { }
+    }
+
+    fun refreshExistingLibraryLink() = runRequest { refreshLibraryLink() }
+
     fun signIn(openBrowser: (Uri) -> Unit) = runRequest {
         if (session != null || pending != null) return@runRequest
         val random = ByteArray(32).also { SecureRandom().nextBytes(it) }
@@ -222,6 +229,7 @@ internal class BrinkAppleAccessViewModel(
         }
         try {
             val link = BrinkGoogleSyncClient.linkedLibrary(google)
+            if (googleSession()?.userId != google.userId) return
             mutableState.value = mutableState.value.copy(libraryLinkId = link, libraryMessage = null)
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) {

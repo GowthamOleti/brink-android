@@ -97,9 +97,6 @@ internal object BrinkGoogleAccounts {
     internal val CANCELLED = R.string.brink_ui2_google_sign_in_cancelled
     internal val OFFLINE = R.string.brink_ui2_google_offline
     internal val NO_PLAY_SERVICES = R.string.brink_ui2_google_no_play_services
-    /** The application ID Google Cloud's Android OAuth client must name; not translated. */
-    private const val PACKAGE = "club.cred.brink"
-
     /** Builds without the Worker's Web client ID sign in on the device; see [BrinkGoogleAccount]. */
     val deviceSignIn: Boolean get() = !BrinkGoogleSyncClient.available
 
@@ -298,8 +295,8 @@ internal object BrinkGoogleAccounts {
     }
 
     private fun unregistered(context: Context, signingSha1: String?) =
-        if (signingSha1 == null) context.getString(R.string.brink_ui2_google_unregistered_build_no_key, PACKAGE)
-        else context.getString(R.string.brink_ui2_google_unregistered_build, PACKAGE, signingSha1)
+        if (signingSha1 == null) context.getString(R.string.brink_ui2_google_unregistered_build_no_key, context.packageName)
+        else context.getString(R.string.brink_ui2_google_unregistered_build, context.packageName, signingSha1)
 
     /** Google Play services failures shared by sign-in and Drive authorization; null for anything else. */
     private fun googleServices(context: Context, error: Exception, signingSha1: String?, drive: Boolean): String? = when {
@@ -415,9 +412,9 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
                 BrinkGoogleSync.checkOwner(app, account.email)
                 BrinkGoogleAccounts.save(app, account)
             }
-            BrinkGoogleSync.beginSignInRecovery()
+            if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) BrinkGoogleSync.beginSignInRecovery()
         }
-        startDriveRecovery(account)
+        finishSignIn(account)
     }
 
     /** Worker-verified identity: issues the sync session that Google library sync needs. */
@@ -441,7 +438,7 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
                     }
                     replaced
                 }
-                BrinkGoogleSync.beginSignInRecovery()
+                if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) BrinkGoogleSync.beginSignInRecovery()
                 replaced
             }
         } catch (cancel: CancellationException) { throw cancel }
@@ -450,26 +447,37 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
             throw error
         }
         previous?.let { old -> viewModelScope.launch { revokeQuietly(old) } }
-        startDriveRecovery(account)
+        finishSignIn(account)
+    }
+
+    private suspend fun finishSignIn(account: BrinkGoogleAccount) {
+        // The listener is here: ask for Drive permission now, so sign-in alone restores and syncs the library.
+        if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) startDriveRecovery(account, allowConsentPrompt = true)
+        else completed(account)
     }
 
     fun retryBackupCheck(requester: String) {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return
         val account = mutable.value.account ?: return
         if (mutable.value.busy || BrinkGoogleSync.signInRecovery.value.pending) return
         mutable.update { it.copy(busy = true, message = null, requester = requester, completed = null) }
         BrinkGoogleSync.beginSignInRecovery()
         viewModelScope.launch {
-            try { startDriveRecovery(account) }
+            try { startDriveRecovery(account, allowConsentPrompt = true) }
             catch (cancel: CancellationException) { throw cancel }
             catch (error: Exception) { failed(error) }
         }
     }
 
-    private suspend fun startDriveRecovery(account: BrinkGoogleAccount) {
+    private suspend fun startDriveRecovery(account: BrinkGoogleAccount, allowConsentPrompt: Boolean) {
         driveRecovery = account
         val result = Identity.getAuthorizationClient(getApplication<Application>())
             .authorize(BrinkDriveBackup.authorization(account.email)).await()
         if (result.hasResolution()) {
+            if (!allowConsentPrompt) {
+                recoveryEnded(account, BrinkSignInRecovery.PermissionNeeded)
+                return
+            }
             val intent = result.pendingIntent ?: brinkFail(R.string.brink_ui2_drive_permission_could_not_open)
             mutable.update { it.copy(resolution = IntentSenderRequest.Builder(intent.intentSender).build()) }
         } else finishDriveRecovery(account, result)
@@ -480,7 +488,10 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
             recoveryEnded(account, BrinkSignInRecovery.PermissionNeeded)
             return
         }
-        BrinkDriveBackup.mutex.withLock { BrinkGoogleSync.checkOnSignIn(getApplication(), account.email) }
+        BrinkDriveBackup.mutex.withLock {
+            withContext(Dispatchers.IO) { BrinkDriveBackup.connect(getApplication(), account.email) }
+            BrinkGoogleSync.checkOnSignIn(getApplication(), account.email)
+        }
         driveRecovery = null
         completed(account)
     }
@@ -597,7 +608,7 @@ internal fun BrinkGoogleSignInButton(modifier: Modifier = Modifier, label: Strin
     OutlinedButton(onClick = { haptic(false); onClick() }, enabled = enabled, shapes = shapes, colors = colors,
         modifier = modifier.heightIn(min = minHeight)) {
         Image(painterResource(R.drawable.brink_google_g), contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(BrinkSpacing.space150))
         Text(label, style = textStyle, textAlign = TextAlign.Center)
     }
 }

@@ -52,6 +52,9 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         // foreground-service start window on slow phones. Each install registers its listener and then
         // reconciles current state, so nothing changed in between is missed.
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ BrinkPersistenceExecutor.submit {
+            // Both enqueue their workers when cloud automation is on and connected, and cancel stale ones otherwise.
+            BrinkDriveBackup.schedule(this)
+            BrinkGoogleSync.schedule(this)
             BrinkWearSyncStore.install(this)
             BrinkAutoQueueAutomation.install(this)
             BrinkShowUpdates.install(this)

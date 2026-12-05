@@ -81,10 +81,10 @@ private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
         ) { padding ->
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                    .padding(bottom = padding.calculateBottomPadding() + BrinkSpacing.large)
-                    .padding(horizontal = BrinkSpacing.large)
+                    .padding(bottom = padding.calculateBottomPadding() + BrinkSpacing.space200)
+                    .padding(horizontal = BrinkSpacing.space200)
                     .wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 520.dp),
-                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
             ) {
                 FilledTonalIconButton(
                     onClick = { visible = false; onClose() },
@@ -115,7 +115,7 @@ private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
                 if (status != null) {
                     Row(
                         Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (play.refreshing && !active) {
@@ -128,14 +128,16 @@ private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
                 if (!stickyCheckout) checkout()
                 BrinkPaywallActions(
                     play = play,
-                    openAppleAccess = { visible = false; openAppleAccess() },
+                    openAppleAccess = if (BuildConfig.APPLE_SIGN_IN_ENABLED || appleAccess.signedIn) {
+                        { visible = false; openAppleAccess() }
+                    } else null,
                     restore = { billing.refresh(restore = true); apple.refresh() },
                     manage = {
                         val packageName = context.packageName
                         openBrinkLink(context, "https://play.google.com/store/account/subscriptions?sku=$BRINK_PLUS_SUBSCRIPTION&package=$packageName")
                     },
                 )
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                     TextButton(onClick = { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") }, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_ui_privacy_policy_ba445c))
                     }
@@ -151,10 +153,10 @@ private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
 @Composable
 private fun BrinkPaywallCheckout(disclosure: String, busy: Boolean, enabled: Boolean, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)
+        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)
             .wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 520.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
     ) {
         Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp), enabled = enabled,
             shapes = ButtonDefaults.shapes()) {
@@ -175,9 +177,9 @@ private fun BrinkPaywallHero(active: Boolean) {
         contentColor = ink,
         shape = RoundedCornerShape(32.dp),
     ) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.padding(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
             BrinkAppMark(72.dp)
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
                 Text(stringResource(R.string.brink_plus), Modifier.semantics { heading() },
                     style = MaterialTheme.typography.displayMediumEmphasized)
                 Text(stringResource(if (active) R.string.brink_plus_thanks else R.string.brink_plus_headline),
@@ -200,7 +202,7 @@ private fun BrinkPaywallPlans(
     val neutral = MaterialTheme.colorScheme.surfaceContainerHigh
     val (selectedColor, selectedInk) = brinkPastelPair(0)
     val horizontal = LocalDensity.current.fontScale < 1.35f
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space125)) {
         Text(stringResource(R.string.brink_plus_choose_plan), Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleMediumEmphasized)
         BrinkSegmentedColumn(neutral, Modifier.fillMaxWidth().selectableGroup()) {
@@ -212,13 +214,13 @@ private fun BrinkPaywallPlans(
                 Row(
                     Modifier.fillMaxWidth().background(if (checked) selectedColor else neutral)
                         .selectable(checked, enabled = !busy && price != null, role = Role.RadioButton, onClick = { onSelect(plan) })
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        .padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space150),
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(selected = checked, onClick = null, enabled = price != null,
                         colors = RadioButtonDefaults.colors(selectedColor = selectedInk, unselectedColor = ink))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                         Text(stringResource(plan.label), style = MaterialTheme.typography.titleMediumEmphasized, color = ink)
                         Text(stringResource(plan.cadence), style = MaterialTheme.typography.bodyMedium, color = ink)
                         if (!horizontal && price != null) {
@@ -237,14 +239,15 @@ private fun BrinkPaywallPlans(
 @Composable
 private fun BrinkPaywallActions(
     play: BrinkPlayBillingState,
-    openAppleAccess: () -> Unit,
+    openAppleAccess: (() -> Unit)?,
     restore: () -> Unit,
     manage: () -> Unit,
 ) {
     val largeType = LocalDensity.current.fontScale >= 1.35f
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (play.configured && !largeType) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+        val secondary = if (play.hasSubscription) manage else openAppleAccess
+        if (play.configured && !largeType && secondary != null) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                 FilledTonalButton(
                     onClick = restore, modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     enabled = !play.refreshing && !play.checkout,
@@ -252,7 +255,7 @@ private fun BrinkPaywallActions(
                         pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                 ) { Text(stringResource(R.string.brink_plus_restore)) }
                 FilledTonalButton(
-                    onClick = if (play.hasSubscription) manage else openAppleAccess,
+                    onClick = secondary,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
@@ -268,7 +271,7 @@ private fun BrinkPaywallActions(
                     shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_plus_manage)) }
             }
         }
-        if (!play.configured || largeType || play.hasSubscription) {
+        if (openAppleAccess != null && (!play.configured || largeType || play.hasSubscription)) {
             TextButton(onClick = openAppleAccess, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_plus_apple_restore))
             }

@@ -147,7 +147,8 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                     brinkCheck(model.state.value.loaded && !model.state.value.loadFailed && !model.state.value.restoring,
                         R.string.brink_ui2_drive_wait_for_library)
                     val writer = BrinkDriveClient(token, BrinkDriveBackup.backupCohort(getApplication()))
-                    val saved = BrinkDriveBackup.upload(getApplication(), writer, prefs.getBoolean("importedAudio", false), ::checkOwner)
+                    val saved = BrinkDriveBackup.upload(getApplication(), writer, prefs.getBoolean("importedAudio", false),
+                        checkOwner = ::checkOwner)
                     prefs.edit().putLong("lastBackup", System.currentTimeMillis()).remove("problem").apply()
                     val page = try { client.backups() }
                     catch (cancelled: CancellationException) { throw cancelled }
@@ -182,11 +183,11 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                     checkOwner()
                     // Connecting only discovers recovery points. It never uploads an empty library.
                     if (request.account == null) {
-                        withContext(Dispatchers.IO) { check(prefs.edit().putString("account", email).remove("problem").commit()) }
-                        // Identity sign-in no longer grants Drive permissions. Schedule only
-                        // after the explicit Drive connection and successful account check.
-                        BrinkDriveBackup.schedule(getApplication())
-                        BrinkGoogleSync.schedule(getApplication())
+                        // Schedules backups and sync only after Drive permission and the account check.
+                        withContext(Dispatchers.IO) { BrinkDriveBackup.connect(getApplication(), email) }
+                        if (BrinkGoogleSync.signInRecovery.value.canRetry) {
+                            BrinkGoogleSync.endSignInRecovery(BrinkSignInRecovery.Off)
+                        }
                     }
                     mutable.update { it.copy(backups = page.backups, nextBackupPage = page.nextPageToken,
                         message = text(if (page.backups.isEmpty() && page.nextPageToken == null) R.string.brink_ui2_drive_no_backup_yet else R.string.brink_ui2_drive_ready)) }

@@ -30,7 +30,16 @@ android {
         targetSdk = 37
         versionCode = 20_000_000 + providers.gradleProperty("brink.phoneVersionCode").get().toInt()
         versionName = providers.gradleProperty("brink.phoneVersionName").get() + "-tv"
-        buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"\"")
+        // Same Web client and Worker as the phone: Credential Manager offers Sign in with Google on TV,
+        // so the TV library syncs through the same Drive backups and live sync head.
+        val googleSyncClient = providers.gradleProperty("brinkGoogleSyncClientId")
+            .orElse(providers.environmentVariable("BRINK_GOOGLE_SYNC_CLIENT_ID")).orElse("").get().trim()
+        require(googleSyncClient.isEmpty() || googleSyncClient.matches(Regex("[A-Za-z0-9-]+\\.apps\\.googleusercontent\\.com"))) {
+            "Invalid Brink Google sync OAuth Web client ID"
+        }
+        buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"$googleSyncClient\"")
+        buildConfigField("boolean", "APPLE_SIGN_IN_ENABLED", "false")
+        buildConfigField("boolean", "LIBRARY_CLOUD_AUTOMATION_ENABLED", "true")
 
     }
 

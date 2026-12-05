@@ -137,8 +137,9 @@ class BrinkGoogleAccountTest {
         assertTrue(BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.SIGN_IN_REQUIRED)).startsWith("Add a Google account"))
         assertEquals(app.getString(BrinkGoogleAccounts.NO_PLAY_SERVICES), BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.API_NOT_CONNECTED)))
         val unregistered = BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.DEVELOPER_ERROR), sha1)
-        assertTrue(unregistered.contains("club.cred.brink") && unregistered.contains(sha1))
-        assertTrue(BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.DEVELOPER_ERROR)).contains("signing key"))
+        assertEquals(app.getString(R.string.brink_ui2_google_unregistered_build, app.packageName, sha1), unregistered)
+        assertEquals(app.getString(R.string.brink_ui2_google_unregistered_build_no_key, app.packageName),
+            BrinkGoogleAccounts.describe(app, api(CommonStatusCodes.DEVELOPER_ERROR)))
         for (offline in listOf(api(CommonStatusCodes.NETWORK_ERROR), UnknownHostException("www.googleapis.com"), IOException("reset")))
             assertTrue(BrinkGoogleAccounts.describe(app, offline).startsWith("Brink couldn't reach Google"))
         // Worker statuses are HTTP answers, not connectivity problems; 404 means its Google routes aren't deployed.

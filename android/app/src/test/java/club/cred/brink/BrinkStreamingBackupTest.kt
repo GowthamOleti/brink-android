@@ -340,15 +340,18 @@ class BrinkStreamingBackupTest {
                 uploaded = bytes
                 response.write(JSONObject().put("id", "backup_1").put("name", BrinkDriveClient.MANAGED_NAME)
                     .put("createdTime", "2026-11-08T10:00:00Z").put("size", compressed.bytes)
+                    .put("appProperties", JSONObject().put(BrinkDriveClient.SOURCE_PROPERTY, "manual"))
                     .put("md5Checksum", compressed.checksum).toString().toByteArray())
             })
             val saved = client.upload(backup)
             assertEquals(compressed.bytes, saved.bytes)
+            assertEquals(DriveBackupSource.Manual, saved.source)
             assertTrue(compressed.bytes * 4 < backup.bytes)
             val body = uploaded!!
             val metaStart = indexOf(body, "\r\n\r\n".toByteArray()) + 4
             val meta = JSONObject(String(body.copyOfRange(metaStart, indexOf(body, "\r\n--brink-".toByteArray(), metaStart)), Charsets.UTF_8))
             assertEquals("application/gzip", meta.getString("mimeType"))
+            assertEquals("manual", meta.getJSONObject("appProperties").getString(BrinkDriveClient.SOURCE_PROPERTY))
             val header = "Content-Type: application/gzip\r\n\r\n".toByteArray()
             val start = indexOf(body, header) + header.size
             val end = indexOf(body, "\r\n--brink-".toByteArray(), start)

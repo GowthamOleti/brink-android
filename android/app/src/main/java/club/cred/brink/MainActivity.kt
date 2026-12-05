@@ -61,6 +61,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { BrinkGoogleSync.observe(application, model) } }
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.RESUMED) { runCatching { BrinkGoogleSyncRenewal.renewIfDue(this@MainActivity) } } }
         if (Build.VERSION.SDK_INT >= 31 && supportsPictureInPicture) lifecycleScope.launch {
             model.state.map { videoWindow() }.distinctUntilChanged().collect { setPictureInPictureParams(pipParams(it)) }
         }

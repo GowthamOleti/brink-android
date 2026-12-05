@@ -153,6 +153,25 @@ class BrinkDriveClientTest {
         assertTrue(paths.last().contains("pageToken=next%2Bpage"))
     }
 
+    @Test fun restoreVersionsPreserveDatesAndDistinguishKnownSources() = runBlocking {
+        val newest = "2026-12-05T11:00:00Z"
+        val previous = "2026-12-04T11:00:00Z"
+        val sourceProperty = BrinkDriveClient.SOURCE_PROPERTY
+        val manual = metadata("manual", owner = cohort, createdAt = newest).apply {
+            getJSONObject("appProperties").put(sourceProperty, "manual")
+        }
+        val scheduled = metadata("scheduled", owner = cohort, createdAt = previous).apply {
+            getJSONObject("appProperties").put(sourceProperty, "scheduled")
+        }
+        val sync = metadata("sync", name = BrinkDriveClient.SYNC_NAME, createdAt = previous)
+        val client = BrinkDriveClient("test") { _, _, _, _, _ -> page(manual, scheduled, sync, metadata("old")) }
+        val versions = client.backups().backups
+        assertEquals(listOf("manual", "scheduled", "sync", "old"), versions.map { it.id })
+        assertEquals(listOf(newest, previous, previous, "2026-11-02T10:00:00Z"), versions.map { it.createdAt })
+        assertEquals(listOf(DriveBackupSource.Manual, DriveBackupSource.Scheduled, DriveBackupSource.LibrarySync,
+            DriveBackupSource.GoogleDrive), versions.map { it.source })
+    }
+
     @Test fun cleanupFailureDoesNotTurnVerifiedBackupIntoFailure() = runBlocking {
         val client = BrinkDriveClient("test") { _, method, _, _, _ ->
             if (method == "POST") metadata().toString().toByteArray() else throw DriveFailure(503)

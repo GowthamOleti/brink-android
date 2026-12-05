@@ -62,13 +62,16 @@ internal fun BrinkAppleAccessControls(modifier: Modifier = Modifier, enabled: Bo
     transferEnabled: Boolean = true, signInButtonShapes: ButtonShapes? = null, onSignInStarted: () -> Unit = {}) {
     val apple: BrinkAppleAccessViewModel = viewModel()
     val state by apple.state.collectAsStateWithLifecycle()
+    if (!BuildConfig.APPLE_SIGN_IN_ENABLED && !state.signedIn && !(showLibrary && state.libraryLinkId != null)) return
     val context = LocalContext.current
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { apple.refresh(showLibrary) }
+    if (BuildConfig.APPLE_SIGN_IN_ENABLED || !showLibrary) {
+        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { apple.refresh(showLibrary) }
+    }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     // The callback can finish just after the browser loses focus. Retry briefly only
     // while visible instead of requiring the user to know to tap Check.
     LaunchedEffect(lifecycle, state.waitingForBrowser, showLibrary) {
-        if (state.waitingForBrowser) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+        if (BuildConfig.APPLE_SIGN_IN_ENABLED && state.waitingForBrowser) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             repeat(4) {
                 delay(2_000)
                 apple.refresh(showLibrary)
@@ -76,8 +79,10 @@ internal fun BrinkAppleAccessControls(modifier: Modifier = Modifier, enabled: Bo
         }
     }
     val signIn = {
-        onSignInStarted()
-        apple.signIn(context::openBrinkAppleSignIn)
+        if (BuildConfig.APPLE_SIGN_IN_ENABLED) {
+            onSignInStarted()
+            apple.signIn(context::openBrinkAppleSignIn)
+        }
     }
     when {
         signInOnly -> BrinkAppleWelcomeControls(modifier, state, enabled, signInButtonShapes, apple, signIn)
@@ -104,7 +109,7 @@ internal fun BrinkAppleWelcomeControls(modifier: Modifier, state: BrinkAppleAcce
         state.busy -> R.string.brink_apple_checking_sign_in
         else -> null
     }
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
         status?.let {
             Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
                 color = if (state.message == null || state.signedIn) MaterialTheme.colorScheme.onSurfaceVariant
@@ -135,7 +140,9 @@ internal fun BrinkAppleWelcomeControls(modifier: Modifier, state: BrinkAppleAcce
 internal fun BrinkAppleImportAfterSignIn(library: BrinkState, model: BrinkViewModel) {
     val apple: BrinkAppleAccessViewModel = viewModel()
     val state by apple.state.collectAsStateWithLifecycle()
-    if (state.importAfterSignIn && library.loaded && !library.loadFailed && !library.restoring && !library.iphoneBackupPreparing) {
+    LaunchedEffect(apple) { apple.loadSavedSession() }
+    if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED && state.importAfterSignIn &&
+        library.loaded && !library.loadFailed && !library.restoring && !library.iphoneBackupPreparing) {
         LaunchedEffect(Unit) { apple.importAfterSignIn(model) }
     }
 }
@@ -150,7 +157,7 @@ internal fun BrinkAppleIphoneControls(modifier: Modifier, state: BrinkAppleAcces
         BrinkSettingsSection(stringResource(R.string.brink_apple_access_title),
             subtitle = stringResource(R.string.brink_apple_access_reason), bottomSpacing = 0.dp) {
             if (!state.signedIn) {
-                Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     if (state.waitingForBrowser) {
                         Text(stringResource(R.string.brink_apple_sign_in_waiting), style = MaterialTheme.typography.bodyMedium)
                         Button(onClick = { apple.refresh() }, modifier = Modifier.fillMaxWidth(), enabled = ready, shapes = ButtonDefaults.shapes()) {
@@ -183,7 +190,7 @@ internal fun BrinkAppleIphoneControls(modifier: Modifier, state: BrinkAppleAcces
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
             // A library waiting on the server is offered when there is one; the iPhone app saves a file today.
             if (state.iphoneTransferAvailable == true && importTransfer != null) {
-                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.large)) {
+                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
                     Button(onClick = importTransfer, modifier = Modifier.fillMaxWidth(), enabled = ready && transferEnabled, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_iphone_transfer_import))
                     }
@@ -194,7 +201,7 @@ internal fun BrinkAppleIphoneControls(modifier: Modifier, state: BrinkAppleAcces
                     stringResource(R.string.brink_iphone_transfer_missing), BrinkSymbols.FileUpload,
                     ready && transferEnabled, chooseFile)
             }
-            Column(Modifier.fillMaxWidth().padding(BrinkSpacing.small)) {
+            Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space50)) {
                 TextButton(onClick = { apple.refresh() }, enabled = ready, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.brink_apple_check_transfer_and_access))
                 }
@@ -213,13 +220,15 @@ internal fun BrinkAppleLinkControls(modifier: Modifier, state: BrinkAppleAccessS
     var confirmUnlink by remember { mutableStateOf(false) }
     val linked = state.libraryLinkId != null
     val ready = enabled && !state.busy
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         // This section is shown only while signed in to Google.
-        BrinkLinkStep(1, done = true) { BrinkLinkStepText(stringResource(R.string.brink_ui_signed_in_with_google_e324eb), done = true) }
-        BrinkLinkStep(2, done = state.signedIn, buttonFirst = !state.signedIn && !state.waitingForBrowser) {
+        if (BuildConfig.APPLE_SIGN_IN_ENABLED) BrinkLinkStep(1, done = true) {
+            BrinkLinkStepText(stringResource(R.string.brink_ui_signed_in_with_google_e324eb), done = true)
+        }
+        if (BuildConfig.APPLE_SIGN_IN_ENABLED) BrinkLinkStep(2, done = state.signedIn, buttonFirst = !state.signedIn && !state.waitingForBrowser) {
             when {
                 state.signedIn -> BrinkLinkStepText(stringResource(R.string.brink_link_apple_signed_in), done = true)
-                state.waitingForBrowser -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                state.waitingForBrowser -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                     BrinkLinkStepText(stringResource(R.string.brink_apple_sign_in_waiting), done = false)
                     Button(onClick = { apple.refresh(showLibrary = true) }, modifier = Modifier.fillMaxWidth(), enabled = ready, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_link_verify_apple))
@@ -228,7 +237,7 @@ internal fun BrinkAppleLinkControls(modifier: Modifier, state: BrinkAppleAccessS
                         Text(stringResource(R.string.brink_ui_cancel_19766e))
                     }
                 }
-                else -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                else -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                     BrinkAppleSignInButton(enabled = ready, welcome = false, shapes = null, onClick = signIn)
                     state.message?.let {
                         Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
@@ -236,7 +245,7 @@ internal fun BrinkAppleLinkControls(modifier: Modifier, state: BrinkAppleAccessS
                 }
             }
         }
-        BrinkLinkStep(3, done = linked, buttonFirst = !linked && state.signedIn && !state.waitingForBrowser) {
+        if (BuildConfig.APPLE_SIGN_IN_ENABLED) BrinkLinkStep(3, done = linked, buttonFirst = !linked && state.signedIn && !state.waitingForBrowser) {
             when {
                 linked -> BrinkLinkStepText(stringResource(R.string.brink_link_open_iphone), done = true)
                 state.signedIn && !state.waitingForBrowser -> Button(onClick = apple::linkLibrary,
@@ -275,7 +284,7 @@ internal fun BrinkAppleLinkControls(modifier: Modifier, state: BrinkAppleAccessS
 /** A numbered step whose marker lines up with the first line of its content: text, or a 48 dp button. */
 @Composable
 private fun BrinkLinkStep(number: Int, done: Boolean, buttonFirst: Boolean = false, content: @Composable () -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         val ink = MaterialTheme.colorScheme.onSurface
         val lineHeight = with(LocalDensity.current) { MaterialTheme.typography.bodyLarge.lineHeight.toDp() }
         val top = ((if (buttonFirst) 48.dp else lineHeight) - 28.dp).coerceAtLeast(0.dp) / 2
@@ -294,8 +303,7 @@ private fun BrinkLinkStep(number: Int, done: Boolean, buttonFirst: Boolean = fal
 @Composable
 private fun BrinkLinkStepText(text: String, done: Boolean, upcoming: Boolean = false) {
     Text(text, style = MaterialTheme.typography.bodyLarge, color = when {
-        upcoming -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .72f)
-        done -> MaterialTheme.colorScheme.onSurfaceVariant
+        upcoming || done -> MaterialTheme.colorScheme.onSurfaceVariant
         else -> MaterialTheme.colorScheme.onSurface
     })
 }
@@ -308,7 +316,7 @@ private fun BrinkAppleSignInButton(enabled: Boolean, welcome: Boolean, shapes: B
             enabled = enabled,
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
             shapes = shapes ?: ButtonDefaults.shapes(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+            contentPadding = PaddingValues(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
             colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = MaterialTheme.colorScheme.onSurface),
         ) {
             Image(painterResource(R.drawable.brink_apple_sign_in_light), contentDescription = null,
@@ -323,7 +331,7 @@ private fun BrinkAppleSignInButton(enabled: Boolean, welcome: Boolean, shapes: B
     val ink = if (darkCanvas) Color.Black else Color.White
     Button(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         shapes = ButtonDefaults.shapes(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp),
+        contentPadding = PaddingValues(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space25),
         colors = ButtonDefaults.buttonColors(containerColor = button, contentColor = ink,
             disabledContainerColor = button.copy(alpha = .60f), disabledContentColor = ink.copy(alpha = .74f)),
     ) {

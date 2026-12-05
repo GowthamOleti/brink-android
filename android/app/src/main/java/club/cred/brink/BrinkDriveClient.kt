@@ -17,8 +17,12 @@ import java.security.MessageDigest
 import java.time.Instant
 import java.util.UUID
 
+internal enum class DriveBackupSource(val tag: String? = null) {
+    GoogleDrive, Manual("manual"), Scheduled("scheduled"), LibrarySync
+}
+
 internal data class DriveBackup(val id: String, val createdAt: String, val bytes: Long, val checksum: String,
-    val cohort: String? = null)
+    val cohort: String? = null, val source: DriveBackupSource = DriveBackupSource.GoogleDrive)
 
 internal data class DriveBackupPage(val backups: List<DriveBackup>, val nextPageToken: String?)
 internal class DriveFailure(val status: Int) : Exception("Google Drive returned HTTP $status"), BrinkLocalizedFailure {
@@ -48,6 +52,7 @@ internal class BrinkDriveClient(private val token: String,
         const val SYNC_NAME = "brink-google-sync-v1.json"
         const val AUDIO_BACKUP_NAME = "brink-library-with-audio-v1.json"
         const val COHORT_PROPERTY = "brinkBackupCohort"
+        internal const val SOURCE_PROPERTY = "brinkBackupSource"
         private const val BACKUP_FIELDS = "id,name,createdTime,size,md5Checksum,appProperties"
         private const val RETAINED_BACKUPS = 3
         /** Besides the newest [RETAINED_BACKUPS], the newest version of each of the last 7 days stays restorable. */
@@ -80,10 +85,18 @@ internal class BrinkDriveClient(private val token: String,
             brinkRequire(size >= 1, R.string.brink_ui2_drive_backup_empty)
             val checksum = json.getString("md5Checksum")
             require(checksum.matches(Regex("[a-f0-9]{32}"))) { "Invalid Drive checksum" }
-            val cohort = if (json.optString("name") in setOf(MANAGED_NAME, SYNC_NAME, AUDIO_BACKUP_NAME)) {
-                validCohort(json.optJSONObject("appProperties")?.optString(COHORT_PROPERTY))
+            val name = json.optString("name")
+            val properties = json.optJSONObject("appProperties")
+            val cohort = if (name in setOf(MANAGED_NAME, SYNC_NAME, AUDIO_BACKUP_NAME)) {
+                validCohort(properties?.optString(COHORT_PROPERTY))
             } else null
-            return DriveBackup(id, created, size, checksum, cohort)
+            val source = when {
+                name == SYNC_NAME -> DriveBackupSource.LibrarySync
+                properties?.optString(SOURCE_PROPERTY) == DriveBackupSource.Manual.tag -> DriveBackupSource.Manual
+                properties?.optString(SOURCE_PROPERTY) == DriveBackupSource.Scheduled.tag -> DriveBackupSource.Scheduled
+                else -> DriveBackupSource.GoogleDrive
+            }
+            return DriveBackup(id, created, size, checksum, cohort, source)
         }
     }
     private suspend fun request(path: String, method: String = "GET", body: ByteArray? = null, type: String = "application/json", upload: Boolean = false): ByteArray = withContext(Dispatchers.IO) {
@@ -144,9 +157,14 @@ internal class BrinkDriveClient(private val token: String,
             json.optString("nextPageToken").takeIf { it.isNotBlank() && !json.isNull("nextPageToken") })
     }
 
-    private fun uploadMetadata(name: String = MANAGED_NAME, mimeType: String = "application/json"): JSONObject =
+    private fun uploadMetadata(name: String = MANAGED_NAME, mimeType: String = "application/json", source: DriveBackupSource? = null): JSONObject =
         JSONObject().put("name", name).put("parents", JSONArray().put("appDataFolder")).put("mimeType", mimeType)
-            .apply { validCohort(backupCohort)?.let { put("appProperties", JSONObject().put(COHORT_PROPERTY, it)) } }
+            .apply {
+                val properties = JSONObject()
+                validCohort(backupCohort)?.let { properties.put(COHORT_PROPERTY, it) }
+                source?.tag?.let { properties.put(SOURCE_PROPERTY, it) }
+                if (properties.length() > 0) put("appProperties", properties)
+            }
 
     /** Only an installation's own verified generations can enter automatic retention. */
     private suspend fun pruneVerifiedBackups(saved: DriveBackup, name: String = MANAGED_NAME, retention: Int = RETAINED_BACKUPS,
@@ -195,7 +213,8 @@ internal class BrinkDriveClient(private val token: String,
         val text = ByteArrayOutputStream().also { BrinkBackupJson.copy(BrinkBackupJson.decoded(bytes.inputStream()), it, 4L * 1024 * 1024) }
         return JSONObject(text.toString("UTF-8"))
     }
-    suspend fun upload(prepared: BrinkPreparedBackup, sync: Boolean = false): DriveBackup = withContext(Dispatchers.IO) {
+    suspend fun upload(prepared: BrinkPreparedBackup, sync: Boolean = false,
+        source: DriveBackupSource = DriveBackupSource.Manual): DriveBackup = withContext(Dispatchers.IO) {
         prepared.verify()
         val context = currentCoroutineContext()
         // Library JSON compresses about 6x; Drive stores and verifies the compressed bytes.
@@ -206,7 +225,7 @@ internal class BrinkDriveClient(private val token: String,
             prepared.containsShow("local-files") -> AUDIO_BACKUP_NAME
             else -> MANAGED_NAME
         }
-        val meta = uploadMetadata(name, "application/gzip")
+        val meta = uploadMetadata(name, "application/gzip", source.takeUnless { sync })
         val prefix = "--$boundary\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n$meta\r\n--$boundary\r\nContent-Type: application/gzip\r\n\r\n".toByteArray()
         val suffix = "\r\n--$boundary--\r\n".toByteArray()
         val response = ByteArrayOutputStream()

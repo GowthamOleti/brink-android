@@ -38,6 +38,8 @@ android {
             "Invalid Brink Google sync OAuth Web client ID"
         }
         buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"$googleSyncClient\"")
+        buildConfigField("boolean", "APPLE_SIGN_IN_ENABLED", "false")
+        buildConfigField("boolean", "LIBRARY_CLOUD_AUTOMATION_ENABLED", "true")
     }
 
     sourceSets {

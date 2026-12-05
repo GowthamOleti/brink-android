@@ -79,7 +79,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val playbackColors = state.current?.let {
             rememberArtworkColors(it.artwork, chapterArtwork ?: brinkEpisodeArtwork(it, BrinkArtworkSurface.Player), cacheOnly = true, holdKey = it.id)
         }
-        RestoreConfirmation(state, model)
+        BrinkRestoreConfirmation(state, model)
         BrinkAppleImportAfterSignIn(state, model)
         val haptic = LocalBrinkHaptic.current
         var backup by rememberSaveable { mutableStateOf(false) }
@@ -650,20 +650,23 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
 }
 
 @Composable
-private fun RestoreConfirmation(state: BrinkState, model: BrinkViewModel) {
+internal fun BrinkRestoreConfirmation(state: BrinkState, model: BrinkViewModel, minActionHeight: androidx.compose.ui.unit.Dp = 0.dp) {
+    val actionSize = Modifier.heightIn(min = minActionHeight)
     if (state.iphoneBackupPreparing) {
         BrinkAlertDialog(onDismissRequest = model::cancelIphoneBackupPreparation,
             title = { Text(stringResource(R.string.brink_iphone_backup_reading)) },
             text = { BrinkLoadingIndicator() },
             confirmButton = {
-                TextButton(onClick = model::cancelIphoneBackupPreparation, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+                TextButton(onClick = model::cancelIphoneBackupPreparation, modifier = actionSize, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(R.string.brink_ui_cancel_19766e))
+                }
             })
         return
     }
     if (state.restoring) {
         BrinkDialog(onDismissRequest = {}, dismissOnClickOutside = false) {
             Surface(shape = MaterialTheme.shapes.large) {
-                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.padding(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                     BrinkLoadingIndicator()
                     Text(stringResource(R.string.brink_ui_restoring_your_library_3400af))
                 }
@@ -686,12 +689,12 @@ private fun RestoreConfirmation(state: BrinkState, model: BrinkViewModel) {
                     else pluralStringResource(R.plurals.brink_msg_shows_6d8dbb, preview.shows, preview.shows),
                     pluralStringResource(R.plurals.brink_msg_playlists_35311e, preview.playlists, preview.playlists),
                     pluralStringResource(R.plurals.brink_msg_bookmarks_03c6f2, preview.bookmarks, preview.bookmarks))) },
-            confirmButton = { TextButton(onClick = model::confirmRestore, shapes = ButtonDefaults.shapes()) { Text(when {
+            confirmButton = { TextButton(onClick = model::confirmRestore, modifier = actionSize, shapes = ButtonDefaults.shapes()) { Text(when {
                 preview.fromIphone -> stringResource(R.string.brink_iphone_backup_import)
                 preview.recovery -> stringResource(R.string.brink_msg_recover_4addbf)
                 else -> stringResource(R.string.brink_msg_replace_library_d569e7)
             }) } },
-            dismissButton = { TextButton(onClick = model::cancelRestore, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(onClick = model::cancelRestore, modifier = actionSize, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 

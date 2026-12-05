@@ -34,8 +34,8 @@ class BrinkGoogleSyncTest {
 
     @After fun tearDown() { BrinkStorage.closeForTests() }
 
-    @Test fun linkedDeltaRespectsWifiOnlyUnlessListenerRequestsIt() {
-        assertFalse(BrinkGoogleSync.deltaAllowed(wifiOnly = true, metered = true, explicitlyRequested = false))
+    @Test fun linkedDeltaSyncsOnAnyNetwork() {
+        assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = true, metered = true, explicitlyRequested = false))
         assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = true, metered = true, explicitlyRequested = true))
         assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = true, metered = false, explicitlyRequested = false))
         assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = false, metered = true, explicitlyRequested = false))
@@ -276,4 +276,28 @@ class BrinkGoogleSyncTest {
         .put("bookmarks", JSONArray()).put("playlists", JSONArray())
         .put("progress", JSONObject().put("history", JSONArray()).put("resumes", JSONArray())
             .put("completed", JSONArray()).put("total", 0))
+
+    @Test fun sessionRenewsInItsLastWeekOrOnceExpired() {
+        val now = java.time.Instant.parse("2026-12-05T00:00:00Z")
+        fun session(expires: java.time.Instant) = BrinkGoogleSyncSession("user", "a@example.com", "token", expires)
+        assertTrue(BrinkGoogleSyncRenewal.due(null, now))
+        assertTrue(BrinkGoogleSyncRenewal.due(session(now.minusSeconds(60)), now))
+        assertTrue(BrinkGoogleSyncRenewal.due(session(now.plus(java.time.Duration.ofDays(6))), now))
+        assertFalse(BrinkGoogleSyncRenewal.due(session(now.plus(java.time.Duration.ofDays(8))), now))
+    }
+
+    @Test fun connectingDriveTurnsOnBackupsOnceAndKeepsTheListenersChoice() {
+        val prefs = BrinkDriveBackup.prefs(context)
+        prefs.edit().clear().commit()
+        BrinkDriveBackup.saveConnection(context, "a@example.com")
+        assertEquals("a@example.com", prefs.getString("account", null))
+        assertTrue(prefs.getBoolean("automatic", false))
+        prefs.edit().putBoolean("automatic", false).commit()
+        BrinkDriveBackup.saveConnection(context, "A@example.com")
+        assertFalse(prefs.getBoolean("automatic", true))
+        assertEquals("a@example.com", prefs.getString("account", null))
+        val other = runCatching { BrinkDriveBackup.saveConnection(context, "b@example.com") }
+        assertTrue(other.isFailure)
+        prefs.edit().clear().commit()
+    }
 }

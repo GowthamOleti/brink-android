@@ -2,6 +2,15 @@
 <resources>
     <string name="brink_backup_include_audio">Back up imported audio</string>
     <string name="brink_backup_include_audio_detail">Upload files you import to your private Google Drive storage. Existing backup versions keep their copies if you turn this off.</string>
+    <string name="brink_drive_manual_detail">Save a copy whenever you choose, or pick a saved version to restore.</string>
+    <string name="brink_drive_connected">Drive connected</string>
+    <string name="brink_drive_not_connected">Drive disconnected</string>
+    <string name="brink_drive_saved_versions">Saved versions</string>
+    <string name="brink_drive_source_drive">Google Drive backup</string>
+    <string name="brink_drive_source_manual">Manual backup</string>
+    <string name="brink_drive_source_scheduled">Scheduled backup</string>
+    <string name="brink_drive_source_sync">Previous Google library sync</string>
+    <string name="brink_drive_disconnect_detail">Saved versions will stay in Google Drive.</string>
     <string name="brink_sync_title">Google library sync</string>
     <string name="brink_sync_now">Sync now</string>
     <string name="brink_sync_off">Google library sync is off</string>

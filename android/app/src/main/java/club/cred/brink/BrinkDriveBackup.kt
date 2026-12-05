@@ -44,7 +44,8 @@ internal object BrinkDriveBackup {
 
     private fun requestSoon(context: Context) {
         val prefs = prefs(context)
-        if (!prefs.getBoolean("automatic", false) || prefs.getString("account", null) == null) return
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !prefs.getBoolean("automatic", false) ||
+            prefs.getString("account", null) == null) return
         val request = OneTimeWorkRequestBuilder<BrinkDriveBackupWorker>()
             .setInitialDelay(SOON_DELAY_MINUTES, TimeUnit.MINUTES)
             .setConstraints(constraints(prefs)).build()
@@ -60,6 +61,26 @@ internal object BrinkDriveBackup {
 
     fun prefs(context: Context) = context.getSharedPreferences("brink-drive", Context.MODE_PRIVATE)
 
+    /**
+     * Connects Drive backup and library sync to [email] once Drive permission is granted. Signing in with Google is
+     * the only step a listener takes, on a new phone or after a reinstall: automatic backups start on unless they were
+     * turned off on this installation. Off the main thread; the caller has checked the account.
+     */
+    fun connect(context: Context, email: String) {
+        saveConnection(context, email)
+        schedule(context)
+        BrinkGoogleSync.schedule(context)
+    }
+
+    internal fun saveConnection(context: Context, email: String) {
+        val prefs = prefs(context)
+        val saved = prefs.getString("account", null)
+        check(saved == null || saved.equals(email, ignoreCase = true)) { "Drive is connected to another account" }
+        val editor = prefs.edit().putString("account", saved ?: email).remove("problem")
+        if (!prefs.contains("automatic")) editor.putBoolean("automatic", true)
+        check(editor.commit())
+    }
+
     /** The caller holds [mutex]. Drive preferences are excluded from OS backup and transfer. */
     suspend fun backupCohort(context: Context): String? = withContext(Dispatchers.IO) {
         val settings = prefs(context)
@@ -73,14 +94,15 @@ internal object BrinkDriveBackup {
         .setRequestedScopes(listOf(Scope(BrinkDriveClient.SCOPE)))
         .apply { if (!email.isNullOrBlank()) setAccount(Account(email, "com.google")) }
         .build()
-    suspend fun upload(context: Context, writer: BrinkDriveClient, includeAudio: Boolean, checkOwner: () -> Unit = {}): DriveBackup {
+    suspend fun upload(context: Context, writer: BrinkDriveClient, includeAudio: Boolean,
+        source: DriveBackupSource = DriveBackupSource.Manual, checkOwner: () -> Unit = {}): DriveBackup {
         // Read before the snapshot: a change racing it is captured but still triggers the next backup.
         val revision = withContext(Dispatchers.IO) { libraryRevision(context) }
         val audio = BrinkCloudAudio.references(context, writer, uploadNew = includeAudio)
         val prepared = BrinkBackupSnapshot.afterPendingWrites(context, audio, trimCatalog = true)
         val saved = try {
             checkOwner()
-            writer.upload(prepared)
+            writer.upload(prepared, source = source)
         } finally { withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) { prepared.close() } }
         prefs(context).edit().putLong("lastBackup", System.currentTimeMillis()).putLong(REVISION_KEY, revision).remove("problem").remove(TOO_LARGE_AT_KEY).apply()
         return saved
@@ -89,7 +111,8 @@ internal object BrinkDriveBackup {
     fun schedule(context: Context) {
         val prefs = prefs(context)
         val manager = WorkManager.getInstance(context)
-        if (!prefs.getBoolean("automatic", false) || prefs.getString("account", null) == null) {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !prefs.getBoolean("automatic", false) ||
+            prefs.getString("account", null) == null) {
             manager.cancelUniqueWork(DAILY)
             manager.cancelUniqueWork(SOON)
             return
@@ -111,6 +134,7 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
     }
 
     override suspend fun doWork(): Result = BrinkDriveBackup.mutex.withLock {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return@withLock Result.success()
         val prefs = BrinkDriveBackup.prefs(applicationContext)
         val account = prefs.getString("account", null) ?: return@withLock Result.success()
         if (!prefs.getBoolean("automatic", false)) return@withLock Result.success()
@@ -127,7 +151,8 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
             }
             val client = BrinkDriveClient(authorization.accessToken!!, BrinkDriveBackup.backupCohort(applicationContext))
             brinkCheck(client.accountEmail().equals(account, ignoreCase = true), R.string.brink_ui2_drive_reconnect_account)
-            BrinkDriveBackup.upload(applicationContext, client, prefs.getBoolean("importedAudio", false))
+            BrinkDriveBackup.upload(applicationContext, client, prefs.getBoolean("importedAudio", false),
+                source = DriveBackupSource.Scheduled)
             Result.success()
         } catch (cancel: CancellationException) { throw cancel }
         catch (tooLarge: BrinkBackupJson.TooLarge) {

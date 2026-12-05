@@ -1,13 +1,18 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,7 +45,7 @@ internal fun BrinkAccountDeletionDialog(googleEmail: String?, appleSignedIn: Boo
     BrinkAlertDialog(onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.brink_account_delete_title)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                 Text(stringResource(R.string.brink_account_delete_body))
                 if (googleEmail != null) BrinkAccountChoice(stringResource(R.string.brink_account_delete_google, googleEmail), null,
                     deleteGoogle, choose) { google = it }
@@ -51,20 +56,22 @@ internal fun BrinkAccountDeletionDialog(googleEmail: String?, appleSignedIn: Boo
             }
         },
         confirmButton = {
-            TextButton(enabled = BrinkAccountDeletionPolicy.canConfirm(deleteGoogle, deleteApple, busy),
+            Button(enabled = BrinkAccountDeletionPolicy.canConfirm(deleteGoogle, deleteApple, busy),
+                shapes = ButtonDefaults.shapes(),
                 onClick = { feedback(BrinkHaptic.Confirm); onDelete(deleteGoogle, deleteApple) }) {
                 Text(stringResource(R.string.brink_account_delete))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        dismissButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable
 private fun BrinkAccountChoice(label: String, detail: String?, checked: Boolean, selectable: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().then(if (selectable) Modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onChange)
+    Row(Modifier.fillMaxWidth().then(if (selectable) Modifier.heightIn(min = 48.dp)
+        .toggleable(checked, role = Role.Checkbox, onValueChange = onChange)
         else Modifier), verticalAlignment = Alignment.CenterVertically) {
         if (selectable) Checkbox(checked, onCheckedChange = null)
-        Column(Modifier.weight(1f).padding(start = if (selectable) BrinkSpacing.medium else 0.dp)) {
+        Column(Modifier.weight(1f).padding(start = if (selectable) BrinkSpacing.space100 else 0.dp)) {
             Text(label, style = MaterialTheme.typography.titleSmall)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

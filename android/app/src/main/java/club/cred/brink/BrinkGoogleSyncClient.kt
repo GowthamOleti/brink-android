@@ -7,6 +7,7 @@ import android.util.AtomicFile
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import java.io.ByteArrayOutputStream
@@ -21,6 +22,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
@@ -34,10 +36,16 @@ internal object BrinkGoogleSyncClient {
     private const val ORIGIN = "https://brink-sync.oletigowtham8803.workers.dev"
     val available: Boolean get() = BuildConfig.GOOGLE_SYNC_CLIENT_ID.isNotEmpty()
 
-    suspend fun signIn(activity: Context): BrinkVerifiedGoogleSignIn {
+    /**
+     * [quiet] signs in again with an account that already granted Brink, without the chooser: Google shows a brief
+     * "Signing in as" notice and no tap is needed. It fails rather than asking when that isn't possible.
+     */
+    suspend fun signIn(activity: Context, quiet: Boolean = false): BrinkVerifiedGoogleSignIn {
         brinkCheck(available, R.string.brink_ui2_sync_unavailable_build)
         val nonce = request("POST", "/v1/auth/google/challenge").getString("nonce")
-        val option = GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_SYNC_CLIENT_ID)
+        val option = if (quiet) GetGoogleIdOption.Builder().setServerClientId(BuildConfig.GOOGLE_SYNC_CLIENT_ID)
+            .setFilterByAuthorizedAccounts(true).setAutoSelectEnabled(true).setNonce(nonce).build()
+        else GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_SYNC_CLIENT_ID)
             .setNonce(nonce).build()
         val credential = CredentialManager.create(activity).getCredential(activity,
             GetCredentialRequest.Builder().addCredentialOption(option).build()).credential
@@ -186,4 +194,48 @@ internal object BrinkGoogleSyncSessionStore {
     }
 
     fun clear(context: Context) = synchronized(lock) { file(context).delete() }
+}
+
+/**
+ * Brink sync sessions last 30 days and use does not extend them. Without renewal, sync stopped at Reconnect a month
+ * after sign-in until the listener signed in by hand. While the app is open, a session in its last week, or one that
+ * already expired, is replaced through a quiet Google sign-in with the same account.
+ */
+internal object BrinkGoogleSyncRenewal {
+    internal val RENEW_BEFORE: java.time.Duration = java.time.Duration.ofDays(7)
+    private const val RETRY_MS = 6 * 60 * 60 * 1000L
+    @Volatile private var lastTry = Long.MIN_VALUE
+
+    internal fun due(session: BrinkGoogleSyncSession?, now: Instant): Boolean =
+        session == null || session.expiresAt <= now.plus(RENEW_BEFORE)
+
+    suspend fun renewIfDue(activity: android.app.Activity) {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !BrinkGoogleSyncClient.available) return
+        val app = activity.applicationContext
+        val email = withContext(Dispatchers.IO) { BrinkGoogleAccounts.email(app) } ?: return
+        val saved = withContext(Dispatchers.IO) { runCatching { BrinkGoogleSyncSessionStore.read(app) }.getOrNull() }
+        if (saved != null && !saved.email.equals(email, ignoreCase = true)) return
+        if (!due(saved, Instant.now())) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (lastTry != Long.MIN_VALUE && now - lastTry < RETRY_MS) return
+        lastTry = now
+        val result = try { BrinkGoogleSyncClient.signIn(activity, quiet = true) }
+            catch (cancel: kotlinx.coroutines.CancellationException) { throw cancel }
+            catch (_: Exception) { return } // Several accounts, none authorized, or offline: Reconnect stays offered.
+        val same = result.account.email.equals(email, ignoreCase = true) &&
+            (saved == null || saved.userId == result.session.userId)
+        val kept = same && try {
+            BrinkDriveBackup.mutex.withLock {
+                withContext(Dispatchers.IO) {
+                    BrinkGoogleSync.checkOwner(app, email, result.session.userId)
+                    BrinkGoogleSyncSessionStore.save(app, result.session)
+                }
+            }
+            true
+        } catch (cancel: kotlinx.coroutines.CancellationException) { throw cancel }
+            catch (_: Exception) { false }
+        val stale = if (kept) saved else result.session
+        stale?.let { runCatching { BrinkGoogleSyncClient.revoke(it) } }
+        if (kept) withContext(Dispatchers.IO) { BrinkGoogleSync.schedule(app) }
+    }
 }

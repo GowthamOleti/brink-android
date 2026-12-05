@@ -77,6 +77,16 @@ class BrinkAppleCarryoverTest {
         BrinkStorage.closeForTests()
     }
 
+    @Test fun existingAccountCanBeManagedWithoutStartingAppleSignInOrCallingTheServer() {
+        vault.save(BrinkAppleSession(buyer, Instant.now().plusSeconds(3600)))
+        val model = model()
+        model.loadSavedSession()
+        awaitIdle(model)
+        assertTrue(model.state.value.signedIn)
+        assertFalse(model.state.value.waitingForBrowser)
+        assertTrue(requests.isEmpty())
+    }
+
     @Test fun pendingBrowserSignInSurvivesRestartAndRestoresAccessAndLibrary() {
         signInToken = null
         val first = model()

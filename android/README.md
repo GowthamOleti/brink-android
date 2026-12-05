@@ -93,6 +93,20 @@ field, the applying phone's edit generally takes precedence and recovery
 versions remain available. Apple sign-in and iOS library synchronization use
 their existing account and storage paths.
 
+New Apple sign-in is hidden in the phone UI by default. Existing sessions and
+account management are available, and iPhone backup files can still be imported.
+To test the Apple sign-in UI on a phone build, use `-Pbrink.appleSignIn=true`.
+
+Phone builds sync by default. Google sign-in asks for Drive permission once and then
+connects everything: live library sync, automatic Drive backups (on unless the listener
+turns them off) and restore. On a new phone or after a reinstall, signing in brings the
+library back. A phone that already has data, such as shows followed during onboarding,
+merges the account's library into it instead of asking which to keep; the copy saved
+before the restore can undo it. Sync sessions last 30 days, and the app renews them
+quietly in their last week. **Library Backup** still lists saved Drive versions by date
+and source for **Back up now** and manual restore. `-Pbrink.libraryCloudAutomation=false`
+builds a phone app with manual Drive backup only.
+
 ### Backup and restore behavior
 
 Versioned library files remain in private Drive app storage. Brink verifies the

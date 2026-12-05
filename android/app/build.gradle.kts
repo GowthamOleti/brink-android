@@ -45,6 +45,12 @@ android {
             }
         }
         buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"$googleSyncClient\"")
+        buildConfigField("boolean", "APPLE_SIGN_IN_ENABLED",
+            (providers.gradleProperty("brink.appleSignIn").orNull == "true").toString())
+        buildConfigField("boolean", "LIBRARY_CLOUD_AUTOMATION_ENABLED",
+            // Live sync, scheduled Drive backups and restore on sign-in are on by default; -Pbrink.libraryCloudAutomation=false
+            // builds a phone app with manual Drive backup only.
+            (providers.gradleProperty("brink.libraryCloudAutomation").orNull != "false").toString())
         val playBillingKey = providers.gradleProperty("brinkPlayBillingPublicKey")
             .orElse(providers.environmentVariable("BRINK_PLAY_BILLING_PUBLIC_KEY")).orElse("").get().trim()
         if (playPackage && playBillingKey.isNotEmpty()) {

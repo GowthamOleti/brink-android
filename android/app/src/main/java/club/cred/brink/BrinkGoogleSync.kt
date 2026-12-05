@@ -131,6 +131,7 @@ internal object BrinkGoogleSync {
         if (requested || lastChange == Long.MIN_VALUE) 0L else (lastChange + QUIET_MS - now).coerceIn(0L, QUIET_MS)
 
     fun libraryChanged() {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return
         lastLibraryChange = android.os.SystemClock.elapsedRealtime()
         mutable.compareAndSet(BrinkGoogleSyncPhase.Saved, BrinkGoogleSyncPhase.Waiting)
         BrinkDriveBackupTrigger.libraryChanged()
@@ -159,7 +160,7 @@ internal object BrinkGoogleSync {
 
     fun schedule(context: Context) {
         val manager = WorkManager.getInstance(context)
-        if (BrinkGoogleSyncClient.available && active(context)) {
+        if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED && BrinkGoogleSyncClient.available && active(context)) {
             val task = PeriodicWorkRequestBuilder<BrinkGoogleSyncWorker>(15, TimeUnit.MINUTES)
                 .setConstraints(constraints(context)).build()
             manager.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.UPDATE, task)
@@ -171,18 +172,24 @@ internal object BrinkGoogleSync {
     }
 
     fun syncSoon(context: Context) {
-        if (!BrinkGoogleSyncClient.available || !active(context)) return
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !BrinkGoogleSyncClient.available || !active(context)) return
         val task = OneTimeWorkRequestBuilder<BrinkGoogleSyncWorker>().setConstraints(constraints(context)).build()
         WorkManager.getInstance(context).enqueueUniqueWork(SOON, ExistingWorkPolicy.KEEP, task)
     }
 
-    internal fun deltaAllowed(wifiOnly: Boolean, metered: Boolean, explicitlyRequested: Boolean): Boolean =
-        !wifiOnly || !metered || explicitlyRequested
+    /**
+     * Item changes (a like, a follow, a position) are a few kilobytes, so they sync on any network and phones stay
+     * current on mobile data. Wi-Fi only holds back the whole-library copies and backups, which are megabytes.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    internal fun deltaAllowed(wifiOnly: Boolean, metered: Boolean, explicitlyRequested: Boolean): Boolean = true
 
     suspend fun observe(context: Context, model: BrinkViewModel) {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return
         val ready = model.state.map { it.loaded && !it.loadFailed && !it.playing }.distinctUntilChanged()
         combine(changed, ready) { _, canCheck -> canCheck }.collectLatest { canCheck ->
             if (!canCheck) return@collectLatest
+            connectSignedInAccount(context)
             while (currentCoroutineContext().isActive) {
                 if (recoveringOnSignIn(context)) {
                     attempt(context, model)
@@ -202,8 +209,36 @@ internal object BrinkGoogleSync {
         }
     }
 
+    @Volatile private var connectionChecked = false
+
+    /**
+     * A listener signed in before sign-in connected Drive (every phone beta install) is connected here without another
+     * step, when Google already granted Drive access to Brink. Nothing is asked: without that grant, the Library Backup
+     * screen still offers Connect. Checked once per process.
+     */
+    private suspend fun connectSignedInAccount(context: Context) {
+        if (connectionChecked) return
+        connectionChecked = true
+        val email = withContext(Dispatchers.IO) { BrinkGoogleAccounts.email(context) } ?: return
+        if (withContext(Dispatchers.IO) { BrinkDriveBackup.prefs(context).getString("account", null) } != null) return
+        try {
+            val authorization = Identity.getAuthorizationClient(context).authorize(BrinkDriveBackup.authorization(email)).await()
+            if (authorization.hasResolution() || authorization.accessToken.isNullOrBlank() ||
+                BrinkDriveClient.SCOPE !in authorization.grantedScopes) return
+            BrinkDriveBackup.mutex.withLock {
+                withContext(Dispatchers.IO) {
+                    if (!BrinkGoogleAccounts.email(context).equals(email, ignoreCase = true)) return@withContext
+                    checkOwner(context, email)
+                    BrinkDriveBackup.connect(context, email)
+                }
+            }
+        } catch (cancel: CancellationException) { throw cancel }
+        catch (_: Exception) { connectionChecked = false }
+    }
+
     /** Serializes account changes, sync, manual backups and transactional restores. */
     suspend fun attempt(context: Context, model: BrinkViewModel? = null): Boolean = BrinkDriveBackup.mutex.withLock {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return@withLock false
         val recoveryEmail = recoveryAccount(context)
         if (recoveryEmail != null && model != null && model.canCheckCloud) {
             if (!model.canApplyCloud) {
@@ -259,8 +294,10 @@ internal object BrinkGoogleSync {
                 if (BrinkGoogleSyncClient.available) mutable.value = BrinkGoogleSyncPhase.Reconnect
                 return@withLock false
             }
+            // A head missing for a library this phone synced means the account lost its pointer, not that the
+            // library is gone (deleting the account revokes this session first). This phone's library is the newest
+            // copy it knew of, so it is published again below instead of leaving sync failed.
             val head = session?.let { BrinkGoogleSyncClient.head(it) }
-            brinkCheck(session == null || head != null || local.baseline == null, R.string.brink_ui2_sync_previous_missing_kept)
             if (head?.id == local.baseline && local.owner != null && local.synced == local.revision) {
                 mutable.value = BrinkGoogleSyncPhase.Saved
                 return@withLock false
@@ -329,7 +366,7 @@ internal object BrinkGoogleSync {
             .authorize(BrinkDriveBackup.authorization(account)).await()
         val token = authorization.accessToken
         if (authorization.hasResolution() || token.isNullOrBlank()) return BrinkSignInRecovery.PermissionNeeded
-        val drive = BrinkDriveClient(token)
+        val drive = BrinkDriveClient(token, BrinkDriveBackup.backupCohort(context))
         brinkCheck(drive.accountEmail().equals(account, ignoreCase = true), R.string.brink_ui2_drive_reconnect_account)
         val session = if (BrinkGoogleSyncClient.available) withContext(Dispatchers.IO) {
             BrinkGoogleSyncSessionStore.read(context)
@@ -341,35 +378,33 @@ internal object BrinkGoogleSync {
         }
         val head = session?.let { BrinkGoogleSyncClient.head(it) }
         if (head != null && head.id == local.baseline) return BrinkSignInRecovery.Current
-        brinkCheck(session == null || head != null || local.baseline == null, R.string.brink_ui2_sync_previous_missing)
+        // The account lost its pointer to a library this phone synced: this phone holds the newest copy, and the next
+        // sync publishes it again.
+        if (session != null && head == null && local.baseline != null) return BrinkSignInRecovery.Current
         val latest = head ?: drive.latestRecovery() ?: return BrinkSignInRecovery.NoBackup
         val clean = head != null && local.baseline != null && local.revision == local.synced
         val automatically = clean || model.canAutomaticallyRecover(allowCompletedOnboarding = true)
-        val document = drive.downloadPrepared(context, latest)
-        var previewed = false
-        try {
-            BrinkCloudAudio.download(context, drive, document)
-            if (automatically) {
-                // The revision fence also protects edits made while Drive downloads the backup.
-                if (head != null) withContext(Dispatchers.IO) { saveBase(context, head, document) }
-                model.applyCloudVersion(document, local.revision, saveRecovery = !clean, refillFeeds = head == null) {
-                    checkOwner(context, account, session?.userId)
-                    BrinkStorage.saveGoogleSyncState(context, account, session?.userId, head?.id, -1,
-                        acknowledgeCurrent = head != null)
-                }
-                if (head != null) withContext(Dispatchers.IO) { keepBase(context, head.id) }
-                return BrinkSignInRecovery.Restored
-            }
+        if (!automatically) {
+            // This phone already has a library of its own, such as shows followed during onboarding after a reinstall.
+            // Merge the account's library into it rather than asking the listener to choose one: nothing on either side
+            // is dropped, the account's settings win, and the copy saved before the restore can still undo it.
             brinkCheck(model.canApplyCloud, R.string.brink_ui2_sync_restore_in_progress)
-            model.previewBackup(document) {
-                brinkCheck(BrinkGoogleAccounts.email(context).equals(account, ignoreCase = true), R.string.brink_ui2_sync_account_changed)
-                checkOwner(context, account, session?.userId)
-            }
-            previewed = true
-            return BrinkSignInRecovery.Review
-        } finally {
-            if (!previewed) withContext(Dispatchers.IO + NonCancellable) { document.close() }
+            restore(context, model, drive, session, account, head, latest, local,
+                BrinkDriveBackup.prefs(context).getBoolean("importedAudio", false))
+            return BrinkSignInRecovery.Restored
         }
+        drive.downloadPrepared(context, latest).use { document ->
+            BrinkCloudAudio.download(context, drive, document)
+            // The revision fence also protects edits made while Drive downloads the backup.
+            if (head != null) withContext(Dispatchers.IO) { saveBase(context, head, document) }
+            model.applyCloudVersion(document, local.revision, saveRecovery = !clean, refillFeeds = head == null) {
+                checkOwner(context, account, session?.userId)
+                BrinkStorage.saveGoogleSyncState(context, account, session?.userId, head?.id, -1,
+                    acknowledgeCurrent = head != null)
+            }
+            if (head != null) withContext(Dispatchers.IO) { keepBase(context, head.id) }
+        }
+        return BrinkSignInRecovery.Restored
     }
 
     private suspend fun restore(
@@ -518,6 +553,7 @@ internal object BrinkGoogleSync {
 
 class BrinkGoogleSyncWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return Result.success()
         // WorkManager enforces the configured network constraint; don't make a failed Drive snapshot block deltas.
         BrinkLinkedLibrary.synchronize(applicationContext)
         return if (BrinkGoogleSync.attempt(applicationContext)) Result.retry() else Result.success()
