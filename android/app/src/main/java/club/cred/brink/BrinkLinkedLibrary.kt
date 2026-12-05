@@ -213,11 +213,23 @@ internal object BrinkLinkedLibrary {
                 arrayOf<Any>(scope, revision))
         }
 
+        /**
+         * When this phone made the change being sent: the field's last edit, never later than now. Another phone that
+         * synced first must not lose to an older edit only because this phone came online later.
+         */
+        private fun editedAt(field: String): String {
+            val now = System.currentTimeMillis()
+            val at = BrinkStorage.editTime(db, field)?.takeIf { it in 1..now } ?: now
+            return timestamp.format(Instant.ofEpochMilli(at))
+        }
+
+        private fun fieldOf(kind: String) = if (kind == "follow") "followed" else "liked"
+
         private fun captureItem(kind: String, key: String, local: String, value: JSONObject) {
             val previous = item(kind, key)
             if (previous?.value != null) return
             val revision = UUID.randomUUID().toString()
-            val time = if (previous == null && seeding) SEED_TIME else timestamp.format(Instant.now())
+            val time = if (previous == null && seeding) SEED_TIME else editedAt(fieldOf(kind))
             enqueue(kind, key, revision, "upsert", time, value)
             put(kind, key, Item(local, value.toString(), time, revision, ""))
         }
@@ -239,7 +251,7 @@ internal object BrinkLinkedLibrary {
                         continue
                     }
                     val revision = UUID.randomUUID().toString()
-                    val time = timestamp.format(Instant.now())
+                    val time = editedAt(fieldOf(kind))
                     val old = JSONObject(value)
                     if (kind == "follow" && feedKey(old.optString("feedURL")) == null ||
                         kind != "follow" && !publicEpisode(old)) continue
@@ -284,7 +296,7 @@ internal object BrinkLinkedLibrary {
                     .put("positionMs", bookmark.positionMs).put("note", bookmark.note).put("excerpt", bookmark.excerpt)
                 val old = previous?.value?.let(::JSONObject)
                 if (old != null && old.optString("note") == bookmark.note && old.optString("excerpt") == bookmark.excerpt) continue
-                val time = if (previous == null && seeding) SEED_TIME else timestamp.format(Instant.now())
+                val time = if (previous == null && seeding) SEED_TIME else editedAt("bookmarks")
                 val mutation = UUID.randomUUID().toString()
                 enqueue("bookmark", id, mutation, "upsert", time, payload)
                 put("bookmark", id, Item(bookmark.episodeId, payload.toString(), time, mutation, ""))
@@ -300,7 +312,7 @@ internal object BrinkLinkedLibrary {
                 // An unreadable catalog row is not evidence that a bookmark was deleted.
                 if ((local to old.getLong("positionMs")) in localKeys || !publicEpisode(old.getJSONObject("episode"))) continue
                 val mutation = UUID.randomUUID().toString()
-                val time = timestamp.format(Instant.now())
+                val time = editedAt("bookmarks")
                 enqueue("bookmark", key, mutation, "delete", time,
                     old.apply { remove("note"); remove("excerpt") })
                 put("bookmark", key, Item(local, null, time, mutation, ""))
@@ -327,7 +339,7 @@ internal object BrinkLinkedLibrary {
                 val fingerprint = playlistIdentity(name, portable)
                 val old = item("playlist", key)
                 if (old?.value == fingerprint) continue
-                val time = if (old == null && seeding) SEED_TIME else timestamp.format(Instant.now())
+                val time = if (old == null && seeding) SEED_TIME else editedAt("playlists")
                 val revision = UUID.randomUUID().toString()
                 val manifest = encodeChunks("playlist", revision, "linked-playlist-chunk-v1", portable, time)
                     .put("kind", "linked-playlist-v1").put("playlistID", native).put("name", name)
@@ -338,7 +350,7 @@ internal object BrinkLinkedLibrary {
                 buildList { while (it.moveToNext()) if (it.getString(0) !in live) add(it.getString(0) to it.getString(1)) }
             }
             for ((key, id) in deleted) {
-                val time = timestamp.format(Instant.now())
+                val time = editedAt("playlists")
                 val revision = UUID.randomUUID().toString()
                 enqueue("playlist", key, revision, "delete", time, JSONObject().put("kind", "linked-playlist-v1").put("playlistID", id))
                 put("playlist", key, Item(id, null, time, revision, ""))
@@ -373,7 +385,7 @@ internal object BrinkLinkedLibrary {
             val data = payload.toString()
             if (previous != null && equivalent(JSONObject(previous.value ?: "{}"), payload)) return
             val revision = UUID.randomUUID().toString()
-            val time = if (previous == null && seeding) SEED_TIME else timestamp.format(Instant.now())
+            val time = if (previous == null && seeding) SEED_TIME else editedAt("folders")
             enqueue("folder", "podcast-folders", revision, "upsert", time, payload)
             put("folder", "podcast-folders", Item(null, data, time, revision, ""))
         }
@@ -453,6 +465,8 @@ internal object BrinkLinkedLibrary {
                     return
                 }
             }
+            // Writing another phone's change here is not an edit made now on this phone.
+            BrinkStorage.appliedEdit(Instant.parse(change.getString("clientModifiedAt")).toEpochMilli())
             when {
                 kind == "follow" && tag == "follow" -> {
                     val feed = payload.getString("feedURL")

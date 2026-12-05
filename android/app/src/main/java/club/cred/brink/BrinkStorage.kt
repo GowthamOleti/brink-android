@@ -46,6 +46,8 @@ internal object BrinkStorage {
     private var transactionActive = false
     /** Set when a sync apply has written the merged version's edit times; its writes are not new edits. */
     private var editTimesReplaced = false
+    /** Set while another phone's linked-library change is applied: its edit time, not this moment, dates the write. */
+    private var appliedEditAt = 0L
     private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "playback-position", "download-owner", "catalog-format")
     private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/") || name.startsWith("archive-v1/")
     private fun catalogRecord(name: String): Boolean = name == "catalog" || name.startsWith("catalog-v3/")
@@ -477,7 +479,7 @@ internal object BrinkStorage {
             val result = action()
             googleChanged = googleSyncChanges()
             if (googleChanged) db.execSQL("UPDATE google_sync_state SET revision = revision + 1 WHERE id = 1")
-            if (googleChanged && !editTimesReplaced) stampEdits(db, editedFields(), System.currentTimeMillis())
+            if (googleChanged && !editTimesReplaced) stampEdits(db, editedFields(), appliedEditAt.takeIf { it > 0 } ?: System.currentTimeMillis())
             db.setTransactionSuccessful()
             successful = true
             result
@@ -506,6 +508,7 @@ internal object BrinkStorage {
                 rollbackActions.clear()
                 changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false
                 editTimesReplaced = false
+                appliedEditAt = 0
             }
         }
     }
@@ -559,6 +562,16 @@ internal object BrinkStorage {
         for (field in fields) db.execSQL("INSERT INTO google_sync_edits(field, at) VALUES(?, ?) " +
             "ON CONFLICT(field) DO UPDATE SET at = max(at, excluded.at)", arrayOf<Any>(field, at))
     }
+
+    /** Dates this transaction's writes with another phone's edit time instead of now. Must run inside a transaction. */
+    internal fun appliedEdit(at: Long) {
+        check(transactionActive) { "An applied edit time needs a transaction" }
+        appliedEditAt = maxOf(appliedEditAt, at.coerceIn(1, System.currentTimeMillis()))
+    }
+
+    /** When this phone last edited [field], or null if it has no record of an edit. Must run under the storage lock. */
+    internal fun editTime(db: SQLiteDatabase, field: String): Long? =
+        db.rawQuery("SELECT at FROM google_sync_edits WHERE field = ?", arrayOf(field)).use { if (it.moveToFirst()) it.getLong(0) else null }
 
     /** When this phone last edited each sync document field, in epoch milliseconds. */
     internal fun syncEditTimes(context: Context): JSONObject = synchronized(lock) {
