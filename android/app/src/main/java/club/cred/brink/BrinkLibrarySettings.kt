@@ -84,9 +84,14 @@ data class BrinkLibrarySettings(
     internal fun withPlaylistFolderColor(key: String, color: Int?): BrinkLibrarySettings =
         copy(playlistFolderColors = if (color == null) playlistFolderColors - key else playlistFolderColors + (key to color))
 
-    /** Directory storefront actually used: chosen region, else the device's, else India (the previous fixed value). */
-    fun storefront(locale: Locale = Locale.getDefault()): String = region.ifEmpty {
-        locale.country.lowercase(Locale.ROOT).takeIf { it.matches(Regex("[a-z]{2}")) } ?: "in"
+    /**
+     * Directory storefront actually used. A chosen region always wins. Blank ("Device region") follows where the phone
+     * is: network country, then SIM, then locale, limited to Apple-served storefronts. India (the previous fixed
+     * value) is the last resort.
+     */
+    fun storefront(locale: Locale = Locale.getDefault(), network: String? = BrinkDeviceCountry.network,
+        sim: String? = BrinkDeviceCountry.sim): String = region.ifEmpty {
+        BrinkStorefrontCountry.resolve(network, sim, locale.country)
     }
     companion object {
         const val MAX_SHOWS = 5_000
@@ -163,6 +168,8 @@ internal object BrinkLibrarySettingsCodec {
 /** One small record in brink-native. Read on the persistence worker; the UI keeps the last snapshot. */
 internal class BrinkLibrarySettingsStore(context: Context) {
     private val preferences = BrinkStorage.preferences(context.applicationContext, "brink-native")
+    // The launch settings read builds a store on a worker, so the one-time telephony read stays off the main thread.
+    init { BrinkDeviceCountry.prime(context) }
     fun snapshot(): BrinkLibrarySettings = preferences.getString(KEY, null)?.let { raw ->
         runCatching { BrinkLibrarySettingsCodec.decode(JSONObject(raw)) }.getOrNull()
     } ?: BrinkLibrarySettings()

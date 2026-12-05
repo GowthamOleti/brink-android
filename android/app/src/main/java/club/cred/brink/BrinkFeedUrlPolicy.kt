@@ -9,12 +9,14 @@ import java.util.Locale
  * https URL the repository accepts. Anything without a host gives null, so Follow stays disabled.
  */
 internal object BrinkFeedUrlPolicy {
-    private val appScheme = Regex("^(feed|pcast|podcast|itpc):(//)?", RegexOption.IGNORE_CASE)
+    private val appScheme = Regex("^(feed|pcast|podcast|itpc|itms-pcast):(//)?", RegexOption.IGNORE_CASE)
     private val webScheme = Regex("^https?://", RegexOption.IGNORE_CASE)
 
     fun normalize(text: String): String? {
         var value = text.trim()
-        if (value.isEmpty() || value.any(Char::isWhitespace)) return null
+        // A share sheet often hands over "Title https://…"; take the link.
+        if (value.any(Char::isWhitespace)) value = value.split(Regex("\\s+")).last().takeIf { "://" in it } ?: return null
+        if (value.isEmpty()) return null
         appScheme.find(value)?.let { scheme ->
             val rest = value.substring(scheme.range.last + 1)
             value = if (webScheme.containsMatchIn(rest)) rest else "https://$rest"

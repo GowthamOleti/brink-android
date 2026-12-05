@@ -54,7 +54,8 @@ import androidx.core.view.WindowCompat
 
 @Composable
 internal fun PlayerScreen(state: BrinkState, model: BrinkViewModel, playColor: Color,
-    onClose: () -> Unit, onShow: (String) -> Unit, openEpisode: (String) -> Unit) {
+    onClose: () -> Unit, onShow: (String) -> Unit, openEpisode: (String) -> Unit,
+    youTubeEmbed: (@Composable (Modifier) -> Unit)? = null) {
     val episode = state.current ?: return
     val fold = brinkWindowFold()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -65,14 +66,15 @@ internal fun PlayerScreen(state: BrinkState, model: BrinkViewModel, playColor: C
         } else null
         val padding = if (split == null) BrinkAdaptivePolicy.singlePane(maxWidth.value, maxHeight.value, fold, rtl).paddingValues()
             else PaddingValues(0.dp)
-        PlayerContent(episode, state, model, playColor, onClose, onShow, openEpisode, layout, split,
+        PlayerContent(episode, state, model, playColor, onClose, onShow, openEpisode, layout, split, youTubeEmbed,
             Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).clipToBounds())
     }
 }
 
 @Composable
 private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewModel, playColor: Color, onClose: () -> Unit, onShow: (String) -> Unit,
-    openEpisode: (String) -> Unit, layout: BrinkPlayerLayout, split: BrinkFoldSplit?, modifier: Modifier) {
+    openEpisode: (String) -> Unit, layout: BrinkPlayerLayout, split: BrinkFoldSplit?,
+    youTubeEmbed: (@Composable (Modifier) -> Unit)?, modifier: Modifier) {
     val haptic = LocalBrinkHaptic.current
     val coverTop = LocalBrinkCoverTop.current
     val feedback = LocalBrinkFeedback.current
@@ -85,7 +87,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     var panel by rememberSaveable(episode.id) { mutableStateOf<String?>(null) }
     var transcriptVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
     val readingPane = layout == BrinkPlayerLayout.ReadingPane || layout == BrinkPlayerLayout.Book
-    val showVideo = state.current?.id == episode.id && state.videoWidth > 0 && state.videoHeight > 0 && !state.playbackSettings.videoAsAudio
+    // A YouTube episode lays out like a video podcast, with YouTube's embed in the artwork slot.
+    val showVideo = youTubeEmbed != null ||
+        (state.current?.id == episode.id && state.videoWidth > 0 && state.videoHeight > 0 && !state.playbackSettings.videoAsAudio)
     var inlineNotes by rememberSaveable(episode.id) { mutableStateOf(false) }
     var notesSheet by rememberSaveable(episode.id) { mutableStateOf(false) }
     androidx.activity.compose.BackHandler(enabled = inlineNotes || transcriptVisible) {
@@ -432,9 +436,12 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = insets.calculateTopPadding() + BrinkPlayerButtonLayout.extraArtworkTopSpacing(compact, showVideo).dp,
                 bottom = insets.calculateBottomPadding() + BrinkSpacing.large),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(if (hasChapters) BrinkSpacing.small else spacing.titleGapDp.dp)) {
+                // A YouTube video sits in the middle of the space above the controls rather than at its top.
+                verticalArrangement = Arrangement.spacedBy(if (hasChapters) BrinkSpacing.space50 else spacing.titleGapDp.dp,
+                    if (youTubeEmbed != null) Alignment.CenterVertically else Alignment.Top)) {
                 item(key = "artwork") {
-                    if (showVideo) BrinkVideoSurface(state, model, compact)
+                    if (youTubeEmbed != null) youTubeEmbed(if (compact) Modifier.widthIn(max = 320.dp) else Modifier)
+                    else if (showVideo) BrinkVideoSurface(state, model, compact)
                     else PlayerArtwork(displayedArtwork, artworkLimit, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player), edgeToEdge = stacked) { onShow(episode.showId) }
                 }
                 if (!chapterInControls) item(key = "title") {

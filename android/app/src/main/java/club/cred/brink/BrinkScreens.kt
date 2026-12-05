@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
@@ -51,7 +50,7 @@ internal fun HomeScreen(state: BrinkState, model: BrinkViewModel, play: (Episode
 }
 
 @Composable
-private fun ShowRow(show: Show, onShow: (String) -> Unit) {
+private fun ShowRow(show: Show, onShow: (String) -> Unit, follow: BrinkDiscoverActions? = null, highlight: String? = null) {
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
     var preview by rememberSaveable(show.id) { mutableStateOf(false) }
@@ -61,8 +60,9 @@ private fun ShowRow(show: Show, onShow: (String) -> Unit) {
         leadingContent = {
             Cover(show.artwork, size = 56.dp, artworkUrl = show.artworkUrl)
         },
-        content = { Text(show.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-        supportingContent = { Text(show.publisher, maxLines = 1, overflow = TextOverflow.Ellipsis) })
+        content = { Text(rememberBrinkSearchHighlight(show.title, highlight), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        supportingContent = { Text(show.publisher, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        trailingContent = follow?.let { actions -> { BrinkDiscoverFollow(show, actions) } })
     if (preview) BrinkAlertDialog(onDismissRequest = { preview = false },
         title = { Text(show.title) },
         text = { Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
@@ -72,40 +72,6 @@ private fun ShowRow(show: Show, onShow: (String) -> Unit) {
         } },
         confirmButton = { TextButton(onClick = { preview = false; onShow(show.id) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_open_show)) } },
         dismissButton = { TextButton(onClick = { preview = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
-}
-
-@Composable
-private fun BrinkFeaturedSearchShow(show: Show, followed: Boolean, onOpen: () -> Unit, onFollow: (() -> Unit)?) {
-    val colors = rememberInboxButtonColors(show.artwork, show.artworkUrl)
-    val artwork: @Composable () -> Unit = {
-        Cover(show.artwork, artworkUrl = show.artworkUrl, size = 104.dp, cornerRadius = 16.dp)
-    }
-    val identity: @Composable (Modifier) -> Unit = { modifier ->
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(show.title, style = MaterialTheme.typography.titleLargeEmphasized)
-            if (show.publisher.isNotBlank() && !show.publisher.equals(show.title, true)) {
-                Text(show.publisher, style = MaterialTheme.typography.bodyMedium)
-            }
-            if (onFollow != null) FilledTonalButton(onClick = onFollow, shapes = ButtonDefaults.shapes(),
-                modifier = Modifier.padding(top = 6.dp), colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = colors.onPrimaryContainer, contentColor = colors.primaryContainer)) {
-                Icon(if (followed) BrinkSymbols.Check else BrinkSymbols.Add, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(if (followed) brinkUiLabel("Following") else stringResource(R.string.brink_ui_follow_641d1e))
-            }
-        }
-    }
-    Surface(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-        shape = MaterialTheme.shapes.extraLarge, color = colors.primaryContainer, contentColor = colors.onPrimaryContainer) {
-        BoxWithConstraints(Modifier.padding(16.dp)) {
-            if (maxWidth < 280.dp || LocalDensity.current.fontScale >= 1.4f) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { artwork(); identity(Modifier.fillMaxWidth()) }
-            } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                artwork()
-                identity(Modifier.weight(1f))
-            }
-        }
-    }
 }
 
 private enum class SearchResultsFilter { All, Shows, Episodes }
@@ -128,10 +94,9 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     var resultsFilter by rememberSaveable { mutableStateOf(SearchResultsFilter.All) }
     var addingFeed by rememberSaveable { mutableStateOf(false) }
     var feedUrl by rememberSaveable { mutableStateOf("") }
-    var addingYouTube by rememberSaveable { mutableStateOf(false) }
     var youtubeExpanded by rememberSaveable { mutableStateOf(false) }
-    var youtubeUrl by rememberSaveable { mutableStateOf<String?>(null) }
-    var youtubeTitle by rememberSaveable { mutableStateOf<String?>(null) }
+    // A link put into the field by Brink (the RSS dialog, a YouTube directory row) is read at once, not after typing settles.
+    var insertedLink by rememberSaveable { mutableStateOf<String?>(null) }
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
     val query = input.text.toString().trim()
@@ -144,8 +109,35 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     val likedChartGenres = rememberBrinkLikedChartGenres(state, model, showCharts && searchable)
     val chartCategories = remember(interests, likedChartGenres) { BrinkPodcastCharts.categories(interests, likedChartGenres) }
     var chartRefresh by remember(storefront) { mutableIntStateOf(0) }
-    val charts = rememberBrinkSearchCharts(model, storefront, chartCategories, showCharts && searchable, offline, chartRefresh)
+    var discoverGenre by rememberSaveable { mutableStateOf<Int?>(null) }
+    var choosingCategory by rememberSaveable { mutableStateOf(false) }
+    val selectedCategory = remember(discoverGenre) { discoverGenre?.let(BrinkPodcastCharts::category) }
+    val shelfCategories = remember(chartCategories) { BrinkPodcastCharts.shelves(chartCategories) }
+    val categoryPills = remember(chartCategories) { BrinkPodcastCharts.pills(chartCategories) }
+    val loadedCategories = remember(shelfCategories, selectedCategory) {
+        (shelfCategories + listOfNotNull(selectedCategory)).distinctBy(BrinkChartCategory::genre)
+    }
+    val charts = rememberBrinkSearchCharts(model, storefront, loadedCategories, showCharts && searchable, offline, chartRefresh)
+    val followedFeeds = remember(state.shows, state.followed) {
+        state.shows.asSequence().filter { it.id in state.followed && it.feedUrl.isNotBlank() }
+            .mapTo(HashSet()) { it.feedUrl.trim().lowercase() }
+    }
+    val followState = rememberUpdatedState(state)
+    val discoverActions = remember(model, followedFeeds, state.followed, openChartShow) {
+        BrinkDiscoverActions(open = openChartShow,
+            followed = { show -> show.id in state.followed || show.feedUrl.trim().lowercase() in followedFeeds },
+            follow = follow@{ show ->
+                val current = followState.value
+                if (current.restoring || current.bulkWorking) return@follow
+                if (current.shows.any { it.id == show.id }) model.follow(show.id)
+                else if (show.feedUrl.isNotBlank()) model.addFeed(show.feedUrl)
+            })
+    }
+    val searchLink = remember(query) { brinkSearchLink(query) }
+    val linkOwnsResults = searchLink?.explicit == true
     LaunchedEffect(query, offline, searchable) {
+        // A pasted link is not a directory search term.
+        if (linkOwnsResults) { model.stopSearch(); return@LaunchedEffect }
         if (offline) {
             if (!wasOffline) model.stopSearch()
             wasOffline = true
@@ -155,14 +147,20 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             model.searchRemote(query, immediate = reconnected)
         }
     }
-    val youtubeChannels = remember(query, category) { if (category == "All") BrinkYouTubeDirectory.matching(query) else emptyList() }
-    val youtubeSource = remember(query) { BrinkYouTubeCatalog.source(query) }
+    val youtubeChannels = remember(query, category) {
+        if (category == "All" && searchLink == null) BrinkYouTubeDirectory.matching(query) else emptyList()
+    }
+    fun putLink(link: String) {
+        insertedLink = link
+        input.edit { replace(0, length, link) }
+    }
     val requestKey = BrinkSearchPolicy.requestKey(query)
     val remote = state.searchShows.takeIf { state.searchQuery == requestKey }.orEmpty()
+    val correction = state.searchCorrection.takeIf { state.searchQuery == requestKey }
     // The last results seed the next visit: leaving Search drops its index, and coming back from a show used to
     // show online results first, then the library's matches seconds later, losing the scroll position.
     val resultsMemory = BrinkPageMemory.key("search")
-    val derived by produceState(BrinkPageMemory.get(resultsMemory) ?: BrinkSearchPresentation(), query, category, state.shows, state.catalogVersion, state.restoring, state.followed, remote) {
+    val derived by produceState(BrinkPageMemory.get(resultsMemory) ?: BrinkSearchPresentation(), query, category, state.shows, state.catalogVersion, state.restoring, state.followed, remote, correction) {
         if (query.isEmpty()) {
             value = BrinkSearchPresentation()
             return@produceState
@@ -172,7 +170,8 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         try {
             val results = model.readCatalog { app, check ->
                 BrinkSearchPolicy.results(query, category, state.shows, state.followed, remote,
-                    episodeSource = { BrinkCatalogStore.browsePreviews(app, checkCurrent = check) }, checkActive = check)
+                    episodeSource = { BrinkCatalogStore.browsePreviews(app, checkCurrent = check) }, checkActive = check,
+                    correction = correction)
             }
             value = BrinkPageMemory.remember(resultsMemory, BrinkSearchPresentation(query, category, results))
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
@@ -194,7 +193,11 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             action()
         }
     }
-    val submitSearch: () -> Unit = { model.searchRemote(currentQuery, immediate = true); model.recordSearch(currentQuery); focus.clearFocus(); keyboard?.hide() }
+    val submitSearch: () -> Unit = {
+        // A link is previewed by its card; it is neither a directory search nor a recent search.
+        if (brinkSearchLink(currentQuery)?.explicit != true) { model.searchRemote(currentQuery, immediate = true); model.recordSearch(currentQuery) }
+        focus.clearFocus(); keyboard?.hide()
+    }
     val openShow: (String) -> Unit = {
         model.recordSearch(currentQuery)
         focus.clearFocus()
@@ -233,23 +236,24 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
                     }
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_follow_an_rss_feed_2c49dc)) },
                         leadingIcon = { Icon(BrinkSymbols.AddLink, null) }, onClick = { optionsOpen = false; leaveSearch { addingFeed = true } })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_youtube_open_link)) },
-                        leadingIcon = { Icon(BrinkSymbols.PlayCircleOutline, null) }, onClick = { optionsOpen = false; leaveSearch { addingYouTube = true } })
                 }
             }
         }
     }
+    val searchFollowActions = remember(discoverActions) {
+        BrinkDiscoverActions(open = { openShow(it.id) }, follow = discoverActions.follow, followed = discoverActions.followed)
+    }
     val mixedResults = query.isNotEmpty() && shows.isNotEmpty() && (episodes.isNotEmpty() || directoryEpisodes.isNotEmpty())
     val activeFilter = if (mixedResults) resultsFilter else SearchResultsFilter.All
     val hasResults = shows.isNotEmpty() || episodes.isNotEmpty() || directoryEpisodes.isNotEmpty() ||
-        youtubeChannels.isNotEmpty() || youtubeSource != null
+        youtubeChannels.isNotEmpty() || linkOwnsResults
     val failure = state.searchError.takeIf { state.searchQuery == requestKey }?.let { stringResource(it) }
     val loading = !ready || !offline && (state.searching || state.searchQuery != requestKey)
     val retry: () -> Unit = { model.searchRemote(query, immediate = true) }
     val results: LazyListScope.() -> Unit = results@{
         if (query.isEmpty()) {
             if (state.searchHistory.isNotEmpty()) {
-                item(key = "recent-heading") { Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically) {
+                item(key = "recent-heading") { Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.brink_ui_recent_searches_228c84), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     TextButton(onClick = { leaveSearch { clearingHistory = true } }) { Text(stringResource(R.string.brink_ui_clear_all_29a390)) }
                 } }
@@ -261,8 +265,23 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             }
             return@results
         }
+        if (searchLink != null) item(key = "search-link:${searchLink.link}") {
+            BrinkSearchLinkCard(searchLink, model, settleDelayMs = if (insertedLink == searchLink.link) 0L else 800L,
+                modifier = Modifier.padding(top = BrinkSpacing.space100, bottom = BrinkSpacing.space100),
+                onOpen = { id ->
+                    // Only while the field still holds this link; the listener may have typed on since.
+                    if (brinkSearchLink(currentQuery)?.link == searchLink.link) {
+                        focus.clearFocus()
+                        model.stopSearch()
+                        input.edit { replace(0, length, "") }
+                        leaveSearch { show(id) }
+                    }
+                })
+        }
+        // The card owns an explicit link's result and any retry, as on iOS.
+        if (linkOwnsResults) return@results
         if (mixedResults) item(key = "result-types") {
-            LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.large), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+            LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space200), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 items(SearchResultsFilter.entries) { option ->
                     BrinkFilterPill(selected = activeFilter == option,
                         onClick = { resultsFilter = option },
@@ -271,7 +290,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             }
         }
         if (category != "All") item(key = "clear-category") {
-            Box(Modifier.padding(horizontal = BrinkSpacing.large)) {
+            Box(Modifier.padding(horizontal = BrinkSpacing.space200)) {
                 BrinkFilterPill(selected = true, onClick = { category = "All" }, label = {
                     Text(stringResource(R.string.brink_design_clear_category, brinkUiLabel(category)))
                 })
@@ -280,51 +299,45 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         if (searchable) when {
             offline -> item(key = "search-offline") {
                 BrinkOfflineState(stringResource(if (hasResults) R.string.brink_empty_offline_saved_results
-                    else R.string.brink_empty_offline_search), hasContent = hasResults)
+                    else R.string.brink_empty_offline_search), hasContent = hasResults, centerInList = true)
             }
             failure != null -> item(key = "search-failure") {
                 val title = stringResource(R.string.brink_ui_online_results_unavailable_d85aa9)
                 val action = stringResource(R.string.brink_ui_retry_942087)
                 if (hasResults) BrinkCollectionStatus(title, failure, BrinkSymbols.CloudOff, BrinkEmptyStyle.Search,
                     BrinkSymbols.Refresh, action, retry)
-                else EmptyCollection(title, failure, BrinkSymbols.CloudOff, BrinkEmptyStyle.Search) {
+                else EmptyCollection(title, failure, BrinkSymbols.CloudOff, BrinkEmptyStyle.Search, centerInList = true) {
                     BrinkEmptyAction(action, BrinkSymbols.Refresh, retry)
                 }
             }
         }
         if (loading && !offline && !hasResults && failure == null) item(key = "search-loading") {
             Column {
-                Box(Modifier.padding(horizontal = BrinkSpacing.large)
-                    .padding(top = BrinkSpacing.large, bottom = BrinkSpacing.medium)) {
+                Box(Modifier.padding(horizontal = BrinkSpacing.space200)
+                    .padding(top = BrinkSpacing.space200, bottom = BrinkSpacing.space100)) {
                     BrinkSkeletonLine(.36f, 20.dp)
                 }
                 BrinkRowSkeletons()
             }
         }
-        if (shows.isNotEmpty() && activeFilter != SearchResultsFilter.Episodes) {
-            item(key = "search-shows-title") {
-                SectionHeading(stringResource(R.string.brink_design_search_shows), topSpacing = BrinkSpacing.large)
-            }
-            itemsIndexed(shows, key = { _, row -> "show-${row.id}" }) { index, show ->
-                if (index == 0 && show.title.equals(query, ignoreCase = true) && activeFilter == SearchResultsFilter.All) {
-                    val known = state.shows.any { it.id == show.id }
-                    val followed = show.id in state.followed
-                    // Tapping "Following" here unfollowed at once with no word; it asks first, as on the show page.
-                    var confirmUnfollow by remember(show.id) { mutableStateOf(false) }
-                    val follow: (() -> Unit)? = if (!state.restoring && !state.bulkWorking && (known || show.feedUrl.isNotBlank())) {
-                        {
-                            if (followed) { feedback(BrinkHaptic.Press); confirmUnfollow = true }
-                            else { feedback(BrinkHaptic.Confirm); if (known) model.follow(show.id) else model.addFeed(show.feedUrl) }
-                        }
-                    } else null
-                    if (confirmUnfollow) BrinkUnfollowDialog(show, model) { confirmUnfollow = false }
-                    BrinkFeaturedSearchShow(show, followed, onOpen = { openShow(show.id) }, onFollow = follow)
-                } else ShowRow(show, openShow)
-            }
+        if (correction != null && hasResults) item(key = "search-correction") {
+            BrinkSearchCorrectionBanner(correction, onUse = { feedback(BrinkHaptic.Selection); input.edit { replace(0, length, correction) } })
         }
-        if (youtubeSource != null) item(key = "youtube-search-link") {
-            TextButton(onClick = { leaveSearch { youtubeTitle = null; youtubeUrl = youtubeSource.url } }, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Text(stringResource(R.string.brink_youtube_open_link))
+        val highlight = correction ?: query
+        // The first show heads the page when the listener plainly named it, typos and all.
+        val topShow = shows.firstOrNull()?.takeIf { activeFilter != SearchResultsFilter.Episodes && ready &&
+            listOfNotNull(query, correction).any { typed -> BrinkSearchUnderstanding.leads(typed, BrinkSearchPolicy.normalizedText(it.title)) } }
+        if (topShow != null) item(key = "top-result-${topShow.id}") {
+            BrinkSearchTopResult(topShow, highlight, searchFollowActions)
+        }
+        val listedShows = if (topShow != null) shows.drop(1) else shows
+        if (listedShows.isNotEmpty() && activeFilter != SearchResultsFilter.Episodes) {
+            item(key = "search-shows-title") {
+                SectionHeading(stringResource(if (topShow != null) R.string.brink_design_search_more_shows else R.string.brink_design_search_shows),
+                    topSpacing = BrinkSpacing.space200)
+            }
+            items(listedShows, key = { row -> "show-${row.id}" }) { show ->
+                ShowRow(show, openShow, follow = searchFollowActions, highlight = highlight)
             }
         }
         if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${derived.results.episodeMatches} results") }
@@ -342,16 +355,16 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             val colors = remember(sampled) { brinkSoftPastelColors(sampled) }
             BrinkFeedEpisodeCard(row.title, row.showTitle, cover, row.artworkUrl,
                 onOpen = { feedback(BrinkHaptic.Press); openDirectoryEpisode(row) }, onShow = null,
-                modifier = Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small),
+                modifier = Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
                 compact = state.librarySettings.inbox.compact, metadata = details.takeIf(String::isNotBlank),
                 palette = colors.takeUnless { LocalBrinkDarkTheme.current })
         }
         brinkYouTubeDirectory(youtubeChannels, youtubeExpanded, toggleExpanded = { youtubeExpanded = !youtubeExpanded },
-            open = { channel -> leaveSearch { youtubeTitle = channel.name; youtubeUrl = channel.webUrl } })
+            open = { channel -> feedback(BrinkHaptic.Selection); putLink(channel.webUrl) })
         if (searchable && !offline && !loading && !hasResults && failure == null) {
             item(key = "search-empty") {
                 EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619),
-                    stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
+                    stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4), BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { input.edit { replace(0, length, "") } }
                 }
             }
@@ -363,7 +376,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         val inputKeyboard = LocalSoftwareKeyboardController.current
         SearchBarDefaults.InputField(textFieldState = input, searchBarState = searchBar,
             onSearch = { submitSearch(); inputKeyboard?.hide() }, modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.brink_design_search_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { BrinkSearchTicker() },
             leadingIcon = {
                 if (searchExpanded) IconButton(onClick = { searchScope.launch { searchBar.animateToCollapsed() } }, shapes = IconButtonDefaults.shapes()) {
                     Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
@@ -380,8 +393,8 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     }
     LazyColumn(Modifier.fillMaxSize().imePadding(), state = searchList, contentPadding = brinkPageContentPadding()) {
         item(key = "search-header") {
-            Column(Modifier.padding(start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.medium),
-                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+            Column(Modifier.padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space100),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 BrinkPageHeader(
                     title = if (showCharts) brinkUiLabel("Discover") else brinkUiLabel("Search"),
                     onProfile = openProfile,
@@ -392,15 +405,26 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             }
         }
         if (showCharts) {
-            if (searchable) brinkSearchCharts(storefront, state.librarySettings.region, chartCategories, charts, offline,
+            if (searchable) brinkSearchCharts(storefront, state.librarySettings.region, categoryPills, shelfCategories,
+                selectedCategory, charts, offline, discoverActions,
+                onCategory = { category ->
+                    discoverGenre = category?.genre
+                    searchScope.launch { searchList.scrollToItem(0) }
+                },
+                onAllCategories = { choosingCategory = true },
                 onRegion = { region -> model.updateLibrarySettings { it.copy(region = region) } },
-                retry = { chartRefresh++ }, openShow = openChartShow)
+                retry = { chartRefresh++ })
         } else if (!searchExpanded) results()
     }
+    androidx.activity.compose.BackHandler(showCharts && selectedCategory != null && !searchExpanded) { discoverGenre = null }
+    if (choosingCategory) BrinkDiscoverCategoriesSheet(onPick = { category ->
+        discoverGenre = category.genre
+        searchScope.launch { searchList.scrollToItem(0) }
+    }, onDismiss = { choosingCategory = false })
     val docked = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
     val expandedResults: @Composable ColumnScope.() -> Unit = {
         val sizing = if (docked) Modifier.heightIn(max = 420.dp) else Modifier.weight(1f)
-        LazyColumn(sizing.fillMaxWidth(), state = expandedResultsList, contentPadding = PaddingValues(bottom = BrinkSpacing.large),
+        LazyColumn(sizing.fillMaxWidth(), state = expandedResultsList, contentPadding = PaddingValues(bottom = BrinkSpacing.space200),
             content = results)
     }
     if (docked) ExpandedDockedSearchBar(searchBar, searchInput, content = expandedResults)
@@ -410,11 +434,14 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         confirmButton = { TextButton(onClick = { clearingHistory = false; model.clearSearchHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
         dismissButton = { TextButton(onClick = { clearingHistory = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (addingFeed) {
-        val source = remember(feedUrl) { BrinkYouTubeCatalog.source(feedUrl) }
         val normalizedFeed = remember(feedUrl) { BrinkFeedUrlPolicy.normalize(feedUrl) }
+        // The link goes into Search, whose card previews the show (or asks for its password) before Add.
         val submit = {
             haptic(true)
-            if (source != null) { youtubeTitle = null; youtubeUrl = source.url } else normalizedFeed?.let(model::addFeed)
+            normalizedFeed?.let { link ->
+                putLink(link)
+                searchScope.launch { searchBar.animateToExpanded() }
+            }
             addingFeed = false; feedUrl = ""
         }
         val focus = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -424,20 +451,15 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             singleLine = true, modifier = Modifier.focusRequester(focus),
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri,
                 imeAction = androidx.compose.ui.text.input.ImeAction.Done, autoCorrectEnabled = false),
-            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (source != null || normalizedFeed != null) submit() })) },
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (normalizedFeed != null) submit() })) },
         confirmButton = {
-            TextButton(enabled = source != null || normalizedFeed != null, onClick = submit) {
-                Text(stringResource(if (source == null) R.string.brink_ui_follow_641d1e else R.string.brink_youtube_lookup))
+            TextButton(enabled = normalizedFeed != null, onClick = submit) {
+                Text(stringResource(if (normalizedFeed != null && BrinkYouTubeFeedUrl.isYouTubeLink(normalizedFeed)) R.string.brink_youtube_lookup
+                    else R.string.brink_ui_follow_641d1e))
             }
         },
         dismissButton = { TextButton(onClick = { addingFeed = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
-    if (addingYouTube) BrinkYouTubeLinkDialog(youtubeSource?.url.orEmpty(), onOpen = { source ->
-        addingYouTube = false; youtubeTitle = null; youtubeUrl = source.url
-    }, onDismiss = { addingYouTube = false })
-    val selectedYouTube = remember(youtubeUrl) { youtubeUrl?.let(BrinkYouTubeCatalog::source) }
-    if (selectedYouTube != null) BrinkYouTubeUploadsSheet(youtubeTitle ?: stringResource(R.string.brink_youtube_podcasts),
-        selectedYouTube, onDismiss = { youtubeUrl = null })
 }
 
 @Composable

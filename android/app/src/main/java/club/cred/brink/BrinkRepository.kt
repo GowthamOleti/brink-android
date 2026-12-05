@@ -65,6 +65,7 @@ class BrinkRepository(context: Context) {
         catalogVersion: String? = null,
         publish: ((Show, BrinkFeedEpisodeSpool, (String?) -> Unit) -> Unit)? = null,
         retainBody: ((Episode) -> Boolean)? = null,
+        headerOnly: Boolean = false,
     ): Show {
         var target = https(raw)
         val validators = when (response) {
@@ -86,6 +87,43 @@ class BrinkRepository(context: Context) {
                     ?.let { episodes -> fingerprint(episodes.asSequence().map(Episode::id)) }
                 beforeFingerprint != null && it.optString("catalog") == beforeFingerprint
             }
+        /** Parses a feed document and, for catalogue responses, publishes it with its validators. */
+        fun consume(reader: java.io.Reader, truncated: () -> Boolean, etag: String, modified: String): Show {
+            val stage = publish?.let { BrinkFeedEpisodeSpool.open(app.cacheDir) }
+            stage.use { spool ->
+                // A link preview reads only the show; it never holds the feed's entries.
+                if (headerOnly) return BrinkFeedParser.parseEpisodes(reader, original, null, truncated) { checkCurrent() }
+                val parsed = if (spool == null) BrinkFeedParser.parse(reader, original, existingIdLookup, truncated, retainBody ?: { true })
+                    else BrinkFeedParser.parseEpisodes(reader, original, existingIdLookup, truncated) { episode ->
+                        checkCurrent()
+                        spool.append(boundedEpisode(episode))
+                    }
+                checkCurrent()
+                if (response != FeedResponse.Legacy && publish == null) return parsed
+                val parsedIds = spool?.ids?.asSequence() ?: parsed.episodes.asSequence().map(Episode::id)
+                val afterFingerprint = updatedFingerprint?.invoke(parsedIds)
+                    ?: fingerprint(parsedIds + original.episodes.asSequence().map(Episode::id))
+                checkCurrent()
+                val entry = JSONObject().put("etag", etag.take(2048))
+                    .put("modified", modified.take(256))
+                    .put("catalog", afterFingerprint)
+                    .put("genresParsed", true)
+                    .put("at", System.currentTimeMillis())
+                val remember = { version: String? ->
+                    if (version != null) entry.put("idVersion", version)
+                    saveFeedValidator(validators, cacheKey, entry)
+                }
+                if (publish == null) remember(null) else publish(parsed, checkNotNull(spool), remember)
+                return parsed
+            }
+        }
+        // A YouTube show's feed URL is its identity only. Its uploads come from Brink's backend through the YouTube Data
+        // API and are read as a feed document, so the show is stored and merged like any other.
+        if (BrinkYouTubeFeedUrl.isFeedUrl(target)) {
+            val source = BrinkYouTubeFeedUrl.sourceId(target) ?: brinkFail(R.string.brink_ui2_feed_url_invalid)
+            val uploads = BrinkYouTubeCatalog.uploads(source, checkCurrent)
+            return java.io.StringReader(BrinkYouTubeCatalog.rss(uploads)).use { consume(it, { false }, "", "") }
+        }
         repeat(6) {
             checkCurrent()
             val connection = openConnection(target)
@@ -94,6 +132,7 @@ class BrinkRepository(context: Context) {
             connection.instanceFollowRedirects = false
             connection.setRequestProperty("User-Agent", "Brink-Android/1.0")
             connection.setRequestProperty("Accept", "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9")
+            BrinkFeedCredentials.authorization(app, target)?.let { connection.setRequestProperty("Authorization", it) }
             prior?.optString("etag")?.takeIf { it.isNotBlank() }?.let { connection.setRequestProperty("If-None-Match", it) }
             prior?.optString("modified")?.takeIf { it.isNotBlank() }?.let { connection.setRequestProperty("If-Modified-Since", it) }
             try {
@@ -107,40 +146,17 @@ class BrinkRepository(context: Context) {
                     val location = connection.getHeaderField("Location") ?: brinkFail(R.string.brink_ui2_feed_redirect_missing)
                     target = https(URI(target).resolve(location).toString())
                 } else {
+                    if (status == HttpURLConnection.HTTP_UNAUTHORIZED) throw BrinkFeedAuthRequired(https(raw))
                     brinkCheck(status in 200..299, R.string.brink_ui2_feed_http_status, status)
                     val charsetName = Regex("charset\\s*=\\s*['\"]?([^;\\s'\"]+)", RegexOption.IGNORE_CASE)
                         .find(connection.contentType.orEmpty())?.groupValues?.get(1)
                     val charset = charsetName?.let { runCatching { java.nio.charset.Charset.forName(it) }.getOrNull() } ?: Charsets.UTF_8
-                    val stage = publish?.let { BrinkFeedEpisodeSpool.open(app.cacheDir) }
-                    stage.use { spool ->
-                        val parsed = connection.inputStream.use { input ->
-                            val bounded = BrinkBoundedFeedInputStream(input, truncate = true)
-                            bounded.reader(charset).use { reader ->
-                                if (spool == null) BrinkFeedParser.parse(reader, original, existingIdLookup, bounded::truncated,
-                                    retainBody ?: { true })
-                                else BrinkFeedParser.parseEpisodes(reader, original, existingIdLookup, bounded::truncated) { episode ->
-                                    checkCurrent()
-                                    spool.append(boundedEpisode(episode))
-                                }
-                            }
+                    return connection.inputStream.use { input ->
+                        val bounded = BrinkBoundedFeedInputStream(input, truncate = true)
+                        bounded.reader(charset).use { reader ->
+                            consume(reader, bounded::truncated, connection.getHeaderField("ETag").orEmpty(),
+                                connection.getHeaderField("Last-Modified").orEmpty())
                         }
-                        checkCurrent()
-                        if (response != FeedResponse.Legacy && publish == null) return parsed
-                        val parsedIds = spool?.ids?.asSequence() ?: parsed.episodes.asSequence().map(Episode::id)
-                        val afterFingerprint = updatedFingerprint?.invoke(parsedIds)
-                            ?: fingerprint(parsedIds + original.episodes.asSequence().map(Episode::id))
-                        checkCurrent()
-                        val entry = JSONObject().put("etag", connection.getHeaderField("ETag").orEmpty().take(2048))
-                            .put("modified", connection.getHeaderField("Last-Modified").orEmpty().take(256))
-                            .put("catalog", afterFingerprint)
-                            .put("genresParsed", true)
-                            .put("at", System.currentTimeMillis())
-                        val remember = { version: String? ->
-                            if (version != null) entry.put("idVersion", version)
-                            saveFeedValidator(validators, cacheKey, entry)
-                        }
-                        if (publish == null) remember(null) else publish(parsed, checkNotNull(spool), remember)
-                        return parsed
                     }
                 }
             } finally { connection.disconnect() }
@@ -338,6 +354,22 @@ class BrinkRepository(context: Context) {
                     }
                 })
             saved
+        }
+    }
+    /**
+     * The show at a pasted feed link, without following or saving it: a followed show from the library, or the feed's
+     * header. Throws [BrinkFeedAuthRequired] for a password-protected feed without a working password, and
+     * [BrinkYouTubeCatalog.LookupException] when a YouTube show can't be read.
+     */
+    internal suspend fun previewFeed(url: String): Show {
+        val task = kotlinx.coroutines.currentCoroutineContext()
+        val normalized = https(url)
+        withContext(Dispatchers.IO) { cachedHeaders().firstOrNull { it.feedUrl == normalized } }?.let { return it }
+        val original = Show("feed-" + BrinkFeedParser.stableId(normalized), "Podcast", "", "Podcast", "",
+            R.drawable.brink_podcast_placeholder, emptyList(), normalized)
+        return cancellablePublisherRequest { register ->
+            fetchFeed(normalized, original, register, checkCurrent = { task.ensureActive() }, response = FeedResponse.Full,
+                headerOnly = true)
         }
     }
     /** Chosen Discover/search storefront (Settings → Region); device region by default. */

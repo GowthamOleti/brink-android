@@ -116,15 +116,21 @@ internal object BrinkSearchPolicy {
         if (entry.author.contains(query)) score += 180
         if (entry.category.contains(query)) score += 100
         score += tokens.count { it in entry.tokens } * 55
+        if (score == 0 && query.length >= 2) {
+            // Nothing matched as typed: try typos, squashed words and initials ("joe rogen", "hardcorehistory", "tal").
+            val fuzzy = maxOf(BrinkSearchUnderstanding.match(query, entry.title), BrinkSearchUnderstanding.match(query, entry.author) * .7f)
+            if (fuzzy >= FUZZY_SHOW_MIN) score = (fuzzy * 300).toInt()
+        }
         return score
     }
 
     private fun withoutArticle(value: String): String = value.removePrefix("the ")
 
     fun results(query: String, category: String, catalog: List<Show>, followed: Set<String>,
-        remote: List<Show>, episodeSource: (() -> Sequence<Episode>)? = null,
+        remote: List<Show>, episodeSource: (() -> Sequence<Episode>)? = null, correction: String? = null,
         checkActive: () -> Unit = {}): BrinkSearchResults {
         val normalized = normalizedText(query)
+        val alias = correction?.let(::normalizedText)?.takeIf { it.isNotBlank() && it != normalized }
         if (normalized.isBlank()) return BrinkSearchResults()
         val genre = normalizedText(category)
         fun accepts(value: String) = category == "All" || value.contains(genre)
@@ -133,19 +139,30 @@ internal object BrinkSearchPolicy {
         val includeEpisodes = normalized.codePointCount(0, normalized.length) >= 2 || normalized.codePoints().anyMatch { it > 127 }
         val local = index(catalog, includeEpisodes && episodeSource == null, checkActive)
         val tokens = normalizedTokens(normalized)
+        val aliasTokens = alias?.let(::normalizedTokens).orEmpty()
         val ranked = local.shows.asSequence().filter { accepts(it.category) }
-            .map { checkActive(); it to showScore(it, normalized, tokens) }.filter { it.second > 0 }
+            .map { checkActive(); it to maxOf(showScore(it, normalized, tokens),
+                alias?.let { fixed -> showScore(it, fixed, normalizedTokens(fixed)) * 9 / 10 } ?: 0) }.filter { it.second > 0 }
             .sortedWith(compareByDescending<Pair<ShowEntry, Int>> { it.second }.thenBy { it.first.title }).map { it.first.show }.toList()
         val personal = ranked.filter { it.id in followed }.take(2)
         // Preserve the provider's relevance order instead of the durable catalog's insertion order.
         val provider = remote.map { savedByFeed[identity(it)] ?: it }.filter { accepts(normalizedText(it.category)) }
         val fused = (personal + provider + ranked).distinctBy(::identity)
         val exactName = withoutArticle(normalized)
-        val (named, other) = fused.partition { show ->
+        val exactAlias = alias?.let(::withoutArticle)
+        // Exact names first, then titles the listener plainly meant despite typos; everything else keeps its order.
+        val tiers = fused.groupBy { show ->
             checkActive()
-            withoutArticle(normalizedText(show.title)) == exactName
+            val title = withoutArticle(normalizedText(show.title))
+            when {
+                title == exactName -> 0
+                title == exactAlias -> 1
+                BrinkSearchUnderstanding.namesTitle(normalized, title) -> 1
+                exactAlias != null && BrinkSearchUnderstanding.namesTitle(exactAlias, title) -> 1
+                else -> 2
+            }
         }
-        val shows = named + other
+        val shows = (0..2).flatMap { tiers[it].orEmpty() }
         val episodeEntries = when {
             !includeEpisodes -> emptySequence()
             episodeSource == null -> local.episodes.asSequence()
@@ -169,8 +186,11 @@ internal object BrinkSearchPolicy {
             val showPhrase = entry.showTitle.contains(normalized)
             val descriptionPhrase = matchDescriptions && entry.description.contains(normalized)
             val allTokens = tokens.isNotEmpty() && tokens.all(entry::containsWord)
-            if (!titlePhrase && !showPhrase && !descriptionPhrase && !allTokens) return@forEachIndexed
-            val score = (if (entry.title == normalized) 1000 else 0) + (if (entry.title.startsWith(normalized)) 650 else 0) +
+            // The spelling fix only widens the net; it scores below the words as typed.
+            val aliasMatch = !titlePhrase && !showPhrase && !descriptionPhrase && !allTokens && alias != null &&
+                (entry.title.contains(alias) || entry.showTitle.contains(alias) || aliasTokens.isNotEmpty() && aliasTokens.all(entry::containsWord))
+            if (!titlePhrase && !showPhrase && !descriptionPhrase && !allTokens && !aliasMatch) return@forEachIndexed
+            val score = (if (aliasMatch && entry.title.contains(alias!!)) 300 else 0) + (if (entry.title == normalized) 1000 else 0) + (if (entry.title.startsWith(normalized)) 650 else 0) +
                 (if (titlePhrase) 400 else 0) + (if (showPhrase) 180 else 0) + (if (descriptionPhrase) 60 else 0)
             matches++
             kept.add(RankedEpisode(entry.episode, score, index))
@@ -183,6 +203,7 @@ internal object BrinkSearchPolicy {
     private class RankedEpisode(val episode: Episode, val score: Int, val index: Int)
     internal const val EPISODE_RESULT_LIMIT = 200
     internal const val DESCRIPTION_MATCH_MIN_LENGTH = 3
+    private const val FUZZY_SHOW_MIN = .6f
 }
 
 internal data class BrinkSearchResults(val shows: List<Show> = emptyList(), val episodes: List<Episode> = emptyList(),

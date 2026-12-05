@@ -331,7 +331,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val shortcutRouter = LocalBrinkDesktopShortcuts.current
         val shortcutHandler by rememberUpdatedState<(BrinkDesktopCommand) -> Boolean> { command ->
             if (!state.loaded || state.loadFailed || state.restoring || state.pendingRestore != null ||
-                state.iphoneBackupPreparing || state.streamWarning != null ||
+                state.iphoneBackupPreparing || state.streamWarning != null || state.youtubePlayback != null ||
                 episodeId != null || player || miniMenu || confirmClear || expectedReleases || backup) {
                 false
             } else {
@@ -636,6 +636,31 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                                 openEpisode = { openEpisode(it); dismiss() })
                             // The full player covers the app's snackbar; its messages were hidden while it was open.
                             BrinkSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+                        }
+                    }
+                }
+            }
+        }
+        val youTube = model.youTubeSession?.takeIf { it.playback == state.youtubePlayback }
+        if (youTube != null) key(youTube) {
+            val episode = youTube.playback.episode
+            // The regular player, fed by the embed: same layout and controls, with the video where the artwork goes.
+            val youTubeState = state.copy(current = episode, connected = true, playing = youTube.playing,
+                buffering = youTube.buffering, durationMs = youTube.durationMs, speed = youTube.speed,
+                playbackError = null, videoWidth = 0, videoHeight = 0)
+            val originalArt = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player)
+            val artworkTheme = rememberEdgeArtworkTheme(episode.artwork, originalArt, originalArt, player = true, holdKey = episode.id)
+            MaterialTheme(colorScheme = artworkTheme.colors) {
+                CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme.top,
+                    LocalBrinkPlaybackPosition provides youTube.position) {
+                    BrinkFullScreen(onDismiss = model::closeYouTube, spanFold = true, inWindow = true, paneTitle = episode.title) { dismiss ->
+                        BrinkYouTubePlayerHost(youTube, model) { embed ->
+                            Box(Modifier.fillMaxSize()) {
+                                PlayerScreen(youTubeState, model, playColor = artworkTheme.playColor, onClose = dismiss,
+                                    onShow = { openShow(it); dismiss(); profile = false; backup = false; settings = false },
+                                    openEpisode = { openEpisode(it); dismiss() }, youTubeEmbed = embed)
+                                BrinkSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+                            }
                         }
                     }
                 }

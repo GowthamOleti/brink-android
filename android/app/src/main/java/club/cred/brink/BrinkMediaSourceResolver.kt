@@ -31,6 +31,8 @@ internal object BrinkMediaSourcePolicy {
 @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
 internal class BrinkMediaSourceResolver(
     private val download: (String) -> OfflineDownload?,
+    /** The feed sign-in for a URL on a password-protected feed's host. Before [readable] so tests' trailing lambda binds there. */
+    private val authorize: (String) -> String? = { null },
     private val readable: (Uri) -> Boolean,
 ) : ResolvingDataSource.Resolver {
     override fun resolveDataSpec(dataSpec: DataSpec): DataSpec {
@@ -43,7 +45,10 @@ internal class BrinkMediaSourceResolver(
             try { readable(Uri.parse(location)) } catch (_: Exception) { false }
         }
         // withUri preserves byte position/length, request headers, flags and the episode cache key.
-        return if (resolved == url) dataSpec else dataSpec.withUri(Uri.parse(resolved))
+        val spec = if (resolved == url) dataSpec else dataSpec.withUri(Uri.parse(resolved))
+        // A password-protected feed's media on the feed's own host needs the same sign-in.
+        val authorization = authorize(spec.uri.toString()) ?: return spec
+        return spec.withAdditionalHeaders(mapOf("Authorization" to authorization))
     }
 
     companion object {
@@ -52,6 +57,7 @@ internal class BrinkMediaSourceResolver(
             val resolver = BrinkMediaSourceResolver(
                 download = { id -> downloads.value.completedCopy(id) },
                 readable = { uri -> app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { true } ?: false },
+                authorize = { url -> if (url.startsWith("https://", true)) BrinkFeedCredentials.authorization(app, url) else null },
             )
             // Tracking-redirect ends are remembered beneath the cache: see BrinkRedirectMemo.
             val upstream = BrinkRedirectMemoDataSource.Factory(app, DefaultDataSource.Factory(app))

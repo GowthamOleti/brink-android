@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Search field ticker: the phrases flip while the field is empty. -->
+    <string name="brink_search_ticker_shows">Search for shows</string>
+    <string name="brink_search_ticker_rss">Add RSS link</string>
+    <string name="brink_search_ticker_youtube">Add YouTube link</string>
+    <string name="brink_search_ticker_spoken">Search for shows, add an RSS link or add a YouTube link</string>
+
+    <!-- Link cards under the search field -->
+    <string name="brink_link_finding_show">Finding show…</string>
+    <string name="brink_link_finding_youtube">Finding YouTube show…</string>
+    <string name="brink_link_add">Add</string>
+    <string name="brink_link_open">Open</string>
+    <string name="brink_link_adding">Adding…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Couldn’t add this link</string>
+    <string name="brink_link_not_followable">That doesn’t look like a link Brink can follow.</string>
+    <string name="brink_link_unreachable">Nothing readable at that link. Check it and try again.</string>
+    <string name="brink_link_offline">Reconnect, then try this link again.</string>
+    <string name="brink_link_save_failed">Brink couldn’t save this follow. Try again.</string>
+
+    <!-- Password-protected feeds -->
+    <string name="brink_feed_password_required">Password required</string>
+    <string name="brink_feed_password_required_body">This feed is password-protected. Sign in with the username and password the publisher gave you.</string>
+    <string name="brink_feed_password_sign_in">Sign in</string>
+    <string name="brink_feed_password_title">Sign in to this feed</string>
+    <string name="brink_feed_password_body">Brink keeps these on this phone only and sends them only to %1$s.</string>
+    <string name="brink_feed_password_username">Username</string>
+    <string name="brink_feed_password_password">Password</string>
+    <string name="brink_feed_password_rejected">That username and password didn’t work. Check them and try again.</string>
+    <string name="brink_feed_password_not_saved">Brink couldn’t save the password. Try again.</string>
+
+    <!-- YouTube lookups -->
+    <string name="brink_youtube_load_failed">Couldn’t load this YouTube link</string>
+    <string name="brink_youtube_add_failed">Couldn’t add this YouTube show</string>
+    <string name="brink_youtube_daily_limit_title">YouTube adds are temporarily unavailable</string>
+    <string name="brink_youtube_daily_limit">Please try again later.</string>
+    <string name="brink_youtube_rate_limited">Too many YouTube lookups in a short time. Wait a few minutes and try again.</string>
+    <string name="brink_youtube_in_progress">Brink is still looking up this show. Try again in a moment.</string>
+    <string name="brink_youtube_not_found">Check the link or paste a different YouTube channel link.</string>
+    <string name="brink_youtube_unavailable_now">YouTube is temporarily unavailable. Try again in a moment.</string>
+    <string name="brink_youtube_offline">Reconnect, then try this YouTube link again.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube videos play on their own page, so they can’t join Up Next.</string>
+
+    <!-- Embedded YouTube player -->
+    <string name="brink_youtube_player_close">Close video</string>
+    <string name="brink_youtube_player_error">This video can’t play in Brink.</string>
+    <string name="brink_youtube_player_open_app">Open in YouTube</string>
+
+    <!-- Search results: understanding misspelled or padded searches -->
+    <string name="brink_search_top_result">Top result</string>
+    <string name="brink_search_showing_for">Showing results for “%1$s”</string>
+    <string name="brink_search_use_spelling">Use this</string>
+    <string name="brink_design_search_more_shows">More shows</string>
+</resources>

@@ -60,6 +60,21 @@ internal object BrinkPodcastCharts {
         }
     }
 
+    /** Pocket Casts' featured pills when the listener has picked no interests. */
+    private val popularPills = listOf(1303, 1489, 1488, 1324, 1321, 1545, 1512, 1318, 1487, 1533)
+
+    fun mainCategories(): List<BrinkChartCategory> = mainCategories.map { (genre, name) -> BrinkChartCategory(genre, name) }
+
+    /** Interest shelves first, then popular categories, capped like Pocket Casts' featured pill row. */
+    fun pills(shelves: List<BrinkChartCategory>, limit: Int = 10): List<BrinkChartCategory> =
+        (shelves + popularPills.map { BrinkChartCategory(it, mainCategories.getValue(it)) }).distinctBy { it.genre }.take(limit)
+
+    /** Large-list shelves: the listener's categories, or three popular ones so a fresh install still browses. */
+    fun shelves(interestCategories: List<BrinkChartCategory>): List<BrinkChartCategory> =
+        interestCategories.ifEmpty { popularPills.take(3).map { BrinkChartCategory(it, mainCategories.getValue(it)) } }
+
+    fun category(genre: Int): BrinkChartCategory? = categoryNames[genre]?.let { BrinkChartCategory(genre, it) }
+
     fun categories(interests: Set<String>, likedGenres: Map<Int, Int> = emptyMap()): List<BrinkChartCategory> {
         val selected = (BrinkOnboardingPolicy.topics.filter { it.name in interests }.flatMap {
             if (it.name == "Gaming") listOf(1509) else it.genres

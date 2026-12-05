@@ -73,6 +73,8 @@ data class BrinkState(
     val searching: Boolean = false, val searchResults: List<String> = emptyList(),
     val searchShows: List<Show> = emptyList(), val searchQuery: String = "", @androidx.annotation.StringRes val searchError: Int? = null,
     val searchEpisodes: List<BrinkRemoteEpisode> = emptyList(),
+    /** The query the directory results were found for when the typed one was misspelled or padded. */
+    val searchCorrection: String? = null,
     val discovering: Boolean = false, val discoveries: List<String> = emptyList(),
     val discoveryShows: List<Show> = emptyList(), @androidx.annotation.StringRes val discoveryError: Int? = null,
     val downloads: Map<String, OfflineDownload> = emptyMap(), val meteredDownloads: Boolean = true,
@@ -86,6 +88,8 @@ data class BrinkState(
     val librarySettings: BrinkLibrarySettings = BrinkLibrarySettings(),
     /** Pending "stream on mobile data?" confirmation for an explicit play. */
     val streamWarning: BrinkStreamWarning? = null,
+    /** A YouTube episode open in the embedded player, which plays it instead of the audio player. */
+    val youtubePlayback: BrinkYouTubePlayback? = null,
     /** Start time from an opened brink:// link, offered as "Play from" on that episode's page (never autoplayed). */
     val linkStart: Pair<String, Long>? = null,
     /** A share card, QR code or clip is being prepared. */
@@ -1272,8 +1276,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** [source] records where continuous playback continues; null keeps the previous list. */
     fun play(episode: Episode, positionMs: Long? = null, source: BrinkAutoPlaySource? = null, allowMetered: Boolean = false) {
-        val player = controller ?: return
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        if (BrinkYouTubeFeedUrl.isWatch(episode)) { openYouTube(episode, positionMs); return }
+        val player = controller ?: return
         cancelClipPreview()
         val ticket = ++playIntentGeneration
         pendingPlayJob?.cancel()
@@ -1305,6 +1310,38 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch()) message(R.string.brink_msg_this_episode_could_not_restart_please_tr_64eebf) }
             }
         } else startPlaying(episode, positionMs, replay = false, ended = ended)
+    }
+    /**
+     * YouTube's terms allow its videos only in its own player, on screen. The audio player pauses and the embedded
+     * player opens at the saved position; [recordYouTubeProgress] keeps listening progress and history.
+     */
+    private fun openYouTube(episode: Episode, positionMs: Long?) {
+        val id = BrinkYouTubeFeedUrl.videoId(episode.audio) ?: run { message(R.string.brink_youtube_player_error); return }
+        controller?.takeIf { it.isPlaying }?.pause()
+        cancelClipPreview()
+        val state = mutableState.value
+        val start = positionMs ?: if (episode.id in state.completed) 0L else state.resumes[episode.id]?.positionMs ?: 0L
+        val speed = BrinkPlaybackSettingsPolicy.effective(showPreferences(episode.showId), state.playbackSettings).speed
+        val playback = BrinkYouTubePlayback(episode, id, start.coerceAtLeast(0), speed)
+        youTubeSession = BrinkYouTubeSession(playback)
+        mutableState.update { it.copy(youtubePlayback = playback) }
+    }
+    fun closeYouTube() { youTubeSession = null; mutableState.update { it.copy(youtubePlayback = null) } }
+    /** The open YouTube episode's transport; the player's controls go to it instead of the audio player. */
+    internal var youTubeSession: BrinkYouTubeSession? = null
+        private set
+    private fun openYouTubeSession(): BrinkYouTubeSession? =
+        youTubeSession?.takeIf { mutableState.value.youtubePlayback == it.playback }
+    private fun syncYouTubeSpeed() {
+        val session = openYouTubeSession() ?: return
+        val state = mutableState.value
+        session.setRate(BrinkPlaybackSettingsPolicy.effective(showPreferences(session.playback.episode.showId), state.playbackSettings).speed)
+    }
+    /** [elapsedMs] is listening time since the last report, for stats. A finished video is marked played. */
+    fun recordYouTubeProgress(episodeId: String, positionMs: Long, elapsedMs: Long, completed: Boolean) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        enqueueProgress { progressStore.record(episodeId, positionMs.coerceAtLeast(0), elapsedMs.coerceAtLeast(0), completed = completed,
+            checkpoint = !completed) }
     }
     private fun shouldWarnBeforeStreaming(episode: Episode): Boolean {
         val state = mutableState.value
@@ -1476,6 +1513,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         return true
     }
     fun togglePlayback() {
+        openYouTubeSession()?.let { it.toggle(); return }
         cancelClipPreview()
         if (pendingPlayJob?.isActive == true) {
             ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
@@ -1506,6 +1544,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         else mutablePosition.value.takeIf { mutableState.value.current?.id == episodeId } ?: -1L
     }
     fun seek(position: Long) {
+        openYouTubeSession()?.let { it.seek(position); return }
         cancelClipPreview()
         val player = controller ?: return
         val target = position.coerceIn(0, mutableState.value.durationMs.coerceAtLeast(0))
@@ -1520,9 +1559,19 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         runCatching { player.sendCustomCommand(BrinkEpisodeCommands.command,
             BrinkEpisodeCommands.args(BrinkEpisodeCommand.Seek, id, BrinkStorage.restoreEpoch(), target)) }
     }
-    fun skip(seconds: Int) { seek(mutablePosition.value + seconds * 1000L) }
+    fun skip(seconds: Int) {
+        openYouTubeSession()?.let { it.seek(it.position.longValue + seconds * 1000L); return }
+        seek(mutablePosition.value + seconds * 1000L)
+    }
     fun setSpeed(speed: Float) {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        openYouTubeSession()?.let { session ->
+            session.setRate(speed)
+            val showId = session.playback.episode.showId
+            if (showPreferences(showId).customPlayback) updateShowPreferences(showId) { it.copy(speed = speed) }
+            else updatePlaybackSettings { it.copy(speed = speed) }
+            return
+        }
         val current = mutableState.value.current
         if (current != null && showPreferences(current.showId).customPlayback) {
             updateShowPreferences(current.showId) { it.copy(speed = speed) }; return
@@ -1562,7 +1611,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try { write.awaitDurably(); readLibrarySettings() } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { readLibrarySettings() }
-            if (value.storefront() != previousRegion) repository.clearDirectoryCache()
+            if (value.storefront() != previousRegion) repository.clearDirectoryCache(); searchAnswers.clear()
         }
     }
     /** Pocket Casts "Refresh all artwork": drop cached images so publisher artwork downloads again when shown. */
@@ -1607,6 +1656,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** Mark the playing episode played through the service-owned ticketed action. */
     fun markCurrentPlayed() {
+        openYouTubeSession()?.let { session ->
+            recordYouTubeProgress(session.playback.episode.id, session.durationMs, 0, completed = true)
+            closeYouTube(); message(R.string.brink_msg_marked_as_played_1ee7bc); return
+        }
         val id = controller?.currentMediaItem?.mediaId ?: return
         viewModelScope.launch {
             val view = openPlayerMenu(id) ?: run { message(R.string.brink_msg_playback_changed_try_again_a708ed); return@launch }
@@ -1629,6 +1682,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** Stop and dismiss the current episode; Up Next stays for the next Play. */
     fun endPlayback() {
+        if (openYouTubeSession() != null) { closeYouTube(); return }
         val state = mutableState.value
         val player = controller ?: return
         if (!state.loaded || state.restoring || state.loadFailed || player.currentMediaItem == null) return
@@ -1649,7 +1703,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val epoch = BrinkStorage.restoreEpoch()
         val write = enqueueMutation { playbackSettingsStore.save(transform(playbackSettingsStore.snapshot()).validated()) }
         viewModelScope.launch {
-            try { write.awaitDurably(); if (epoch == BrinkStorage.restoreEpoch()) { readRuntimeSettings(); syncPlayer() } }
+            try { write.awaitDurably(); if (epoch == BrinkStorage.restoreEpoch()) { readRuntimeSettings(); syncPlayer(); syncYouTubeSpeed() } }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { /* Ordered writer reports failure. */ }
         }
@@ -1677,7 +1731,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
                     val committed = savedShow
                     if (showId != null && committed != null) mutableState.update { it.copy(showPreferences = it.showPreferences + (showId to committed)) }
-                    readRuntimeSettings(); syncPlayer()
+                    readRuntimeSettings(); syncPlayer(); syncYouTubeSpeed()
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { /* Ordered writer reports failure. */ }
@@ -1779,6 +1833,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun enqueue(episode: Episode, next: Boolean = false) {
         val state = mutableState.value
         if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking) return
+        // The audio queue can't hold a YouTube video: it plays only in YouTube's embedded player.
+        if (BrinkYouTubeFeedUrl.isWatch(episode)) { message(R.string.brink_youtube_up_next_unsupported); return }
         if (episode.id in state.archived) {
             val epoch = BrinkStorage.restoreEpoch()
             val write = enqueueMutation { archiveStore.unarchive(listOf(episode.id)) }
@@ -2565,7 +2621,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         searchJob?.cancel()
         activeSearchKey = key
         if (key.length < 2) {
-            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = emptyList(), searchResults = emptyList(), searchEpisodes = emptyList(), searchError = null) }
+            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = emptyList(), searchResults = emptyList(), searchEpisodes = emptyList(), searchError = null, searchCorrection = null) }
             return
         }
         discoveryGate.advance()
@@ -2573,26 +2629,25 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         discoveryJob = null
         mutableState.update { it.copy(discovering = false) }
         val region = mutableState.value.librarySettings.storefront()
-        val cachedEpisodes = repository.cachedEpisodeSearch(query, region)
-        repository.cachedSearch(query, region)?.takeIf { cachedEpisodes != null }?.let { cached ->
-            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = cached, searchResults = cached.map(Show::id),
-                searchEpisodes = cachedEpisodes.orEmpty(), searchError = null) }
+        searchAnswers.get("$region|$key")?.let { cached ->
+            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = cached.shows, searchResults = cached.shows.map(Show::id),
+                searchEpisodes = cached.episodes, searchError = null, searchCorrection = cached.correction) }
             return
         }
         mutableState.update { it.copy(searching = true, searchQuery = key, searchError = null,
             searchShows = if (it.searchQuery == key) it.searchShows else emptyList(),
             searchResults = if (it.searchQuery == key) it.searchResults else emptyList(),
-            searchEpisodes = if (it.searchQuery == key) it.searchEpisodes else emptyList()) }
+            searchEpisodes = if (it.searchQuery == key) it.searchEpisodes else emptyList(),
+            searchCorrection = if (it.searchQuery == key) it.searchCorrection else null) }
         searchJob = viewModelScope.launch {
             try {
                 if (!immediate) delay(250)
-                // Shows and episodes load together; an episode-search failure never hides show results.
-                val episodes = async { runCatching { repository.searchEpisodes(query, region) }.getOrElse { if (it is CancellationException) throw it; emptyList() } }
-                val shows = repository.search(query, mutableState.value.shows, region)
-                val episodeRows = episodes.await()
+                val answer = understoodSearch(query, region)
                 ensureActive()
+                searchAnswers.put("$region|$key", answer)
                 if (searchGate.accepts(ticket)) mutableState.update {
-                    it.copy(searchQuery = key, searchShows = shows, searchResults = shows.map(Show::id), searchEpisodes = episodeRows, searchError = null)
+                    it.copy(searchQuery = key, searchShows = answer.shows, searchResults = answer.shows.map(Show::id),
+                        searchEpisodes = answer.episodes, searchError = null, searchCorrection = answer.correction)
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) {
@@ -2604,6 +2659,47 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+    private class SearchAnswer(val shows: List<Show>, val episodes: List<BrinkRemoteEpisode>, val correction: String?)
+    /** Final answers after any spelling retry, so returning to a query never repeats the retries. */
+    private val searchAnswers = BrinkDirectoryCache<SearchAnswer>(capacity = 24)
+
+    /**
+     * The directory's answer for what the listener meant. The typed query goes first; only when it comes back
+     * thin does Brink retry, at most twice, with the cleaned or corrected query, then shows' leading words.
+     */
+    private suspend fun understoodSearch(query: String, region: String): SearchAnswer = kotlinx.coroutines.coroutineScope {
+        suspend fun episodesFor(term: String) = runCatching { repository.searchEpisodes(term, region) }
+            .getOrElse { if (it is CancellationException) throw it; emptyList() }
+        // Shows and episodes load together; an episode-search failure never hides show results.
+        val typedEpisodes = async { episodesFor(query) }
+        val typedShows = repository.search(query, mutableState.value.shows, region)
+        if (BrinkSearchUnderstanding.satisfied(query, typedShows.map(Show::title))) {
+            return@coroutineScope SearchAnswer(typedShows, typedEpisodes.await(), null)
+        }
+        val current = mutableState.value
+        val vocabulary = withContext(Dispatchers.Default) {
+            BrinkSearchUnderstanding.vocabulary((current.shows.asSequence() + current.discoveryShows.asSequence() +
+                repository.cachedPodcastChart(region, null).orEmpty().asSequence().map(BrinkRankedShow::show) + typedShows.asSequence())
+                .flatMap { sequenceOf(it.title, it.publisher) })
+        }
+        var shows = typedShows
+        var correction: String? = null
+        for (term in BrinkSearchUnderstanding.alternatives(query, vocabulary).take(2)) {
+            val found = runCatching { repository.search(term, current.shows, region) }
+                .getOrElse { if (it is CancellationException) throw it; emptyList() }
+            val better = found.isNotEmpty() && (typedShows.isEmpty() ||
+                BrinkSearchUnderstanding.satisfied(term, found.map(Show::title)) && !BrinkSearchUnderstanding.satisfied(query, typedShows.map(Show::title), 1))
+            if (better) {
+                shows = (found + typedShows).distinctBy { it.feedUrl.trim().ifBlank { it.id } }.take(40)
+                correction = term
+                break
+            }
+        }
+        var episodes = typedEpisodes.await()
+        if (episodes.isEmpty() && correction != null) episodes = episodesFor(correction)
+        SearchAnswer(shows, episodes, correction)
+    }
+
     internal fun cachedPodcastChart(region: String, genre: Int?) = repository.cachedPodcastChart(region, genre)
 
     internal suspend fun podcastChart(region: String, genre: Int?) = repository.podcastChart(region, genre)
@@ -2636,6 +2732,58 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             message(R.string.brink_msg_following_772802, show.title)
         }
     } }
+    /**
+     * What a pasted link names, for the search link card: the show with Add or Open, a password prompt, or why not.
+     * Nothing is saved. A YouTube link is resolved to its channel through Brink's backend first.
+     */
+    internal suspend fun previewLink(link: String): BrinkLinkPreview {
+        val youtube = BrinkYouTubeFeedUrl.isYouTubeLink(link)
+        return try {
+            val feedUrl = if (youtube) withContext(Dispatchers.IO) { youTubeFeedUrl(link) } else link
+            val show = repository.previewFeed(feedUrl)
+            val following = show.id in mutableState.value.followed ||
+                mutableState.value.shows.any { it.feedUrl == show.feedUrl && it.id in mutableState.value.followed }
+            BrinkLinkPreview.Ready(show, show.feedUrl.ifBlank { feedUrl }, following, youtube)
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (failure: BrinkFeedAuthRequired) { BrinkLinkPreview.NeedsPassword(failure.feedUrl) }
+        catch (failure: BrinkYouTubeCatalog.LookupException) { BrinkLinkPreview.YouTubeFailed(failure.failure) }
+        catch (failure: Exception) {
+            val invalid = failure is BrinkUserArgumentFailure
+            when {
+                youtube -> BrinkLinkPreview.YouTubeFailed(if (invalid) BrinkYouTubeCatalog.LookupFailure.NotFound
+                    else BrinkYouTubeCatalog.LookupFailure.Unavailable)
+                invalid -> BrinkLinkPreview.NotFollowable
+                else -> BrinkLinkPreview.Unreachable
+            }
+        }
+    }
+
+    private fun youTubeFeedUrl(link: String): String = when (val target = BrinkYouTubeFeedUrl.target(link)) {
+        is BrinkYouTubeFeedUrl.Target.Feed -> target.url
+        is BrinkYouTubeFeedUrl.Target.ChannelLookup ->
+            BrinkYouTubeFeedUrl.feedUrlForChannel(BrinkYouTubeCatalog.resolveChannel(target.link).id)
+        null -> throw BrinkYouTubeCatalog.LookupException(BrinkYouTubeCatalog.LookupFailure.NotFound)
+    }
+
+    /** Follows the show a link card previewed and returns its ID, or throws for the card to explain. */
+    internal suspend fun followLink(preview: BrinkLinkPreview.Ready): String {
+        val state = mutableState.value
+        brinkCheck(state.loaded && !state.restoring && !state.loadFailed, R.string.brink_ui2_refresh_library_changed)
+        val show = repository.addFeed(preview.feedUrl, refreshExisting = false)
+        readBackgroundCatalogUpdates()
+        val newlyFollowed = show.id !in mutableState.value.followed
+        if (newlyFollowed) {
+            brinkCheck(updateFollowed(show.id, true).awaitDurably() != null, R.string.brink_ui2_refresh_library_changed)
+            if (!preview.youtube) downloadOnFollow(show.id)
+        }
+        return show.id
+    }
+
+    /** Saves a feed's sign-in on this phone. The card previews the link again with it. */
+    suspend fun saveFeedPassword(feedUrl: String, username: String, password: String) = withContext(Dispatchers.IO) {
+        BrinkFeedCredentials.save(getApplication(), feedUrl, BrinkFeedCredentials.Credential(username, password))
+    }
+
     /** Open a podcast by feed URL (podroll and recommendations) without following it. */
     fun openFeed(url: String, onOpened: (String) -> Unit) { work {
         // A show already saved opens at once, offline too; its page refreshes it. This downloaded the whole feed
@@ -3379,7 +3527,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             val currentJob = currentCoroutineContext()[Job]
             libraryJobs.toList().filter { it != currentJob }.forEach { it.cancelAndJoin() }
             transcriptGate.advance(); chapterGate.advance()
-            stopSearch(); searchJob?.cancelAndJoin(); transcriptJob?.cancelAndJoin(); chapterJob?.cancelAndJoin(); repository.clearDirectoryCache(); refreshedShows.clear(); closeShowExcept()
+            stopSearch(); searchJob?.cancelAndJoin(); transcriptJob?.cancelAndJoin(); chapterJob?.cancelAndJoin(); repository.clearDirectoryCache(); searchAnswers.clear(); refreshedShows.clear(); closeShowExcept()
             BrinkPersistenceExecutor.submit { Unit }.awaitDurably()
             catalogMutex.withLock {
                 if (!recovery && iphone == null) withContext(Dispatchers.IO) {
@@ -3844,6 +3992,8 @@ private suspend fun com.google.common.util.concurrent.ListenableFuture<androidx.
     }
 
 internal data class BrinkStorageUsage(val downloads: Int, val downloadBytes: Long, val streamBytes: Long, val artworkBytes: Long, val freeBytes: Long)
+
+data class BrinkYouTubePlayback(val episode: Episode, val videoId: String, val startMs: Long, val speed: Float)
 
 data class BrinkStreamWarning(val episode: Episode, val positionMs: Long?, val source: BrinkAutoPlaySource?,
     internal val batchIds: List<String>? = null)

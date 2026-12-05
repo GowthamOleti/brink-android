@@ -523,6 +523,7 @@ class BrinkDownloads(private val context: Context) {
         val request = DownloadManager.Request(transferUri)
             .setTitle(source.getString("title")).setDescription(source.getString("showTitle"))
             .addRequestHeader("User-Agent", BrinkDownloadRedirects.USER_AGENT)
+            .apply { BrinkFeedCredentials.authorization(context, transferUri.toString())?.let { addRequestHeader("Authorization", it) } }
             .setAllowedOverMetered(allowMetered).setAllowedOverRoaming(false)
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             // SD card copies live in Brink's own app folder on that card; DownloadManager allows app-specific dirs on any volume.

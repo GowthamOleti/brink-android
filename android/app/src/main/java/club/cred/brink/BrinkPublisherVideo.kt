@@ -37,7 +37,8 @@ internal object BrinkPublisherVideo {
         return url.takeUnless { it == episode.audio }
     }
 
-    fun canDownload(episode: Episode): Boolean = !isHls(episode.audio, episode.mimeType)
+    /** HLS streams and YouTube videos (which play only in YouTube's embedded player) have no file to download. */
+    fun canDownload(episode: Episode): Boolean = !isHls(episode.audio, episode.mimeType) && !BrinkYouTubeFeedUrl.isWatch(episode)
 
     /** The caller verifies the failed item was queued as an alternate. Its signed URL may have since refreshed. */
     fun canFallBack(episode: Episode, failedUrl: String): Boolean =
