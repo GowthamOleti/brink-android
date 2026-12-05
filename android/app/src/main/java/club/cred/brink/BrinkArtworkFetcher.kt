@@ -55,7 +55,7 @@ internal class BrinkArtworkFetcher private constructor(
     private val imageLoader: ImageLoader, private val data: Uri, private val factory: Factory,
 ) : Fetcher {
     /** Requests look up [bucket] and larger; a download is stored (and deduplicated) at [stored]. */
-    private val stored = BrinkArtworkSizing.storedBucket(url, bucket)
+    private val stored = BrinkArtworkSizing.storedBucket(bucket)
     private val key = BrinkArtworkSizing.cacheKey(url, stored)
 
     override suspend fun fetch(): FetchResult? {

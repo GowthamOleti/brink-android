@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
 import java.util.Locale
-import kotlin.math.sqrt
 
 /** Feedback goes to the team by email: the device in the subject, the build under the listener's own words. */
 internal object BrinkFeedbackMail {
@@ -97,35 +96,6 @@ internal object BrinkFeedbackMail {
     }
 }
 
-/**
- * Three jolts of 2 g or more within a second count as a shake (a brisk shake, not a violent one); a cooldown keeps
- * one shake from asking twice. Walking and putting the phone down stay well under it.
- */
-internal class BrinkShakeGesture(
-    private val thresholdG: Float = 2.0f, private val jolts: Int = 3,
-    private val windowMs: Long = 1_000, private val joltGapMs: Long = 100, private val cooldownMs: Long = 3_000,
-) {
-    private var firstMs = 0L
-    private var lastMs = Long.MIN_VALUE / 2
-    private var count = 0
-    private var firedMs = Long.MIN_VALUE / 2
-
-    fun onSample(timeMs: Long, x: Float, y: Float, z: Float): Boolean {
-        if (sqrt(x * x + y * y + z * z) / GRAVITY < thresholdG) return false
-        if (timeMs - lastMs < joltGapMs) return false
-        if (count == 0 || timeMs - firstMs > windowMs) { firstMs = timeMs; count = 0 }
-        count++
-        lastMs = timeMs
-        if (count < jolts) return false
-        count = 0
-        if (timeMs - firedMs < cooldownMs) return false
-        firedMs = timeMs
-        return true
-    }
-
-    private companion object { const val GRAVITY = 9.80665f }
-}
-
 /** Device-local switch (Settings → Help & feedback); on by default. */
 internal object BrinkShakeFeedback {
     private const val PREFS = "brink-feedback"
@@ -160,7 +130,7 @@ internal fun BrinkShakeToSendFeedback(onSend: () -> Unit) {
     LifecycleResumeEffect(enabled, context) {
         val manager = if (enabled) context.getSystemService(SensorManager::class.java) else null
         val sensor = manager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-        val gesture = BrinkShakeGesture()
+        val gesture = BrinkShakePolicy()
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
                 if (event.values.size < 3 || asking) return

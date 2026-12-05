@@ -18,16 +18,24 @@ internal object BrinkArtworkSizing {
      */
     fun bucket(px: Int): Int? = if (px <= 0) null else BUCKETS.firstOrNull { it * 11L >= px * 10L }
 
-    /** A cover drawn at 56 dp in lists is also drawn at ~360 dp in the carousel, show header and player. */
-    const val SHARED_BUCKET = 1024
+    /**
+     * The smallest size a download is stored at. Library rows (64 dp, ~170 px) and grid tiles (~125-190 dp,
+     * 330-500 px on a 1080 px phone) both fall within it, so the list and both grids share one copy of a
+     * show's cover whatever the host: storing each request's own bucket made a list-size copy miss the
+     * grid and download again.
+     */
+    const val LIBRARY_BUCKET = 512
 
     /**
-     * The bucket a download is stored at. A host that cannot resize sends the whole original whatever
-     * size is asked for, so one copy at [SHARED_BUCKET] serves every smaller request; storing only
-     * the requested size made each larger surface download the original again.
+     * The bucket a download is stored at: the request's own, but never below [LIBRARY_BUCKET]. Small
+     * requests used to be stored at 1024 for hosts that cannot resize, so one download also served the
+     * player and show header. A 1024 copy is 150-250 KB and a 512 one about a quarter of that, and at
+     * 1024 a 180-show library alone took 30+ MB of the 64 MB cache (32 MB on low-RAM phones), so Inbox,
+     * show-page and player artwork evicted Library covers and they downloaded again after every fling.
+     * Now only covers that are drawn large are kept large; a show page opened from a 512 copy loads its
+     * 1024 one behind the Library bitmap, which Cover holds as the placeholder (BrinkArtworkLoadSignals).
      */
-    fun storedBucket(url: String, bucket: Int): Int =
-        if (bucket < SHARED_BUCKET && sizedUrl(url, bucket) == url) SHARED_BUCKET else bucket
+    fun storedBucket(bucket: Int): Int = maxOf(bucket, LIBRARY_BUCKET)
 
     /** Keyed by the publisher URL, never the resized one, so cache readers only need what the feed stored. */
     fun cacheKey(url: String, bucket: Int): String = "brink-artwork/v1/$bucket/$url"
