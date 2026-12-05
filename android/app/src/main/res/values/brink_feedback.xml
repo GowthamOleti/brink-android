@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Send feedback?</string>
+    <string name="brink_feedback_shake_body">Email the Brink team about what you were doing. Your device, app build and a diagnostics file are added for you. You can turn off shaking in Settings → Help &amp; feedback.</string>
+    <string name="brink_feedback_send">Send feedback</string>
+    <string name="brink_feedback_email">Email feedback</string>
+    <string name="brink_feedback_email_summary">Write to %1$s with your device, build and diagnostics added</string>
+    <string name="brink_feedback_shake_setting">Shake to send feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Shake your phone while Brink is open to email the team</string>
+    <string name="brink_feedback_no_mail_app">No email app found. Write to %1$s</string>
+</resources>

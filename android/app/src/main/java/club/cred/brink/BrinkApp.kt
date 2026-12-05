@@ -41,6 +41,7 @@ import club.cred.brink.thirdparty.PocketMiniPlayer
 internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest? = null, pictureInPicture: Boolean = false,
     onLaunchConsumed: (String) -> Unit = {}) {
     BrinkGoogleAuthorizationHost()
+    if (!pictureInPicture) BrinkShakeToSendFeedback(model::sendFeedback)
     val liveState by model.state.collectAsStateWithLifecycle()
     // Bulk work (archiving even one episode) disables row actions everywhere. A short one dimmed every visible
     // button and undimmed it a moment later; the UI shows it only once it has run for a beat. Model actions still

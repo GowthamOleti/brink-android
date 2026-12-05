@@ -1163,6 +1163,14 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             topTitles.takeIf { it.isNotEmpty() }?.let { "\n" + app.getString(R.string.brink_ui2_recap_share_top_shows, it.take(3).joinToString(", ")) }.orEmpty()
         app.startActivity(BrinkShareCards.shareFile(app, file, "image/jpeg", text))
     }
+    /** Feedback email with the diagnostics file attached; it goes without the file if that can't be written. */
+    fun sendFeedback() { viewModelScope.launch {
+        val app = getApplication<Application>()
+        val diagnostics = withContext(Dispatchers.IO) {
+            runCatching { BrinkDiagnostics.write(app, mutableState.value) }.getOrNull()
+        }
+        if (!BrinkFeedbackMail.send(app, diagnostics)) message(R.string.brink_feedback_no_mail_app, BrinkFeedbackMail.ADDRESS)
+    } }
     fun shareDiagnostics() = sharingJob(R.string.brink_msg_diagnostics_could_not_be_created_a6ba1d) {
         val app = getApplication<Application>()
         val file = withContext(Dispatchers.IO) { BrinkDiagnostics.write(app, mutableState.value) }
