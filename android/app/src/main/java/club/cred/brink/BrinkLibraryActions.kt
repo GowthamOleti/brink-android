@@ -130,19 +130,19 @@ internal fun BrinkLibraryFolderHeader(
 ) {
     var menu by remember(folder.key) { mutableStateOf(false) }
     val saved = folder.saved
-    Row(Modifier.fillMaxWidth().padding(bottom = 20.dp), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space250), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         FilledTonalIconButton(onClick = back, shapes = IconButtonDefaults.shapes()) {
             Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             Text(folder.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(pluralStringResource(R.plurals.brink_library_podcast_count, visibleCount, visibleCount),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val actions = buildList {
-            if (folder.canEdit) add(BrinkIconAction(BrinkSymbols.Edit, stringResource(R.string.brink_library_edit_folder), !state.restoring, edit))
+            if (folder.canEdit) add(BrinkIconAction(BrinkSymbols.Edit, stringResource(R.string.brink_library_edit_folder), !state.restoring, onClick = edit))
             if (saved != null || folder.shows.isNotEmpty()) {
                 add(BrinkIconAction(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_library_folder_actions)) { menu = true })
             }
@@ -155,7 +155,7 @@ internal fun BrinkLibraryFolderHeader(
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
                         enabled = !state.restoring, onClick = { menu = false; remove() })
                     HorizontalDivider()
-                    Text(stringResource(R.string.brink_library_sort_by), Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    Text(stringResource(R.string.brink_library_sort_by), Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100),
                         style = MaterialTheme.typography.labelMedium)
                     LibraryMenuOption(stringResource(R.string.brink_ui_use_library_order_3b7603), saved.id !in settings.folderSorts) {
                         menu = false
@@ -188,7 +188,7 @@ internal fun BrinkLibraryShowOrderSheet(followed: List<Show>, settings: BrinkLib
     BrinkPlaybackModalSheet(stringResource(R.string.brink_library_reorder_shows), onDismiss) { _ ->
         item {
             Text(stringResource(R.string.brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7),
-                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 12.dp))
+                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = BrinkSpacing.space150))
         }
         items(order.size, key = { order[it] }) { position ->
             val id = order[position]

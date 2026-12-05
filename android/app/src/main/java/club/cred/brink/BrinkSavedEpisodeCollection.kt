@@ -65,10 +65,33 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
     val shownIds = remember(episodes) { episodes.map { it.id } }
     val selection = rememberBrinkEpisodeSelection("saved:$title:$query")
     LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
-    val pagePadding = brinkPageContentPadding()
     val listState = rememberLazyListState()
     val likedHero = liked && episodes.isNotEmpty() && !selection.active && query.isEmpty()
-    Column(Modifier.fillMaxSize().imePadding()) {
+    val headerActions = buildList {
+        if (episodes.isNotEmpty()) add(BrinkIconAction(BrinkSymbols.Checklist,
+            stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking) { selection.start() })
+        if (title == "Files") add(BrinkIconAction(BrinkSymbols.Sort, brinkUiLabel(filesSort.label)) { sortMenu = true })
+    }
+    val headerActionGroup: @Composable () -> Unit = {
+        if (headerActions.isNotEmpty()) BrinkIconActionGroup(headerActions) {
+            DropdownMenuPopup(sortMenu, { sortMenu = false }) {
+                DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+                    BrinkFilesSort.entries.forEachIndexed { index, option ->
+                        SelectableDropdownMenuItem(selected = option == filesSort, text = { Text(brinkUiLabel(option.label)) },
+                            shapes = MenuDefaults.itemShape(index, BrinkFilesSort.entries.size),
+                            selectedLeadingIcon = { Icon(BrinkSymbols.Check, null, Modifier.size(MenuDefaults.LeadingIconSize)) },
+                            onClick = { sortMenu = false; model.updateLibrarySettings { it.copy(filesSort = option) } })
+                    }
+                }
+            }
+        }
+    }
+    // Pushed collections keep Back and their actions in a flexible top bar; Liked scrolls its own bar with the hero.
+    val pushedBar = onBack != null && !liked && !selection.active
+    BrinkPushedPage(brinkUiLabel(title), onBack, Modifier.imePadding(), showBar = pushedBar,
+        actions = headerActionGroup.takeIf { headerActions.isNotEmpty() }) { listModifier ->
+    val pagePadding = brinkPageContentPadding()
+    Column(listModifier.fillMaxSize()) {
         if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
             BrinkBulkSelectionBar(selection, state, model, shownIds)
         }
@@ -82,25 +105,12 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                         enabled = !state.bulkWorking) { selection.start() }
                 }
             }
-            if (!selection.active && !liked) item(key = "collection-header") {
-                val actions = buildList {
-                    if (episodes.isNotEmpty()) add(BrinkIconAction(BrinkSymbols.Checklist,
-                        stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking) { selection.start() })
-                    if (title == "Files") add(BrinkIconAction(BrinkSymbols.Sort, brinkUiLabel(filesSort.label)) { sortMenu = true })
-                }
+            if (onBack == null && !selection.active && !liked) item(key = "collection-header") {
                 BrinkPageHeader(brinkUiLabel(title),
-                    Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium), onBack = onBack) {
-                    if (actions.isNotEmpty()) BrinkIconActionGroup(actions) {
-                        DropdownMenu(sortMenu, { sortMenu = false }) {
-                            BrinkFilesSort.entries.forEach { option -> DropdownMenuItem(text = { Text(brinkUiLabel(option.label)) },
-                                onClick = { sortMenu = false; model.updateLibrarySettings { it.copy(filesSort = option) } },
-                                trailingIcon = { if (option == filesSort) Icon(BrinkSymbols.Check, null) }) }
-                        }
-                    }
-                }
+                    Modifier.padding(horizontal = BrinkSpacing.space200).padding(bottom = BrinkSpacing.space100)) { headerActionGroup() }
             }
             if (!selection.active) item(key = "collection-search") {
-                Box(Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.large)) {
+                Box(Modifier.padding(horizontal = BrinkSpacing.space200).padding(bottom = BrinkSpacing.space200)) {
                     BrinkPageSearchField(search, stringResource(if (liked) R.string.brink_search_liked else R.string.brink_search_collection)) { search = it.take(120) }
                 }
             }
@@ -124,11 +134,11 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             }
             if (title == "Files" && query.isEmpty()) item {
                 PrimaryAction(stringResource(R.string.brink_ui_import_audio_77fd62), BrinkSymbols.AudioFile,
-                    Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium)) { show("__import_audio__") }
+                    Modifier.padding(horizontal = BrinkSpacing.space200).padding(bottom = BrinkSpacing.space100)) { show("__import_audio__") }
             }
             if (ready == null && failed) item(key = "collection-error") {
                 EmptyCollection(stringResource(R.string.brink_empty_show_load_failed), "", BrinkSymbols.CloudOff,
-                    BrinkEmptyStyle.Offline) {
+                    BrinkEmptyStyle.Offline, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), BrinkSymbols.Refresh) { retry++ }
                 }
             }
@@ -137,7 +147,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             }
             else if (episodes.isEmpty()) item {
                 if (query.isNotEmpty()) EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619),
-                    stringResource(R.string.brink_empty_search_support), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
+                    stringResource(R.string.brink_empty_search_support), BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
                 } else {
                     val (emptyTitle, message, icon) = when (title) {
@@ -145,7 +155,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                         "Archive" -> Triple(R.string.brink_empty_archived, R.string.brink_empty_archived_support, BrinkSymbols.Archive)
                         else -> Triple(R.string.brink_empty_files, R.string.brink_empty_files_support, BrinkSymbols.AudioFile)
                     }
-                    EmptyCollection(stringResource(emptyTitle), stringResource(message), icon)
+                    EmptyCollection(stringResource(emptyTitle), stringResource(message), icon, centerInList = true)
                 }
             }
             items(episodes, key = { it.id }) { episode ->
@@ -163,12 +173,13 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             }
             if ((ready?.total ?: 0) > episodes.size) item {
                 TextButton(onClick = { limit = (limit + 50).coerceAtMost(1000) }, enabled = limit < 1000,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
-                    Text(if (limit < 1000) stringResource(R.string.brink_ui2_load_more_count, episodes.size, ready?.total ?: 0)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
+                    Text(if (limit < 1000) stringResource(R.string.brink_label_load_more_of, episodes.size, ready?.total ?: 0)
                         else androidx.compose.ui.res.pluralStringResource(R.plurals.brink_ui2_showing_first_episodes, 1000, 1000))
                 }
             }
         }
+    }
     }
 }
 

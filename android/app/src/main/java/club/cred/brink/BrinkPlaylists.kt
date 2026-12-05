@@ -41,11 +41,11 @@ internal fun PlaylistPicker(state: BrinkState, model: BrinkViewModel, onClose: (
     LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding()) {
         item {
             BrinkCollectionToolbar(stringResource(R.string.brink_ui_add_to_playlist_5d0200), onClose,
-                Modifier.padding(horizontal = BrinkSpacing.large))
+                Modifier.padding(horizontal = BrinkSpacing.space200))
         }
         item {
             PrimaryAction(stringResource(R.string.brink_ui_new_playlist_b5db70), BrinkSymbols.Add,
-                Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small)) { creating = true }
+                Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)) { creating = true }
         }
         items(state.playlists, key = { it.id }) { playlist ->
             val count = playlist.episodeIds.size
@@ -256,7 +256,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
             contentPadding = PaddingValues(bottom = pagePadding.calculateBottomPadding())) {
             if (!selection.active) item(key = "playlist-detail-search") {
                 BrinkPageSearchField(detailSearch, stringResource(R.string.brink_playlist_search_detail),
-                    Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small)) { detailSearch = it.take(120) }
+                    Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)) { detailSearch = it.take(120) }
             }
             if (!loading && !selection.active && detailQuery.isEmpty()) item(key = "playlist-hero") {
                 val queueIds = manual?.episodeIds?.take(100) ?: smartResult?.ids.orEmpty().take(100)
@@ -298,14 +298,14 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
             if (loading) item(key = "playlist-loading") { BrinkRowSkeletons(episode = true) }
             if (!loading && rows.isEmpty() && detailQuery.isNotEmpty()) item(key = "playlist-search-empty") {
                 EmptyCollection(stringResource(R.string.brink_ui_no_episodes_match_0af2cf), "",
-                    BrinkSymbols.Search, BrinkEmptyStyle.Search) {
+                    BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { detailSearch = "" }
                 }
             }
             if (!loading && rows.isEmpty() && detailQuery.isEmpty()) item(key = "playlist-empty") {
                 EmptyCollection(stringResource(if (smart != null) R.string.brink_empty_smart_playlist else R.string.brink_empty_playlist),
                     stringResource(if (smart != null) R.string.brink_empty_smart_playlist_support else R.string.brink_empty_playlist_support),
-                    BrinkSymbols.QueueMusic) {
+                    BrinkSymbols.QueueMusic, centerInList = true) {
                     if (writable) {
                         if (smart != null) BrinkEmptyAction(stringResource(R.string.brink_playlist_edit_rules), BrinkSymbols.Edit) {
                             editingSmart = true
@@ -339,14 +339,14 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
             }
             if (!loading && visibleCount < total && visibleCount < BrinkSmartPlaylistEngine.MAX_RESULTS) item {
                 TextButton(onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + BrinkSmartPlaylistEngine.PAGE_SIZE).coerceAtMost(BrinkSmartPlaylistEngine.MAX_RESULTS) },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                     Text(stringResource(R.string.brink_label_load_more_of_shown, rows.size, total))
                 }
             }
             if (!loading && total > BrinkSmartPlaylistEngine.MAX_RESULTS && visibleCount >= BrinkSmartPlaylistEngine.MAX_RESULTS) item {
                 Text(pluralStringResource(if (smart != null) R.plurals.brink_ui_showing_the_first_of_episodes_narrow_the_fbbf5f
                     else R.plurals.brink_ui_showing_the_first_of_episodes_4fa154, total, BrinkSmartPlaylistEngine.MAX_RESULTS, total),
-                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(BrinkSpacing.large))
+                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(BrinkSpacing.space200))
             }
         }
     }
@@ -356,12 +356,12 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         var color by rememberSaveable(playlistKey) { mutableStateOf(current) }
         BrinkBottomSheet(stringResource(R.string.brink_ui_colour_3a9dfa), onDismiss = { choosingFolderColor = false }) { dismiss ->
             BrinkFolderColorPicker(color) { color = it }
-            Spacer(Modifier.height(BrinkSpacing.medium))
+            Spacer(Modifier.height(BrinkSpacing.space100))
             val cancel = stringResource(R.string.brink_ui_cancel_19766e)
             val save = stringResource(R.string.brink_ui_save_1509f5)
             ButtonGroup(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
                 overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
             ) {
                 clickableItem(label = cancel, weight = 1f, onClick = dismiss)
@@ -406,8 +406,8 @@ private fun PlaylistListRow(title: String, subtitle: String, icon: ImageVector, 
         supportingContent = { Text(subtitle) }, leadingContent = { Icon(icon, null) },
         trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent))
-    HorizontalDivider(Modifier.padding(start = 56.dp, end = BrinkSpacing.large),
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
+    HorizontalDivider(Modifier.padding(start = 56.dp, end = BrinkSpacing.space200),
+        color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 /** Pocket Casts "Add episodes" for manual playlists: search the loaded library and add several at once. */
@@ -434,7 +434,7 @@ private fun BrinkAddEpisodesSheet(playlist: Playlist, state: BrinkState, model: 
     }
     val matches = read.orEmpty()
     val addLabel = stringResource(R.string.brink_playlist_add_episodes)
-    BrinkPlaybackModalSheet(addLabel, onDismiss, centeredTitle = true, floatingActions = { dismiss ->
+    BrinkPlaybackModalSheet(addLabel, onDismiss, centeredTitle = true, fullHeight = true, floatingActions = { dismiss ->
         Button(onClick = { model.bulkAddToPlaylist(chosen, playlist.id); dismiss() },
             enabled = chosen.isNotEmpty() && !state.bulkWorking && !state.restoring && !state.loadFailed,
             shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
@@ -444,10 +444,10 @@ private fun BrinkAddEpisodesSheet(playlist: Playlist, state: BrinkState, model: 
     }) {
         item {
             BrinkPageSearchField(query, stringResource(R.string.brink_search_collection),
-                Modifier.padding(bottom = BrinkSpacing.medium)) { query = it.take(100) }
+                Modifier.padding(bottom = BrinkSpacing.space100)) { query = it.take(100) }
         }
         if (read == null) item {
-            Box(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.large).brinkLoadingSemantics(), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.space200).brinkLoadingSemantics(), contentAlignment = Alignment.Center) {
                 BrinkInlineLoadingIndicator(size = 24.dp)
             }
         } else if (matches.isEmpty()) item {

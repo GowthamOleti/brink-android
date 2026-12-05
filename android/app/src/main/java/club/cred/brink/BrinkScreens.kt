@@ -21,6 +21,11 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import club.cred.brink.thirdparty.PocketCastsSelectionPolicy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -60,7 +65,7 @@ private fun ShowRow(show: Show, onShow: (String) -> Unit) {
         supportingContent = { Text(show.publisher, maxLines = 1, overflow = TextOverflow.Ellipsis) })
     if (preview) BrinkAlertDialog(onDismissRequest = { preview = false },
         title = { Text(show.title) },
-        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        text = { Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
             Cover(show.artwork, size = 88.dp, artworkUrl = show.artworkUrl)
             if (show.publisher.isNotBlank()) Text(show.publisher, style = MaterialTheme.typography.titleSmall)
             if (show.description.isNotBlank()) Text(show.description, maxLines = 6, overflow = TextOverflow.Ellipsis)
@@ -438,11 +443,37 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
 @Composable
 internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, openShow: (String) -> Unit = {},
     onBack: () -> Unit, onToolbarScrolled: (Boolean) -> Unit, onOpenEpisode: (String) -> Unit, play: (Episode) -> Unit) {
+    val fold = brinkWindowFold()
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val split = BrinkAdaptivePolicy.showSplit(maxWidth.value, maxHeight.value, fold, rtl)
+        ShowScreenContent(show, state, model, openShow, onBack, onToolbarScrolled, onOpenEpisode, play, split)
+    }
+}
+
+/**
+ * Fades full-bleed artwork (and the toolbar continuing its top colour) into the page at the pane's trailing edge,
+ * as its bottom edge already does, so it blends into the episode pane instead of ending in a hard line.
+ * [squareTop] limits the fade to the square cover at the top of the header.
+ */
+private fun Modifier.brinkTrailingBlend(page: Color, rtl: Boolean, squareTop: Boolean = false): Modifier = drawWithContent {
+    drawContent()
+    val height = if (squareTop) minOf(size.width, size.height) else size.height
+    drawRect(brinkTrailingBlendBrush(page, rtl, size.width), size = androidx.compose.ui.geometry.Size(size.width, height))
+}
+
+/** Material's small top app bar height, which the floating split-page buttons occupy. */
+private val ShowToolbarHeight = 64.dp
+
+/** With [split], the show's artwork and identity hold the leading pane and its episodes scroll in the trailing one. */
+@Composable
+private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewModel, openShow: (String) -> Unit,
+    onBack: () -> Unit, onToolbarScrolled: (Boolean) -> Unit, onOpenEpisode: (String) -> Unit, play: (Episode) -> Unit,
+    split: BrinkFoldSplit?) {
     var filter by rememberSaveable(show.id) { mutableStateOf("Episodes") }
     var showArchived by rememberSaveable(show.id) { mutableStateOf(state.librarySettings.showArchived) }
     var bookmarks by rememberSaveable(show.id) { mutableStateOf(false) }
     var showDetails by rememberSaveable(show.id) { mutableStateOf(false) }
-    val context = androidx.compose.ui.platform.LocalContext.current
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
     val refreshing = show.id in state.loadingShows
@@ -457,8 +488,8 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
         }
     }
     val listState = rememberLazyListState()
-    val hasShowLinks = show.fundingUrl.isNotEmpty() || show.podroll.isNotEmpty() || show.publisherFeeds.isNotEmpty()
-    val firstEpisodeRow = 4 + (if (hasShowLinks) 1 else 0) + (if (loadError != null) 1 else 0)
+    val hasShowLinks = show.podroll.isNotEmpty() || show.publisherFeeds.isNotEmpty()
+    val firstEpisodeRow = (if (split != null) 2 else 4 + (if (hasShowLinks) 1 else 0)) + (if (loadError != null) 1 else 0)
     val episodes = rememberBrinkShowEpisodes(show, filter, state, model, listState, firstEpisodeRow, includeArchived = showArchived)
     val index = episodes.index
     val hasEpisodes = (index?.sourceCount ?: 0) > 0
@@ -467,7 +498,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
         (loadError == null || hasEpisodes) && !publisherUnavailable && (episodes.loading || refreshing)
     val updateToolbar by rememberUpdatedState(onToolbarScrolled)
     LaunchedEffect(listState) {
-        snapshotFlow { listState.firstVisibleItemIndex > 0 }.collect { updateToolbar(it) }
+        snapshotFlow { split == null && listState.firstVisibleItemIndex > 0 }.collect { updateToolbar(it) }
     }
     var previousFilter by rememberSaveable(show.id) { mutableStateOf(filter) }
     val selection = rememberBrinkEpisodeSelection("show:${show.id}:$filter")
@@ -503,34 +534,23 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
     val density = LocalDensity.current
     var selectionHeight by remember(selection.active, density) { mutableIntStateOf(0) }
     val selectionInset = with(density) { selectionHeight.toDp() }
-    // The full-bleed header runs under the status bar, so the page has no fade at the top. Once the toolbar has
-    // scrolled away (the status icons switch to the page's ink then), chips and rows pass under the clock: fade them.
     val scrolledUnderBar by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
-    val pageColor = MaterialTheme.colorScheme.background
-    Box(Modifier.fillMaxSize().then(if (scrolledUnderBar) Modifier.brinkPageTopFade(topInset) { pageColor } else Modifier)) {
-        LazyColumn(Modifier.fillMaxSize(), state = listState,
-            contentPadding = PaddingValues(bottom = bottomInset + selectionInset + BrinkSpacing.gutter)) {
-        item(key = "show-toolbar") {
-            BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset) {
-                BrinkShowPageActions(show, state, model, hasEpisodes) { playEpisode(it) }
-            }
+    val toolbar: @Composable (Boolean) -> Unit = { scrolled ->
+        BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset, scrolled = scrolled, transparent = split != null) {
+            BrinkShowPageActions(show, state, model, hasEpisodes) { playEpisode(it) }
         }
-        item(key = "show-header") {
-            BrinkShowHeader(show, onShowDetails = { feedback(BrinkHaptic.Press); showDetails = true }) {
-                BrinkShowHeaderActions(show, state, model)
-            }
+    }
+    val header: @Composable () -> Unit = {
+        BrinkShowHeader(show, onShowDetails = { feedback(BrinkHaptic.Press); showDetails = true }) { sideBySide ->
+            BrinkShowHeaderActions(show, state, model, alignStart = sideBySide)
         }
-        if (hasShowLinks) item(key = "show-links") {
-            Column(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-                if (show.fundingUrl.isNotEmpty()) {
-                    BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); openBrinkLink(context, show.fundingUrl) },
-                        modifier = Modifier.padding(horizontal = 24.dp), label = { Text(stringResource(R.string.brink_ui_support_be9194)) },
-                        leadingIcon = { Icon(BrinkSymbols.VolunteerActivism, null, Modifier.size(18.dp)) })
-                }
+    }
+    val links: @Composable () -> Unit = {
+            Column(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                 if (show.publisherFeeds.isNotEmpty()) {
                     val publisherLabels = remember(show.publisherFeeds, state.shows) { BrinkShowLinksPolicy.labels(show.publisherFeeds, state.shows) }
-                    Text(stringResource(R.string.brink_ui_publisher_network_55541f), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleSmall)
-                    LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.brink_ui_publisher_network_55541f), Modifier.padding(horizontal = BrinkSpacing.space300), style = MaterialTheme.typography.titleSmall)
+                    LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space300), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         items(show.publisherFeeds, key = { it.feedUrl }) { publisher ->
                             BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); model.openFeed(publisher.feedUrl, openShow) },
                                 label = { Text(publisherLabels[publisher.feedUrl].orEmpty(), maxLines = 1) },
@@ -540,8 +560,8 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                 }
                 if (show.podroll.isNotEmpty()) {
                     val podrollLabels = remember(show.podroll, state.shows) { BrinkShowLinksPolicy.labels(show.podroll, state.shows) }
-                    Text(stringResource(R.string.brink_ui_recommended_by_this_show_ae1637), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleSmall)
-                    LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.brink_ui_recommended_by_this_show_ae1637), Modifier.padding(horizontal = BrinkSpacing.space300), style = MaterialTheme.typography.titleSmall)
+                    LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space300), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         items(show.podroll, key = { it.feedUrl }) { pick ->
                             BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); model.openFeed(pick.feedUrl, openShow) },
                                 label = { Text(podrollLabels[pick.feedUrl].orEmpty(), maxLines = 1) },
@@ -550,20 +570,47 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                     }
                 }
             }
+    }
+    Box(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxSize()) {
+        if (split != null) {
+            // The pane scrolls on its own when the identity outgrows a short window. Its top keeps the cover's colour
+            // strip; the bar's buttons float across both panes (Back top-start, Play and More top-end).
+            val pageColor = MaterialTheme.colorScheme.background
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            Column(Modifier.width(split.first.dp).fillMaxHeight()) {
+                BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset, blendTrailing = true, buttons = false)
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState())
+                    .padding(bottom = bottomInset + BrinkSpacing.space300)) {
+                    // The cover is square and full-width in this pane, so its height is the pane's width.
+                    Box(Modifier.brinkTrailingBlend(pageColor, rtl, squareTop = true)) { header() }
+                    if (hasShowLinks) links()
+                }
+            }
+            if (split.gap > 0f) Spacer(Modifier.width(split.gap.dp))
+        }
+        LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = listState,
+            contentPadding = PaddingValues(top = if (split != null) topInset + ShowToolbarHeight + BrinkSpacing.space100 else 0.dp,
+                bottom = bottomInset + selectionInset + BrinkSpacing.space300)) {
+        if (split == null) {
+            stickyHeader(key = "show-toolbar") { toolbar(scrolledUnderBar) }
+            item(key = "show-header") { header() }
+            if (hasShowLinks) item(key = "show-links") { links() }
         }
         item(key = "show-filters") {
-            LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space300), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 items(listOf("Episodes", "In progress", "Liked", "Completed", "Archived")) { option ->
-                    BrinkFilterPill(selected = filter == option, onClick = { filter = option }, label = { Text(brinkUiLabel(option)) })
+                    BrinkFilterPill(selected = filter == option, onClick = { filter = option }, label = { Text(brinkUiLabel(option)) }, artwork = true)
                 }
                 if (filter == "Episodes") item { BrinkFilterPill(selected = showArchived, onClick = { showArchived = !showArchived },
-                    label = { Text(stringResource(R.string.brink_ui_show_archived_e9de9f)) }, leadingIcon = { Icon(BrinkSymbols.Inventory2, null, Modifier.size(18.dp)) }) }
+                    label = { Text(stringResource(R.string.brink_ui_show_archived_e9de9f)) }, leadingIcon = { Icon(BrinkSymbols.Inventory2, null, Modifier.size(18.dp)) },
+                    artwork = true) }
                 item { BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); bookmarks = true },
                     label = { Text(stringResource(R.string.brink_ui_bookmarks_96316f)) }, leadingIcon = { Icon(BrinkSymbols.BookmarkBorder, null, Modifier.size(18.dp)) }) }
             }
         }
         item(key = "show-episode-count") {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300), verticalAlignment = Alignment.CenterVertically) {
                 if (waitingForEpisodes) Box(Modifier.weight(1f)) { BrinkSkeletonLine(.44f, 14.dp) }
                 else Text(pluralStringResource(R.plurals.brink_queue_episodes, episodes.total, episodes.total), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() },
@@ -573,11 +620,11 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
         if (loadError != null) item(key = "refresh-error") {
             when {
                 offline -> BrinkOfflineState(stringResource(if (hasEpisodes) R.string.brink_empty_offline_show_saved
-                    else R.string.brink_empty_offline_show), hasContent = hasEpisodes)
+                    else R.string.brink_empty_offline_show), hasContent = hasEpisodes, centerInList = true)
                 hasEpisodes -> BrinkCollectionStatus(stringResource(R.string.brink_empty_show_refresh_failed), loadError,
                     BrinkSymbols.CloudOff, BrinkEmptyStyle.Collection, BrinkSymbols.Refresh,
                     stringResource(R.string.brink_ui_retry_loading_episodes_dd9982)) { model.refreshShow(show.id) }
-                else -> EmptyCollection(stringResource(R.string.brink_empty_show_load_failed), loadError, BrinkSymbols.CloudOff) {
+                else -> EmptyCollection(stringResource(R.string.brink_empty_show_load_failed), loadError, BrinkSymbols.CloudOff, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), BrinkSymbols.Refresh) { model.refreshShow(show.id) }
                 }
             }
@@ -589,7 +636,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                 // The episode query names groups in English ("Season 2"); seasons are numbered here, the rest map by label.
                 val season = label?.removePrefix("Season ")?.takeIf { it != label }?.toIntOrNull()
                 if (label != null) SectionHeading(if (season != null) stringResource(R.string.brink_episode_season_number, season)
-                    else brinkUiLabel(label), horizontal = BrinkSpacing.gutter)
+                    else brinkUiLabel(label), horizontal = BrinkSpacing.space300)
                 else {
                     val episode = episodes.previewAt(index.episodePosition(row))
                     if (episode == null) {
@@ -604,20 +651,20 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
             }
         }
         if (episodes.error != null) item(key = "episode-query-error") {
-            Column(Modifier.padding(24.dp)) {
+            Column(Modifier.padding(BrinkSpacing.space300)) {
                 Text(stringResource(episodes.error), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 TextButton(onClick = episodes.retry) { Text(stringResource(R.string.brink_ui_retry_loading_episodes_dd9982)) }
             }
         }
         if (episodes.hasMore) item(key = "load-more") {
             TextButton(onClick = { haptic(false); episodes.more() }, enabled = episodes.error == null,
-                modifier = Modifier.fillMaxWidth().padding(16.dp)) { Text(stringResource(R.string.brink_label_load_more_episodes_of, episodes.visibleCount, episodes.total)) }
+                modifier = Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) { Text(stringResource(R.string.brink_label_load_more_episodes_of, episodes.visibleCount, episodes.total)) }
         }
         if (waitingForEpisodes) item(key = "show-loading") {
             BrinkRowSkeletons(episode = true, card = true, rowHeight = 80.dp)
         } else if (episodes.visibleCount == 0 && episodes.error == null && (loadError == null || hasEpisodes)) item(key = "show-empty") {
             when {
-                publisherUnavailable -> BrinkOfflineState(stringResource(R.string.brink_empty_offline_show))
+                publisherUnavailable -> BrinkOfflineState(stringResource(R.string.brink_empty_offline_show), centerInList = true)
                 // Episodes lists what's left to hear. A fully played show said "No episodes available" and offered a
                 // refresh, as if its feed were empty.
                 filter == "Episodes" && hasEpisodes -> EmptyCollection(stringResource(R.string.brink_library_caught_up),
@@ -625,7 +672,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                         else R.string.brink_ui_played_episodes_are_under_completed_arch_5e49d4),
                     BrinkSymbols.CheckCircle, action = {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_show_completed_200034), BrinkSymbols.CheckCircle) { feedback(BrinkHaptic.Selection); filter = "Completed" }
-                    })
+                    }, centerInList = true)
                 else -> {
                     val (title, message, icon) = when (filter) {
                         "Completed" -> Triple(R.string.brink_empty_completed, R.string.brink_empty_completed_support, BrinkSymbols.CheckCircle)
@@ -637,11 +684,13 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                     val refresh: (@Composable () -> Unit)? = if (filter == "Episodes" && show.feedUrl.isNotBlank() && !offline) ({
                         BrinkEmptyAction(stringResource(R.string.brink_ui_refresh_show_8afdef), BrinkSymbols.Refresh) { model.refreshShow(show.id) }
                     }) else null
-                    EmptyCollection(stringResource(title), if (message == 0) "" else stringResource(message), icon, action = refresh)
+                    EmptyCollection(stringResource(title), if (message == 0) "" else stringResource(message), icon, action = refresh, centerInList = true)
                 }
             }
         }
     }
+        }
+        if (split != null) toolbar(false)
         if (selection.active) {
             Box(Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset)
                 .onSizeChanged { selectionHeight = it.height }) {
@@ -715,13 +764,8 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
     // Also needed while the Inbox category slides out after back.
     val hiddenInboxShows = rememberBrinkHiddenInboxShows(state.shows, state.librarySettings.inbox.hiddenShows)
     val categories: LazyListScope.() -> Unit = {
-        item(key = "settings-toolbar") {
-            Box(Modifier.padding(bottom = BrinkSpacing.medium)) {
-                BrinkPageHeader(stringResource(R.string.brink_ui_settings_74a883), Modifier.padding(vertical = BrinkSpacing.small), onBack = onBack)
-            }
-        }
             item(key = "settings-search") {
-                Box(Modifier.padding(bottom = 16.dp)) {
+                Box(Modifier.padding(bottom = BrinkSpacing.space200)) {
                     BrinkPageSearchField(settingsQuery, stringResource(R.string.brink_search_settings)) {
                         settingsQuery = it.take(120)
                     }
@@ -736,10 +780,10 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
             val headings = listOf(R.string.brink_settings_group_general, R.string.brink_ui_playback_2db1db, R.string.brink_settings_group_queue, R.string.brink_settings_group_storage, R.string.brink_settings_group_privacy, R.string.brink_settings_group_help)
             groups.forEachIndexed { group, categories ->
                 if (categories.isNotEmpty()) item(key = "settings-group-$group") {
-                    Column(Modifier.padding(bottom = if (group == groups.lastIndex) 0.dp else BrinkSpacing.large),
-                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                    Column(Modifier.padding(bottom = if (group == groups.lastIndex) 0.dp else BrinkSpacing.space200),
+                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         if (filter.isEmpty()) Text(stringResource(headings[group]), style = MaterialTheme.typography.titleMediumEmphasized,
-                            modifier = Modifier.padding(start = 4.dp))
+                            modifier = Modifier.padding(start = BrinkSpacing.space50))
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
                             // By ordinal alone, Storage and Import & export (and some search results) shared one pastel side by side.
                             val pastels = remember(categories) { brinkNeighbourPastels(categories.map { it.ordinal }) }
@@ -761,19 +805,18 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
             }
             if (matching.isEmpty()) item(key = "settings-empty") {
                 EmptyCollection(stringResource(R.string.brink_empty_settings), stringResource(R.string.brink_empty_search_support),
-                    BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
+                    BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5), onClick = clearSettingsQuery)
                 }
             }
     }
     // Built for the category being shown, so a page sliding out keeps its own content.
     val details: LazyListScope.(BrinkSettingsCategory?) -> Unit = { shown ->
-        item(key = "settings-detail-toolbar") {
-            Box(Modifier.padding(bottom = BrinkSpacing.medium)) {
-                val title = shown?.let { stringResource(it.title) }.orEmpty()
-                if (twoPane) Text(title, Modifier.padding(top = BrinkSpacing.medium),
+        // In one pane the category title is the flexible top bar; beside the category list it heads the detail pane.
+        if (twoPane) item(key = "settings-detail-toolbar") {
+            Box(Modifier.padding(bottom = BrinkSpacing.space100)) {
+                Text(shown?.let { stringResource(it.title) }.orEmpty(), Modifier.padding(top = BrinkSpacing.space100),
                     style = MaterialTheme.typography.headlineSmall)
-                else BrinkPageHeader(title, Modifier.padding(vertical = BrinkSpacing.small), onBack = backFromCategory)
             }
         }
         when (shown) {
@@ -787,7 +830,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 }
             }
             BrinkSettingsCategory.General -> {
-                brinkDefaultPlaybackSections(state.playbackSettings, enabled, BrinkSpacing.gutter, model::updatePlaybackSettings)
+                brinkDefaultPlaybackSections(state.playbackSettings, enabled, BrinkSpacing.space300, model::updatePlaybackSettings)
             }
             BrinkSettingsCategory.UpNext -> item {
                 BrinkSettingsSection(stringResource(R.string.brink_ui_up_next_f9730e)) {
@@ -887,7 +930,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
             } }
             BrinkSettingsCategory.AutoAdd -> item { BrinkAutoQueueSettingsSection(model, state, enabled) }
             BrinkSettingsCategory.Headphones -> item {
-                BrinkHeadphoneSettings(state.playbackSettings, enabled, model::updatePlaybackSettings, BrinkSpacing.gutter)
+                BrinkHeadphoneSettings(state.playbackSettings, enabled, model::updatePlaybackSettings, BrinkSpacing.space300)
             }
             BrinkSettingsCategory.ImportExport -> {
                 item { BrinkStorageSettingsSection(state, model, enabled, onImportOpml, parts = setOf("import")) }
@@ -930,16 +973,21 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
         }
     }
     CompositionLocalProvider(LocalBrinkSettingsAccents provides true) {
-        val pads = brinkPageContentPadding(horizontal = BrinkSpacing.large, top = 0.dp)
-        if (twoPane) {
-            Row(Modifier.fillMaxSize().imePadding()) {
+        val settingsTitle = stringResource(R.string.brink_ui_settings_74a883)
+        if (twoPane) BrinkPushedPage(settingsTitle, onBack, Modifier.imePadding()) { panes ->
+            val pads = brinkPageContentPadding(horizontal = BrinkSpacing.space200, top = 0.dp)
+            Row(panes.fillMaxSize()) {
                 LazyColumn(Modifier.width(308.dp).fillMaxHeight(), state = rootList, contentPadding = pads, content = categories)
-                VerticalDivider(Modifier.fillMaxHeight().padding(top = LocalBrinkPageTopInset.current))
+                VerticalDivider(Modifier.fillMaxHeight())
                 LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = detailList, contentPadding = pads) { details(current) }
             }
         } else BrinkSubpageTransition(current, depth = { if (it == null) 0 else 1 }, label = "Settings category") { shown ->
-            if (shown == null) LazyColumn(Modifier.fillMaxSize().imePadding(), state = rootList, contentPadding = pads, content = categories)
-            else LazyColumn(Modifier.fillMaxSize().imePadding(), state = rememberLazyListState(), contentPadding = pads) { details(shown) }
+            BrinkPushedPage(shown?.let { stringResource(it.title) } ?: settingsTitle,
+                if (shown == null) onBack else backFromCategory, Modifier.imePadding()) { list ->
+                val pads = brinkPageContentPadding(horizontal = BrinkSpacing.space200, top = 0.dp)
+                if (shown == null) LazyColumn(list.fillMaxSize(), state = rootList, contentPadding = pads, content = categories)
+                else LazyColumn(list.fillMaxSize(), state = rememberLazyListState(), contentPadding = pads) { details(shown) }
+            }
         }
     if (repairDownloads) BrinkDownloadRepairSheet(enabled) { repairDownloads = false }
     }

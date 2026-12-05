@@ -61,8 +61,8 @@ internal fun brinkLegacyNavigationScrimColor(background: Color, darkIcons: Boole
     val pageIsLight = background.luminance() > .179f
     val base = when {
         darkIcons == pageIsLight -> background
-        darkIcons -> Color.White
-        else -> Color(0xFF101010)
+        darkIcons -> monochromeColors(dark = false).surface
+        else -> monochromeColors(dark = true).surface
     }
     return base.copy(alpha = .9f)
 }

@@ -75,7 +75,7 @@ internal fun BrinkShowListeningProgress(ui: BrinkEpisodeRowUi, modifier: Modifie
             .takeIf { played > 0 }
     } }
     val label = elapsed ?: return
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
         Text(if (ui.durationMs > 0) stringResource(R.string.brink_show_listened, label, brinkDuration(ui.durationMs))
             else stringResource(R.string.brink_show_listened_unknown_duration, label),
             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -84,7 +84,7 @@ internal fun BrinkShowListeningProgress(ui: BrinkEpisodeRowUi, modifier: Modifie
             LinearProgressIndicator(
                 progress = { (position().toFloat() / ui.durationMs).coerceIn(0f, 1f) },
                 modifier = Modifier.fillMaxWidth().height(4.dp).semantics { contentDescription = progressLabel },
-                trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .15f), gapSize = 0.dp, drawStopIndicator = {},
+                trackColor = MaterialTheme.colorScheme.secondaryContainer, gapSize = 0.dp, drawStopIndicator = {},
             )
         }
     }

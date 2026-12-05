@@ -24,8 +24,8 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
     refine: (BrinkInboxRefinement) -> Unit, selectFacet: (BrinkInboxFacet) -> Unit,
     sort: (BrinkInboxSort) -> Unit, selectEpisodes: () -> Unit, canSelect: Boolean, customize: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
-    LazyRow(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = BrinkSpacing.large),
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically) {
+    LazyRow(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = BrinkSpacing.space200),
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
         item(key = "filter-menu") {
             var menu by remember { mutableStateOf(false) }
             Box {
@@ -33,12 +33,12 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
                     Icon(BrinkSymbols.FilterList, stringResource(R.string.brink_ui_sort_and_refine_inbox_8f51f5))
                 }
                 DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                    Text(stringResource(R.string.brink_label_sort), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.brink_label_sort), Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50), style = MaterialTheme.typography.labelLarge)
                     for (option in BrinkInboxSort.entries) {
                         InboxMenuOption(option.label, option == settings.sort) { menu = false; sort(option) }
                     }
                     HorizontalDivider()
-                    Text(stringResource(R.string.brink_label_show), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.brink_label_show), Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50), style = MaterialTheme.typography.labelLarge)
                     for (option in BrinkInboxRefinement.entries) {
                         InboxMenuOption(option.label, option == refinement) { menu = false; refine(option) }
                     }
@@ -75,15 +75,10 @@ private fun InboxFilterPill(label: String, selected: Boolean, onClick: () -> Uni
 internal fun BrinkCustomizeInbox(settings: BrinkInboxSettings, shows: List<Show>,
     counts: Map<BrinkInboxScope, Int>, update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit, dismiss: () -> Unit) {
     val hidden = rememberBrinkHiddenInboxShows(shows, settings.hiddenShows)
-    BrinkSheet(dismiss, closeOnFold = true) { close ->
-        LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large,
-            bottom = BrinkSpacing.gutter)) {
-            item {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.brink_label_customize_inbox), Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-                    TextButton(onClick = close, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_onboarding_done)) }
-                }
-            }
+    BrinkSheet(dismiss) { close ->
+        BrinkSheetHeader(stringResource(R.string.brink_label_customize_inbox), close)
+        LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+            top = BrinkSpacing.space100, bottom = BrinkSpacing.space300)) {
             brinkInboxSettings(settings, hidden, counts, update)
         }
     }
@@ -153,8 +148,8 @@ internal fun BrinkInboxGroupHeading(label: String, count: Int, olderCount: Int, 
     var menu by remember { mutableStateOf(false) }
     // Grouped by show, the heading is the show's title: a show called "News" stayed "News", not the translated word.
     val heading = if (literal) label else brinkUiLabel(label)
-    Row(Modifier.fillMaxWidth().padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
-        top = if (first) 0.dp else BrinkSpacing.large),
+    Row(Modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+        top = if (first) 0.dp else BrinkSpacing.space200),
         verticalAlignment = Alignment.CenterVertically) {
         Text("$heading · $count", Modifier.weight(1f).semantics { heading() },
             style = MaterialTheme.typography.titleLargeEmphasized)

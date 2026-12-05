@@ -5,25 +5,69 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkHomeBackdropPolicyTest {
-    @Test fun slideBlendsBothArtworkColoursContinuouslyWithoutSelectionThresholds() {
-        val red = BrinkHomeBackdropPolicy.balanced(Color.Red)
-        val blue = BrinkHomeBackdropPolicy.balanced(Color.Blue)
-        fun at(t: Float) = BrinkHomeBackdropPolicy.blend(listOf(Color.Red to 1f - t, Color.Blue to t))
-        assertEquals(red, at(0f)); assertEquals(blue, at(1f))
-        val half = at(.5f)
-        assertEquals((red.red + blue.red) / 2, half.red, .001f)
-        assertEquals((red.blue + blue.blue) / 2, half.blue, .001f)
-        assertTrue(at(.49f).red > half.red)
-        assertTrue(at(.51f).blue > half.blue)
-        assertEquals(half, BrinkHomeBackdropPolicy.blend(listOf(Color.Blue to .5f, Color.Red to .5f)))
+    private val first = Color(0xFF3366CC)
+    private val second = Color(0xFFCC3366)
+    private val standIn = Color(0xFF66CC33)
+
+    @Test fun placeholdersAndShowCoverStandInsNeverReplaceACardsOwnSampleInLightOrDark() {
+        val own = BrinkHomeBackdropPolicy.merge(null, first, ownCover = true)
+        assertEquals(BrinkHomeBackdropPolicy.HeroColor(first, true), own)
+        // A recomposed or re-entered card starts from the theme's placeholder, then its show cover.
+        assertEquals(own, BrinkHomeBackdropPolicy.merge(own, BrinkArtworkTones.neutral.background, ownCover = false))
+        assertEquals(own, BrinkHomeBackdropPolicy.merge(own, BrinkArtworkTones.neutralDark.background, ownCover = false))
+        assertEquals(own, BrinkHomeBackdropPolicy.merge(own, standIn, ownCover = false))
+        // Nothing known yet: a placeholder adds nothing, a stand-in is provisional, the own sample replaces it.
+        assertNull(BrinkHomeBackdropPolicy.merge(null, BrinkArtworkTones.neutralDark.background, ownCover = false))
+        val provisional = BrinkHomeBackdropPolicy.merge(null, standIn, ownCover = false)
+        assertEquals(BrinkHomeBackdropPolicy.HeroColor(standIn, false), provisional)
+        assertEquals(BrinkHomeBackdropPolicy.HeroColor(second, true), BrinkHomeBackdropPolicy.merge(provisional, second, ownCover = true))
+        // A monochrome cover is known too, and keeps the canvas.
+        assertEquals(BrinkHomeBackdropPolicy.HeroColor(Color.Transparent, true),
+            BrinkHomeBackdropPolicy.merge(provisional, Color(0xFF202020), ownCover = true))
     }
-    @Test fun neutralAndMissingNeighboursFadeToCanvasAndOffscreenCardsHaveNoInfluence() {
-        val result = BrinkHomeBackdropPolicy.blend(listOf(Color.Blue to .5f, null to .5f, Color.Red to 0f))
-        assertEquals(.5f, result.alpha, 1f / 255)
-        assertEquals(BrinkHomeBackdropPolicy.balanced(Color.Blue).blue, result.blue, .001f)
-        assertEquals(Color.Transparent, BrinkHomeBackdropPolicy.blend(listOf(null to 1f)))
-        assertEquals(Color.Transparent, BrinkHomeBackdropPolicy.blend(emptyList()))
-        assertEquals(Color.Transparent, BrinkHomeBackdropPolicy.blend(listOf(Color.Red to Float.NaN)))
+    @Test fun settledCardKeepsThePreviousColourUntilItsOwnIsKnownThenItsStandInOrTheCanvas() {
+        fun target(card: BrinkHomeBackdropPolicy.HeroColor?, holding: Boolean) = BrinkHomeBackdropPolicy.target(card, first, holding)
+        assertEquals(first, target(null, holding = true))
+        assertEquals(first, target(BrinkHomeBackdropPolicy.HeroColor(standIn, false), holding = true))
+        assertEquals(second, target(BrinkHomeBackdropPolicy.HeroColor(second, true), holding = true))
+        assertEquals(Color.Transparent, target(BrinkHomeBackdropPolicy.HeroColor(Color.Transparent, true), holding = true))
+        assertEquals(standIn, target(BrinkHomeBackdropPolicy.HeroColor(standIn, false), holding = false))
+        assertEquals(Color.Transparent, target(null, holding = false))
+        assertEquals(Color.Transparent, BrinkHomeBackdropPolicy.conditioned(Color.Transparent))
+        assertEquals(BrinkHomeBackdropPolicy.balanced(Color.Blue), BrinkHomeBackdropPolicy.conditioned(Color.Blue))
+    }
+    @Test fun aFirstSeenCardMovesTheBackdropOnceAndSideCardsNeverMoveIt() {
+        val state = BrinkHomeBackdropState()
+        state.selectHero("a"); state.publishHeroColor("a", first, ownCover = true)
+        assertEquals(first, state.targetColor)
+        val targets = mutableListOf<Color>()
+        state.selectHero("b"); targets += state.targetColor
+        state.publishHeroColor("b", BrinkArtworkTones.neutralDark.background, ownCover = false); targets += state.targetColor
+        state.publishHeroColor("b", standIn, ownCover = false); targets += state.targetColor
+        state.publishHeroColor("b", second, ownCover = true); targets += state.targetColor
+        assertEquals(listOf(first, first, first, second), targets)
+        // The card beside it recomposing or loading again leaves the settled colour alone.
+        state.publishHeroColor("a", BrinkArtworkTones.neutral.background, ownCover = false)
+        state.publishHeroColor("c", standIn, ownCover = false)
+        assertEquals(second, state.targetColor)
+        // Swiping back is immediate, settling on the same card again changes nothing.
+        state.selectHero("a"); assertEquals(first, state.targetColor)
+        state.selectHero("a"); assertEquals(first, state.targetColor)
+        // An emptied carousel holds, then leaves the canvas.
+        state.selectHero(null); assertEquals(first, state.targetColor)
+        state.stopHolding(null); assertEquals(Color.Transparent, state.targetColor)
+    }
+    @Test fun aCoverThatNeverLoadsShowsItsStandInOnlyAfterItsOwnHold() {
+        val state = BrinkHomeBackdropState()
+        state.selectHero("a"); state.publishHeroColor("a", first, ownCover = true)
+        state.selectHero("b"); state.publishHeroColor("b", standIn, ownCover = false)
+        assertEquals(first, state.targetColor)
+        state.stopHolding("a")
+        assertEquals(first, state.targetColor)
+        state.stopHolding("b")
+        assertEquals(standIn, state.targetColor)
+        state.publishHeroColor("b", second, ownCover = true)
+        assertEquals(second, state.targetColor)
     }
     @Test fun expansionSupportsSingleCardAndClampsInvalidGeometry() {
         assertEquals(0f, BrinkHomeBackdropPolicy.expansion(10f, 10f, 100f), 0f)

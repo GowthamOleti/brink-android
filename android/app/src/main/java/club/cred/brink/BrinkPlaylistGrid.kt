@@ -282,7 +282,7 @@ internal fun BrinkPlaylistGrid(
             }
         }
         val columns = if (LocalDensity.current.fontScale >= 1.5f) 1 else 2
-        val padding = brinkPageContentPadding(horizontal = BrinkSpacing.large)
+        val padding = brinkPageContentPadding(horizontal = BrinkSpacing.space200)
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
             modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 440.dp).fillMaxSize()
@@ -291,10 +291,10 @@ internal fun BrinkPlaylistGrid(
                     latestEnabled && it.toAndroidDragEvent().clipDescription?.hasMimeType(PLAYLIST_DRAG_TYPE) == true
                 }),
             state = gridState,
-            contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large,
-                top = BrinkSpacing.small, bottom = padding.calculateBottomPadding()),
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large),
+            contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                top = BrinkSpacing.space50, bottom = padding.calculateBottomPadding()),
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space250),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
         ) {
             item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
                 BrinkPageSearchField(search, stringResource(R.string.brink_playlist_search)) { search = it.take(120) }
@@ -313,19 +313,19 @@ internal fun BrinkPlaylistGrid(
                     item(span = { GridItemSpan(maxLineSpan) }) { BrinkRowSkeletons(horizontal = 0.dp) }
                 folders.isEmpty() && query.isNotEmpty() -> item(span = { GridItemSpan(maxLineSpan) }) {
                     EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619),
-                        stringResource(R.string.brink_empty_search_support), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
+                        stringResource(R.string.brink_empty_search_support), BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
                     }
                 }
                 empty -> item(span = { GridItemSpan(maxLineSpan) }) {
                     EmptyCollection(stringResource(R.string.brink_empty_playlists),
-                        stringResource(R.string.brink_playlist_empty_hint), BrinkSymbols.QueueMusic) {
+                        stringResource(R.string.brink_playlist_empty_hint), BrinkSymbols.QueueMusic, centerInList = true) {
                         if (writable) BrinkEmptyAction(stringResource(R.string.brink_playlist_create), BrinkSymbols.Add, onManual)
                     }
                 }
             }
             if (readable && query.isEmpty() && templates.isNotEmpty()) item(key = "smart-suggestions", span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                     Text(stringResource(R.string.brink_playlist_suggestions), Modifier.semantics { heading() },
                         style = MaterialTheme.typography.titleSmallEmphasized)
                     if (empty) {
@@ -343,7 +343,7 @@ internal fun BrinkPlaylistGrid(
                                 content = { Text(stringResource(R.string.brink_playlist_new_smart)) })
                         }
                     } else {
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                             items(templates.size) { index ->
                                 val template = templates[index]
                                 val name = stringResource(template.title)

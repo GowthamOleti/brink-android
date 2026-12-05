@@ -17,7 +17,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 
@@ -77,7 +76,7 @@ internal fun BrinkListeningHero(
     // The badge morph plays once per visit; scrolling back to the top shows the settled shape.
     val morph = rememberBrinkFirstEntrance(shape)
     Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = panel, contentColor = ink) {
-        BoxWithConstraints(Modifier.padding(BrinkSpacing.large)) {
+        BoxWithConstraints(Modifier.padding(BrinkSpacing.space200)) {
             val compact = maxWidth < 252.dp || LocalDensity.current.fontScale >= 1.35f
             val illustration: @Composable () -> Unit = {
                 val badgeSize = if (compact) 56.dp else 92.dp
@@ -88,13 +87,13 @@ internal fun BrinkListeningHero(
                 else BrinkShapedBadge(shape, badge, size = badgeSize, content = glyph)
             }
             val metric: @Composable (Modifier) -> Unit = { metricModifier ->
-                Column(metricModifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                Column(metricModifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     Text(label, style = MaterialTheme.typography.titleMediumEmphasized)
                     Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surface, contentColor = MaterialTheme.colorScheme.onSurface) {
-                        Box(Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
+                        Box(Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                             val type = MaterialTheme.typography
                             val display = if (compact) type.headlineMediumEmphasized else type.displaySmallEmphasized
-                            val style = if (recap) display.brinkRecapDisplay() else display.copy(fontWeight = FontWeight.W800)
+                            val style = if (recap) display.brinkRecapDisplay() else display
                             val entrance = if (recap) rememberBrinkListeningEntrance() else null
                             val reveal = if (entrance == null) Modifier else Modifier.graphicsLayer {
                                 val fraction = entrance.value.coerceIn(0f, 1f)
@@ -107,10 +106,10 @@ internal fun BrinkListeningHero(
                     if (caption != null) Text(caption, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            if (compact) Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+            if (compact) Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 illustration()
                 metric(Modifier.fillMaxWidth())
-            } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically) {
+            } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
                 metric(Modifier.weight(1f))
                 illustration()
             }

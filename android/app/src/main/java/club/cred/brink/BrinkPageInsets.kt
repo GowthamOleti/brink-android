@@ -18,8 +18,8 @@ internal val LocalBrinkPageBottomInset = staticCompositionLocalOf { 0.dp }
 @Composable
 internal fun brinkPageContentPadding(
     horizontal: Dp = 0.dp,
-    top: Dp = BrinkSpacing.medium,
-    bottom: Dp = BrinkSpacing.gutter,
+    top: Dp = BrinkSpacing.space100,
+    bottom: Dp = BrinkSpacing.space300,
     additionalBottom: Dp = 0.dp,
 ): PaddingValues = PaddingValues(
     start = horizontal,

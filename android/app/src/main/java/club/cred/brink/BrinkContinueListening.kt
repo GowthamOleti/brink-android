@@ -38,12 +38,12 @@ internal fun rememberBrinkContinueListening(state: BrinkState, model: BrinkViewM
 
 @Composable
 internal fun BrinkContinueListeningHeading(onOpen: () -> Unit, afterCarousel: Boolean) {
-    TextButton(onClick = onOpen, modifier = Modifier.padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
-        top = if (afterCarousel) BrinkSpacing.section else BrinkSpacing.medium), contentPadding = PaddingValues(0.dp),
+    TextButton(onClick = onOpen, modifier = Modifier.padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+        top = if (afterCarousel) BrinkSpacing.space400 else BrinkSpacing.space100), contentPadding = PaddingValues(0.dp),
         shapes = ButtonDefaults.shapes()) {
         Text(stringResource(R.string.brink_ui_continue_listening_7d9d58), Modifier.weight(1f, fill = false),
             style = MaterialTheme.typography.headlineSmallEmphasized, color = MaterialTheme.colorScheme.onSurface)
-        Spacer(Modifier.width(BrinkSpacing.small))
+        Spacer(Modifier.width(BrinkSpacing.space50))
         Icon(BrinkSymbols.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurface)
     }
 }
@@ -53,8 +53,8 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
     open: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
     val feedback = LocalBrinkFeedback.current
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val width = (maxWidth - BrinkSpacing.large * 2 - BrinkSpacing.medium).coerceIn(1.dp, 328.dp)
-        LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.large), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        val width = (maxWidth - BrinkSpacing.space200 * 2 - BrinkSpacing.space100).coerceIn(1.dp, 328.dp)
+        LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space200), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             itemsIndexed(episodes, key = { _, episode -> episode.id }) { index, episode ->
                 var menu by remember { mutableStateOf(false) }
                 val canResume = state.connected && !state.restoring && episode.id != state.current?.id
@@ -90,16 +90,16 @@ private fun BrinkContinueCard(episode: Episode, showArtwork: String, cover: andr
     val wavy = rememberBrinkDeviceProfile().decorativeEffects
     MaterialTheme(colorScheme = palette) {
         Surface(modifier, shape = RoundedCornerShape(28.dp), color = palette.background, contentColor = palette.onSurface) {
-            Row(Modifier.fillMaxWidth().combinedClickable(enabled = canResume, onClickLabel = stringResource(R.string.brink_ui_resume_b3bd0b),
+            Row(Modifier.fillMaxWidth().brinkContextClick(onContextClick = showMenu).combinedClickable(enabled = canResume, onClickLabel = stringResource(R.string.brink_ui_resume_b3bd0b),
                 onLongClickLabel = stringResource(R.string.brink_ui_episode_actions_5fdaa4), onClick = resume, onLongClick = showMenu)
-                .padding(start = BrinkSpacing.medium + BrinkSpacing.small, top = BrinkSpacing.medium + BrinkSpacing.small,
-                    bottom = BrinkSpacing.medium + BrinkSpacing.small, end = BrinkSpacing.medium),
-                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium + BrinkSpacing.small), verticalAlignment = Alignment.CenterVertically) {
+                .padding(start = BrinkSpacing.space100 + BrinkSpacing.space50, top = BrinkSpacing.space100 + BrinkSpacing.space50,
+                    bottom = BrinkSpacing.space100 + BrinkSpacing.space50, end = BrinkSpacing.space100),
+                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100 + BrinkSpacing.space50), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(68.dp).clip(cover.toShape())) {
                     Cover(episode.artwork, size = 68.dp, artworkUrl = url, fallbackArtworkUrl = fallback,
                         cornerRadius = 0.dp, onClick = show, sampleColorsFromImage = true)
                 }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                     Text(episode.showTitle.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
                         style = MaterialTheme.typography.labelSmall, color = palette.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(episode.title, style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -141,19 +141,20 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
         }.collect { nearEnd -> if (nearEnd) limit = BrinkEpisodePaging.next(limit, total) }
     }
     LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = brinkPageContentPadding(top = 0.dp),
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         item(key = "continue-toolbar") { BrinkDetailTopBar(stringResource(R.string.brink_continue_in_progress), onBack) }
         if (episodes == null) item("loading") {
             BrinkFeedSkeleton(compact = false)
         } else if (episodes.isEmpty()) item("empty") {
             EmptyCollection(stringResource(R.string.brink_continue_empty), stringResource(R.string.brink_continue_empty_support),
-                icon = BrinkSymbols.PauseCircleOutline, modifier = Modifier.fillParentMaxHeight(.8f))
+                icon = BrinkSymbols.PauseCircleOutline, centerInList = true)
         }
         if (episodes != null) items(count, key = { episodes[it].id }, contentType = { "resume" }) {
             val episode = episodes[it]
             var menu by remember { mutableStateOf(false) }
             BrinkFeedEpisodeCard(episode, state, BrinkArtworkSurface.Home, onOpen = { open(episode.id) },
-                onShow = { show(episode.showId) }, modifier = Modifier.padding(horizontal = BrinkSpacing.large), pastelArtwork = true,
+                onShow = { show(episode.showId) }, modifier = Modifier.padding(horizontal = BrinkSpacing.space200), pastelArtwork = true,
+                onContextMenu = { menu = true },
                 trailing = {
                     Box {
                         BrinkEpisodeMoreButton(episode.id, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title),

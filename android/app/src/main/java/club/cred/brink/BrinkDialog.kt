@@ -34,12 +34,12 @@ internal fun BrinkAlertDialog(onDismissRequest: () -> Unit, confirmButton: @Comp
         Surface(Modifier.widthIn(max = 440.dp).fillMaxWidth(), shape = AlertDialogDefaults.shape,
             color = AlertDialogDefaults.containerColor, contentColor = AlertDialogDefaults.titleContentColor,
             tonalElevation = AlertDialogDefaults.TonalElevation) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                 if (title != null) ProvideTextStyle(MaterialTheme.typography.headlineSmall, title)
                 if (text != null) CompositionLocalProvider(LocalContentColor provides AlertDialogDefaults.textContentColor) {
                     ProvideTextStyle(MaterialTheme.typography.bodyMedium, text)
                 }
-                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100, Alignment.End)) {
                     dismissButton?.invoke()
                     confirmButton()
                 }
@@ -60,7 +60,7 @@ internal fun BrinkDialog(onDismissRequest: () -> Unit, dismissOnClickOutside: Bo
                 detectTapGestures { latestDismiss() }
             })
             BrinkSafeFoldPane {
-                Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(16.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(BrinkSpacing.space200), contentAlignment = Alignment.Center) {
                     content()
                 }
             }

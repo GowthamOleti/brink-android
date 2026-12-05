@@ -116,7 +116,7 @@ private fun BrinkLanguagePicker(
             shape = AlertDialogDefaults.shape,
             color = AlertDialogDefaults.containerColor,
         ) {
-            Column(Modifier.heightIn(max = 560.dp).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.heightIn(max = 560.dp).padding(BrinkSpacing.space250), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
                 Text(title, style = MaterialTheme.typography.headlineSmall)
                 val searchLabel = stringResource(R.string.brink_search_languages)
                 OutlinedTextField(
@@ -139,7 +139,7 @@ private fun BrinkLanguagePicker(
                             selected == option.tag) { onSelect(option.tag) }
                     }
                     if (matches.isEmpty() && !showDevice) item {
-                        Text(stringResource(R.string.brink_ui_no_results_a43619), Modifier.padding(vertical = 12.dp))
+                        Text(stringResource(R.string.brink_ui_no_results_a43619), Modifier.padding(vertical = BrinkSpacing.space150))
                     }
                 }
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {

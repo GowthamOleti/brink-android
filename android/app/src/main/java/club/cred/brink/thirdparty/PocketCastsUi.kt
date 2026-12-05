@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import club.cred.brink.BrinkBottomSheet
+import club.cred.brink.BrinkSpacing
 import club.cred.brink.BrinkChangingText
 import club.cred.brink.BrinkPlaybackGlyph
 import club.cred.brink.BrinkControlLoadingIndicator
@@ -58,7 +59,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -68,14 +68,14 @@ internal fun PocketPodcastRow(title: String, author: String, artwork: @Composabl
     Column {
         Row(verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 12.dp)) {
+                .padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space150)) {
             Box(Modifier.size(56.dp)) { artwork() }
-            Column(Modifier.padding(start = 12.dp, end = 16.dp).weight(1f)) {
+            Column(Modifier.padding(start = BrinkSpacing.space150, end = BrinkSpacing.space200).weight(1f)) {
                 Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    style = MaterialTheme.typography.titleMediumEmphasized)
                 Text(author, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 3.dp))
+                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = BrinkSpacing.space50))
             }
             Icon(Icons.Default.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -101,9 +101,9 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
             onLongClickLabel = if (onLongClick != null) stringResource(R.string.brink_ui_select_episode_1060cc) else null,
             content = { Text(title, style = MaterialTheme.typography.titleMedium,
                 maxLines = 2, overflow = TextOverflow.Ellipsis) },
-            overlineContent = { Text(header, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            overlineContent = if (header.isBlank()) null else { { Text(header, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
             supportingContent = {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                     if (inQueue) Icon(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.brink_ui_in_up_next_102205), Modifier.size(16.dp))
                     if (downloaded) Icon(Icons.Default.Check, stringResource(R.string.brink_ui_downloaded_c61970), Modifier.size(16.dp))
                     if (completed) Icon(Icons.Default.CheckCircle, stringResource(R.string.brink_ui_played_900b1e), Modifier.size(16.dp))
@@ -127,13 +127,13 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
 @Composable
 internal fun <T> PocketPodcastGrid(podcasts: List<T>, key: (T) -> Any,
     header: @Composable () -> Unit,
-    contentPadding: PaddingValues = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+    contentPadding: PaddingValues = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space300),
     minCellSize: androidx.compose.ui.unit.Dp = 96.dp,
     footer: (@Composable () -> Unit)? = null,
     item: @Composable (T) -> Unit) {
     LazyVerticalGrid(columns = GridCells.Adaptive(minSize = minCellSize),
         contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space250), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
         modifier = Modifier.fillMaxSize()) {
         item(span = { GridItemSpan(maxLineSpan) }) { header() }
         items(items = podcasts, key = key) { podcast -> item(podcast) }
@@ -177,7 +177,7 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
             toolbarContainerColor = brinkFloatingContainerColor(tint), toolbarContentColor = MaterialTheme.colorScheme.onSurface),
         contentPadding = PaddingValues(0.dp), expandedShadowElevation = 0.dp,
-        modifier = modifier.fillMaxWidth().then(if (inset) Modifier.padding(horizontal = 16.dp, vertical = 4.dp) else Modifier)
+        modifier = modifier.fillMaxWidth().then(if (inset) Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50) else Modifier)
             .height(64.dp)
             .then(zoomAnchor)
             .shadow(6.dp, FloatingToolbarDefaults.ContainerShape, clip = false)
@@ -185,17 +185,17 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
             .combinedClickable(enabled = enabled, role = Role.Button, onClick = onOpen,
                 onLongClick = onLongPress, onLongClickLabel = if (onLongPress != null) moreActions else null)) {
         if (compact) {
-            Row(Modifier.fillMaxWidth().height(64.dp).padding(start = 17.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().height(64.dp).padding(start = BrinkSpacing.space200, end = BrinkSpacing.space100, top = BrinkSpacing.space100, bottom = BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(30.dp)) { artwork() }
                 BrinkChangingText(title, MaterialTheme.typography.labelLarge,
-                    Modifier.weight(1f).padding(start = 8.dp, end = 4.dp))
+                    Modifier.weight(1f).padding(start = BrinkSpacing.space100, end = BrinkSpacing.space50))
                 PocketMiniTransportGroup(playing, buffering, queueCount, true, enabled,
                     onPlayPause, onSkipForward, onQueue, skipForwardSeconds)
             }
         } else Column {
-            Row(Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(start = BrinkSpacing.space125, end = BrinkSpacing.space125, top = BrinkSpacing.space125, bottom = BrinkSpacing.space125), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(44.dp)) { artwork() }
-                Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                Column(Modifier.weight(1f).padding(horizontal = BrinkSpacing.space125)) {
                     BrinkChangingText(title, MaterialTheme.typography.labelLarge)
                     Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -222,7 +222,7 @@ private fun PocketMiniTransportGroup(playing: Boolean, buffering: Boolean, queue
     val callbacks = listOf(onPlayPause, onSkipForward, onQueue)
     ButtonGroup(modifier = Modifier.width(if (compact) 98.dp else 148.dp),
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) },
-        horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), verticalAlignment = Alignment.CenterVertically) {
         repeat(count) { index ->
             customItem(buttonGroupContent = {
                 val shape = when (index) {
@@ -277,19 +277,19 @@ internal fun PocketShowHeader(title: String, author: String, category: String, d
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val coverSize = minOf(maxWidth * .48f, 192.dp)
-        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 24.dp),
+        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space300),
             horizontalAlignment = Alignment.CenterHorizontally) {
             artwork(coverSize)
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(BrinkSpacing.space300))
             Text("$author · $category", style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            Spacer(Modifier.height(8.dp))
-            Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+            Spacer(Modifier.height(BrinkSpacing.space100))
+            Text(title, style = MaterialTheme.typography.headlineSmallEmphasized,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(BrinkSpacing.space200))
             actions()
             if (description.isNotBlank()) {
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(BrinkSpacing.space200))
                 Text(description, maxLines = 4, overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = stringResource(R.string.brink_ui_read_full_description_f1a188)) { showDescription = true })

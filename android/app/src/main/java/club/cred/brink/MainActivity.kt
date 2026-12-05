@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
                 BrinkApp(model, pendingLaunch, pictureInPicture) { consumed ->
                     if (pendingLaunch?.token == consumed) pendingLaunch = null
                 }
-                pendingImport?.let { uri -> androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(androidx.compose.foundation.isSystemInDarkTheme())) {
+                pendingImport?.let { uri -> androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(BRINK_DARK_MODE_AVAILABLE && androidx.compose.foundation.isSystemInDarkTheme())) {
                     BrinkIncomingPodcastList(uri, state, model) { pendingImport = null }
                 } }
             }
@@ -93,13 +93,21 @@ class MainActivity : ComponentActivity() {
         }
         return super.onKeyShortcut(keyCode, event)
     }
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        if (BrinkDesktopPlayback.isPlayPause(event) && !pictureInPicture && pendingImport == null &&
+            desktopShortcuts.route != null) {
+            val state = model.state.value
+            if (state.loaded && !state.restoring && state.current != null) { model.togglePlayback(); return true }
+        }
+        return super.onKeyDown(keyCode, event)
+    }
     override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>?,
         menu: android.view.Menu?, deviceId: Int) {
         super.onProvideKeyboardShortcuts(data, menu, deviceId)
         if (desktopShortcuts.route != null && !pictureInPicture && pendingImport == null) {
             val shortcuts = BrinkDesktopCommand.entries.map {
                 android.view.KeyboardShortcutInfo(getString(it.label), it.keyCode, android.view.KeyEvent.META_CTRL_ON)
-            }
+            } + android.view.KeyboardShortcutInfo(getString(BrinkDesktopPlayback.label), android.view.KeyEvent.KEYCODE_SPACE, 0)
             data?.add(android.view.KeyboardShortcutGroup(getString(R.string.app_name), shortcuts))
         }
     }

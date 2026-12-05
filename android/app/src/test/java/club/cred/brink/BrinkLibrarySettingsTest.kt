@@ -165,10 +165,10 @@ class BrinkLibrarySettingsTest {
         val rows = JSONArray().put(JSONObject().put("feedUrl", "http://example.com/a").put("title", "A"))
             .put(JSONObject().put("feedUrl", "ftp://bad")).put(JSONObject().put("feedUrl", "https://example.com/a"))
         assertEquals(listOf(BrinkPodrollItem("https://example.com/a", "A")), BrinkShowLinksPolicy.podroll(rows))
-        val original = Show("s", "Show", "", "", "", 0, emptyList(), "https://example.com/feed", "", "https://example.com", "https://example.com/give",
+        val original = Show("s", "Show", "", "", "", 0, emptyList(), "https://example.com/feed", "", "https://example.com",
             listOf(BrinkPodrollItem("https://example.org/feed", "Friend")))
         assertEquals(original.copy(artwork = BrinkArtworkFallback.forShow("s")), BrinkCatalogCodec.show(BrinkCatalogCodec.header(original), emptyList()))
-        assertFalse(BrinkCatalogCodec.header(original.copy(link = "", fundingUrl = "", podroll = emptyList())).has("podroll"))
+        assertFalse(BrinkCatalogCodec.header(original.copy(link = "", podroll = emptyList())).has("podroll"))
     }
 
     @Test fun untitledRecommendationsAreNamedFromTheLibraryOrTellTheirHostsApart() {
@@ -186,7 +186,7 @@ class BrinkLibrarySettingsTest {
         ), BrinkShowLinksPolicy.labels(picks, known))
     }
 
-    @Test fun feedParserReadsWebsiteFundingAndPodroll() {
+    @Test fun feedParserReadsWebsiteAndPodroll() {
         val xml = """<rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>Show</title><link>https://example.com/site</link>
             <podcast:funding url="https://example.com/support">Support</podcast:funding>
             <podcast:podroll><podcast:remoteItem feedGuid="g1" feedUrl="https://friend.example/feed" title="Friend"/><podcast:remoteItem feedGuid="g2"/></podcast:podroll>
@@ -194,7 +194,6 @@ class BrinkLibrarySettingsTest {
             <item><title>One</title><guid>1</guid><enclosure url="https://example.com/1.mp3" type="audio/mpeg"/></item></channel></rss>"""
         val parsed = BrinkFeedParser.parse(xml, Show("s", "Show", "", "", "", 0, emptyList(), "https://example.com/feed"))
         assertEquals("https://example.com/site", parsed.link)
-        assertEquals("https://example.com/support", parsed.fundingUrl)
         assertEquals(listOf(BrinkPodrollItem("https://friend.example/feed", "Friend")), parsed.podroll)
     }
 

@@ -126,9 +126,9 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
         }
         BrinkSubpageTransition(accountOpen, depth = { if (it) 1 else 0 }, label = "Profile account") { showingAccount ->
             LazyColumn(Modifier.fillMaxSize(), state = if (showingAccount) accountList else profileList,
-                contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large,
-                    top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter),
-                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+                contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                    top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                 item(key = "profile-toolbar") {
                     BrinkDetailTopBar(
                         title = if (showingAccount) brinkUiLabel("Account") else stringResource(R.string.brink_ui_profile_d696a3),
@@ -147,17 +147,17 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                                 name = shownName; editing = true
                             }
                             if (google == null) {
-                                Box(Modifier.fillMaxWidth().padding(16.dp)) {
+                                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
                                     BrinkGoogleSignInButton(enabled = enabled && !account.busy && !applePending, onClick = signIn)
                                 }
                             } else {
                                 BrinkSettingsAction(stringResource(R.string.brink_ui_sign_out_48f0d3), google.email,
                                     BrinkSymbols.Logout, enabled && !account.busy && !applePending, literal = true) { signOut = true }
-                                if (recovery != BrinkSignInRecovery.Off) {
-                                    Text(stringResource(recovery.label), Modifier.padding(16.dp),
+                                if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED && recovery != BrinkSignInRecovery.Off) {
+                                    Text(stringResource(recovery.label), Modifier.padding(BrinkSpacing.space200),
                                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                if (recovery.canRetry || recovery == BrinkSignInRecovery.Off) {
+                                if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED && (recovery.canRetry || recovery == BrinkSignInRecovery.Off)) {
                                     BrinkSettingsAction(stringResource(R.string.brink_sync_recovery_retry), "", BrinkSymbols.Restore,
                                         enabled && !account.busy && !applePending) { accounts.retryBackupCheck("profile") }
                                 }
@@ -168,12 +168,12 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                                     BrinkSymbols.DeleteOutline, enabled && !account.busy && !applePending) { deleting = true }
                             }
                             account.message?.let {
-                                Text(it, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium,
+                                Text(it, Modifier.padding(BrinkSpacing.space200), style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
-                    if (google != null) item(key = "profile-restore") {
+                    if (google != null || !BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) item(key = "profile-restore") {
                         ProfileLink(stringResource(R.string.brink_ui_library_backup_3bc589), BrinkSymbols.CloudDone, 2,
                             subtitle = stringResource(R.string.brink_profile_backup_account_detail),
                             enabled = enabled && !account.busy, onClick = onBackup)
@@ -181,7 +181,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     if (playPaywall != null) item(key = "account-play-billing") {
                         BrinkPlusProfileEntry(enabled) { paywallOpen = true }
                     }
-                    item(key = "profile-brink-plus") {
+                    if (BuildConfig.APPLE_SIGN_IN_ENABLED || appleState.signedIn) item(key = "profile-brink-plus") {
                         BrinkAppleAccessControls(Modifier.fillMaxWidth(),
                             enabled = enabled && !account.busy, transferModel = model,
                             transferEnabled = !state.iphoneBackupPreparing)
@@ -190,8 +190,8 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                         BrinkSettingsSection(stringResource(R.string.brink_ui_interests_756aae), bottomSpacing = 0.dp) {
                             BrinkSettingsAction(stringResource(R.string.brink_ui_your_topics_04f8da),
                                 profile.topics.sorted().map { brinkTopicLabel(it) }.joinToString(), BrinkSymbols.Interests, enabled) { topicsOpen = !topicsOpen }
-                            if (topicsOpen) FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            if (topicsOpen) FlowRow(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+                                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                                 brinkTopics.forEach { topic ->
                                     BrinkSelectionChip(selected = topic in profile.topics, enabled = enabled,
                                         onClick = { haptic(false); extras.setTopics(toggle(profile.topics, topic)) }, label = { Text(brinkTopicLabel(topic)) })
@@ -206,20 +206,20 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                 }
                 item(key = "profile-overview") {
                     Column(Modifier.fillMaxWidth(),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         BrinkProfileAvatar(shownName, profile.photo, google?.photoUrl, photoEnabled, importingPhoto,
                             openAccount = { haptic(false); accountOpen = true }, edit = {
                                 haptic(false)
                                 if (profile.photo == null) choosePhoto() else editingPhoto = true
                             })
                         if (shownName.isNotBlank()) Text(shownName, style = MaterialTheme.typography.headlineSmallEmphasized)
-                        Text(stringResource(R.string.brink_profile_listened_for), Modifier.padding(top = BrinkSpacing.medium),
+                        Text(stringResource(R.string.brink_profile_listened_for), Modifier.padding(top = BrinkSpacing.space100),
                             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         val (pill, pillInk) = brinkPastelPair(2)
                         FilledTonalButton(onClick = { haptic(false); statsOpen = true },
                             shapes = ButtonDefaults.shapes(shape = CircleShape),
                             colors = ButtonDefaults.filledTonalButtonColors(containerColor = pill, contentColor = pillInk),
-                            contentPadding = PaddingValues(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
+                            contentPadding = PaddingValues(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                             // The Stats page this opens counts from its own store, which "Reset listening stats" clears;
                             // the playback total shown here kept the old figure after a reset.
                             // With detailed stats off the stats store stops counting, so Profile follows the listening
@@ -235,7 +235,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                             }
                             BrinkListeningValue(brinkDuration(listened), MaterialTheme.typography.displaySmallEmphasized,
                                 order = listened)
-                            Spacer(Modifier.width(BrinkSpacing.medium))
+                            Spacer(Modifier.width(BrinkSpacing.space100))
                             Icon(BrinkSymbols.KeyboardArrowRight, stringResource(R.string.brink_profile_view_stats))
                         }
                     }
@@ -437,7 +437,7 @@ internal enum class BrinkProfileSection(val title: String, val icon: androidx.co
 
 @Composable
 private fun BrinkRefreshSection(state: BrinkState, model: BrinkViewModel) {
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         Text(when {
             state.refreshing -> stringResource(R.string.brink_ui_refreshing_961411)
             state.lastRefreshAt > 0 -> stringResource(R.string.brink_ui_last_refreshed_b8409f,
@@ -446,7 +446,7 @@ private fun BrinkRefreshSection(state: BrinkState, model: BrinkViewModel) {
         }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FilledTonalButton(onClick = model::refreshLibrary, enabled = !state.refreshing && state.loaded && !state.restoring,
             shapes = ButtonDefaults.shapes()) {
-            Icon(BrinkSymbols.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_refresh_now_148677))
+            Icon(BrinkSymbols.Refresh, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_refresh_now_148677))
         }
     }
 }

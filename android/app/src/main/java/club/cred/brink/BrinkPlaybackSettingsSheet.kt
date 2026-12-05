@@ -2,7 +2,7 @@
 package club.cred.brink
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -20,8 +20,13 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -456,6 +461,17 @@ private val BrinkDefaultSheetInsets: @Composable () -> WindowInsets = { BottomSh
 /** The sheet keeps the status-bar inset for when it reaches the top; the list pads the navigation bar itself. */
 private val BrinkEdgeToEdgeSheetInsets: @Composable () -> WindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Top) }
 
+/** At most [fraction] of the height the sheet offers; shorter content keeps its own height. */
+private fun Modifier.brinkSheetMaxHeight(fraction: Float) = layout { measurable, constraints ->
+    val max = if (constraints.hasBoundedHeight) (constraints.maxHeight * fraction).roundToInt() else constraints.maxHeight
+    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = max.coerceAtLeast(0)))
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+}
+
+/**
+ * Shared sheet scaffold. The sheet wraps short content and stops at 88% of the screen; [fullHeight] keeps it tall
+ * for lists that grow or filter while open (search results), so the sheet doesn't jump as they change.
+ */
 @Composable
 internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
     centeredTitle: Boolean = false,
@@ -465,13 +481,20 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
     floatingActions: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
     snackbar: SnackbarHostState? = null,
     edgeToEdge: Boolean = false,
+    fullHeight: Boolean = false,
     content: LazyListScope.(dismiss: () -> Unit) -> Unit) {
     val folded = LocalBrinkFoldingFeature.current != null
     val compactHeight = LocalConfiguration.current.screenHeightDp < 480
     val feedback = LocalBrinkFeedback.current
+    val fill = folded || compactHeight
     BrinkSheet(onDismiss, contentWindowInsets = if (edgeToEdge) BrinkEdgeToEdgeSheetInsets else BrinkDefaultSheetInsets) { dismiss ->
         if (onBack != null) BackHandler(onBack = onBack)
-        Column(Modifier.fillMaxWidth().fillMaxHeight(if (folded || compactHeight) 1f else .88f)) {
+        val height = when {
+            fill -> Modifier.fillMaxHeight()
+            fullHeight -> Modifier.fillMaxHeight(.88f)
+            else -> Modifier.brinkSheetMaxHeight(.88f)
+        }
+        Column(Modifier.fillMaxWidth().then(height)) {
             if (centeredTitle) {
                 CenterAlignedTopAppBar(
                     title = { Text(title, style = MaterialTheme.typography.titleLargeEmphasized, textAlign = TextAlign.Center) },
@@ -479,7 +502,7 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
                         if (onBack != null) {
                             FilledTonalIconButton(
                                 onClick = onBack,
-                                modifier = Modifier.padding(start = BrinkSpacing.large),
+                                modifier = Modifier.padding(start = BrinkSpacing.space200),
                                 shapes = IconButtonDefaults.shapes(),
                             ) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
@@ -489,7 +512,7 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
                     actions = {
                         FilledTonalIconButton(
                             onClick = { feedback(BrinkHaptic.Press); dismiss() },
-                            modifier = Modifier.padding(end = BrinkSpacing.large),
+                            modifier = Modifier.padding(end = BrinkSpacing.space200),
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(Icons.Default.Close, stringResource(R.string.brink_adaptive_close_sheet))
@@ -499,11 +522,7 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
                     windowInsets = WindowInsets(0, 0, 0, 0),
                 )
             } else {
-                Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                    Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-                    FilledTonalIconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_close_938641, title)) }
-                }
+                BrinkSheetHeader(title, dismiss)
             }
             val density = LocalDensity.current
             var actionsHeight by remember(floatingActions != null) { mutableIntStateOf(0) }
@@ -512,20 +531,34 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
             // A folded window hosts the sheet as a page that already pads the bar.
             val navigationInset = if (edgeToEdge && !folded)
                 WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() else 0.dp
-            Box(Modifier.fillMaxWidth().weight(1f, fill = centeredTitle && floatingActions != null)) {
+            val scrolled by remember(listState) { derivedStateOf { listState.canScrollBackward } }
+            val dividerAlpha by animateFloatAsState(if (scrolled) 1f else 0f, MaterialTheme.motionScheme.fastEffectsSpec(),
+                label = "Sheet header divider")
+            Box(Modifier.fillMaxWidth().weight(1f, fill = fill || fullHeight)) {
                 LazyColumn(Modifier.fillMaxWidth(), state = listState,
-                    contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large, top = BrinkSpacing.medium,
-                        bottom = if (floatingActions == null) BrinkSpacing.gutter + navigationInset else actionsInset + BrinkSpacing.medium),
+                    contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200, top = BrinkSpacing.space100,
+                        bottom = if (floatingActions == null) BrinkSpacing.space300 + navigationInset else actionsInset + BrinkSpacing.space100),
                     verticalArrangement = Arrangement.spacedBy(itemSpacing),
                     content = { content(dismiss) })
+                // Rows that scroll under the header end at a hairline instead of a hard cut.
+                HorizontalDivider(Modifier.align(Alignment.TopCenter).graphicsLayer { alpha = dividerAlpha },
+                    color = MaterialTheme.colorScheme.outlineVariant)
                 if (floatingActions != null) {
+                    // The actions sit on solid sheet colour; only the space above them fades, so a disabled
+                    // (translucent) button never shows the rows scrolling behind it.
                     val sheet = MaterialTheme.colorScheme.surfaceContainerLow
-                    val scrim = if (edgeToEdge) Modifier.background(Brush.verticalGradient(
-                        0f to sheet.copy(alpha = 0f), .55f to sheet.copy(alpha = .86f), 1f to sheet)) else Modifier
+                    val fade = BrinkSpacing.space300
+                    // Fade over the top padding only; from the buttons' top edge down the sheet colour is solid.
+                    val scrim = Modifier.drawBehind {
+                        val fadePx = fade.toPx().coerceAtMost(size.height)
+                        drawRect(Brush.verticalGradient(listOf(sheet.copy(alpha = 0f), sheet), startY = 0f, endY = fadePx),
+                            size = Size(size.width, fadePx))
+                        drawRect(sheet, topLeft = Offset(0f, fadePx), size = Size(size.width, size.height - fadePx))
+                    }
                     Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(scrim)
                         .onSizeChanged { if (actionsHeight != it.height) actionsHeight = it.height }
-                        .padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
-                            top = if (edgeToEdge) BrinkSpacing.large else 0.dp, bottom = BrinkSpacing.large + navigationInset),
+                        .padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                            top = BrinkSpacing.space300, bottom = BrinkSpacing.space200 + navigationInset),
                         contentAlignment = Alignment.Center) {
                         floatingActions(dismiss)
                     }

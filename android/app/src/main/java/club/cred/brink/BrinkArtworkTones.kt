@@ -3,6 +3,8 @@ package club.cred.brink
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import kotlin.math.abs
+import kotlin.math.pow
 
 internal data class BrinkArtworkSwatch(val background: Color, val accent: Color, val stroke: Color, val source: Color? = null,
     val showEdges: BrinkArtworkEdgeSample.Edges? = null, val playerEdges: BrinkArtworkEdgeSample.Edges? = null,
@@ -19,7 +21,36 @@ internal object BrinkArtworkTones {
         val low = minOf(a.luminance(), b.luminance())
         return (high + .05f) / (low + .05f)
     }
-    fun ink(surface: Color): Color = if (surface.luminance() > .179f) Color.Black else Color.White
+    /**
+     * Black or white text for [surface]. The WCAG ratio alone put black on saturated mid-tones (Radiolab's orange,
+     * reds, magentas) where it reads poorly; perceptual contrast prefers white there. White is used only when it reads
+     * better and is [readable]; otherwise black, which is then at least 4.5:1. Either way the ink is [readable].
+     */
+    fun ink(surface: Color): Color {
+        val white = perceptualContrast(Color.White, surface)
+        val black = perceptualContrast(Color.Black, surface)
+        val whiteRatio = contrast(surface, Color.White)
+        return if (white > black && whiteRatio >= 3f && (whiteRatio >= 4.5f || white >= BODY_TEXT_LC)) Color.White else Color.Black
+    }
+
+    /** Text reads on [surface]: WCAG 4.5:1, or APCA body-text contrast for saturated mid-tones where WCAG misjudges. */
+    fun readable(surface: Color, ink: Color): Boolean =
+        contrast(surface, ink) >= 4.5f || (contrast(surface, ink) >= 3f && perceptualContrast(ink, surface) >= BODY_TEXT_LC)
+    private const val BODY_TEXT_LC = 60f
+
+    /** APCA lightness contrast (0.0.98G-4g) as a magnitude: about 60 reads as body text, 75 is comfortable. */
+    fun perceptualContrast(text: Color, surface: Color): Float {
+        fun screenY(color: Color): Double {
+            val y = .2126729 * color.red.toDouble().pow(2.4) + .7151522 * color.green.toDouble().pow(2.4) +
+                .0721750 * color.blue.toDouble().pow(2.4)
+            return if (y < .022) y + (.022 - y).pow(1.414) else y
+        }
+        val foreground = screenY(text)
+        val background = screenY(surface)
+        val signal = if (background > foreground) (background.pow(.56) - foreground.pow(.57)) * 1.14
+            else (background.pow(.65) - foreground.pow(.62)) * 1.14
+        return if (abs(signal) < .1) 0f else ((abs(signal) - .027) * 100).toFloat()
+    }
 
     /**
      * A tonal control on a tinted card needs a visible edge: warm covers made both the same peach (1.04:1, the buttons
@@ -143,7 +174,8 @@ internal object BrinkArtworkTones {
 
     fun actionFill(surface: Color, candidate: Color, minimumContrast: Float = 3f): Color {
         if (contrast(surface, candidate) >= minimumContrast) return candidate
-        val target = ink(surface)
+        // Fills separate by luminance, so they head for whichever extreme has the most contrast, not the text ink.
+        val target = if (surface.luminance() > .179f) Color.Black else Color.White
         for (step in 1..20) {
             val fill = lerp(candidate, target, step / 20f)
             if (contrast(surface, fill) >= minimumContrast) return fill

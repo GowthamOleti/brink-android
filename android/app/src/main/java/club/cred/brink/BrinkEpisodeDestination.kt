@@ -92,15 +92,15 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
     val artworkTheme = episode?.let { rememberEdgeArtworkTheme(it.artwork, artworkUrl, holdKey = it.id) }
     val colors = artworkTheme?.colors ?: MaterialTheme.colorScheme
     val listState = key(id) { rememberLazyListState() }
-    val toolbarVisible by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex == 0 } }
-    val statusColor = artworkTheme?.top.takeIf { toolbarVisible }
+    val scrolled by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
+    val statusColor = artworkTheme?.top.takeUnless { scrolled }
     CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme?.top) {
         MaterialTheme(colorScheme = colors) {
-            BrinkFullScreen(onDismiss = onClose, statusBarColor = statusColor, showTopFade = false) { dismiss ->
+            BrinkFullScreen(onDismiss = onClose, statusBarColor = statusColor, showTopFade = false, detailPane = true) { dismiss ->
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                     when (destination) {
                         is EpisodeDestinationState.Ready -> key(id) {
-                            BrinkEpisodePage(destination.episode, artworkUrl, listState, state, model, dismiss, onShow, play, playAt, handoffPosition)
+                            BrinkEpisodePage(destination.episode, artworkUrl, listState, scrolled, state, model, dismiss, onShow, play, playAt, handoffPosition)
                         }
                         else -> BrinkEpisodePlaceholder(destination, dismiss, onLibrary, onRetry = { retry++ })
                     }
@@ -127,7 +127,7 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
         }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             LazyColumn(Modifier.brinkReadableWidth(), contentPadding = PaddingValues(
-                bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter,
+                bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300,
             )) {
                 item(key = "episode-toolbar") {
                     BrinkArtworkDetailToolbar(onBack = onBack, topInset = LocalBrinkPageTopInset.current)
@@ -136,11 +136,11 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
                     Box(Modifier.fillMaxWidth().brinkLoadingSemantics()) {
                         BrinkArtworkDetailHeader(R.drawable.brink_podcast_placeholder, "",
                             wideAlignment = Alignment.Top, loadingArtwork = true) { modifier, sideBySide ->
-                            Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                            Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                                 BrinkSkeletonLine(.42f, 12.dp)
                                 BrinkSkeletonLine(.92f, 24.dp)
                                 BrinkSkeletonLine(.64f, 24.dp)
-                                if (sideBySide) BrinkTextSkeleton(Modifier.padding(top = BrinkSpacing.medium))
+                                if (sideBySide) BrinkTextSkeleton(Modifier.padding(top = BrinkSpacing.space100))
                             }
                         }
                     }
@@ -152,8 +152,8 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
     Column(Modifier.fillMaxSize().padding(bottom = LocalBrinkPageBottomInset.current)) {
         BrinkArtworkDetailToolbar(onBack = onBack, topInset = LocalBrinkPageTopInset.current)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(BrinkSpacing.gutter),
-                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large, Alignment.CenterVertically),
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(BrinkSpacing.space300),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 when (destination) {
                     EpisodeDestinationState.Unavailable -> {
@@ -177,7 +177,7 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
 }
 
 @Composable
-private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: LazyListState,
+private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: LazyListState, scrolled: Boolean,
     state: BrinkState, model: BrinkViewModel, dismiss: () -> Unit,
     show: (String) -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit, handoffPosition: Long?) {
     var bookmarks by rememberSaveable(episode.id) { mutableStateOf(false) }
@@ -229,10 +229,10 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
             BrinkShowNotes(episode) { position -> if (state.connected) startAt(position) }
         }
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(
-            bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter,
+            bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300,
         )) {
-            item(key = "episode-toolbar") {
-                BrinkArtworkDetailToolbar(onBack = dismiss, topInset = LocalBrinkPageTopInset.current) {
+            stickyHeader(key = "episode-toolbar") {
+                BrinkArtworkDetailToolbar(onBack = dismiss, topInset = LocalBrinkPageTopInset.current, scrolled = scrolled) {
                     BrinkEpisodePageActions(episode, state, model, shortcuts, detailControls = controls)
                 }
             }
@@ -244,18 +244,18 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
                         val start = handoffPosition ?: state.linkStart?.takeIf { it.first == episode.id }?.second
                         start?.let {
                             FilledTonalButton(onClick = { startAt(start) }, enabled = state.connected, shapes = ButtonDefaults.shapes(),
-                                modifier = Modifier.padding(top = BrinkSpacing.medium)) {
+                                modifier = Modifier.padding(top = BrinkSpacing.space100)) {
                                 Icon(BrinkSymbols.PlayArrow, null)
                                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                                 Text(stringResource(R.string.brink_episode_play_from, BrinkShareLinks.clock(start)))
                             }
                         }
-                        if (sideBySide) Box(Modifier.padding(top = BrinkSpacing.gutter)) { notes() }
+                        if (sideBySide) Box(Modifier.padding(top = BrinkSpacing.space300)) { notes() }
                     }
                 }
             }
             if (!wide) item(key = "episode-notes") {
-                Box(Modifier.padding(start = BrinkSpacing.gutter, end = BrinkSpacing.gutter, top = BrinkSpacing.gutter)) {
+                Box(Modifier.padding(start = BrinkSpacing.space300, end = BrinkSpacing.space300, top = BrinkSpacing.space300)) {
                     notes()
                 }
             }
@@ -273,7 +273,7 @@ private fun BrinkEpisodeIdentity(episode: Episode, openShow: () -> Unit) {
         episode.date.takeIf { it.isNotBlank() },
         episode.durationSeconds.takeIf { it > 0 }?.let { brinkDuration(it * 1_000) },
     ).joinToString(" · ")
-    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
         if (episode.showTitle.isNotBlank()) {
             Text(
                 text = buildAnnotatedString {

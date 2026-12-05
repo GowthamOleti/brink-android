@@ -9,6 +9,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -17,12 +20,34 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun BrinkBottomSheet(title: String, onDismiss: () -> Unit,
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit) {
-    BrinkSheet(onDismiss, closeOnFold = true) { dismiss ->
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.gutter)) {
-            Text(title, style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(bottom = BrinkSpacing.large))
-            content(dismiss)
+    BrinkSheet(onDismiss) { dismiss ->
+        Column(Modifier.fillMaxWidth()) {
+            BrinkSheetHeader(title, dismiss)
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+                .padding(horizontal = BrinkSpacing.space200).padding(top = BrinkSpacing.space100, bottom = BrinkSpacing.space300)) {
+                content(dismiss)
+            }
+        }
+    }
+}
+
+/**
+ * The one sheet header: emphasized title (wrapping to two lines for long show names), optional supporting line,
+ * and a tonal close button. Sheets that apply changes immediately close with it instead of a "Done" text button.
+ */
+@Composable
+internal fun BrinkSheetHeader(title: String, onClose: () -> Unit, subtitle: String? = null) {
+    val feedback = LocalBrinkFeedback.current
+    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = BrinkSpacing.space300, end = BrinkSpacing.space200),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
+            Text(title, style = MaterialTheme.typography.titleLargeEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics { heading() })
+            if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); onClose() }, shapes = IconButtonDefaults.shapes()) {
+            Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_close_938641, title))
         }
     }
 }
@@ -39,7 +64,7 @@ internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevati
         BrinkFullScreen(onDismiss = onDismiss) { dismiss ->
             Surface(Modifier.fillMaxSize(), color = color) {
                 Column(Modifier.fillMaxSize().padding(top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current)) {
-                    if (closeOnFold) IconButton(onClick = dismiss, modifier = Modifier.align(Alignment.End).padding(end = BrinkSpacing.large), shapes = IconButtonDefaults.shapes()) {
+                    if (closeOnFold) IconButton(onClick = dismiss, modifier = Modifier.align(Alignment.End).padding(end = BrinkSpacing.space200), shapes = IconButtonDefaults.shapes()) {
                         Icon(BrinkSymbols.Close, stringResource(R.string.brink_adaptive_close_sheet))
                     }
                     content(dismiss)

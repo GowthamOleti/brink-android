@@ -64,10 +64,10 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
         rules.mediaType != BrinkSmartMediaType.Any).count { it }
     val title = stringResource(if (initial == null) R.string.brink_playlist_new_smart else R.string.brink_playlist_edit_rules)
     BrinkSheet(onDismiss) { dismiss ->
-        Column(Modifier.fillMaxWidth().imePadding().padding(horizontal = BrinkSpacing.large)) {
+        Column(Modifier.fillMaxWidth().imePadding().padding(horizontal = BrinkSpacing.space200)) {
             BrinkCollectionToolbar(title, dismiss)
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())
-                .padding(bottom = BrinkSpacing.medium), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                .padding(bottom = BrinkSpacing.space100), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 OutlinedTextField(name, { name = it.take(80) },
                     label = { Text(stringResource(R.string.brink_ui_playlist_name_159728)) },
                     singleLine = true, modifier = Modifier.fillMaxWidth())
@@ -110,11 +110,11 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
                             { if (it == null) "Any time" else if (it == 1) "Last 24 hours" else resources.getQuantityString(R.plurals.brink_ui_last_days_ecb83f, it, it) }) {
                             rules = rules.copy(releasedWithinDays = it)
                         }
-                        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
-                            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+                            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                             Text(stringResource(R.string.brink_ui_duration_4fc52a), style = MaterialTheme.typography.titleSmall)
-                            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
-                                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+                                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                                 OutlinedTextField(minimum, { minimum = it.filter(Char::isDigit).take(6) },
                                     label = { Text(stringResource(R.string.brink_ui_min_minutes_e7bfeb)) },
                                     singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -149,7 +149,7 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
                     onSave(name.trim(), rules.copy(minDurationSec = min, maxDurationSec = max).validated())
                     dismiss()
                 }
-            }, modifier = Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.large).heightIn(min = 48.dp),
+            }, modifier = Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space200).heightIn(min = 48.dp),
                 shapes = ButtonDefaults.shapes(), enabled = !committing && name.isNotBlank() && validDuration && validFolder) {
                 Text(stringResource(R.string.brink_ui_save_1509f5))
             }

@@ -31,9 +31,15 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
     parts: Set<String> = setOf("appearance", "library")) {
     val settings = state.librarySettings
     if ("appearance" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_appearance_3907fa), stringResource(R.string.brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f)) {
-        BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries, { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
+        // Dark mode is not ready: both rows stay visible but disabled, labelled "Coming soon", and the saved choice is kept.
+        val comingSoon = stringResource(R.string.brink_ui_coming_soon)
+        val darkReady = BRINK_DARK_MODE_AVAILABLE
+        BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries,
+            { if (darkReady) it.label else comingSoon }, enabled && darkReady) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
         BrinkLanguageSettings(enabled)
-        BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399), stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5), settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399),
+            if (darkReady) stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5) else comingSoon,
+            settings.darkUpNext && darkReady, enabled && darkReady) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
         BrinkArtworkSurface.entries.forEach { surface ->
             BrinkSettingsSwitch(stringResource(R.string.brink_label_episode_artwork, brinkUiLabel(surface.label)), stringResource(R.string.brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006),
                 surface in settings.episodeArtwork, enabled) { on ->

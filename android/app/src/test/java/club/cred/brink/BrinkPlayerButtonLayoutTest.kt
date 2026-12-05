@@ -52,7 +52,7 @@ class BrinkPlayerButtonLayoutTest {
                     assertEquals(Color.White, colors.secondary.ink)
                 } else assertTrue(lightness in 0.60f..0.87f)
                 assertTrue(BrinkArtworkTones.contrast(surface, fill) >= 1.32f)
-                assertTrue(BrinkArtworkTones.contrast(colors.secondary.fill, colors.secondary.ink) >= 4.5f)
+                assertTrue(BrinkArtworkTones.readable(colors.secondary.fill, colors.secondary.ink))
                 assertTrue(BrinkArtworkTones.contrast(surface, colors.progress) >= 4.5f)
                 assertTrue(BrinkArtworkTones.contrast(colors.track, colors.progress) >= 3f)
             }
@@ -98,7 +98,7 @@ class BrinkPlayerButtonLayoutTest {
         assertTrue(secondary.fill.blue > secondary.fill.red)
         assertTrue(secondary.fill.luminance() in .07f.. .18f)
         assertEquals(Color.White, secondary.ink)
-        assertTrue(BrinkArtworkTones.contrast(ambient, BrinkArtworkTones.ink(ambient)) >= 4.5f)
+        assertTrue(BrinkArtworkTones.readable(ambient, BrinkArtworkTones.ink(ambient)))
         assertTrue(BrinkArtworkTones.contrast(secondary.fill, secondary.ink) >= 4.5f)
     }
 

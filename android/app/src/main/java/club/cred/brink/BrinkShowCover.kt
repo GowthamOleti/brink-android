@@ -6,6 +6,7 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -101,18 +102,19 @@ internal fun BrinkShowOverlay(overlay: Transition<String?>, backPreview: BrinkPa
         while (recent.size > 16) saved.removeState(recent.removeFirst())
     }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val motion = MaterialTheme.motionScheme
-    val distance = with(LocalDensity.current) { 32.dp.roundToPx() }
-    val spatial = motion.defaultSpatialSpec<IntOffset>()
-    val effects = motion.defaultEffectsSpec<Float>()
+    val distance = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() }
+    // Only the show page moves over the page beneath it, so it fades rather than fading through. Exits are shorter.
+    val enterSlide = tween<IntOffset>(BrinkTransitionMotion.PageMillis, PAGE_BUILD_HOLD_MS, BrinkTransitionMotion.Emphasized)
+    val enterFade = tween<Float>(BrinkTransitionMotion.TopLevelMillis, PAGE_BUILD_HOLD_MS, BrinkTransitionMotion.EmphasizedDecelerate)
+    val exitSlide = tween<IntOffset>(BrinkTransitionMotion.TopLevelMillis, easing = BrinkTransitionMotion.EmphasizedAccelerate)
+    val exitFade = tween<Float>(200, easing = BrinkTransitionMotion.EmphasizedAccelerate)
     overlay.AnimatedContent(modifier, transitionSpec = {
         val enterSign = BrinkNavDirection.Forward.physicalSign(rtl)
         val exitSign = backPreview.exitDirection(initialState) ?: enterSign
         val enter = if (targetState == null) EnterTransition.None
-            else slideInHorizontally(BrinkHeldSpec(spatial, PAGE_BUILD_HOLD_MS)) { distance * enterSign } +
-                fadeIn(BrinkHeldSpec(effects, PAGE_BUILD_HOLD_MS))
+            else slideInHorizontally(enterSlide) { distance * enterSign } + fadeIn(enterFade)
         val exit = if (initialState == null) ExitTransition.None
-            else slideOutHorizontally(spatial) { distance * exitSign } + fadeOut(effects)
+            else slideOutHorizontally(exitSlide) { distance * exitSign } + fadeOut(exitFade)
         (enter togetherWith exit).using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
     }) { route ->
         if (route != null) saved.SaveableStateProvider(route) { content(route) }

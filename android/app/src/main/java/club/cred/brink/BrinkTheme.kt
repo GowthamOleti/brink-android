@@ -25,39 +25,99 @@ internal fun brinkEpisodeArtwork(episode: Episode, surface: BrinkArtworkSurface)
 
 /** One shared instance per mode. ColorScheme has no structural equality, so a fresh copy handed to
  * MaterialTheme (player sheets build one on every recomposition) recomposed the whole subtree. */
-internal fun monochromeColors(dark: Boolean): ColorScheme = if (dark) monochromeDark else monochromeLight
-private val monochromeLight by lazy(LazyThreadSafetyMode.PUBLICATION) { buildMonochromeColors(false) }
-private val monochromeDark by lazy(LazyThreadSafetyMode.PUBLICATION) { buildMonochromeColors(true) }
+internal fun monochromeColors(dark: Boolean): ColorScheme =
+    monochromeSchemes[(if (dark) 3 else 0) + BrinkContrast.level.ordinal]
+private val monochromeSchemes by lazy(LazyThreadSafetyMode.PUBLICATION) {
+    listOf(false, true).flatMap { dark -> BrinkContrastLevel.entries.map { buildMonochromeColors(dark, it) } }
+}
 
-private fun buildMonochromeColors(dark: Boolean): ColorScheme {
+/** M3's three contrast levels (Android 14+ Settings > Accessibility > Colour and motion > Contrast). */
+internal enum class BrinkContrastLevel { Standard, Medium, High }
+
+internal object BrinkContrast {
+    /** Snapshot state, so every scheme reader recomposes when the listener changes the system setting. */
+    var level by mutableStateOf(BrinkContrastLevel.Standard)
+        private set
+
+    /** Medium starts at 0.5 and High at 1.0 on the platform's -1..1 scale; lower values keep Standard. */
+    internal fun levelFor(platformContrast: Float) = when {
+        platformContrast >= .75f -> BrinkContrastLevel.High
+        platformContrast >= .25f -> BrinkContrastLevel.Medium
+        else -> BrinkContrastLevel.Standard
+    }
+
+    fun observe(context: android.content.Context) {
+        if (android.os.Build.VERSION.SDK_INT < 34) return
+        val modes = context.getSystemService(android.app.UiModeManager::class.java) ?: return
+        level = levelFor(modes.contrast)
+        modes.addContrastChangeListener(context.mainExecutor) { level = levelFor(it) }
+    }
+}
+
+/**
+ * Static baseline scheme: neutral greys only, with every role in its M3 pairing. Higher contrast levels
+ * strengthen text, icons and boundaries (on-surface-variant, outline, outline variant) and leave
+ * containers alone, as M3 does for cards.
+ */
+internal fun buildMonochromeColors(dark: Boolean, contrast: BrinkContrastLevel = BrinkContrastLevel.Standard): ColorScheme {
     val ink = if (dark) Color.White else Color.Black
     val paper = if (dark) Color(0xFF101010) else Color.White
-    val muted = if (dark) Color(0xFFB8B8B8) else Color(0xFF626262)
+    val muted = when (contrast) {
+        BrinkContrastLevel.Standard -> if (dark) Color(0xFFB8B8B8) else Color(0xFF626262)
+        BrinkContrastLevel.Medium -> if (dark) Color(0xFFD4D4D4) else Color(0xFF4A4A4A)
+        BrinkContrastLevel.High -> if (dark) Color(0xFFEDEDED) else Color(0xFF2B2B2B)
+    }
+    // Outline marks important boundaries and needs 3:1 against surface at every level.
+    val outline = when (contrast) {
+        BrinkContrastLevel.Standard -> muted
+        BrinkContrastLevel.Medium -> if (dark) Color(0xFFA8A8A8) else Color(0xFF5C5C5C)
+        BrinkContrastLevel.High -> if (dark) Color(0xFFD4D4D4) else Color(0xFF3A3A3A)
+    }
+    val outlineVariant = when (contrast) {
+        BrinkContrastLevel.Standard -> if (dark) Color(0xFF3B3B3B) else Color(0xFFE2E2E2)
+        BrinkContrastLevel.Medium -> if (dark) Color(0xFF6A6A6A) else Color(0xFFBDBDBD)
+        BrinkContrastLevel.High -> if (dark) Color(0xFFA8A8A8) else Color(0xFF5C5C5C)
+    }
     val container = if (dark) Color(0xFF282828) else Color(0xFFF0F0F0)
+    val tonal = if (dark) Color(0xFF353535) else Color(0xFFE8E8E8)
+    // Fixed roles keep one tone in light and dark themes (tones 90/80 with 10/30 ink).
+    val fixed = Color(0xFFE2E2E2)
+    val fixedDim = Color(0xFFC6C6C6)
+    val onFixed = Color(0xFF1B1B1B)
+    val onFixedVariant = Color(0xFF474747)
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(primary = ink, onPrimary = paper, primaryContainer = container, onPrimaryContainer = ink,
-        secondary = ink, onSecondary = paper, secondaryContainer = container, onSecondaryContainer = ink,
+        secondary = ink, onSecondary = paper, secondaryContainer = tonal, onSecondaryContainer = ink,
         tertiary = ink, onTertiary = paper, tertiaryContainer = container, onTertiaryContainer = ink,
         background = paper, onBackground = ink, surface = paper, onSurface = ink,
-        surfaceVariant = container, onSurfaceVariant = muted, surfaceTint = Color.Transparent,
+        surfaceVariant = tonal, onSurfaceVariant = muted, surfaceTint = Color.Transparent,
         inverseSurface = ink, inverseOnSurface = paper, inversePrimary = paper,
-        outline = muted, outlineVariant = if (dark) Color(0xFF3B3B3B) else Color(0xFFE2E2E2),
-        surfaceDim = paper, surfaceBright = paper, surfaceContainerLowest = paper,
+        outline = outline, outlineVariant = outlineVariant,
+        // Dim is the dimmest surface and bright the brightest, in both themes.
+        surfaceDim = if (dark) paper else Color(0xFFE0E0E0),
+        surfaceBright = if (dark) Color(0xFF363636) else paper,
+        surfaceContainerLowest = if (dark) Color(0xFF0B0B0B) else paper,
         surfaceContainerLow = if (dark) Color(0xFF171717) else Color(0xFFFAFAFA),
         surfaceContainer = if (dark) Color(0xFF202020) else Color(0xFFF5F5F5),
-        surfaceContainerHigh = container, surfaceContainerHighest = if (dark) Color(0xFF353535) else Color(0xFFE8E8E8),
-        primaryFixed = container, primaryFixedDim = container, onPrimaryFixed = ink, onPrimaryFixedVariant = muted,
-        secondaryFixed = container, secondaryFixedDim = container, onSecondaryFixed = ink, onSecondaryFixedVariant = muted,
-        tertiaryFixed = container, tertiaryFixedDim = container, onTertiaryFixed = ink, onTertiaryFixedVariant = muted)
+        surfaceContainerHigh = container, surfaceContainerHighest = tonal,
+        primaryFixed = fixed, primaryFixedDim = fixedDim, onPrimaryFixed = onFixed, onPrimaryFixedVariant = onFixedVariant,
+        secondaryFixed = fixed, secondaryFixedDim = fixedDim, onSecondaryFixed = onFixed, onSecondaryFixedVariant = onFixedVariant,
+        tertiaryFixed = fixed, tertiaryFixedDim = fixedDim, onTertiaryFixed = onFixed, onTertiaryFixedVariant = onFixedVariant)
 }
+
+/** Dark mode is not ready yet: the app stays light and Settings shows Theme and Dark Up Next as "Coming soon". */
+internal const val BRINK_DARK_MODE_AVAILABLE = false
 
 @Composable
 internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, content: @Composable () -> Unit) {
     val view = LocalView.current
     val systemDark = isSystemInDarkTheme()
-    val dark = when (state.librarySettings.theme) { BrinkThemeMode.System -> systemDark; BrinkThemeMode.Light -> false; BrinkThemeMode.Dark -> true }
-    val colors = remember(dark) { monochromeColors(dark) }
-    val motion = if (rememberBrinkDeviceProfile().constrained) BrinkStandardMotion else BrinkExpressiveMotion
+    val dark = BRINK_DARK_MODE_AVAILABLE && when (state.librarySettings.theme) { BrinkThemeMode.System -> systemDark; BrinkThemeMode.Light -> false; BrinkThemeMode.Dark -> true }
+    val contrast = BrinkContrast.level
+    val colors = remember(dark, contrast) { monochromeColors(dark) }
+    // M3's standard scheme eases into its final values with minimal bounce. Expressive overshoots every button, toolbar,
+    // sheet and list move, which read as fast and jumpy across the whole app (m3.material.io/styles/motion/overview).
+    val motion = BrinkStandardMotion
     val surfaces = state.librarySettings.episodeArtwork
     // A library refresh replaces every Show instance but rarely changes artwork. Keep the previous map (and so
     // the resolver lambda below) when its content is equal: a new lambda invalidates every artwork reader.
@@ -91,5 +151,4 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
 
 private val BrinkAppTypography = brinkTypography()
 private val BrinkAppShapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp))
-private val BrinkExpressiveMotion = MotionScheme.expressive()
 private val BrinkStandardMotion = MotionScheme.standard()

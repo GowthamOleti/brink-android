@@ -55,7 +55,7 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
     }
     BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_fix_downloads_81b6c2), onDismiss) {
         item { Text(stringResource(R.string.brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647),
-            modifier = Modifier.padding(bottom = 16.dp), style = MaterialTheme.typography.bodyMedium) }
+            modifier = Modifier.padding(bottom = BrinkSpacing.space200), style = MaterialTheme.typography.bodyMedium) }
         val current = session
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_file_check_78d6ed)) {
             Text(stringResource(when (current?.status) {
@@ -65,11 +65,11 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
                 BrinkDownloadRepairStatus.Cancelled -> R.string.brink_ui2_repair_stopped
                 BrinkDownloadRepairStatus.Invalidated -> R.string.brink_ui2_repair_invalidated
                 BrinkDownloadRepairStatus.Failed -> R.string.brink_ui2_repair_failed
-            }), Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+            }), Modifier.padding(BrinkSpacing.space200), style = MaterialTheme.typography.titleMedium)
             if (current?.status == BrinkDownloadRepairStatus.Running) {
-                BrinkLinearProgress(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                BrinkLinearProgress(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200),
                     if (current.total > 0) ({ current.offset.toFloat() / current.total }) else null)
-                Text(stringResource(R.string.brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d), Modifier.padding(BrinkSpacing.space200), style = MaterialTheme.typography.bodySmall)
             }
             if (current != null) {
                 RepairCount(stringResource(R.string.brink_ui2_repair_records_checked), current.offset)
@@ -81,13 +81,13 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
             }
         } }
         if ((current?.counts?.unverified ?: 0) > 0) item {
-            Text(stringResource(R.string.brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c), Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c), Modifier.padding(vertical = BrinkSpacing.space200), style = MaterialTheme.typography.bodySmall)
         }
-        failure?.let { message -> item { Text(stringResource(message), Modifier.padding(vertical = 16.dp)) } }
+        failure?.let { message -> item { Text(stringResource(message), Modifier.padding(vertical = BrinkSpacing.space200)) } }
         item {
             FilledTonalButton(enabled = enabled && !pending, onClick = {
                 if (current?.status == BrinkDownloadRepairStatus.Running) cancel(current.id) else start()
-            }, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), shapes = ButtonDefaults.shapes()) {
+            }, modifier = Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.space200), shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(if (pending) R.string.brink_ui2_please_wait else if (current?.status == BrinkDownloadRepairStatus.Running) R.string.brink_ui2_repair_stop
                     else if (current == null) R.string.brink_ui2_repair_check_files else R.string.brink_ui2_repair_check_again))
             }

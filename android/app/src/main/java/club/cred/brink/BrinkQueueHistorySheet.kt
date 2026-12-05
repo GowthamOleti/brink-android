@@ -63,23 +63,20 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
         catch (_: Exception) { failure = true }
         finally { loading = false }
     }
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_queue_history_4a7178), onDismiss) { dismiss ->
+    val backToList: (() -> Unit)? = if (selected != null) ({ selected = null }) else null
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_queue_history_4a7178), onDismiss,
+        centeredTitle = true, onBack = backToList, fullHeight = true) { dismiss ->
         if (selected == null && page?.entries?.isNotEmpty() == true) item {
             Text(stringResource(R.string.brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 24.dp))
+                modifier = Modifier.padding(bottom = BrinkSpacing.space300))
         }
         val choice = selected
-        if (choice != null) item {
-            FilledTonalIconButton(onClick = { selected = null }, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
-                Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_to_queue_history_a5c1dc))
-            }
-        }
         when {
             loading -> item { BrinkRowSkeletons(count = 3, artworkSize = 0.dp, trailing = choice == null) }
             failure -> item {
                 Text(stringResource(R.string.brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf), style = MaterialTheme.typography.bodyMedium)
-                TextButton(onClick = { revision++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                TextButton(onClick = { revision++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }
             choice != null -> {
                 val ready = resolved
@@ -92,14 +89,14 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
                         previewTitles.forEach { title -> ListItem(headlineContent = { Text(title, maxLines = 2) },
                             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) }
                         if (ready.pendingIds.size > previewTitles.size) Text(stringResource(R.string.brink_label_preview_of_the_first_episodes, previewTitles.size),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(BrinkSpacing.space200))
                     } }
                     val canAdd = ready.pendingIds.any { it !in pending && it != currentId }
                     item {
                         val canReplace = enabled && !busy && (ready.pendingIds.isNotEmpty() || ready.header.count == 0)
                         val add = { feedback(BrinkHaptic.Confirm); onRestore(ready, BrinkQueueHistoryAction.AddMissing); dismiss() }
                         val replace = { confirmReplace = ready }
-                        if (canAdd) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        if (canAdd) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                             Button(onClick = add, enabled = enabled && !busy, modifier = Modifier.weight(1f),
                                 shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                                     pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
@@ -113,7 +110,7 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
                         } else FilledTonalButton(onClick = replace, shapes = ButtonDefaults.shapes(), enabled = canReplace,
                             modifier = Modifier.fillMaxWidth()) {
                             Icon(BrinkSymbols.Restore, null)
-                            Spacer(Modifier.width(8.dp))
+                            Spacer(Modifier.width(BrinkSpacing.space100))
                             Text(stringResource(R.string.brink_queue_history_replace))
                         }
                     }

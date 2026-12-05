@@ -26,7 +26,7 @@ class BrinkArtworkTonesTest {
             }
             val container = BrinkArtworkTones.controlContainer(swatch.background)
             for (surface in listOf(swatch.background, swatch.accent, container)) {
-                assertTrue(BrinkArtworkTones.contrast(surface, BrinkArtworkTones.ink(surface)) >= 4.5f)
+                assertTrue(BrinkArtworkTones.readable(surface, BrinkArtworkTones.ink(surface)))
             }
             assertTrue(BrinkArtworkTones.contrast(swatch.background, swatch.stroke) >= 3f)
             assertTrue(BrinkArtworkTones.contrast(swatch.background, swatch.accent) >= 3f)
@@ -57,7 +57,7 @@ class BrinkArtworkTonesTest {
             val swatch = sample(cover)
             val surface = BrinkArtworkTones.showBackground(swatch)
             assertEquals(cover, surface)
-            assertTrue(BrinkArtworkTones.contrast(surface, BrinkArtworkTones.ink(surface)) >= 4.5f)
+            assertTrue(BrinkArtworkTones.readable(surface, BrinkArtworkTones.ink(surface)))
         }
         assertEquals(BrinkArtworkTones.neutral.background, BrinkArtworkTones.showBackground(BrinkArtworkTones.neutral))
         val whiteCover = sample(listOf(Color.White, Color.White, Color.Red))
@@ -70,7 +70,7 @@ class BrinkArtworkTonesTest {
             val swatch = sample(cover)
             val secondary = BrinkArtworkTones.controlContainer(swatch.background)
             assertTrue(secondary.luminance() >= .28f)
-            assertTrue(BrinkArtworkTones.contrast(secondary, BrinkArtworkTones.ink(secondary)) >= 4.5f)
+            assertTrue(BrinkArtworkTones.readable(secondary, BrinkArtworkTones.ink(secondary)))
             assertTrue(BrinkArtworkTones.contrast(secondary, swatch.accent) >= 1.3f)
         }
     }
@@ -81,7 +81,7 @@ class BrinkArtworkTonesTest {
             for (card in listOf(swatch.background, BrinkArtworkTones.carouselBackground(swatch))) {
                 val fill = BrinkArtworkTones.actionFill(card, swatch.accent)
                 assertTrue(BrinkArtworkTones.contrast(card, fill) >= 3f)
-                assertTrue(BrinkArtworkTones.contrast(fill, BrinkArtworkTones.ink(fill)) >= 4.5f)
+                assertTrue(BrinkArtworkTones.readable(fill, BrinkArtworkTones.ink(fill)))
             }
         }
     }
@@ -135,7 +135,7 @@ class BrinkArtworkTonesTest {
             assertEquals(neutral.red, neutral.blue, .001f)
             for (fill in listOf(blue, red, neutral)) {
                 assertTrue(BrinkArtworkTones.contrast(surface, fill) >= 3f)
-                assertTrue(BrinkArtworkTones.contrast(fill, BrinkArtworkTones.ink(fill)) >= 4.5f)
+                assertTrue(BrinkArtworkTones.readable(fill, BrinkArtworkTones.ink(fill)))
             }
         }
     }
@@ -158,7 +158,7 @@ class BrinkArtworkTonesTest {
         assertTrue(swatch.accent.red > swatch.accent.blue && swatch.accent.blue > swatch.accent.green)
         val control = BrinkArtworkTones.controlContainer(swatch.background)
         assertTrue(control.green >= .70f)
-        assertTrue(BrinkArtworkTones.contrast(control, BrinkArtworkTones.ink(control)) >= 4.5f)
+        assertTrue(BrinkArtworkTones.readable(control, BrinkArtworkTones.ink(control)))
     }
 
     @Test fun aMutedRoseCoverKeepsAMutedAccent() {
@@ -192,7 +192,7 @@ class BrinkArtworkTonesTest {
         val separated = BrinkArtworkTones.separated(control, card, accent = Color(0xFF8D5B3E))
         assertTrue(BrinkArtworkTones.contrast(separated, card) >= 1.2f)
         assertTrue("still a light, soft control", separated.luminance() >= .5f)
-        assertTrue(BrinkArtworkTones.contrast(separated, BrinkArtworkTones.ink(separated)) >= 4.5f)
+        assertTrue(BrinkArtworkTones.readable(separated, BrinkArtworkTones.ink(separated)))
         // A control that already stands out is left alone, and a light accent falls back to deepening toward black.
         val distinct = Color(0xFFE0C2AE)
         assertEquals(distinct, BrinkArtworkTones.separated(distinct, card, accent = Color(0xFF8D5B3E)))

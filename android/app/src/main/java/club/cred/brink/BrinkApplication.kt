@@ -40,6 +40,8 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         BrinkDriveBackupTrigger.install(this)
         BrinkConnectivity.observe(this)
         BrinkMainThreadMonitor.start(this)
+        // Material 3 contrast level (Android 14+), read before the first frame and kept current.
+        BrinkContrast.observe(this)
         BrinkPersistenceExecutor.submit {
             // SQLite recovers an interrupted transaction when the first worker opens it.
             BrinkStorage.initialize(this)

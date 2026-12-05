@@ -56,7 +56,7 @@ internal fun BrinkRowSkeletons(
     episode: Boolean = false,
     card: Boolean = false,
     trailing: Boolean = episode,
-    horizontal: Dp = BrinkSpacing.large,
+    horizontal: Dp = BrinkSpacing.space200,
 ) {
     Column(modifier.fillMaxWidth().brinkLoadingSemantics()) {
         repeat(count) { index ->
@@ -72,12 +72,12 @@ internal fun BrinkSkeletonRow(
     episode: Boolean = false,
     card: Boolean = false,
     trailing: Boolean = episode,
-    horizontal: Dp = BrinkSpacing.large,
+    horizontal: Dp = BrinkSpacing.space200,
     shortTitle: Boolean = false,
 ) {
     val row: @Composable () -> Unit = {
-        Row(Modifier.fillMaxWidth().heightIn(min = rowHeight).padding(horizontal = horizontal, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = rowHeight).padding(horizontal = horizontal, vertical = BrinkSpacing.space100),
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150), verticalAlignment = Alignment.CenterVertically) {
             if (artworkSize > 0.dp) {
                 BrinkSkeletonBlock(Modifier.size(artworkSize), RoundedCornerShape(8.dp), artwork = true)
             }
@@ -90,14 +90,14 @@ internal fun BrinkSkeletonRow(
         }
     }
     if (card) {
-        Surface(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small),
+        Surface(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
             shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow, content = row)
     } else row()
 }
 
 @Composable
 internal fun BrinkTextSkeleton(modifier: Modifier = Modifier, paragraphs: Int = 1) {
-    Column(modifier.fillMaxWidth().brinkLoadingSemantics(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(modifier.fillMaxWidth().brinkLoadingSemantics(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
         repeat(paragraphs) {
             Column {
                 BrinkSkeletonLine(.96f, 10.dp)
@@ -109,15 +109,15 @@ internal fun BrinkTextSkeleton(modifier: Modifier = Modifier, paragraphs: Int = 
 }
 
 @Composable
-internal fun BrinkFeedSkeleton(compact: Boolean, count: Int = 2, horizontal: Dp = BrinkSpacing.large) {
-    val spacing = if (compact) BrinkSpacing.medium else BrinkSpacing.large
+internal fun BrinkFeedSkeleton(compact: Boolean, count: Int = 2, horizontal: Dp = BrinkSpacing.space200) {
+    val spacing = if (compact) BrinkSpacing.space100 else BrinkSpacing.space200
     Column(Modifier.fillMaxWidth().brinkLoadingSemantics().padding(horizontal = horizontal),
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         repeat(count) { index ->
             Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = spacing),
+                Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = spacing),
                     verticalArrangement = Arrangement.spacedBy(spacing)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         BrinkSkeletonBlock(Modifier.size(if (compact) 48.dp else 64.dp),
                             RoundedCornerShape(if (compact) 12.dp else 20.dp), artwork = true)
                         Column(Modifier.weight(1f)) {
@@ -132,7 +132,7 @@ internal fun BrinkFeedSkeleton(compact: Boolean, count: Int = 2, horizontal: Dp 
                         BrinkSkeletonLine(.72f, 10.dp)
                     }
                     if (compact) BrinkSkeletonBlock(Modifier.fillMaxWidth().height(48.dp))
-                    else Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    else Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                         BrinkSkeletonBlock(Modifier.weight(1f).height(56.dp), ButtonGroupDefaults.connectedLeadingButtonShape)
                         BrinkSkeletonBlock(Modifier.size(56.dp), MaterialTheme.shapes.small)
                         BrinkSkeletonBlock(Modifier.size(56.dp), ButtonGroupDefaults.connectedTrailingButtonShape)
@@ -146,21 +146,21 @@ internal fun BrinkFeedSkeleton(compact: Boolean, count: Int = 2, horizontal: Dp 
 @Composable
 internal fun BrinkStartupSkeleton(destination: String, usePageInsets: Boolean = true) {
     LazyColumn(Modifier.fillMaxSize(),
-        contentPadding = if (usePageInsets) brinkPageContentPadding(top = BrinkSpacing.large)
-            else PaddingValues(vertical = BrinkSpacing.gutter)) {
+        contentPadding = if (usePageInsets) brinkPageContentPadding(top = BrinkSpacing.space200)
+            else PaddingValues(vertical = BrinkSpacing.space300)) {
         when (destination) {
             "tab:2" -> {
                 item {
-                    Column(Modifier.fillMaxWidth().brinkLoadingSemantics().padding(horizontal = BrinkSpacing.large),
-                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+                    Column(Modifier.fillMaxWidth().brinkLoadingSemantics().padding(horizontal = BrinkSpacing.space200),
+                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                         BrinkSkeletonBlock(Modifier.fillMaxWidth().height(56.dp))
                         if (LocalDensity.current.fontScale >= 1.5f) {
                             BrinkRowSkeletons(horizontal = 0.dp)
                         } else BoxWithConstraints {
-                            val cells = ((maxWidth + BrinkSpacing.large) / (128.dp + BrinkSpacing.large)).toInt().coerceIn(1, 6)
-                            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+                            val cells = ((maxWidth + BrinkSpacing.space200) / (128.dp + BrinkSpacing.space200)).toInt().coerceIn(1, 6)
+                            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                                 repeat(2) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                                         repeat(cells) {
                                             BrinkSkeletonBlock(Modifier.weight(1f).aspectRatio(1f),
                                                 MaterialTheme.shapes.large, artwork = true)
@@ -174,8 +174,8 @@ internal fun BrinkStartupSkeleton(destination: String, usePageInsets: Boolean = 
             }
             "tab:3" -> {
                 item {
-                    BrinkSkeletonBlock(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large)
-                        .padding(bottom = BrinkSpacing.large).height(56.dp))
+                    BrinkSkeletonBlock(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200)
+                        .padding(bottom = BrinkSpacing.space200).height(56.dp))
                 }
                 item { BrinkChartShelfSkeleton(ranked = true) }
             }

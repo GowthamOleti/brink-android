@@ -72,7 +72,7 @@ internal object BrinkShapes {
 }
 
 /** A library-polygon morph scaled to its square slot. Polygons are normalised, so progress stays within the slot. */
-private class BrinkMorphShape(private val morph: Morph, private val progress: Float) : Shape {
+internal class BrinkMorphShape(private val morph: Morph, private val progress: Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val path = morph.toPath(progress.coerceIn(0f, 1f), Path())
         path.transform(Matrix().apply { scale(size.width, size.height) })
@@ -162,6 +162,15 @@ internal fun rememberBrinkConnectedPlayPauseShape(playing: Boolean, pressed: Boo
     return remember(outer, inner) {
         RoundedCornerShape(topStart = outer, bottomStart = outer, topEnd = inner, bottomEnd = inner)
     }
+}
+
+/** Keep a center transport visually connected to both of its neighbors in either playback state. */
+@Composable
+internal fun rememberBrinkCenterPlayPauseShape(playing: Boolean): Shape {
+    val target = if (playing) 8.dp else 16.dp
+    if (!rememberBrinkDeviceProfile().decorativeEffects) return RoundedCornerShape(target)
+    val corner by animateDpAsState(target, MaterialTheme.motionScheme.fastSpatialSpec(), label = "brinkCenterPlayPause")
+    return remember(corner) { RoundedCornerShape(corner) }
 }
 
 private fun playPauseOuterCorner(playing: Boolean, pressed: Boolean, height: Dp): Dp = when {

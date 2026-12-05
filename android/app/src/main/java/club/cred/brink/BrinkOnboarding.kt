@@ -238,12 +238,11 @@ internal fun OnboardingScreen(
                             enabled = !busy, onBack = ::back)
                     }
 
-                    val motion = MaterialTheme.motionScheme
                     val offset = with(LocalDensity.current) { 48.dp.roundToPx() }
                     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                     AnimatedContent(displayPage, Modifier.weight(1f).fillMaxWidth(), label = "Onboarding page", transitionSpec = {
                         val direction = (if (targetState > initialState) 1 else -1) * (if (rtl) -1 else 1)
-                        brinkPageSlide(motion, direction * offset)
+                        brinkPageSlide(direction * offset)
                     }) { shown ->
                         when (shown) {
                             BrinkOnboardingPage.Welcome -> MaterialTheme(colorScheme = lightColors) {

@@ -47,7 +47,7 @@ internal fun BrinkUnfollowDialog(show: Show, model: BrinkViewModel, dismiss: () 
 
 /** The show owns these preferences; opening another show never changes their identity. */
 @Composable
-internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkViewModel) {
+internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkViewModel, alignStart: Boolean = false) {
     if (show.id == "local-files") return
     val context = LocalContext.current
     val resources = androidx.compose.ui.platform.LocalResources.current
@@ -85,16 +85,18 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     val composeFollowed = transition.currentState || transition.targetState
     val followedActions = listOf(
         BrinkIconAction(if (preferences.notifications) BrinkSymbols.NotificationsActive else BrinkSymbols.NotificationsNone,
-            stringResource(if (preferences.notifications) R.string.brink_ui_turn_off_episode_alerts_e87a78 else R.string.brink_ui_turn_on_episode_alerts_0f0836)) { feedback(BrinkHaptic.Selection); notifications(!preferences.notifications) },
+            stringResource(if (preferences.notifications) R.string.brink_ui_turn_off_episode_alerts_e87a78 else R.string.brink_ui_turn_on_episode_alerts_0f0836),
+            checked = preferences.notifications) { feedback(BrinkHaptic.Selection); notifications(!preferences.notifications) },
         BrinkIconAction(BrinkSymbols.Settings, stringResource(R.string.brink_podcast_settings_title)) { feedback(BrinkHaptic.Press); settings = true },
         BrinkIconAction(if (preferences.priority) BrinkSymbols.Star else BrinkSymbols.StarBorder,
-            stringResource(if (preferences.priority) R.string.brink_ui_remove_priority_156793 else R.string.brink_ui_make_this_a_priority_show_1fa9b3)) { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) })
+            stringResource(if (preferences.priority) R.string.brink_ui_remove_priority_156793 else R.string.brink_ui_make_this_a_priority_show_1fa9b3),
+            checked = preferences.priority) { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) })
     // A plain Row with connected shapes: ButtonGroup's overflow measuring rejects slots whose widths animate.
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = if (alignStart) Alignment.CenterStart else Alignment.Center) {
         Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
             FilledTonalButton(onClick = toggleFollow,
                 modifier = Modifier.width(lerp(144.dp, unit, p)).fillMaxHeight(),
-                contentPadding = PaddingValues(horizontal = 12.dp),
+                contentPadding = PaddingValues(horizontal = BrinkSpacing.space150),
                 shapes = if (composeFollowed) ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                     pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape) else ButtonDefaults.shapes()) {
                 Crossfade(followed, animationSpec = effects, label = "Follow icon") { isFollowed ->
@@ -103,7 +105,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
                 }
                 AnimatedVisibility(!followed, enter = fadeIn(effects) + expandHorizontally(spatial, Alignment.Start),
                     exit = fadeOut(effects) + shrinkHorizontally(spatial, Alignment.Start)) {
-                    Row { Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_follow_641d1e), maxLines = 1, softWrap = false) }
+                    Row { Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_follow_641d1e), maxLines = 1, softWrap = false) }
                 }
             }
             if (composeFollowed) followedActions.forEachIndexed { index, action ->
@@ -111,10 +113,25 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
                 // Later buttons arrive slightly after earlier ones so the row fills in left to right.
                 val reveal = ((p - index * .12f) / (1f - followedActions.lastIndex * .12f)).coerceIn(0f, 1f)
                 FollowMorphSlot(width = (unit + gap) * p, gap = gap * p, alpha = reveal) {
-                    FilledTonalIconButton(onClick = action.onClick, enabled = action.enabled,
-                        shapes = IconButtonDefaults.shapes(
-                            shape = if (last) ButtonGroupDefaults.connectedTrailingButtonShape else MaterialTheme.shapes.small,
-                            pressedShape = if (last) ButtonGroupDefaults.connectedTrailingButtonPressShape else MaterialTheme.shapes.small),
+                    val shape = if (last) ButtonGroupDefaults.connectedTrailingButtonShape else MaterialTheme.shapes.small
+                    val pressedShape = if (last) ButtonGroupDefaults.connectedTrailingButtonPressShape else MaterialTheme.shapes.small
+                    val checked = action.checked
+                    // Alerts and priority are on/off: M3E icon toggles fill with the page ink while on.
+                    if (checked != null) FilledTonalIconToggleButton(checked = checked, onCheckedChange = { action.onClick() },
+                        enabled = action.enabled,
+                        shapes = IconButtonDefaults.toggleableShapes(shape = shape, pressedShape = pressedShape,
+                            checkedShape = if (last) pressedShape else MaterialTheme.shapes.medium),
+                        // Unchecked defaults to onSurfaceVariant ink, which turns white on dark artwork pages; match the plain tonal buttons.
+                        colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            checkedContainerColor = MaterialTheme.colorScheme.onSurface,
+                            checkedContentColor = MaterialTheme.colorScheme.surface),
+                        modifier = Modifier.fillMaxSize()) {
+                        Icon(action.icon, brinkUiLabel(action.label))
+                    }
+                    else FilledTonalIconButton(onClick = action.onClick, enabled = action.enabled,
+                        shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape),
                         modifier = Modifier.fillMaxSize()) {
                         Icon(action.icon, brinkUiLabel(action.label))
                     }
@@ -188,7 +205,7 @@ private fun BrinkShowSettingsSheet(
                 stringResource(selected?.title ?: R.string.brink_podcast_settings_title),
                 onDismiss,
                 centeredTitle = true,
-                itemSpacing = if (selected == PodcastSettingsPage.Playlists) BrinkSpacing.small else BrinkSpacing.large,
+                itemSpacing = if (selected == PodcastSettingsPage.Playlists) BrinkSpacing.space50 else BrinkSpacing.space200,
                 listState = listState,
                 onBack = back.takeIf { selected != null },
                 floatingActions = if (selected == null) ({ dismiss ->
@@ -204,8 +221,8 @@ private fun BrinkShowSettingsSheet(
                     null -> {
                         item("podcast") {
                             Row(
-                                Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.small),
-                                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large),
+                                Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space50),
+                                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Cover(show.artwork, artworkUrl = show.artworkUrl, size = 52.dp, cornerRadius = 16.dp,
@@ -305,7 +322,7 @@ private fun BrinkShowSettingsSheet(
                         }
                         Text(
                             stringResource(R.string.brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471),
-                            modifier = Modifier.padding(top = BrinkSpacing.medium, start = BrinkSpacing.small, end = BrinkSpacing.small),
+                            modifier = Modifier.padding(top = BrinkSpacing.space100, start = BrinkSpacing.space50, end = BrinkSpacing.space50),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }

@@ -79,10 +79,10 @@ internal fun ActionIcon(icon: ImageVector, label: String, modifier: Modifier = M
 
 @Composable
 internal fun PrimaryAction(label: String, icon: ImageVector, modifier: Modifier = Modifier, enabled: Boolean = true,
-    loading: Boolean = false, onClick: () -> Unit) {
+    loading: Boolean = false, colors: ButtonColors = ButtonDefaults.buttonColors(), onClick: () -> Unit) {
     val haptic = LocalBrinkHaptic.current
     Button(onClick = { haptic(false); onClick() }, shapes = ButtonDefaults.shapes(),
-        modifier = modifier.heightIn(min = 56.dp), enabled = enabled) {
+        modifier = modifier.heightIn(min = 56.dp), enabled = enabled, colors = colors) {
         if (loading) BrinkInlineLoadingIndicator() else Icon(icon, null)
         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
         Text(label)
@@ -136,10 +136,10 @@ internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp
             retries = 0; failed = false; retryDelay = null; request++
         }
         Box(modifier.size(size).shadow(elevation, RoundedCornerShape(cornerRadius)).clip(RoundedCornerShape(cornerRadius))
-            .background(blendInto ?: if (showPlaceholder) Color(0xFF242424) else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(blendInto ?: if (showPlaceholder) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHigh)
             .then(if (onClick != null) Modifier.semantics { contentDescription = label }.clickable(role = Role.Button) { feedback(BrinkHaptic.Press); onClick() } else Modifier), contentAlignment = Alignment.Center) {
             if (showPlaceholder && (artworkUrl.isBlank() || failed || loading && size < 128.dp)) {
-                Icon(BrinkSymbols.Podcasts, null, Modifier.size(if (size < 80.dp) 22.dp else 40.dp), tint = Color(0xFFBDBDBD))
+                Icon(BrinkSymbols.Podcasts, null, Modifier.size(if (size < 80.dp) 22.dp else 40.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (artworkUrl.isBlank() || showFallback) {
                 val fallbackUrl = fallbackArtworkUrl.takeIf { showFallback && !fallbackFailed && it.isNotBlank() && it != artworkUrl }
@@ -206,7 +206,7 @@ internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp
                 }
                 if (size >= 128.dp && failed && retryDelay == null) {
                     FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); retries = 0; failed = false; request++ },
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp), shapes = IconButtonDefaults.shapes()) {
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(BrinkSpacing.space100), shapes = IconButtonDefaults.shapes()) {
                         Icon(BrinkSymbols.Refresh, stringResource(R.string.brink_design_retry_artwork))
                     }
                 }
@@ -241,10 +241,10 @@ private fun isTransientArtworkFailure(failure: Throwable): Boolean = when (failu
 
 @Composable
 internal fun SectionHeading(title: String, subtitle: String? = null, action: (() -> Unit)? = null,
-    topSpacing: Dp = BrinkSpacing.large, horizontal: Dp = BrinkSpacing.large) {
-    Row(Modifier.fillMaxWidth().padding(start = horizontal, end = horizontal, top = topSpacing, bottom = BrinkSpacing.medium),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+    topSpacing: Dp = BrinkSpacing.space200, horizontal: Dp = BrinkSpacing.space200) {
+    Row(Modifier.fillMaxWidth().padding(start = horizontal, end = horizontal, top = topSpacing, bottom = BrinkSpacing.space100),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             Text(title, Modifier.semantics { heading() },
                 style = MaterialTheme.typography.titleLargeEmphasized)
             if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -268,7 +268,7 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
     onPlaylist: (() -> Unit)? = null, model: BrinkViewModel? = null, selection: BrinkEpisodeSelection? = null,
     durationLabel: String? = null, primaryPlayLabel: String? = null,
     openDetails: (() -> Unit)? = null, preferPlayback: Boolean = false,
-    modifier: Modifier = Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small),
+    modifier: Modifier = Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
     statusLabel: String? = null, showDownloadMenuAction: Boolean = true,
     extraFooter: @Composable () -> Unit = {},
     extraMenu: (@Composable (() -> Unit) -> Unit)? = null) {
@@ -286,7 +286,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     primaryPlayLabel: String? = null, statusLabel: String? = null,
     showDownloadMenuAction: Boolean = true, extraMenu: (@Composable (() -> Unit) -> Unit)? = null,
     showPage: Boolean = false, preferPlayback: Boolean = false,
-    modifier: Modifier = Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small),
+    modifier: Modifier = Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
     extraFooter: @Composable () -> Unit = {}) {
     var menu by remember { mutableStateOf(false) }
     val haptic = LocalBrinkHaptic.current
@@ -340,8 +340,9 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     val trailingTray = buildList {
         archiveSwipeLabel?.let { label -> add(BrinkSwipeAction(label, if (label == "Unarchive") BrinkSymbols.Unarchive else BrinkSymbols.Archive, run = ::archiveEpisode)) }
         if (episode.link.startsWith("https://") || episode.audio.startsWith("https://")) add(BrinkSwipeAction("Share", BrinkSymbols.Share) {
-            context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                type = "text/plain"; putExtra(android.content.Intent.EXTRA_TEXT, "${episode.title} — ${episode.showTitle}\n${episode.link.ifBlank { episode.audio }}")
+            if (model != null) model.shareEpisode(episode, null)
+            else context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                type = "text/plain"; putExtra(android.content.Intent.EXTRA_TEXT, BrinkShareLinks.shareText(context, episode))
             }, shareEpisodeTitle))
         })
     }
@@ -372,56 +373,61 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
         else -> releaseMetadata
     }
     val menuContent: @Composable () -> Unit = {
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            if (extraMenu != null) {
-                extraMenu { menu = false }
-                HorizontalDivider()
-            }
-            if (selection != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_select_episode_1060cc)) }, enabled = selectionEnabled,
-                onClick = { feedback(BrinkHaptic.Selection); menu = false; selection.start(episode.id) })
-            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_episode_b717b4)) }, enabled = ui.connected && selectionEnabled,
-                onClick = { haptic(false); menu = false; onPlay() })
+        val download = ui.downloadStatus
+        // Playback keeps the copies of the playing and waiting episodes; offering Remove there only
+        // led to a refusal. The playing one hides it, a waiting one says why it can't.
+        val keptForPlayback = download == DownloadManager.STATUS_SUCCESSFUL && (ui.active || ui.queued)
+        val downloadLabel = stringResource(when (download) {
+            DownloadManager.STATUS_SUCCESSFUL -> R.string.brink_ui_remove_download_147742
+            DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED -> R.string.brink_ui_cancel_download_67bb11
+            DownloadManager.STATUS_FAILED -> R.string.brink_ui_retry_download_255673
+            else -> R.string.brink_car_download_episode
+        })
+        val keptLabel = stringResource(R.string.brink_ui_kept_while_it_s_in_up_next_4d0b96)
+        // Three groups: listening now or later, this episode's state, and going elsewhere.
+        val listen = buildList {
+            if (selection != null) add(BrinkMenuEntry(stringResource(R.string.brink_ui_select_episode_1060cc), selectionEnabled) {
+                feedback(BrinkHaptic.Selection); menu = false; selection.start(episode.id) })
+            add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_episode_b717b4), ui.connected && selectionEnabled) {
+                haptic(false); menu = false; onPlay() })
             // Up Next and archive actions cannot apply to the playing episode; they used to be offered and do nothing.
-            if (model != null && !ui.active) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) }, enabled = ui.connected && selectionEnabled,
-                onClick = { haptic(true); menu = false; model.enqueue(episode, true) })
-            if (model != null && !ui.active) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) }, enabled = ui.connected && selectionEnabled,
-                onClick = { haptic(true); menu = false; model.enqueue(episode, false) })
+            if (model != null && !ui.active) {
+                add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_next_994ffa), ui.connected && selectionEnabled) {
+                    haptic(true); menu = false; model.enqueue(episode, true) })
+                add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_last_2b8d5b), ui.connected && selectionEnabled) {
+                    haptic(true); menu = false; model.enqueue(episode, false) })
+            }
             // Play last already adds to the end of Up Next; a second "Add to Up Next" did the same thing.
-            if (!ui.active && (ui.queued || model == null)) DropdownMenuItem(text = { Text(stringResource(if (ui.queued) R.string.brink_ui_remove_from_up_next_357fcf else R.string.brink_ui_add_to_queue_34b25c)) }, enabled = ui.connected && selectionEnabled,
-                onClick = { haptic(true); menu = false; if (ui.queued && model != null) model.removeQueued(episode.id) else onQueue() })
-            DropdownMenuItem(text = { Text(stringResource(if (ui.liked) R.string.brink_ui_unlike_episode_562aaf else R.string.brink_ui_like_episode_fb634f)) }, enabled = selectionEnabled,
-                onClick = { haptic(true); menu = false; onLike() })
+            if (!ui.active && (ui.queued || model == null)) add(BrinkMenuEntry(stringResource(if (ui.queued)
+                R.string.brink_ui_remove_from_up_next_357fcf else R.string.brink_ui_add_to_queue_34b25c), ui.connected && selectionEnabled) {
+                haptic(true); menu = false; if (ui.queued && model != null) model.removeQueued(episode.id) else onQueue() })
+        }
+        val status = buildList {
+            add(BrinkMenuEntry(stringResource(if (ui.liked) R.string.brink_ui_unlike_episode_562aaf else R.string.brink_ui_like_episode_fb634f),
+                selectionEnabled) { haptic(true); menu = false; onLike() })
             if (model != null) {
-                if (episode.showId != "local-files" && !ui.active) DropdownMenuItem(text = { Text(stringResource(if (ui.archived) R.string.brink_ui_unarchive_episode_82ff2b else R.string.brink_ui_archive_episode_73f3d8)) }, enabled = selectionEnabled, onClick = {
+                if (episode.showId != "local-files" && !ui.active) add(BrinkMenuEntry(stringResource(if (ui.archived)
+                    R.string.brink_ui_unarchive_episode_82ff2b else R.string.brink_ui_archive_episode_73f3d8), selectionEnabled) {
                     menu = false
                     archiveEpisode()
                 })
-                val download = ui.downloadStatus
-                // Playback keeps the copies of the playing and waiting episodes; offering Remove there only
-                // led to a refusal. The playing one hides it, a waiting one says why it can't.
-                val keptForPlayback = download == DownloadManager.STATUS_SUCCESSFUL && (ui.active || ui.queued)
                 if (showDownloadMenuAction && episode.audio.startsWith("https://") && BrinkPublisherVideo.canDownload(episode) &&
-                    !(keptForPlayback && ui.active)) DropdownMenuItem(text = {
-                    val label = stringResource(when (download) {
-                        DownloadManager.STATUS_SUCCESSFUL -> R.string.brink_ui_remove_download_147742
-                        DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED -> R.string.brink_ui_cancel_download_67bb11
-                        DownloadManager.STATUS_FAILED -> R.string.brink_ui_retry_download_255673
-                        else -> R.string.brink_car_download_episode
-                    })
-                    if (keptForPlayback) Column { Text(label); Text(stringResource(R.string.brink_ui_kept_while_it_s_in_up_next_4d0b96), style = MaterialTheme.typography.labelSmall) }
-                    else Text(label)
-                }, enabled = selectionEnabled && !keptForPlayback, onClick = {
+                    !(keptForPlayback && ui.active)) add(BrinkMenuEntry(downloadLabel, selectionEnabled && !keptForPlayback,
+                    content = if (keptForPlayback) ({ Column { Text(downloadLabel); Text(keptLabel, style = MaterialTheme.typography.labelSmall) } }) else null) {
                     haptic(true); menu = false
                     if (download == null || download == DownloadManager.STATUS_FAILED) model.download(episode) else model.removeDownload(episode.id)
                 })
-                DropdownMenuItem(text = { Text(stringResource(if (ui.completed) R.string.brink_ui_mark_unplayed_03a2dc else R.string.brink_ui_mark_played_ec3643)) }, enabled = selectionEnabled,
-                    onClick = { haptic(true); menu = false; model.markCompleted(episode.id) })
+                add(BrinkMenuEntry(stringResource(if (ui.completed) R.string.brink_ui_mark_unplayed_03a2dc else R.string.brink_ui_mark_played_ec3643),
+                    selectionEnabled) { haptic(true); menu = false; model.markCompleted(episode.id) })
             }
-            if (onPlaylist != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) }, enabled = selectionEnabled,
-                onClick = { haptic(false); menu = false; onPlaylist() })
-            if (!showPage) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) },
-                onClick = { haptic(false); menu = false; onShow() })
         }
+        val elsewhere = buildList {
+            if (onPlaylist != null) add(BrinkMenuEntry(stringResource(R.string.brink_ui_add_to_playlist_5d0200), selectionEnabled) {
+                haptic(false); menu = false; onPlaylist() })
+            if (!showPage) add(BrinkMenuEntry(stringResource(R.string.brink_ui_go_to_show_7a36ae)) { haptic(false); menu = false; onShow() })
+        }
+        BrinkGroupedMenu(menu, { menu = false }, listOf(listen, status, elsewhere),
+            header = extraMenu?.let { extra -> { extra { menu = false } } })
     }
     if (showPage) {
         // The compact show-page row: cover, title, a three-line status and one connected play / more group, with the
@@ -432,12 +438,14 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
         }
         val playTint = if (playControl) rememberEpisodePlayTint(episode.artwork, artworkUrl, MaterialTheme.colorScheme.surface) else null
         val shape = RoundedCornerShape(28.dp)
-        Surface(modifier.fillMaxWidth(), shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Surface(modifier.fillMaxWidth().brinkContextClick(!selectionMode && selectionEnabled) { haptic(false); menu = true },
+            shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
             BrinkEpisodeSwipe(enabled = model != null && !selectionMode && ui.loaded && selectionEnabled && ui.connected,
                 episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), leading = leadingTray, trailing = trailingTray,
                 shape = shape, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                 PocketEpisodeRow(
-                    title = episode.title, header = episode.showTitle, status = status,
+                    // Every row on a show page is that show's: its name above each title only repeated the page heading.
+                    title = episode.title, header = "", status = status,
                     active = active, inQueue = ui.queued, downloaded = downloadStatus == DownloadManager.STATUS_SUCCESSFUL,
                     completed = ui.completed, enabled = selectionEnabled && (selectionMode || openDetails != null || ui.connected),
                     selected = selected, statusLines = 3, showDivider = false,
@@ -453,8 +461,8 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                                 else stringResource(R.string.brink_ui_open_416b51, episode.showTitle))
                     },
                     footer = {
-                        BrinkShowListeningProgress(ui, Modifier.padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
-                            bottom = BrinkSpacing.large))
+                        BrinkShowListeningProgress(ui, Modifier.padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                            bottom = BrinkSpacing.space200))
                     },
                     trailing = {
                         if (selectionMode) Checkbox(checked = selected, onCheckedChange = { selectEpisode() }, enabled = selectionEnabled)
@@ -496,6 +504,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                 enabled = selectionEnabled && (selectionMode || openDetails != null || ui.connected),
                 palette = colors.takeUnless { LocalBrinkDarkTheme.current }, holdArtwork = showPage,
                 onLongPress = selection?.let { { if (selectionEnabled) { feedback(BrinkHaptic.Selection); it.start(episode.id) } } },
+                onContextMenu = if (selectionMode || !selectionEnabled) null else ({ haptic(false); menu = true }),
                 trailing = {
                     if (selectionMode) Checkbox(checked = selected, onCheckedChange = { selectEpisode() }, enabled = selectionEnabled)
                     else Box {

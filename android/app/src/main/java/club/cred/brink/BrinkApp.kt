@@ -88,7 +88,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             Surface(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
                     if (extraState.error == null) BrinkStartupSkeleton("tab:0", usePageInsets = false)
-                    else Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    else Column(Modifier.padding(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                         Text(stringResource(extraState.error!!))
                         OutlinedButton(enabled = state.loaded, onClick = { import.launch(arrayOf("application/json", "application/octet-stream")) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_restore_a_library_backup_727877)) }
                     }
@@ -345,13 +345,14 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             shortcutRouter?.route = handler
             onDispose { if (shortcutRouter != null && shortcutRouter.route === handler) shortcutRouter.route = null }
         }
-        BrinkAdaptiveShell(selectedTab, onSelectTab) { layout ->
+        BrinkAdaptiveShell(selectedTab, onSelectTab, hideNavigation = route.startsWith("show:")) { layout ->
         val configuration = LocalConfiguration.current
         val stripEpisode = state.current?.takeIf {
             state.loaded && brinkUsesPlayerStrip(state.librarySettings.bottomPlayerStyle, layout.navigation,
                 configuration.screenWidthDp, configuration.screenHeightDp, folded = LocalBrinkFoldingFeature.current != null)
         }
         var stripCoversNavigation by remember(stripEpisode != null) { mutableStateOf(false) }
+        // A show page has the whole screen with its own Back, on every width; only the mini player stays.
         val showNavigation = !route.startsWith("show:")
         // safeDrawing's top without the IME: reading safeDrawing here subscribed the whole shell to the
         // keyboard inset, so it recomposed on every frame of each keyboard show and hide.
@@ -502,6 +503,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     destination == "tab:0" -> BrinkLayout.HOME_MAX
                     destination == "tab:2" -> BrinkLayout.LIBRARY_MAX
                     destination == "settings" -> BrinkLayout.SETTINGS_MAX
+                    destination.startsWith("show:") -> BrinkLayout.LIBRARY_MAX
                     else -> BrinkLayout.READABLE_MAX
                 }
                 val topFade = if (state.loaded && !destination.startsWith("show:"))

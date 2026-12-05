@@ -29,15 +29,21 @@ internal fun brinkWindowFold(): BrinkFold? {
 internal fun BrinkPaneInsets.paddingValues(): PaddingValues = PaddingValues(start.dp, top.dp, end.dp, bottom.dp)
 
 @Composable
-internal fun BrinkAdaptiveShell(selected: Int, onSelect: (Int) -> Unit,
+internal fun BrinkAdaptiveShell(selected: Int, onSelect: (Int) -> Unit, hideNavigation: Boolean = false,
     content: @Composable (BrinkShellLayout) -> Unit) {
     val fold = brinkWindowFold()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        val layout = BrinkAdaptivePolicy.shell(maxWidth.value, maxHeight.value, fold, rtl)
+        val spatial = LocalBrinkSpatialChrome.current
+        val windowLayout = BrinkAdaptivePolicy.shell(maxWidth.value, maxHeight.value, fold, rtl, hideNavigation)
+        // In XR Full Space the side navigation becomes an orbiter, so the panel keeps its whole width.
+        val layout = if (spatial != null && windowLayout.navigation != BrinkNavigation.Bottom)
+            windowLayout.copy(navigation = BrinkNavigation.Rail, navigationWidth = 0f, gap = 0f) else windowLayout
         val panePadding = layout.paneInsets.paddingValues()
         Row(Modifier.fillMaxSize().padding(panePadding).consumeWindowInsets(panePadding)) {
-            if (layout.navigation != BrinkNavigation.Bottom) {
+            if (spatial != null && layout.navigation != BrinkNavigation.Bottom) {
+                spatial.navigation(selected, onSelect)
+            } else if (layout.navigation != BrinkNavigation.Bottom) {
                 BrinkSideNavigation(layout.navigation, selected, onSelect, layout.navigationWidth.dp, Modifier.fillMaxHeight())
                 if (layout.gap > 0f) Spacer(Modifier.width(layout.gap.dp))
             }

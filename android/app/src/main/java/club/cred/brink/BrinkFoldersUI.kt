@@ -82,7 +82,7 @@ internal fun LazyGridScope.libraryFolderRows(
 ) {
     items((folders.size + columns - 1) / columns, key = { "folders:${folders[it * columns].key}" },
         span = { GridItemSpan(maxLineSpan) }, contentType = { "folder-row" }) { row ->
-        Row(Modifier.fillMaxWidth().padding(bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space250), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
             repeat(columns) { column ->
                 val folder = folders.getOrNull(row * columns + column)
                 if (folder == null) Spacer(Modifier.weight(1f))
@@ -167,10 +167,11 @@ internal fun BrinkFolderTile(
 
     Column(
         modifier.clip(RoundedCornerShape(24.dp))
+            .brinkContextClick(onContextClick = actions?.let { { feedback(BrinkHaptic.Selection); menu = true } })
             .combinedClickable(interactionSource = interaction, indication = ripple(), role = Role.Button,
                 onLongClickLabel = stringResource(R.string.brink_library_folder_actions),
                 onLongClick = actions?.let { { feedback(BrinkHaptic.Selection); menu = true } }, onClick = onOpen)
-            .padding(bottom = 5.dp),
+            .padding(bottom = BrinkSpacing.space50),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         BoxWithConstraints(Modifier.widthIn(max = 200.dp).fillMaxWidth().aspectRatio(1.08f)) {
@@ -211,8 +212,8 @@ internal fun BrinkFolderTile(
                 else sleeve.clip(sleeveShape).background(sleeveColor.copy(alpha = .86f))
                     .border(1.dp, Color.White.copy(alpha = .45f), sleeveShape))
         }
-        Column(Modifier.widthIn(max = 200.dp).fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.widthIn(max = 200.dp).fillMaxWidth().padding(start = BrinkSpacing.space75, end = BrinkSpacing.space75, top = BrinkSpacing.space100),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
             Text(title, style = MaterialTheme.typography.titleMediumEmphasized,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(subtitle, color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge,
@@ -240,7 +241,7 @@ internal fun BrinkFolderColorPicker(selected: Int?, onSelect: (Int?) -> Unit) {
     val feedback = LocalBrinkFeedback.current
     FlowRow(
         modifier = Modifier.selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50),
         verticalArrangement = Arrangement.Center,
     ) {
         FilterChip(
@@ -297,22 +298,22 @@ internal fun BrinkFolderEditor(
     val cancelText = stringResource(R.string.brink_ui_cancel_19766e)
     val saveText = stringResource(if (isNew) R.string.brink_library_create_folder else R.string.brink_ui_save_1509f5)
     BrinkSheet(onDismiss) { dismiss ->
-        Column(Modifier.fillMaxWidth().fillMaxHeight(.88f).imePadding().padding(horizontal = 24.dp).padding(bottom = 16.dp)) {
-            Text(sheetTitle, style = MaterialTheme.typography.headlineSmallEmphasized, modifier = Modifier.padding(bottom = 12.dp))
-            LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp),
-                contentPadding = PaddingValues(bottom = 12.dp)) {
+        BrinkSheetHeader(sheetTitle, dismiss)
+        Column(Modifier.fillMaxWidth().fillMaxHeight(.88f).imePadding().padding(horizontal = BrinkSpacing.space300).padding(top = BrinkSpacing.space100, bottom = BrinkSpacing.space200)) {
+            LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
+                contentPadding = PaddingValues(bottom = BrinkSpacing.space150)) {
                 item {
                     TextField(name, { name = it.take(80) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
                         shape = RoundedCornerShape(18.dp), label = { Text(stringResource(R.string.brink_ui_folder_name_14d34e)) })
                 }
                 item {
-                    Column(Modifier.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.padding(vertical = BrinkSpacing.space150), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                         Text(stringResource(R.string.brink_ui_colour_3a9dfa), style = MaterialTheme.typography.titleMediumEmphasized)
                         BrinkFolderColorPicker(color) { color = it }
                     }
                 }
                 item {
-                    Column(Modifier.padding(bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(bottom = BrinkSpacing.space125), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         Text(stringResource(R.string.brink_library_folder_selected_count, selected.size), style = MaterialTheme.typography.titleMediumEmphasized)
                         if (candidates.isNotEmpty()) {
                             Text(stringResource(R.string.brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7),
@@ -352,7 +353,7 @@ internal fun BrinkFolderEditor(
                     TextButton(onClick = onDelete, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) }
                 }
             }
-            ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
+            ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
                 overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
                 clickableItem(onClick = dismiss, label = cancelText, weight = 1f)
                 clickableItem(onClick = { feedback(BrinkHaptic.Confirm); onSave(name.trim(), selected, color) },

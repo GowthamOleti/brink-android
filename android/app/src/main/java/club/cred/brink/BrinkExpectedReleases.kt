@@ -116,15 +116,9 @@ internal fun BrinkExpectedReleasesSheet(shows: List<Show>, followed: Set<String>
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* A changed catalog restarts the calculation. */ }
     }
-    BrinkSheet(onDismiss, closeOnFold = true) { dismiss ->
-        LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp)) {
-            item {
-                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.brink_inbox_expected_releases), Modifier.weight(1f),
-                        style = MaterialTheme.typography.headlineSmall)
-                    TextButton(onClick = dismiss) { Text(brinkUiLabel("Done")) }
-                }
-            }
+    BrinkSheet(onDismiss) { dismiss ->
+        BrinkSheetHeader(stringResource(R.string.brink_inbox_expected_releases), dismiss)
+        LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = BrinkSpacing.space250, end = BrinkSpacing.space250, top = BrinkSpacing.space100, bottom = BrinkSpacing.space300)) {
             val current = schedule
             if (current == null) item {
                 BrinkRowSkeletons(artworkSize = 44.dp, trailing = true)
@@ -137,15 +131,15 @@ internal fun BrinkExpectedReleasesSheet(shows: List<Show>, followed: Set<String>
                 if (sections.all { it.second.isEmpty() }) item {
                     EmptyCollection(stringResource(R.string.brink_empty_expected_releases),
                         stringResource(if (followed.isEmpty()) R.string.brink_inbox_expected_no_follows else R.string.brink_inbox_expected_empty),
-                        BrinkSymbols.CalendarToday, compact = true)
+                        BrinkSymbols.CalendarToday, centerInList = true)
                 } else {
                     item {
-                        Text(stringResource(R.string.brink_inbox_expected_explanation), Modifier.padding(bottom = 8.dp),
+                        Text(stringResource(R.string.brink_inbox_expected_explanation), Modifier.padding(bottom = BrinkSpacing.space100),
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     sections.filter { it.second.isNotEmpty() }.forEach { (heading, rows) ->
                         item(key = heading) {
-                            Text(stringResource(heading), Modifier.padding(top = 12.dp, bottom = 8.dp), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(heading), Modifier.padding(top = BrinkSpacing.space150, bottom = BrinkSpacing.space100), style = MaterialTheme.typography.titleMedium)
                         }
                         items(rows, key = { "$heading:${it.showId}" }) { row ->
                             ListItem(

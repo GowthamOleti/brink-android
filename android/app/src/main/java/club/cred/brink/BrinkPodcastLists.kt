@@ -36,7 +36,7 @@ internal fun BrinkPodcastListShareSheet(shows: List<Show>, initialTitle: String,
             val firstCount = minOf(100, matches.size)
             val selectFirstLabel = pluralStringResource(R.plurals.brink_ui_select_first_548874, firstCount, firstCount)
             val clearLabel = stringResource(R.string.brink_ui_clear_83b12c)
-            ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
+            ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
                 overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
                 clickableItem(onClick = { selected = matches.take(100).map { it.id }.toSet() }, label = selectFirstLabel, weight = 1f)
                 clickableItem(onClick = { selected = emptySet() }, label = clearLabel, weight = 1f)
@@ -82,7 +82,7 @@ internal fun BrinkIncomingPodcastList(uri: Uri, state: BrinkState, model: BrinkV
         catch (failure: Exception) { error = failure.userMessage(context)?.take(160) ?: resources.getString(R.string.brink_ui_this_podcast_list_could_not_load_568fe8) }
     }
     BrinkAlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.brink_ui_import_podcast_list_c8ef5c)) },
-        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        text = { Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
             Text(error ?: feeds?.let { pluralStringResource(R.plurals.brink_ui_follow_podcasts_from_this_file_your_exis_13566b, it.size, it.size) }
                 ?: stringResource(R.string.brink_ui_reading_podcast_list_c573de))
             if (feeds?.size?.let { it > 100 } == true) Text(stringResource(R.string.brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9))

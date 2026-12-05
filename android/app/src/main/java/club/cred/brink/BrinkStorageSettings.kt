@@ -104,11 +104,11 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
     }
     if (guide) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_import_from_another_app_1dbbc8), { guide = false }) { dismiss ->
         item { Text(stringResource(R.string.brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76),
-            style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 16.dp)) }
+            style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = BrinkSpacing.space200)) }
         BrinkImportGuide.apps.forEach { (app, steps) ->
             item(key = app) { BrinkSettingsSection(app) { Text(stringResource(steps), style = MaterialTheme.typography.bodyMedium) } }
         }
-        item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        item { Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             FilledTonalButton(onClick = { dismiss(); onImportFile() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_choose_opml_file_086551)) }
             TextButton(onClick = { dismiss(); opmlLink = true }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_use_a_link_2775e5)) }
         } }

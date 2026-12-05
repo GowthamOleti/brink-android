@@ -17,7 +17,7 @@ internal fun BrinkSnackbarHost(state: SnackbarHostState, modifier: Modifier = Mo
     SnackbarHost(state, modifier) { data ->
         val label = data.visuals.actionLabel
         Snackbar(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100),
             shape = MaterialTheme.shapes.extraLarge,
             containerColor = colors.inverseSurface,
             contentColor = colors.inverseOnSurface,
@@ -28,7 +28,7 @@ internal fun BrinkSnackbarHost(state: SnackbarHostState, modifier: Modifier = Mo
                         onClick = data::performAction,
                         shapes = ButtonDefaults.shapes(),
                         colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = colors.inverseOnSurface,
+                            containerColor = colors.inversePrimary,
                             contentColor = colors.inverseSurface,
                         ),
                     ) { Text(it, style = MaterialTheme.typography.labelLargeEmphasized) }

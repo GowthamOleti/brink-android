@@ -6,10 +6,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
@@ -34,17 +37,17 @@ internal val LocalBrinkSettingsAccents = compositionLocalOf { false }
 
 /** Small native settings vocabulary shared by immediate show settings and the playback draft. */
 @Composable
-internal fun BrinkSettingsSection(title: String, subtitle: String? = null, bottomSpacing: Dp = BrinkSpacing.gutter,
+internal fun BrinkSettingsSection(title: String, subtitle: String? = null, bottomSpacing: Dp = BrinkSpacing.space300,
     nativeSegments: Boolean = false, literal: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     // [literal]: the text is a name the user or a publisher chose; show it as written, even when it matches a
     // translated label such as "News" (brinkUiLabel would translate it).
     val shownTitle = if (literal) title else brinkUiLabel(title)
-    Column(Modifier.fillMaxWidth().padding(bottom = bottomSpacing), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-        Column(Modifier.padding(horizontal = BrinkSpacing.small), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+    Column(Modifier.fillMaxWidth().padding(bottom = bottomSpacing), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+        Column(Modifier.padding(horizontal = BrinkSpacing.space50), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             if (LocalBrinkSettingsAccents.current) {
                 val (fill, ink) = brinkPastelPair(title.hashCode())
                 Surface(shape = MaterialTheme.shapes.medium, color = fill, contentColor = ink) {
-                    Text(shownTitle, Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small).semantics { heading() },
+                    Text(shownTitle, Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50).semantics { heading() },
                         style = MaterialTheme.typography.titleMediumEmphasized)
                 }
             } else Text(shownTitle, Modifier.semantics { heading() },
@@ -108,16 +111,27 @@ internal fun <T> BrinkSettingsChoice(title: String, selected: T, options: List<T
             modifier = Modifier.heightIn(min = 64.dp),
             onClick = { feedback(BrinkHaptic.Press); expanded = true },
             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
-        DropdownMenu(expanded && enabled, { expanded = false }, modifier = Modifier.heightIn(max = 360.dp)) {
-            options.forEach { option -> DropdownMenuItem(text = { Text(brinkUiLabel(label(option))) }, enabled = enabled,
-                trailingIcon = { if (selected == option) Icon(BrinkSymbols.Check, null) },
-                onClick = {
-                    expanded = false
-                    if (selected != option) {
-                        feedback(BrinkHaptic.Selection)
-                        change(option)
+        DropdownMenuPopup(expanded && enabled && options.isNotEmpty(), { expanded = false }) {
+            Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
+                DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+                    options.forEachIndexed { index, option ->
+                        SelectableDropdownMenuItem(
+                            selected = selected == option,
+                            text = { Text(brinkUiLabel(label(option))) },
+                            shapes = MenuDefaults.itemShape(index, options.size),
+                            enabled = enabled,
+                            selectedLeadingIcon = { Icon(BrinkSymbols.Check, null, Modifier.size(MenuDefaults.LeadingIconSize)) },
+                            onClick = {
+                                expanded = false
+                                if (selected != option) {
+                                    feedback(BrinkHaptic.Selection)
+                                    change(option)
+                                }
+                            },
+                        )
                     }
-                }) }
+                }
+            }
         }
     }
 }
@@ -129,7 +143,7 @@ internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, leading: (@Compo
     val label = stringResource(R.string.brink_ui_playback_speed_afec2b)
     val feedback = LocalBrinkFeedback.current
     val presets = remember { listOf(1f, 1.5f, 2f) }
-    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large)) {
+    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
         BrinkSettingsValueHeader(label, brinkPlaybackSpeedLabel(displayed), MaterialTheme.typography.headlineSmallEmphasized, leading)
         Slider(
             value = displayed,
@@ -143,9 +157,11 @@ internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, leading: (@Compo
             enabled = enabled,
             valueRange = .5f..5f,
             steps = 44,
+            // 44 stops would draw a dotted track; the value beside the title already shows each 0.1× step.
+            colors = SliderDefaults.colors(activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent),
             modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
         )
-        Spacer(Modifier.height(BrinkSpacing.small))
+        Spacer(Modifier.height(BrinkSpacing.space50))
         BrinkPlayerSettingsSegments(
             presets.map(::brinkPlaybackSpeedLabel),
             selected = presets.indexOf(displayed),
@@ -161,7 +177,7 @@ internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, leading: (@Compo
 internal fun BrinkSettingsValueHeader(title: String, value: String, valueStyle: TextStyle,
     leading: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         leading?.invoke()
         Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Text(value, style = valueStyle, maxLines = 1)
@@ -207,7 +223,7 @@ internal fun <T> BrinkSettingsStepSlider(title: String, selected: T, options: Li
     val index = slider.value.roundToInt().coerceIn(0, options.lastIndex)
     val labels = options.map { brinkUiLabel(label(it)) }
     val value = labels[index]
-    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
         BrinkSettingsValueHeader(title, value, MaterialTheme.typography.titleLargeEmphasized,
             leading?.let { glyph -> { glyph(options[index]) } })
         if (options.size < 2) return@Column

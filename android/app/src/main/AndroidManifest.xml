@@ -123,6 +123,9 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Brink">
+            <!-- First launch in a desktop or freeform window opens at a size that gets the sidebar and episode side
+                 pane. No minimum size: split screen on a phone must still be allowed to place Brink. -->
+            <layout android:defaultWidth="1100dp" android:defaultHeight="760dp" android:gravity="center" />
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

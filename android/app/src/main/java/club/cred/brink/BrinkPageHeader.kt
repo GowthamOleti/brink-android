@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,12 +26,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -49,8 +56,8 @@ internal fun Modifier.brinkPageTopFade(inset: Dp, edgeToEdge: Boolean = false, c
     if (inset <= 0.dp) this else drawWithCache {
     // Edge-to-edge pages let the feed show through the status bar: a soft tint behind the clock and
     // icons that clears by the bar's bottom edge, instead of an opaque band reaching below it.
-    val fadeStart = if (edgeToEdge) 0f else (inset - BrinkSpacing.small).coerceAtLeast(0.dp).toPx()
-    val fadeEnd = if (edgeToEdge) inset.toPx() else inset.toPx() + BrinkSpacing.large.toPx()
+    val fadeStart = if (edgeToEdge) 0f else (inset - BrinkSpacing.space50).coerceAtLeast(0.dp).toPx()
+    val fadeEnd = if (edgeToEdge) inset.toPx() else inset.toPx() + BrinkSpacing.space200.toPx()
     // The page colour only (white on light pages), with no grey cast toward the ink, and translucent at the top.
     val tint = color()
     val brush = Brush.verticalGradient(
@@ -83,38 +90,51 @@ internal fun BrinkPageHeader(
         val titleContent: @Composable (Modifier) -> Unit = { titleModifier ->
             Text(title, titleModifier.semantics { heading() }, style = titleStyle)
         }
+        val controlColor = brinkHeaderControlColor()
         val controls: @Composable () -> Unit = {
             actions?.invoke()
             if (groupActions.isNotEmpty()) {
                 // Page actions and Profile read as one connected Expressive group.
                 val grouped = if (onProfile == null) groupActions
                     else groupActions + BrinkIconAction(BrinkSymbols.Person, profileLabel, onClick = onProfile)
-                BrinkIconActionGroup(grouped, menuAnchor = groupActions.lastIndex, lastMenu = groupMenu)
+                BrinkIconActionGroup(grouped, menuAnchor = groupActions.lastIndex, containerColor = controlColor, lastMenu = groupMenu)
             } else if (onProfile != null) {
-                FilledTonalIconButton(onClick = onProfile, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
+                FilledTonalIconButton(onClick = onProfile, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp),
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = controlColor,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer)) {
                     Icon(BrinkSymbols.Person, stringResource(R.string.brink_ui_profile_d696a3))
                 }
             }
         }
         if (stackActions) {
-            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically) {
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
                     onBack?.let { BrinkPageBack(it) }
                     titleContent(Modifier.weight(1f))
                 }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
-                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) { controls() }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) { controls() }
             }
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
                 onBack?.let { BrinkPageBack(it) }
                 titleContent(Modifier.weight(1f))
-                if (hasControls) Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+                if (hasControls) Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
                     verticalAlignment = Alignment.CenterVertically) { controls() }
             }
         }
     }
 }
+
+/** Light pages and pale Inbox backdrops washed out the shared tonal grey; chrome controls take a firmer one there. */
+private val LIGHT_CHROME_CONTROL = Color(0xFFD9D9D9)
+
+/** Tonal fill for app chrome controls: header More/Profile and the selected navigation tab. */
+internal fun brinkChromeControlColor(colors: ColorScheme): Color =
+    if (colors.background.luminance() > .5f) LIGHT_CHROME_CONTROL else colors.secondaryContainer
+
+@Composable
+private fun brinkHeaderControlColor(): Color = brinkChromeControlColor(MaterialTheme.colorScheme)
 
 @Composable
 internal fun BrinkDetailTopBar(title: String, onBack: () -> Unit, edgePadding: Dp = 12.dp,
@@ -128,6 +148,50 @@ internal fun BrinkDetailTopBar(title: String, onBack: () -> Unit, edgePadding: D
         navigationIcon = { Row(Modifier.padding(start = edgePadding)) { BrinkPageBack(onBack) } },
         actions = { Row(Modifier.padding(end = edgePadding), content = actions) },
     )
+}
+
+/**
+ * A pushed page with an M3E flexible top bar. The title starts large and collapses into the bar as the list scrolls,
+ * so Back and the page actions stay reachable instead of scrolling away with the first list item.
+ *
+ * The bar owns the status-bar inset: [content] sees a zero [LocalBrinkPageTopInset] and gets a [Modifier] that
+ * carries the bar's nested scroll connection, which it must apply to its scrolling container.
+ * With [showBar] false (a selection bar replacing the header, say) the content keeps the page's top inset.
+ */
+@Composable
+internal fun BrinkPushedPage(
+    title: String,
+    onBack: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    showBar: Boolean = true,
+    actions: (@Composable () -> Unit)? = null,
+    content: @Composable (Modifier) -> Unit,
+) {
+    if (!showBar) {
+        Column(modifier.fillMaxSize()) { content(Modifier.weight(1f)) }
+        return
+    }
+    val topInset = LocalBrinkPageTopInset.current
+    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val background = MaterialTheme.colorScheme.background
+    Column(modifier.fillMaxSize()) {
+        MediumFlexibleTopAppBar(
+            title = { Text(title, Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+            navigationIcon = { onBack?.let { Row(Modifier.padding(start = BrinkSpacing.space50)) { BrinkPageBack(it) } } },
+            actions = {
+                if (actions != null) Row(Modifier.padding(end = BrinkSpacing.space100),
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+                    verticalAlignment = Alignment.CenterVertically) { actions() }
+            },
+            windowInsets = WindowInsets(top = topInset),
+            // Monochrome chrome: the bar stays the page colour when collapsed, so the status-bar fade still matches it.
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = background, scrolledContainerColor = background),
+            scrollBehavior = scroll,
+        )
+        CompositionLocalProvider(LocalBrinkPageTopInset provides 0.dp) {
+            content(Modifier.weight(1f).nestedScroll(scroll.nestedScrollConnection))
+        }
+    }
 }
 
 @Composable

@@ -143,10 +143,10 @@ class BrinkTaskerEditActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(colorScheme = monochromeColors(androidx.compose.foundation.isSystemInDarkTheme())) {
+            MaterialTheme(colorScheme = monochromeColors(BRINK_DARK_MODE_AVAILABLE && androidx.compose.foundation.isSystemInDarkTheme())) {
                 Surface(Modifier.fillMaxSize()) {
-                    LazyColumn(contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        item { Text(stringResource(R.string.brink_label_brink_action), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(bottom = 16.dp)) }
+                    LazyColumn(contentPadding = PaddingValues(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                        item { Text(stringResource(R.string.brink_label_brink_action), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(bottom = BrinkSpacing.space200)) }
                         items(BrinkTaskerAction.entries) { action ->
                             ListItem(onClick = {
                                 setResult(RESULT_OK, Intent().putExtra(BrinkTaskerAction.EXTRA_BUNDLE, BrinkTaskerAction.bundle(action))

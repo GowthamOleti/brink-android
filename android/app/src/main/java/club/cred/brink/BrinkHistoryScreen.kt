@@ -83,32 +83,30 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
     var selectionHeight by remember { mutableIntStateOf(0) }
     val selectionPadding = with(LocalDensity.current) { if (selection.active) selectionHeight.toDp() else 0.dp }
     val bottomInset = LocalBrinkPageBottomInset.current
-    Box(Modifier.fillMaxSize().imePadding()) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large,
+    // History couldn't be cleared at all; nothing called clearHistory.
+    var confirmClear by remember { mutableStateOf(false) }
+    val actions: (@Composable () -> Unit)? = if (episodes.isNotEmpty() && !selection.active) ({
+        BrinkIconActionGroup(listOf(BrinkIconAction(BrinkSymbols.Checklist,
+            stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking) { selection.start() },
+            BrinkIconAction(BrinkSymbols.DeleteSweep, stringResource(R.string.brink_ui_clear_history_496121), !state.bulkWorking && !state.restoring) { confirmClear = true }))
+    }) else null
+    if (confirmClear) BrinkAlertDialog(onDismissRequest = { confirmClear = false },
+        title = { Text(stringResource(R.string.brink_ui_clear_listening_history_5076df)) },
+        text = { Text(stringResource(R.string.brink_ui_removes_the_list_of_episodes_you_ve_play_ce59e9)) },
+        confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
+        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    BrinkPushedPage(brinkUiLabel("Listening history"), onBack, Modifier.imePadding(), actions = actions) { listModifier ->
+    Box(listModifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.space200,
             additionalBottom = selectionPadding)) {
             if (!selection.active) {
-                item(key = "history-header") {
-                    // History couldn't be cleared at all; nothing called clearHistory.
-                    var confirmClear by remember { mutableStateOf(false) }
-                    val actions: (@Composable () -> Unit)? = if (episodes.isNotEmpty()) ({
-                        BrinkIconActionGroup(listOf(BrinkIconAction(BrinkSymbols.Checklist,
-                            stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking) { selection.start() },
-                            BrinkIconAction(BrinkSymbols.DeleteSweep, stringResource(R.string.brink_ui_clear_history_496121), !state.bulkWorking && !state.restoring) { confirmClear = true }))
-                    }) else null
-                    if (confirmClear) BrinkAlertDialog(onDismissRequest = { confirmClear = false },
-                        title = { Text(stringResource(R.string.brink_ui_clear_listening_history_5076df)) },
-                        text = { Text(stringResource(R.string.brink_ui_removes_the_list_of_episodes_you_ve_play_ce59e9)) },
-                        confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
-                        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
-                    BrinkPageHeader(brinkUiLabel("Listening history"), Modifier.padding(bottom = BrinkSpacing.large), onBack = onBack, actions = actions)
-                }
                 if (ids.isNotEmpty()) item(key = "history-summary") {
                     BrinkListeningHero(stringResource(R.string.brink_history_episodes), count, caption = null,
                         BrinkSymbols.History, MaterialShapes.Cookie6Sided, accent = 2,
-                        modifier = Modifier.padding(bottom = BrinkSpacing.large))
+                        modifier = Modifier.padding(bottom = BrinkSpacing.space200))
                 }
                 item(key = "history-search") {
-                    Box(Modifier.padding(bottom = BrinkSpacing.medium)) {
+                    Box(Modifier.padding(bottom = BrinkSpacing.space100)) {
                         BrinkPageSearchField(search, stringResource(R.string.brink_search_collection)) { search = it.take(120) }
                     }
                 }
@@ -117,9 +115,9 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                 BrinkRowSkeletons(episode = true)
             } else if (ready != null && episodes.isEmpty() && !failed) item(key = "history-empty") {
                 if (query.isEmpty()) EmptyCollection(stringResource(R.string.brink_history_no_episodes),
-                    stringResource(R.string.brink_history_empty_detail), BrinkSymbols.History, compact = true)
+                    stringResource(R.string.brink_history_empty_detail), BrinkSymbols.History, centerInList = true)
                 else EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), stringResource(R.string.brink_history_search_empty),
-                    BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
+                    BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
                 }
             }
@@ -136,16 +134,16 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                 items(rows, key = { "episode:${it.id}" }, contentType = { "history-episode" }) { episode ->
                     EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                         { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection,
-                        modifier = brinkAnimateItem().padding(vertical = BrinkSpacing.small))
+                        modifier = brinkAnimateItem().padding(vertical = BrinkSpacing.space50))
                 }
             }
             if (failed) item(key = "history-error") {
-                EmptyCollection(stringResource(R.string.brink_history_search_failed), "", BrinkSymbols.History, compact = true) {
+                EmptyCollection(stringResource(R.string.brink_history_search_failed), "", BrinkSymbols.History, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087)) { retry++ }
                 }
             } else if (ready?.hasMore == true) item(key = "history-more") {
                 FilledTonalButton(onClick = { limit += HISTORY_PAGE_SIZE }, enabled = !loading, shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier.fillMaxWidth().padding(top = BrinkSpacing.large)) {
+                    modifier = Modifier.fillMaxWidth().padding(top = BrinkSpacing.space200)) {
                     if (loading) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.primary, size = 24.dp)
                     else Text(stringResource(R.string.brink_history_more, episodes.size, ready.total))
                 }
@@ -156,15 +154,16 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
             BrinkBulkSelectionBar(selection, state, model, shownIds)
         }
     }
+    }
 }
 
 @Composable
 private fun BrinkHistoryDate(label: String, index: Int, modifier: Modifier) {
     val (container, ink) = brinkPastelPair(index + 1)
-    Surface(modifier.padding(top = BrinkSpacing.medium, bottom = BrinkSpacing.medium),
+    Surface(modifier.padding(top = BrinkSpacing.space100, bottom = BrinkSpacing.space100),
         shape = MaterialTheme.shapes.extraLarge, color = container, contentColor = ink) {
-        Row(Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        Row(Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             Icon(BrinkSymbols.CalendarToday, null, Modifier.size(16.dp))
             Text(label, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmallEmphasized)
         }

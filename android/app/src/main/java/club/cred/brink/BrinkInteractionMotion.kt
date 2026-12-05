@@ -84,37 +84,23 @@ private val PauseGlyph = floatArrayOf(6f, 5f, 10f, 5f, 10f, 19f, 6f, 19f,
 internal fun BrinkPlaybackGlyph(playing: Boolean, size: Dp = 24.dp) {
     val ink = LocalContentColor.current
     val progress by animateFloatAsState(if (playing) 1f else 0f,
-        MaterialTheme.motionScheme.fastEffectsSpec(), label = "Play pause glyph")
+        MaterialTheme.motionScheme.defaultEffectsSpec(), label = "Play pause glyph")
     val path = remember { Path() }
-    val decorative = rememberBrinkDeviceProfile().decorativeEffects
-    Box(Modifier.size(size)) {
-        Canvas(Modifier.matchParentSize()) {
-            val fraction = progress.coerceIn(0f, 1f)
-            path.rewind()
-            for (piece in 0 until 2) {
-                val start = piece * 8
-                path.moveTo(lerp(PlayGlyph[start], PauseGlyph[start], fraction),
-                    lerp(PlayGlyph[start + 1], PauseGlyph[start + 1], fraction))
-                for (point in 1 until 4) {
-                    val x = start + point * 2
-                    path.lineTo(lerp(PlayGlyph[x], PauseGlyph[x], fraction), lerp(PlayGlyph[x + 1], PauseGlyph[x + 1], fraction))
-                }
-                path.close()
+    Canvas(Modifier.size(size)) {
+        val fraction = progress.coerceIn(0f, 1f)
+        path.rewind()
+        for (piece in 0 until 2) {
+            val start = piece * 8
+            path.moveTo(lerp(PlayGlyph[start], PauseGlyph[start], fraction),
+                lerp(PlayGlyph[start + 1], PauseGlyph[start + 1], fraction))
+            for (point in 1 until 4) {
+                val x = start + point * 2
+                path.lineTo(lerp(PlayGlyph[x], PauseGlyph[x], fraction), lerp(PlayGlyph[x + 1], PauseGlyph[x + 1], fraction))
             }
-            scale(this.size.width / 24f, this.size.height / 24f, pivot = Offset.Zero) {
-                drawPath(path, ink)
-            }
+            path.close()
         }
-        if (decorative) {
-            val sparkle = MaterialShapes.SoftBurst.toShape()
-            Box(Modifier.align(Alignment.TopEnd).size(size * .24f).graphicsLayer {
-                val fraction = progress.coerceIn(0f, 1f)
-                val pulse = 4f * fraction * (1f - fraction)
-                alpha = pulse
-                scaleX = pulse
-                scaleY = pulse
-                rotationZ = 30f * fraction
-            }.background(ink, sparkle))
+        scale(this.size.width / 24f, this.size.height / 24f, pivot = Offset.Zero) {
+            drawPath(path, ink)
         }
     }
 }

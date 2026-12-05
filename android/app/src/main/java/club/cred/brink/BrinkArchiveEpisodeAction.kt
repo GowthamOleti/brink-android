@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 
 @Composable
 internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model: BrinkViewModel,
-    shortcuts: List<BrinkIconAction> = emptyList(), detailControls: List<BrinkIconAction>? = null) {
+    shortcuts: List<BrinkIconAction>, detailControls: List<BrinkIconAction>) {
     val archived = episode.id in state.archived
     val writable = state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && episode.showId != "local-files"
     val feedback = LocalBrinkFeedback.current
@@ -41,13 +41,13 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
             }, resources.getString(R.string.brink_ui_share_episode_5a0321)))
         },
     )
-    BrinkEpisodeActionToolbar(detailControls ?: actions, if (detailControls == null) shortcuts else actions + shortcuts)
+    BrinkEpisodeActionToolbar(detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
 }
 
 /** Imported files: rename, custom artwork and delete (Pocket Casts file management). */
 @Composable
 private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: BrinkViewModel,
-    shortcuts: List<BrinkIconAction>, detailControls: List<BrinkIconAction>?) {
+    shortcuts: List<BrinkIconAction>, detailControls: List<BrinkIconAction>) {
     val writable = state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking
     val feedback = LocalBrinkFeedback.current
     var renaming by remember(episode.id) { mutableStateOf(false) }
@@ -61,7 +61,7 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
         BrinkIconAction(BrinkSymbols.Image, "Change artwork", writable) { feedback(BrinkHaptic.Press); image.launch("image/*") },
         BrinkIconAction(BrinkSymbols.Delete, "Delete file", writable && state.current?.id != episode.id) { feedback(BrinkHaptic.Press); deleting = true },
     )
-    BrinkEpisodeActionToolbar(detailControls ?: actions, if (detailControls == null) shortcuts else actions + shortcuts)
+    BrinkEpisodeActionToolbar(detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
     if (renaming) BrinkAlertDialog(onDismissRequest = { renaming = false }, title = { Text(stringResource(R.string.brink_ui_rename_file_e3526a)) },
         text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_title_7e8cd2)) }) },
         confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
@@ -73,15 +73,22 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
 }
 
 @Composable
-private fun BrinkEpisodeActionToolbar(pinned: List<BrinkIconAction>, shortcuts: List<BrinkIconAction>) {
+private fun BrinkEpisodeActionToolbar(pinned: List<BrinkIconAction>, shortcuts: List<BrinkIconAction>, playing: Boolean) {
     var menu by remember { mutableStateOf(false) }
-    val actions = if (shortcuts.isEmpty()) pinned else pinned + BrinkIconAction(BrinkSymbols.MoreHoriz, "More episode actions") { menu = true }
-    BrinkIconActionGroup(actions, Modifier.padding(end = 12.dp)) {
-        if (shortcuts.isNotEmpty()) DropdownMenu(menu, onDismissRequest = { menu = false }) {
-            shortcuts.forEach { action ->
-                DropdownMenuItem(text = { Text(brinkUiLabel(action.label)) },
-                    leadingIcon = { Icon(action.icon, null) }, enabled = action.enabled,
-                    onClick = { menu = false; action.onClick() })
+    val actions = pinned + BrinkIconAction(BrinkSymbols.MoreHoriz, "More episode actions") { menu = true }
+    BrinkIconActionGroup(actions, Modifier.padding(end = BrinkSpacing.space150), primaryPlaying = playing) {
+        DropdownMenuPopup(menu, onDismissRequest = { menu = false }) {
+            DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+                shortcuts.forEachIndexed { index, action ->
+                    DropdownMenuItem(text = { Text(brinkUiLabel(action.label)) },
+                        shape = when (index) {
+                            0 -> MenuDefaults.leadingItemShape
+                            shortcuts.lastIndex -> MenuDefaults.trailingItemShape
+                            else -> MenuDefaults.middleItemShape
+                        },
+                        leadingIcon = { Icon(action.icon, null) }, enabled = action.enabled,
+                        onClick = { menu = false; action.onClick() })
+                }
             }
         }
     }

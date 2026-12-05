@@ -315,7 +315,6 @@
     <string name="brink_ui2_show_no_feed">This show has no publisher feed</string>
     <string name="brink_ui2_refresh_library_changed">The saved library changed during podcast refresh</string>
     <string name="brink_ui2_episode_details_unavailable">Episode details are unavailable. Refresh the show and retry.</string>
-    <string name="brink_ui2_load_more_count">Load more · %1$d of %2$d</string>
     <plurals name="brink_ui2_showing_first_episodes">
         <item quantity="one">Showing the first %1$d episode</item>
         <item quantity="other">Showing the first %1$d episodes</item>

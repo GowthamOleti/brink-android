@@ -77,8 +77,8 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
         model.bulkEpisodes(selection.ids.toList(), action)
     }
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 ActionIcon(BrinkSymbols.Close, stringResource(R.string.brink_ui_close_selection_737c4e), enabled = enabled) { selection.clear() }
                 // Selection stops at the batch limit; a further checkbox did nothing and nothing said why.
@@ -87,11 +87,11 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
                     Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (state.bulkWorking) BrinkInlineLoadingIndicator()
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
                 verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.selectShown(shownIds) }, enabled = enabled && shownIds.isNotEmpty(),
-                        contentPadding = PaddingValues(horizontal = BrinkSpacing.small),
+                        contentPadding = PaddingValues(horizontal = BrinkSpacing.space50),
                         shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(R.string.brink_select_shown))
                     }
@@ -102,25 +102,32 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
                     else BrinkIconAction(BrinkSymbols.Archive, "Archive selected", hasSelection) { onInboxArchive(selection.ids) },
                     BrinkIconAction(BrinkSymbols.MoreVert, "More selection actions", hasSelection) { feedback(BrinkHaptic.Press); menu = true },
                 )) {
-                    DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_end_of_up_next_3b4447)) }, enabled = state.connected, onClick = { act(BrinkBulkAction.PlayLast) })
-                        // The Inbox lists neither queued nor archived episodes, so these two always did nothing there.
-                        if (onInboxArchive == null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_from_up_next_357fcf)) }, enabled = state.connected, onClick = { act(BrinkBulkAction.RemoveFromQueue) })
-                        if (onInboxArchive == null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_archive_534112)) },
-                            onClick = {
+                    val inbox = onInboxArchive != null
+                    // Grouped as Up Next, episode state and collections, so eleven actions read as three short lists.
+                    BrinkGroupedMenu(menu, { menu = false }, listOf(
+                        buildList {
+                            add(BrinkMenuEntry(stringResource(R.string.brink_ui_add_to_end_of_up_next_3b4447), state.connected) { act(BrinkBulkAction.PlayLast) })
+                            // The Inbox lists neither queued nor archived episodes, so these always did nothing there.
+                            if (!inbox) add(BrinkMenuEntry(stringResource(R.string.brink_ui_remove_from_up_next_357fcf), state.connected) { act(BrinkBulkAction.RemoveFromQueue) })
+                        },
+                        buildList {
+                            if (!inbox) add(BrinkMenuEntry(stringResource(R.string.brink_ui_archive_534112)) {
                                 // Archive works as everywhere else: at once with Undo, keeping copies until Undo goes.
                                 // This confirmed, deleted the copies and offered no way back.
                                 menu = false; feedback(BrinkHaptic.Confirm); model.archiveFromInbox(selection.ids.toList()); selection.clear()
                             })
-                        else DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_download_d6eafe)) }, onClick = { act(BrinkBulkAction.Download) })
-                        if (onInboxArchive == null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_unarchive_f56531)) }, onClick = { act(BrinkBulkAction.Unarchive) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_mark_played_ec3643)) }, onClick = { act(BrinkBulkAction.MarkPlayed) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_mark_unplayed_03a2dc)) }, onClick = { act(BrinkBulkAction.MarkUnplayed) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_like_selected_2ca063)) }, onClick = { act(BrinkBulkAction.Like) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_unlike_selected_2c9ca8)) }, onClick = { act(BrinkBulkAction.Unlike) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) }, onClick = { menu = false; playlistPicker = true })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_downloads_dd5ac5)) }, onClick = { menu = false; removeConfirmation = true })
-                    }
+                            else add(BrinkMenuEntry(stringResource(R.string.brink_ui_download_d6eafe)) { act(BrinkBulkAction.Download) })
+                            if (!inbox) add(BrinkMenuEntry(stringResource(R.string.brink_ui_unarchive_f56531)) { act(BrinkBulkAction.Unarchive) })
+                            add(BrinkMenuEntry(stringResource(R.string.brink_ui_mark_played_ec3643)) { act(BrinkBulkAction.MarkPlayed) })
+                            add(BrinkMenuEntry(stringResource(R.string.brink_ui_mark_unplayed_03a2dc)) { act(BrinkBulkAction.MarkUnplayed) })
+                            add(BrinkMenuEntry(stringResource(R.string.brink_ui_like_selected_2ca063)) { act(BrinkBulkAction.Like) })
+                            add(BrinkMenuEntry(stringResource(R.string.brink_ui_unlike_selected_2c9ca8)) { act(BrinkBulkAction.Unlike) })
+                        },
+                        listOf(
+                            BrinkMenuEntry(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) { menu = false; playlistPicker = true },
+                            BrinkMenuEntry(stringResource(R.string.brink_ui_remove_downloads_dd5ac5)) { menu = false; removeConfirmation = true },
+                        ),
+                    ))
                 }
             }
         }

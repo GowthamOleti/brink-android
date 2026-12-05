@@ -161,7 +161,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
             contentPadding = PaddingValues(bottom = pagePadding.calculateBottomPadding())) {
             if (!selection.active) item(key = "downloads-search") {
                 BrinkPageSearchField(search, stringResource(R.string.brink_search_downloads),
-                    Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) { search = it.take(120) }
+                    Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) { search = it.take(120) }
             }
             if (!selection.active && offlineQueue.isNotEmpty()) item(key = "downloads-hero") {
                 val count = stringResource(R.string.brink_label_downloaded, offline)
@@ -186,7 +186,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 val title = stringResource(R.string.brink_ui_automatic_downloads_349326)
                 Surface(onClick = openDownloadSettings, shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small)) {
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)) {
                     ListItem(content = { Text(title, style = MaterialTheme.typography.titleMediumEmphasized) },
                         supportingContent = { Text(pluralStringResource(R.plurals.brink_download_automatic_shows, automaticShows, automaticShows)) },
                         leadingContent = { Icon(BrinkSymbols.Download, null) },
@@ -195,7 +195,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 }
             }
             if (!selection.active && readable && state.downloads.isNotEmpty()) item(key = "download-status") {
-                Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large),
+                Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200),
                     horizontalArrangement = Arrangement.End) {
                     FilterChip(selected = filter != PocketDownloadFilter.All, shapes = FilterChipDefaults.shapes(),
                         onClick = { choosingFilter = true },
@@ -263,7 +263,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                                         }
                                     }
                                 })
-                            if (!selection.active) Column(Modifier.padding(start = 88.dp, end = 24.dp, bottom = 8.dp)) { transferDetail() }
+                            if (!selection.active) Column(Modifier.padding(start = 88.dp, end = BrinkSpacing.space300, bottom = BrinkSpacing.space100)) { transferDetail() }
                         }
                     } }
                     if (episode != null || selection.active) row() else BrinkCollectionEpisodeCard(row)
@@ -271,24 +271,24 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
             }
             if (visibleCount < entries.size) item {
                 TextButton(onClick = { visibleCount = (visibleCount + 50).coerceAtMost(entries.size); feedback(BrinkHaptic.Selection) },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                     Text(stringResource(R.string.brink_label_load_more))
                 }
             }
             if (state.loadFailed) item {
                 Text(stringResource(R.string.brink_onboarding_error),
-                    Modifier.padding(BrinkSpacing.large))
+                    Modifier.padding(BrinkSpacing.space200))
             } else if (!readable || (query.isNotEmpty() && matchingIds == null)) item(key = "downloads-loading") {
                 BrinkRowSkeletons(episode = true)
             } else if (readable && entries.isEmpty()) item(key = "downloads-empty") {
                 when {
                     query.isNotEmpty() -> EmptyCollection(stringResource(R.string.brink_empty_downloads_search),
-                        stringResource(R.string.brink_empty_search_support), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
+                        stringResource(R.string.brink_empty_search_support), BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
                     }
                     state.downloads.isEmpty() -> EmptyCollection(stringResource(R.string.brink_empty_downloads),
                         stringResource(R.string.brink_empty_downloads_support), BrinkSymbols.Download, BrinkEmptyStyle.Downloads,
-                        action = openInbox?.let { open -> { BrinkEmptyAction(stringResource(R.string.brink_queue_open_inbox), BrinkSymbols.Podcasts, open) } })
+                        action = openInbox?.let { open -> { BrinkEmptyAction(stringResource(R.string.brink_queue_open_inbox), BrinkSymbols.Podcasts, open) } }, centerInList = true)
                     else -> {
                         val title = when (filter) {
                             PocketDownloadFilter.Active -> R.string.brink_empty_downloads_active
@@ -296,7 +296,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                             PocketDownloadFilter.Failed -> R.string.brink_empty_downloads_failed
                             PocketDownloadFilter.All -> R.string.brink_empty_downloads
                         }
-                        EmptyCollection(stringResource(title), "", BrinkSymbols.Download, BrinkEmptyStyle.Downloads) {
+                        EmptyCollection(stringResource(title), "", BrinkSymbols.Download, BrinkEmptyStyle.Downloads, centerInList = true) {
                             BrinkEmptyAction(stringResource(R.string.brink_empty_downloads_all)) { filter = PocketDownloadFilter.All }
                         }
                     }

@@ -10,8 +10,8 @@ data class Show(
     val id: String, val title: String, val publisher: String, val category: String,
     val description: String, val artwork: Int, val episodes: List<Episode>,
     val feedUrl: String = "", val artworkUrl: String = "",
-    /** Publisher website, Podcasting 2.0 funding link and podroll recommendations (feed-URL entries only). */
-    val link: String = "", val fundingUrl: String = "", val podroll: List<BrinkPodrollItem> = emptyList(),
+    /** Publisher website and podroll recommendations (feed-URL entries only). */
+    val link: String = "", val podroll: List<BrinkPodrollItem> = emptyList(),
     val publisherFeeds: List<BrinkPodrollItem> = emptyList(),
     val genres: List<String> = emptyList(),
 )

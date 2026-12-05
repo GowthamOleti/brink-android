@@ -220,7 +220,6 @@ object BrinkFeedParser {
         private val genres = linkedMapOf<String, String>()
         private var itunesCategoryDepth = -1
         private var showImage = ""
-        private var fundingUrl = ""
         private var podrollDepth = -1
         private val podroll = JSONArray()
         private var publisherDepth = -1
@@ -311,7 +310,6 @@ object BrinkFeedParser {
                         current.transcripts += attrs.attr("url")
                         current.transcriptTypes += attrs.attr("type")
                     }
-                    "funding" -> if (current == null && fundingUrl.isBlank()) fundingUrl = attrs.attr("url")
                     "podroll" -> if (current == null) podrollDepth = depth
                     "publisher" -> if (current == null && uri == "https://podcastindex.org/namespace/1.0") publisherDepth = depth
                     "chapters" -> if (current != null && current.chaptersUrl.isBlank()) current.chaptersUrl = attrs.attr("url")
@@ -400,7 +398,6 @@ object BrinkFeedParser {
                 description = clean(values["description"].orEmpty().ifBlank { values["subtitle"].orEmpty() }).ifBlank { original.description },
                 artworkUrl = image, genres = genres.values.toList().ifEmpty { original.genres },
                 link = BrinkShowLinksPolicy.web(values["link"].orEmpty()).ifBlank { original.link },
-                fundingUrl = BrinkShowLinksPolicy.web(fundingUrl).ifBlank { original.fundingUrl },
                 podroll = BrinkShowLinksPolicy.podroll(podroll).ifEmpty { original.podroll },
                 publisherFeeds = BrinkShowLinksPolicy.podroll(publisherFeeds).ifEmpty { original.publisherFeeds }, episodes = emptyList())
         }

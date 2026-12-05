@@ -62,11 +62,21 @@ private val BrinkRecapDisplayFamily = FontFamily(Font(R.font.google_sans_flex, w
 
 internal fun TextStyle.brinkRecapDisplay(): TextStyle = copy(fontFamily = BrinkRecapDisplayFamily, fontWeight = FontWeight.W800)
 
-private val BrinkDiscoverDisplayFamily = FontFamily(Font(R.font.google_sans_flex, weight = FontWeight.W800,
-    variationSettings = FontVariation.Settings(FontVariation.weight(800), FontVariation.width(92f),
-        FontVariation.Setting("opsz", 32f), FontVariation.Setting("ROND", 24f))))
+/**
+ * Discover's slightly narrow, soft-cornered cut. Only Discover uses it. Headings sit at Medium, the M3 emphasized
+ * headline weight other page titles use; chart rank numerals take SemiBold. W800 read as far too heavy.
+ */
+private val BrinkDiscoverDisplayFamily = FontFamily(listOf(FontWeight.Medium, FontWeight.SemiBold).map { weight ->
+    Font(R.font.google_sans_flex, weight = weight,
+        variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight), FontVariation.width(92f),
+            FontVariation.Setting("opsz", 32f), FontVariation.Setting("ROND", 24f)))
+})
 
-internal fun TextStyle.brinkDiscoverDisplay(): TextStyle = copy(fontFamily = BrinkDiscoverDisplayFamily, fontWeight = FontWeight.W800)
+internal fun TextStyle.brinkDiscoverDisplay(weight: FontWeight = FontWeight.Medium): TextStyle =
+    copy(fontFamily = BrinkDiscoverDisplayFamily, fontWeight = weight)
+
+/** Tabular (monospaced) figures, which M3 asks for on values that change often, such as playback clocks. */
+internal fun TextStyle.brinkTabular(): TextStyle = copy(fontFeatureSettings = "tnum")
 
 /**
  * Paragraph direction follows the text, as Android's TextView does. Left unspecified, Compose forces the layout

@@ -258,23 +258,23 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 android.os.SystemClock.uptimeMillis() - startedAt, density))
         }
     }
-    val pageGutter = BrinkSpacing.large
+    val pageGutter = BrinkSpacing.space200
     Column(Modifier.fillMaxSize().then(if (isRoot) Modifier.imePadding() else Modifier)) {
     if (selection.active) Box(Modifier.fillMaxWidth().padding(start = pageGutter, end = pageGutter,
-        top = LocalBrinkPageTopInset.current, bottom = BrinkSpacing.medium)) {
+        top = LocalBrinkPageTopInset.current, bottom = BrinkSpacing.space100)) {
         if (!search.isActive || readySearch?.failed == false) BrinkBulkSelectionBar(selection, state, model, renderedIds)
-        else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             Text(stringResource(R.string.brink_queue_searching), Modifier.weight(1f))
             TextButton(onClick = selection::clear) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
         }
     }
     val listGutter = if (isRoot) pageGutter else 0.dp
     val listPadding = if (selection.active) PaddingValues(start = listGutter, end = listGutter,
-        bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter)
-        else brinkPageContentPadding(horizontal = listGutter, top = if (isRoot) BrinkSpacing.medium else 0.dp)
+        bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300)
+        else brinkPageContentPadding(horizontal = listGutter, top = if (isRoot) BrinkSpacing.space100 else 0.dp)
     LazyColumn(Modifier.weight(1f), state = list,
         contentPadding = listPadding,
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         if (onBack != null) item(key = "queue-toolbar") { BrinkDetailTopBar(brinkUiLabel("Up Next"), onBack) }
         if (isRoot && !selection.active) item(key = "queue-page-header") {
             val actions = buildList {
@@ -342,7 +342,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
             BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = pageGutter)) {
                 val stackActions = !selection.active && (maxWidth < 384.dp || LocalDensity.current.fontScale >= 1.4f)
                 val title: @Composable (Modifier) -> Unit = { modifier ->
-                    Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                    Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                         Text(stringResource(R.string.brink_design_waiting), Modifier.semantics { heading() },
                             style = MaterialTheme.typography.titleLargeEmphasized)
                         BrinkQueueTimeSummary(state, listeningEstimate, includeCurrent = true)
@@ -352,17 +352,18 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     if (!selection.active) BrinkIconActionGroup(listOf(
                         BrinkIconAction(if (state.playbackSettings.upNextShuffle) BrinkSymbols.ShuffleOn else BrinkSymbols.Shuffle,
                             stringResource(if (state.playbackSettings.upNextShuffle) R.string.brink_ui_turn_shuffle_off_3825ec else R.string.brink_ui_turn_shuffle_on_92c126),
-                            state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking) { feedback(BrinkHaptic.Selection); model.toggleUpNextShuffle() },
+                            state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking,
+                            checked = state.playbackSettings.upNextShuffle) { feedback(BrinkHaptic.Selection); model.toggleUpNextShuffle() },
                         BrinkIconAction(BrinkSymbols.Sort, "Sort Up Next", state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && order.size > 1) { sortVisible = true },
                         BrinkIconAction(BrinkSymbols.History, "Queue history", state.loaded && !state.restoring && !state.loadFailed) { historyVisible = true },
                         BrinkIconAction(BrinkSymbols.Checklist, "Select episodes", order.isNotEmpty() && !state.bulkWorking) { feedback(BrinkHaptic.Selection); selection.start() },
                     ))
                 }
-                if (stackActions) Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                if (stackActions) Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     title(Modifier.fillMaxWidth())
                     actions()
                 } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     title(Modifier.weight(1f))
                     actions()
                 }
@@ -478,6 +479,17 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                                     leadingIcon = { Icon(BrinkSymbols.VerticalAlignTop, null) },
                                     onClick = { menu = false; model.moveQueuedTo(episode.id, 0) })
                             }
+                            // One step at a time for a mouse or keyboard, where the long-press drag isn't available.
+                            if (!search.isActive && (positions[episode.id] ?: -1) > 1) {
+                                DropdownMenuItem(text = { Text(moveEarlierLabel) },
+                                    leadingIcon = { Icon(BrinkSymbols.ArrowUpward, null) },
+                                    onClick = { menu = false; model.moveQueue(episode.id, -1) })
+                            }
+                            if (!search.isActive && (positions[episode.id] ?: -1) in 0 until order.lastIndex - 1) {
+                                DropdownMenuItem(text = { Text(moveLaterLabel) },
+                                    leadingIcon = { Icon(BrinkSymbols.ArrowDownward, null) },
+                                    onClick = { menu = false; model.moveQueue(episode.id, 1) })
+                            }
                             if (!search.isActive && (positions[episode.id] ?: -1) in 0 until order.lastIndex) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_move_to_bottom)) },
                                     leadingIcon = { Icon(BrinkSymbols.VerticalAlignBottom, null) },
@@ -496,6 +508,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         onOpen = if (selecting) ({ selection.toggle(episode.id) }) else open,
                         compact = !isRoot,
                         onShow = if (selecting) null else ({ show(episode.showId) }),
+                        onContextMenu = if (selecting) null else ({ menu = true }),
                         modifier = if (selecting || search.isActive) Modifier else moveModifier, enabled = selecting || enabled,
                         artworkColors = colors,
                         trailing = {
@@ -529,10 +542,10 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         }
         if (search.isActive && readySearch != null && filtered.isEmpty() && order.isNotEmpty()) item(key = "queue-no-matches") {
             if (readySearch.failed) EmptyCollection(stringResource(R.string.brink_queue_search_failed), "",
-                BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = !isRoot) {
+                BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = !isRoot, centerInList = isRoot) {
                 BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), BrinkSymbols.Refresh) { metadataAttempt++ }
             } else EmptyCollection(stringResource(R.string.brink_empty_queue_search), stringResource(R.string.brink_empty_search_support),
-                BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = !isRoot) {
+                BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = !isRoot, centerInList = isRoot) {
                 BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { searchText = "" }
             }
         }
@@ -540,7 +553,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
             if (readable) EmptyCollection(stringResource(R.string.brink_empty_queue),
                 stringResource(R.string.brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc),
                 BrinkSymbols.QueueMusic, BrinkEmptyStyle.Queue, compact = !isRoot,
-                modifier = if (isRoot) Modifier.fillParentMaxHeight(.72f) else Modifier,
+                centerInList = isRoot,
                 action = openInbox?.let { open -> { BrinkEmptyAction(stringResource(R.string.brink_queue_open_inbox), BrinkSymbols.Podcasts, open) } })
             else if (!state.loadFailed) BrinkFeedSkeleton(compact = !isRoot, horizontal = if (isRoot) 0.dp else pageGutter)
         }
@@ -549,7 +562,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     if (sortVisible) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_up_next_order_53c42f), { sortVisible = false }) { dismiss ->
         // Line the intro up with the section headings below it, and keep it off the first heading.
         item { Text(stringResource(R.string.brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48),
-            Modifier.padding(horizontal = BrinkSpacing.small).padding(bottom = BrinkSpacing.large),
+            Modifier.padding(horizontal = BrinkSpacing.space50).padding(bottom = BrinkSpacing.space200),
             style = MaterialTheme.typography.bodyMedium) }
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_queue_order_9da795), stringResource(R.string.brink_ui_duration_orders_account_for_time_already_listened_ba1a95)) {
             BrinkQueueSort.entries.forEach { mode -> BrinkSettingsAction(mode.label, "", BrinkSymbols.Sort,

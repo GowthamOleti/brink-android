@@ -53,7 +53,7 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
         BrinkIconAction(BrinkSymbols.MoreVert, "More show actions", enabled) {
             feedback(BrinkHaptic.Press); menu = true
         }
-    ), Modifier.padding(end = 12.dp)) {
+    ), Modifier.padding(end = BrinkSpacing.space150)) {
         DropdownMenu(menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(brinkUiLabel("Mark all as listened")) }, enabled = enabled && hasEpisodes,
                 leadingIcon = { Icon(BrinkSymbols.DoneAll, null) }, onClick = { menu = false; confirmation = "listened" })
@@ -69,6 +69,8 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
                 leadingIcon = { Icon(BrinkSymbols.Unarchive, null) }, onClick = {
                     feedback(BrinkHaptic.Confirm); menu = false; model.archiveShow(show.id, false)
                 })
+            if (show.id != "local-files" && show.feedUrl.isNotBlank()) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_share_29887a)) },
+                leadingIcon = { Icon(BrinkSymbols.Share, null) }, onClick = { menu = false; model.shareShow(show) })
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_share_card_61f132)) }, enabled = !state.sharing,
                 leadingIcon = { Icon(BrinkSymbols.Share, null) }, onClick = { menu = false; confirmation = "share-card" })
         }

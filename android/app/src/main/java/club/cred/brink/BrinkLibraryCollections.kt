@@ -41,7 +41,7 @@ internal fun BrinkCollectionToolbar(
 ) {
     Row(modifier.fillMaxWidth().heightIn(min = 56.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f).padding(end = BrinkSpacing.small).semantics { heading() },
+        Text(title, Modifier.weight(1f).padding(end = BrinkSpacing.space50).semantics { heading() },
             style = MaterialTheme.typography.headlineSmallEmphasized)
         actions()
         if (onClose != null) ActionIcon(BrinkSymbols.Close, stringResource(R.string.brink_adaptive_close_sheet), onClick = onClose)
@@ -107,7 +107,7 @@ internal fun BrinkCollectionTopBar(
     Box(Modifier.fillMaxWidth().padding(top = LocalBrinkPageTopInset.current)) {
         // The title and Back stay reachable as artwork and results scroll beneath them.
         if (onBack != null) BrinkDetailTopBar(title, onBack, actions = actions)
-        else BrinkCollectionToolbar(title, onClose = null, modifier = Modifier.padding(horizontal = BrinkSpacing.large), actions = actions)
+        else BrinkCollectionToolbar(title, onClose = null, modifier = Modifier.padding(horizontal = BrinkSpacing.space200), actions = actions)
     }
 }
 
@@ -132,16 +132,16 @@ internal fun BrinkCollectionHero(
     coverSide: Dp = 160.dp,
 ) {
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
+        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
     ) {
         BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = coverSide, backdrop = backdrop,
             backdropColor = backdropColor ?: accent?.first)
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             if (accent != null) Surface(shape = CircleShape, color = accent.first, contentColor = accent.second) {
-                Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space75), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
                     Icon(icon, null, Modifier.size(16.dp))
                     Text(category, style = MaterialTheme.typography.labelMediumEmphasized, textAlign = TextAlign.Center)
                 }
@@ -273,7 +273,7 @@ internal fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVecto
 @Composable
 internal fun BrinkCollectionEpisodeCard(content: @Composable () -> Unit) {
     Surface(
-        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small),
+        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         content = content,

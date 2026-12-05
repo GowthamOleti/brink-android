@@ -237,12 +237,18 @@ private fun artworkColorScheme(swatch: BrinkArtworkSwatch, surface: ArtworkSurfa
         val isPlayer = surface == ArtworkSurface.Player
         val accent = if (isPlayer) brinkPlayerContrastAccent(swatch.accent, swatch.background, swatch.playerEdges?.bottom ?: swatch.playerAmbient)
             else BrinkArtworkTones.actionFill(background, swatch.accent)
-        val container = if (isPlayer) brinkPlayerButtonPalette(background).fill
-            else BrinkArtworkTones.controlContainer(swatch.background)
-        val controlInk = BrinkArtworkTones.ink(container)
         val ink = BrinkArtworkTones.ink(background)
+        val container = if (isPlayer) brinkPlayerButtonPalette(background).fill
+            else BrinkArtworkTones.separated(BrinkArtworkTones.controlContainer(swatch.background), background, swatch.accent)
+        val controlInk = BrinkArtworkTones.ink(container)
         val stroke = if (surface == ArtworkSurface.Pastel) swatch.stroke else ink
-        val muted = ink.copy(alpha = .72f)
+        fun surfaceTone(amount: Float): Color = lerp(background, ink, amount)
+            .takeIf { BrinkArtworkTones.contrast(it, ink) >= 4.5f } ?: background
+        val containers = listOf(.04f, .07f, .10f, .14f).map(::surfaceTone)
+        val leastContrast = containers.minBy { BrinkArtworkTones.contrast(it, ink) }
+        val muted = (18..25).firstNotNullOfOrNull { step ->
+            lerp(background, ink, step / 25f).takeIf { BrinkArtworkTones.contrast(it, leastContrast) >= 4.5f }
+        } ?: ink
         // Surface and controls come from the same artwork, with separately validated foreground ink.
         return monochromeColors(false).copy(background = background, surface = background,
             onBackground = ink, onSurface = ink, primary = accent, onPrimary = BrinkArtworkTones.ink(accent),
@@ -257,6 +263,6 @@ private fun artworkColorScheme(swatch: BrinkArtworkSwatch, surface: ArtworkSurfa
             primaryFixed = accent, primaryFixedDim = container, onPrimaryFixed = ink, onPrimaryFixedVariant = controlInk,
             secondaryFixed = accent, secondaryFixedDim = container, onSecondaryFixed = ink, onSecondaryFixedVariant = controlInk,
             tertiaryFixed = accent, tertiaryFixedDim = container, onTertiaryFixed = ink, onTertiaryFixedVariant = controlInk,
-            surfaceContainerLow = background, surfaceContainer = background, surfaceContainerHigh = background,
-            surfaceContainerHighest = background)
+            surfaceContainerLow = containers[0], surfaceContainer = containers[1], surfaceContainerHigh = containers[2],
+            surfaceContainerHighest = containers[3])
 }

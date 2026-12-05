@@ -2,11 +2,19 @@
 package club.cred.brink
 
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloat
@@ -44,6 +52,9 @@ import kotlinx.coroutines.launch
  * close; the player measured about 40% fewer janky frames per open/close drawn in-window (Pixel 7). The
  * caller must then cover the screen, pause its own system-bar effect, and hide the page underneath from
  * accessibility and keyboard focus while this is shown. [paneTitle] is announced when it appears.
+ *
+ * [detailPane] lets an expanded window or an unfolded book show the page beside the list it came from
+ * ([BrinkAdaptivePolicy.detailPane]); the uncovered part is a scrim that closes the page.
  */
 @Composable
 internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
@@ -52,6 +63,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
     showTopFade: Boolean = true,
     inWindow: Boolean = false,
     paneTitle: String? = null,
+    detailPane: Boolean = false,
     content: @Composable (dismiss: () -> Unit) -> Unit) {
     val visibility = remember { MutableTransitionState(false).apply { targetState = true } }
     var closing by remember { mutableStateOf(false) }
@@ -71,8 +83,11 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         if (closing && visibility.isIdle && !visibility.currentState) latestDismiss()
     }
     val motion = MaterialTheme.motionScheme
-    val spatial = motion.fastSpatialSpec<IntOffset>()
-    val effects = motion.fastEffectsSpec<Float>()
+    // A pushed page enters on the emphasized curve and leaves sooner, as M3 times exits.
+    val enterSlide = tween<IntOffset>(BrinkTransitionMotion.PageMillis, easing = BrinkTransitionMotion.Emphasized)
+    val enterFade = tween<Float>(BrinkTransitionMotion.TopLevelMillis, easing = BrinkTransitionMotion.EmphasizedDecelerate)
+    val exitSlide = tween<IntOffset>(BrinkTransitionMotion.TopLevelMillis, easing = BrinkTransitionMotion.EmphasizedAccelerate)
+    val exitFade = tween<Float>(200, easing = BrinkTransitionMotion.EmphasizedAccelerate)
     val forwardSign = BrinkNavDirection.Forward.physicalSign(LocalLayoutDirection.current == LayoutDirection.Rtl)
     val bars: @Composable () -> Unit = {
         val view = LocalView.current
@@ -97,19 +112,51 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         }
     }
     val playerLiftPx = with(LocalDensity.current) { 24.dp.roundToPx() }
-    val pageOffset = playerLiftPx * 2 * forwardSign
-    val body: @Composable () -> Unit = {
+    val pageOffset = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() } * forwardSign
+    val body: @Composable () -> Unit = { BoxWithConstraints(Modifier.fillMaxSize()) {
         val background = MaterialTheme.colorScheme.background
-        AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
+        val fold = brinkWindowFold()
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        val pane = if (detailPane && !spanFold && zoomFrom == null)
+            BrinkAdaptivePolicy.detailPane(maxWidth.value, maxHeight.value, fold, rtl) else null
+        if (pane != null) AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
+            enter = EnterTransition.None, exit = ExitTransition.None) {
+            val scrimLabel = androidx.compose.ui.res.stringResource(R.string.brink_ui_back_76900f)
+            Box(Modifier.fillMaxSize().animateEnterExit(enter = fadeIn(enterFade), exit = fadeOut(exitFade))
+                .background(Color.Black.copy(alpha = .32f))
+                .pointerInput(Unit) { detectTapGestures { dismiss() } }
+                .semantics { contentDescription = scrimLabel; onClick(scrimLabel) { dismiss(); true } })
+            val insets = pane.paddingValues()
+            val floating = fold == null
+            val shape = if (floating) RoundedCornerShape(topStart = 28.dp, bottomStart = 28.dp) else RectangleShape
+            // The page measures its own width, so it lays out as it does on a phone-sized window. The fold
+            // local is cleared because the pane already sits wholly inside one panel.
+            CompositionLocalProvider(LocalBrinkFoldingFeature provides null) {
+                Surface(Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets)
+                    .animateEnterExit(enter = slideInHorizontally(enterSlide) { pageOffset } + fadeIn(enterFade),
+                        exit = slideOutHorizontally(exitSlide) { pageOffset } + fadeOut(exitFade)),
+                    shape = shape, color = background, shadowElevation = if (floating) 6.dp else 0.dp) {
+                    val top = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues().calculateTopPadding()
+                    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                    CompositionLocalProvider(LocalBrinkPageTopInset provides top, LocalBrinkPageBottomInset provides bottom) {
+                        val topFade = if (showTopFade) Modifier.brinkPageTopFade(top) { statusBarColor ?: background } else Modifier
+                        Box(Modifier.fillMaxSize().then(topFade)
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).imePadding()) {
+                            content(dismiss)
+                        }
+                    }
+                }
+            }
+        } else AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
             enter = when {
                 openingBounds != null -> EnterTransition.None
                 zoomFrom != null -> slideInVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeIn(motion.fastEffectsSpec())
-                else -> slideInHorizontally(spatial) { pageOffset } + fadeIn(effects)
+                else -> slideInHorizontally(enterSlide) { pageOffset } + fadeIn(enterFade)
             },
             exit = when {
                 openingBounds != null -> ExitTransition.None
                 zoomFrom != null -> slideOutVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeOut(motion.fastEffectsSpec())
-                else -> slideOutHorizontally(spatial) { pageOffset / 2 } + fadeOut(effects)
+                else -> slideOutHorizontally(exitSlide) { pageOffset } + fadeOut(exitFade)
             }) {
             val page: @Composable (Modifier) -> Unit = { modifier ->
                 Surface(modifier, color = background) {
@@ -142,7 +189,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
                 }
             }
         }
-    }
+    } }
     if (inWindow) {
         val scope = rememberCoroutineScope()
         val backSettle = motion.fastSpatialSpec<Float>()

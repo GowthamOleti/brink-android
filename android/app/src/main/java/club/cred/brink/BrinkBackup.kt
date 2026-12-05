@@ -111,8 +111,8 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 val id = text(show, "id", "show ID")
                 if (!showIds.add(id)) fail("catalog", "contains duplicate show IDs")
                 text(show, "title", "show title", 20_000)
-                for (key in listOf("publisher", "category", "description", "feedUrl", "artworkUrl", "link", "fundingUrl")) text(show, key, key, if (key == "description") 500_000 else 20_000, false)
-                for (key in listOf("link", "fundingUrl")) if (show.optString(key).isNotEmpty() && BrinkShowLinksPolicy.web(show.optString(key)).isEmpty()) fail(key, "must be an https link")
+                for (key in listOf("publisher", "category", "description", "feedUrl", "artworkUrl", "link")) text(show, key, key, if (key == "description") 500_000 else 20_000, false)
+                if (show.optString("link").isNotEmpty() && BrinkShowLinksPolicy.web(show.optString("link")).isEmpty()) fail("link", "must be an https link")
                 for (key in listOf("podroll", "publisherFeeds")) if (show.has(key)) {
                     val rows = show.opt(key) as? JSONArray ?: fail(key, "must be a list")
                     if (rows.length() > BrinkShowLinksPolicy.MAX_PODROLL || BrinkShowLinksPolicy.podroll(rows).size != rows.length()) fail(key, "has invalid recommendations")

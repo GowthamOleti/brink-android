@@ -162,14 +162,17 @@ internal fun LibraryScreen(
     val constrained = rememberBrinkDeviceProfile().constrained
     val fontScale = LocalDensity.current.fontScale
     val motion = MaterialTheme.motionScheme
-    val layout = if (openFolder != null) BrinkLibraryLayout.LargeGrid else settings.layout
+    val layout = if (openFolder != null) BrinkLibraryLayout.SmallGrid else settings.layout
     val cells = when {
         fontScale >= 1.5f || layout == BrinkLibraryLayout.List -> GridCells.Fixed(1)
-        layout == BrinkLibraryLayout.SmallGrid -> GridCells.Adaptive(88.dp)
-        else -> GridCells.Adaptive(128.dp)
+        // Fixed column counts: the grid stays 3 across (2 for the large grid) at every width.
+        layout == BrinkLibraryLayout.SmallGrid -> GridCells.Fixed(3)
+        else -> GridCells.Fixed(2)
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val gutter = BrinkSpacing.large
+        val gutter = BrinkSpacing.space200
+        // Show tiles sit close together; other full-width rows keep their own spacing.
+        val tileGap = if (cells == GridCells.Fixed(1)) BrinkSpacing.space0 else BrinkSpacing.space50
         val available = (maxWidth - gutter * 2).coerceAtLeast(0.dp)
         val emptyHeight = maxHeight * .64f
         val folderColumns = if (fontScale >= 1.5f) 1 else ((available + 16.dp) / 150.dp).toInt().coerceIn(1, 5)
@@ -178,7 +181,8 @@ internal fun LibraryScreen(
             modifier = Modifier.fillMaxSize().imePadding(),
             state = if (openFolder == null) rootScroll else folderScroll,
             contentPadding = brinkPageContentPadding(horizontal = gutter),
-            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large),
+            horizontalArrangement = Arrangement.spacedBy(tileGap),
+            verticalArrangement = Arrangement.spacedBy(tileGap),
         ) {
             if (openFolder != null) {
                 fullLineItem("folder-header") {
@@ -189,13 +193,13 @@ internal fun LibraryScreen(
                 if (detailShows.isEmpty()) fullLineItem("empty-folder") {
                     val detail = if (openFolder.saved != null) R.string.brink_library_add_shows else R.string.brink_library_caught_up_detail
                     EmptyCollection(stringResource(R.string.brink_library_empty_folder), stringResource(detail), BrinkSymbols.Folder,
-                        modifier = Modifier.heightIn(min = emptyHeight)) {
+                        modifier = Modifier.heightIn(min = emptyHeight), centerInList = true) {
                         if (openFolder.canEdit) BrinkEmptyAction(stringResource(R.string.brink_library_edit_folder)) { editFolder(openFolder) }
                     }
-                } else libraryShowTiles(detailShows, compact = false, showBadge, openShow)
+                } else libraryShowTiles(detailShows, showBadge, openShow)
             } else {
                 fullLineItem("library-header") {
-                    Column(Modifier.padding(bottom = BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                    Column(Modifier.padding(bottom = BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         BrinkLibraryHeader(state, model, presentation, followed.size,
                             onCreate = { editor = NEW_FOLDER }, onProfile = profile,
                             onSetDefault = { next ->
@@ -209,7 +213,7 @@ internal fun LibraryScreen(
                 }
                 if (!searching) fullLineItem("quick-access") {
                     // One section gap (32 dp) between the shortcuts and the shows; a tighter one under the switcher it labels.
-                    Box(Modifier.padding(bottom = BrinkSpacing.section)) {
+                    Box(Modifier.padding(bottom = BrinkSpacing.space400)) {
                         BrinkLibraryShortcuts(state) { feedback(BrinkHaptic.Press); collection(it) }
                     }
                 }
@@ -218,7 +222,7 @@ internal fun LibraryScreen(
                     // inner corners, and the selected view morphs into a full pill.
                     val pillColors = monochromeColors(dark = MaterialTheme.colorScheme.onSurface == Color.White)
                     val options = BrinkLibraryPresentation.entries
-                    Row(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.gutter),
+                    Row(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space300),
                         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
                         options.forEachIndexed { index, option ->
                             val chosen = presentation == option
@@ -243,13 +247,13 @@ internal fun LibraryScreen(
                 when {
                     followed.isEmpty() -> fullLineItem("no-follows") {
                         EmptyCollection(stringResource(R.string.brink_library_no_follows), stringResource(R.string.brink_library_find_follows), BrinkSymbols.LibraryMusic,
-                            modifier = Modifier.heightIn(min = emptyHeight)) {
+                            modifier = Modifier.heightIn(min = emptyHeight), centerInList = true) {
                             BrinkEmptyAction(stringResource(R.string.brink_ui_find_podcasts_6701cc), BrinkSymbols.Search, discover)
                         }
                     }
                     !searching && matchingShows.isEmpty() && hidden.isNotEmpty() -> fullLineItem("caught-up") {
                         EmptyCollection(stringResource(R.string.brink_library_caught_up),
-                            stringResource(R.string.brink_library_caught_up_detail), BrinkSymbols.CheckCircle) {
+                            stringResource(R.string.brink_library_caught_up_detail), BrinkSymbols.CheckCircle, centerInList = true) {
                             BrinkEmptyAction(stringResource(R.string.brink_library_show_played)) {
                                 model.updateLibrarySettings { it.copy(hidePlayedPodcasts = false) }
                             }
@@ -275,11 +279,11 @@ internal fun LibraryScreen(
                                     LibraryPodcastRow(podcast, showBadge, openShow)
                                 }
                             }
-                        } else libraryShowTiles(matchingShows, layout == BrinkLibraryLayout.SmallGrid, showBadge, openShow)
+                        } else libraryShowTiles(matchingShows, showBadge, openShow)
                     }
                     else -> fullLineItem("no-matches") {
                         EmptyCollection(stringResource(R.string.brink_library_no_matches),
-                            stringResource(R.string.brink_library_search_empty, trimmedQuery), BrinkSymbols.Search, BrinkEmptyStyle.Search) {
+                            stringResource(R.string.brink_library_search_empty, trimmedQuery), BrinkSymbols.Search, BrinkEmptyStyle.Search, centerInList = true) {
                             BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
                         }
                     }
@@ -355,7 +359,7 @@ private fun rememberHiddenLibraryShows(state: BrinkState, followed: List<Show>):
 
 @Composable
 private fun LibrarySectionHeading(text: String) {
-    Text(text, Modifier.padding(bottom = BrinkSpacing.medium).semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
+    Text(text, Modifier.padding(bottom = BrinkSpacing.space100).semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
 }
 
 private fun LazyGridScope.fullLineItem(key: String, content: @Composable () -> Unit) {
@@ -364,25 +368,20 @@ private fun LazyGridScope.fullLineItem(key: String, content: @Composable () -> U
 
 private fun LazyGridScope.libraryShowTiles(
     shows: List<Show>,
-    compact: Boolean,
     badge: @Composable (Show, Modifier) -> Unit,
     open: (String) -> Unit,
 ) {
+    // Artwork-only tiles in a tight, even grid: no frame, no title. The title stays available to accessibility.
     items(shows, key = { "show:${it.id}" }, contentType = { "library-tile" }) { podcast ->
-        Column(
-            Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.large)
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(1f)
                 .clip(RoundedCornerShape(BrinkPodcastTileCornerRadius))
-                .clickable(role = Role.Button) { open(podcast.id) },
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small),
+                .clickable(role = Role.Button) { open(podcast.id) }
+                .semantics(mergeDescendants = true) { contentDescription = podcast.title },
         ) {
-            Box {
-                Cover(podcast.artwork, Modifier.brinkSharedShowArtwork(podcast.id).fillMaxWidth().aspectRatio(1f)
-                    .brinkArtworkBorder(BrinkPodcastTileCornerRadius),
-                    artworkUrl = podcast.artworkUrl, cornerRadius = BrinkPodcastTileCornerRadius - 2.dp)
-                badge(podcast, Modifier.align(Alignment.TopEnd).padding(6.dp))
-            }
-            Text(podcast.title, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                style = if (compact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleSmallEmphasized)
+            Cover(podcast.artwork, Modifier.brinkSharedShowArtwork(podcast.id).fillMaxSize(),
+                artworkUrl = podcast.artworkUrl, cornerRadius = BrinkPodcastTileCornerRadius)
+            badge(podcast, Modifier.align(Alignment.TopEnd).padding(BrinkSpacing.space75))
         }
     }
 }
@@ -395,7 +394,7 @@ private fun LibraryPodcastRow(podcast: Show, badge: @Composable (Show, Modifier)
         leadingContent = { Cover(podcast.artwork, modifier = Modifier.brinkSharedShowArtwork(podcast.id).brinkArtworkBorder(12.dp),
             size = 64.dp, artworkUrl = podcast.artworkUrl, cornerRadius = 10.dp) },
         trailingContent = {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 badge(podcast, Modifier)
                 Icon(BrinkSymbols.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -412,8 +411,8 @@ private fun BrinkLibraryBadgeView(text: String?, type: BrinkLibraryBadge, modifi
         BrinkLibraryBadge.Count -> stringResource(R.string.brink_library_badge_unplayed, text)
         BrinkLibraryBadge.Off -> return
     }
-    Badge(modifier.semantics { contentDescription = label }, containerColor = MaterialTheme.colorScheme.onSurface,
-        contentColor = MaterialTheme.colorScheme.surface) {
+    Badge(modifier.semantics { contentDescription = label }, containerColor = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface) {
         if (text.isNotEmpty()) Text(text)
     }
 }
@@ -461,7 +460,7 @@ private fun BrinkLibraryShortcuts(state: BrinkState, open: (String) -> Unit) {
     }
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val gap = BrinkSpacing.medium
+        val gap = BrinkSpacing.space100
         val minimumTile = 132.dp * fontScale
         val columns = when {
             fontScale >= 1.5f || maxWidth < minimumTile * 2 + gap -> 1
@@ -502,13 +501,13 @@ private fun BrinkLibraryShortcuts(state: BrinkState, open: (String) -> Unit) {
                             modifier = tileModifier) {
                             Column(
                                 if (shaped) Modifier.brinkFractionalInset(collection.textInset, if (compact) 20.dp else 24.dp)
-                                    .padding(vertical = 8.dp)
-                                else Modifier.padding(16.dp),
+                                    .padding(vertical = BrinkSpacing.space100)
+                                else Modifier.padding(BrinkSpacing.space200),
                                 verticalArrangement = if (shaped) Arrangement.Center else Arrangement.SpaceBetween,
                                 horizontalAlignment = if (shaped) Alignment.CenterHorizontally else Alignment.Start,
                             ) {
                                 BrinkLibraryArtworkBadge(collection, art, centered = shaped, compact = compact)
-                                Spacer(Modifier.height(if (shaped) 4.dp else BrinkSpacing.medium))
+                                Spacer(Modifier.height(if (shaped) 4.dp else BrinkSpacing.space100))
                                 val textAlign = if (shaped) TextAlign.Center else TextAlign.Start
                                 Text(brinkUiLabel(collection.title), textAlign = textAlign,
                                     style = if (shaped && compact) MaterialTheme.typography.titleSmallEmphasized

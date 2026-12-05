@@ -50,6 +50,9 @@ internal fun brinkPastelPair(index: Int): Pair<Color, Color> {
     return palette[slot] to if (dark) Color.White else Color.Black
 }
 
+/** The same hue at tone 80: a shape on its own light pastel, or the colour that stays on a black (selected) tile. */
+internal fun brinkPastelAccent(index: Int): Color = BrinkPastelsLifted[Math.floorMod(index, BrinkPastelsLifted.size)]
+
 /**
  * A large pastel panel (a hero, a stat tile). Same as [brinkPastelPair] except on lifted dark pages, where a bright
  * panel would glare: there it is the neutral container with a trace of the hue, and white ink.

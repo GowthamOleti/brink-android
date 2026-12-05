@@ -21,6 +21,17 @@ internal enum class BrinkDesktopCommand(val keyCode: Int, val tab: Int, @StringR
     }
 }
 
+/**
+ * Space plays or pauses only when nothing in the window used the key first: a focused text field types it and a
+ * focused button presses it, so the app sees just the leftover Space.
+ */
+internal object BrinkDesktopPlayback {
+    val label = R.string.brink_ui_play_or_pause_fe13ca
+
+    fun isPlayPause(event: KeyEvent): Boolean = event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 &&
+        event.keyCode == KeyEvent.KEYCODE_SPACE && event.hasNoModifiers()
+}
+
 internal class BrinkDesktopShortcuts {
     var route: ((BrinkDesktopCommand) -> Boolean)? = null
 }

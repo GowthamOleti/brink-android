@@ -148,10 +148,10 @@ internal fun BrinkBottomChrome(
             }
         }
         if (transition.currentState || transition.targetState) {
-            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
+            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)
                 .graphicsLayer { alpha = ((fade - .3f) / .7f).coerceIn(0f, 1f); translationY = (1f - movement) * travel }
                 .then(if (!compact) Modifier.clearAndSetSemantics { }.blockChromeInput() else Modifier),
-                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
                 BrinkCompactNavigationToolbar(selectedTab, onExpand = state::expand, onSelect = select, enabled = compact)
                 episode?.let { current ->
                     MaterialTheme(colorScheme = playerColors ?: MaterialTheme.colorScheme) {

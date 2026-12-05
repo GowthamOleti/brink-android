@@ -8,6 +8,7 @@ class BrinkAdaptiveLayoutTest {
     @Test fun navigationAdaptsToTheWindowInBothDimensions() {
         assertEquals(BrinkNavigation.Bottom, BrinkAdaptivePolicy.shell(599f, 900f, null, false).navigation)
         assertEquals(BrinkNavigation.Rail, BrinkAdaptivePolicy.shell(600f, 900f, null, false).navigation)
+        assertEquals(BrinkNavigation.Sidebar, BrinkAdaptivePolicy.shell(851f, 880f, null, false).navigation)
         assertEquals(BrinkNavigation.Rail, BrinkAdaptivePolicy.shell(1100f, 390f, null, false).navigation)
         assertEquals(BrinkNavigation.Sidebar, BrinkAdaptivePolicy.shell(840f, 480f, null, false).navigation)
     }
@@ -49,5 +50,38 @@ class BrinkAdaptiveLayoutTest {
         assertEquals(BrinkPlayerLayout.Book, player(690f, 680f, BrinkFold(true, 330f, 360f)))
         assertEquals(BrinkPlayerLayout.Tabletop, player(640f, 680f, BrinkFold(false, 330f, 350f)))
         assertEquals(BrinkPlayerLayout.Stacked, player(540f, 750f, BrinkFold(true, 250f, 270f)))
+    }
+
+    @Test fun detailPagesKeepTheirListInViewOnlyWhereBothFit() {
+        assertNull(BrinkAdaptivePolicy.detailPane(412f, 915f, null, false))
+        assertNull(BrinkAdaptivePolicy.detailPane(999f, 800f, null, false))
+        assertNull(BrinkAdaptivePolicy.detailPane(1280f, 479f, null, false))
+        assertEquals(742.4f, BrinkAdaptivePolicy.detailPane(1280f, 800f, null, false)!!.start, .01f)
+        assertEquals(580f, BrinkAdaptivePolicy.detailPane(1000f, 700f, null, false)!!.start, .01f)
+        assertEquals(BrinkPaneInsets(start = 1360f), BrinkAdaptivePolicy.detailPane(1920f, 1080f, null, false))
+    }
+
+    @Test fun aBookFoldOpensDetailsInTheTrailingPanelInBothDirections() {
+        val hinge = BrinkFold(vertical = true, start = 330f, end = 350f)
+        assertEquals(BrinkPaneInsets(start = 350f), BrinkAdaptivePolicy.detailPane(690f, 680f, hinge, false))
+        assertEquals(BrinkPaneInsets(start = 360f), BrinkAdaptivePolicy.detailPane(690f, 680f, hinge, true))
+        assertNull(BrinkAdaptivePolicy.detailPane(690f, 680f, BrinkFold(true, 250f, 270f), false))
+        assertNull(BrinkAdaptivePolicy.detailPane(700f, 732f, BrinkFold(false, 360f, 372f), false))
+    }
+
+    @Test fun showPagesSplitArtworkFromEpisodesOnWideWindowsAndBookFolds() {
+        assertNull(BrinkAdaptivePolicy.showSplit(412f, 915f, null, false))
+        assertNull(BrinkAdaptivePolicy.showSplit(915f, 412f, null, false))
+        assertEquals(320f, BrinkAdaptivePolicy.showSplit(680f, 900f, null, false)!!.first, .01f)
+        assertEquals(520f, BrinkAdaptivePolicy.showSplit(1280f, 800f, null, false)!!.first, .01f)
+        val hinge = BrinkFold(vertical = true, start = 420f, end = 432f)
+        assertEquals(BrinkFoldSplit(420f, 12f, 420f), BrinkAdaptivePolicy.showSplit(852f, 880f, hinge, false))
+        assertNull(BrinkAdaptivePolicy.showSplit(852f, 880f, BrinkFold(vertical = false, start = 430f, end = 442f), false))
+    }
+
+    @Test fun aShowPageTakesTheWholeWindowInsteadOfTheSidebar() {
+        assertEquals(BrinkShellLayout(BrinkNavigation.Bottom), BrinkAdaptivePolicy.shell(851f, 880f, null, false, hideNavigation = true))
+        val hinge = BrinkFold(vertical = true, start = 420f, end = 432f)
+        assertEquals(BrinkShellLayout(BrinkNavigation.Bottom), BrinkAdaptivePolicy.shell(852f, 880f, hinge, false, hideNavigation = true))
     }
 }

@@ -5,18 +5,33 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings as AndroidSettings
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
+import kotlin.math.roundToInt
 
 internal enum class BrinkEmptyStyle(val pastel: Int) {
     Collection(0), Downloads(1), Offline(2), Search(3), Queue(4);
@@ -25,11 +40,25 @@ internal enum class BrinkEmptyStyle(val pastel: Int) {
         Collection -> BrinkShapes.EmptyState
         Downloads -> MaterialShapes.Cookie4Sided
         Offline -> MaterialShapes.Puffy
-        Search -> MaterialShapes.Circle
+        Search -> MaterialShapes.Sunny
         Queue -> MaterialShapes.Clover4Leaf
+    }
+
+    /** The two small shapes that sit on the big one's edge, each in a neighbouring pastel. */
+    val accents: Pair<RoundedPolygon, RoundedPolygon> get() = when (this) {
+        Collection -> MaterialShapes.Flower to MaterialShapes.Gem
+        Downloads -> MaterialShapes.SoftBurst to MaterialShapes.Pentagon
+        Offline -> MaterialShapes.Cookie9Sided to MaterialShapes.Ghostish
+        Search -> MaterialShapes.Puffy to MaterialShapes.Diamond
+        Queue -> MaterialShapes.Sunny to MaterialShapes.PuffyDiamond
     }
 }
 
+/**
+ * The empty state everywhere: no container, just a big pastel shape holding the icon with two small shapes on its
+ * edge, then the title, the message and an optional action. The shapes sway gently unless the phone is low on
+ * memory or animations are off.
+ */
 @Composable
 internal fun EmptyCollection(
     title: String,
@@ -38,25 +67,99 @@ internal fun EmptyCollection(
     style: BrinkEmptyStyle = BrinkEmptyStyle.Collection,
     compact: Boolean = false,
     modifier: Modifier = Modifier,
+    centerInList: Boolean = false,
     action: (@Composable () -> Unit)? = null,
 ) {
-    val (container, ink) = brinkPastelPair(style.pastel)
-    Box(modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else BrinkSpacing.gutter,
-        vertical = BrinkSpacing.medium), contentAlignment = Alignment.Center) {
-        Surface(Modifier.widthIn(max = 480.dp).fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainer) {
-            Column(Modifier.padding(horizontal = BrinkSpacing.large, vertical = if (compact) 20.dp else 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                BrinkShapedIcon(icon, style.shape, container, ink, size = if (compact) 52.dp else 76.dp)
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(title, Modifier.semantics { heading() }, textAlign = TextAlign.Center,
-                        style = if (compact) MaterialTheme.typography.titleMediumEmphasized else MaterialTheme.typography.titleLargeEmphasized)
-                    if (message.isNotBlank()) Text(message, textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                action?.invoke()
+    if (centerInList) BrinkListRemainder {
+        EmptyCollection(title, message, icon, style, compact, modifier, centerInList = false, action = action)
+    } else Box(modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else BrinkSpacing.space300,
+        vertical = if (compact) BrinkSpacing.space100 else BrinkSpacing.space200), contentAlignment = Alignment.Center) {
+        Column(Modifier.widthIn(max = 400.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp)) {
+            BrinkEmptyShapes(icon, style, compact)
+            Column(horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp)) {
+                Text(title, Modifier.semantics { heading() }, textAlign = TextAlign.Center,
+                    style = if (compact) MaterialTheme.typography.titleMediumEmphasized else MaterialTheme.typography.headlineSmallEmphasized)
+                if (message.isNotBlank()) Text(message, textAlign = TextAlign.Center,
+                    style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            action?.invoke()
         }
+    }
+}
+
+/**
+ * A full-page empty state as a lazy list's or grid's last item, placed straight in its `item {}`: as tall as the
+ * list's visible space below the items above it, less the page's floating bottom controls, with the empty state
+ * in its middle. Taller content keeps its own height. Its place comes from the frame before, so it stays hidden
+ * for that first frame, and it keeps the lowest place seen for a list height, so scrolling never makes it grow.
+ */
+@Composable
+private fun BrinkListRemainder(content: @Composable () -> Unit) {
+    val bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300
+    val place = remember { BrinkListPlace() }
+    Layout(content, Modifier.onPlaced { coordinates ->
+        place.update(coordinates.parentLayoutCoordinates?.size?.height ?: -1, coordinates.positionInParent().y.roundToInt())
+    }) { measurables, constraints ->
+        val placeable = measurables.first().measure(constraints.copy(minHeight = 0))
+        val viewport = place.viewport
+        val target = if (viewport > 0) viewport - place.top - bottom.roundToPx() else 0
+        val height = maxOf(placeable.height, target).coerceIn(constraints.minHeight, constraints.maxHeight)
+        val shown = viewport != 0
+        layout(placeable.width, height) {
+            placeable.placeWithLayer(0, (height - placeable.height) / 2) { alpha = if (shown) 1f else 0f }
+        }
+    }
+}
+
+private class BrinkListPlace {
+    /** The list's height, or -1 outside a list; 0 until first placed. */
+    var viewport by mutableIntStateOf(0)
+        private set
+    var top by mutableIntStateOf(0)
+        private set
+
+    fun update(listHeight: Int, itemTop: Int) {
+        val clamped = itemTop.coerceAtLeast(0)
+        if (listHeight != viewport) {
+            viewport = listHeight
+            top = clamped
+        } else if (clamped > top) top = clamped
+    }
+}
+
+@Composable
+private fun BrinkEmptyShapes(icon: ImageVector, style: BrinkEmptyStyle, compact: Boolean) {
+    val (container, ink) = brinkPastelPair(style.pastel)
+    val decorative = rememberBrinkDeviceProfile().decorativeEffects
+    var animate by remember { mutableStateOf(false) }
+    LaunchedEffect(decorative) {
+        animate = decorative && (coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) > 0f
+    }
+    val sway = if (animate) rememberInfiniteTransition(label = "Empty state").animateFloat(-1f, 1f,
+        infiniteRepeatable(tween(4200, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "Empty state sway") else null
+    val size = if (compact) 72.dp else 120.dp
+    val main = style.shape.toShape()
+    val (firstPolygon, secondPolygon) = style.accents
+    val first = firstPolygon.toShape()
+    val second = secondPolygon.toShape()
+    val firstColor = brinkPastelAccent(style.pastel + 1)
+    val secondColor = brinkPastelAccent(style.pastel + 3)
+    Box(Modifier.size(size * 1.4f).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(size).graphicsLayer { rotationZ = (sway?.value ?: 0f) * 10f }.background(container, main))
+        Icon(icon, null, Modifier.size(size * .4f), tint = ink)
+        Box(Modifier.align(Alignment.TopEnd).padding(size * .05f).size(size * .32f).graphicsLayer {
+            val swing = sway?.value ?: 0f
+            translationY = swing * size.toPx() * .03f
+            rotationZ = 12f - swing * 24f
+        }.background(firstColor, first))
+        Box(Modifier.align(Alignment.BottomStart).padding(size * .08f).size(size * .22f).graphicsLayer {
+            val swing = sway?.value ?: 0f
+            translationY = -swing * size.toPx() * .025f
+            rotationZ = swing * 30f
+        }.background(secondColor, second))
     }
 }
 
@@ -78,12 +181,12 @@ internal fun BrinkEmptyAction(label: String, icon: ImageVector? = null, onClick:
 internal fun BrinkCollectionStatus(title: String, message: String, icon: ImageVector, style: BrinkEmptyStyle,
     actionIcon: ImageVector, actionLabel: String, onAction: () -> Unit) {
     val (container, ink) = brinkPastelPair(style.pastel)
-    Surface(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.gutter, vertical = BrinkSpacing.small),
+    Surface(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space50),
         shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
-        Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Row(Modifier.padding(BrinkSpacing.space150), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
             verticalAlignment = Alignment.CenterVertically) {
             BrinkShapedIcon(icon, style.shape, container, ink, size = 44.dp)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 Text(title, style = MaterialTheme.typography.titleSmallEmphasized)
                 Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -93,7 +196,8 @@ internal fun BrinkCollectionStatus(title: String, message: String, icon: ImageVe
 }
 
 @Composable
-internal fun BrinkOfflineState(message: String, hasContent: Boolean = false, compact: Boolean = false) {
+internal fun BrinkOfflineState(message: String, hasContent: Boolean = false, compact: Boolean = false,
+    centerInList: Boolean = false) {
     val context = LocalContext.current
     val title = stringResource(R.string.brink_empty_offline)
     val label = stringResource(R.string.brink_empty_internet_settings)
@@ -109,7 +213,7 @@ internal fun BrinkOfflineState(message: String, hasContent: Boolean = false, com
         BrinkCollectionStatus(title, message, BrinkSymbols.WifiOff, BrinkEmptyStyle.Offline,
             BrinkSymbols.SettingsIcon, label, openSettings)
     } else {
-        EmptyCollection(title, message, BrinkSymbols.WifiOff, BrinkEmptyStyle.Offline, compact) {
+        EmptyCollection(title, message, BrinkSymbols.WifiOff, BrinkEmptyStyle.Offline, compact, centerInList = centerInList) {
             BrinkEmptyAction(label, onClick = openSettings)
         }
     }

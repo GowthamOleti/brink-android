@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 internal const val BRINK_PROFILE_TAB = 4
-private val brinkNavigationDestinations = listOf(
+internal val brinkNavigationDestinations = listOf(
     "Inbox" to BrinkSymbols.Inbox,
     "Up Next" to BrinkSymbols.QueueMusic,
     "Library" to BrinkSymbols.LibraryMusic,
@@ -45,29 +45,52 @@ private val brinkNavigationDestinations = listOf(
 )
 
 @Composable
-private fun brinkNavigationLabel(label: String): String =
+internal fun brinkNavigationLabel(label: String): String =
     if (label == "Inbox") stringResource(R.string.brink_nav_inbox) else brinkUiLabel(label)
 
 @Composable
 internal fun BrinkSideNavigation(navigation: BrinkNavigation, selected: Int, onSelect: (Int) -> Unit, width: Dp,
     modifier: Modifier = Modifier) {
-    val sidebar = navigation == BrinkNavigation.Sidebar
-    // The rail gets its full width beside the display cutout. Inside a fixed width, a landscape cutout took about
-    // half of the 88 dp rail and labels broke mid-word ("Libra/ry", "Searc/h").
-    Surface(modifier, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-        Column(Modifier.fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
-            .width(width)
-            .verticalScroll(rememberScrollState()).selectableGroup().padding(horizontal = if (sidebar) 12.dp else 0.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (sidebar) Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLargeEmphasized,
-                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 16.dp))
-            brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
-                val title = brinkNavigationLabel(label)
-                if (sidebar) NavigationDrawerItem(label = { Text(title) }, selected = selected == index,
-                    onClick = { onSelect(index) }, icon = { Icon(icon, null) })
-                else NavigationRailItem(selected = selected == index, onClick = { onSelect(index) }, icon = { Icon(icon, null) },
-                    label = { Text(title, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) })
-            }
+    val expanded = navigation == BrinkNavigation.Sidebar
+    val colors = MaterialTheme.colorScheme
+    // The M3E wide rail: collapsed (icon over label) beside a medium window, expanded (icon beside label) on a wide
+    // one. Its own window insets keep the full width clear of a landscape display cutout, which used to take about half
+    // of the 88 dp rail and break labels mid-word ("Libra/ry", "Searc/h").
+    val railState = rememberWideNavigationRailState(
+        if (expanded) WideNavigationRailValue.Expanded else WideNavigationRailValue.Collapsed)
+    LaunchedEffect(expanded) { if (expanded) railState.expand() else railState.collapse() }
+    WideNavigationRail(
+        modifier = modifier.width(width),
+        state = railState,
+        colors = WideNavigationRailDefaults.colors(containerColor = colors.surfaceContainerLow),
+        windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical),
+        header = if (expanded) ({
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLargeEmphasized,
+                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 8.dp, bottom = 8.dp))
+        }) else null,
+    ) {
+        brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
+            val title = brinkNavigationLabel(label)
+            // The selected tab takes the same pastel as in the floating bottom bar, with black ink; the baseline
+            // secondary-container indicator was about 1.09:1 against the rail.
+            val indicator = brinkPastelAccent(index)
+            val ink = BrinkArtworkTones.ink(indicator)
+            WideNavigationRailItem(
+                selected = selected == index,
+                onClick = { onSelect(index) },
+                icon = { Icon(icon, null) },
+                label = { Text(title, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                railExpanded = expanded,
+                colors = WideNavigationRailItemDefaults.colors(
+                    selectedIconColor = ink,
+                    // Under the icon the label sits on the canvas; beside it, inside the pastel indicator.
+                    selectedTextColorTopIconPosition = colors.onSurface,
+                    selectedTextColorStartIconPosition = ink,
+                    selectedIndicatorColor = indicator,
+                    unselectedIconColor = colors.onSurfaceVariant,
+                    unselectedTextColor = colors.onSurfaceVariant,
+                ),
+            )
         }
     }
 }
@@ -79,10 +102,10 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
     val animateColor = rememberBrinkDeviceProfile().decorativeEffects
     val destinations = brinkNavigationDestinations.take(BRINK_PROFILE_TAB)
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val margin = if (maxWidth < 320.dp) BrinkSpacing.medium else BrinkSpacing.large
+        val margin = if (maxWidth < 320.dp) BrinkSpacing.space100 else BrinkSpacing.space200
         val barWidth = (maxWidth - margin * 2).coerceIn(0.dp, 320.dp)
-        val padding = BrinkSpacing.medium
-        val gap = if (barWidth < 256.dp) BrinkSpacing.small else BrinkSpacing.medium
+        val padding = BrinkSpacing.space100
+        val gap = if (barWidth < 256.dp) BrinkSpacing.space50 else BrinkSpacing.space100
         val buttonSpace = barWidth - padding * 2 - gap * (destinations.size - 1)
         if (buttonSpace <= 0.dp) return@BoxWithConstraints
         // Give the selected tab about two slots. Use some of that width for 48dp targets on narrow screens.
@@ -91,7 +114,7 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
         val extraWidth = buttonSpace - buttonSize * destinations.size
         val buttonHeight = buttonSize.coerceAtLeast(48.dp)
         Surface(
-            modifier = Modifier.width(barWidth).padding(vertical = BrinkSpacing.medium)
+            modifier = Modifier.width(barWidth).padding(vertical = BrinkSpacing.space100)
                 .shadow(BrinkElevation.level3, CircleShape, clip = false)
                 .brinkFrostedSurface(CircleShape, colors.surfaceContainerLow),
             shape = CircleShape, color = Color.Transparent, contentColor = colors.onSurface,
@@ -109,7 +132,9 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
                     val pressed by interactions.collectIsPressedAsState()
                     val radius by animateDpAsState(if (pressed) 16.dp else buttonHeight / 2,
                         motion.fastSpatialSpec(), label = "$label tab corners")
-                    val targetFill = if (active) colors.inverseSurface else colors.surfaceContainerHigh
+                    // Each tab has its own pastel once selected (Inbox lavender, Up Next peach, Library sky, Search
+                    // blush), with black ink; the others stay neutral.
+                    val targetFill = if (active) brinkPastelAccent(index) else colors.surfaceContainerHigh
                     val fill = if (animateColor) animateColorAsState(targetFill, motion.fastEffectsSpec(),
                         label = "$label tab color").value else targetFill
                     val ink = BrinkArtworkTones.ink(fill)
@@ -210,12 +235,12 @@ internal fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, curre
     }
     val downloadEnabled = editable && episode.audio.startsWith("https://") && !keptForPlayback
     ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-        horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), verticalAlignment = Alignment.CenterVertically) {
         customItem(buttonGroupContent = {
             Button(onClick = playAction, enabled = connected, shape = shape, colors = playColors,
                 interactionSource = sources[0], modifier = Modifier.weight(1f).height(height).animateWidth(sources[0], 4.dp)) {
                 BrinkPlaybackGlyph(active)
-                Spacer(Modifier.width(8.dp)); Text(if (active) stringResource(R.string.brink_ui_pause_858e4b) else playLabel, maxLines = 1)
+                Spacer(Modifier.width(BrinkSpacing.space100)); Text(if (active) stringResource(R.string.brink_ui_pause_858e4b) else playLabel, maxLines = 1)
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (active) stringResource(R.string.brink_ui_pause_858e4b) else playLabel) },
             enabled = connected, onClick = { menu.dismiss(); playAction() }) })

@@ -41,17 +41,52 @@ internal object BrinkAdaptivePolicy {
         }
     }
 
-    fun shell(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean): BrinkShellLayout {
+    /**
+     * Where a detail page (an episode) sits so the list it was opened from stays in view, or null to cover the
+     * window. A book fold uses the trailing panel; an expanded window uses a trailing side pane. Tabletop folds,
+     * phones and short windows keep the full-window page.
+     */
+    fun detailPane(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean): BrinkPaneInsets? {
         val split = fold?.split(width, height, rtl)
+        if (split != null) {
+            return if (fold.vertical && split.first >= 300f && split.second >= 300f && height >= 440f) {
+                BrinkPaneInsets(start = split.first + split.gap)
+            } else null
+        }
+        if (width < 1000f || height < 480f) return null
+        val pane = (width * .42f).coerceIn(420f, 560f)
+        return BrinkPaneInsets(start = width - pane)
+    }
+
+    /**
+     * A show page's two panes, artwork and identity leading and episodes trailing, or null for one column. A book
+     * fold splits at the hinge; a wide window gives the artwork a little under half.
+     */
+    fun showSplit(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean): BrinkFoldSplit? {
+        val split = fold?.split(width, height, rtl)
+        if (split != null) return split.takeIf { fold.vertical && it.first >= 300f && it.second >= 300f && height >= 440f }
+        if (width < 680f || height < 480f) return null
+        val first = (width * .46f).coerceIn(320f, 520f)
+        return BrinkFoldSplit(first, 0f, width - first)
+    }
+
+    /** [hideNavigation] gives a page that holds its own back control (a show) the whole window, as phones do. */
+    fun shell(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean, hideNavigation: Boolean = false): BrinkShellLayout {
+        val split = fold?.split(width, height, rtl)
+        if (hideNavigation) {
+            return BrinkShellLayout(BrinkNavigation.Bottom,
+                paneInsets = if (fold?.vertical == true) BrinkPaneInsets() else singlePane(width, height, fold, rtl))
+        }
         if (fold?.vertical == true && split != null && split.first >= 220f && split.second >= 300f && height >= 320f) {
             return BrinkShellLayout(BrinkNavigation.Sidebar, split.first, split.gap)
         }
         val pane = singlePane(width, height, fold, rtl)
         val usableWidth = width - pane.start - pane.end
         val usableHeight = height - pane.top - pane.bottom
+        // Tab pages get the sidebar from an unfolded book up; show pages pass [hideNavigation] and use the window.
         return when {
             usableWidth >= 840f && usableHeight >= 480f -> BrinkShellLayout(BrinkNavigation.Sidebar, 232f, paneInsets = pane)
-            usableWidth >= 600f && usableHeight >= 240f -> BrinkShellLayout(BrinkNavigation.Rail, 88f, paneInsets = pane)
+            usableWidth >= 600f && usableHeight >= 240f -> BrinkShellLayout(BrinkNavigation.Rail, 96f, paneInsets = pane)
             else -> BrinkShellLayout(BrinkNavigation.Bottom, paneInsets = pane)
         }
     }

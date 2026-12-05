@@ -9,6 +9,8 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.TwoWayConverter
 import androidx.compose.animation.core.VectorizedFiniteAnimationSpec
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.core.animateDp
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -74,7 +76,7 @@ internal fun Modifier.brinkBackPreview(preview: BrinkPageBackPreview, route: Str
     clip = progress > 0f
 }
 
-/** Material spatial spring for page movement; system animation scale is honoured by Compose. */
+/** M3 forward/backward and top-level transitions; system animation scale is honoured by Compose. */
 @Composable
 internal fun BrinkPageTransition(route: String, backPreview: BrinkPageBackPreview, modifier: Modifier = Modifier,
     content: @Composable (String) -> Unit) {
@@ -100,16 +102,15 @@ internal fun BrinkPageTransition(route: String, backPreview: BrinkPageBackPrevie
 private fun BrinkAnimatedPage(destination: BrinkNavDestination, backPreview: BrinkPageBackPreview, modifier: Modifier, sharedScope: SharedTransitionScope?,
     content: @Composable (String) -> Unit) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val motion = MaterialTheme.motionScheme
-    val pageOffset = with(LocalDensity.current) { 32.dp.roundToPx() }
+    val pageOffset = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() }
     val transition = updateTransition(destination, label = "Page navigation")
     transition.AnimatedContent(modifier = modifier, contentKey = { it.route },
         transitionSpec = {
             val direction = targetState.direction.physicalSign(rtl)
             val tabSwitch = initialState.route.startsWith("tab:") && targetState.route.startsWith("tab:")
             val enterOffset = if (tabSwitch) 0 else pageOffset * direction
-            val exitOffset = backPreview.exitDirection(initialState.route)?.let { it * pageOffset / 2 } ?: -enterOffset / 2
-            brinkPageSlide(motion, enterOffset, PAGE_BUILD_HOLD_MS, exitOffset)
+            val exitOffset = backPreview.exitDirection(initialState.route)?.let { it * pageOffset } ?: -enterOffset
+            brinkPageSlide(enterOffset, PAGE_BUILD_HOLD_MS, exitOffset)
         }) { page ->
         // Every page always offers the shared scope and every cover always carries its key, so the cover that was tapped
         // has a measured position before its page starts leaving. Attaching it only once the transition began left the
@@ -119,14 +120,42 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, backPreview: Bri
     }
 }
 
-internal fun brinkPageSlide(motion: MotionScheme, offset: Int, holdMs: Int = 0, exitOffset: Int = -offset / 2): ContentTransform {
-    val spatial = motion.defaultSpatialSpec<IntOffset>().let { if (holdMs > 0) BrinkHeldSpec(it, holdMs) else it }
-    val effects = motion.defaultEffectsSpec<Float>().let { if (holdMs > 0) BrinkHeldSpec(it, holdMs) else it }
-    return ContentTransform(
-        targetContentEnter = fadeIn(effects) + if (offset != 0) slideInHorizontally(spatial) { offset } else EnterTransition.None,
-        initialContentExit = fadeOut(effects) + if (exitOffset != 0) slideOutHorizontally(spatial) { exitOffset } else ExitTransition.None,
-        sizeTransform = SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }),
-    )
+/**
+ * M3 transitions still run on the easing-and-duration system, not springs
+ * (m3.material.io/styles/motion/transitions/transition-patterns). These are its tokens.
+ */
+internal object BrinkTransitionMotion {
+    val Emphasized = CubicBezierEasing(.2f, 0f, 0f, 1f)
+    val EmphasizedDecelerate = CubicBezierEasing(.05f, .7f, .1f, 1f)
+    val EmphasizedAccelerate = CubicBezierEasing(.3f, 0f, .8f, .15f)
+    /** Long1: forward and backward between pages. */
+    const val PageMillis = 450
+    /** Medium2: top-level fade through between tabs. */
+    const val TopLevelMillis = 300
+    /** Shared axis travel. A short slide with a fade, rather than the full width. */
+    val SlideDistance = 30.dp
+    /** Fade through lets the outgoing page clear before the incoming one appears, so the two never overlap. */
+    const val FadeOutFraction = .35f
+    const val TopLevelInitialScale = .92f
+}
+
+/**
+ * Forward and backward (shared axis X): both pages travel [BrinkTransitionMotion.SlideDistance] on the emphasized curve
+ * while their content fades through. [offset] is the incoming page's start; the outgoing one leaves by [exitOffset].
+ * An [offset] of zero is a top-level switch: a plain fade through with a slight scale on the incoming page.
+ */
+internal fun brinkPageSlide(offset: Int, holdMs: Int = 0, exitOffset: Int = -offset): ContentTransform {
+    val top = offset == 0
+    val duration = if (top) BrinkTransitionMotion.TopLevelMillis else BrinkTransitionMotion.PageMillis
+    val fadeOut = (duration * BrinkTransitionMotion.FadeOutFraction).toInt()
+    val outgoing = tween<Float>(fadeOut, holdMs, BrinkTransitionMotion.EmphasizedAccelerate)
+    val incoming = tween<Float>(duration - fadeOut, holdMs + fadeOut, BrinkTransitionMotion.EmphasizedDecelerate)
+    val slide = tween<IntOffset>(duration, holdMs, BrinkTransitionMotion.Emphasized)
+    val enter = fadeIn(incoming) + if (top) scaleIn(incoming, BrinkTransitionMotion.TopLevelInitialScale)
+        else slideInHorizontally(slide) { offset }
+    val exit = fadeOut(outgoing) + if (exitOffset != 0) slideOutHorizontally(slide) { exitOffset } else ExitTransition.None
+    return ContentTransform(targetContentEnter = enter, initialContentExit = exit,
+        sizeTransform = SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
 }
 
 /**
@@ -195,11 +224,12 @@ internal fun <T> BrinkSubpageTransition(
 ) {
     val saved = rememberSaveableStateHolder()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val motion = MaterialTheme.motionScheme
-    val offset = with(LocalDensity.current) { 32.dp.roundToPx() }
+    val constrained = rememberBrinkDeviceProfile().constrained
+    val offset = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() }
     AnimatedContent(targetState = target, modifier = modifier, label = label, transitionSpec = {
         val sign = (if (depth(targetState) >= depth(initialState)) BrinkNavDirection.Forward else BrinkNavDirection.Back).physicalSign(rtl)
-        brinkPageSlide(motion, offset * sign, PAGE_BUILD_HOLD_MS)
+        if (constrained) EnterTransition.None togetherWith ExitTransition.None
+        else brinkPageSlide(offset * sign, PAGE_BUILD_HOLD_MS)
     }) { state ->
         saved.SaveableStateProvider(state?.toString() ?: "root") { content(state) }
     }

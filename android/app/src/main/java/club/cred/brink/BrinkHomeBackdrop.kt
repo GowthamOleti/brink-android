@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.animation.Animatable
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
@@ -15,6 +17,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -23,14 +29,17 @@ import kotlin.math.pow
 @Stable
 internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     private var list by mutableStateOf<LazyListState?>(null)
-    internal var targetColor by mutableStateOf<Color?>(null)
+    /** The artwork colour the backdrop settles on, before conditioning. Transparent leaves the canvas. */
+    internal var targetColor by mutableStateOf(Color.Transparent)
         private set
-    private var activeHero: String? = null
-    private val colors = object : LinkedHashMap<String, Color>(64, .75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Color>?): Boolean = size > 64
+    /** What is drawn: the conditioned target, or the way there. */
+    private var shown by mutableStateOf(Color.Transparent)
+    // Snapshot state, so [follow] restarts the hold for each card the carousel comes to rest on.
+    private var activeHero by mutableStateOf<String?>(null)
+    private var holding = false
+    private val colors = object : LinkedHashMap<String, BrinkHomeBackdropPolicy.HeroColor>(64, .75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, BrinkHomeBackdropPolicy.HeroColor>?): Boolean = size > 64
     }
-    private val weights = mutableStateMapOf<String, () -> Float>()
-    private var paletteRevision by mutableIntStateOf(0)
     private val itemSizes = HashMap<Int, Int>()
     internal var statusColor by mutableStateOf(initialCanvas)
     val darkStatusIcons by derivedStateOf { BrinkHomeBackdropPolicy.darkInk(statusColor) }
@@ -41,34 +50,51 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     fun detach(listState: LazyListState) {
         if (list === listState) { list = null; itemSizes.clear() }
     }
+    /**
+     * The card the carousel came to rest on, or null when there is none. The backdrop used to blend every composed
+     * card by its live width, so it followed each card a fling passed, and the side cards' colours arriving or
+     * changing moved it while the centre card stood still.
+     */
     fun selectHero(id: String?) {
-        if (id == null) {
-            // Keep the colours already published: clearing them when the carousel briefly emptied or shrank
-            // left every card that did not happen to recompose without a colour, so the dark canvas showed
-            // behind the carousel until something redrew it. The map is bounded and keyed by episode.
-            activeHero = null; targetColor = null
-        } else {
-            activeHero = id
-            targetColor = colors[id]?.takeIf { value -> value.alpha > 0f }
-        }
+        if (id == activeHero) return
+        activeHero = id
+        // Until this card's own colour is known the last colour stays, instead of fading through the canvas or
+        // the show-cover stand-in on the way. The colours already published are kept (bounded, keyed by episode).
+        holding = true
+        retarget()
     }
-    fun observeHero(id: String, weight: () -> Float) { weights[id] = weight }
-    fun forgetHero(id: String, weight: () -> Float) { if (weights[id] === weight) weights.remove(id) }
     /** Read only by drawing/contrast sampling: sliding never recomposes the Home feed. */
-    internal fun blendedColor(): Color {
-        paletteRevision
-        return if (weights.isEmpty()) targetColor?.let(BrinkHomeBackdropPolicy::balanced) ?: Color.Transparent
-        else BrinkHomeBackdropPolicy.blend(weights.map { (id, weight) -> colors[id] to weight() })
+    internal fun displayedColor(): Color = shown
+    /** [ownCover] is the card's own cover sample; otherwise [color] is a loading placeholder or show-cover stand-in. */
+    fun publishHeroColor(id: String, color: Color, ownCover: Boolean) {
+        val known = colors[id]
+        val next = BrinkHomeBackdropPolicy.merge(known, color, ownCover) ?: return
+        if (next != known) colors[id] = next
+        if (activeHero == id) retarget()
     }
-    fun publishHeroColor(id: String, color: Color) {
-        // Loading and monochrome covers keep the neutral canvas; never invent a green hue.
-        val chroma = maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue)
-        // A card that already published its artwork colour keeps it while it is briefly unsampled again (a
-        // recomposed or re-entered card): dropping to transparent flashed the dark canvas behind the carousel.
-        val resolved = color.takeIf { it.alpha > 0f && chroma >= .02f }
-            ?: colors[id]?.takeIf { it.alpha > 0f && (color == BrinkArtworkTones.neutral.background || color == BrinkArtworkTones.neutralDark.background) } ?: Color.Transparent
-        if (colors[id] != resolved) { colors[id] = resolved; paletteRevision++ }
-        if (activeHero == id) targetColor = resolved.takeIf { it.alpha > 0f }
+    /** The settled card's own colour did not arrive in time: show what it has, its stand-in or the canvas. */
+    internal fun stopHolding(id: String?) {
+        if (id == activeHero && holding) { holding = false; retarget() }
+    }
+    private fun retarget() {
+        targetColor = BrinkHomeBackdropPolicy.target(activeHero?.let { colors[it] }, targetColor, holding)
+    }
+    /** Runs while the backdrop is shown: one effects-spring transition per target, and the hold's deadline. */
+    internal suspend fun follow(spec: () -> AnimationSpec<Color>) {
+        coroutineScope {
+            launch {
+                snapshotFlow { activeHero }.collectLatest { id -> delay(BrinkHomeBackdropPolicy.HOLD_MS); stopHolding(id) }
+            }
+            // Hidden meanwhile: show the target as it is rather than replay a change nobody saw.
+            val color = Animatable(BrinkHomeBackdropPolicy.conditioned(targetColor))
+            shown = color.value
+            snapshotFlow { targetColor }.collectLatest { target ->
+                val goal = BrinkHomeBackdropPolicy.conditioned(target).takeIf { it.alpha > 0f } ?: color.value.copy(alpha = 0f)
+                // From the bare canvas only the opacity rises; the hue never passes through black.
+                if (color.value.alpha <= 0f) { color.snapTo(goal.copy(alpha = 0f)); shown = color.value }
+                color.animateTo(goal, spec()) { shown = value }
+            }
+        }
     }
     internal fun scrollOffsetPx(): Float {
         val current = list ?: return 0f
@@ -99,11 +125,13 @@ internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean
         val extension = with(density) { 140.dp.toPx() }
         val heightPx = with(density) { max(480.dp.toPx(), maxHeight.toPx() * .75f) + extension }
         val heightDp = with(density) { heightPx.toDp() }
+        val colorSpec by rememberUpdatedState(MaterialTheme.motionScheme.slowEffectsSpec<Color>())
+        LaunchedEffect(state) { state.follow { colorSpec } }
         // Pixel offsets update the top fade in drawing. The system icons observe only the contrast threshold.
         LaunchedEffect(state, darkTheme, canvasColor, heightPx) {
             snapshotFlow {
                 val offset = state.scrollOffsetPx()
-                BrinkHomeBackdropPolicy.topColor(state.blendedColor(), darkTheme, canvasColor, offset, heightPx, extension)
+                BrinkHomeBackdropPolicy.topColor(state.displayedColor(), darkTheme, canvasColor, offset, heightPx, extension)
             }.collect { state.statusColor = it }
         }
         // Keep shader and contrast sampling geometry identical in short landscape windows.
@@ -113,7 +141,7 @@ internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean
         }.drawWithCache {
             // Only palette interpolation invalidates brushes. Scroll updates this render node's
             // translation; it does not rebuild a brush, rerun HSB math, or compose feed rows.
-            val palette = BrinkHomeBackdropPolicy.palette(state.blendedColor(), darkTheme, canvasColor)
+            val palette = BrinkHomeBackdropPolicy.palette(state.displayedColor(), darkTheme, canvasColor)
             val main = Brush.verticalGradient(*palette.main.map { it.position to it.color }.toTypedArray(), endY = size.height)
             val wash = Brush.verticalGradient(*palette.wash.map { it.position to it.color }.toTypedArray(), endY = size.height)
             onDrawBehind { drawRect(main); drawRect(wash) }
@@ -130,20 +158,39 @@ internal object BrinkHomeBackdropPolicy {
         if (!size.isFinite() || !minSize.isFinite() || !maxSize.isFinite()) 0f
         else if (maxSize <= minSize) 1f else ((size - minSize) / (maxSize - minSize)).coerceIn(0f, 1f)
 
-    /** Condition each artwork before mixing. Missing/neutral art fades to the neutral canvas. */
-    fun blend(samples: List<Pair<Color?, Float>>): Color {
-        var total = 0f; var alpha = 0f; var red = 0f; var green = 0f; var blue = 0f
-        for ((source, weight) in samples) {
-            if (!weight.isFinite() || weight <= 0f) continue
-            total += weight
-            if (source == null || source.alpha <= 0f) continue
-            val color = balanced(source)
-            val amount = weight * source.alpha
-            alpha += amount; red += color.red * amount; green += color.green * amount; blue += color.blue * amount
-        }
-        return if (total <= 0f || alpha <= 0f) Color.Transparent
-        else Color(red / alpha, green / alpha, blue / alpha, (alpha / total).coerceIn(0f, 1f))
+    /** How long a settled card still loading its own cover keeps the previous colour. */
+    const val HOLD_MS = 1_500L
+
+    /** A card's colour as the backdrop knows it. [ownCover] marks the card's own cover sample. */
+    data class HeroColor(val color: Color, val ownCover: Boolean)
+
+    /**
+     * Fold a card's newly published colour into what is known about it. A loading placeholder adds nothing, a
+     * show-cover stand-in is kept only until the card's own sample, and that sample is never replaced by a stand-in
+     * again (a recomposed or re-entered card starts from one). Monochrome covers keep the canvas, in light and dark.
+     */
+    fun merge(known: HeroColor?, color: Color, ownCover: Boolean): HeroColor? = when {
+        ownCover -> HeroColor(if (chromatic(color)) color else Color.Transparent, true)
+        known?.ownCover == true -> known
+        chromatic(color) -> HeroColor(color, false)
+        else -> known
     }
+
+    /**
+     * What the backdrop settles on for the card at rest: its own colour as soon as it is known. While [holding], a
+     * card still loading keeps [current], so the backdrop moves once; afterwards it shows the stand-in or the canvas.
+     */
+    fun target(card: HeroColor?, current: Color, holding: Boolean): Color = when {
+        card != null && card.ownCover -> card.color
+        holding -> current
+        else -> card?.color ?: Color.Transparent
+    }
+
+    /** Loading and monochrome covers keep the neutral canvas; never invent a green hue. */
+    fun conditioned(color: Color): Color = if (color.alpha > 0f) balanced(color) else Color.Transparent
+
+    private fun chromatic(color: Color): Boolean =
+        color.alpha > 0f && max(color.red, max(color.green, color.blue)) - min(color.red, min(color.green, color.blue)) >= .02f
 
     fun balanced(source: Color): Color {
         val r = source.red; val g = source.green; val b = source.blue

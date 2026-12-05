@@ -10,7 +10,6 @@ internal object BrinkCatalogCodec {
         .put("artwork", show.artwork).put("feedUrl", show.feedUrl).put("artworkUrl", show.artworkUrl)
         .apply {
             if (show.link.isNotBlank()) put("link", show.link)
-            if (show.fundingUrl.isNotBlank()) put("fundingUrl", show.fundingUrl)
             if (show.podroll.isNotEmpty()) put("podroll", JSONArray().apply { show.podroll.forEach { put(JSONObject().put("feedUrl", it.feedUrl).put("title", it.title)) } })
             if (show.publisherFeeds.isNotEmpty()) put("publisherFeeds", JSONArray().apply { show.publisherFeeds.forEach { put(JSONObject().put("feedUrl", it.feedUrl).put("title", it.title)) } })
             if (show.genres.isNotEmpty()) put("genres", JSONArray(show.genres))
@@ -35,7 +34,7 @@ internal object BrinkCatalogCodec {
     fun show(header: JSONObject, episodes: List<Episode>): Show = Show(
         header.getString("id"), header.getString("title"), header.optString("publisher"), header.optString("category"),
         header.optString("description"), BrinkArtworkFallback.forShow(header.getString("id")), episodes,
-        header.optString("feedUrl"), BrinkArtworkLinks.secure(header.optString("artworkUrl")), header.optString("link"), header.optString("fundingUrl"),
+        header.optString("feedUrl"), BrinkArtworkLinks.secure(header.optString("artworkUrl")), header.optString("link"),
         BrinkShowLinksPolicy.podroll(header.optJSONArray("podroll")), BrinkShowLinksPolicy.podroll(header.optJSONArray("publisherFeeds")),
         BrinkShowGenres.fromJson(header.optJSONArray("genres")))
 
@@ -89,7 +88,7 @@ internal object BrinkCatalogCodec {
     }
 }
 
-/** Website/funding/podroll links are publisher data: https only, bounded, never fetched until tapped. */
+/** Website/podroll links are publisher data: https only, bounded, never fetched until tapped. */
 internal object BrinkShowLinksPolicy {
     const val MAX_PODROLL = 50
     fun web(raw: String): String = raw.trim().takeIf { it.length <= 4096 && it.startsWith("https://", true) }.orEmpty()

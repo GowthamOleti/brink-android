@@ -58,16 +58,14 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
         catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { error = R.string.brink_ui2_licence_load_failed }
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large),
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-        item {
-            BrinkPageHeader(stringResource(R.string.brink_ui_open_source_licenses_1a1b83),
-                onBack = { feedback(BrinkHaptic.Press); onBack() })
-        }
+    BrinkPushedPage(stringResource(R.string.brink_ui_open_source_licenses_1a1b83),
+        onBack = { feedback(BrinkHaptic.Press); onBack() }) { listModifier ->
+    LazyColumn(listModifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.space200),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
         item { Text(stringResource(R.string.brink_ui_licences_and_notices_for_open_source_software_incl_88d6da)) }
         item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
-                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 files.forEachIndexed { index, file -> BrinkSelectionChip(selected = selected == index, onClick = { selected = index }, label = { Text(file.first) }) }
             }
         }
@@ -78,5 +76,6 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
             document?.let { SelectionContainer { Text(it, style = MaterialTheme.typography.bodySmall,
                 fontFamily = if (files[selected].second.endsWith(".kt.txt")) FontFamily.Monospace else BrinkGoogleSans) } }
         }
+    }
     }
 }

@@ -20,19 +20,29 @@ internal fun BrinkActionPill(onClick: () -> Unit, label: @Composable () -> Unit,
     FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); onClick() }, enabled = enabled,
         colors = ButtonDefaults.filledTonalButtonColors(containerColor = containerColor,
             contentColor = BrinkArtworkTones.ink(containerColor)),
-        shapes = ButtonDefaults.shapes(), modifier = modifier.heightIn(min = 40.dp), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
-        leadingIcon?.let { it(); Spacer(Modifier.width(8.dp)) }
+        shapes = ButtonDefaults.shapes(), modifier = modifier.heightIn(min = 40.dp), contentPadding = PaddingValues(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
+        leadingIcon?.let { it(); Spacer(Modifier.width(BrinkSpacing.space100)) }
         label()
-        trailingIcon?.let { Spacer(Modifier.width(8.dp)); it() }
+        trailingIcon?.let { Spacer(Modifier.width(BrinkSpacing.space100)); it() }
     }
 }
 
 @Composable
+/**
+ * Filter pill. Monochrome by default; [artwork] keeps the surrounding artwork scheme (show pages) so the soft
+ * container and saturated accent come from the cover, and uses the native toggle shapes, which morph from a
+ * pill to a rounded square when selected.
+ */
 internal fun BrinkFilterPill(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit,
-    leadingIcon: (@Composable () -> Unit)? = null, modifier: Modifier = Modifier) {
-    val colors = monochromeColors(dark = MaterialTheme.colorScheme.onSurface == Color.White)
-    BrinkSelectionChip(selected, onClick, label, modifier = modifier, leadingIcon = leadingIcon, colorScheme = colors,
-        shapes = FilledTonalToggleButtonDefaults.shapesFor(40.dp).copy(checkedShape = CircleShape))
+    leadingIcon: (@Composable () -> Unit)? = null, modifier: Modifier = Modifier, artwork: Boolean = false) {
+    val nativeShapes = FilledTonalToggleButtonDefaults.shapesFor(40.dp)
+    // Constrained phones skip decorative morphs; the pill keeps the artwork colours either way.
+    val morph = rememberBrinkDeviceProfile().decorativeEffects
+    if (artwork) BrinkSelectionChip(selected, onClick, label, modifier = modifier, leadingIcon = leadingIcon,
+        colorScheme = MaterialTheme.colorScheme, shapes = if (morph) nativeShapes else BrinkPillToggleShapes)
+    else BrinkSelectionChip(selected, onClick, label, modifier = modifier, leadingIcon = leadingIcon,
+        colorScheme = monochromeColors(dark = MaterialTheme.colorScheme.onSurface == Color.White),
+        shapes = nativeShapes.copy(checkedShape = CircleShape))
 }
 
 @Composable
@@ -49,9 +59,9 @@ internal fun BrinkSelectionChip(selected: Boolean, onClick: () -> Unit, label: @
             contentColor = BrinkArtworkTones.ink(colorScheme.secondaryContainer),
             checkedContainerColor = colorScheme.primary,
             checkedContentColor = BrinkArtworkTones.ink(colorScheme.primary)),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
-        leadingIcon?.let { it(); Spacer(Modifier.width(8.dp)) }
+        contentPadding = PaddingValues(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
+        leadingIcon?.let { it(); Spacer(Modifier.width(BrinkSpacing.space100)) }
         label()
-        trailingIcon?.let { Spacer(Modifier.width(8.dp)); it() }
+        trailingIcon?.let { Spacer(Modifier.width(BrinkSpacing.space100)); it() }
     }
 }

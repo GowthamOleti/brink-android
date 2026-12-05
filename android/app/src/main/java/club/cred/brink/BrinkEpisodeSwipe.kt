@@ -172,13 +172,13 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                             ButtonGroupDefaults.connectedTrailingButtonPressShape)
                     }
                     FilledTonalButton(onClick = { run(action) }, shapes = shapes,
-                        modifier = Modifier.width(84.dp).fillMaxHeight().padding(horizontal = 1.dp, vertical = 4.dp),
-                        contentPadding = PaddingValues(horizontal = BrinkSpacing.small),
+                        modifier = Modifier.width(84.dp).fillMaxHeight().padding(horizontal = BrinkSpacing.space25, vertical = BrinkSpacing.space50),
+                        contentPadding = PaddingValues(horizontal = BrinkSpacing.space50),
                         colors = ButtonDefaults.filledTonalButtonColors(
                             containerColor = if (primary) colors.inverseSurface else colors.surfaceContainerHighest,
                             contentColor = if (primary) colors.inverseOnSurface else colors.onSurface,
                         )) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                             Icon(action.icon, null)
                             Text(brinkUiLabel(action.label), style = MaterialTheme.typography.labelSmallEmphasized,
                                 maxLines = 2, textAlign = TextAlign.Center)
