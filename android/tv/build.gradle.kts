@@ -73,6 +73,8 @@ android {
     }
 
     buildFeatures { compose = true; buildConfig = true; resValues = true }
+    // Let Android map Google Sans Flex from the APK during first draw.
+    androidResources { noCompress += "ttf" }
 
     lint {
         // Shared phone sources are linted by :app. Here, focus on TV manifest/quality checks.
@@ -120,6 +122,8 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     // Compose for TV: focus-aware Surface/Card/Button and TV Material theme for D-pad screens.
     implementation("androidx.tv:tv-material:1.1.0")
+    // Watch Next: in-progress episodes on the Android TV / Google TV home screen.
+    implementation("androidx.tvprovider:tvprovider:1.1.0")
     testImplementation("junit:junit:4.13.2")
 }
 

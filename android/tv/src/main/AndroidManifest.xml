@@ -59,6 +59,23 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
+            <!-- "Play … on Brink" from Google Assistant / Gemini on TV. Only the spoken text is read. -->
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- "Search for … on Brink" and the remote's search key: opens Search with the text filled in. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- Timestamped episode links shared from Brink. Opening one never starts playback. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="brink" android:host="episode" />
+            </intent-filter>
         </activity>
 
         <!-- Shared service/notification code targets club.cred.brink.MainActivity (the phone UI).

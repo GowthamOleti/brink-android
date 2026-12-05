@@ -2,6 +2,7 @@ package club.cred.brink.tv
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -14,9 +15,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import club.cred.brink.BrinkExternalLaunchIntents
-import club.cred.brink.BrinkShortcutTarget
+import club.cred.brink.BrinkGoogleAuthorizationHost
 import club.cred.brink.BrinkViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 private val TvStackSaver = listSaver<SnapshotStateList<TvRoute>, String>(
@@ -27,31 +28,53 @@ private val TvStackSaver = listSaver<SnapshotStateList<TvRoute>, String>(
 /**
  * Leanback entry point. It hosts the phone's BrinkViewModel, so playback goes through the same
  * MediaController → BrinkPlaybackService session, and library/queue/progress writes use the
- * same ordered persistence as the phone app.
+ * same ordered persistence and Google sync as the phone app.
  */
 class BrinkTvActivity : ComponentActivity() {
-    private var launch by mutableStateOf<TvRoute?>(null)
+    private var launch by mutableStateOf<TvLaunch?>(null)
     private val model: BrinkViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) launch = route(intent)
+        if (savedInstanceState == null) launch = BrinkTvLaunch.parse(intent)
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
         setContent {
             val state by model.state.collectAsStateWithLifecycle()
             val stack = rememberSaveable(saver = TvStackSaver) { mutableStateListOf<TvRoute>(TvRoute.Home) }
+            var searchQuery by rememberSaveable { mutableStateOf("") }
             val pending = launch
-            LaunchedEffect(pending) {
-                if (pending != null) {
-                    TvRouteState.push(stack, pending)
-                    launch = null
+            // Voice playback waits for the library and the session; every other launch opens a page at once.
+            val ready = pending !is TvLaunch.VoicePlay && pending !is TvLaunch.Link || (state.loaded && state.connected)
+            LaunchedEffect(pending, ready) {
+                if (pending == null || !ready) return@LaunchedEffect
+                launch = null
+                when (pending) {
+                    is TvLaunch.Open -> TvTab.of(pending.route)?.let { TvRouteState.select(stack, it) } ?: TvRouteState.push(stack, pending.route)
+                    is TvLaunch.Search -> {
+                        // An open Search page only searches when it first appears, so run the new query here.
+                        if (stack.last() == TvRoute.Search && pending.query.trim().length >= 2) model.searchRemote(pending.query, immediate = true)
+                        searchQuery = pending.query
+                        TvRouteState.select(stack, TvTab.Search)
+                    }
+                    is TvLaunch.VoicePlay -> {
+                        val started = pending.query?.let(model::playFromVoiceSearch) ?: model.resumeFromShortcut()
+                        if (started) TvRouteState.push(stack, TvRoute.NowPlaying)
+                    }
+                    is TvLaunch.Link -> model.resolveLink(pending.request) { id -> TvRouteState.push(stack, TvRoute.EpisodeDetails(id)) }
                 }
+            }
+            // Keep the home screen's Watch Next row current whenever listening pauses.
+            LaunchedEffect(state.playing, state.loaded) {
+                if (state.loaded && !state.playing) launch(Dispatchers.IO) { BrinkTvWatchNext.publish(applicationContext) }
             }
             BackHandler(enabled = stack.size > 1) { stack.removeAt(stack.lastIndex) }
             BrinkTvTheme(state) {
-                BrinkTvApp(model, state, stack.last(),
-                    navigate = { route -> TvRouteState.push(stack, route) },
-                    back = { if (stack.size > 1) stack.removeAt(stack.lastIndex) })
+                BrinkGoogleAuthorizationHost()
+                BrinkTvDriveAuthorizationHost()
+                BrinkTvApp(model, state, stack,
+                    selectTab = { tab -> TvRouteState.select(stack, tab) },
+                    navigate = { route -> TvTab.of(route)?.let { TvRouteState.select(stack, it) } ?: TvRouteState.push(stack, route) },
+                    searchQuery = searchQuery, onSearchQuery = { searchQuery = it })
             }
         }
     }
@@ -59,15 +82,20 @@ class BrinkTvActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        route(intent)?.let { launch = it }
+        BrinkTvLaunch.parse(intent)?.let { launch = it }
     }
 
-    /** Shared service, notification and episode PendingIntents use the phone launch contract. */
-    private fun route(intent: Intent): TvRoute? = when (val target = BrinkExternalLaunchIntents.parse(intent)?.target) {
-        BrinkShortcutTarget.Player, BrinkShortcutTarget.Resume -> TvRoute.NowPlaying
-        BrinkShortcutTarget.Search -> TvRoute.Search
-        is BrinkShortcutTarget.Show -> TvRoute.Show(target.showId)
-        is BrinkShortcutTarget.Episode -> TvRoute.EpisodeDetails(target.episodeId)
-        else -> null
+    /** The remote's search key (or a keyboard's) opens Search. */
+    override fun onSearchRequested(): Boolean { launch = TvLaunch.Open(TvRoute.Search); return true }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_SEARCH) { launch = TvLaunch.Open(TvRoute.Search); return true }
+        return super.onKeyUp(keyCode, event)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        val app = applicationContext
+        lifecycleScope.launch(Dispatchers.IO) { BrinkTvWatchNext.publish(app) }
     }
 }
