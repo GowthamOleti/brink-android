@@ -31,7 +31,8 @@ class BrinkDuplicateFollowMergeTest {
         val bare = show("feed-z", http)
         val full = show("itunes-1", https, artwork = "https://img/a.jpg")
         val merges = BrinkFeedIdentity.duplicateFollows(listOf(bare, full), setOf("feed-z", "itunes-1")) { false }
-        assertEquals(listOf(DuplicateFollow("itunes-1", listOf("feed-z"))), merges)
+        // The smallest ID is kept, whatever artwork each copy's header has.
+        assertEquals(listOf(DuplicateFollow("feed-z", listOf("itunes-1"))), merges)
         // The same publisher episode has two IDs, which is why the old shared-ID check never merged Lenny's Podcast.
         assertTrue(id(https, "g1") != id(http, "g1"))
         val plan = merge(BrinkDuplicateFollowMerge.decide("itunes-1",

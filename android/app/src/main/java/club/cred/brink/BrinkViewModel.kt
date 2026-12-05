@@ -2926,7 +2926,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-    private fun saveCollections(value: BrinkCollections,
+    private fun saveCollections(value: BrinkCollections, automatic: Boolean = false,
         updateSettings: ((BrinkLibrarySettings) -> BrinkLibrarySettings)? = null): Boolean {
         val state = mutableState.value
         if (state.restoring || state.loadFailed || !state.loaded) return false
@@ -2944,6 +2944,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (updateSettings != null) librarySettingsEdits++
         mutableState.update { it.copy(folders = value.folders, smartPlaylists = value.smartPlaylists, librarySettings = settings) }
         val write = enqueueMutation {
+            // A cleanup the app runs on its own keeps the fields' edit times; see BrinkStorage.keepSyncEditTimes.
+            if (automatic) BrinkStorage.keepSyncEditTimes(getApplication())
             if (updateSettings != null) librarySettingsStore.save(updateSettings(librarySettingsStore.snapshot()))
             collectionsStore.save(value)
         }
@@ -2965,7 +2967,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val folder = BrinkFolder(id ?: java.util.UUID.randomUUID().toString(), name.trim(), showIds.distinct())
         val updated = club.cred.brink.thirdparty.PocketCastsFolderPolicy.upsert(state.folders, folder)
         val folders = if (id == null) updated.drop(1) + updated.first() else updated
-        return saveCollections(BrinkCollections(folders, state.smartPlaylists), if (setColor) { settings ->
+        return saveCollections(BrinkCollections(folders, state.smartPlaylists), updateSettings = if (setColor) { settings ->
             settings.copy(folderColors = if (color == null) settings.folderColors - folder.id else settings.folderColors + (folder.id to color))
         } else null)
     }
@@ -3138,7 +3140,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         // the edit-failed message for a cleanup the listener never asked for.
         val known = state.shows.mapTo(HashSet()) { it.id }
         if (runCatching { BrinkCollectionsStore.validate(value) { it in known } }.isFailure) return
-        saveCollections(value)
+        saveCollections(value, automatic = true)
     }
     fun deleteSmartPlaylist(id: String) {
         val state = mutableState.value

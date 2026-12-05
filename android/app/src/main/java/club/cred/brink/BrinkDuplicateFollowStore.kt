@@ -73,6 +73,8 @@ internal class BrinkDuplicateFollowStore(context: Context, private val downloads
      * before the first write: the follows, state added since planning, the current episode and running downloads.
      */
     fun apply(plan: BrinkDuplicateFollowMerge.FeedPlan, timeline: Timeline): Outcome = BrinkStorage.transaction(app) {
+        // An automatic fold, not the listener's edit: it must not win sync conflicts over newer edits elsewhere.
+        BrinkStorage.keepSyncEditTimes(app)
         val followed = BrinkStorage.stringSet(app, "brink-native", "followed")
         // The local zero-followed guard: never drop a copy unless the keeper is still followed. A dropped copy may
         // already be unfollowed (another phone's merge arrived by sync); its state still moves.
@@ -159,6 +161,7 @@ internal class BrinkDuplicateFollowStore(context: Context, private val downloads
 
     /** With no session loaded, the saved queue is rewritten directly. False when a session owns Up Next. */
     fun settleDetachedQueue(): Boolean = BrinkStorage.transaction(app) {
+        BrinkStorage.keepSyncEditTimes(app)
         val moves = queueMoves()
         if (moves.isEmpty()) return@transaction true
         val store = BrinkPlaybackStore(app)
@@ -176,6 +179,7 @@ internal class BrinkDuplicateFollowStore(context: Context, private val downloads
      * the state move for its episode, so anything the service recorded under the old ID in between joins the kept one.
      */
     fun settleQueue() = BrinkStorage.transaction(app) {
+        BrinkStorage.keepSyncEditTimes(app)
         val moves = queueMoves()
         if (moves.isEmpty()) return@transaction
         val playback = BrinkPlaybackStore(app).snapshot()

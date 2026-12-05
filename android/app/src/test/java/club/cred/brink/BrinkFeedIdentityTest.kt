@@ -39,7 +39,7 @@ class BrinkFeedIdentityTest {
         assertSame(saved, BrinkShowLoadingPolicy.resolveSelection("itunes-9", listOf(saved), listOf(directory), emptyList()))
     }
 
-    @Test fun duplicateFollowsKeepTheMostCompleteCopyAndLeaveSingleFollowsAlone() {
+    @Test fun duplicateFollowsKeepTheSmallestIdAndLeaveSingleFollowsAlone() {
         val bare = show("feed-z", "https://api.substack.com/feed/podcast/10845.rss")
         val first = show("itunes-2", "http://api.substack.com/feed/podcast/10845.rss", artwork = "https://img/a.jpg", description = "About")
         val second = show("itunes-1", "https://api.substack.com/feed/podcast/10845.rss/", artwork = "https://img/a.jpg", description = "About")
@@ -47,9 +47,14 @@ class BrinkFeedIdentityTest {
         val unfollowed = show("feed-u", "https://api.substack.com/feed/podcast/10845.rss")
         val shows = listOf(bare, first, second, other, unfollowed)
         val followed = setOf("feed-z", "itunes-2", "itunes-1", "feed-o")
-        // Same artwork and description: the smaller ID wins, so every phone keeps the same copy.
-        assertEquals(listOf(BrinkFeedIdentity.DuplicateFollow("itunes-1", listOf("feed-z", "itunes-2"))),
+        // Without per-copy settings the smallest ID wins, even over copies with artwork: headers come from each
+        // phone's own refresh, and choosing by them let two phones drop each other's keeper.
+        assertEquals(listOf(BrinkFeedIdentity.DuplicateFollow("feed-z", listOf("itunes-1", "itunes-2"))),
             BrinkFeedIdentity.duplicateFollows(shows, followed) { false })
+        // One phone refreshing a copy's header doesn't change its choice.
+        val refreshed = listOf(bare.copy(artworkUrl = "https://img/b.jpg"), first.copy(artworkUrl = ""), second, other, unfollowed)
+        assertEquals(BrinkFeedIdentity.duplicateFollows(shows, followed) { false },
+            BrinkFeedIdentity.duplicateFollows(refreshed, followed) { false })
         assertEquals(BrinkFeedIdentity.duplicateFollows(shows.reversed(), followed) { false },
             BrinkFeedIdentity.duplicateFollows(shows, followed) { false })
         // A copy with its own settings (a folder, a speed) is the one kept, even without artwork.

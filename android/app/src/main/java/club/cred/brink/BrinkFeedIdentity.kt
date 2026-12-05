@@ -53,10 +53,11 @@ internal object BrinkFeedIdentity {
             val group = copies.distinctBy { it.id }
             val own = group.filter { customised(it.id) }
             if (own.size > 1) return@mapNotNull null
-            val keep = own.singleOrNull() ?: group.sortedWith(compareByDescending<Show> { it.artworkUrl.isNotBlank() }
-                .thenByDescending { it.description.isNotBlank() }
-                .thenByDescending { it.title.isNotBlank() && it.title != "Podcast" }
-                .thenBy { it.id }).first()
+            // Only synced, stable data picks the keeper. Artwork, description and title come from each phone's own
+            // feed refresh, so two phones could briefly disagree, each drop the other's keeper, have sync restore
+            // both and fold again, republishing until their headers converged. The kept copy is refreshed after the
+            // merge, so an artwork-less keeper fills in.
+            val keep = own.singleOrNull() ?: group.minBy { it.id }
             DuplicateFollow(keep.id, group.map { it.id }.filter { it != keep.id }.sorted())
         }
     }

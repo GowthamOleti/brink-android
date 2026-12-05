@@ -27,7 +27,8 @@ class BrinkDuplicateFollowStoreTest {
     private lateinit var context: Context
     private val https = "https://example.com/lenny.rss"
     private val http = "http://EXAMPLE.com/lenny.rss/"
-    private val keep = "itunes-1"
+    // The keeper is the smallest ID (see BrinkFeedIdentity.duplicateFollows).
+    private val keep = "feed-a"
     private val drop = "feed-z"
     private fun k(n: Int) = "k$n"
     private fun d(n: Int) = "d$n"
@@ -77,6 +78,17 @@ class BrinkDuplicateFollowStoreTest {
         }
         assertNotNull(downloads.completedCopy(id))
         return file
+    }
+
+    @Test fun anAutomaticFoldKeepsTheSyncEditTimes() {
+        seed()
+        val before = BrinkStorage.syncEditTimes(context).toString()
+        assertTrue("seeding should have stamped edits", BrinkStorage.syncEditTimes(context).length() > 0)
+        Thread.sleep(5)
+        val store = store()
+        assertEquals(BrinkDuplicateFollowStore.Outcome.Merged, store.apply(plan(store), BrinkDuplicateFollowStore.Timeline.Detached))
+        // Stamped as edited now, the fold would beat another phone's newer likes, bookmarks and playlists in a conflict.
+        assertEquals(before, BrinkStorage.syncEditTimes(context).toString())
     }
 
     @Test fun everyKindOfStateMovesToTheKeptCopyInOneStep() {
