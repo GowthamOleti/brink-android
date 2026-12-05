@@ -83,6 +83,16 @@ android {
                 "proguard-rules.pro",
             )
         }
+        // Everyday on-device build: debug code and signing, but not debuggable, so ART can compile it
+        // ahead of time from the baseline profile (it refuses to for debuggable apps). Pixel 7,
+        // 2026-12-05: 180 ms cold start and under 1% janky Inbox frames, against ~1 s and 12–35% for
+        // debug. It installs over debug and keeps the library. Use debug for the debugger or run-as.
+        create("dev") {
+            initWith(getByName("debug"))
+            matchingFallbacks += listOf("debug")
+            isDebuggable = false
+            isProfileable = true
+        }
         // Debug builds are debuggable, unoptimised and run uncompiled from the APK, so Compose
         // scrolling there is several times slower than a shipped build. Judge smoothness on this
         // instead: release code (R8), not debuggable, profileable from the shell, debug-signed so it

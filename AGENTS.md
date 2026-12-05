@@ -12,6 +12,7 @@
 - Treat entry-level, low-memory Android phones as a release requirement. Do not assume Pixel-class hardware.
 - Keep library persistence, migrations, feed parsing and backups incremental; avoid whole-library JSON copies or retaining rich episode bodies in list state.
 - Load details on demand, bound rendered list windows and image caches, and reduce decorative rendering on low-RAM devices. Preserve user data and feature access.
+- When putting a build on the user's phone, install `:app:installDev`, then run the profile broadcast and `cmd package compile -f -m speed-profile` (see `android/README.md`), not `installDebug`. Debug builds can't be compiled ahead of time and feel laggy. Always update in place (`adb install -r`). Never uninstall Brink or clear its data, because that wipes the user's library.
 - Do not use `largeHeap` to hide memory regressions. Report physical low-end-device validation separately from host tests and Pixel checks.
 
 ## Android visual baseline

@@ -135,6 +135,14 @@ The installed Android Studio runtime works for this checkout: set `JAVA_HOME="/A
 ./gradlew :app:assembleBenchmark :app:testDebugUnitTest :app:lintDebug
 ```
 
+For everyday use on a phone, install the `dev` build rather than `debug`. A debuggable app can't be compiled ahead of time, so a debug install runs from the APK: about 1 s to cold start and 12–35% janky Inbox frames on a Pixel 7. `dev` uses the same code and signing but isn't debuggable. It cold starts in about 0.2 s, and Inbox scrolling is under 1% janky once compiled, about 2% before. It installs over debug and keeps the library. Use `debug` only for the debugger, Layout Inspector or `run-as`.
+
+```sh
+./gradlew :app:installDev
+adb shell am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE -n club.cred.brink/androidx.profileinstaller.ProfileInstallReceiver
+adb shell cmd package compile -f -m speed-profile club.cred.brink
+```
+
 Use `app/build/outputs/apk/benchmark/app-benchmark.apk` from a single build for design checks across phones and emulators. The APK includes the shared phone and tablet UI with release optimizations. Its local debug signature allows an in-place update of a Brink install signed with the same key. Version labels can match across builds, so compare the APK's SHA-256 checksum when checking whether two devices have the same package.
 
 For first-launch performance checks, sideload the APK and its matching Baseline Profile together so Android compiles startup and scroll paths at install time. This command uses the profile for Android 12 and later. For Android 9–11, use the `baselineProfiles/1` path listed in `output-metadata.json`. [Android Baseline Profile installation](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure)
