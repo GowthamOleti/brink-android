@@ -272,7 +272,10 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val shortcuts = BrinkPlayerButtonLayout.availableShortcuts(transcriptShortcutAvailable, shareAvailable)
         val controls: @Composable () -> Unit = {
             val seekState = rememberSliderState()
-            val duration = state.durationMs.coerceAtLeast(1).toFloat()
+            // Before the player is prepared (after a relaunch or an update) its duration is 0; the feed's length keeps the
+            // bar and the time left meaningful instead of a full bar and "−0:00".
+            val knownDuration = state.durationMs.takeIf { it > 0 } ?: state.current?.durationSeconds?.times(1_000L) ?: 0L
+            val duration = knownDuration.coerceAtLeast(1).toFloat()
             val livePosition = LocalBrinkPlaybackPosition.current
             val latestDuration by rememberUpdatedState(duration)
             // Push ticks straight into the slider instead of recomposing the whole control column.
@@ -364,7 +367,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                             waveSpeed = if (waveActive) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp)
                                     }
                                 }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = playbackPositionLabel })
-                            PlayerTimeLabels(seekPosition?.toLong(), state.durationMs, state.speed, state.playbackSettings)
+                            PlayerTimeLabels(seekPosition?.toLong(), knownDuration, state.speed, state.playbackSettings)
                         }
                     }) { openSpeed, openSleep ->
                     LazyRow(
