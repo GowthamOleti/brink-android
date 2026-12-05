@@ -37,11 +37,12 @@ internal fun watchHttps(raw: String): String? = runCatching {
 internal fun watchDigest(value: String): String = MessageDigest.getInstance("SHA-256")
     .digest(value.toByteArray()).joinToString("") { "%02x".format(Locale.ROOT, it) }
 
-internal data class WatchPodcast(val feed: String, val title: String, val author: String = "") {
+/** [artwork] is only ever a small cover link used to derive two colours; no image is kept. */
+internal data class WatchPodcast(val feed: String, val title: String, val author: String = "", val artwork: String = "") {
     val key get() = feed.trimEnd('/').lowercase(Locale.ROOT)
 
     fun wire() = JSONObject().put("kind", "follow").put("feedURL", feed).put("title", title)
-        .put("artistName", author).put("artworkURL", "").put("genres", org.json.JSONArray()).put("itunesID", 0)
+        .put("artistName", author).put("artworkURL", artwork).put("genres", org.json.JSONArray()).put("itunesID", 0)
         .put("followedAt", Instant.now().toString())
 }
 
@@ -77,6 +78,7 @@ internal object BrinkWatchCatalog {
     const val PAGE_SIZE = 30
     private const val DIRECTORY_BYTES = 512 * 1024
     private const val FEED_BYTES = 16 * 1024 * 1024
+    private const val COVER_BYTES = 512 * 1024
     private val region: String get() = Locale.getDefault().country.lowercase(Locale.ROOT)
         .takeIf { it.matches(Regex("[a-z]{2}")) } ?: "us"
 
@@ -107,6 +109,9 @@ internal object BrinkWatchCatalog {
         parseFeed(input, podcast, offset, resolved)
     }
 
+    /** The feed's cover link, read from the channel header only: the stream stops at the first episode. */
+    suspend fun cover(feed: String): String = get(feed, COVER_BYTES) { input, resolved -> parseCover(input, resolved) }
+
     private fun directory(document: JSONObject, rank: Map<String, Int> = emptyMap()): List<WatchPodcast> {
         val rows = document.optJSONArray("results") ?: return emptyList()
         return (0 until minOf(rows.length(), 40)).mapNotNull { index ->
@@ -114,7 +119,8 @@ internal object BrinkWatchCatalog {
             val feed = watchHttps(row.optString("feedUrl")) ?: return@mapNotNull null
             val title = row.optString("collectionName", row.optString("trackName")).trim().take(160)
             if (title.isBlank()) return@mapNotNull null
-            (rank[row.optString("collectionId")] ?: index) to WatchPodcast(feed, title, row.optString("artistName").take(160))
+            val artwork = watchHttps(row.optString("artworkUrl100").ifBlank { row.optString("artworkUrl60") }).orEmpty()
+            (rank[row.optString("collectionId")] ?: index) to WatchPodcast(feed, title, row.optString("artistName").take(160), artwork)
         }.sortedBy { it.first }.map { it.second }.distinctBy { it.key }
     }
 
@@ -145,6 +151,49 @@ internal object BrinkWatchCatalog {
         }
 
     private class PageComplete : SAXException()
+
+    /** `<itunes:image href>`, else RSS `<image><url>`; empty when the channel names no cover before its first item. */
+    internal fun parseCover(input: InputStream, resolved: String): String {
+        var href = ""
+        var url = ""
+        var depth = 0
+        var imageDepth = 0
+        var text: StringBuilder? = null
+        val handler = object : DefaultHandler() {
+            override fun startElement(uri: String, localName: String, qName: String, attrs: Attributes) {
+                val tag = localName.ifBlank { qName.substringAfter(':') }.lowercase(Locale.ROOT)
+                depth++
+                when {
+                    tag in setOf("item", "entry") -> throw PageComplete()
+                    tag == "image" && depth in 2..3 && imageDepth == 0 -> {
+                        attrs.getValue("href")?.takeIf(String::isNotBlank)?.let { href = it.trim(); throw PageComplete() }
+                        imageDepth = depth
+                    }
+                    tag == "url" && imageDepth > 0 && depth == imageDepth + 1 -> text = StringBuilder()
+                }
+            }
+            override fun characters(ch: CharArray, start: Int, length: Int) {
+                text?.let { if (it.length < 2048) it.append(ch, start, minOf(length, 2048 - it.length)) }
+            }
+            override fun endElement(uri: String, localName: String, qName: String) {
+                text?.let { if (url.isEmpty()) url = it.toString().trim(); text = null }
+                if (depth == imageDepth) imageDepth = 0
+                depth--
+            }
+        }
+        val xml = SAXParserFactory.newInstance().apply {
+            isNamespaceAware = true
+            runCatching { setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
+            runCatching { setFeature("http://xml.org/sax/features/external-general-entities", false) }
+            runCatching { setFeature("http://xml.org/sax/features/external-parameter-entities", false) }
+        }.newSAXParser().xmlReader
+        xml.contentHandler = handler
+        xml.errorHandler = handler
+        xml.entityResolver = org.xml.sax.EntityResolver { _, _ -> throw SAXException("External XML is disabled") }
+        try { xml.parse(InputSource(NoXmlDeclarations(input))) } catch (_: PageComplete) { /* The header is enough. */ }
+        return href.ifEmpty { url }.takeIf(String::isNotEmpty)
+            ?.let { runCatching { watchHttps(URI(resolved).resolve(it).toString()) }.getOrNull() }.orEmpty()
+    }
 
     /** Streams RSS/Atom attributes and short labels. Rich notes and all other item text are skipped. */
     internal fun parseFeed(input: InputStream, podcast: WatchPodcast, offset: Int, resolved: String = podcast.feed): WatchFeedPage {
@@ -195,6 +244,11 @@ internal object BrinkWatchCatalog {
                     }
                 } else if (itemDepth == 0 && depth in 2..3 && tag in setOf("title", "author", "managingeditor")) {
                     capture(tag)
+                } else if (itemDepth == 0 && depth in 2..3 && tag == "image" && show.artwork.isEmpty()) {
+                    // <itunes:image href>: the cover link only, for the show's colours.
+                    attrs.getValue("href")?.let { href ->
+                        runCatching { watchHttps(URI(resolved).resolve(href.trim()).toString()) }.getOrNull()
+                    }?.let { show = show.copy(artwork = it) }
                 }
             }
 

@@ -1,7 +1,6 @@
 package club.cred.brink.wear
 
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -11,22 +10,11 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.wear.compose.foundation.lazy.TransformingLazyColumnItemScope
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumnScope
-import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.CircularProgressIndicator
-import androidx.wear.compose.material3.FilledTonalButton
-import androidx.wear.compose.material3.ListHeader
-import androidx.wear.compose.material3.MaterialTheme
-import androidx.wear.compose.material3.SurfaceTransformation
-import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
-import androidx.wear.compose.material3.lazy.transformedHeight
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -47,26 +35,6 @@ private fun <T> watchLoad(vararg keys: Any?, read: suspend () -> T): WatchLoad<T
         catch (_: Exception) { WatchLoad.Failed }
     }
     return state
-}
-
-@Composable
-internal fun WatchCatalogRow(title: String, detail: String? = null, icon: Int? = null,
-    scope: TransformingLazyColumnItemScope, enabled: Boolean = true, onClick: () -> Unit) {
-    val motion = rememberTransformationSpec()
-    FilledTonalButton(onClick = onClick, enabled = enabled, transformation = with(scope) { SurfaceTransformation(motion) },
-        modifier = Modifier.fillMaxWidth().transformedHeight(scope, motion),
-        icon = icon?.let { { WatchIcon(it) } },
-        label = { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-        secondaryLabel = detail?.takeIf(String::isNotBlank)?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } })
-}
-
-internal fun TransformingLazyColumnScope.WatchHeader(title: String) {
-    item {
-        val motion = rememberTransformationSpec()
-        ListHeader(modifier = Modifier.transformedHeight(this, motion), transformation = SurfaceTransformation(motion)) {
-            Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        }
-    }
 }
 
 private fun TransformingLazyColumnScope.watchPageControls(offset: Int, more: Boolean, change: (Int) -> Unit) {
@@ -94,7 +62,7 @@ internal fun BrinkWatchDiscover(query: String?, onQuery: (String) -> Unit, onPod
             WatchLoad.Failed -> item { WatchCatalogRow(stringResource(R.string.brink_watch_try_again),
                 stringResource(R.string.brink_watch_catalog_error), scope = this) { retry++ } }
             is WatchLoad.Ready -> {
-                if (result.value.isEmpty()) item { Text(stringResource(R.string.brink_watch_no_podcasts)) }
+                if (result.value.isEmpty()) watchNote(R.string.brink_watch_no_podcasts)
                 result.value.forEach { podcast -> item(key = podcast.key) {
                     WatchCatalogRow(podcast.title, podcast.author, R.drawable.ic_library, this) { onPodcast(podcast) }
                 } }
@@ -112,10 +80,9 @@ internal fun BrinkWatchFollows(store: BrinkWatchCatalogStore, onDiscover: () -> 
     }
     val title = stringResource(R.string.brink_watch_follows)
     key(offset) {
-        ListScreen {
+        ListScreen(edgeButton = { WatchEdgeButton(stringResource(R.string.brink_watch_discover), R.drawable.ic_search, onClick = onDiscover) }) {
             WatchHeader(title)
-            if (rows.isEmpty() && offset == 0) item { WatchCatalogRow(stringResource(R.string.brink_watch_discover),
-                stringResource(R.string.brink_watch_follow_empty), R.drawable.ic_search, this, onClick = onDiscover) }
+            if (rows.isEmpty() && offset == 0) watchNote(R.string.brink_watch_follow_empty)
             rows.take(BrinkWatchCatalog.PAGE_SIZE).forEach { podcast -> item(key = podcast.key) {
                 WatchCatalogRow(podcast.title, podcast.author, R.drawable.ic_library, this) { onPodcast(podcast) }
             } }
@@ -149,12 +116,14 @@ internal fun BrinkWatchFeed(podcast: WatchPodcast, store: BrinkWatchCatalogStore
     }
     val loaded = (result as? WatchLoad.Ready)?.value
     val header = loaded?.first?.podcast ?: podcast
-    key(offset) {
+    val tones = rememberWatchTones(header.takeIf { loaded != null })
+    BrinkWatchArtworkTheme(tones) { key(offset) {
         ListScreen {
             WatchHeader(header.title)
             item {
                 WatchCatalogRow(stringResource(if (followed) R.string.brink_watch_unfollow else R.string.brink_watch_follow),
-                    scope = this, enabled = header.key.length <= 512) {
+                    icon = if (followed) R.drawable.ic_check else R.drawable.ic_library,
+                    scope = this, enabled = header.key.length <= 512, primary = !followed) {
                     coroutine.launch {
                         try {
                             withContext(Dispatchers.IO) { store.follow(header, !followed) }
@@ -164,7 +133,7 @@ internal fun BrinkWatchFeed(podcast: WatchPodcast, store: BrinkWatchCatalogStore
                     }
                 }
             }
-            message?.let { item { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) } }
+            message?.let { watchNote(it) }
             when (result) {
                 WatchLoad.Loading -> item { CircularProgressIndicator() }
                 WatchLoad.Failed -> item { WatchCatalogRow(stringResource(R.string.brink_watch_try_again),
@@ -173,7 +142,7 @@ internal fun BrinkWatchFeed(podcast: WatchPodcast, store: BrinkWatchCatalogStore
                     val (page, offline) = result.value
                     if (offline) item { WatchCatalogRow(stringResource(R.string.brink_watch_try_again),
                         stringResource(R.string.brink_watch_offline_episodes), scope = this) { refresh++ } }
-                    if (page.episodes.isEmpty()) item { Text(stringResource(R.string.brink_watch_no_episodes)) }
+                    if (page.episodes.isEmpty()) watchNote(R.string.brink_watch_no_episodes)
                     page.episodes.forEach { episode -> item(key = episode.id) {
                         WatchCatalogRow(episode.title, episode.durationMs.takeIf { it > 0 }?.let(BrinkWatchFormat::clock),
                             R.drawable.ic_play, this) { onEpisode(episode) }
@@ -182,7 +151,7 @@ internal fun BrinkWatchFeed(podcast: WatchPodcast, store: BrinkWatchCatalogStore
             }
             watchPageControls(offset, loaded?.first?.more == true) { offset = it }
         }
-    }
+    } }
 }
 
 @Composable
@@ -196,7 +165,7 @@ internal fun BrinkWatchListening(store: BrinkWatchCatalogStore, onEpisode: (Watc
     key(offset) {
         ListScreen {
             WatchHeader(title)
-            if (rows.isEmpty() && offset == 0) item { Text(stringResource(R.string.brink_watch_listening_empty)) }
+            if (rows.isEmpty() && offset == 0) watchNote(R.string.brink_watch_listening_empty)
             rows.take(BrinkWatchCatalog.PAGE_SIZE).forEach { item -> item(key = item.episode.id) {
                 WatchCatalogRow(item.episode.title,
                     if (item.position.completed) stringResource(R.string.brink_watch_finished) else BrinkWatchFormat.clock(item.position.resumeMs),
@@ -216,17 +185,18 @@ internal fun BrinkWatchStandaloneEpisode(id: String, store: BrinkWatchCatalogSto
     var message by rememberSaveable { mutableStateOf<Int?>(null) }
     val loaded = watchLoad(id, revision) { withContext(Dispatchers.IO) { store.episode(id)?.let { it to store.position(id) } } }
     val details = (loaded as? WatchLoad.Ready)?.value
-    ListScreen {
+    val tones = rememberWatchTones(details?.first?.podcast)
+    val play: (@Composable androidx.compose.foundation.layout.BoxScope.() -> Unit)? = details?.let { (_, position) ->
+        { WatchEdgeButton(stringResource(if (position.resumeMs > 0) R.string.brink_watch_resume else R.string.brink_watch_play),
+            R.drawable.ic_play) { onPlay(position.resumeMs) } }
+    }
+    BrinkWatchArtworkTheme(tones) { ListScreen(edgeButton = play) {
         if (details == null) {
-            item { Text(stringResource(if (loaded == WatchLoad.Loading) R.string.brink_watch_episode_loading else R.string.brink_watch_episode_missing)) }
+            if (loaded == WatchLoad.Loading) item { CircularProgressIndicator() } else watchNote(R.string.brink_watch_episode_missing)
         } else {
             val (episode, position) = details
             WatchHeader(episode.title)
-            item { Text(episode.podcast.title, style = MaterialTheme.typography.bodySmall, maxLines = 2) }
-            item {
-                Button(onClick = { onPlay(position.resumeMs) }, modifier = Modifier.fillMaxWidth(), icon = { WatchIcon(R.drawable.ic_play) },
-                    label = { Text(stringResource(if (position.resumeMs > 0) R.string.brink_watch_resume else R.string.brink_watch_play)) })
-            }
+            watchNote(episode.podcast.title)
             if (episode.canDownload || saved != null) item {
                 WatchCatalogRow(stringResource(if (saved == null) R.string.brink_watch_download else R.string.brink_watch_manage_download),
                     saved?.let(BrinkWatchFormat::saved), R.drawable.ic_download, this) {
@@ -242,9 +212,9 @@ internal fun BrinkWatchStandaloneEpisode(id: String, store: BrinkWatchCatalogSto
                     }
                 }
             }
-            message?.let { item { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) } }
+            message?.let { watchNote(it) }
         }
-    }
+    } }
 }
 
 @Composable
@@ -260,9 +230,9 @@ internal fun BrinkWatchCloudScreen() {
     ListScreen {
         WatchHeader(title)
         when {
-            !BrinkWatchCloud.available -> item { Text(stringResource(R.string.brink_watch_cloud_unavailable)) }
+            !BrinkWatchCloud.available -> watchNote(R.string.brink_watch_cloud_unavailable)
             !connected || status == WatchCloudStatus.Reconnect -> item {
-                WatchCatalogRow(stringResource(R.string.brink_watch_google_sign_in), scope = this, enabled = !busy && activity != null) {
+                WatchCatalogRow(stringResource(R.string.brink_watch_google_sign_in), scope = this, enabled = !busy && activity != null, pastel = BrinkWatchPastels.LAVENDER) {
                     val host = activity ?: return@WatchCatalogRow
                     coroutine.launch {
                         busy = true
@@ -282,12 +252,12 @@ internal fun BrinkWatchCloudScreen() {
                     WatchCloudStatus.Failed -> R.string.brink_watch_cloud_failed
                     else -> R.string.brink_watch_cloud_waiting
                 }
-                WatchCatalogRow(stringResource(R.string.brink_watch_cloud_now), stringResource(statusLabel),
+                WatchCatalogRow(stringResource(R.string.brink_watch_cloud_now), stringResource(statusLabel), pastel = BrinkWatchPastels.SKY,
                     scope = this, enabled = status != WatchCloudStatus.Syncing) { BrinkWatchCloud.syncNow(context) }
             }
         }
         if (connected) item {
-            WatchCatalogRow(stringResource(R.string.brink_watch_cloud_disconnect), scope = this, enabled = !busy) {
+            WatchCatalogRow(stringResource(R.string.brink_watch_cloud_disconnect), scope = this, enabled = !busy, pastel = BrinkWatchPastels.BLUSH) {
                 coroutine.launch {
                     busy = true
                     try { BrinkWatchCloud.disconnect(context); connected = false }
@@ -297,6 +267,6 @@ internal fun BrinkWatchCloudScreen() {
                 }
             }
         }
-        if (failed) item { Text(stringResource(R.string.brink_watch_cloud_sign_in_error)) }
+        if (failed) watchNote(R.string.brink_watch_cloud_sign_in_error)
     }
 }

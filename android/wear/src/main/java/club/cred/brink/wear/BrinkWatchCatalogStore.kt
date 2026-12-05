@@ -41,6 +41,10 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
 
+    /** The cover link a followed show was saved with, so its episodes can find the show's colours. */
+    fun followedArtwork(key: String): String =
+        entity(readableDatabase, "follow", key)?.takeIf { !it.deleted }?.let { podcast(it.value)?.artwork }.orEmpty()
+
     fun followed(podcast: WatchPodcast): Boolean = entity(readableDatabase, "follow", podcast.key)?.deleted == false
 
     fun follow(podcast: WatchPodcast, enabled: Boolean) = write(publish = true) {
@@ -242,7 +246,8 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
     }
 
     private fun podcast(value: JSONObject): WatchPodcast? = watchHttps(value.optString("feedURL"))?.let { url ->
-        WatchPodcast(url, value.optString("title").take(160).ifBlank { url }, value.optString("artistName").take(160))
+        WatchPodcast(url, value.optString("title").take(160).ifBlank { url }, value.optString("artistName").take(160),
+            watchHttps(value.optString("artworkURL")).orEmpty())
     }
 
     private fun position(value: JSONObject) = WatchPosition(value.optLong("positionMs").coerceAtLeast(0), value.optBoolean("completed"))

@@ -30,7 +30,6 @@
     <string name="brink_watch_try_again">Try again</string>
     <string name="brink_watch_catalog_error">Couldn’t load podcasts. Check your watch’s connection.</string>
     <string name="brink_watch_offline_episodes">Showing saved episode listings</string>
-    <string name="brink_watch_episode_loading">Loading episode…</string>
     <string name="brink_watch_episode_missing">Episode unavailable. Reopen the podcast to refresh its feed.</string>
     <string name="brink_watch_listening">Listening history</string>
     <string name="brink_watch_listening_empty">Episodes you play on your watch or sync appear here.</string>
@@ -54,4 +53,40 @@
     <string name="brink_watch_cloud_now">Sync library now</string>
     <string name="brink_watch_cloud_disconnect">Disconnect library sync</string>
     <string name="brink_watch_cloud_sign_in_error">Couldn’t connect. Check your network and use the Google account for this library.</string>
+    <string name="brink_watch_more">More</string>
+    <string name="brink_watch_nothing_playing">Nothing playing on the watch</string>
+    <string name="brink_watch_save">Save</string>
+    <string name="brink_watch_saved">Saved</string>
+    <string name="brink_watch_reconnecting">Reconnecting…</string>
+    <string name="brink_watch_playback">Playback</string>
+    <string name="brink_watch_speed">Speed</string>
+    <string name="brink_watch_speed_value">%1$s×</string>
+    <string name="brink_watch_slower">Slower</string>
+    <string name="brink_watch_faster">Faster</string>
+    <string name="brink_watch_audio_effects">Audio effects</string>
+    <string name="brink_watch_trim_silence">Trim silence</string>
+    <string name="brink_watch_volume_boost">Volume boost</string>
+    <string name="brink_watch_where_supported">Where supported</string>
+    <string name="brink_watch_volume">Volume</string>
+    <string name="brink_watch_volume_down">Volume down</string>
+    <string name="brink_watch_volume_up">Volume up</string>
+    <string name="brink_watch_sleep_timer">Sleep timer</string>
+    <string name="brink_watch_sleep_off">Off</string>
+    <string name="brink_watch_sleep_end">End of episode</string>
+    <plurals name="brink_watch_sleep_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="brink_watch_sleep_left">
+        <item quantity="one">%1$d min left</item>
+        <item quantity="other">%1$d min left</item>
+    </plurals>
+    <string name="brink_watch_continue_on_phone">Continue on phone</string>
+    <string name="brink_watch_play_on_phone">Play on phone</string>
+    <string name="brink_watch_remove">Remove</string>
+    <string name="brink_watch_remove_title">Remove from watch?</string>
+    <string name="brink_watch_remove_body">The downloaded audio is deleted from this watch.</string>
+    <string name="brink_watch_cancel_download">Cancel download</string>
+    <string name="brink_watch_mark_played">Mark played on watch</string>
+    <string name="brink_watch_mark_unplayed">Mark unplayed on watch</string>
 </resources>

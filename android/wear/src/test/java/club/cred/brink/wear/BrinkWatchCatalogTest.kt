@@ -6,6 +6,22 @@ import org.junit.Test
 class BrinkWatchCatalogTest {
     private val podcast = WatchPodcast("https://example.com/shows/feed.xml", "Directory title")
 
+    @Test fun coversComeFromTheChannelHeaderOnly() {
+        val itunes = """<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Show</title>
+            <image><url>https://example.com/rss.jpg</url></image><itunes:image href="art/cover.jpg"/>
+            <item><itunes:image href="https://example.com/episode.jpg"/></item></channel></rss>"""
+        assertEquals("https://example.com/shows/art/cover.jpg", BrinkWatchCatalog.parseCover(itunes.byteInputStream(), podcast.feed))
+        val rss = """<rss><channel><image><url>https://example.com/rss.jpg</url><title>Show</title></image><item/></channel></rss>"""
+        assertEquals("https://example.com/rss.jpg", BrinkWatchCatalog.parseCover(rss.byteInputStream(), podcast.feed))
+        // An episode's own image is not the show's cover, and parsing stops before reading the episodes.
+        val none = """<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Show</title>
+            <item><itunes:image href="https://example.com/episode.jpg"/></item>${"<item><title>x</title></item>".repeat(5000)}</channel></rss>"""
+        assertEquals("", BrinkWatchCatalog.parseCover(none.byteInputStream(), podcast.feed))
+        // Plain-http covers are fetched over https, like every other watch request.
+        assertEquals("https://example.com/a.jpg", BrinkWatchCatalog.parseCover(
+            """<rss><channel><image><url>http://example.com/a.jpg</url></image></channel></rss>""".byteInputStream(), podcast.feed))
+    }
+
     @Test fun feedPagesKeepOnlyTheRequestedPlayableEntries() {
         val items = (1..65).joinToString("") { index ->
             """<item><title>Episode $index</title><guid>episode-$index</guid>

@@ -32,6 +32,14 @@ data class BrinkLocalState(
     val playbackError: Boolean = false,
 )
 
+/**
+ * Whether the watch player should show Pause. While the Wear OS output guard holds playback (no headphones or speaker
+ * picked yet), Media3 keeps playWhenReady on but plays nothing, so the watch shows Play until audio can start.
+ */
+internal fun watchPlaying(playWhenReady: Boolean, playbackState: Int, error: Boolean, suppression: Int) =
+    playWhenReady && playbackState != Player.STATE_ENDED && !error &&
+        suppression != Player.PLAYBACK_SUPPRESSION_REASON_UNSUITABLE_AUDIO_OUTPUT
+
 /** Activity-scoped controller for the watch's own playback service; released when the activity stops. */
 class BrinkLocalPlayer(context: Context) {
     private val app = context.applicationContext
@@ -84,7 +92,10 @@ class BrinkLocalPlayer(context: Context) {
     }
 
     fun toggle() = withController {
-        if ((it.isPlaying || it.playWhenReady) && it.playerError == null) it.pause() else {
+        if (it.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_UNSUITABLE_AUDIO_OUTPUT) {
+            // Held for an output: Play asks again, which reopens the system output switcher.
+            it.pause(); it.play()
+        } else if ((it.isPlaying || it.playWhenReady) && it.playerError == null) it.pause() else {
             if (it.playbackState == Player.STATE_ENDED) it.seekTo(0)
             if (it.playbackState == Player.STATE_IDLE) it.prepare()
             it.play()
@@ -130,7 +141,8 @@ class BrinkLocalPlayer(context: Context) {
         val item = player.currentMediaItem
         local.value = item?.let {
             BrinkLocalState(it.mediaId, it.mediaMetadata.title?.toString().orEmpty(), it.mediaMetadata.artist?.toString().orEmpty(),
-                player.playWhenReady && player.playbackState != Player.STATE_ENDED && player.playerError == null, player.currentPosition.coerceAtLeast(0),
+                watchPlaying(player.playWhenReady, player.playbackState, player.playerError != null, player.playbackSuppressionReason),
+                player.currentPosition.coerceAtLeast(0),
                 player.duration.coerceAtLeast(0), player.playbackParameters.speed, BrinkWatchControls.timer(app),
                 BrinkWatchControls.trim(app), BrinkWatchControls.boost(app), player.isCurrentMediaItemSeekable, player.playerError != null)
         }

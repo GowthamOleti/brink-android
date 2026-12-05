@@ -2,63 +2,39 @@ package club.cred.brink.wear
 
 import android.net.Uri
 import android.os.Bundle
-import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
-import androidx.wear.compose.foundation.lazy.TransformingLazyColumnScope
-import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
+import androidx.wear.compose.material3.AlertDialog
+import androidx.wear.compose.material3.AlertDialogDefaults
 import androidx.wear.compose.material3.AppScaffold
-import androidx.wear.compose.material3.Button
-import androidx.wear.compose.material3.ButtonDefaults
-import androidx.wear.compose.material3.FilledTonalButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.LinearProgressIndicator
-import androidx.wear.compose.material3.ListHeader
-import androidx.wear.compose.material3.MaterialTheme
-import androidx.wear.compose.material3.ScreenScaffold
-import androidx.wear.compose.material3.ScrollIndicator
-import androidx.wear.compose.material3.Slider
-import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
-import androidx.wear.compose.material3.lazy.transformedHeight
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
-import club.cred.brink.wear.protocol.BrinkRemoteCommand
 import club.cred.brink.wear.protocol.BrinkRemoteEpisode
-import club.cred.brink.wear.protocol.BrinkRemotePhase
 import club.cred.brink.wear.protocol.BrinkWearProtocol
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -118,7 +94,8 @@ private fun BrinkWatchApp(phone: BrinkPhoneRemote, local: BrinkLocalPlayer, libr
     val browse by phone.browseState.collectAsStateWithLifecycle()
     val currentEntry by nav.currentBackStackEntryFlow.collectAsStateWithLifecycle(initialValue = nav.currentBackStackEntry)
     fun openBrowse(node: String, title: String) = nav.navigate("browse/${Uri.encode(node)}/${Uri.encode(title)}")
-    fun openPodcast(podcast: WatchPodcast) = nav.navigate("show/${Uri.encode(podcast.feed)}/${Uri.encode(podcast.title)}")
+    fun openPodcast(podcast: WatchPodcast) =
+        nav.navigate("show/${Uri.encode(podcast.feed)}/${Uri.encode(podcast.title)}?art=${Uri.encode(podcast.artwork)}")
     fun openEpisode(episode: WatchPodcastEpisode) {
         coroutine.launch {
             try {
@@ -154,9 +131,11 @@ private fun BrinkWatchApp(phone: BrinkPhoneRemote, local: BrinkLocalPlayer, libr
             }
             composable(Routes.FOLLOWS) { BrinkWatchFollows(catalog, { nav.navigate(Routes.DISCOVER) }, ::openPodcast) }
             composable(Routes.LISTENING) { BrinkWatchListening(catalog, ::openEpisode) }
-            composable("show/{feed}/{title}") { entry ->
+            composable("show/{feed}/{title}?art={art}",
+                arguments = listOf(androidx.navigation.navArgument("art") { defaultValue = "" })) { entry ->
                 val feed = entry.arguments?.getString("feed")?.let(::watchHttps)
-                if (feed != null) BrinkWatchFeed(WatchPodcast(feed, entry.arguments?.getString("title") ?: feed), catalog, ::openEpisode)
+                val art = entry.arguments?.getString("art")?.let(::watchHttps).orEmpty()
+                if (feed != null) BrinkWatchFeed(WatchPodcast(feed, entry.arguments?.getString("title") ?: feed, artwork = art), catalog, ::openEpisode)
             }
             composable("standalone/{id}") { entry ->
                 val id = entry.arguments?.getString("id").orEmpty()
@@ -201,8 +180,9 @@ private fun BrinkWatchApp(phone: BrinkPhoneRemote, local: BrinkLocalPlayer, libr
                 val episode = saved.firstOrNull { it.id == id } ?: id?.let(library::find)
                 val context = androidx.compose.ui.platform.LocalContext.current
                 val standalone = id?.startsWith("resume:") == true
+                val tones = rememberWatchTones(rememberWatchShow(catalog, id))
                 if (episode == null) LaunchedEffect(Unit) { nav.popBackStack() }
-                else EpisodeScreen(episode,
+                else BrinkWatchArtworkTheme(tones) { EpisodeScreen(episode,
                     message = remote.message.takeUnless { standalone },
                     onPlay = {
                         coroutine.launch {
@@ -229,64 +209,34 @@ private fun BrinkWatchApp(phone: BrinkPhoneRemote, local: BrinkLocalPlayer, libr
                         local.forget(episode.id); library.remove(episode.id)
                         if (standalone) coroutine.launch(Dispatchers.IO) { catalog.unpin(episode.id) }
                         nav.popBackStack()
-                    })
+                    }) }
             }
             composable(Routes.PLAYER) {
-                val companion = localState?.id?.startsWith("resume:") != true
-                LocalPlayerScreen(localState, local, remote.message.takeIf { companion },
-                    companion && remote.link == BrinkPhoneLink.Connected && remote.actionsSupported,
-                    onPhone = { id, position -> local.pauseIfPlaying(id); phone.handoff(id, position) },
-                    options = { nav.navigate(Routes.OPTIONS) })
+                // The player and its settings take the playing show's artwork colours.
+                BrinkWatchArtworkTheme(rememberWatchTones(rememberWatchShow(catalog, localState?.id))) { LocalPlayerScreen(localState, local, options = { nav.navigate(Routes.OPTIONS) }) }
             }
             composable(Routes.SETTINGS) {
                 BrinkWatchSettingsScreen(remote, saved.any { !it.id.startsWith("resume:") }) { nav.navigate(Routes.CLOUD) }
             }
             composable(Routes.CLOUD) { BrinkWatchCloudScreen() }
             composable(Routes.OPTIONS) {
-                ListScreen {
-                    item { ListHeader { Text("Watch playback") } }
-                    item { Text("Speed", style = MaterialTheme.typography.titleSmall) }
-                    item { Text("${localState?.speed ?: 1f}×", style = MaterialTheme.typography.titleMedium) }
-                    item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        FilledTonalButton(onClick = { local.speed(BrinkWatchControlPolicy.adjustSpeed(localState?.speed ?: 1f, -1)) },
-                            modifier = Modifier.weight(1f), label = { Text("−0.1×") })
-                        FilledTonalButton(onClick = { local.speed(BrinkWatchControlPolicy.adjustSpeed(localState?.speed ?: 1f, 1)) },
-                            modifier = Modifier.weight(1f), label = { Text("+0.1×") })
-                    } }
-                    BrinkWatchControlPolicy.speeds.forEach { speed -> item {
-                        FilledTonalButton(onClick = { local.speed(speed) }, modifier = Modifier.fillMaxWidth(),
-                            label = { Text("${speed}×" + if (localState?.speed == speed) " · selected" else "") })
-                    } }
-                    item { ListHeader { Text("Audio effects") } }
-                    item { FilledTonalButton(onClick = { local.effects(localState?.trimSilence != true, localState?.volumeBoost == true) },
-                        modifier = Modifier.fillMaxWidth(), label = { Text("Trim silence") },
-                        secondaryLabel = { Text(if (localState?.trimSilence == true) "On" else "Off") }) }
-                    item { FilledTonalButton(onClick = { local.effects(localState?.trimSilence == true, localState?.volumeBoost != true) },
-                        modifier = Modifier.fillMaxWidth(), label = { Text("Volume boost") },
-                        secondaryLabel = { Text(if (localState?.volumeBoost == true) "On · where supported" else "Off") }) }
-                    item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        FilledTonalButton(onClick = { local.volume(false) }, modifier = Modifier.weight(1f), label = { Text("Volume −") })
-                        FilledTonalButton(onClick = { local.volume(true) }, modifier = Modifier.weight(1f), label = { Text("Volume +") })
-                    } }
-                    item { Text("Sleep timer", style = MaterialTheme.typography.titleSmall) }
-                    listOf(-1, 10, 15, 30, 45, 60, 90, 0).forEach { minutes -> item {
-                        FilledTonalButton(onClick = { local.sleep(minutes); nav.popBackStack() }, modifier = Modifier.fillMaxWidth(),
-                            label = { Text(when (minutes) { -1 -> "End of episode"; 0 -> "Cancel timer"; else -> "$minutes minutes" }) })
-                    } }
-                }
+                val companion = localState?.id?.startsWith("resume:") != true
+                BrinkWatchArtworkTheme(rememberWatchTones(rememberWatchShow(catalog, localState?.id))) { PlayerOptionsScreen(localState, local, remote.message.takeIf { companion },
+                    canHandoff = companion && remote.link == BrinkPhoneLink.Connected && remote.actionsSupported,
+                    onPhone = { id, position -> local.pauseIfPlaying(id); phone.handoff(id, position) },
+                    onTimerSet = { nav.popBackStack() }) }
             }
         }
     }
 }
 
+/** The watch-catalog show behind an episode id. Phone library episodes carry no feed, so they stay monochrome. */
 @Composable
-internal fun ListScreen(content: TransformingLazyColumnScope.() -> Unit) {
-    val state = rememberTransformingLazyColumnState()
-    val capturingScroll = androidx.compose.ui.platform.LocalScrollCaptureInProgress.current
-    ScreenScaffold(scrollState = state, scrollIndicator = { if (!capturingScroll) ScrollIndicator(state) }) { padding ->
-        TransformingLazyColumn(state = state, contentPadding = padding, verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.fillMaxWidth(), content = content)
+private fun rememberWatchShow(catalog: BrinkWatchCatalogStore, id: String?): WatchPodcast? {
+    val show by androidx.compose.runtime.produceState<WatchPodcast?>(null, id) {
+        value = id?.takeIf { it.startsWith("resume:") }?.let { withContext(Dispatchers.IO) { runCatching { catalog.episode(it)?.podcast }.getOrNull() } }
     }
+    return show
 }
 
 @Composable
@@ -297,18 +247,12 @@ internal fun WatchIcon(id: Int, description: String? = null, modifier: Modifier 
 private fun HomeScreen(remote: BrinkPhoneUi, savedCount: Int, local: BrinkLocalState?,
     onPhone: () -> Unit, onUpNext: () -> Unit, onWatch: () -> Unit, onBrowse: () -> Unit, onSearch: () -> Unit,
     onDiscover: () -> Unit, onFollows: () -> Unit, onListening: () -> Unit, onLocal: () -> Unit, onSettings: () -> Unit) {
-    val motion = rememberTransformationSpec()
     ListScreen {
-        item {
-            ListHeader(modifier = Modifier.transformedHeight(this, motion), transformation = SurfaceTransformation(motion)) {
-                Text(stringResource(R.string.app_name))
-            }
-        }
+        WatchHeader(R.string.app_name)
+        // Most relevant first: whatever is playing now is the one filled row on the screen.
         if (local != null) item {
-            Button(onClick = onLocal, modifier = Modifier.fillMaxWidth().transformedHeight(this, motion),
-                transformation = SurfaceTransformation(motion), icon = { WatchIcon(R.drawable.ic_watch) },
-                label = { Text(local.title.ifBlank { "On this watch" }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                secondaryLabel = { Text(if (local.playing) "Playing on watch" else "Paused on watch") })
+            WatchCatalogRow(local.title.ifBlank { "On this watch" }, if (local.playing) "Playing on watch" else "Paused on watch",
+                R.drawable.ic_watch, this, primary = true, onClick = onLocal)
         }
         item { WatchCatalogRow(stringResource(R.string.brink_watch_discover), icon = R.drawable.ic_search, scope = this, onClick = onDiscover) }
         item { WatchCatalogRow(stringResource(R.string.brink_watch_follows), icon = R.drawable.ic_library, scope = this, onClick = onFollows) }
@@ -318,94 +262,22 @@ private fun HomeScreen(remote: BrinkPhoneUi, savedCount: Int, local: BrinkLocalS
                 stringResource(R.string.brink_watch_saved_count, savedCount, BrinkWatchStoragePolicy.MAX_EPISODES),
                 R.drawable.ic_download, this, onClick = onWatch)
         }
-        item { BrinkWatchSettingsLink(onSettings) }
         item {
-            val state = remote.state
-            Button(onClick = onPhone, modifier = Modifier.fillMaxWidth().transformedHeight(this, motion),
-                transformation = SurfaceTransformation(motion), icon = { WatchIcon(R.drawable.ic_phone) },
-                label = { Text(state?.current?.title ?: "Phone", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                secondaryLabel = { Text(phoneLine(remote), maxLines = 1) })
+            WatchCatalogRow(remote.state?.current?.title ?: "Phone", phoneLine(remote), R.drawable.ic_phone, this,
+                primary = local == null && remote.state?.phase?.pauses == true, onClick = onPhone)
         }
         if (remote.browseSupported) item {
-            FilledTonalButton(onClick = onBrowse, modifier = Modifier.fillMaxWidth().transformedHeight(this, motion),
-                transformation = SurfaceTransformation(motion), icon = { WatchIcon(R.drawable.ic_library) },
-                label = { Text(stringResource(R.string.brink_watch_phone_library)) })
+            WatchCatalogRow(stringResource(R.string.brink_watch_phone_library), icon = R.drawable.ic_library, scope = this, onClick = onBrowse)
         }
         if (remote.searchSupported) item {
-            FilledTonalButton(onClick = onSearch, modifier = Modifier.fillMaxWidth().transformedHeight(this, motion),
-                transformation = SurfaceTransformation(motion), icon = { WatchIcon(R.drawable.ic_search) },
-                label = { Text(stringResource(R.string.brink_watch_search_library)) })
+            WatchCatalogRow(stringResource(R.string.brink_watch_search_library), icon = R.drawable.ic_search, scope = this, onClick = onSearch)
         }
         item {
             val count = remote.state?.upNextTotal ?: 0
-            FilledTonalButton(onClick = onUpNext, modifier = Modifier.fillMaxWidth().transformedHeight(this, motion),
-                transformation = SurfaceTransformation(motion), icon = { WatchIcon(R.drawable.ic_up_next) },
-                label = { Text("Up Next") }, secondaryLabel = { Text(if (count == 1) "1 episode" else "$count episodes") })
+            WatchCatalogRow("Up Next", if (count == 1) "1 episode" else "$count episodes", R.drawable.ic_up_next, this, onClick = onUpNext)
         }
+        item { BrinkWatchSettingsLink(this, onSettings) }
     }
-}
-
-private fun phoneLine(remote: BrinkPhoneUi): String = when (remote.link) {
-    BrinkPhoneLink.Searching -> "Looking for your phone…"
-    BrinkPhoneLink.NoPhone -> "Open Brink on your phone"
-    BrinkPhoneLink.Unreachable -> "Phone not reachable"
-    BrinkPhoneLink.Connected -> remote.state?.phase?.let(BrinkWatchFormat::phase) ?: "Connected"
-}
-
-@Composable
-private fun rememberNow(running: Boolean): Long {
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-    LaunchedEffect(running, lifecycle) {
-        if (running) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            while (true) { now = SystemClock.elapsedRealtime(); delay(1_000) }
-        }
-    }
-    return if (running) now else SystemClock.elapsedRealtime()
-}
-
-@Composable
-private fun PhoneScreen(remote: BrinkPhoneUi, send: (BrinkRemoteCommand) -> Unit,
-    saved: List<BrinkWatchEpisode>, onSave: (BrinkRemoteEpisode, Long) -> Unit) {
-    val state = remote.state
-    val now = rememberNow(state?.phase == BrinkRemotePhase.Playing)
-    ListScreen {
-        item {
-            Text(state?.current?.title ?: phoneLine(remote), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center,
-                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
-        }
-        item {
-            val line = if (remote.stale(now)) "Reconnecting…" else state?.current?.showTitle ?: phoneLine(remote)
-            Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
-        }
-        remote.message?.let { message -> item { Text(message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall) } }
-        if (state?.current != null) {
-            item {
-                BrinkWatchTransport(pauses = state.phase.pauses, enabled = remote.link == BrinkPhoneLink.Connected && !remote.stale(now),
-                    positionMs = remote.position(now), durationMs = state.durationMs,
-                    onBack = { send(BrinkRemoteCommand.SkipBack) }, onForward = { send(BrinkRemoteCommand.SkipForward) },
-                    onToggle = { send(if (state.phase.pauses) BrinkRemoteCommand.Pause else BrinkRemoteCommand.Play) })
-            }
-            item { PlaybackTime(remote.position(now), state.durationMs) }
-            item {
-                val current = requireNotNull(state.current)
-                val exists = saved.any { it.id == current.id }
-                FilledTonalButton(onClick = { onSave(current, remote.position(SystemClock.elapsedRealtime())) },
-                    enabled = !exists && (current.downloadable || remote.peerSupported) && saved.size < BrinkWatchStoragePolicy.MAX_EPISODES,
-                    modifier = Modifier.fillMaxWidth(), icon = { WatchIcon(R.drawable.ic_download) },
-                    label = { Text(if (exists) "Saved on watch" else "Save current episode") })
-            }
-        }
-    }
-}
-
-@Composable
-private fun PlaybackTime(positionMs: Long, durationMs: Long) {
-    val position = BrinkWatchFormat.clock(positionMs)
-    val time = if (durationMs > 0) stringResource(R.string.brink_watch_playback_position, position, BrinkWatchFormat.clock(durationMs)) else position
-    Text(time, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
@@ -413,145 +285,103 @@ private fun UpNextScreen(remote: BrinkPhoneUi, saved: List<BrinkWatchEpisode>, o
     val state = remote.state
     val full = saved.size >= BrinkWatchStoragePolicy.MAX_EPISODES
     ListScreen {
-        item { ListHeader { Text("Up Next") } }
-        remote.message?.let { message -> item { Text(message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall) } }
+        WatchHeader("Up Next")
+        remote.message?.let { watchNote(it) }
         val upNext = state?.upNext.orEmpty()
-        if (upNext.isEmpty()) item {
-            Text(if (remote.link == BrinkPhoneLink.Connected) "Up Next on your phone is empty" else phoneLine(remote),
-                textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
-        }
+        if (upNext.isEmpty()) watchNote(if (remote.link == BrinkPhoneLink.Connected) "Up Next on your phone is empty" else phoneLine(remote))
         upNext.forEach { episode ->
             item(key = episode.id) {
                 val existing = saved.firstOrNull { it.id == episode.id }
                 val canSave = existing != null || ((episode.downloadable || remote.peerSupported) && !full)
-                FilledTonalButton(onClick = { onEpisode(episode) }, enabled = canSave, modifier = Modifier.fillMaxWidth(),
-                    icon = { WatchIcon(if (existing?.state == BrinkWatchDownloadState.Ready) R.drawable.ic_play else R.drawable.ic_download, null) },
-                    label = { Text(episode.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                    secondaryLabel = {
-                        Text(if (existing == null && (episode.downloadable || remote.peerSupported) && full) "Watch is full"
-                            else if (existing == null && !episode.downloadable && remote.peerSupported) "Copy phone download"
-                            else BrinkWatchFormat.queued(episode, existing), maxLines = 1)
-                    })
+                WatchCatalogRow(episode.title,
+                    if (existing == null && (episode.downloadable || remote.peerSupported) && full) "Watch is full"
+                    else if (existing == null && !episode.downloadable && remote.peerSupported) "Copy phone download"
+                    else BrinkWatchFormat.queued(episode, existing),
+                    if (existing?.state == BrinkWatchDownloadState.Ready) R.drawable.ic_play else R.drawable.ic_download,
+                    this, enabled = canSave) { onEpisode(episode) }
             }
         }
         if (remote.link == BrinkPhoneLink.Connected && remote.actionsSupported && upNext.isNotEmpty()) {
-            item { ListHeader { Text("Play on phone") } }
+            WatchHeader(R.string.brink_watch_play_on_phone)
             upNext.forEach { episode -> item(key = "phone-${episode.id}") {
-                FilledTonalButton(onClick = { onPhone(episode.id) }, modifier = Modifier.fillMaxWidth(),
-                    icon = { WatchIcon(R.drawable.ic_phone, null) }, label = { Text(episode.title, maxLines = 2, overflow = TextOverflow.Ellipsis) })
+                WatchCatalogRow(episode.title, icon = R.drawable.ic_phone, scope = this) { onPhone(episode.id) }
             } }
         }
         val more = (state?.upNextTotal ?: 0) - upNext.size
-        if (more > 0) item {
-            Text("+$more more on your phone", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        if (more > 0) watchNote("+$more more on your phone")
     }
 }
 
 @Composable
 private fun WatchScreen(saved: List<BrinkWatchEpisode>, onSettings: () -> Unit, onEpisode: (BrinkWatchEpisode) -> Unit) {
     ListScreen {
-        item { ListHeader { Text("On watch") } }
-        if (saved.isEmpty()) item {
-            Text("Save episodes from Up Next to listen without your phone. Connect Bluetooth headphones to play.",
-                textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
-        }
+        WatchHeader(R.string.brink_watch_downloads)
+        if (saved.isEmpty()) watchNote("Save episodes from Up Next to listen without your phone. Connect Bluetooth headphones to play.")
         saved.forEach { entry ->
             item(key = entry.id) {
-                FilledTonalButton(onClick = { onEpisode(entry) }, modifier = Modifier.fillMaxWidth(),
-                    icon = { WatchIcon(if (entry.state == BrinkWatchDownloadState.Ready) R.drawable.ic_check else R.drawable.ic_download, null) },
-                    label = { Text(entry.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                    secondaryLabel = { Text(BrinkWatchFormat.saved(entry), maxLines = 1) })
+                WatchCatalogRow(entry.title, BrinkWatchFormat.saved(entry),
+                    if (entry.state == BrinkWatchDownloadState.Ready) R.drawable.ic_check else R.drawable.ic_download, this) { onEpisode(entry) }
             }
         }
-        item { BrinkWatchSettingsLink(onSettings) }
+        item { BrinkWatchSettingsLink(this, onSettings) }
     }
 }
 
 @Composable
 private fun EpisodeScreen(episode: BrinkWatchEpisode, message: String?, onPlay: () -> Unit, onRetry: () -> Unit, onDelete: () -> Unit,
     onPlayed: () -> Unit, onKeepWatch: () -> Unit, onUsePhone: () -> Unit, onPhone: (() -> Unit)? = null) {
-    ListScreen {
-        item {
-            Text(episode.title, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, maxLines = 3,
-                overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
-        }
-        item {
-            Text(BrinkWatchFormat.saved(episode), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-        }
+    var confirmRemove by rememberSaveable { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
+    val ready = episode.state == BrinkWatchDownloadState.Ready
+    val failed = episode.state == BrinkWatchDownloadState.Failed
+    val edge: (@Composable BoxScope.() -> Unit)? = when {
+        ready -> ({ WatchEdgeButton(stringResource(if (episode.positionMs > 0 && !episode.completed) R.string.brink_watch_resume else R.string.brink_watch_play),
+            R.drawable.ic_play, onClick = onPlay) })
+        failed -> ({ WatchEdgeButton(stringResource(R.string.brink_watch_try_again), R.drawable.ic_download, onClick = onRetry) })
+        else -> null
+    }
+    ListScreen(edgeButton = edge) {
+        WatchHeader(episode.title)
+        watchNote(BrinkWatchFormat.saved(episode))
         if (episode.state == BrinkWatchDownloadState.Downloading && episode.totalBytes > 0) item {
-            LinearProgressIndicator(progress = { episode.progress }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
-        }
-        if (episode.state == BrinkWatchDownloadState.Ready) item {
-            Button(onClick = onPlay, modifier = Modifier.fillMaxWidth(), icon = { WatchIcon(R.drawable.ic_play, null) },
-                label = { Text(if (episode.positionMs > 0 && !episode.completed) "Resume" else "Play") })
+            LinearProgressIndicator(progress = { episode.progress }, modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkWatchScreen.textMargin()))
         }
         if (onPhone != null) item {
-            FilledTonalButton(onClick = onPhone, modifier = Modifier.fillMaxWidth(), icon = { WatchIcon(R.drawable.ic_phone, null) },
-                label = { Text(if (episode.resumeMs > 0) "Continue on phone" else "Play on phone") })
+            WatchCatalogRow(stringResource(if (episode.resumeMs > 0) R.string.brink_watch_continue_on_phone else R.string.brink_watch_play_on_phone),
+                icon = R.drawable.ic_phone, scope = this, onClick = onPhone)
         }
-        message?.let { item { Text(it, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall) } }
+        message?.let { watchNote(it) }
         when (episode.syncStatus) {
             club.cred.brink.wear.protocol.BrinkPeerStatus.Conflict -> {
-                item { Text("This episode changed on both devices. Choose the position to keep.", textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall) }
-                item { FilledTonalButton(onClick = onKeepWatch, modifier = Modifier.fillMaxWidth(), label = { Text("Keep watch position") }) }
-                item { FilledTonalButton(onClick = onUsePhone, modifier = Modifier.fillMaxWidth(), label = { Text("Use phone position") }) }
+                watchNote("This episode changed on both devices. Choose the position to keep.")
+                item { WatchCatalogRow("Keep watch position", icon = R.drawable.ic_watch, scope = this, onClick = onKeepWatch) }
+                item { WatchCatalogRow("Use phone position", icon = R.drawable.ic_phone, scope = this, onClick = onUsePhone) }
             }
-            club.cred.brink.wear.protocol.BrinkPeerStatus.Busy -> item { Text("Sync will continue after phone playback pauses.", style = MaterialTheme.typography.bodySmall) }
-            club.cred.brink.wear.protocol.BrinkPeerStatus.Missing -> item { Text("This episode is no longer in the phone library. Your watch copy is kept.", style = MaterialTheme.typography.bodySmall) }
+            club.cred.brink.wear.protocol.BrinkPeerStatus.Busy -> watchNote("Sync will continue after phone playback pauses.")
+            club.cred.brink.wear.protocol.BrinkPeerStatus.Missing -> watchNote("This episode is no longer in the phone library. Your watch copy is kept.")
             else -> Unit
         }
-        if (episode.state == BrinkWatchDownloadState.Failed) item {
-            FilledTonalButton(onClick = onRetry, modifier = Modifier.fillMaxWidth(), icon = { WatchIcon(R.drawable.ic_download, null) },
-                label = { Text("Try again") })
-        }
-        item { FilledTonalButton(onClick = onPlayed, modifier = Modifier.fillMaxWidth(),
-            label = { Text(if (episode.completed) "Mark unplayed on watch" else "Mark played on watch") }) }
+        item { WatchCatalogRow(stringResource(if (episode.completed) R.string.brink_watch_mark_unplayed else R.string.brink_watch_mark_played),
+            icon = R.drawable.ic_check, scope = this, onClick = onPlayed) }
         item {
-            FilledTonalButton(onClick = onDelete, modifier = Modifier.fillMaxWidth(), icon = { WatchIcon(R.drawable.ic_delete, null) },
-                label = { Text(if (episode.state.pending) "Cancel" else "Remove from watch") },
-                colors = ButtonDefaults.filledTonalButtonColors())
+            WatchCatalogRow(stringResource(if (episode.state.pending) R.string.brink_watch_cancel_download else R.string.brink_watch_remove),
+                icon = R.drawable.ic_delete, scope = this) {
+                // Cancelling an unfinished download loses nothing; deleting a finished one asks first.
+                if (episode.state.pending) onDelete() else confirmRemove = true
+            }
         }
     }
-}
-
-@Composable
-private fun LocalPlayerScreen(state: BrinkLocalState?, local: BrinkLocalPlayer, message: String?, canHandoff: Boolean,
-    onPhone: (String, Long) -> Unit, options: () -> Unit) {
-    ListScreen {
-        item {
-            Text(state?.title?.ifBlank { null } ?: "Nothing playing on the watch", style = MaterialTheme.typography.titleSmall,
-                textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
-        }
-        if (state != null) {
-            item {
-                Text(state.showTitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
-            }
-            item {
-                BrinkWatchTransport(state.playing, true, state.positionMs, state.durationMs, local::back, local::toggle, local::forward)
-            }
-            item { PlaybackTime(state.positionMs, state.durationMs) }
-            if (state.playbackError) item { Text(stringResource(R.string.brink_watch_stream_error), style = MaterialTheme.typography.bodySmall) }
-            if (state.seekable && state.durationMs > 0) item {
-                val fraction = (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f)
-                val label = stringResource(R.string.brink_watch_seek)
-                Slider(value = fraction, onValueChange = { local.seekTo(state.id, (it.toDouble() * state.durationMs).toLong()) },
-                    steps = 19, modifier = Modifier.fillMaxWidth().semantics { contentDescription = label })
-            }
-            message?.let { item { Text(it, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall) } }
-            if (canHandoff) item {
-                FilledTonalButton(onClick = { onPhone(state.id, state.positionMs) }, modifier = Modifier.fillMaxWidth(),
-                    icon = { WatchIcon(R.drawable.ic_phone, null) }, label = { Text("Continue on phone") })
-            }
-            item { FilledTonalButton(onClick = options, modifier = Modifier.fillMaxWidth(),
-                label = { Text("${state.speed}× · Sleep timer") }, secondaryLabel = { Text(when {
-                    state.sleepUntil == -1L -> "At end of episode"
-                    state.sleepUntil > 0 -> "${((state.sleepUntil - System.currentTimeMillis()).coerceAtLeast(0) + 59_999) / 60_000} minutes left"
-                    else -> "Timer off"
-                }) }) }
-        }
-    }
+    AlertDialog(
+        visible = confirmRemove,
+        onDismissRequest = { confirmRemove = false },
+        icon = { WatchIcon(R.drawable.ic_delete) },
+        title = { Text(stringResource(R.string.brink_watch_remove_title), textAlign = TextAlign.Center) },
+        text = { Text(stringResource(R.string.brink_watch_remove_body), textAlign = TextAlign.Center) },
+        confirmButton = { AlertDialogDefaults.ConfirmButton(onClick = {
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            confirmRemove = false
+            onDelete()
+        }) },
+        dismissButton = { AlertDialogDefaults.DismissButton(onClick = { confirmRemove = false }) },
+    )
 }
