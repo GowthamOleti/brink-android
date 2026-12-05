@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.Placeholder
@@ -365,9 +366,10 @@ private fun BrinkEpisodeIdentity(episode: Episode, openShow: () -> Unit) {
                     append('\u00A0')
                     appendInlineContent("show-chevron", " ")
                 },
+                // The no-break space only keeps the chevron beside the name; screen readers get the name alone.
                 modifier = Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button) {
                     feedback(BrinkHaptic.Press); openShow()
-                },
+                }.semantics { contentDescription = episode.showTitle.trim() },
                 style = MaterialTheme.typography.labelLargeEmphasized,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 inlineContent = mapOf("show-chevron" to InlineTextContent(Placeholder(16.sp, 16.sp, PlaceholderVerticalAlign.TextCenter)) {

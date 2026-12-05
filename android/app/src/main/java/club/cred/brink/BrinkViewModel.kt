@@ -240,11 +240,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     private val listener = object : Player.Listener {
         override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
-            if (clipPreviewArmed && reason == Player.DISCONTINUITY_REASON_SEEK) cancelClipPreview()
         }
 
         override fun onEvents(player: Player, events: Player.Events) {
-            if (clipPreviewArmed && events.contains(Player.EVENT_PLAY_WHEN_READY_CHANGED) && !player.playWhenReady) cancelClipPreview()
+            if (events.contains(Player.EVENT_PLAY_WHEN_READY_CHANGED) && player.playWhenReady) clipPreview?.stop()
             if (events.contains(Player.EVENT_TIMELINE_CHANGED) || events.contains(Player.EVENT_MEDIA_ITEM_TRANSITION)) timelineRevision++
             syncPlayer()
         }
@@ -1108,49 +1107,14 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
         app.startActivity(BrinkShareCards.shareFile(app, file, "video/mp4", BrinkShareLinks.shortShareText(getApplication(), episode, startMs, endMs)))
     }
-    private var clipPreview: Job? = null
-    private var clipPreviewArmed = false
-    private fun cancelClipPreview() {
-        clipPreviewArmed = false
-        clipPreview?.cancel()
-        clipPreview = null
-    }
-    /** Plays the selected range once and pauses at its end; any other play/seek cancels the preview. */
+    private var clipPreview: BrinkClipPreview? = null
+    /** Plays the selected range once in its own player; the main player is paused and its episode, queue and resume point stay as they were. */
     fun previewClip(episode: Episode, startMs: Long, endMs: Long) {
-        val player = controller ?: return
         if (startMs < 0 || endMs <= startMs) return
-        val before = playIntentGeneration
-        play(episode, startMs, allowMetered = true)
-        val ticket = playIntentGeneration
-        if (ticket == before) return
-        val epoch = BrinkStorage.restoreEpoch()
-        fun current() = controller === player && ticket == playIntentGeneration &&
-            epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring
-        clipPreview = viewModelScope.launch {
-            try {
-                val started = withTimeoutOrNull(30_000) {
-                    while (current()) {
-                        delay(50)
-                        if (pendingPlayJob?.isActive != true && player.currentMediaItem?.mediaId == episode.id &&
-                            player.playWhenReady && player.currentPosition in (startMs - 1_000).coerceAtLeast(0)..(startMs + 1_000)) {
-                            return@withTimeoutOrNull true
-                        }
-                    }
-                    false
-                }
-                if (started != true) return@launch
-                clipPreviewArmed = true
-                while (current() && player.currentMediaItem?.mediaId == episode.id && player.playWhenReady) {
-                    val remaining = endMs - player.currentPosition
-                    if (remaining <= 0) { player.pause(); return@launch }
-                    val nextSample = (remaining / player.playbackParameters.speed.coerceIn(.5f, 5f)).toLong()
-                    delay(if (player.isPlaying) nextSample.coerceIn(16, 100) else 250)
-                }
-            } finally {
-                if (clipPreview == coroutineContext[Job]) { clipPreviewArmed = false; clipPreview = null }
-            }
-        }
+        controller?.takeIf { it.playWhenReady }?.pause()
+        (clipPreview ?: BrinkClipPreview(getApplication()).also { clipPreview = it }).play(episode, startMs, endMs)
     }
+    fun stopClipPreview() { clipPreview?.stop() }
     /** Loaded on demand when the stats sheet opens; never polled or kept in BrinkState. */
     internal suspend fun listeningStats(): BrinkListeningStats = BrinkPersistenceExecutor.submit { BrinkListeningStatsStore.readSeeded(getApplication()) }.awaitDurably()
     fun resetListeningStats() { enqueueMutation { BrinkListeningStatsStore.reset(getApplication()) }; message(R.string.brink_msg_listening_stats_reset_ac5a80) }
@@ -1346,7 +1310,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
         if (BrinkYouTubeFeedUrl.isWatch(episode)) { openYouTube(episode, positionMs); return }
         val player = controller ?: return
-        cancelClipPreview()
+        stopClipPreview()
         val ticket = ++playIntentGeneration
         pendingPlayJob?.cancel()
         pendingPlayJob = null
@@ -1385,7 +1349,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private fun openYouTube(episode: Episode, positionMs: Long?) {
         val id = BrinkYouTubeFeedUrl.videoId(episode.audio) ?: run { message(R.string.brink_youtube_player_error); return }
         controller?.takeIf { it.isPlaying }?.pause()
-        cancelClipPreview()
+        stopClipPreview()
         val state = mutableState.value
         val start = positionMs ?: if (episode.id in state.completed) 0L else state.resumes[episode.id]?.positionMs ?: 0L
         val speed = BrinkPlaybackSettingsPolicy.effective(showPreferences(episode.showId), state.playbackSettings).speed
@@ -1547,7 +1511,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun retryPlayback() {
         val player = controller ?: return
         if (mutableState.value.restoring || mutableState.value.loadFailed || player.currentMediaItem == null) return
-        cancelClipPreview()
+        stopClipPreview()
         ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
         val position = BrinkPlaybackActionPolicy.retryPosition(player.currentPosition, mutablePosition.value)
         player.prepare()
@@ -1559,7 +1523,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val state = mutableState.value
         val player = controller ?: return false
         if (!state.loaded || state.restoring || state.loadFailed || query.isBlank() || query.length > 200 || query.any(Char::isISOControl)) return false
-        cancelClipPreview()
+        stopClipPreview()
         ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
         player.setMediaItem(MediaItem.Builder().setRequestMetadata(MediaItem.RequestMetadata.Builder().setSearchQuery(query).build()).build())
         player.prepare(); player.play()
@@ -1581,7 +1545,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun togglePlayback() {
         openYouTubeSession()?.let { it.toggle(); return }
-        cancelClipPreview()
+        stopClipPreview()
         if (pendingPlayJob?.isActive == true) {
             ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
             return
@@ -1612,7 +1576,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun seek(position: Long) {
         openYouTubeSession()?.let { it.seek(position); return }
-        cancelClipPreview()
+        stopClipPreview()
         val player = controller ?: return
         val target = position.coerceIn(0, mutableState.value.durationMs.coerceAtLeast(0))
         // Publish the target at once: the position ticker only catches up on its next poll, so the scrubber and
@@ -1753,7 +1717,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val state = mutableState.value
         val player = controller ?: return
         if (!state.loaded || state.restoring || state.loadFailed || player.currentMediaItem == null) return
-        cancelClipPreview()
+        stopClipPreview()
         ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
         val epoch = BrinkStorage.restoreEpoch()
         viewModelScope.launch {
@@ -3169,7 +3133,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private fun playEpisodeBatch(ids: List<String>, allowMetered: Boolean, source: BrinkAutoPlaySource?) {
         val state = mutableState.value
         if (state.restoring || state.loadFailed || !state.loaded || controller == null) return
-        cancelClipPreview()
+        stopClipPreview()
         dismissStreamWarning()
         val requested = ids.asSequence().distinct().take(100).toList()
         val ticket = ++playIntentGeneration
@@ -4213,7 +4177,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         // Media3 may still play a format the Android metadata extractor cannot read.
         0
     }
-    override fun onCleared() { synchronized(autoQueueListenerLock) { autoQueueEventsClosed = true; autoQueueEvents?.unregisterOnSharedPreferenceChangeListener(autoQueueListener) }; releaseBackupPreviews(); controller?.removeListener(listener); controllerFuture?.let(MediaController::releaseFuture); super.onCleared() }
+    override fun onCleared() { synchronized(autoQueueListenerLock) { autoQueueEventsClosed = true; autoQueueEvents?.unregisterOnSharedPreferenceChangeListener(autoQueueListener) }; releaseBackupPreviews(); clipPreview?.stop(); controller?.removeListener(listener); controllerFuture?.let(MediaController::releaseFuture); super.onCleared() }
 }
 
 private suspend fun com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult>.awaitPlayerMenu(): androidx.media3.session.SessionResult =

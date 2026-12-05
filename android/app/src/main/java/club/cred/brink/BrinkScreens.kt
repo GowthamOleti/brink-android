@@ -180,7 +180,11 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             }
             value = BrinkPageMemory.remember(resultsMemory, BrinkSearchPresentation(query, category, results))
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-        catch (_: Exception) { /* Keep the last results while the catalog settles. */ }
+        catch (_: Exception) {
+            // Keep the last results while the catalog settles; a new query still counts as answered (with no library
+            // matches) so the directory's rows, held until then, can show.
+            if (value.query != query || value.category != category) value = BrinkSearchPresentation(query, category)
+        }
     }
     val ready = derived.query == query && derived.category == category
     // Keep the previous results on screen while the next keystroke computes; blanking them
@@ -209,8 +213,10 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         model.stopSearch()
         leaveSearch { show(it) }
     }
-    val directoryEpisodes = remember(state.searchEpisodes, state.searchQuery, query, episodes, category) {
-        if (state.searchQuery == BrinkSearchPolicy.requestKey(query)) BrinkRemoteEpisodes.visible(state.searchEpisodes, episodes, category) else emptyList()
+    // Held until this query's library scan is in: the directory often answers first, and the library's episodes,
+    // chips and top result then landed above its rows seconds later, moving the row the listener was about to tap.
+    val directoryEpisodes = remember(state.searchEpisodes, state.searchQuery, query, episodes, category, ready) {
+        if (ready && state.searchQuery == BrinkSearchPolicy.requestKey(query)) BrinkRemoteEpisodes.visible(state.searchEpisodes, episodes, category) else emptyList()
     }
     val openDirectoryEpisode: (BrinkRemoteEpisode) -> Unit = { row ->
         model.recordSearch(currentQuery)
