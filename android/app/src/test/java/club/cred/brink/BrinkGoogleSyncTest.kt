@@ -154,6 +154,39 @@ class BrinkGoogleSyncTest {
         }
     }
 
+    @Test fun anAppleLinkedMergeStillTakesTheOtherPhonesCurrentEpisode() {
+        fun row(id: String) = JSONObject().put("id", id).put("showId", "s").put("title", id).put("audio", "https://example.invalid/$id.mp3")
+        fun document(current: String, queue: List<String>) = metadata().put("queue", JSONArray(queue))
+            .put("playback", PlaybackSnapshot(current, queue, 0).json())
+            .put("catalog", JSONArray().put(JSONObject().put("id", "s").put("title", "Show")
+                .put("episodes", JSONArray(listOf("a", "b", "x", "y").map(::row))))).toString()
+            .byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }
+        document("a", listOf("b", "x")).use { local ->
+            document("x", listOf("y")).use { remote ->
+                BrinkCloudLibraryMerge.prepare(context, null, local, remote, includesAudio = false, preserveLinkedFamilies = true) {}.use { merged ->
+                    val playback = merged.metadata.getJSONObject("playback")
+                    assertEquals("x", playback.getString("current"))
+                    // Up Next stays this phone's (the linked library carries it), without the episode now playing.
+                    assertEquals("[\"b\"]", merged.metadata.getJSONArray("queue").toString())
+                    assertEquals("[\"b\"]", playback.getJSONArray("queue").toString())
+                }
+            }
+        }
+    }
+
+    @Test fun inboxBookkeepingIsNotALibraryEdit() {
+        val native = BrinkStorage.preferences(context, "brink-native")
+        check(native.edit().putStringSet("liked", setOf("seed")).commit())
+        val before = BrinkStorage.googleSyncState(context).revision
+        val times = BrinkStorage.syncEditTimes(context).toString()
+        check(native.edit().putStringSet("inboxSeen", setOf("episode")).putBoolean("refillFeedsAfterRestore", true).commit())
+        assertEquals(before, BrinkStorage.googleSyncState(context).revision)
+        assertEquals(times, BrinkStorage.syncEditTimes(context).toString())
+        // An unrecognised key still syncs, but dates no field: no catch-all time.
+        check(native.edit().putBoolean("someNewSetting", true).commit())
+        assertFalse(BrinkStorage.syncEditTimes(context).has(BrinkSyncEditTimes.ANY))
+    }
+
     @Test fun editsSettleBeforeTheForegroundSyncUploadsTheLibraryAgain() {
         val quiet = BrinkGoogleSync.QUIET_MS
         // Nothing edited yet, or the listener tapped Sync now: go at once.
@@ -243,6 +276,16 @@ class BrinkGoogleSyncTest {
             BrinkCloudLibraryMerge.mergeQueues(base, listOf("d", "b", "c", "e"), listOf("b", "d", "f"), remoteFirst = false))
         assertEquals(listOf("b", "d", "f", "e"),
             BrinkCloudLibraryMerge.mergeQueues(base, listOf("d", "b", "c", "e"), listOf("b", "d", "f"), remoteFirst = true))
+    }
+
+    @Test fun aPlaylistEditedOnBothPhonesKeepsBothPhonesEpisodes() {
+        fun document(episodes: List<String>, at: Long) = metadata()
+            .put("playlists", JSONArray().put(JSONObject().put("id", "p").put("name", "Later").put("episodes", JSONArray(episodes))))
+            .put(BrinkSyncEditTimes.FIELD, JSONObject().put("playlists", at))
+        val merged = BrinkCloudLibraryMerge.metadata(document(listOf("a", "b"), 100),
+            document(listOf("a", "b", "mine"), 1_000), document(listOf("b", "theirs"), 2_000))
+        val episodes = merged.getJSONArray("playlists").getJSONObject(0).getJSONArray("episodes")
+        assertEquals(listOf("b", "theirs", "mine"), List(episodes.length()) { episodes.getString(it) })
     }
 
     @Test fun playbackWritesTimeTheQueueAndPlayheadApart() {

@@ -486,7 +486,10 @@ internal object BrinkLinkedLibrary {
                 }
             }
             // Writing another phone's change here is not an edit made now on this phone.
-            BrinkStorage.appliedEdit(Instant.parse(change.getString("clientModifiedAt")).toEpochMilli())
+            BrinkStorage.appliedEdit(context, when (kind) {
+                "follow" -> "followed"; "episode" -> "liked"; "history" -> "progress"; "bookmark" -> "bookmarks"
+                "playlist" -> "playlists"; "folder" -> "folders"; "queue" -> BrinkSyncEditTimes.QUEUE; else -> null
+            }, Instant.parse(change.getString("clientModifiedAt")).toEpochMilli())
             when {
                 kind == "follow" && tag == "follow" -> {
                     val feed = payload.getString("feedURL")

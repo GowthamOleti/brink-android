@@ -56,7 +56,9 @@ internal class BrinkSyncEditTimes(private val local: JSONObject?, private val re
 
         private fun time(times: JSONObject?, field: String): Long {
             times ?: return 0
-            return (times.opt(field) as? Number)?.toLong() ?: (times.opt(ANY) as? Number)?.toLong() ?: 0
+            // Only a field's own time counts: versions from earlier builds may carry a catch-all "*" time that was
+            // stamped by unrelated writes.
+            return (times.opt(field) as? Number)?.toLong() ?: 0
         }
     }
 }

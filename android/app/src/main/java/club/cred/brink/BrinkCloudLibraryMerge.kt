@@ -24,13 +24,28 @@ internal object BrinkCloudLibraryMerge {
     ): BrinkPreparedBackup {
         // Feed identity of a followed show, from either side's header, for the zero-followed guard in [metadata].
         val identities = HashMap<String, String?>()
-        val fields = metadata(baseline?.metadata, local.metadata, remote.metadata) { id ->
+        // With a linked library this phone keeps its own folders, so same-name folders must not be combined: the
+        // references they rewrite would point at a folder this phone does not have.
+        val fields = metadata(baseline?.metadata, local.metadata, remote.metadata, combineFolders = !preserveLinkedFamilies) { id ->
             identities.getOrPut(id) { (local.show(id) ?: remote.show(id))?.optString("feedUrl")?.let(BrinkFeedIdentity::key) }
         }
         if (preserveLinkedFamilies) {
-            for (key in listOf("followed", "liked", "folders", "queue", "playback", "bookmarks", "playlists")) {
+            for (key in listOf("followed", "liked", "folders", "queue", "bookmarks", "playlists")) {
                 val value = local.metadata.opt(key)
                 if (value == null) fields.remove(key) else fields.put(key, value)
+            }
+            // The linked library carries Up Next but not the current episode: that still merges between phones here,
+            // around this phone's own queue.
+            fields.optJSONObject("playback")?.let { playback ->
+                val current = playback.takeUnless { it.isNull("current") }?.optString("current")
+                val queue = JSONArray().apply {
+                    ids(local.metadata.optJSONArray("queue")).forEach { if (it != current) put(it) }
+                }
+                fields.put("queue", queue)
+                fields.put("playback", JSONObject().apply {
+                    playback.keys().forEach { put(it, playback.get(it)) }
+                    put("queue", queue)
+                })
             }
             normalizeBookmarkFolders(fields)
             val sourceProgress = local.metadata.getJSONObject("progress")
@@ -82,7 +97,7 @@ internal object BrinkCloudLibraryMerge {
     }
 
     /** [feedIdentity] names the feed a followed show ID belongs to, when the headers are at hand (see [guardFollowed]). */
-    internal fun metadata(base: JSONObject?, local: JSONObject, remote: JSONObject,
+    internal fun metadata(base: JSONObject?, local: JSONObject, remote: JSONObject, combineFolders: Boolean = true,
         feedIdentity: ((String) -> String?)? = null): JSONObject {
         val times = BrinkSyncEditTimes.of(local, remote)
         val merged = merge("", base, local, remote, initial = base == null, times) as JSONObject
@@ -91,7 +106,7 @@ internal object BrinkCloudLibraryMerge {
         feedIdentity?.let { guardFollowed(result, local, remote, it) }
         result.put(BrinkSyncEditTimes.FIELD, times.merged())
         normalizeFolders(result, base, local, remote, times)
-        combineSameNameFolders(result, remote)
+        if (combineFolders) combineSameNameFolders(result, remote)
         normalizeBookmarkFolders(result)
         // Up Next and the playhead merge separately. Listening here only moves the position, so it must not undo a
         // queue edit made on another phone, and a queue edit here must not move the other phone's playhead.
@@ -114,7 +129,9 @@ internal object BrinkCloudLibraryMerge {
             same(baseQueue, localQueue) -> ids(remoteQueue)
             // Both phones changed Up Next: keep every episode either one added, drop every episode either one removed,
             // and take the order of the phone that edited it last.
-            else -> mergeQueues(ids(baseQueue as? JSONArray), ids(localQueue), ids(remoteQueue),
+            // A base without Up Next (an old file) cannot tell additions from removals: take the newer phone's queue.
+            baseQueue !is JSONArray -> if (times.compareStrict(BrinkSyncEditTimes.QUEUE) > 0) ids(remoteQueue) else ids(localQueue)
+            else -> mergeQueues(ids(baseQueue), ids(localQueue), ids(remoteQueue),
                 remoteFirst = times.compareStrict(BrinkSyncEditTimes.QUEUE) > 0)
         }.let { rows ->
             // The other phone's current episode, when it lost the playhead, waits at the top of Up Next instead of vanishing.
@@ -280,6 +297,10 @@ internal object BrinkCloudLibraryMerge {
             }
         }
         if (initial) return remote ?: local
+        // A playlist both phones edited keeps every episode either one added and drops what either one removed.
+        if (path == "playlists.item.episodes" && local is JSONArray && remote is JSONArray && (base == null || base is JSONArray) &&
+            listOf(local, remote, base as JSONArray?).all { rows -> rows == null || (0 until rows.length()).all { rows.opt(it) is String } })
+            return JSONArray(mergeQueues(ids(base as JSONArray?), ids(local), ids(remote), remoteFirst = times.remoteNewer(path)))
         // Both phones changed this value since they last agreed: the newer edit wins, and a tie keeps this phone's.
         return if (times.remoteNewer(path)) remote else local
     }
