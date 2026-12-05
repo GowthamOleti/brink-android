@@ -762,6 +762,7 @@ private fun BrinkInboxHeroActions(episode: Episode, state: BrinkState, model: Br
     val remaining = BrinkQueueListeningTime.remaining(
         BrinkQueueDuration(episode.id, episode.showId, BrinkQueueListeningTime.duration(episode.durationSeconds)),
         state.resumes, state.completed, state.playbackSettings.speed, state.showPreferences,
+        state.playbackSettings.adjustRemainingTime,
     )
     val playLabel = when {
         active -> brinkUiLabel("Pause")

@@ -98,4 +98,14 @@ class BrinkCatalogCodecTest {
         assertEquals(R.drawable.brink_podcast_placeholder, BrinkArtworkFallback.forShow("global-news"))
     }
 
+    @Test fun savedHeadersDecodeNamedAndNumericEntitiesInTheirDescription() {
+        // A header saved before the parser decoded every entity, as a search preview reads it.
+        val header = BrinkCatalogCodec.header(show(emptyList()).copy(
+            description = "Lenny&nbsp;interviews world-class product leaders &#8212; it&rsquo;s &#x2018;the&#x2019; show &amp; more"))
+        assertEquals("Lenny interviews world-class product leaders — it’s ‘the’ show & more",
+            BrinkCatalogCodec.show(header, emptyList()).description)
+        assertEquals("Plain & simple", BrinkCatalogCodec.headerDescription("Plain & simple"))
+        assertEquals("Unknown &bogus; stays", BrinkCatalogCodec.headerDescription("Unknown &bogus; stays"))
+        assertEquals("Two words", BrinkCatalogCodec.headerDescription("Two&nbsp; words"))
+    }
 }

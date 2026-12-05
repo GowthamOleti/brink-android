@@ -364,7 +364,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                             waveSpeed = if (waveActive) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp)
                                     }
                                 }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = playbackPositionLabel })
-                            PlayerTimeLabels(seekPosition?.toLong(), state.durationMs, state.speed, state.playbackSettings.adjustRemainingTime)
+                            PlayerTimeLabels(seekPosition?.toLong(), state.durationMs, state.speed, state.playbackSettings)
                         }
                     }) { openSpeed, openSleep ->
                     LazyRow(
@@ -741,12 +741,13 @@ internal fun BrinkVideoSurface(state: BrinkState, model: BrinkViewModel, compact
 
 /** Elapsed/remaining labels; recomposes only when the shown text changes, about once a second. */
 @Composable
-private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Float, adjustRemaining: Boolean) {
+private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Float, settings: BrinkPlaybackSettings) {
     val live = LocalBrinkPlaybackPosition.current
     val latestSeek by rememberUpdatedState(seekPositionMs)
-    val labels by remember(live, durationMs, speed, adjustRemaining) { derivedStateOf {
+    val labels by remember(live, durationMs, speed, settings) { derivedStateOf {
         val position = latestSeek ?: live.value
-        timestamp(position) to "−${timestamp(BrinkPlaybackTimeDisplay.remaining(position, durationMs, speed, adjustRemaining))}"
+        // Elapsed stays in audio time, matching the scrubber; only the remaining label follows the setting.
+        timestamp(position) to "−${timestamp(BrinkPlaybackTimeDisplay.remaining(position, durationMs, speed, settings))}"
     } }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         Text(labels.first, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall.brinkTabular())

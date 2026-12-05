@@ -105,7 +105,7 @@ internal fun buildMonochromeColors(dark: Boolean, contrast: BrinkContrastLevel =
         tertiaryFixed = fixed, tertiaryFixedDim = fixedDim, onTertiaryFixed = onFixed, onTertiaryFixedVariant = onFixedVariant)
 }
 
-/** Dark mode is not ready yet: the app stays light and Settings shows Theme and Dark Up Next as "Coming soon". */
+/** Dark mode is not ready yet: the app stays light and Settings hides Theme and Dark Up Next until it is. */
 internal const val BRINK_DARK_MODE_AVAILABLE = false
 
 @Composable

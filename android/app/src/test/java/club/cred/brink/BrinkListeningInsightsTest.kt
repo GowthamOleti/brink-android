@@ -13,13 +13,25 @@ class BrinkListeningInsightsTest {
     private fun stats(vararg days: Pair<String, Long>, played: Set<String> = days.map { it.first }.toSet(),
         shows: Map<String, Long> = emptyMap()) = BrinkListeningStats(daily = mapOf(*days), playedDays = played, yearShows = shows)
 
-    @Test fun dailyAverageCountsQuietDaysFromJanuaryFirstOrTheFirstListeningDay() {
+    @Test fun dailyAverageCountsQuietDaysFromTheFirstListeningDayInThePeriod() {
         val s = stats("2026-12-01" to 3_390_000L, "2026-12-05" to 60_000L)
-        // 339 elapsed days this year.
-        assertEquals(3_450_000L / 339, BrinkListeningInsights.dailyAverageMs(s, today, 2026))
-        // All time starts at the first listening day: Dec 1 → Dec 5 is five days.
+        // Both ranges start at the first listening day, not January 1: Dec 1 → Dec 5 is five days.
+        assertEquals(3_450_000L / 5, BrinkListeningInsights.dailyAverageMs(s, today, 2026))
         assertEquals(3_450_000L / 5, BrinkListeningInsights.dailyAverageMs(s, today, null))
         assertEquals(0L, BrinkListeningInsights.dailyAverageMs(BrinkListeningStats(), today, null))
+    }
+
+    @Test fun dailyAverageForSomeoneWhoStartedNineDaysAgoDividesByNine() {
+        val s = stats("2026-11-27" to 900_000L, "2026-12-02" to 900_000L)
+        assertEquals(1_800_000L / 9, BrinkListeningInsights.dailyAverageMs(s, today, 2026))
+    }
+
+    @Test fun dailyAverageForAPastYearEndsOnDecemberThirtyFirst() {
+        val s = stats("2025-12-22" to 1_000_000L, "2026-12-01" to 5_000_000L)
+        // Dec 22 → Dec 31 is ten days; this year's listening isn't counted.
+        assertEquals(100_000L, BrinkListeningInsights.dailyAverageMs(s, today, 2025))
+        // Quiet days between the first listening day and today still count.
+        assertEquals(6_000_000L / 349, BrinkListeningInsights.dailyAverageMs(s, today, null))
     }
 
     @Test fun streaksUseMeasuredDaysWithAMinuteAndAllowTodayToBePending() {

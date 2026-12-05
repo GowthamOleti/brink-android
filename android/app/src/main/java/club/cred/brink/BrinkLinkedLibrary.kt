@@ -118,8 +118,14 @@ internal object BrinkLinkedLibrary {
     internal class Pass(val context: Context, val db: SQLiteDatabase, val scope: String) {
         private var seeding = false
         private val prefs = BrinkStorage.preferences(context, "brink-native")
+        private val headers by lazy { BrinkCatalogStore.headers(context).orEmpty() }
         private val showIdsByFeed by lazy {
-            BrinkCatalogStore.headers(context).orEmpty().mapNotNull { show -> feedKey(show.feedUrl)?.let { it to show.id } }.toMap().toMutableMap()
+            headers.mapNotNull { show -> feedKey(show.feedUrl)?.let { it to show.id } }.toMap().toMutableMap()
+        }
+        // The wire key keeps its scheme and query spelling, so a feed saved as http:// here and sent as https:// got a
+        // new artwork-less "feed-" show and a second follow. Local lookups use feed identity, a followed copy first.
+        private val showIdsByIdentity by lazy {
+            BrinkFeedIdentity.ids(headers, prefs.getStringSet("followed", emptySet()).orEmpty())
         }
 
         private data class Item(val local: String?, val value: String?, val modified: String, val winner: String, val device: String)
@@ -166,6 +172,7 @@ internal object BrinkLinkedLibrary {
             seeding = captured < 0 && cursor() == 0L
             val followed = prefs.getStringSet("followed", emptySet()).orEmpty()
             val liked = prefs.getStringSet("liked", emptySet()).orEmpty()
+            val followedFeeds = HashMap<String, String>()
             for (id in followed) {
                 if (id == "local-files" || !BrinkCatalogStore.containsShow(context, id)) continue
                 val show = BrinkCatalogStore.header(context, id)
@@ -176,6 +183,7 @@ internal object BrinkLinkedLibrary {
                     .put("artworkURL", publicMedia(show.optString("artworkUrl")).orEmpty())
                     .put("genres", show.optJSONArray("genres") ?: JSONArray()).put("itunesID", 0)
                     .put("followedAt", SEED_TIME)
+                followedFeeds.putIfAbsent(key, id)
                 captureItem("follow", key, id, payload)
             }
             val linked = !scope.startsWith("google:")
@@ -192,7 +200,7 @@ internal object BrinkLinkedLibrary {
                     .put("artworkURL", wire.optString("artworkURL")).put("starredAt", SEED_TIME)
                 captureItem("episode", "star:" + sha(starID.toByteArray()), id, payload)
             }
-            captureRemovals("follow", followed)
+            captureRemovals("follow", followed, followedFeeds)
             captureResumes(includeCompleted = !linked)
             if (linked) {
                 captureRemovals("episode", liked)
@@ -214,12 +222,22 @@ internal object BrinkLinkedLibrary {
             put(kind, key, Item(local, value.toString(), time, revision, ""))
         }
 
-        private fun captureRemovals(kind: String, live: Set<String>) {
+        /**
+         * [liveKeys] maps a still-followed feed to the show that follows it. Unfollowing one copy of a feed saved twice
+         * (or the duplicate cleanup) must not unfollow the feed everywhere while another copy is still followed; the
+         * item moves to that copy instead.
+         */
+        private fun captureRemovals(kind: String, live: Set<String>, liveKeys: Map<String, String> = emptyMap()) {
             db.rawQuery("SELECT id, local_id, value FROM linked_library_items WHERE scope = ? AND kind = ? AND value IS NOT NULL", arrayOf(scope, kind)).use { rows ->
                 val deleted = buildList {
                     while (rows.moveToNext()) if (rows.getString(1) !in live) add(Triple(rows.getString(0), rows.getString(1), rows.getString(2)))
                 }
                 for ((id, local, value) in deleted) {
+                    val keeper = liveKeys[id]
+                    if (keeper != null) {
+                        item(kind, id)?.let { put(kind, id, it.copy(local = keeper)) }
+                        continue
+                    }
                     val revision = UUID.randomUUID().toString()
                     val time = timestamp.format(Instant.now())
                     val old = JSONObject(value)
@@ -533,13 +551,14 @@ internal object BrinkLinkedLibrary {
 
         private fun showFor(feed: String, name: String, artist: String, art: String): String? {
             val key = feedKey(feed) ?: return null
-            showIdsByFeed[key]?.let { return it }
+            (BrinkFeedIdentity.key(feed)?.let(showIdsByIdentity::get) ?: showIdsByFeed[key])?.let { showIdsByFeed[key] = it; return it }
             val url = web(feed) ?: return null
             val id = "feed-" + BrinkFeedParser.stableId(key)
             if (!BrinkCatalogStore.containsShow(context, id)) BrinkCatalogStore.upsertShow(context,
                 Show(id, name.take(1000).ifBlank { URI(url).host }, artist.take(1000), "Podcasts", "",
                     R.drawable.brink_podcast_placeholder, emptyList(), feedUrl = url, artworkUrl = publicMedia(art).orEmpty()))
             showIdsByFeed[key] = id
+            BrinkFeedIdentity.key(url)?.let { showIdsByIdentity[it] = id }
             return id
         }
 
