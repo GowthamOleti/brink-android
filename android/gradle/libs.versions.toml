@@ -12,6 +12,8 @@ window = "1.5.1"
 media3 = "1.12.0-rc01"
 coil = "3.3.0"
 wearCompose = "1.7.1"
+xrCompose = "1.0.0-rc01"
+xrScenecore = "1.0.0"
 playServicesWearable = "20.0.1"
 playBilling = "9.1.0"
 revenueCat = "11.5.0"
@@ -43,6 +45,8 @@ revenuecat-purchases = { group = "com.revenuecat.purchases", name = "purchases",
 androidx-wear-compose-material3 = { group = "androidx.wear.compose", name = "compose-material3", version.ref = "wearCompose" }
 androidx-wear-compose-foundation = { group = "androidx.wear.compose", name = "compose-foundation", version.ref = "wearCompose" }
 androidx-wear-compose-navigation = { group = "androidx.wear.compose", name = "compose-navigation", version.ref = "wearCompose" }
+androidx-xr-compose = { group = "androidx.xr.compose", name = "compose", version.ref = "xrCompose" }
+androidx-xr-scenecore = { group = "androidx.xr.scenecore", name = "scenecore", version.ref = "xrScenecore" }
 
 [plugins]
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

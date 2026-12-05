@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android XR manifest. Runs the phone UI (MainActivity) on a headset: Full Space hosts it in a spatial
+     panel with Material XR orbiters, Home Space in a normal window. Declares the shared playback service,
+     providers and receivers; no widgets, Tasker plugin, Wear bridge, App Functions or Cast options. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Ships only to devices with Jetpack XR's spatial API; phones keep the :app build. -->
+    <uses-feature android:name="android.software.xr.api.spatial" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+
+    <application
+        android:name="club.cred.brink.BrinkApplication"
+        android:allowBackup="true"
+        android:backupAgent="club.cred.brink.BrinkBackupAgent"
+        android:fullBackupOnly="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:localeConfig="@xml/brink_locales"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.Brink">
+        <!-- Open in Full Space so the spatial panel and orbiters show; the rail's toggle collapses to Home Space. -->
+        <property android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
+            android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED" />
+
+        <service android:name="club.cred.brink.BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.shares"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/brink_share_paths" />
+        </provider>
+        <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
+            android:exported="true" android:grantUriPermissions="false" />
+
+        <receiver android:name="club.cred.brink.BrinkReminderClockReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIMEZONE_OFFSET_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name="club.cred.brink.BrinkEpisodeNotificationActionReceiver" android:exported="false" />
+        <receiver android:name="club.cred.brink.BrinkBookmarkActionReceiver" android:exported="false" />
+        <receiver android:name="club.cred.brink.BrinkDownloadCompletionReceiver" android:exported="true"
+            android:permission="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS">
+            <intent-filter><action android:name="android.intent.action.DOWNLOAD_COMPLETE" /></intent-filter>
+        </receiver>
+
+        <activity
+            android:name="club.cred.brink.MainActivity"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Brink">
+            <!-- Home Space window: wide enough for the episode side pane, like a desktop window. -->
+            <layout android:defaultWidth="1100dp" android:defaultHeight="760dp" android:gravity="center" />
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/x-opml" />
+                <data android:mimeType="application/x-opml+xml" />
+                <data android:mimeType="application/xml" />
+                <data android:mimeType="text/xml" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/x-opml" />
+                <data android:mimeType="application/x-opml+xml" />
+                <data android:mimeType="application/xml" />
+                <data android:mimeType="text/xml" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="brink" android:host="episode" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="brink" android:host="apple-sign-in" />
+            </intent-filter>
+        </activity>
+        <!-- Same launcher aliases as the phone: the shared app icon setting enables exactly one. -->
+        <activity-alias android:name="club.cred.brink.LauncherDefault" android:targetActivity="club.cred.brink.MainActivity" android:exported="true"
+            android:enabled="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="club.cred.brink.LauncherBlack" android:targetActivity="club.cred.brink.MainActivity" android:exported="true"
+            android:enabled="false" android:icon="@mipmap/ic_launcher_black" android:roundIcon="@mipmap/ic_launcher_black">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="club.cred.brink.LauncherWhite" android:targetActivity="club.cred.brink.MainActivity" android:exported="true"
+            android:enabled="false" android:icon="@mipmap/ic_launcher_white" android:roundIcon="@mipmap/ic_launcher_white">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="club.cred.brink.LauncherGraphite" android:targetActivity="club.cred.brink.MainActivity" android:exported="true"
+            android:enabled="false" android:icon="@mipmap/ic_launcher_graphite" android:roundIcon="@mipmap/ic_launcher_graphite">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

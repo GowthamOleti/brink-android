@@ -192,6 +192,14 @@ An opt-in debug build with `-PbrinkPlatformProfiling=true` registers Android 17 
 
 TV page text is English only. Shared messages, sync status and the restore prompt use the phone's translated strings. Artwork is decoded at bounded sizes, at half size on constrained TVs, and Home's shelves hold at most 24 previews each.
 
+## Android XR
+
+`:xr` builds Brink for Android XR headsets (`./gradlew :xr:assembleDebug`). Like TV and Automotive it compiles the phone sources, resources and assets, but it runs the phone UI itself: `MainActivity` and `BrinkApp`. The manifest requires `android.software.xr.api.spatial`, so only XR devices get it, and opens in Full Space (`XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED`).
+
+The layout follows [Material's XR guidance](https://m3.material.io/foundations/xr/design/overview). In Full Space the app sits in a movable, resizable spatial panel that launches at 1024 × 720 dp. The navigation rail becomes a pill orbiter 24 dp outside the panel's start edge, with a 56 dp space toggle above it. The mini-player becomes a pill orbiter under the panel, so it never covers the page. In Home Space Brink is a window beside other apps, and the same rail stays inline with the toggle back to Full Space. App state survives each switch. Shared code sees this only through `LocalBrinkSpatialChrome`, which is null on every other build, and `brinkWindowHost`, which is a pass-through outside `:xr`.
+
+It uses Jetpack XR Compose `1.0.0-rc01` with SceneCore pinned to `1.0.0`, because SceneCore rc01 leaks. Material's XR components (`androidx.xr.compose.material3`) need AGP 9.3.1, so the rail and toggle reuse their tokens until AGP is upgraded. The XR build has no paywall, widgets, Tasker plugin, Wear bridge, App Functions or Cast. The space toggle's labels are English only. [Jetpack Compose for XR](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose)
+
 ## Continuous integration
 
 The [Android checks workflow](../.github/workflows/android.yml) runs on Android changes, root agent-instruction changes, workflow changes, and manual dispatch. It uses JDK 21, SDK Platform 37.1, Build Tools 36.0.0, and the checked-in Gradle wrapper. Third-party actions are pinned to commit hashes. Gradle uses the open-source GitHub cache provider and validates the wrapper.

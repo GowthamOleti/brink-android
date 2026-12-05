@@ -468,13 +468,17 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             onPlayPause = playPause, onSkipForward = skip, onQueue = queue, onMore = more, showNavigation = showNavigation)
                     }
                 } else state.current?.let { episode ->
-                    MaterialTheme(colorScheme = playerColors) {
-                        PocketMiniPlayer(episode.title, episode.showTitle, state.playing, state.buffering, state.queue.size,
-                            artwork = { artwork(false) }, modifier = Modifier.widthIn(max = BrinkLayout.CHROME_MAX).navigationBarsPadding(),
-                            zoomAnchor = playerZoomAnchor.modifier(),
-                            skipForwardSeconds = state.skipForwardSeconds, onOpen = open, onPlayPause = playPause,
-                            onSkipForward = skip, onQueue = queue, onLongPress = more)
+                    val miniPlayer: @Composable () -> Unit = {
+                        MaterialTheme(colorScheme = playerColors) {
+                            PocketMiniPlayer(episode.title, episode.showTitle, state.playing, state.buffering, state.queue.size,
+                                artwork = { artwork(false) }, modifier = Modifier.widthIn(max = BrinkLayout.CHROME_MAX).navigationBarsPadding(),
+                                zoomAnchor = playerZoomAnchor.modifier(),
+                                skipForwardSeconds = state.skipForwardSeconds, onOpen = open, onPlayPause = playPause,
+                                onSkipForward = skip, onQueue = queue, onLongPress = more)
+                        }
                     }
+                    val spatialChrome = LocalBrinkSpatialChrome.current
+                    if (spatialChrome != null) spatialChrome.player(miniPlayer) else miniPlayer()
                 }
             } },
         ) { padding ->

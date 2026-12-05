@@ -24,6 +24,8 @@ dependencyResolutionManagement {
                 includeGroupByRegex("androidx.*")
                 includeGroupByRegex("com\\.google\\.android.*")
                 includeGroupByRegex("com\\.google\\.mlkit.*")
+                // Jetpack XR SceneCore's renderer (com.google.ar:impress).
+                includeGroupByRegex("com\\.google\\.ar.*")
                 includeGroupByRegex("com\\.google\\.firebase.*")
                 includeGroupByRegex("com\\.google\\.testing\\.platform.*")
                 includeGroupByRegex("com\\.google\\.gms.*")
@@ -39,3 +41,5 @@ include(":app")
 include(":wear", ":wear:protocol")
 include(":automotive")
 include(":tv")
+// Android XR: the phone UI in a spatial panel with Material XR orbiters.
+include(":xr")

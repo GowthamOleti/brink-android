@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android XR space toggle. English only for now; add to the localization pipeline with the next batch. -->
+    <string name="brink_xr_enter_full_space" translatable="false">Enter Full Space</string>
+    <string name="brink_xr_enter_home_space" translatable="false">Return to Home Space</string>
+</resources>

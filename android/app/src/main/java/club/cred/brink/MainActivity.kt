@@ -76,6 +76,8 @@ class MainActivity : ComponentActivity() {
                 }.catch { emit(null) }.distinctUntilChanged()
             }
             val fold by foldFlow.collectAsStateWithLifecycle(initialValue = null)
+            // Phones draw the app straight into the window; the Android XR build hosts it in a spatial panel.
+            brinkWindowHost {
             CompositionLocalProvider(LocalBrinkFoldingFeature provides fold, LocalBrinkDesktopShortcuts provides desktopShortcuts) {
                 BrinkApp(model, pendingLaunch, pictureInPicture) { consumed ->
                     if (pendingLaunch?.token == consumed) pendingLaunch = null
@@ -83,6 +85,7 @@ class MainActivity : ComponentActivity() {
                 pendingImport?.let { uri -> androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(BRINK_DARK_MODE_AVAILABLE && androidx.compose.foundation.isSystemInDarkTheme())) {
                     BrinkIncomingPodcastList(uri, state, model) { pendingImport = null }
                 } }
+            }
             }
         }
     }
