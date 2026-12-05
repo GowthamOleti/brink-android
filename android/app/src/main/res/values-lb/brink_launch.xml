@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Beweegt bis ënnen</string>
     <string name="brink_label_move_to_top">Plënneren op erop</string>
     <string name="brink_label_new">Nei</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nee Sonos Spriecher fonnt. Suergen, datt dëst Telefon op der selwechter ass Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d vun %2$d iwwerpréift · %3$d gefollegt · %4$d net verfügbar</string>
     <string name="brink_label_page">Säit %1$d</string>
     <string name="brink_label_played_inactive">Gespillt: %1$s · Inaktiv: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Reihen</string>
     <string name="brink_label_saved_at">Gespäichert bei %1$s</string>
     <string name="brink_label_saved_moments">%1$d gerett Momenter</string>
-    <string name="brink_label_search_again">Sich nach eng Kéier</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s Sekonnen</string>
     <string name="brink_label_select_episodes">Wielt Episoden</string>
     <string name="brink_label_selected">%1$d ausgewielt</string>
     <string name="brink_label_share_podcasts">Deelen %1$d Podcasts</string>
     <string name="brink_label_show">Show</string>
     <string name="brink_label_shuffle_up_next">Up Next mëschen</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamt den Audio vum Verlag direkt. Silence Trimmen a Volumen Boost gëllen nëmmen op dësem Telefon.</string>
     <string name="brink_label_sort">Zortéieren</string>
-    <string name="brink_label_speaker_controls">Lautsprecher Kontrollen</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Lautsprecher op dësem Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stoppen a weider um Telefon</string>
     <string name="brink_label_stop_import">Stop Import</string>
     <string name="brink_label_unhide">Verstoppen</string>
     <string name="brink_label_use_mobile_data">Benotzt mobil Daten</string>

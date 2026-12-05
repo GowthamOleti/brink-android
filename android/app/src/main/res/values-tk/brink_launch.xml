@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Aşak süýşüriň</string>
     <string name="brink_label_move_to_top">Topokara geçiň</string>
     <string name="brink_label_new">Täze</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos gürleýji tapylmady. Bu telefonyň birmeňzeşdigine göz ýetiriň Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d %1$d barlandy · %3$d yzarlandy · %4$d elýeterli däl</string>
     <string name="brink_label_page">Sahypa %1$d</string>
     <string name="brink_label_played_inactive">Oýnadyldy: %1$s · Işjeň däl: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Setirler</string>
     <string name="brink_label_saved_at">%1$s -de tygşytlandy</string>
     <string name="brink_label_saved_moments">%1$d pursatlary tygşytlady</string>
-    <string name="brink_label_search_again">Againene gözläň</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s sekunt</string>
     <string name="brink_label_select_episodes">Bölümleri saýlaň</string>
     <string name="brink_label_selected">%1$d saýlandy</string>
     <string name="brink_label_share_podcasts">%1$d podkastlary paýlaşyň</string>
     <string name="brink_label_show">Görkez</string>
     <string name="brink_label_shuffle_up_next">«Indiki» sanawyny garyşdyr</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos neşirçiniň sesini göni ýaýlymda görkezýär. Dymmagy kesmek we ses ýokarlandyrmak diňe şu telefonda ulanylýar.</string>
     <string name="brink_label_sort">Sort</string>
-    <string name="brink_label_speaker_controls">Dinamik gözegçilik edýär</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Bu Wi-Fi ulgamyndaky dinamikler</string>
-    <string name="brink_label_stop_and_continue_on_phone">Dur we telefonda dowam et</string>
     <string name="brink_label_stop_import">Import etmegi bes ediň</string>
     <string name="brink_label_unhide">Gizle</string>
     <string name="brink_label_use_mobile_data">Jübi maglumatlaryny ulanyň</string>

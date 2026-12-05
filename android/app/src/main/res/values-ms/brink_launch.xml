@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Bergerak ke bawah</string>
     <string name="brink_label_move_to_top">Bergerak ke atas</string>
     <string name="brink_label_new">baru</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Tiada Sonos pembesar suara ditemui. Pastikan telefon ini berada pada telefon yang sama Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d daripada %2$d disemak · %3$d diikuti · %4$d tidak tersedia</string>
     <string name="brink_label_page">Halaman %1$d</string>
     <string name="brink_label_played_inactive">Dimainkan: %1$s · Tidak aktif: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Baris</string>
     <string name="brink_label_saved_at">Disimpan di %1$s</string>
     <string name="brink_label_saved_moments">%1$d detik yang disimpan</string>
-    <string name="brink_label_search_again">Cari lagi</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s saat</string>
     <string name="brink_label_select_episodes">Pilih episod</string>
     <string name="brink_label_selected">%1$d dipilih</string>
     <string name="brink_label_share_podcasts">Kongsi %1$d podcast</string>
     <string name="brink_label_show">Rancangan</string>
     <string name="brink_label_shuffle_up_next">Kocok Seterusnya</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos menstrim audio penerbit secara langsung. Pemangkasan senyap dan peningkatan kelantangan hanya digunakan pada telefon ini.</string>
     <string name="brink_label_sort">Isih</string>
-    <string name="brink_label_speaker_controls">Kawalan pembesar suara</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Pembesar suara pada Wi-Fi ini</string>
-    <string name="brink_label_stop_and_continue_on_phone">Berhenti dan teruskan pada telefon</string>
     <string name="brink_label_stop_import">Hentikan import</string>
     <string name="brink_label_unhide">Tunjukkan</string>
     <string name="brink_label_use_mobile_data">Gunakan data mudah alih</string>

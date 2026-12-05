@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Matsa zuwa kasa</string>
     <string name="brink_label_move_to_top">Matsa zuwa sama</string>
     <string name="brink_label_new">Sabo</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Babu Sonos masu magana da aka samu. Tabbatar cewa wannan wayar tana kan daya Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d na %2$d duba · %3$d bi · %4$d babu samuwa</string>
     <string name="brink_label_page">shafi %1$d</string>
     <string name="brink_label_played_inactive">An kunna: %1$s · Ba aiki: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Layuka</string>
     <string name="brink_label_saved_at">An ajiye shi a %1$s</string>
     <string name="brink_label_saved_moments">%1$d lokacin da aka ajiye</string>
-    <string name="brink_label_search_again">Bincika kuma</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s seconds</string>
     <string name="brink_label_select_episodes">Zaɓi sassa</string>
     <string name="brink_label_selected">%1$d aka zaba</string>
     <string name="brink_label_share_podcasts">Raba %1$d kwasfan fayiloli</string>
     <string name="brink_label_show">Nuna</string>
     <string name="brink_label_shuffle_up_next">Gauraya Jerin Na Gaba</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos yana watsa sautin mawallafin kai tsaye. Gyaran shiru da haɓaka ƙara suna aiki ne kawai akan wannan wayar.</string>
     <string name="brink_label_sort">Tsara</string>
-    <string name="brink_label_speaker_controls">Ikon magana</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Lasifikoki a kan wannan Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Tsaya kuma ci gaba akan waya</string>
     <string name="brink_label_stop_import">Dakatar da shigo da kaya</string>
     <string name="brink_label_unhide">Cire ɓoye</string>
     <string name="brink_label_use_mobile_data">Yi amfani da bayanan wayar hannu</string>

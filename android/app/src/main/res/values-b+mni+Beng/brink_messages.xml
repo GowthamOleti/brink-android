@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">ডাউনলোড মখল অসিদা লৈরে</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">অসাংবা ডাউনলোডশিং SD কার্দদা সেভ তৌগনি</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">অসাংবা ডাউনলোডশিং ফোন স্তোরেজদা সেভ তৌগনি</string>
-    <string name="brink_msg_playing_on_a1b4b9">%1$s-দা প্লে তৌরি</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">%1$s-দা প্লে তৌবা ঙমদ্রে</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">স্পিকরনা খঙদ্রে</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">পদকাস্ত লিস্ত শেমগৎবা ঙমদ্রে।</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">কার্দ শেমগৎবা ঙমদ্রে।</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR কোদ শেমগৎবা ঙমদ্রে।</string>

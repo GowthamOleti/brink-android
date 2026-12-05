@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">ಕೆಳಗ್ ಪೋಲೆ</string>
     <string name="brink_label_move_to_top">ಮಿತ್ತ್ ಪೋಲೆ</string>
     <string name="brink_label_new">ಪೊಸತ್ತ್</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos ಸ್ಪೀಕರ್ ಲು ಇಜ್ಜಿ. ಈ ಫೋನ್ ಅದೇ Wi-Fi ಡ್ ಉಂಡು ಪನ್ಪಿನೆನ್ ಖಚಿತ್ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ದ %2$d ತಪಾಸಣೆ ಮಲ್ತೆರ್ · %3$d ಅನುಸರಿಸಯೆರ್ · %4$d ಲಭ್ಯ ಇಜ್ಜಿ</string>
     <string name="brink_label_page">ಪುಟ %1$d</string>
     <string name="brink_label_played_inactive">ಪ್ಲೇ ಆಯಿನವು: %1$s · ನಿಷ್ಕ್ರಿಯ: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">ಸಾಲುಲು</string>
     <string name="brink_label_saved_at">%1$s ಡ್ ಉಳಿತಾಯ ಆತ್ಂಡ್</string>
     <string name="brink_label_saved_moments">%1$d ಉಳಿತಾಯ ಆಯಿನ ಕ್ಷಣೊಲು</string>
-    <string name="brink_label_search_again">ಪುನರ್ ಸರ್ಚ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s ಸೆಕೆಂಡ್</string>
     <string name="brink_label_select_episodes">ಕಂತುಲೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_label_selected">%1$d ಆಯ್ಕೆ ಮಲ್ತೆರ್</string>
     <string name="brink_label_share_podcasts">%1$d ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್ ಪಾಡ್ಲೆ</string>
     <string name="brink_label_show">ಪ್ರದರ್ಶನ</string>
     <string name="brink_label_shuffle_up_next">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನ್ ಶಫಲ್ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ಪ್ರಕಾಶಕೆರೆನ ಆಡಿಯೋನ್ ನೇರವಾದ್ ಸ್ಟ್ರೀಮ್ ಮಲ್ಪುಂಡು. ಸೈಲೆನ್ಸ್ ಟ್ರಿಮ್ಮಿಂಗ್ ಬೊಕ್ಕ ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟ್ ಈ ಫೋನ್ ಡ್ ಮಾತ್ರ ಅನ್ವಯ ಆಪುಂಡು.</string>
     <string name="brink_label_sort">ಅಜಪ್ಪುನು</string>
-    <string name="brink_label_speaker_controls">ಸ್ಪೀಕರ್ ನಿಯಂತ್ರಣೊಲು</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ಈ Wi-Fi ಡ್ ಉಪ್ಪುನ ಸ್ಪೀಕರ್ ಲು</string>
-    <string name="brink_label_stop_and_continue_on_phone">ನಿಂತುದು ಫೋನ್ ಡ್ ಮುಂದುವರಿಸಲೆ</string>
     <string name="brink_label_stop_import">ಆಮದುನ್ ನಿಲ್ಲಿಸಲೆ</string>
     <string name="brink_label_unhide">ಅನ್ಹೈಡ್</string>
     <string name="brink_label_use_mobile_data">ಮೊಬೈಲ್ ಡೇಟಾನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ</string>

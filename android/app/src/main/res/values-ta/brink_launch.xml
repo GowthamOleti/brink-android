@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">கீழே நகர்த்தவும்</string>
     <string name="brink_label_move_to_top">மேலே நகர்த்தவும்</string>
     <string name="brink_label_new">புதியது</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos ஸ்பீக்கர்கள் எதுவும் கிடைக்கவில்லை. இந்த ஃபோன் அதே Wi-Fi இல் இருப்பதை உறுதிசெய்யவும்.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d இல் %1$d சரிபார்க்கப்பட்டது · %3$d பின்தொடர்ந்தது · %4$d கிடைக்கவில்லை</string>
     <string name="brink_label_page">பக்கம் %1$d</string>
     <string name="brink_label_played_inactive">இயக்கப்பட்டவை: %1$s · செயலற்றவை: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">வரிசைகள்</string>
     <string name="brink_label_saved_at">சேமிக்கப்பட்டது %1$s</string>
     <string name="brink_label_saved_moments">%1$d சேமிக்கப்பட்ட தருணங்கள்</string>
-    <string name="brink_label_search_again">மீண்டும் தேடுங்கள்</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s வினாடிகள்</string>
     <string name="brink_label_select_episodes">அத்தியாயங்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="brink_label_selected">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="brink_label_share_podcasts">%1$d பாட்காஸ்ட்களைப் பகிரவும்</string>
     <string name="brink_label_show">நிகழ்ச்சி</string>
     <string name="brink_label_shuffle_up_next">“அடுத்தது” பட்டியலைக் கலக்கவும்</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos வெளியீட்டாளரின் ஆடியோவை நேரடியாக ஸ்ட்ரீம் செய்கிறது. இந்த மொபைலில் மட்டுமே சைலன்ஸ் டிரிம்மிங் மற்றும் வால்யூம் பூஸ்ட் பொருந்தும்.</string>
     <string name="brink_label_sort">வரிசைப்படுத்து</string>
-    <string name="brink_label_speaker_controls">ஸ்பீக்கர் கட்டுப்பாடுகள்</string>
-    <string name="brink_label_speakers_on_this_wi_fi">இந்த Wi-Fi இல் உள்ள ஸ்பீக்கர்கள்</string>
-    <string name="brink_label_stop_and_continue_on_phone">நிறுத்திவிட்டு ஃபோனில் தொடரவும்</string>
     <string name="brink_label_stop_import">இறக்குமதியை நிறுத்து</string>
     <string name="brink_label_unhide">மறைவை நீக்கு</string>
     <string name="brink_label_use_mobile_data">மொபைல் டேட்டாவைப் பயன்படுத்தவும்</string>

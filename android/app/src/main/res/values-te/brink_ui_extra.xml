@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">ప్రస్తుత స్థానాన్ని బుక్‌మార్క్ చేయండి</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">ఈ భాగాన్ని బుక్‌మార్క్ చేయండి</string>
     <string name="brink_ui_brink_orange_248b5d">Brink నారింజ</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">స్పీకర్ ఆగిన చోటి నుండి Brink కొనసాగిస్తుంది</string>
     <string name="brink_ui_business_d6663d">వ్యాపారం</string>
     <string name="brink_ui_by_day_d27d4f">రోజు వారీగా</string>
     <string name="brink_ui_by_show_745e67">షో వారీగా</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → సెట్టింగ్‌లు → Export OPML (లేదా Import &amp; export). ఫైల్‌ను ఇక్కడ ఎంచుకోండి.</string>
     <string name="brink_ui_phone_storage_e53bf8">ఫోన్ స్టోరేజ్</string>
     <string name="brink_ui_play_9507b9">%1$s ప్లే చేయండి</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">ముందుగా ఒక ఎపిసోడ్ ప్లే చేయండి</string>
     <string name="brink_ui_play_chapter_5dee12">అధ్యాయం %1$d ప్లే చేయండి</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonosలో ప్లే చేయండి</string>
     <string name="brink_ui_play_or_pause_fe13ca">ప్లే లేదా పాజ్</string>
     <string name="brink_ui_play_podcast_94aeb8">పాడ్‌క్యాస్ట్ ప్లే చేయండి</string>
     <string name="brink_ui_play_selected_next_042ed2">ఎంచుకున్నవి తర్వాత ప్లే చేయండి</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">ఆఫ్‌లైన్ ఫైల్‌ను సేవ్ చేయలేకపోయాం. డౌన్‌లోడ్‌ను మళ్లీ ప్రయత్నించండి.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">పబ్లిషర్ ఆడియోను అందించలేకపోయారు.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">పబ్లిషర్ లింక్ చాలాసార్లు దారి మళ్లించబడింది.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">ఈ ఎపిసోడ్‌కు Sonos స్ట్రీమ్ చేయగల వెబ్ ఆడియో లేదు</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">ఈ పాడ్‌క్యాస్ట్ జాబితాను లోడ్ చేయలేకపోయాం.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">ఈ సేవ్ చేసిన క్యూ ఎంట్రీ ఇకపై మీ లైబ్రరీలో లేదు.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">ఈ షో ఇకపై మీ లైబ్రరీలో లేదు.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">ఇష్టం తొలగించు</string>
     <string name="brink_ui_unlike_episode_562aaf">ఎపిసోడ్ ఇష్టాన్ని తొలగించండి</string>
     <string name="brink_ui_unplayed_count_44c362">ప్లే చేయని వాటి సంఖ్య</string>
-    <string name="brink_ui_updating_3ab0d7">అప్‌డేట్ అవుతోంది…</string>
     <string name="brink_ui_use_app_default_b42026">యాప్ డిఫాల్ట్ ఉపయోగించండి</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ఫోల్డర్‌ను ఉపయోగిస్తుంది. షోలను మార్చడానికి ప్లేలిస్ట్‌ను ఎడిట్ చేయండి.</string>
     <string name="brink_ui_variable_speed_fefa7c">మారే వేగం</string>

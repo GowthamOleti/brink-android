@@ -248,7 +248,6 @@
     <string name="brink_label_move_to_bottom">Переместить в конец</string>
     <string name="brink_label_move_to_top">Переместить в начало</string>
     <string name="brink_label_new">Новое</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Динамики Sonos не найдены. Убедитесь, что на этом телефоне тот же Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d из %2$d проверено · подписка: %3$d · недоступно: %4$d</string>
     <string name="brink_label_page">Страница %1$d</string>
     <string name="brink_label_played_inactive">Прослушано: %1$s · Неактивно: %2$s</string>
@@ -262,18 +261,13 @@
     <string name="brink_label_rows">Строки</string>
     <string name="brink_label_saved_at">Сохранено в %1$s</string>
     <string name="brink_label_saved_moments">%1$d сохраненные моменты</string>
-    <string name="brink_label_search_again">Искать еще раз</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s секунды</string>
     <string name="brink_label_select_episodes">Выбрать эпизоды</string>
     <string name="brink_label_selected">%1$d выбрано</string>
     <string name="brink_label_share_podcasts">Поделиться %1$d подкастами</string>
     <string name="brink_label_show">Подкаст</string>
     <string name="brink_label_shuffle_up_next">Перемешать «Далее»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos транслирует аудио издателя напрямую. Обрезка тишины и усиление громкости работают только на этом телефоне.</string>
     <string name="brink_label_sort">Сортировка</string>
-    <string name="brink_label_speaker_controls">Управление динамиком</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Колонки в этой сети Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Остановить и продолжить на телефоне</string>
     <string name="brink_label_stop_import">Остановить импорт</string>
     <string name="brink_label_unhide">Показать</string>
     <string name="brink_label_use_mobile_data">Используйте мобильные данные</string>

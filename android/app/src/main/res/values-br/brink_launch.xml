@@ -289,7 +289,6 @@
     <string name="brink_label_move_to_bottom">Dilec\'hiañ d\'an traoñ</string>
     <string name="brink_label_move_to_top">Dilec\'hiañ war-zu an nec\'h</string>
     <string name="brink_label_new">Nevez</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos komzer ebet bet kavet. Gwiriit emañ ar pellgomzer-mañ war an hevelep Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d eus %2$d gwiriet · %3$d heuliet · %4$d didalvoudek</string>
     <string name="brink_label_page">Pajenn %1$d</string>
     <string name="brink_label_played_inactive">Lennet : %1$s · Diweredekaet : %2$s</string>
@@ -303,18 +302,13 @@
     <string name="brink_label_rows">Renkennadoù</string>
     <string name="brink_label_saved_at">Enrollet e %1$s</string>
     <string name="brink_label_saved_moments">%1$d mareoù enrollet</string>
-    <string name="brink_label_search_again">Klask en-dro</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s eilenn</string>
     <string name="brink_label_select_episodes">Dibab rannoù</string>
     <string name="brink_label_selected">%1$d dibabet</string>
     <string name="brink_label_share_podcasts">Rannañ podkastoù %1$d</string>
     <string name="brink_label_show">Diskouez</string>
     <string name="brink_label_shuffle_up_next">Meskañ «War-lerc\'h»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos a skign kleweled an embanner war-eeun. War ar pellgomzer-mañ hepken e vez arveret an digreskiñ sioulder hag ar c\'hresk volum.</string>
     <string name="brink_label_sort">Seurt</string>
-    <string name="brink_label_speaker_controls">Kontrolloù ar c\'homzer</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Uhelgomzerioù war ar Wi-Fi-mañ</string>
-    <string name="brink_label_stop_and_continue_on_phone">Paouez ha kenderc\'hel war ar pellgomzer</string>
     <string name="brink_label_stop_import">Paouez da enporzhiañ</string>
     <string name="brink_label_unhide">Diguzhat</string>
     <string name="brink_label_use_mobile_data">Implijout roadennoù hezoug</string>

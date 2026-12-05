@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">ھيٺ لھي وڃو</string>
     <string name="brink_label_move_to_top">مٿي ڏانهن وڃو</string>
     <string name="brink_label_new">نئون</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ڪوبه Sonos ڳالهائيندڙ نه مليو. پڪ ڪريو ته هي فون ساڳيو آهي Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d مان %2$d چيڪ ٿيل · %3$d پٺيان · %4$d دستياب ناهي</string>
     <string name="brink_label_page">صفحو %1$d</string>
     <string name="brink_label_played_inactive">ٻڌل: %1$s · غير فعال: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">قطارون</string>
     <string name="brink_label_saved_at">محفوظ ڪيو ويو %1$s</string>
     <string name="brink_label_saved_moments">%1$d محفوظ لمحات</string>
-    <string name="brink_label_search_again">ٻيهر ڳولهيو</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s سيڪنڊ</string>
     <string name="brink_label_select_episodes">قسطون چونڊيو</string>
     <string name="brink_label_selected">%1$d چونڊيل</string>
     <string name="brink_label_share_podcasts">حصيداري ڪريو %1$d پوڊ ڪاسٽ</string>
     <string name="brink_label_show">ڏيکاريو</string>
     <string name="brink_label_shuffle_up_next">ايندڙ قطار بي ترتيب ڪريو</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos پبلشر جي آڊيو کي سڌو سنئون. سائلنس ٽرمنگ ۽ حجم وڌائڻ صرف هن فون تي لاڳو ٿئي ٿو.</string>
     <string name="brink_label_sort">ترتيب</string>
-    <string name="brink_label_speaker_controls">اسپيڪر ڪنٽرول</string>
-    <string name="brink_label_speakers_on_this_wi_fi">هن Wi-Fi تي اسپيڪر</string>
-    <string name="brink_label_stop_and_continue_on_phone">روڪيو ۽ فون تي جاري رکو</string>
     <string name="brink_label_stop_import">درآمد بند ڪريو</string>
     <string name="brink_label_unhide">لڪائڻ</string>
     <string name="brink_label_use_mobile_data">موبائل ڊيٽا استعمال ڪريو</string>

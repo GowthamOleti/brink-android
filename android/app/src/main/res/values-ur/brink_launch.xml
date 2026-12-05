@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">سب سے نیچے لے جائیں</string>
     <string name="brink_label_move_to_top">سب سے اوپر لے جائیں</string>
     <string name="brink_label_new">نیا</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">کوئی Sonos اسپیکر نہیں ملا۔ یقینی بنائیں کہ یہ فون اسی Wi-Fi پر ہے۔</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d میں سے %1$d چیک کیا گیا · %3$d پیروی کیا گیا · %4$d دستیاب نہیں</string>
     <string name="brink_label_page">صفحہ %1$d</string>
     <string name="brink_label_played_inactive">چلایا گیا: %1$s · غیر فعال: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">قطاریں</string>
     <string name="brink_label_saved_at">محفوظ کیا گیا %1$s</string>
     <string name="brink_label_saved_moments">%1$d محفوظ کردہ لمحات</string>
-    <string name="brink_label_search_again">دوبارہ تلاش کریں۔</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s سیکنڈ</string>
     <string name="brink_label_select_episodes">اقساط منتخب کریں۔</string>
     <string name="brink_label_selected">%1$d منتخب کیا گیا۔</string>
     <string name="brink_label_share_podcasts">%1$d پوڈکاسٹس شیئر کریں</string>
     <string name="brink_label_show">دکھائیں۔</string>
     <string name="brink_label_shuffle_up_next">“اگلا” شفل کریں</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ناشر کے آڈیو کو براہ راست نشر کرتا ہے۔ سائلنس ٹرمنگ اور والیوم بوسٹ صرف اس فون پر لاگو ہوتے ہیں۔</string>
     <string name="brink_label_sort">چھانٹنا</string>
-    <string name="brink_label_speaker_controls">اسپیکر کنٹرولز</string>
-    <string name="brink_label_speakers_on_this_wi_fi">اس Wi-Fi پر اسپیکرز</string>
-    <string name="brink_label_stop_and_continue_on_phone">رکیں اور فون پر جاری رکھیں</string>
     <string name="brink_label_stop_import">درآمد بند کرو</string>
     <string name="brink_label_unhide">دوبارہ دکھائیں</string>
     <string name="brink_label_use_mobile_data">موبائل ڈیٹا استعمال کریں۔</string>

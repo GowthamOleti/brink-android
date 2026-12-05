@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Tha na luchdaidhean sìos uile ann mar-thà</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Thèid luchdaidhean sìos ùra a shàbhaladh air a\' chairt SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Thèid luchdaidhean sìos ùra a shàbhaladh air stòras a\' fòn</string>
-    <string name="brink_msg_playing_on_a1b4b9">A\' cluich air: %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Cha b\' urrainn cluich air: %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Cha do fhreagair an glaodhaire</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Cha b\' urrainn liosta nam podcastan a chruthachadh.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Cha b\' urrainn a\' chairt a chruthachadh.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Cha b\' urrainn an còd QR a chruthachadh.</string>

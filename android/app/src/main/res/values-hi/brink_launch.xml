@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">नीचे की ओर ले जाएँ</string>
     <string name="brink_label_move_to_top">शीर्ष पर जाएँ</string>
     <string name="brink_label_new">नया</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">कोई Sonos स्पीकर नहीं मिला। सुनिश्चित करें कि यह फ़ोन उसी Wi-Fi पर है।</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d में से %1$d की जाँच की गई · %3$d का अनुसरण किया गया · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पेज %1$d</string>
     <string name="brink_label_played_inactive">चलाया गया: %1$s · निष्क्रिय: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">पंक्तियाँ</string>
     <string name="brink_label_saved_at">%1$s पर सहेजा गया</string>
     <string name="brink_label_saved_moments">%1$d सहेजे गए क्षण</string>
-    <string name="brink_label_search_again">पुनः खोजें</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s सेकंड</string>
     <string name="brink_label_select_episodes">एपिसोड चुनें</string>
     <string name="brink_label_selected">%1$d चयनित</string>
     <string name="brink_label_share_podcasts">%1$d पॉडकास्ट साझा करें</string>
     <string name="brink_label_show">शो</string>
     <string name="brink_label_shuffle_up_next">प्लेबैक कतार को शफ़ल करें</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशक के ऑडियो को सीधे स्ट्रीम करता है। साइलेंस ट्रिमिंग और वॉल्यूम बूस्ट केवल इस फ़ोन पर लागू होता है।</string>
     <string name="brink_label_sort">क्रम</string>
-    <string name="brink_label_speaker_controls">स्पीकर नियंत्रण</string>
-    <string name="brink_label_speakers_on_this_wi_fi">इस Wi-Fi पर स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">रोकें और फ़ोन पर जारी रखें</string>
     <string name="brink_label_stop_import">आयात बंद करो</string>
     <string name="brink_label_unhide">दिखाएँ</string>
     <string name="brink_label_use_mobile_data">मोबाइल डेटा का उपयोग करें</string>

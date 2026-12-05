@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Төменге жылжытыңыз</string>
     <string name="brink_label_move_to_top">Жоғарыға жылжытыңыз</string>
     <string name="brink_label_new">Жаңа</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ешбір Sonos динамик табылмады. Бұл телефонның Wi-Fi қосулы екеніне көз жеткізіңіз.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d ішінен %1$d тексерілді · %3$d жазылды · %4$d қолжетімсіз</string>
     <string name="brink_label_page">Бет %1$d</string>
     <string name="brink_label_played_inactive">Ойнатылған: %1$s · Белсенді емес: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Жолдар</string>
     <string name="brink_label_saved_at">Сақталған: %1$s</string>
     <string name="brink_label_saved_moments">%1$d сақталған сәттер</string>
-    <string name="brink_label_search_again">Қайтадан іздеңіз</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s секунд</string>
     <string name="brink_label_select_episodes">Эпизодтарды таңдаңыз</string>
     <string name="brink_label_selected">%1$d таңдалды</string>
     <string name="brink_label_share_podcasts">%1$d подкасттарды бөлісіңіз</string>
     <string name="brink_label_show">Көрсету</string>
     <string name="brink_label_shuffle_up_next">«Келесі» тізімін араластыру</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos баспагердің дыбысын тікелей ағынмен жібереді. Үнсіздікті кесу және дыбыс деңгейін арттыру тек осы телефонда қолданылады.</string>
     <string name="brink_label_sort">Сұрыптау</string>
-    <string name="brink_label_speaker_controls">Динамикті басқару элементтері</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Осы Wi-Fi желісіндегі динамиктер</string>
-    <string name="brink_label_stop_and_continue_on_phone">Тоқтатып, телефонда жалғастыру</string>
     <string name="brink_label_stop_import">Импортты тоқтату</string>
     <string name="brink_label_unhide">Көрсету</string>
     <string name="brink_label_use_mobile_data">Мобильді деректерді пайдаланыңыз</string>

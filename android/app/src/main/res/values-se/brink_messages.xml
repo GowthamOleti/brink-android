@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Buot laddamat leat jo doppe</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Ođđa laddamat vurkejuvvojit SD-kortii</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Ođđa laddamat vurkejuvvojit telefovnna vurkemii</string>
-    <string name="brink_msg_playing_on_a1b4b9">Čuojaha %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Ii sáhttán čuojahit %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Hállogovddažat ii vástidan</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Podkásttalistu ii sáhttán ráhkaduvvot.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Čorrot ii sáhttán ráhkaduvvot.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR-koda ii sáhttán ráhkaduvvot.</string>

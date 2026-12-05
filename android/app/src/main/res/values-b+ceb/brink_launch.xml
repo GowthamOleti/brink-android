@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Ibalhin sa ubos</string>
     <string name="brink_label_move_to_top">Ibalhin sa ibabaw</string>
     <string name="brink_label_new">Bag-o</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Walay Sonos mamumulong nga nakit-an. Siguruha nga kini nga telepono naa sa parehas Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d sa %2$d gisusi · %3$d gisundan · %4$d dili magamit</string>
     <string name="brink_label_page">Panid %1$d</string>
     <string name="brink_label_played_inactive">Gipatugtog: %1$s · Dili Aktibo: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Mga laray</string>
     <string name="brink_label_saved_at">Gitipigan sa %1$s</string>
     <string name="brink_label_saved_moments">%1$d naluwas nga mga gutlo</string>
-    <string name="brink_label_search_again">Pangitaa pag-usab</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segundos</string>
     <string name="brink_label_select_episodes">Pagpili og mga yugto</string>
     <string name="brink_label_selected">%1$d gipili</string>
     <string name="brink_label_share_podcasts">Ipakigbahin %1$d mga podcast</string>
     <string name="brink_label_show">Ipakita</string>
     <string name="brink_label_shuffle_up_next">I-shuffle ang Sunod</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos direkta nga nag-stream sa audio sa magmamantala. Ang pagpahilom ug pagpakusog sa volume magamit lamang sa kini nga telepono.</string>
     <string name="brink_label_sort">Pagsunud-sunod</string>
-    <string name="brink_label_speaker_controls">Mga kontrol sa speaker</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Mga speaker niining Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Hunong ug magpadayon sa telepono</string>
     <string name="brink_label_stop_import">Hunonga ang import</string>
     <string name="brink_label_unhide">Ipadayag</string>
     <string name="brink_label_use_mobile_data">Gamita ang mobile data</string>

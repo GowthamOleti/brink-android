@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Σελιδοδείκτης στην τρέχουσα θέση</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Σελιδοδείκτης σε αυτό το απόσπασμα</string>
     <string name="brink_ui_brink_orange_248b5d">Πορτοκαλί Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Το Brink συνεχίζει από εκεί που σταμάτησε το ηχείο</string>
     <string name="brink_ui_business_d6663d">Επιχειρήσεις</string>
     <string name="brink_ui_by_day_d27d4f">Ανά ημέρα</string>
     <string name="brink_ui_by_show_745e67">Ανά εκπομπή</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Προσωπικά → Ρυθμίσεις → Εξαγωγή OPML (ή Εισαγωγή και εξαγωγή). Επίλεξε το αρχείο εδώ.</string>
     <string name="brink_ui_phone_storage_e53bf8">Αποθηκευτικός χώρος τηλεφώνου</string>
     <string name="brink_ui_play_9507b9">Αναπαραγωγή %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Παίξε πρώτα ένα επεισόδιο</string>
     <string name="brink_ui_play_chapter_5dee12">Αναπαραγωγή κεφαλαίου %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Αναπαραγωγή στο Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Αναπαραγωγή ή παύση</string>
     <string name="brink_ui_play_podcast_94aeb8">Αναπαραγωγή podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Αναπαραγωγή επιλεγμένων ως επόμενων</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Δεν ήταν δυνατή η αποθήκευση του αρχείου εκτός σύνδεσης. Δοκίμασε ξανά τη λήψη.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Ο εκδότης δεν μπόρεσε να παρέχει τον ήχο.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Ο σύνδεσμος του εκδότη ανακατευθύνθηκε υπερβολικά πολλές φορές.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Αυτό το επεισόδιο δεν έχει ήχο web που να μπορεί να μεταδώσει το Sonos</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Δεν ήταν δυνατή η φόρτωση αυτής της λίστας podcast.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Αυτή η αποθηκευμένη καταχώριση ουράς δεν βρίσκεται πια στη βιβλιοθήκη σου.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Αυτή η εκπομπή δεν βρίσκεται πια στη βιβλιοθήκη σου.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Δεν μου αρέσει πια</string>
     <string name="brink_ui_unlike_episode_562aaf">Δεν μου αρέσει πια το επεισόδιο</string>
     <string name="brink_ui_unplayed_count_44c362">Πλήθος μη ακουσμένων</string>
-    <string name="brink_ui_updating_3ab0d7">Ενημέρωση…</string>
     <string name="brink_ui_use_app_default_b42026">Χρήση προεπιλογής εφαρμογής</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Χρησιμοποιεί έναν φάκελο. Επεξεργάσου τη λίστα αναπαραγωγής για να αλλάξεις τις εκπομπές της.</string>
     <string name="brink_ui_variable_speed_fefa7c">Μεταβλητή ταχύτητα</string>

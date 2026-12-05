@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">तळाशी हलवा</string>
     <string name="brink_label_move_to_top">शीर्षस्थानी हलवा</string>
     <string name="brink_label_new">नवीन</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">कोणतेही Sonos स्पीकर आढळले नाहीत. हा फोन त्याच Wi-Fi वर असल्याची खात्री करा.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d पैकी %1$d तपासले · %3$d फॉलो केले · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठ %1$d</string>
     <string name="brink_label_played_inactive">प्ले केलेले: %1$s · निष्क्रिय: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">पंक्ती</string>
     <string name="brink_label_saved_at">%1$s ला जतन केले</string>
     <string name="brink_label_saved_moments">%1$d जतन केलेले क्षण</string>
-    <string name="brink_label_search_again">पुन्हा शोधा</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकंद</string>
     <string name="brink_label_select_episodes">भाग निवडा</string>
     <string name="brink_label_selected">%1$d निवडले</string>
     <string name="brink_label_share_podcasts">सामायिक करा %1$d पॉडकास्ट</string>
     <string name="brink_label_show">दाखवा</string>
     <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफल करा</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशकाचा ऑडिओ थेट प्रवाहित करतो. सायलेन्स ट्रिमिंग आणि व्हॉल्यूम बूस्ट फक्त या फोनवर लागू होते.</string>
     <string name="brink_label_sort">क्रमवारी लावा</string>
-    <string name="brink_label_speaker_controls">स्पीकर नियंत्रणे</string>
-    <string name="brink_label_speakers_on_this_wi_fi">या Wi-Fi वरील स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">थांबा आणि फोनवर सुरू ठेवा</string>
     <string name="brink_label_stop_import">आयात थांबवा</string>
     <string name="brink_label_unhide">पुन्हा दाखवा</string>
     <string name="brink_label_use_mobile_data">मोबाईल डेटा वापरा</string>

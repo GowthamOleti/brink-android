@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Desplaçar cap a bas</string>
     <string name="brink_label_move_to_top">Desplaçar cap a naut</string>
     <string name="brink_label_new">Novèl</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Pas de Sonos locutors trobats. Asseguratz-vos qu\'aqueste telefòn es sul meteis Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d verificat · %3$d seguit · %4$d indisponible</string>
     <string name="brink_label_page">Pagina %1$d</string>
     <string name="brink_label_played_inactive">Legit: %1$s · Inactiu: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Filas</string>
     <string name="brink_label_saved_at">Enregistrat a %1$s</string>
     <string name="brink_label_saved_moments">%1$d moments salvats</string>
-    <string name="brink_label_search_again">Tornatz cercar</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segondas</string>
     <string name="brink_label_select_episodes">Seleccionar d\'episòdis</string>
     <string name="brink_label_selected">%1$d seleccionat</string>
     <string name="brink_label_share_podcasts">Partejar los podcasts %1$d</string>
     <string name="brink_label_show">Mostrar</string>
     <string name="brink_label_shuffle_up_next">Mesclar «Seguent»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos difusa dirèctament l\'àudio de l\'editor. La reduccion del silenci e l\'aument del volum s\'aplican pas que sus aqueste telefòn.</string>
     <string name="brink_label_sort">Mena</string>
-    <string name="brink_label_speaker_controls">Contròls de nautparlaire</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Nauts-parlaires sus aqueste Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Arrèsta e contunha al telefòn</string>
     <string name="brink_label_stop_import">Arrestar l\'importacion</string>
     <string name="brink_label_unhide">Desamagar</string>
     <string name="brink_label_use_mobile_data">Utilizar las donadas mobilas</string>

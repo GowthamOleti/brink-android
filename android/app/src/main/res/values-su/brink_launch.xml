@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Pindah ka handap</string>
     <string name="brink_label_move_to_top">Pindah ka luhur</string>
     <string name="brink_label_new">Anyar</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Taya Sonos speaker kapanggih. Pastikeun telepon ieu dina sarua Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ti %2$d dipariksa · %3$d dituturkeun · %4$d teu sadia</string>
     <string name="brink_label_page">Kaca %1$d</string>
     <string name="brink_label_played_inactive">Dicoo: %1$s · Teu aktip: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Jajaran</string>
     <string name="brink_label_saved_at">Disimpen dina %1$s</string>
     <string name="brink_label_saved_moments">%1$d moments disimpen</string>
-    <string name="brink_label_search_again">Pilarian deui</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s detik</string>
     <string name="brink_label_select_episodes">Pilih épisode</string>
     <string name="brink_label_selected">%1$d dipilih</string>
     <string name="brink_label_share_podcasts">Bagikeun %1$d podcast</string>
     <string name="brink_label_show">Témbongkeun</string>
     <string name="brink_label_shuffle_up_next">Acak Salajengna</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ngalirkeun audio penerbit sacara langsung. Pangkasan jempé sareng dorongan polumeu ngan ukur dianggo dina telepon ieu.</string>
     <string name="brink_label_sort">Susun</string>
-    <string name="brink_label_speaker_controls">Kadali speaker</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Spiker dina Wi-Fi ieu</string>
-    <string name="brink_label_stop_and_continue_on_phone">Eureun jeung teraskeun dina telepon</string>
     <string name="brink_label_stop_import">Eureun impor</string>
     <string name="brink_label_unhide">Nyungkeun</string>
     <string name="brink_label_use_mobile_data">Paké data mobile</string>

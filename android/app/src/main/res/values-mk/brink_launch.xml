@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Движете се до дното</string>
     <string name="brink_label_move_to_top">Премести на врвот</string>
     <string name="brink_label_new">Ново</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Не се пронајдени Sonos звучници. Проверете дали овој телефон е на истиот Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d од %2$d проверени · %3$d следени · %4$d недостапни</string>
     <string name="brink_label_page">Страница %1$d</string>
     <string name="brink_label_played_inactive">Преслушано: %1$s · Неактивно: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Редови</string>
     <string name="brink_label_saved_at">Зачувано на %1$s</string>
     <string name="brink_label_saved_moments">%1$d зачувани моменти</string>
-    <string name="brink_label_search_again">Побарајте повторно</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s секунди</string>
     <string name="brink_label_select_episodes">Изберете епизоди</string>
     <string name="brink_label_selected">%1$d избран</string>
     <string name="brink_label_share_podcasts">Споделете %1$d подкасти</string>
     <string name="brink_label_show">Прикажи</string>
     <string name="brink_label_shuffle_up_next">Измешај „Следно на ред“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos директно го пренесува аудиото на издавачот. Скратувањето на тишината и зголемувањето на јачината на звукот се применуваат само на овој телефон.</string>
     <string name="brink_label_sort">Подреди</string>
-    <string name="brink_label_speaker_controls">Контроли на звучниците</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Звучници на оваа Wi-Fi мрежа</string>
-    <string name="brink_label_stop_and_continue_on_phone">Запри и продолжи на телефонот</string>
     <string name="brink_label_stop_import">Стоп за увоз</string>
     <string name="brink_label_unhide">Откриј</string>
     <string name="brink_label_use_mobile_data">Користете мобилни податоци</string>

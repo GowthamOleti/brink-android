@@ -278,7 +278,6 @@
     <string name="brink_label_move_to_bottom">Gluais gu bonn</string>
     <string name="brink_label_move_to_top">Gluais gu mullach</string>
     <string name="brink_label_new">Ùr</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Cha deach Sonos neach-labhairt a lorg. Dèan cinnteach gu bheil am fòn seo air an aon rud Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d air a sgrùdadh · %3$d air a leantainn · %4$d gun a bhith ri fhaighinn</string>
     <string name="brink_label_page">Duilleag %1$d</string>
     <string name="brink_label_played_inactive">Air a chluich: %1$s · Neo-ghnìomhach: %2$s</string>
@@ -292,18 +291,13 @@
     <string name="brink_label_rows">Sreathan</string>
     <string name="brink_label_saved_at">Air a shàbhaladh aig %1$s</string>
     <string name="brink_label_saved_moments">%1$d amannan air an sàbhaladh</string>
-    <string name="brink_label_search_again">Lorg a-rithist</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s diogan</string>
     <string name="brink_label_select_episodes">Tagh episodes</string>
     <string name="brink_label_selected">%1$d air an taghadh</string>
     <string name="brink_label_share_podcasts">Roinn %1$d podcasts</string>
     <string name="brink_label_show">Seall</string>
     <string name="brink_label_shuffle_up_next">Cuir ‘Ri thighinn’ air thuaiream</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos a’ sruthadh claisneachd an fhoillsichear gu dìreach. Bidh bearradh sàmhach agus àrdachadh meud a’ buntainn a-mhàin air a’ fòn seo.</string>
     <string name="brink_label_sort">Deasaich</string>
-    <string name="brink_label_speaker_controls">Luchd-labhairt smachd</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Glaodhairean air an Wi-Fi seo</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stad agus lean air adhart air a’ fòn</string>
     <string name="brink_label_stop_import">Cuir stad air in-mhalairt</string>
     <string name="brink_label_unhide">Fosgail</string>
     <string name="brink_label_use_mobile_data">Cleachd dàta gluasadach</string>

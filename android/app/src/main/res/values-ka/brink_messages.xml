@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">ყველა ჩამოტვირთვა უკვე არის</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ახალი ჩამოტვირთვები შეინახება SD ბარათზე</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ახალი ჩამოტვირთვები შეინახება ტელეფონის მეხსიერებაში</string>
-    <string name="brink_msg_playing_on_a1b4b9">უკრავს: %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">ვერ დაუკრა: %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">დინამიკმა არ უპასუხა</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">პოდკასტების სია ვერ შეიქმნა.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">ბარათი ვერ შეიქმნა.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR კოდი ვერ შეიქმნა.</string>

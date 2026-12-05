@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">तल सार्नुहोस्</string>
     <string name="brink_label_move_to_top">शीर्षमा सार्नुहोस्</string>
     <string name="brink_label_new">नयाँ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">कुनै Sonos स्पिकरहरू फेला परेनन्। सुनिश्चित गर्नुहोस् कि यो फोन उही Wi-Fi मा छ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d of %2$d जाँच गरिएको · %3$d फलो गरिएको · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठ %1$d</string>
     <string name="brink_label_played_inactive">बजाइएको: %1$s · निष्क्रिय: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">पङ्क्तिहरू</string>
     <string name="brink_label_saved_at">%1$s मा सुरक्षित</string>
     <string name="brink_label_saved_moments">%1$d सुरक्षित क्षणहरू</string>
-    <string name="brink_label_search_again">फेरि खोज्नुहोस्</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकेन्ड</string>
     <string name="brink_label_select_episodes">एपिसोडहरू चयन गर्नुहोस्</string>
     <string name="brink_label_selected">%1$d चयन गरियो</string>
     <string name="brink_label_share_podcasts">साझेदारी %1$d पोडकास्ट</string>
     <string name="brink_label_show">देखाउनुहोस्</string>
     <string name="brink_label_shuffle_up_next">आगामी सूची शफल गर्नुहोस्</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशकको अडियो सीधा स्ट्रिम गर्दछ। साइलेन्स ट्रिमिङ र भोल्युम बूस्ट यो फोनमा मात्र लागू हुन्छ।</string>
     <string name="brink_label_sort">क्रमबद्ध गर्नुहोस्</string>
-    <string name="brink_label_speaker_controls">स्पिकरले नियन्त्रण गर्छ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">यो Wi-Fi मा भएका स्पिकरहरू</string>
-    <string name="brink_label_stop_and_continue_on_phone">रोक्नुहोस् र फोनमा जारी राख्नुहोस्</string>
     <string name="brink_label_stop_import">आयात रोक्नुहोस्</string>
     <string name="brink_label_unhide">लुकाउनुहोस्</string>
     <string name="brink_label_use_mobile_data">मोबाइल डाटा प्रयोग गर्नुहोस्</string>

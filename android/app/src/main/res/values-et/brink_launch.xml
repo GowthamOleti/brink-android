@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Liigu alla</string>
     <string name="brink_label_move_to_top">Liigu üles</string>
     <string name="brink_label_new">Uus</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos kõlarit ei leitud. Veenduge, et sellel telefonil oleks sama Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d / %2$d on kontrollitud · %3$d järgitakse · %4$d pole saadaval</string>
     <string name="brink_label_page">Lehekülg %1$d</string>
     <string name="brink_label_played_inactive">Mängitud: %1$s · Mitteaktiivne: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">read</string>
     <string name="brink_label_saved_at">Salvestatud aadressil %1$s</string>
     <string name="brink_label_saved_moments">%1$d salvestatud hetki</string>
-    <string name="brink_label_search_again">Otsige uuesti</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekundit</string>
     <string name="brink_label_select_episodes">Valige episoodid</string>
     <string name="brink_label_selected">%1$d valitud</string>
     <string name="brink_label_share_podcasts">Jagage %1$d taskuhäälingusaateid</string>
     <string name="brink_label_show">Näita</string>
     <string name="brink_label_shuffle_up_next">Sega loend „Järgmisena“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos voogesitab otse väljaandja heli. Vaikuse kärpimine ja helitugevuse suurendamine kehtivad ainult sellel telefonil.</string>
     <string name="brink_label_sort">Sorteeri</string>
-    <string name="brink_label_speaker_controls">Kõlari juhtnupud</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Kõlarid selles Wi-Fi-võrgus</string>
-    <string name="brink_label_stop_and_continue_on_phone">Peatage ja jätkake telefoniga</string>
     <string name="brink_label_stop_import">Peata import</string>
     <string name="brink_label_unhide">Too peidus välja</string>
     <string name="brink_label_use_mobile_data">Kasutage mobiilset andmesidet</string>

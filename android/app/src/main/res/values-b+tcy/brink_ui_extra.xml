@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">ಇತ್ತೆದ ಸ್ಥಾನೊನು ಬುಕ್‌ಮಾರ್ಕ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">ಈ ಭಾಗೊನು ಬುಕ್‌ಮಾರ್ಕ್ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_brink_orange_248b5d">Brink ಕಿತ್ತಳೆ</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">ಸ್ಪೀಕರ್ ನಿಲ್ಪಾಯಿ ಜಾಗೆರ್ದ್ Brink ಮುಂದುವರಿಪುಂಡು</string>
     <string name="brink_ui_business_d6663d">ವ್ಯಾಪಾರ</string>
     <string name="brink_ui_by_day_d27d4f">ದಿನದ ಪ್ರಕಾರ</string>
     <string name="brink_ui_by_show_745e67">ಶೋದ ಪ್ರಕಾರ</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → ಸೆಟ್ಟಿಂಗ್‌ಲು → Export OPML (ಅತ್ತಂಡ Import &amp; export). ಫೈಲ್‌ನ್ ಇಂಚ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_phone_storage_e53bf8">ಫೋನ್ ಸಂಗ್ರಹಣೆ</string>
     <string name="brink_ui_play_9507b9">%1$s ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">ಮದಲ್ ಒಂಜಿ ಎಪಿಸೋಡ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_play_chapter_5dee12">ಅಧ್ಯಾಯ %1$d ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonosಡ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_play_or_pause_fe13ca">ಪ್ಲೇ ಅತ್ತಂಡ ವಿರಾಮ</string>
     <string name="brink_ui_play_podcast_94aeb8">ಪಾಡ್‌ಕಾಸ್ಟ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_play_selected_next_042ed2">ಆಯ್ಕೆ ಮಲ್ತಿನವೆನ್ ಮುಂದೆ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">ಆಫ್‌ಲೈನ್ ಫೈಲ್ ಉಳಿಪಾಯೆರೆ ಆಯಿಜಿ. ಡೌನ್‌ಲೋಡ್ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">ಪ್ರಕಾಶಕೆರ್ ಆಡಿಯೊ ಕೊರ್ಪೆರೆ ಆಯಿಜಿ.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">ಪ್ರಕಾಶಕೆರ್ನ ಲಿಂಕ್ ಮಸ್ತ್ ಸರ್ತಿ ಮರುನಿರ್ದೇಶನ ಆಂಡ್.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">ಈ ಎಪಿಸೋಡ್‌ಗ್ Sonos ಸ್ಟ್ರೀಮ್ ಮಲ್ಪೆರೆ ಆಪುನ ವೆಬ್ ಆಡಿಯೊ ಇಜ್ಜಿ</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">ಈ ಪಾಡ್‌ಕಾಸ್ಟ್ ಪಟ್ಟಿನ್ ಲೋಡ್ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">ಈ ಉಳಿತ್ತಿನ ಕ್ಯೂ ನಮೂದು ಇಂಚ ಎಂಕುಲೆ ಲೈಬ್ರೆರಿಡ್ ಇಜ್ಜಿ.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">ಈ ಶೋ ಇಂಚ ಎಂಕುಲೆ ಲೈಬ್ರೆರಿಡ್ ಇಜ್ಜಿ.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">ಇಷ್ಟ ದೆತ್ತ್‌ ಪಾಡ್‌ಲೆ</string>
     <string name="brink_ui_unlike_episode_562aaf">ಎಪಿಸೋಡ್ ಇಷ್ಟ ದೆತ್ತ್‌ ಪಾಡ್‌ಲೆ</string>
     <string name="brink_ui_unplayed_count_44c362">ಪ್ಲೇ ಆಪಂದಿನವೆನ ಸಂಖ್ಯೆ</string>
-    <string name="brink_ui_updating_3ab0d7">ಅಪ್‌ಡೇಟ್ ಆಪುಂಡು…</string>
     <string name="brink_ui_use_app_default_b42026">ಆಪ್ ಡೀಫಾಲ್ಟ್ ಬಳಕೆ ಮಲ್ಪುಲೆ</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ಫೋಲ್ಡರ್ ಬಳಕೆ ಮಲ್ಪುಂಡು. ಶೋಲೆನ್ ಬದಲ್ ಮಲ್ಪೆರೆ ಪ್ಲೇಲಿಸ್ಟ್ ಎಡಿಟ್ ಮಲ್ಪುಲೆ.</string>
     <string name="brink_ui_variable_speed_fefa7c">ಬದಲಾಪುನ ವೇಗ</string>

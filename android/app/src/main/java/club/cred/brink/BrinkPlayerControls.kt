@@ -38,7 +38,9 @@ internal enum class BrinkPlayerButton {
 }
 
 internal object BrinkPlayerButtonLayout {
-    val top = listOf(BrinkPlayerButton.Close, BrinkPlayerButton.Notes, BrinkPlayerButton.Queue, BrinkPlayerButton.Output, BrinkPlayerButton.More)
+    private val topRow = listOf(BrinkPlayerButton.Close, BrinkPlayerButton.Notes, BrinkPlayerButton.Queue, BrinkPlayerButton.Output, BrinkPlayerButton.More)
+    /** Output is the Cast control, so it only appears where Cast is available. */
+    fun top(castAvailable: Boolean) = if (castAvailable) topRow else topRow - BrinkPlayerButton.Output
     val transport = listOf(BrinkPlayerButton.Back, BrinkPlayerButton.Play, BrinkPlayerButton.Forward)
     private val shortcuts = listOf(BrinkPlayerButton.Like, BrinkPlayerButton.Speed, BrinkPlayerButton.Bookmark, BrinkPlayerButton.Sleep, BrinkPlayerButton.Share, BrinkPlayerButton.Transcript)
 

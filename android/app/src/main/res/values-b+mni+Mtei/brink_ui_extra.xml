@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">ꯉꯁꯤꯒꯤ ꯄꯣꯖꯤꯁꯟ ꯕꯨꯀꯃꯥꯔꯛ ꯇꯧꯕꯥ</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">ꯄꯦꯖ ꯑꯁꯤ ꯕꯨꯀꯃꯥꯔꯛ ꯇꯧꯕꯥ</string>
     <string name="brink_ui_brink_orange_248b5d">Brink ꯑꯣꯔꯦꯅꯖ</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">ꯁꯄꯤꯀꯔ ꯐꯥꯑꯣꯔꯤꯕꯥ ꯃꯐꯃꯗꯒꯤ Brink ꯍꯧꯒꯦ</string>
     <string name="brink_ui_business_d6663d">ꯕꯤꯖꯅꯦꯁ</string>
     <string name="brink_ui_by_day_d27d4f">ꯅꯨꯃꯤৎ ꯑꯃꯥ ꯑꯃꯥ</string>
     <string name="brink_ui_by_show_745e67">ꯁꯣ ꯑꯃꯥ ꯑꯃꯥ</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">ꯄꯔꯁꯣꯅꯥꯜ → ꯁꯦꯇꯤꯡ → OPML ꯑꯦꯛꯁꯄꯣꯔꯇ (ꯅꯇ꯭ꯔꯒꯥ ꯏꯝꯄꯣꯔꯇ ꯑꯃꯁꯨꯡ ꯑꯦꯛꯁꯄꯣꯔꯇ)। ꯐꯥꯏꯜ ꯑꯁꯤꯗꯥ ꯊꯦꯡꯅꯨ।</string>
     <string name="brink_ui_phone_storage_e53bf8">ꯐꯣꯟ ꯁꯇꯣꯔꯦꯖ</string>
     <string name="brink_ui_play_9507b9">%1$s ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">ꯑꯍꯥꯅꯕꯗꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯥ ꯄ꯭ꯂꯦ ꯇꯧꯔꯣ</string>
     <string name="brink_ui_play_chapter_5dee12">ꯆꯥꯞꯇꯔ %1$d ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos ꯗꯥ ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ</string>
     <string name="brink_ui_play_or_pause_fe13ca">ꯄ꯭ꯂꯦ ꯅꯇ꯭ꯔꯒꯥ ꯄꯣꯖ</string>
     <string name="brink_ui_play_podcast_94aeb8">ꯄꯣꯗꯀꯥꯁꯇ ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ</string>
     <string name="brink_ui_play_selected_next_042ed2">ꯊꯦꯡꯅꯕꯥ ꯃꯇꯨꯡꯗꯥ ꯄ꯭ꯂꯦ ꯇꯧꯕꯥ</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">ꯑꯐꯂꯥꯏꯟ ꯐꯥꯏꯜ ꯁꯦꯚ ꯇꯧꯅꯕꯥ ꯐꯡꯗ꯭ꯔꯦ। ꯗꯥꯎꯅꯂꯣꯗ ꯂꯧ ꯇꯧꯔꯣ।</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">ꯄꯥꯕꯂꯤꯁꯔꯅꯥ ꯑꯗꯤꯑꯣ ꯄꯤꯅꯕꯥ ꯐꯡꯗ꯭ꯔꯦ।</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">ꯄꯥꯕꯂꯤꯁꯔꯒꯤ ꯂꯤꯡꯛ ꯉꯥꯛꯇꯨꯅꯥ ꯔꯤꯗꯥꯏꯔꯦꯛꯇ ꯑꯣꯏꯔꯦ।</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤꯗꯥ Sonos ꯅꯥ ꯁꯇ꯭ꯔꯤꯝ ꯇꯧꯅꯕꯥ ꯋꯦꯕ ꯑꯗꯤꯑꯣ ꯂꯩꯗꯦ</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">ꯄꯣꯗꯀꯥꯁꯇ ꯂꯤꯁꯠ ꯑꯁꯤ ꯂꯣꯗ ꯑꯣꯏꯗ꯭ꯔꯦ।</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯀꯤꯎ ꯑꯦꯟꯇ꯭ꯔꯤ ꯑꯁꯤ ꯅꯈꯣꯌꯒꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤꯗꯥ ꯂꯩꯗ꯭ꯔꯦ।</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">ꯁꯣ ꯑꯁꯤ ꯅꯈꯣꯌꯒꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤꯗꯥ ꯂꯩꯗ꯭ꯔꯦ।</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">ꯑꯅꯂꯥꯏꯛ</string>
     <string name="brink_ui_unlike_episode_562aaf">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯅꯂꯥꯏꯛ ꯇꯧꯕꯥ</string>
     <string name="brink_ui_unplayed_count_44c362">ꯄ꯭ꯂꯦ ꯇꯧꯗ꯭ꯔꯕꯥ ꯀꯥꯎꯟꯠ</string>
-    <string name="brink_ui_updating_3ab0d7">ꯑꯄꯗꯦꯠ ꯑꯣꯏꯔꯤ…</string>
     <string name="brink_ui_use_app_default_b42026">ꯑꯦꯞ ꯗꯤꯐꯜꯇ ꯏꯍꯅꯨ</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ꯐꯣꯜꯗꯔ ꯏꯍꯅꯔꯤ। ꯁꯣꯁꯤꯡ ꯁꯦꯂꯡꯅꯕꯥ ꯄ꯭ꯂꯦꯂꯤꯁꯠ ꯑꯦꯗꯤꯠ ꯇꯧꯔꯣ।</string>
     <string name="brink_ui_variable_speed_fefa7c">ꯚꯌꯥꯔꯤꯌꯦꯕꯜ ꯁꯄꯤꯗ</string>

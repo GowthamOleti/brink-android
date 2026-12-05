@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Verplaots nao oonder</string>
     <string name="brink_label_move_to_top">Verplaats nao bove</string>
     <string name="brink_label_new">Nuuj</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Gein Sonos sprekers gevoonde. Zörg d’r veur dat deze telefoon op dezelfde Wi-Fi steit.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d vaan %2$d gecontroleerd · %3$d gevolg · %4$d neet besjikbaar</string>
     <string name="brink_label_page">Pagina %1$d</string>
     <string name="brink_label_played_inactive">Gespeeld: %1$s · Inactief: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Rieje</string>
     <string name="brink_label_saved_at">Opgesjlage op %1$s</string>
     <string name="brink_label_saved_moments">%1$d opgeslage mominte</string>
-    <string name="brink_label_search_again">Zoek weer</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s seconde</string>
     <string name="brink_label_select_episodes">Selecteer aafleveringe</string>
     <string name="brink_label_selected">%1$d geselecteerd</string>
     <string name="brink_label_share_podcasts">%1$d podcasts deile</string>
     <string name="brink_label_show">Sjow</string>
     <string name="brink_label_shuffle_up_next">Volgende sjuddele</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamt de audio vaan de oetgever direk. Stillevermindering en volumeverhoging gelde allein op deze tillefoon.</string>
     <string name="brink_label_sort">Sorteere</string>
-    <string name="brink_label_speaker_controls">Luidsprekerregels</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Luidsprekers op dit Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stop en gaon door mit de telefoon</string>
     <string name="brink_label_stop_import">Stop import</string>
     <string name="brink_label_unhide">Ontberge</string>
     <string name="brink_label_use_mobile_data">Mobiele data gebruuk</string>

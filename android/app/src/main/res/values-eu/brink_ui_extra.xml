@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Laster-marka uneko posizioan</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Jarri laster-marka pasarte honetan</string>
     <string name="brink_ui_brink_orange_248b5d">Brink laranja</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink-ek bozgorailuak gelditu zen tokitik jarraitzen du</string>
     <string name="brink_ui_business_d6663d">Negozioak</string>
     <string name="brink_ui_by_day_d27d4f">Egunka</string>
     <string name="brink_ui_by_show_745e67">Saioka</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → Settings → Export OPML (edo Import &amp; export). Aukeratu fitxategia hemen.</string>
     <string name="brink_ui_phone_storage_e53bf8">Telefonoaren biltegiratzea</string>
     <string name="brink_ui_play_9507b9">Erreproduzitu %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Erreproduzitu atal bat lehenengo</string>
     <string name="brink_ui_play_chapter_5dee12">Erreproduzitu %1$d. kapitulua</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Erreproduzitu Sonos-en</string>
     <string name="brink_ui_play_or_pause_fe13ca">Erreproduzitu edo pausatu</string>
     <string name="brink_ui_play_podcast_94aeb8">Erreproduzitu podcasta</string>
     <string name="brink_ui_play_selected_next_042ed2">Erreproduzitu hautatuak hurrengo gisa</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Ezin izan da lineaz kanpoko fitxategia gorde. Saiatu deskarga berriro.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Argitaratzaileak ezin izan du audioa eman.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Argitaratzailearen esteka gehiegitan birbideratu da.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Atal honek ez du Sonos-ek streaming bidez erreproduzitu dezakeen web audiorik</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Ezin izan da podcast-zerrenda hau kargatu.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Gordetako ilara-sarrera hau ez dago jada zure liburutegian.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Saio hau ez dago jada zure liburutegian.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Kendu gustukoa</string>
     <string name="brink_ui_unlike_episode_562aaf">Kendu atalaren gustukoa</string>
     <string name="brink_ui_unplayed_count_44c362">Entzun gabeko kopurua</string>
-    <string name="brink_ui_updating_3ab0d7">Eguneratzen…</string>
     <string name="brink_ui_use_app_default_b42026">Erabili aplikazioaren lehenespena</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Karpeta bat erabiltzen du. Editatu erreprodukzio-zerrenda bere saioak aldatzeko.</string>
     <string name="brink_ui_variable_speed_fefa7c">Abiadura aldakorra</string>

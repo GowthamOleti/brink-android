@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Додати закладку на поточну позицію</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Додати цей уривок до закладок</string>
     <string name="brink_ui_brink_orange_248b5d">Помаранчевий Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink продовжить із місця, де зупинилася колонка</string>
     <string name="brink_ui_business_d6663d">Бізнес</string>
     <string name="brink_ui_by_day_d27d4f">За днями</string>
     <string name="brink_ui_by_show_745e67">За шоу</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">«Особисте» → «Налаштування» → «Експорт OPML» (або «Імпорт і експорт»). Виберіть файл тут.</string>
     <string name="brink_ui_phone_storage_e53bf8">Пам’ять телефону</string>
     <string name="brink_ui_play_9507b9">Відтворити: %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Спершу запустіть відтворення епізоду</string>
     <string name="brink_ui_play_chapter_5dee12">Відтворити розділ %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Відтворити на Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Відтворення або пауза</string>
     <string name="brink_ui_play_podcast_94aeb8">Відтворити подкаст</string>
     <string name="brink_ui_play_selected_next_042ed2">Відтворити вибране наступним</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Не вдалося зберегти офлайн-файл. Повторіть завантаження.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Видавець не зміг надати аудіо.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Посилання видавця перенаправляло забагато разів.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">У цього епізоду немає вебаудіо, яке Sonos може відтворити</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Не вдалося завантажити цей список подкастів.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Цього збереженого елемента черги більше немає у вашій медіатеці.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Цього шоу більше немає у вашій медіатеці.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Не подобається</string>
     <string name="brink_ui_unlike_episode_562aaf">Прибрати епізод з улюбленого</string>
     <string name="brink_ui_unplayed_count_44c362">Кількість непрослуханих</string>
-    <string name="brink_ui_updating_3ab0d7">Оновлення…</string>
     <string name="brink_ui_use_app_default_b42026">Як у застосунку</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Використовує папку. Змініть плейлист, щоб змінити його шоу.</string>
     <string name="brink_ui_variable_speed_fefa7c">Змінна швидкість</string>

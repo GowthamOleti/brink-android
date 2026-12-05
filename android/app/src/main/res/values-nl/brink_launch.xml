@@ -226,7 +226,6 @@
     <string name="brink_label_move_to_bottom">Verplaats naar beneden</string>
     <string name="brink_label_move_to_top">Naar boven verplaatsen</string>
     <string name="brink_label_new">Nieuw</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Geen Sonos luidsprekers gevonden. Zorg ervoor dat deze telefoon zich op dezelfde Wi-Fi bevindt.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d van %2$d gecontroleerd · %3$d gevolgd · %4$d niet beschikbaar</string>
     <string name="brink_label_page">Pagina %1$d</string>
     <string name="brink_label_played_inactive">Gespeeld: %1$s · Inactief: %2$s</string>
@@ -240,18 +239,13 @@
     <string name="brink_label_rows">Rijen</string>
     <string name="brink_label_saved_at">Opgeslagen op %1$s</string>
     <string name="brink_label_saved_moments">%1$d opgeslagen momenten</string>
-    <string name="brink_label_search_again">Zoek opnieuw</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s seconden</string>
     <string name="brink_label_select_episodes">Selecteer afleveringen</string>
     <string name="brink_label_selected">%1$d geselecteerd</string>
     <string name="brink_label_share_podcasts">Deel %1$d podcasts</string>
     <string name="brink_label_show">Podcast</string>
     <string name="brink_label_shuffle_up_next">‘Hierna’ in willekeurige volgorde</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamt de audio van de uitgever rechtstreeks. Stil bijsnijden en volumeversterking zijn alleen van toepassing op deze telefoon.</string>
     <string name="brink_label_sort">Sorteren</string>
-    <string name="brink_label_speaker_controls">Luidsprekerbedieningen</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Luidsprekers op dit wifi-netwerk</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stop en ga verder via de telefoon</string>
     <string name="brink_label_stop_import">Stop met importeren</string>
     <string name="brink_label_unhide">Toon</string>
     <string name="brink_label_use_mobile_data">Gebruik mobiele data</string>

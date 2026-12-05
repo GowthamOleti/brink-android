@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">नीचे जावा</string>
     <string name="brink_label_move_to_top">ऊपर जावा</string>
     <string name="brink_label_new">नवा</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos वक्ता नाहीं मिला। सुनिश्चित करा कि ई फोन उहै Wi-Fi पर है।</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d %2$d का जाँच कीन गा · %3$d का पालन कीन गा · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठ %1$d</string>
     <string name="brink_label_played_inactive">चलावा गा: %1$s · निष्क्रिय: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">पंक्ति</string>
     <string name="brink_label_saved_at">%1$s पर सहेजा गा है</string>
     <string name="brink_label_saved_moments">%1$d बचाए गए क्षण</string>
-    <string name="brink_label_search_again">फिर से खोजौ</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकंड</string>
     <string name="brink_label_select_episodes">एपिसोड चुनौ</string>
     <string name="brink_label_selected">%1$d चुना गा</string>
     <string name="brink_label_share_podcasts">%1$d पॉडकास्ट साझा करा</string>
     <string name="brink_label_show">देखावब</string>
     <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफल करौ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशक के ऑडियो का सीधे स्ट्रीम करत है। साइलेंस ट्रिमिंग अऊर वॉल्यूम बूस्ट केवल यहि फोन पर लागू होत है।</string>
     <string name="brink_label_sort">क्रम ते लगावब</string>
-    <string name="brink_label_speaker_controls">स्पीकर नियंत्रण करत है</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ई Wi-Fi पर स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">रुको अऊर फोन पर जारी रखौ</string>
     <string name="brink_label_stop_import">आयात बंद करा</string>
     <string name="brink_label_unhide">अनहाइड</string>
     <string name="brink_label_use_mobile_data">मोबाइल डाटा का उपयोग करा</string>

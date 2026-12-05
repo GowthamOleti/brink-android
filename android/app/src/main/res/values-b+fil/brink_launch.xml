@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Ilipat sa ibaba</string>
     <string name="brink_label_move_to_top">Ilipat sa itaas</string>
     <string name="brink_label_new">Bago</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Walang nakitang Sonos speaker. Tiyaking naka-on ang teleponong ito Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ng %2$d nasuri · %3$d sinundan · %4$d hindi available</string>
     <string name="brink_label_page">Pahina %1$d</string>
     <string name="brink_label_played_inactive">Pinatugtog: %1$s · Hindi aktibo: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Mga hilera</string>
     <string name="brink_label_saved_at">Na-save sa %1$s</string>
     <string name="brink_label_saved_moments">%1$d naka-save na mga sandali</string>
-    <string name="brink_label_search_again">Maghanap muli</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segundo</string>
     <string name="brink_label_select_episodes">Pumili ng mga episode</string>
     <string name="brink_label_selected">%1$d napili</string>
     <string name="brink_label_share_podcasts">Magbahagi ng %1$d mga podcast</string>
     <string name="brink_label_show">Ipakita</string>
     <string name="brink_label_shuffle_up_next">Balasahin ang Susunod</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos direktang nag-stream ng audio ng publisher. Nalalapat lang sa teleponong ito ang pag-trim ng katahimikan at pagpapalakas ng volume.</string>
     <string name="brink_label_sort">Pagbukud-bukurin</string>
-    <string name="brink_label_speaker_controls">Mga kontrol ng speaker</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Mga speaker sa Wi-Fi na ito</string>
-    <string name="brink_label_stop_and_continue_on_phone">Huminto at magpatuloy sa telepono</string>
     <string name="brink_label_stop_import">Itigil ang pag-import</string>
     <string name="brink_label_unhide">I-unhide</string>
     <string name="brink_label_use_mobile_data">Gumamit ng mobile data</string>

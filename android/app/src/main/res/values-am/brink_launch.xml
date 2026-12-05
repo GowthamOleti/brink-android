@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">ወደ ታች ውሰድ</string>
     <string name="brink_label_move_to_top">ወደ ላይ ውሰድ</string>
     <string name="brink_label_new">አዲስ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ምንም Sonos ድምጽ ማጉያዎች አልተገኙም። ይህ ስልክ በተመሳሳይ ላይ መሆኑን ያረጋግጡ Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ከ %2$d ምልክት የተደረገባቸው · %3$d ተከትለዋል · %4$d አይገኝም</string>
     <string name="brink_label_page">ገጽ %1$d</string>
     <string name="brink_label_played_inactive">የተደመጡ፡ %1$s · ንቁ ያልሆኑ፡ %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">ረድፎች</string>
     <string name="brink_label_saved_at">በ %1$s ተቀምጧል</string>
     <string name="brink_label_saved_moments">%1$d የተቀመጡ አፍታዎች</string>
-    <string name="brink_label_search_again">እንደገና ፈልግ</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s ሰከንዶች</string>
     <string name="brink_label_select_episodes">ክፍሎችን ይምረጡ</string>
     <string name="brink_label_selected">%1$d ተመርጧል</string>
     <string name="brink_label_share_podcasts">አጋራ %1$d ፖድካስቶች</string>
     <string name="brink_label_show">አሳይ</string>
     <string name="brink_label_shuffle_up_next">«ቀጣይ»ን በውዝ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos የአሳታሚውን ድምጽ በቀጥታ ያሰራጫል። የዝምታ መቁረጥ እና የድምጽ መጨመር በዚህ ስልክ ላይ ብቻ ነው የሚሰራው።</string>
     <string name="brink_label_sort">ደርድር</string>
-    <string name="brink_label_speaker_controls">የድምጽ ማጉያ መቆጣጠሪያዎች</string>
-    <string name="brink_label_speakers_on_this_wi_fi">በዚህ Wi-Fi ላይ ያሉ ድምጽ ማጉያዎች</string>
-    <string name="brink_label_stop_and_continue_on_phone">ያቁሙ እና በስልክ ይቀጥሉ</string>
     <string name="brink_label_stop_import">ማስመጣት አቁም</string>
     <string name="brink_label_unhide">አትደብቅ</string>
     <string name="brink_label_use_mobile_data">የተንቀሳቃሽ ስልክ ውሂብ ተጠቀም</string>

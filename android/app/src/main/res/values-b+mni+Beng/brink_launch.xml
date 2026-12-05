@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">মথংদা ৱা ঙাংবা</string>
     <string name="brink_label_move_to_top">মথংদা ৱা ঙাংবা</string>
     <string name="brink_label_new">অনৌবা পেজ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos স্পিকর অমত্তা ফংদ্রবা । ফোন অসি চপ মান্নবা Wi-Fi দা লৈ হায়না চাং য়েংউ ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d এর %2$d চেক করা হয়েছে · %3$d অনুসরণ করা হয়েছে · %4$d অনুপলব্ধ</string>
     <string name="brink_label_page">পেজ %1$d</string>
     <string name="brink_label_played_inactive">প্লে তৌরবা: %1$s · নিষ্ক্রিয়: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">শাশিং</string>
     <string name="brink_label_saved_at">সেভ তৌরবা ভর্সনশীং অদু %1$s</string>
     <string name="brink_label_saved_moments">%1$d সেভ তৌবা মোমেন্তশিং</string>
-    <string name="brink_label_search_again">হন্না হন্না ময়াম পুম্নমকপু হন্না - হন্না ইন্ননবা</string>
     <string name="brink_label_seconds">%1$s Â %2$s · %3$s সেকেন্দ</string>
     <string name="brink_label_select_episodes">এপিসোদশিং খনবিয়ু</string>
     <string name="brink_label_selected">%1$d নির্বাচিত</string>
     <string name="brink_label_share_podcasts">পোডকাস্তশিং শেয়র তৌ %1$d</string>
     <string name="brink_label_show">উৎপা</string>
     <string name="brink_label_shuffle_up_next">অপ নেক্সত শফল তৌ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos না পব্লিসরগী ওদিও অসি হকথেংননা স্ত্রিম তৌই । সাইলেন্স ত্রিমিং অমসুং ভোল্যুম বুস্ত অসি ফোন অসিদা খক্তমক শীজিন্নৈ ।</string>
     <string name="brink_label_sort">অমনোযোগী শিক্ষার্থী</string>
-    <string name="brink_label_speaker_controls">স্পিকার কন্ট্রোলশিং</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Wi-Fi অসিদা লৈরিবা স্পীকরশিং</string>
-    <string name="brink_label_stop_and_continue_on_phone">লেপহল্লু অমসুং ফোনদা মখা চত্থরো</string>
     <string name="brink_label_stop_import">ইম্পোর্ত তৌবা থিংলু</string>
     <string name="brink_label_unhide">অমনোযোগী শিক্ষার্থী</string>
     <string name="brink_label_use_mobile_data">মোবাইল দেতা ব্যবহার করুন</string>

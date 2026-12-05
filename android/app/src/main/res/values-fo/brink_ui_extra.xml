@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Bókamerki verandi støðu</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Bókamerki hendan partin</string>
     <string name="brink_ui_brink_orange_248b5d">Brink-appelsin</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink heldur fram, har ið hátalarin steðgaði</string>
     <string name="brink_ui_business_d6663d">Vinna</string>
     <string name="brink_ui_by_day_d27d4f">Eftir degi</string>
     <string name="brink_ui_by_show_745e67">Eftir prógrammi</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Persónligt → Innstillingar → Flyt OPML út (ella Innles og flyt út). Vel fíluna her.</string>
     <string name="brink_ui_phone_storage_e53bf8">Goymsla telefonarinnar</string>
     <string name="brink_ui_play_9507b9">Spæl %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Spæl fyrst eina sending</string>
     <string name="brink_ui_play_chapter_5dee12">Spæl kapittul %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Spæl á Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Spæl ella set á pásu</string>
     <string name="brink_ui_play_podcast_94aeb8">Spæl podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Spæl valdar næst</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Fílan uttan net kundi ikki goymast. Royn niðurtøkuna aftur.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Útgevarin kundi ikki veita ljóðið.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Tilknýtið hjá útgevaranum varð víðarisent ov nógvar ferðir.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Hendan sendingin hevur einki vevljóð, sum Sonos kann streyma</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Hesin podcast-listin kundi ikki lesast inn.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Hendan goymda posturin í bíðirøð er ikki longur í bókasavninum hjá tær.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Hetta prógrammið er ikki longur í bókasavninum hjá tær.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Slepp at dáma</string>
     <string name="brink_ui_unlike_episode_562aaf">Slepp at dáma sending</string>
     <string name="brink_ui_unplayed_count_44c362">Tal av ikki spældum</string>
-    <string name="brink_ui_updating_3ab0d7">Dagførir…</string>
     <string name="brink_ui_use_app_default_b42026">Brúka app-standard</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Brúkar eina mappu. Rætta avspælingarlistan fyri at broyta prógrømini hjá honum.</string>
     <string name="brink_ui_variable_speed_fefa7c">Broytilig hurð</string>

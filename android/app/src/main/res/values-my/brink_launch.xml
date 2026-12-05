@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">အောက်ခြေသို့ရွှေ့ပါ။</string>
     <string name="brink_label_move_to_top">အပေါ်သို့ရွှေ့ပါ။</string>
     <string name="brink_label_new">အသစ်</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">စပီကာ Sonos မတွေ့ပါ။ ဤဖုန်းသည် Wi-Fi တူညီကြောင်း သေချာပါစေ။</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d of %2$d checked · %3$d followed · %4$d မရနိုင်ပါ</string>
     <string name="brink_label_page">စာမျက်နှာ %1$d</string>
     <string name="brink_label_played_inactive">ဖွင့်ပြီး- %1$s · လှုပ်ရှားမှုမရှိသော- %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">အတန်းလိုက်</string>
     <string name="brink_label_saved_at">%1$s တွင် သိမ်းဆည်းခဲ့သည်</string>
     <string name="brink_label_saved_moments">%1$d သိမ်းဆည်းထားသော အချိန်များ</string>
-    <string name="brink_label_search_again">ထပ်ရှာပါ။</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s စက္ကန့်</string>
     <string name="brink_label_select_episodes">အပိုင်းများကို ရွေးပါ။</string>
     <string name="brink_label_selected">%1$d ရွေးထားသည်။</string>
     <string name="brink_label_share_podcasts">ပေါ့တ်ကာစ် %1$d ကို မျှဝေပါ။</string>
     <string name="brink_label_show">ရှိုး</string>
     <string name="brink_label_shuffle_up_next">“နောက်ဖွင့်ရန်” ကို ရောမွှေရန်</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ထုတ်ဝေသူ၏အသံကို တိုက်ရိုက်ထုတ်လွှင့်သည်။ အသံတိတ်ခြင်းကို ဖြတ်တောက်ခြင်းနှင့် အသံတိုးခြင်းတို့ကို ဤဖုန်းတွင်သာ သက်ရောက်မှုရှိသည်။</string>
     <string name="brink_label_sort">မျိုးတူစု</string>
-    <string name="brink_label_speaker_controls">စပီကာ ထိန်းချုပ်မှုများ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ဤ Wi-Fi ရှိ စပီကာများ</string>
-    <string name="brink_label_stop_and_continue_on_phone">ရပ်ပြီး ဖုန်းပေါ်တွင် ဆက်ဖွင့်ရန်</string>
     <string name="brink_label_stop_import">တင်သွင်းမှုကို ရပ်လိုက်ပါ။</string>
     <string name="brink_label_unhide">ဖျောက်ပါ။</string>
     <string name="brink_label_use_mobile_data">မိုဘိုင်းဒေတာကို အသုံးပြုပါ။</string>

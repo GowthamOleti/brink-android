@@ -7,7 +7,8 @@ import org.junit.Test
 
 class BrinkPlayerButtonLayoutTest {
     @Test fun playerShortcutsKeepShareAfterSleep() {
-        assertEquals(listOf("Close", "Notes", "Queue", "Output", "More"), BrinkPlayerButtonLayout.top.map { it.name })
+        assertEquals(listOf("Close", "Notes", "Queue", "Output", "More"), BrinkPlayerButtonLayout.top(castAvailable = true).map { it.name })
+        assertEquals(listOf("Close", "Notes", "Queue", "More"), BrinkPlayerButtonLayout.top(castAvailable = false).map { it.name })
         assertEquals(listOf("Back", "Play", "Forward"), BrinkPlayerButtonLayout.transport.map { it.name })
         assertEquals(listOf("Like", "Speed", "Bookmark", "Sleep", "Share", "Transcript"),
             BrinkPlayerButtonLayout.availableShortcuts(transcript = true).map { it.name })
@@ -20,7 +21,7 @@ class BrinkPlayerButtonLayoutTest {
     }
 
     @Test fun connectedGroupsRoundOnlyTheirOuterEdges() {
-        val groups = listOf(BrinkPlayerButtonLayout.top, BrinkPlayerButtonLayout.transport)
+        val groups = listOf(BrinkPlayerButtonLayout.top(true), BrinkPlayerButtonLayout.top(false), BrinkPlayerButtonLayout.transport)
         groups.forEach { group ->
             assertEquals(BrinkPlayerGroupPosition.Leading, brinkPlayerGroupPosition(0, group.size))
             assertEquals(BrinkPlayerGroupPosition.Middle, brinkPlayerGroupPosition(1, group.size))

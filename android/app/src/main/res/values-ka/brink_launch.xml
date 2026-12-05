@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">გადაიტანეთ ბოლოში</string>
     <string name="brink_label_move_to_top">ზევით გადატანა</string>
     <string name="brink_label_new">ახალი</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos დინამიკი არ მოიძებნა. დარწმუნდით, რომ ეს ტელეფონი არის იგივე Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d %2$d-დან შემოწმებული · %3$d თვალყური · %4$d მიუწვდომელია</string>
     <string name="brink_label_page">გვერდი %1$d</string>
     <string name="brink_label_played_inactive">დაკრული: %1$s · არააქტიური: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">რიგები</string>
     <string name="brink_label_saved_at">შენახულია %1$s</string>
     <string name="brink_label_saved_moments">%1$d შენახული მომენტები</string>
-    <string name="brink_label_search_again">ისევ მოძებნე</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s წამი</string>
     <string name="brink_label_select_episodes">აირჩიეთ ეპიზოდები</string>
     <string name="brink_label_selected">%1$d შერჩეული</string>
     <string name="brink_label_share_podcasts">გააზიარეთ %1$d პოდკასტი</string>
     <string name="brink_label_show">ჩვენება</string>
     <string name="brink_label_shuffle_up_next">„შემდეგი“-ს არევა</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos პირდაპირ გადასცემს გამომცემლის აუდიოს. დუმილის მოჭრა და ხმის გაძლიერება მოქმედებს მხოლოდ ამ ტელეფონზე.</string>
     <string name="brink_label_sort">დალაგება</string>
-    <string name="brink_label_speaker_controls">დინამიკის კონტროლი</string>
-    <string name="brink_label_speakers_on_this_wi_fi">დინამიკები ამ Wi-Fi-ში</string>
-    <string name="brink_label_stop_and_continue_on_phone">გაჩერდი და გააგრძელე ტელეფონზე</string>
     <string name="brink_label_stop_import">შეაჩერე იმპორტი</string>
     <string name="brink_label_unhide">დამალვა</string>
     <string name="brink_label_use_mobile_data">გამოიყენეთ მობილური მონაცემები</string>

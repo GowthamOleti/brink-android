@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">පහළට ගෙන යන්න</string>
     <string name="brink_label_move_to_top">ඉහළට ගෙන යන්න</string>
     <string name="brink_label_new">අලුත්</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos කථිකයන් හමු නොවීය. මෙම දුරකථනය එකම Wi-Fi මත ඇති බව සහතික කර ගන්න.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d න් %1$d පරීක්ෂා කරන ලදී · %3$d අනුගමනය කරන ලදී · %4$d නොමැත</string>
     <string name="brink_label_page">පිටුව %1$d</string>
     <string name="brink_label_played_inactive">වාදනය කළ: %1$s · අක්‍රිය: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">පේළි</string>
     <string name="brink_label_saved_at">සුරකින ලද්දේ %1$s</string>
     <string name="brink_label_saved_moments">%1$d සුරැකි අවස්ථා</string>
-    <string name="brink_label_search_again">නැවත සොයන්න</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s තත්පර</string>
     <string name="brink_label_select_episodes">කථාංග තෝරන්න</string>
     <string name="brink_label_selected">%1$d තෝරා ගන්නා ලදී</string>
     <string name="brink_label_share_podcasts">පොඩ්කාස්ට් %1$d බෙදා ගන්න</string>
     <string name="brink_label_show">පෙන්වන්න</string>
     <string name="brink_label_shuffle_up_next">\"ඊළඟට\" ලැයිස්තුව කලවම් කරන්න</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ප්‍රකාශකයාගේ ශ්‍රව්‍ය සෘජුවම ප්‍රවාහ කරයි. නිශ්ශබ්දතාවය කැපීම සහ ශබ්දය වැඩි කිරීම මෙම දුරකථනයේ පමණක් අදාළ වේ.</string>
     <string name="brink_label_sort">වර්ග කරන්න</string>
-    <string name="brink_label_speaker_controls">කථානායක පාලනය</string>
-    <string name="brink_label_speakers_on_this_wi_fi">මෙම Wi-Fi හි ඇති ස්පීකර්</string>
-    <string name="brink_label_stop_and_continue_on_phone">නතර කර දුරකථනයෙන් ඉදිරියට යන්න</string>
     <string name="brink_label_stop_import">ආනයනය නවත්වන්න</string>
     <string name="brink_label_unhide">සඟවන්න</string>
     <string name="brink_label_use_mobile_data">ජංගම දත්ත භාවිතා කරන්න</string>

@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Všetky stiahnutia tam už sú</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Nové stiahnutia sa budú ukladať na SD kartu</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Nové stiahnutia sa budú ukladať do úložiska telefónu</string>
-    <string name="brink_msg_playing_on_a1b4b9">Prehráva sa na: %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Na zariadení %1$s sa nepodarilo prehrať</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Reproduktor neodpovedal</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Zoznam podcastov sa nepodarilo vytvoriť.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kartu sa nepodarilo vytvoriť.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR kód sa nepodarilo vytvoriť.</string>

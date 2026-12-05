@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">Mutați în jos</string>
     <string name="brink_label_move_to_top">Mutați sus</string>
     <string name="brink_label_new">Nou</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nu au fost găsite Sonos difuzoare. Asigurați-vă că acest telefon este pe același Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d din %2$d verificat · %3$d urmat · %4$d indisponibil</string>
     <string name="brink_label_page">Pagina %1$d</string>
     <string name="brink_label_played_inactive">Redat: %1$s · Inactiv: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">Rânduri</string>
     <string name="brink_label_saved_at">Salvat la %1$s</string>
     <string name="brink_label_saved_moments">%1$d momente salvate</string>
-    <string name="brink_label_search_again">Caută din nou</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s secunde</string>
     <string name="brink_label_select_episodes">Selectează episoade</string>
     <string name="brink_label_selected">%1$d selectat</string>
     <string name="brink_label_share_podcasts">Distribuiți %1$d podcasturi</string>
     <string name="brink_label_show">Emisiune</string>
     <string name="brink_label_shuffle_up_next">Amestecă «Urmează»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos redă în flux audio direct al editorului. Tăierea silențioasă și creșterea volumului se aplică numai pe acest telefon.</string>
     <string name="brink_label_sort">Sortează</string>
-    <string name="brink_label_speaker_controls">Comenzi difuzoare</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Difuzoare din această rețea Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Oprește și continuă pe telefon</string>
     <string name="brink_label_stop_import">Opriți importul</string>
     <string name="brink_label_unhide">Afișează</string>
     <string name="brink_label_use_mobile_data">Utilizați date mobile</string>

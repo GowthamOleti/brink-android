@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">所有下載均已存在</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">新下載將儲存到 SD 卡</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">新下載將儲存到手機儲存空間</string>
-    <string name="brink_msg_playing_on_a1b4b9">正在 %1$s 上播放</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">無法在 %1$s 上播放</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">喇叭沒有回應</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">無法建立 Podcast 列表。</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">無法建立卡片。</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">無法建立 QR code。</string>

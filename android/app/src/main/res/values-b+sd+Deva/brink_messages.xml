@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">सभ डाउनलोड पहिरियां ई मौजूद आहिन</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">नवा डाउनलोड SD कार्ड ते सहेजिबा</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">नवा डाउनलोड फ़ोन स्टोरेज ते सहेजिबा</string>
-    <string name="brink_msg_playing_on_a1b4b9">%1$s ते हलंदो आहे</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">%1$s ते हलाए न सघियो</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">स्पीकर जवाब कोन ॾिनो</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">पॉडकास्ट लिस्ट बणाए न सघी।</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">कार्ड बणाए न सघियो।</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR कोड बणाए न सघियो।</string>

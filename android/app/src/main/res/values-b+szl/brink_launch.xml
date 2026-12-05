@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Przesuń sie do spodku</string>
     <string name="brink_label_move_to_top">Przejdź do wiyrchu</string>
     <string name="brink_label_new">Nowy</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Niy znojdziōno Sonos głośnikōw. Upewnij sie, iże tyn telefōn je na tym samym Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d z %2$d sprawdzōne · %3$d po nich · %4$d niedostympne</string>
     <string name="brink_label_page">Strōna %1$d</string>
     <string name="brink_label_played_inactive">Ôsłuchane: %1$s · Niyczynne: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Raje</string>
     <string name="brink_label_saved_at">Zapisane na %1$s</string>
     <string name="brink_label_saved_moments">%1$d uratowoł chwile</string>
-    <string name="brink_label_search_again">Szukaj zaś</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekundy</string>
     <string name="brink_label_select_episodes">Wybrać tajliki</string>
     <string name="brink_label_selected">%1$d ôbrane</string>
     <string name="brink_label_share_podcasts">Udostympnij %1$d podkastōw</string>
     <string name="brink_label_show">Pokazować</string>
     <string name="brink_label_shuffle_up_next">Pomiyszej „Dalij“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos przesyła dyrekt audio ôd wydowcy. Przycinanie ciszy i zwiynkszynie głośności ôbowiōnzujōm ino na tym telefōnie.</string>
     <string name="brink_label_sort">Zortować</string>
-    <string name="brink_label_speaker_controls">Kōntrole głośnikōw</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Głośniki we tym Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stop i dalij na telefōnie</string>
     <string name="brink_label_stop_import">Zatrzymaj import</string>
     <string name="brink_label_unhide">Ôdkryj</string>
     <string name="brink_label_use_mobile_data">Używaj danych mobilnych</string>

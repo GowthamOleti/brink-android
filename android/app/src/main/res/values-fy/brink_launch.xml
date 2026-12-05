@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Gean nei ûnderen</string>
     <string name="brink_label_move_to_top">Gean nei boppe</string>
     <string name="brink_label_new">Nij</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Gjin Sonos sprekkers fûn. Soargje derfoar dat dizze telefoan is op deselde Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d fan %2$d kontrolearre · %3$d folge · %4$d net beskikber</string>
     <string name="brink_label_page">Side %1$d</string>
     <string name="brink_label_played_inactive">Spile: %1$s · Ynaktyf: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Rows</string>
     <string name="brink_label_saved_at">Opslein op %1$s</string>
     <string name="brink_label_saved_moments">%1$d bewarre mominten</string>
-    <string name="brink_label_search_again">Sykje nochris</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s sekonden</string>
     <string name="brink_label_select_episodes">Selektearje ôfleverings</string>
     <string name="brink_label_selected">%1$d selektearre</string>
     <string name="brink_label_share_podcasts">Diele %1$d podcasts</string>
     <string name="brink_label_show">Lit sjen</string>
     <string name="brink_label_shuffle_up_next">Wachtrige yn willekeurige folchoarder</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamt de audio fan de útjouwer direkt. Stilte trimmen en folumeferbettering jilde allinich op dizze tillefoan.</string>
     <string name="brink_label_sort">Sortearje</string>
-    <string name="brink_label_speaker_controls">Speaker kontrôles</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Lûdsprekkers op dit Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stopje en trochgean op telefoan</string>
     <string name="brink_label_stop_import">Stopje ymportearje</string>
     <string name="brink_label_unhide">Unferbergje</string>
     <string name="brink_label_use_mobile_data">Brûk mobile gegevens</string>

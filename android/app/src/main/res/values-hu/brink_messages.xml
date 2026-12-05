@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Minden letöltés már megvan</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Az új letöltések az SD-kártyára kerülnek</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Az új letöltések a telefon tárhelyére kerülnek</string>
-    <string name="brink_msg_playing_on_a1b4b9">Lejátszás itt: %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Nem sikerült lejátszani itt: %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">A hangszóró nem válaszolt</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">A podcastlistát nem sikerült létrehozni.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">A kártyát nem sikerült létrehozni.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">A QR-kódot nem sikerült létrehozni.</string>

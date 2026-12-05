@@ -215,7 +215,6 @@
     <string name="brink_label_move_to_bottom">맨 아래로 이동</string>
     <string name="brink_label_move_to_top">맨 위로 이동</string>
     <string name="brink_label_new">신규</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos 스피커를 찾을 수 없습니다. 이 전화가 동일한 Wi-Fi에 있는지 확인하세요.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d/%2$d 확인됨 · %3$d 팔로우됨 · %4$d 사용 불가</string>
     <string name="brink_label_page">페이지 %1$d</string>
     <string name="brink_label_played_inactive">재생됨: %1$s · 비활성: %2$s</string>
@@ -229,18 +228,13 @@
     <string name="brink_label_rows">행</string>
     <string name="brink_label_saved_at">%1$s에 저장됨</string>
     <string name="brink_label_saved_moments">%1$d 저장된 순간들</string>
-    <string name="brink_label_search_again">다시 검색</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s초</string>
     <string name="brink_label_select_episodes">에피소드 선택</string>
     <string name="brink_label_selected">%1$d 선택됨</string>
     <string name="brink_label_share_podcasts">%1$d 팟캐스트 공유</string>
     <string name="brink_label_show">프로그램</string>
     <string name="brink_label_shuffle_up_next">다음 차례 섞기</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos는 게시자의 오디오를 직접 스트리밍합니다. 무음 다듬기 및 볼륨 높이기는 이 전화기에만 적용됩니다.</string>
     <string name="brink_label_sort">정렬</string>
-    <string name="brink_label_speaker_controls">스피커 제어</string>
-    <string name="brink_label_speakers_on_this_wi_fi">이 Wi-Fi의 스피커</string>
-    <string name="brink_label_stop_and_continue_on_phone">중지하고 휴대전화에서 계속 재생</string>
     <string name="brink_label_stop_import">가져오기 중지</string>
     <string name="brink_label_unhide">표시</string>
     <string name="brink_label_use_mobile_data">모바일 데이터 사용</string>

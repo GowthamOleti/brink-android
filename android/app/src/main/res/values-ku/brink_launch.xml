@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Biçe jêr</string>
     <string name="brink_label_move_to_top">Biçe serî</string>
     <string name="brink_label_new">Nşh</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Tu Sonos axaftvan nehat dîtin. Piştrast bikin ku ev têlefon li ser heman Wi-Fi ye.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ji %2$d hate kontrol kirin · %3$d şopandin · %4$d tune</string>
     <string name="brink_label_page">Rûpel %1$d</string>
     <string name="brink_label_played_inactive">Hat lêdan: %1$s · Neçalak: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Rêz</string>
     <string name="brink_label_saved_at">Li %1$s hatiye tomarkirin</string>
     <string name="brink_label_saved_moments">%1$d kêliyên xilas kirin</string>
-    <string name="brink_label_search_again">Dîsa bigerin</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s çirke</string>
     <string name="brink_label_select_episodes">Beşan hilbijêrin</string>
     <string name="brink_label_selected">%1$d hilbijartin</string>
     <string name="brink_label_share_podcasts">Share %1$d podcasts</string>
     <string name="brink_label_show">Rêdan</string>
     <string name="brink_label_shuffle_up_next">«Rêza Lêdanê» tevlihev bike</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos dengê weşanger rasterast diherike. Kurtkirina bêdeng û zêdekirina deng tenê li ser vê têlefonê tê sepandin.</string>
     <string name="brink_label_sort">Jiberhevxistin</string>
-    <string name="brink_label_speaker_controls">Axaftvan kontrol dike</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Bilindgo li ser vê Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Raweste û li ser telefonê berdewam bike</string>
     <string name="brink_label_stop_import">Import rawestînin</string>
     <string name="brink_label_unhide">Veveşêre</string>
     <string name="brink_label_use_mobile_data">Daneyên mobîl bikar bînin</string>

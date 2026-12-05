@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">गाहायाव थां</string>
     <string name="brink_label_move_to_top">गोजौसिम थां</string>
     <string name="brink_label_new">गोदान</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">जेबो Sonos स्पिकारफोर मोन्नाय जायाखै । रोखा खालाम दि बे फनआ एखे Wi-Fi आव दं ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d नि %1$d खौ नायदोंमोन । %3$d नि उनाव नायदोंमोन । %4$d खौ मोननो हायाखैमोन</string>
     <string name="brink_label_page">बिलाइ %1$d</string>
     <string name="brink_label_played_inactive">दामजानाय: %1$s · मावै: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">सारिफोर</string>
     <string name="brink_label_saved_at">सेब खालाम जानायः %1$s</string>
     <string name="brink_label_saved_moments">%1$d दोनथुमनाय समफोर</string>
-    <string name="brink_label_search_again">फिन नागिर</string>
     <string name="brink_label_seconds">%1$s Â %2$s · %3$s सेकेन्ड</string>
     <string name="brink_label_select_episodes">एपिसोडफोरखौ सायख \'</string>
     <string name="brink_label_selected">%1$d सायख \' नाय जादों</string>
     <string name="brink_label_share_podcasts">%1$d पडकास्टफोरखौ रानलाय</string>
     <string name="brink_label_show">दिन्थि</string>
     <string name="brink_label_shuffle_up_next">\"उननि\" सारिखौ शाफल खालाम</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos फोसावग्रानि अडिय \' खौ थोंजों स्ट्रिम खालामो । साइलेन्स ट्रिमिं आरो भल्युम बुस्टआ बे फ \' नावल \' बाहाय जायो ।</string>
     <string name="brink_label_sort">साजाय</string>
-    <string name="brink_label_speaker_controls">स्पिकारनि सामलायथि</string>
-    <string name="brink_label_speakers_on_this_wi_fi">बे Wi-Fi आव थानाय स्पिकारफोर</string>
-    <string name="brink_label_stop_and_continue_on_phone">बन्द खालाम आरो फोनआव दामबाय था</string>
     <string name="brink_label_stop_import">दैथाइहरनायखौ बन्द \' खालाम</string>
     <string name="brink_label_unhide">लुग्राय</string>
     <string name="brink_label_use_mobile_data">म \' बाइलनि डेटाखौ बाहाय</string>

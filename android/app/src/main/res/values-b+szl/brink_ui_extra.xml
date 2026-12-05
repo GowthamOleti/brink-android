@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Zrōb zakładka w terŏźnym placu</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Zrōb zakładka na tyn fragment</string>
     <string name="brink_ui_brink_orange_248b5d">Pōmarańczowy Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink pokŏzuje dalij, kaj sie zastawiył głośnik</string>
     <string name="brink_ui_business_d6663d">Biznes</string>
     <string name="brink_ui_by_day_d27d4f">Wedle dniŏ</string>
     <string name="brink_ui_by_show_745e67">Wedle podcastu</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → Settings → Export OPML (abo Import &amp; export). Wybier zbiōr tukej.</string>
     <string name="brink_ui_phone_storage_e53bf8">Pamiyńć telefōnu</string>
     <string name="brink_ui_play_9507b9">Ôdtwōrz %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Nojpiyrw ôdtwōrz ôdcinek</string>
     <string name="brink_ui_play_chapter_5dee12">Ôdtwōrz rozdział %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Ôdtwōrz na Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Ôdtwōrz abo zastow</string>
     <string name="brink_ui_play_podcast_94aeb8">Ôdtwōrz podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Ôdtwōrz zaznaczōne jako dalszy</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Niy szło zapisać zbioru offline. Sprōbuj ściōngniyńcie zaś.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Wydawca niy mōg dostarczyć dźwiynku.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Link wydawcy bōł przekerowany za moc razy.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Tyn ôdcinek niy mŏ dźwiynku we sieci, kerego Sonos by mōg strumiyniować</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Niy szło załadować tyj listy podcastōw.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Tyn zapisany wpis kolejki już niy je we twojij bibliotece.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Tyn podcast już niy je we twojij bibliotece.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Cofnij polubiynie</string>
     <string name="brink_ui_unlike_episode_562aaf">Cofnij polubiynie ôdcinka</string>
     <string name="brink_ui_unplayed_count_44c362">Liczba niyôdtworzōnych</string>
-    <string name="brink_ui_updating_3ab0d7">Aktualizowanie…</string>
     <string name="brink_ui_use_app_default_b42026">Użyj dōmyślnego ustawiyniŏ aplikacyji</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Używŏ katalogu. Edytuj playlista, coby zmiynić jeji podcasty.</string>
     <string name="brink_ui_variable_speed_fefa7c">Zmiynnŏ szybkość</string>

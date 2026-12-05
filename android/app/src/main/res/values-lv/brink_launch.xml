@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">Pārvietot uz leju</string>
     <string name="brink_label_move_to_top">Pāriet uz augšu</string>
     <string name="brink_label_new">Jauns</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nav atrasts neviens Sonos runātājs. Pārliecinieties, vai šis tālrunis ir uz tā paša Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d no %2$d atzīmēts · %3$d sekoja · %4$d nav pieejams</string>
     <string name="brink_label_page">Lapa %1$d</string>
     <string name="brink_label_played_inactive">Noklausīts: %1$s · Neaktīvs: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">Rindas</string>
     <string name="brink_label_saved_at">Saglabāts %1$s</string>
     <string name="brink_label_saved_moments">%1$d saglabāti mirkļi</string>
-    <string name="brink_label_search_again">Meklēt vēlreiz</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekundes</string>
     <string name="brink_label_select_episodes">Atlasiet epizodes</string>
     <string name="brink_label_selected">%1$d atlasīts</string>
     <string name="brink_label_share_podcasts">Kopīgojiet %1$d aplādes</string>
     <string name="brink_label_show">Rādīt</string>
     <string name="brink_label_shuffle_up_next">Sajaukt „Nākamie“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos tieši straumē izdevēja audio. Klusuma apgriešana un skaļuma palielināšana attiecas tikai uz šo tālruni.</string>
     <string name="brink_label_sort">Kārtot</string>
-    <string name="brink_label_speaker_controls">Skaļruņu vadīklas</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Skaļruņi šajā Wi-Fi tīklā</string>
-    <string name="brink_label_stop_and_continue_on_phone">Apturēt un turpināt tālrunī</string>
     <string name="brink_label_stop_import">Apturēt importēšanu</string>
     <string name="brink_label_unhide">Parādīt slēpšanu</string>
     <string name="brink_label_use_mobile_data">Izmantojiet mobilos datus</string>

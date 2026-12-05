@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">ਸਭ ਤੋਂ ਹੇਠਾਂ ਲੈ ਜਾਓ</string>
     <string name="brink_label_move_to_top">ਸਿਖਰ \'ਤੇ ਲੈ ਜਾਓ</string>
     <string name="brink_label_new">ਨਵਾਂ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ਕੋਈ Sonos ਸਪੀਕਰ ਨਹੀਂ ਮਿਲੇ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਇਹ ਫ਼ੋਨ ਉਸੇ Wi-Fi \'ਤੇ ਹੈ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d ਵਿੱਚੋਂ %1$d ਚੈੱਕ ਕੀਤਾ ਗਿਆ · %3$d ਅਨੁਸਰਣ ਕੀਤਾ ਗਿਆ · %4$d ਅਣਉਪਲਬਧ</string>
     <string name="brink_label_page">ਪੰਨਾ %1$d</string>
     <string name="brink_label_played_inactive">ਚਲਾਏ ਗਏ: %1$s · ਅਕਿਰਿਆਸ਼ੀਲ: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">ਕਤਾਰਾਂ</string>
     <string name="brink_label_saved_at">%1$s \'ਤੇ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ</string>
     <string name="brink_label_saved_moments">%1$d ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਪਲ</string>
-    <string name="brink_label_search_again">ਦੁਬਾਰਾ ਖੋਜ ਕਰੋ</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s ਸਕਿੰਟ</string>
     <string name="brink_label_select_episodes">ਐਪੀਸੋਡ ਚੁਣੋ</string>
     <string name="brink_label_selected">%1$d ਚੁਣਿਆ ਗਿਆ</string>
     <string name="brink_label_share_podcasts">ਸ਼ੇਅਰ %1$d ਪੋਡਕਾਸਟ</string>
     <string name="brink_label_show">ਦਿਖਾਓ</string>
     <string name="brink_label_shuffle_up_next">“ਅੱਗੇ” ਸ਼ਫਲ ਕਰੋ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ਪ੍ਰਕਾਸ਼ਕ ਦੇ ਆਡੀਓ ਨੂੰ ਸਿੱਧਾ ਸਟ੍ਰੀਮ ਕਰਦਾ ਹੈ। ਸਾਈਲੈਂਸ ਟ੍ਰਿਮਿੰਗ ਅਤੇ ਵਾਲੀਅਮ ਬੂਸਟ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ \'ਤੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ।</string>
     <string name="brink_label_sort">ਲੜੀਬੱਧ</string>
-    <string name="brink_label_speaker_controls">ਸਪੀਕਰ ਕੰਟਰੋਲ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ਇਸ Wi-Fi \'ਤੇ ਸਪੀਕਰ</string>
-    <string name="brink_label_stop_and_continue_on_phone">ਰੁਕੋ ਅਤੇ ਫ਼ੋਨ \'ਤੇ ਜਾਰੀ ਰੱਖੋ</string>
     <string name="brink_label_stop_import">ਆਯਾਤ ਬੰਦ ਕਰੋ</string>
     <string name="brink_label_unhide">ਮੁੜ ਦਿਖਾਓ</string>
     <string name="brink_label_use_mobile_data">ਮੋਬਾਈਲ ਡਾਟਾ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>

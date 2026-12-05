@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Gbe si isalẹ</string>
     <string name="brink_label_move_to_top">Gbe si oke</string>
     <string name="brink_label_new">Tuntun</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ko si Sonos agbohunsoke ri. Rii daju pe foonu wa lori kanna Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ti %2$d ṣayẹwo · %3$d tẹle · %4$d ko si</string>
     <string name="brink_label_page">Oju-iwe %1$d</string>
     <string name="brink_label_played_inactive">Ti a gbọ: %1$s · Aiṣiṣẹ: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Awọn ori ila</string>
     <string name="brink_label_saved_at">Ti fipamọ ni %1$s</string>
     <string name="brink_label_saved_moments">%1$d ti o ti fipamọ asiko</string>
-    <string name="brink_label_search_again">Wa lẹẹkansi</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s aaya</string>
     <string name="brink_label_select_episodes">Yan awọn iṣẹlẹ</string>
     <string name="brink_label_selected">%1$d ti a ti yan</string>
     <string name="brink_label_share_podcasts">Pin %1$d adarọ-ese</string>
     <string name="brink_label_show">Fihan</string>
     <string name="brink_label_shuffle_up_next">Daarapọmọra “Atẹle”</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos n san ohun afetigbọ akede taara. Idinku ipalọlọ ati igbelaruge iwọn didun lo lori foonu yii nikan.</string>
     <string name="brink_label_sort">Too</string>
-    <string name="brink_label_speaker_controls">Awọn iṣakoso agbọrọsọ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Awọn agbọrọsọ lori Wi-Fi yii</string>
-    <string name="brink_label_stop_and_continue_on_phone">Duro ati tẹsiwaju lori foonu</string>
     <string name="brink_label_stop_import">Duro agbewọle</string>
     <string name="brink_label_unhide">Yọọ kuro</string>
     <string name="brink_label_use_mobile_data">Lo data alagbeka</string>

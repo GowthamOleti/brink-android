@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">En alta taşı</string>
     <string name="brink_label_move_to_top">Yukarıya taşı</string>
     <string name="brink_label_new">Yeni</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos hoparlör bulunamadı. Bu telefonun aynı Wi-Fi üzerinde olduğundan emin olun.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d / %2$d kontrol edildi · %3$d takip edildi · %4$d kullanılamıyor</string>
     <string name="brink_label_page">Sayfa %1$d</string>
     <string name="brink_label_played_inactive">Oynandı: %1$s · Aktif Değil: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Satırlar</string>
     <string name="brink_label_saved_at">%1$s\'e kaydedildi</string>
     <string name="brink_label_saved_moments">%1$d kaydedilen anlar</string>
-    <string name="brink_label_search_again">Tekrar ara</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s saniye</string>
     <string name="brink_label_select_episodes">Bölüm seç</string>
     <string name="brink_label_selected">%1$d seçildi</string>
     <string name="brink_label_share_podcasts">%1$d podcast\'lerini paylaş</string>
     <string name="brink_label_show">Göster</string>
     <string name="brink_label_shuffle_up_next">Sıradaki listesini karıştır</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos yayıncının sesini doğrudan yayınlar. Sessizliği azaltma ve ses seviyesini artırma yalnızca bu telefonda geçerlidir.</string>
     <string name="brink_label_sort">Sırala</string>
-    <string name="brink_label_speaker_controls">Hoparlör kontrolleri</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Bu Wi-Fi ağındaki hoparlörler</string>
-    <string name="brink_label_stop_and_continue_on_phone">Durdur ve telefonda devam et</string>
     <string name="brink_label_stop_import">İçe aktarmayı durdur</string>
     <string name="brink_label_unhide">Göster</string>
     <string name="brink_label_use_mobile_data">Mobil verileri kullan</string>

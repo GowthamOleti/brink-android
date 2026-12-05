@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Dodaj zaznamek na trenutnem mestu</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Dodaj zaznamek temu odlomku</string>
     <string name="brink_ui_brink_orange_248b5d">Brink oranžna</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink nadaljuje tam, kjer se je zvočnik ustavil</string>
     <string name="brink_ui_business_d6663d">Posel</string>
     <string name="brink_ui_by_day_d27d4f">Po dnevih</string>
     <string name="brink_ui_by_show_745e67">Po oddaji</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → Settings → Export OPML (ali Import &amp; export). Datoteko izberi tukaj.</string>
     <string name="brink_ui_phone_storage_e53bf8">Shramba telefona</string>
     <string name="brink_ui_play_9507b9">Predvajaj %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Najprej predvajaj epizodo</string>
     <string name="brink_ui_play_chapter_5dee12">Predvajaj poglavje %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Predvajaj v Sonosu</string>
     <string name="brink_ui_play_or_pause_fe13ca">Predvajaj ali začasno ustavi</string>
     <string name="brink_ui_play_podcast_94aeb8">Predvajaj podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Predvajaj izbrano naslednje</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Datoteke brez povezave ni bilo mogoče shraniti. Poskusi prenos znova.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Založnik ni mogel zagotoviti zvoka.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Povezava založnika je bila preusmerjena prevečkrat.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Ta epizoda nima spletnega zvoka, ki bi ga lahko predvajal Sonos</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Tega seznama podcastov ni bilo mogoče naložiti.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Ta shranjeni vnos čakalne vrste ni več v tvoji knjižnici.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Ta oddaja ni več v tvoji knjižnici.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Odstrani všeček</string>
     <string name="brink_ui_unlike_episode_562aaf">Odstrani všeček epizodi</string>
     <string name="brink_ui_unplayed_count_44c362">Število nepredvajanih</string>
-    <string name="brink_ui_updating_3ab0d7">Posodabljanje …</string>
     <string name="brink_ui_use_app_default_b42026">Uporabi privzeto nastavitev aplikacije</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Uporablja mapo. Za spremembo oddaj uredi seznam predvajanja.</string>
     <string name="brink_ui_variable_speed_fefa7c">Spremenljiva hitrost</string>

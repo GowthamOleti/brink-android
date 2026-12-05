@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">ഏറ്റവും താഴേക്ക് നീക്കുക</string>
     <string name="brink_label_move_to_top">ഏറ്റവും മുകളിലേക്ക് നീക്കുക</string>
     <string name="brink_label_new">പുതിയത്</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos സ്പീക്കറുകളൊന്നും കണ്ടെത്തിയില്ല. ഈ ഫോൺ അതേ Wi-Fi ആണെന്ന് ഉറപ്പാക്കുക.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d ൽ %1$d പരിശോധിച്ചു · %3$d പിന്തുടരുന്നു · %4$d ലഭ്യമല്ല</string>
     <string name="brink_label_page">പേജ് %1$d</string>
     <string name="brink_label_played_inactive">പ്ലേ ചെയ്തത്: %1$s · നിഷ്‌ക്രിയം: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">വരികൾ</string>
     <string name="brink_label_saved_at">%1$s എന്നതിൽ സംരക്ഷിച്ചു</string>
     <string name="brink_label_saved_moments">%1$d സംരക്ഷിച്ച നിമിഷങ്ങൾ</string>
-    <string name="brink_label_search_again">വീണ്ടും തിരയുക</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s സെക്കൻഡ്</string>
     <string name="brink_label_select_episodes">എപ്പിസോഡുകൾ തിരഞ്ഞെടുക്കുക</string>
     <string name="brink_label_selected">%1$d തിരഞ്ഞെടുത്തു</string>
     <string name="brink_label_share_podcasts">%1$d പോഡ്‌കാസ്റ്റുകൾ പങ്കിടുക</string>
     <string name="brink_label_show">കാണിക്കുക</string>
     <string name="brink_label_shuffle_up_next">അടുത്തത് ഷഫിൾ ചെയ്യുക</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos പ്രസാധകൻ്റെ ഓഡിയോ നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു. സൈലൻസ് ട്രിമ്മിംഗും വോളിയം ബൂസ്റ്റും ഈ ഫോണിൽ മാത്രമേ ബാധകമാകൂ.</string>
     <string name="brink_label_sort">അടുക്കുക</string>
-    <string name="brink_label_speaker_controls">സ്പീക്കർ നിയന്ത്രണങ്ങൾ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ഈ Wi-Fi-ലെ സ്പീക്കറുകൾ</string>
-    <string name="brink_label_stop_and_continue_on_phone">നിർത്തി ഫോണിൽ തുടരുക</string>
     <string name="brink_label_stop_import">ഇറക്കുമതി നിർത്തുക</string>
     <string name="brink_label_unhide">മറച്ചത് കാണിക്കുക</string>
     <string name="brink_label_use_mobile_data">മൊബൈൽ ഡാറ്റ ഉപയോഗിക്കുക</string>

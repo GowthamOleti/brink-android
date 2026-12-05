@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Spostâsi in bas</string>
     <string name="brink_label_move_to_top">Spostâsi parsore</string>
     <string name="brink_label_new">Gnûf</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nissun Sonos feveladôr al è cjatât. Assicurâsi che chest telefon al sedi sul stes Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d di %2$d controlât · %3$d seguît · %4$d no disponibil</string>
     <string name="brink_label_page">Pagjine %1$d</string>
     <string name="brink_label_played_inactive">Riprodusût: %1$s · Inatîf: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Riis</string>
     <string name="brink_label_saved_at">Salvât al %1$s</string>
     <string name="brink_label_saved_moments">%1$d moments salvâts</string>
-    <string name="brink_label_search_again">Tornâ a cirî</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s seconts</string>
     <string name="brink_label_select_episodes">Selezionâ episodi</string>
     <string name="brink_label_selected">%1$d selezionât</string>
     <string name="brink_label_share_podcasts">Share %1$d podcasts</string>
     <string name="brink_label_show">Mostrâ</string>
     <string name="brink_label_shuffle_up_next">Messedâ «In code»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos al trasmet in maniere direte l’audio dal editôr. La riduzion dal silenzi e l’aument dal volum a si aplichin dome su chest telefonin.</string>
     <string name="brink_label_sort">Ordenâ</string>
-    <string name="brink_label_speaker_controls">Controi dal altoparlant</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altoparlants su chest Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Fermâ e continuâ sul telefonin</string>
     <string name="brink_label_stop_import">Fermâ la impuartazion</string>
     <string name="brink_label_unhide">Discuindi</string>
     <string name="brink_label_use_mobile_data">Utilizâ i dâts mobils</string>

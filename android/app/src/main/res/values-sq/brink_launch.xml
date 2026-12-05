@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Lëvizni në fund</string>
     <string name="brink_label_move_to_top">Lëvizni në krye</string>
     <string name="brink_label_new">E re</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nuk u gjetën Sonos altoparlantë. Sigurohuni që ky telefon të jetë në të njëjtin Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d nga %2$d të kontrolluara · %3$d të ndjekura · %4$d të padisponueshme</string>
     <string name="brink_label_page">Faqe %1$d</string>
     <string name="brink_label_played_inactive">Luajtur: %1$s · Joaktiv: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Rreshtat</string>
     <string name="brink_label_saved_at">Ruajtur në %1$s</string>
     <string name="brink_label_saved_moments">%1$d momente të ruajtura</string>
-    <string name="brink_label_search_again">Kërkoni përsëri</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekonda</string>
     <string name="brink_label_select_episodes">Zgjidhni episodet</string>
     <string name="brink_label_selected">%1$d të zgjedhur</string>
     <string name="brink_label_share_podcasts">Ndani %1$d podkaste</string>
     <string name="brink_label_show">Shfaq</string>
     <string name="brink_label_shuffle_up_next">Përziej „Në vazhdim“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos transmeton drejtpërdrejt audion e botuesit. Shkurtimi i heshtjes dhe rritja e volumit zbatohen vetëm në këtë telefon.</string>
     <string name="brink_label_sort">Rendit</string>
-    <string name="brink_label_speaker_controls">Kontrollet e altoparlantëve</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altoparlantët në këtë Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Ndaloni dhe vazhdoni në telefon</string>
     <string name="brink_label_stop_import">Ndalo importin</string>
     <string name="brink_label_unhide">Shfaq</string>
     <string name="brink_label_use_mobile_data">Përdorni të dhënat celulare</string>

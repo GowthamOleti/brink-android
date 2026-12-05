@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">บุ๊กมาร์กตำแหน่งปัจจุบัน</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">บุ๊กมาร์กช่วงนี้</string>
     <string name="brink_ui_brink_orange_248b5d">ส้ม Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink เล่นต่อจากจุดที่ลำโพงหยุด</string>
     <string name="brink_ui_business_d6663d">ธุรกิจ</string>
     <string name="brink_ui_by_day_d27d4f">ตามวัน</string>
     <string name="brink_ui_by_show_745e67">ตามรายการ</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">ส่วนตัว → การตั้งค่า → ส่งออก OPML (หรือนำเข้าและส่งออก) เลือกไฟล์ที่นี่</string>
     <string name="brink_ui_phone_storage_e53bf8">ที่เก็บข้อมูลโทรศัพท์</string>
     <string name="brink_ui_play_9507b9">เล่น %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">เล่นตอนใดตอนหนึ่งก่อน</string>
     <string name="brink_ui_play_chapter_5dee12">เล่นบทที่ %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">เล่นบน Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">เล่นหรือหยุดชั่วคราว</string>
     <string name="brink_ui_play_podcast_94aeb8">เล่นพอดแคสต์</string>
     <string name="brink_ui_play_selected_next_042ed2">เล่นรายการที่เลือกถัดไป</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">บันทึกไฟล์ออฟไลน์ไม่ได้ ลองดาวน์โหลดอีกครั้ง</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">ผู้เผยแพร่ไม่สามารถให้เสียงได้</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">ลิงก์ของผู้เผยแพร่เปลี่ยนเส้นทางมากเกินไป</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">ตอนนี้ไม่มีเสียงบนเว็บที่ Sonos สตรีมได้</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">โหลดรายการพอดแคสต์นี้ไม่ได้</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">รายการคิวที่บันทึกไว้นี้ไม่อยู่ในคลังเสียงของคุณอีกต่อไป</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">รายการนี้ไม่อยู่ในคลังเสียงของคุณอีกต่อไป</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">เลิกถูกใจ</string>
     <string name="brink_ui_unlike_episode_562aaf">เลิกถูกใจตอน</string>
     <string name="brink_ui_unplayed_count_44c362">จำนวนที่ยังไม่ได้เล่น</string>
-    <string name="brink_ui_updating_3ab0d7">กำลังอัปเดต…</string>
     <string name="brink_ui_use_app_default_b42026">ใช้ค่าเริ่มต้นของแอป</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ใช้โฟลเดอร์ แก้ไขเพลย์ลิสต์เพื่อเปลี่ยนรายการ</string>
     <string name="brink_ui_variable_speed_fefa7c">ความเร็วแปรผัน</string>

@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Gaa na ala</string>
     <string name="brink_label_move_to_top">Gaa n\'elu</string>
     <string name="brink_label_new">Ọhụrụ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ọ dịghị Sonos ọkà okwu ahụrụ. Gbaa mbọ hụ na ekwentị a dị n\'otu Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d nke %2$d enyochala · %3$d sochiri · %4$d adịghị</string>
     <string name="brink_label_page">ibe %1$d</string>
     <string name="brink_label_played_inactive">A kpọrọ: %1$s · Arụghị ọrụ: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Ahịrị</string>
     <string name="brink_label_saved_at">Echekwara na %1$s</string>
     <string name="brink_label_saved_moments">%1$d oge echekwara</string>
-    <string name="brink_label_search_again">Chọọ ọzọ</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s sekọnd</string>
     <string name="brink_label_select_episodes">Họrọ mmemme</string>
     <string name="brink_label_selected">%1$d ahọpụtara</string>
     <string name="brink_label_share_podcasts">Kekọrịta pọdkastị %1$d.</string>
     <string name="brink_label_show">Gosi</string>
     <string name="brink_label_shuffle_up_next">Gwakọta “Na-esote”</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos na-ebunye ọdịyo onye mbipụta ozugbo. Mbelata jụụ na nkwalite olu na-emetụta naanị na ekwentị a.</string>
     <string name="brink_label_sort">Hazie</string>
-    <string name="brink_label_speaker_controls">Njikwa okwu</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Spika ndị dị na Wi-Fi a</string>
-    <string name="brink_label_stop_and_continue_on_phone">Kwụsị wee gaa n\'ihu na ekwentị</string>
     <string name="brink_label_stop_import">Kwụsị mbubata</string>
     <string name="brink_label_unhide">Ezopughi</string>
     <string name="brink_label_use_mobile_data">Jiri data mkpanaka</string>

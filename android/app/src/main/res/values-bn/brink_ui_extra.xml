@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">বর্তমান অবস্থান বুকমার্ক করুন</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">এই অংশ বুকমার্ক করুন</string>
     <string name="brink_ui_brink_orange_248b5d">Brink কমলা</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">স্পিকার যেখানে থেমেছিল Brink সেখান থেকে চালিয়ে যায়</string>
     <string name="brink_ui_business_d6663d">ব্যবসা</string>
     <string name="brink_ui_by_day_d27d4f">দিন অনুযায়ী</string>
     <string name="brink_ui_by_show_745e67">শো অনুযায়ী</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">ব্যক্তিগত → সেটিংস → OPML এক্সপোর্ট (বা ইমপোর্ট ও এক্সপোর্ট)। ফাইলটি এখানে বেছে নিন।</string>
     <string name="brink_ui_phone_storage_e53bf8">ফোনের স্টোরেজ</string>
     <string name="brink_ui_play_9507b9">%1$s চালান</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">আগে একটি পর্ব চালান</string>
     <string name="brink_ui_play_chapter_5dee12">অধ্যায় %1$d চালান</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos-এ চালান</string>
     <string name="brink_ui_play_or_pause_fe13ca">চালান বা বিরতি দিন</string>
     <string name="brink_ui_play_podcast_94aeb8">পডকাস্ট চালান</string>
     <string name="brink_ui_play_selected_next_042ed2">নির্বাচিতগুলি পরে চালান</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">অফলাইন ফাইল সংরক্ষণ করা যায়নি। ডাউনলোড আবার চেষ্টা করুন।</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">প্রকাশক অডিও দিতে পারেননি।</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">প্রকাশকের লিংক অনেকবার রিডাইরেক্ট হয়েছে।</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">এই পর্বে এমন কোনো ওয়েব অডিও নেই যা Sonos স্ট্রিম করতে পারে</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">এই পডকাস্ট তালিকা লোড করা যায়নি।</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">এই সংরক্ষিত সারির এন্ট্রি আর আপনার লাইব্রেরিতে নেই।</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">এই শো আর আপনার লাইব্রেরিতে নেই।</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">অপছন্দ করুন</string>
     <string name="brink_ui_unlike_episode_562aaf">পর্ব অপছন্দ করুন</string>
     <string name="brink_ui_unplayed_count_44c362">না-শোনার সংখ্যা</string>
-    <string name="brink_ui_updating_3ab0d7">আপডেট হচ্ছে…</string>
     <string name="brink_ui_use_app_default_b42026">অ্যাপের ডিফল্ট ব্যবহার করুন</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">একটি ফোল্ডার ব্যবহার করে। শো বদলাতে প্লেলিস্ট সম্পাদনা করুন।</string>
     <string name="brink_ui_variable_speed_fefa7c">পরিবর্তনশীল গতি</string>

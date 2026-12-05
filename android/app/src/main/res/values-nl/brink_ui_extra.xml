@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Huidige positie als bladwijzer opslaan</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Deze passage als bladwijzer opslaan</string>
     <string name="brink_ui_brink_orange_248b5d">Brink-oranje</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink gaat verder waar de speaker stopte</string>
     <string name="brink_ui_business_d6663d">Zakelijk</string>
     <string name="brink_ui_by_day_d27d4f">Per dag</string>
     <string name="brink_ui_by_show_745e67">Per show</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Persoonlijk → Instellingen → OPML exporteren (of Importeren en exporteren). Kies het bestand hier.</string>
     <string name="brink_ui_phone_storage_e53bf8">Telefoonopslag</string>
     <string name="brink_ui_play_9507b9">%1$s afspelen</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Speel eerst een aflevering af</string>
     <string name="brink_ui_play_chapter_5dee12">Hoofdstuk %1$d afspelen</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Afspelen op Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Afspelen of pauzeren</string>
     <string name="brink_ui_play_podcast_94aeb8">Podcast afspelen</string>
     <string name="brink_ui_play_selected_next_042ed2">Selectie als volgende afspelen</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Het offline bestand kon niet worden opgeslagen. Probeer de download opnieuw.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">De uitgever kon de audio niet leveren.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">De link van de uitgever werd te vaak omgeleid.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Deze aflevering heeft geen webaudio die Sonos kan streamen</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Deze podcastlijst kon niet worden geladen.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Dit opgeslagen wachtrij-item staat niet meer in je bibliotheek.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Deze show staat niet meer in je bibliotheek.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Niet meer leuk vinden</string>
     <string name="brink_ui_unlike_episode_562aaf">Aflevering niet meer leuk vinden</string>
     <string name="brink_ui_unplayed_count_44c362">Aantal niet-afgespeeld</string>
-    <string name="brink_ui_updating_3ab0d7">Bijwerken…</string>
     <string name="brink_ui_use_app_default_b42026">App-standaard gebruiken</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Gebruikt een map. Bewerk de afspeellijst om de shows te wijzigen.</string>
     <string name="brink_ui_variable_speed_fefa7c">Variabele snelheid</string>

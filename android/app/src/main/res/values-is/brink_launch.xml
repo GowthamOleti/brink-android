@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Færa til botns</string>
     <string name="brink_label_move_to_top">Færa efst</string>
     <string name="brink_label_new">Nýtt</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Engir Sonos hátalarar fundust. Gakktu úr skugga um að þessi sími sé á sama Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d af %2$d athugað · %3$d fylgt · %4$d ekki tiltækt</string>
     <string name="brink_label_page">Síða %1$d</string>
     <string name="brink_label_played_inactive">Spilað: %1$s · Óvirkt: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Raðir</string>
     <string name="brink_label_saved_at">Vistað á %1$s</string>
     <string name="brink_label_saved_moments">%1$d vistuð augnablik</string>
-    <string name="brink_label_search_again">Leitaðu aftur</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekúndur</string>
     <string name="brink_label_select_episodes">Veldu þætti</string>
     <string name="brink_label_selected">%1$d valinn</string>
     <string name="brink_label_share_podcasts">Deildu %1$d hlaðvörpum</string>
     <string name="brink_label_show">Sýna</string>
     <string name="brink_label_shuffle_up_next">Stokka biðröðina</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streymir hljóði útgefanda beint. Þögn klipping og hljóðstyrksaukning eiga aðeins við á þessum síma.</string>
     <string name="brink_label_sort">Raða</string>
-    <string name="brink_label_speaker_controls">Hátalarastýringar</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Hátalarar á þessu Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stöðvaðu og haltu áfram í síma</string>
     <string name="brink_label_stop_import">Hættu innflutningi</string>
     <string name="brink_label_unhide">Sýna</string>
     <string name="brink_label_use_mobile_data">Notaðu farsímagögn</string>

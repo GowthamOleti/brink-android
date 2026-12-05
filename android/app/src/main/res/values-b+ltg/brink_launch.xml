@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Pīīt iz apakšu .</string>
     <string name="brink_label_move_to_top">Pīīt iz augšu .</string>
     <string name="brink_label_new">Jauns</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nav Sonos runuotuoju atrosts. Pōrbaudi, voi šys telefons ir uz tō poša Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d nu %2$d puorbaudeits · %3$d sekuoja · %4$d nav pīejams</string>
     <string name="brink_label_page">%1$d lopa</string>
     <string name="brink_label_played_inactive">Nūklauseits: %1$s · Naaktīvs: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Ryndys</string>
     <string name="brink_label_saved_at">Saglobuots pi %1$s.</string>
     <string name="brink_label_saved_moments">%1$d izgluobti breiži .</string>
-    <string name="brink_label_search_again">Mekleit vēļreiz .</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekuņdis</string>
     <string name="brink_label_select_episodes">Izlaseit epizodis .</string>
     <string name="brink_label_selected">%1$d izlaseits .</string>
     <string name="brink_label_share_podcasts">Dalītīs ar %1$d podkāstim</string>
     <string name="brink_label_show">Paruodeit</string>
     <string name="brink_label_shuffle_up_next">Sajaukt „Nuokamī“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos straumej izdevieja audio taišni. Klusuma apgrīzšona i skaļuma palelynuošona atsatīc tikai iz itū telefonu.</string>
     <string name="brink_label_sort">Kuortuot</string>
-    <string name="brink_label_speaker_controls">Skaļruņu vadeiba</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Skaļruni itymā Wi-Fi teiklā</string>
-    <string name="brink_label_stop_and_continue_on_phone">Apturēt i turpynuot telefonā</string>
     <string name="brink_label_stop_import">Pīturēt importu</string>
     <string name="brink_label_unhide">Atslēpt</string>
     <string name="brink_label_use_mobile_data">Izmontuot mobilūs datus .</string>

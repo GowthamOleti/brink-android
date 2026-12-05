@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Все загрузки уже на месте</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Новые загрузки будут сохраняться на SD-карту</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Новые загрузки будут сохраняться в память телефона</string>
-    <string name="brink_msg_playing_on_a1b4b9">Воспроизведение на устройстве: %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Не удалось воспроизвести на устройстве: %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Колонка не ответила</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Не удалось создать список подкастов.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Не удалось создать карточку.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Не удалось создать QR-код.</string>

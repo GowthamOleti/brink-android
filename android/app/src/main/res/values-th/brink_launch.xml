@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">ย้ายไปด้านล่าง</string>
     <string name="brink_label_move_to_top">ย้ายไปด้านบน</string>
     <string name="brink_label_new">ใหม่</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ไม่พบลำโพง Sonos ตรวจสอบว่าโทรศัพท์เครื่องนี้เชื่อมต่อ Wi-Fi เดียวกัน</string>
     <string name="brink_label_of_checked_followed_unavailable">ตรวจสอบแล้ว %1$d จาก %2$d · ติดตามแล้ว %3$d · ไม่พร้อมใช้งาน %4$d</string>
     <string name="brink_label_page">หน้า %1$d</string>
     <string name="brink_label_played_inactive">เล่นแล้ว: %1$s · ไม่ได้ใช้งาน: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">แถว</string>
     <string name="brink_label_saved_at">บันทึกไว้ที่ %1$s</string>
     <string name="brink_label_saved_moments">%1$d ช่วงเวลาที่บันทึกไว้</string>
-    <string name="brink_label_search_again">ค้นหาอีกครั้ง</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s วินาที</string>
     <string name="brink_label_select_episodes">เลือกตอน</string>
     <string name="brink_label_selected">%1$d เลือกแล้ว</string>
     <string name="brink_label_share_podcasts">แบ่งปันพอดแคสต์ %1$d</string>
     <string name="brink_label_show">รายการ</string>
     <string name="brink_label_shuffle_up_next">สุ่มคิวถัดไป</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos สตรีมเสียงของผู้จัดพิมพ์โดยตรง การตัดเสียงเงียบและการเพิ่มระดับเสียงมีผลกับโทรศัพท์เครื่องนี้เท่านั้น</string>
     <string name="brink_label_sort">เรียงลำดับ</string>
-    <string name="brink_label_speaker_controls">การควบคุมลำโพง</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ลำโพงใน Wi-Fi นี้</string>
-    <string name="brink_label_stop_and_continue_on_phone">หยุดและเล่นต่อบนโทรศัพท์</string>
     <string name="brink_label_stop_import">หยุดการนำเข้า</string>
     <string name="brink_label_unhide">แสดง</string>
     <string name="brink_label_use_mobile_data">ใช้ข้อมูลมือถือ</string>

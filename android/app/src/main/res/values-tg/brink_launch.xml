@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Ба поён ҳаракат кунед</string>
     <string name="brink_label_move_to_top">Ба боло ҳаракат кунед</string>
     <string name="brink_label_new">Нав</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ягон Sonos баландгӯяк ёфт нашуд. Боварӣ ҳосил кунед, ки ин телефон дар ҳамон Wi-Fi аст.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d аз %2$d санҷида шуд · %3$d пайгирӣ · %4$d дастнорас</string>
     <string name="brink_label_page">Саҳифа %1$d</string>
     <string name="brink_label_played_inactive">Пахш шуд: %1$s · Ғайрифаъол: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Қаторҳо</string>
     <string name="brink_label_saved_at">Дар %1$s захира шудааст</string>
     <string name="brink_label_saved_moments">%1$d лаҳзаҳои захирашуда</string>
-    <string name="brink_label_search_again">Боз ҷустуҷӯ кунед</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s сония</string>
     <string name="brink_label_select_episodes">Эпизодҳоро интихоб кунед</string>
     <string name="brink_label_selected">%1$d интихоб шудааст</string>
     <string name="brink_label_share_podcasts">Мубодилаи %1$d подкастҳо</string>
     <string name="brink_label_show">Намоиш</string>
     <string name="brink_label_shuffle_up_next">Омехта кардани «Навбатӣ»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos мустақиман аудиои ноширро пахш мекунад. Тозакунии хомӯшӣ ва баланд бардоштани овоз танҳо дар ин телефон татбиқ мешавад.</string>
     <string name="brink_label_sort">Тартиб додан</string>
-    <string name="brink_label_speaker_controls">Назорати баландгӯяк</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Баландгӯякҳо дар ин Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Истед ва дар телефон идома диҳед</string>
     <string name="brink_label_stop_import">Қатъи воридот</string>
     <string name="brink_label_unhide">Пинҳон кардан</string>
     <string name="brink_label_use_mobile_data">Маълумоти мобилиро истифода баред</string>

@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Beweeg na onder</string>
     <string name="brink_label_move_to_top">Skuif na bo</string>
     <string name="brink_label_new">Nuut</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Geen Sonos sprekers gevind. Maak seker hierdie foon is op dieselfde Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d van %2$d nagegaan · %3$d gevolg · %4$d onbeskikbaar</string>
     <string name="brink_label_page">Bladsy %1$d</string>
     <string name="brink_label_played_inactive">Gespeel: %1$s · Onaktief: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Rye</string>
     <string name="brink_label_saved_at">Gestoor by %1$s</string>
     <string name="brink_label_saved_moments">%1$d oomblikke gered</string>
-    <string name="brink_label_search_again">Soek weer</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekondes</string>
     <string name="brink_label_select_episodes">Kies episodes</string>
     <string name="brink_label_selected">%1$d gekies</string>
     <string name="brink_label_share_podcasts">Deel %1$d poduitsendings</string>
     <string name="brink_label_show">Wys</string>
     <string name="brink_label_shuffle_up_next">Skommel Volgende</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos stroom die uitgewer se oudio direk. Stilte snoei en volumeversterking is slegs van toepassing op hierdie foon.</string>
     <string name="brink_label_sort">Sorteer</string>
-    <string name="brink_label_speaker_controls">Luidsprekerkontroles</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Luidsprekers op hierdie Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stop en gaan voort op foon</string>
     <string name="brink_label_stop_import">Stop invoer</string>
     <string name="brink_label_unhide">Ontsteek</string>
     <string name="brink_label_use_mobile_data">Gebruik mobiele data</string>

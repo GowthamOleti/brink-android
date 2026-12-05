@@ -278,7 +278,6 @@
     <string name="brink_label_move_to_bottom">Перайсці ўніз</string>
     <string name="brink_label_move_to_top">Перамясціць уверх</string>
     <string name="brink_label_new">Новы</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos калонкі не знойдзены. Пераканайцеся, што гэты тэлефон знаходзіцца на тым самым Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d з %2$d адзначаны · %3$d падпісаны · %4$d недаступны</string>
     <string name="brink_label_page">Старонка %1$d</string>
     <string name="brink_label_played_inactive">Праслухана: %1$s · Неактыўна: %2$s</string>
@@ -292,18 +291,13 @@
     <string name="brink_label_rows">Шэрагі</string>
     <string name="brink_label_saved_at">Захавана ў %1$s</string>
     <string name="brink_label_saved_moments">%1$d захаваны момант</string>
-    <string name="brink_label_search_again">Шукайце зноў</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s секунд</string>
     <string name="brink_label_select_episodes">Выберыце эпізоды</string>
     <string name="brink_label_selected">%1$d выбрана</string>
     <string name="brink_label_share_podcasts">Падзяліцеся %1$d падкастамі</string>
     <string name="brink_label_show">Паказаць</string>
     <string name="brink_label_shuffle_up_next">Перамяшаць «Далей»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos непасрэдна транслюе аўдыё выдаўца. Абрэзка цішыні і павелічэнне гучнасці прымяняюцца толькі на гэтым тэлефоне.</string>
     <string name="brink_label_sort">Сартаваць</string>
-    <string name="brink_label_speaker_controls">Элементы кіравання дынамікам</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Дынамікі ў гэтай сетцы Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Спыніць і працягнуць на тэлефоне</string>
     <string name="brink_label_stop_import">Спыніць імпарт</string>
     <string name="brink_label_unhide">Паказаць</string>
     <string name="brink_label_use_mobile_data">Выкарыстоўвайце мабільную перадачу дадзеных</string>

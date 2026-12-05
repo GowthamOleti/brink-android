@@ -5,7 +5,7 @@ import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
 
-class BrinkCastSearchSonosTest {
+class BrinkCastSearchTest {
     private fun episode(title: String = "A & B <live>", audio: String = "https://cdn.example.com/a.mp3?x=1") =
         Episode("e1", "s1", title, "Show \"One\"", "", audio, 60, "", 0, artworkUrl = "https://img.example.com/a.jpg")
 
@@ -53,41 +53,5 @@ class BrinkCastSearchSonosTest {
         assertEquals(listOf("g1"), BrinkRemoteEpisodes.visible(rows, local, "All").map { it.guid })
         assertEquals(1, BrinkRemoteEpisodes.visible(rows, local, "technology").size)
         assertTrue(BrinkRemoteEpisodes.visible(rows, local, "News").isEmpty())
-    }
-
-    @Test fun sonosOnlyTalksToPrivateLanSpeakers() {
-        val ok = "HTTP/1.1 200 OK\r\nLOCATION: http://192.168.1.20:1400/xml/device_description.xml\r\nST: urn:schemas-upnp-org:device:ZonePlayer:1\r\n\r\n"
-        assertEquals("192.168.1.20", BrinkSonos.locationHost(ok))
-        assertNull(BrinkSonos.locationHost(ok.replace("192.168.1.20", "8.8.8.8")))
-        assertNull(BrinkSonos.locationHost(ok.replace(":1400", ":80")))
-        assertNull(BrinkSonos.locationHost(ok.replace("http://", "https://")))
-        assertNull(BrinkSonos.locationHost(ok.replace("192.168.1.20", "sonos.local")))
-        assertNull(BrinkSonos.locationHost("HTTP/1.1 200 OK\r\n\r\n"))
-        listOf("10.0.0.5", "172.16.3.4", "172.31.255.1", "192.168.0.1", "169.254.1.1").forEach { assertTrue(it, BrinkSonos.privateHost(it)) }
-        listOf("172.32.0.1", "11.0.0.1", "192.169.0.1", "1.2.3", "10.0.0.256", "10.0.0.1.2", "localhost").forEach { assertFalse(it, BrinkSonos.privateHost(it)) }
-        assertEquals("Kitchen & Bar", BrinkSonos.roomName("<root><device><roomName>Kitchen &amp; Bar</roomName></device></root>"))
-        assertEquals("Fallback", BrinkSonos.roomName("<friendlyName>Fallback</friendlyName>"))
-    }
-
-    @Test fun sonosClockAndSoapPayloadsAreEscaped() {
-        assertEquals("1:02:03", BrinkSonos.clock(3_723_400)); assertEquals("0:00:00", BrinkSonos.clock(-5))
-        assertEquals(3_723_000L, BrinkSonos.parseClock("1:02:03")); assertEquals(5_000L, BrinkSonos.parseClock("0:00:05.250"))
-        assertNull(BrinkSonos.parseClock("NOT_IMPLEMENTED")); assertNull(BrinkSonos.parseClock("0:61:00"))
-        val didl = BrinkSonos.didl(episode())
-        assertTrue(didl.contains("<dc:title>A &amp; B &lt;live&gt;</dc:title>"))
-        assertTrue(didl.contains("Show &quot;One&quot;"))
-        assertTrue(didl.contains("https://cdn.example.com/a.mp3?x=1") && didl.contains("http-get:*:audio/mpeg:*"))
-        val envelope = BrinkSonos.envelope("SetAVTransportURI", listOf("CurrentURIMetaData" to didl))
-        assertTrue(envelope.contains("<CurrentURIMetaData>&lt;DIDL-Lite") && !envelope.contains("<CurrentURIMetaData><DIDL"))
-        assertTrue(envelope.contains("<InstanceID>0</InstanceID>"))
-        assertTrue(runCatching { BrinkSonos.play(BrinkSonosSpeaker("x", "192.168.1.2"), episode(audio = "file:///a.mp3"), 0) }.isFailure)
-    }
-
-    @Test fun sonosResponsesDechunkAndMapErrors() {
-        assertEquals("<ok/>", BrinkSonos.response("HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\n<ok/>".toByteArray()))
-        assertEquals("<a>hello</a>", BrinkSonos.response("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\n<a>he\r\n7\r\nllo</a>\r\n0\r\n\r\n".toByteArray()))
-        val grouped = runCatching { BrinkSonos.response("HTTP/1.1 500 Error\r\n\r\n<errorCode>800</errorCode>".toByteArray()) }.exceptionOrNull()
-        assertEquals(BrinkNotice.text(R.string.brink_ui2_sonos_group_leader), grouped?.brinkNotice())
-        assertTrue(runCatching { BrinkSonos.response("garbage".toByteArray()) }.isFailure)
     }
 }

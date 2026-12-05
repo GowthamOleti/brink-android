@@ -206,7 +206,6 @@
     <string name="brink_ui2_recap_share_top_shows">Top shows: %1$s</string>
     <string name="brink_ui2_library_load_failed">Your saved library could not load. Restore a backup to recover it; the saved data has been kept.</string>
     <string name="brink_ui2_library_kept">Your saved library has been kept. Restore a backup to recover it.</string>
-    <string name="brink_ui2_sonos_position_unknown">Couldn\'t read the speaker\'s position</string>
     <string name="brink_ui2_link_episode_gone">That episode is no longer in the podcast\'s feed.</string>
     <string name="brink_ui2_share_bookmark">Share bookmark</string>
     <string name="brink_ui2_share_library_changed">Your library changed. Try sharing again.</string>
@@ -340,10 +339,6 @@
     </plurals>
     <string name="brink_ui2_sleep_chapters_fallback">Chapters unavailable. Bedtime will stop at the end of the selected number of episodes.</string>
     <string name="brink_ui2_images_size">%1$s of images</string>
-    <string name="brink_ui2_sonos_web_audio_only">Only episodes with publisher web audio can play on Sonos</string>
-    <string name="brink_ui2_sonos_group_leader">Pick the group\'s main speaker in the Sonos app, or ungroup this speaker</string>
-    <string name="brink_ui2_sonos_unplayable">Sonos couldn\'t play this episode\'s audio</string>
-    <string name="brink_ui2_sonos_rejected">The speaker didn\'t accept the request</string>
     <string name="brink_ui2_wear_library_restoring">Your phone library is being restored. Try again shortly.</string>
     <string name="brink_ui2_wear_handoff_failed">The phone could not continue this episode. Open Brink on the phone and try again.</string>
     <string name="brink_ui2_wear_queue_changed">The phone queue changed. Refresh Up Next and try again.</string>

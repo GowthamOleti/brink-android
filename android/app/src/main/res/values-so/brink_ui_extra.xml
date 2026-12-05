@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Calaamadee goobta hadda</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Calaamadee qaybtan</string>
     <string name="brink_ui_brink_orange_248b5d">Oranjka Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink wuxuu sii wadaa halkii ku hadlaha ka joogsaday</string>
     <string name="brink_ui_business_d6663d">Ganacsi</string>
     <string name="brink_ui_by_day_d27d4f">Maalin ahaan</string>
     <string name="brink_ui_by_show_745e67">Barnaamij ahaan</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Shakhsi → Dejinta → Dhoofi OPML (ama Soo geli iyo dhoofi). Halkan ka dooro faylka.</string>
     <string name="brink_ui_phone_storage_e53bf8">Kaydka taleefanka</string>
     <string name="brink_ui_play_9507b9">Ciyaar %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Marka hore ciyaar qayb</string>
     <string name="brink_ui_play_chapter_5dee12">Ciyaar cutubka %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Ku ciyaar Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Ciyaar ama hakad</string>
     <string name="brink_ui_play_podcast_94aeb8">Ciyaar podcast-ka</string>
     <string name="brink_ui_play_selected_next_042ed2">Ciyaar kuwa la doortay xiga</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Faylka khadka ka baxsan lama keydin karin. Mar kale isku day soo dejinta.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Daabacuhu ma bixin karin codka.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Xiriirka daabacuhu wuu dib u jeediyay marar badan.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Qaybtan kuma jiro cod webka ah oo Sonos ay baahin karto</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Liiskan podcast-ka lama rari karin.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Gelitaankan safka ee la keydiyay mar dambe kuma jiro maktabaddaada.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Barnaamijkan mar dambe kuma jiro maktabaddaada.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Ha jeclaan</string>
     <string name="brink_ui_unlike_episode_562aaf">Ha jeclaan qaybta</string>
     <string name="brink_ui_unplayed_count_44c362">Tirada aan la ciyaarin</string>
-    <string name="brink_ui_updating_3ab0d7">Waa la cusboonaysiinayaa…</string>
     <string name="brink_ui_use_app_default_b42026">Isticmaal caadiga barnaamijka</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Waxay isticmaalaysaa fayl. Wax ka beddel liiska ciyaarista si aad u beddesho barnaamijyadiisa.</string>
     <string name="brink_ui_variable_speed_fefa7c">Xawaare is beddelaya</string>

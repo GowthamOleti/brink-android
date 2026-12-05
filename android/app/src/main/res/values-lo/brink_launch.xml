@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">ຍ້າຍໄປລຸ່ມສຸດ</string>
     <string name="brink_label_move_to_top">ຍ້າຍໄປເທິງສຸດ</string>
     <string name="brink_label_new">ໃໝ່</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ບໍ່ພົບລໍາໂພງ Sonos. ໃຫ້ແນ່ໃຈວ່າໂທລະສັບນີ້ຢູ່ໃນເຄື່ອງດຽວກັນ Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ຈາກ %2$d ກວດເບິ່ງ · %3$d ຕິດຕາມ · %4$d ບໍ່ສາມາດໃຊ້ໄດ້</string>
     <string name="brink_label_page">ຫນ້າ %1$d</string>
     <string name="brink_label_played_inactive">ຫຼິ້ນແລ້ວ: %1$s · ບໍ່ເຄື່ອນໄຫວ: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">ແຖວ</string>
     <string name="brink_label_saved_at">ບັນທຶກຢູ່ທີ່ %1$s</string>
     <string name="brink_label_saved_moments">%1$d ບັນທຶກເວລາ</string>
-    <string name="brink_label_search_again">ຄົ້ນຫາອີກຄັ້ງ</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s ວິນາທີ</string>
     <string name="brink_label_select_episodes">ເລືອກຕອນ</string>
     <string name="brink_label_selected">%1$d ເລືອກ</string>
     <string name="brink_label_share_podcasts">ແບ່ງປັນພອດແຄສ %1$d</string>
     <string name="brink_label_show">ສະແດງ</string>
     <string name="brink_label_shuffle_up_next">ສຸ່ມ “ຕໍ່ໄປ”</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ຖ່າຍທອດສຽງຂອງຜູ້ເຜີຍແຜ່ໂດຍກົງ. ການຕັດຄວາມງຽບ ແລະເພີ່ມລະດັບສຽງນຳໃຊ້ໃນໂທລະສັບເຄື່ອງນີ້ເທົ່ານັ້ນ.</string>
     <string name="brink_label_sort">ຄັດ</string>
-    <string name="brink_label_speaker_controls">ການຄວບຄຸມລໍາໂພງ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ລຳໂພງໃນ Wi-Fi ນີ້</string>
-    <string name="brink_label_stop_and_continue_on_phone">ຢຸດແລະສືບຕໍ່ຢູ່ໃນໂທລະສັບ</string>
     <string name="brink_label_stop_import">ຢຸດການນໍາເຂົ້າ</string>
     <string name="brink_label_unhide">ເຊົາເຊື່ອງ</string>
     <string name="brink_label_use_mobile_data">ໃຊ້ອິນເຕີເນັດມືຖື</string>

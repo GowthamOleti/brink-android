@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">มีดาวน์โหลดทั้งหมดแล้ว</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ดาวน์โหลดใหม่จะบันทึกลงการ์ด SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ดาวน์โหลดใหม่จะบันทึกลงพื้นที่เก็บข้อมูลของโทรศัพท์</string>
-    <string name="brink_msg_playing_on_a1b4b9">กำลังเล่นบน %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">เล่นบน %1$s ไม่ได้</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">ลำโพงไม่ตอบสนอง</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">ไม่สามารถสร้างรายการพอดแคสต์ได้</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">ไม่สามารถสร้างการ์ดได้</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">ไม่สามารถสร้างคิวอาร์โค้ดได้</string>

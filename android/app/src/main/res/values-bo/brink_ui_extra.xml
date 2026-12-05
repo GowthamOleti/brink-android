@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">ད་ལྟའི་གནས་ཡུལ་དེབ་རྟགས་བཞག</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">ཚན་འདི་དེབ་རྟགས་བཞག</string>
     <string name="brink_ui_brink_orange_248b5d">Brink ཚ་ལྗང་།</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">སྒྲ་ཆས་མཚམས་འཇོག་སར་ Brink གིས་མུ་མཐུད།</string>
     <string name="brink_ui_business_d6663d">ཚོང་ལས།</string>
     <string name="brink_ui_by_day_d27d4f">ཉིན་རེ་བཞིན།</string>
     <string name="brink_ui_by_show_745e67">ལས་རིམ་རེ་རེ་བཞིན།</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">སྒེར་དོན། → སྒྲིག་སྟངས། → OPML ཕྱིར་འདྲེན་ (ཡང་ན་ནང་འདྲེན་དང་ཕྱིར་འདྲེན)། ཡིག་ཆ་འདིར་འདེམས།</string>
     <string name="brink_ui_phone_storage_e53bf8">ཁ་པར་གསོག་མཛོད།</string>
     <string name="brink_ui_play_9507b9">%1$s གཏོང་།</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">ཐོག་མར་ཚན་པ་ཞིག་གཏོང་།</string>
     <string name="brink_ui_play_chapter_5dee12">ལེའུ་ %1$d གཏོང་།</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos ཐོག་གཏོང་།</string>
     <string name="brink_ui_play_or_pause_fe13ca">གཏོང་། ཡང་ན་སྐབས་འཇོག</string>
     <string name="brink_ui_play_podcast_94aeb8">པོཌ་ཀཱསྟ་གཏོང་།</string>
     <string name="brink_ui_play_selected_next_042ed2">འདེམས་པ་རྗེས་མར་གཏོང་།</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">དྲ་མེད་ཡིག་ཆ་ཉར་མ་ཐུབ། ཕབ་ལེན་ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས།</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">སྤེལ་མཁན་གྱིས་སྒྲ་མ་བྱིན།</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">སྤེལ་མཁན་གྱི་དྲ་སྦྲེལ་ལན་མང་ཙམ་ཁ་ཕྱོགས་བསྐྱར་བསྒྱུར་བྱུང་།</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">ཚན་པ་འདིར་ Sonos ཡིས་འཕྲིན་སྤེལ་བྱེད་ཐུབ་པའི་དྲ་རྒྱའི་སྒྲ་མེད།</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">པོཌ་ཀཱསྟ་ཐོ་ཡིག་འདི་ཁུར་མ་ཐུབ།</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">ཉར་ཚགས་སྒུག་ཐོའི་ཐོ་འཇུག་འདི་ད་ཆ་ཁྱེད་ཀྱི་དཔེ་མཛོད་ནང་མེད།</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">ལས་རིམ་འདི་ད་ཆ་ཁྱེད་ཀྱི་དཔེ་མཛོད་ནང་མེད།</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">དགའ་པོ་མེད་བཟོ།</string>
     <string name="brink_ui_unlike_episode_562aaf">ཚན་པ་དགའ་པོ་མེད་བཟོ།</string>
     <string name="brink_ui_unplayed_count_44c362">མ་གཏོང་བའི་གྲངས།</string>
-    <string name="brink_ui_updating_3ab0d7">གསར་བཅོས་བཞིན་པ།</string>
     <string name="brink_ui_use_app_default_b42026">བྱ་རིམ་སྔོན་སྒྲིག་སྤྱོད།</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ཡིག་སྣོད་ཅིག་སྤྱོད་བཞིན། ལས་རིམ་བརྗེ་ཆེད་གཏོང་ཐོ་ཞུ་དག་བྱོས།</string>
     <string name="brink_ui_variable_speed_fefa7c">འགྱུར་ལྡན་མགྱོགས་ཚད།</string>

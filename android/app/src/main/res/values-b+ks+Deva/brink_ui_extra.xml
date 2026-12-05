@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">मौजूदा जायि हुंद बुकमार्क</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">यि हिस्स बुकमार्क करिव</string>
     <string name="brink_ui_brink_orange_248b5d">Brink नारंगी</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink शुरू करान जतां स्पीकर रोज़ुस</string>
     <string name="brink_ui_business_d6663d">कारोबार</string>
     <string name="brink_ui_by_day_d27d4f">दिनस मुताबिक़</string>
     <string name="brink_ui_by_show_745e67">शोस मुताबिक़</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → सेटिंग्ज → OPML एक्सपोर्ट करिव (या इम्पोर्ट ते एक्सपोर्ट)। फ़ाइल यती चुनिव।</string>
     <string name="brink_ui_phone_storage_e53bf8">फोन स्टोरेज</string>
     <string name="brink_ui_play_9507b9">%1$s प्ले करिव</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">पयठ एपिसोड प्ले करिव</string>
     <string name="brink_ui_play_chapter_5dee12">बाब %1$d प्ले करिव</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos पेठ प्ले करिव</string>
     <string name="brink_ui_play_or_pause_fe13ca">प्ले या रोकिव</string>
     <string name="brink_ui_play_podcast_94aeb8">पॉडकास्ट प्ले करिव</string>
     <string name="brink_ui_play_selected_next_042ed2">चुन्य मुतलिक़ अगलि प्ले करिव</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">ऑफलाइन फ़ाइल मह़फूज़ गछि न। डाउनलोड दुबारा कोशिश करिव।</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">पब्लिशरन ऑडियो दिन छु न सकान।</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">पब्लिशर हुंद लिंक बोड दफ़ा रीडायरेक्ट गव।</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">यि एपिसोडस छु न वेब ऑडियो यिथ Sonos स्ट्रीम करि सकि</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">यि पॉडकास्ट फ़ेहरिस्त लोड गछि न।</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">यि मह़फूज़ क़तार एंट्री हुन पन्नि लाइब्रेरी मंज़ छि न।</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">यि शो हुन पन्नि लाइब्रेरी मंज़ छु न।</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">ना-पसंद</string>
     <string name="brink_ui_unlike_episode_562aaf">एपिसोड ना-पसंद करिव</string>
     <string name="brink_ui_unplayed_count_44c362">ग़ैर-प्लेय कर्मिति तादाद</string>
-    <string name="brink_ui_updating_3ab0d7">अपडेट छु गछान…</string>
     <string name="brink_ui_use_app_default_b42026">ऐप डिफ़ॉल्ट इस्तेमाल करिव</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">फ़ोल्डर इस्तेमाल करान छु। शो बदलनुक ख़ातिर प्लेलिस्ट एडिट करिव।</string>
     <string name="brink_ui_variable_speed_fefa7c">बदलान वुथ स्पीड</string>

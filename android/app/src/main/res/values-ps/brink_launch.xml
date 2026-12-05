@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">لاندې ته حرکت وکړئ</string>
     <string name="brink_label_move_to_top">پورته ته لاړ شه</string>
     <string name="brink_label_new">نوی</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">هیڅ Sonos وینا کونکي ونه موندل شول. ډاډ ترلاسه کړئ چې دا تلیفون په ورته Wi-Fi کې دی.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d د %2$d چک شوي · %3$d تعقیب شوي · %4$d شتون نلري</string>
     <string name="brink_label_page">پاڼه %1$d</string>
     <string name="brink_label_played_inactive">غږول شوی: %1$s · غیر فعال: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">قطارونه</string>
     <string name="brink_label_saved_at">په %1$s کې خوندي شوی</string>
     <string name="brink_label_saved_moments">%1$d خوندي شوي شېبې</string>
-    <string name="brink_label_search_again">بیا لټون وکړئ</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s ثانیې</string>
     <string name="brink_label_select_episodes">قسطونه غوره کړئ</string>
     <string name="brink_label_selected">%1$d ټاکل شوی</string>
     <string name="brink_label_share_podcasts">شریکول %1$d پوډکاسټونه</string>
     <string name="brink_label_show">ښودل</string>
     <string name="brink_label_shuffle_up_next">«راتلونکي» ګډوډ کړئ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos د خپرونکي آډیو مستقیم جریان کوي. د سکوت ټرمینګ او حجم وده یوازې په دې تلیفون کې پلي کیږي.</string>
     <string name="brink_label_sort">ترتیب</string>
-    <string name="brink_label_speaker_controls">د سپیکر کنټرول</string>
-    <string name="brink_label_speakers_on_this_wi_fi">په دې Wi-Fi کې سپیکرونه</string>
-    <string name="brink_label_stop_and_continue_on_phone">ودروئ او په تلیفون کې دوام ورکړئ</string>
     <string name="brink_label_stop_import">واردات بند کړئ</string>
     <string name="brink_label_unhide">پټول</string>
     <string name="brink_label_use_mobile_data">د موبایل ډیټا وکاروئ</string>

@@ -289,7 +289,6 @@
     <string name="brink_label_move_to_bottom">Bog go bun</string>
     <string name="brink_label_move_to_top">Bog go barr</string>
     <string name="brink_label_new">Nua</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Níor aimsíodh Sonos cainteoirí. Cinntigh go bhfuil an guthán seo ar an gcéanna Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d seiceáilte · %3$d ina dhiaidh sin · %4$d gan a bheith ar fáil</string>
     <string name="brink_label_page">leathanach %1$d</string>
     <string name="brink_label_played_inactive">Seinnte: %1$s · Neamhghníomhach: %2$s</string>
@@ -303,18 +302,13 @@
     <string name="brink_label_rows">Sraitheanna</string>
     <string name="brink_label_saved_at">Sábháilte ag %1$s</string>
     <string name="brink_label_saved_moments">%1$d chuimhneacháin shábháil</string>
-    <string name="brink_label_search_again">Cuardaigh arís</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s soicind</string>
     <string name="brink_label_select_episodes">Roghnaigh eipeasóid</string>
     <string name="brink_label_selected">%1$d roghnaithe</string>
     <string name="brink_label_share_podcasts">Roinn %1$d podchraoltaí</string>
     <string name="brink_label_show">Taispeáin</string>
     <string name="brink_label_shuffle_up_next">Suaith ‘Seo chugainn’</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos sruthaíonn sé fuaim an fhoilsitheora go díreach. Níl feidhm ag bearradh tost agus treisiú toirte ach ar an bhfón seo.</string>
     <string name="brink_label_sort">Sórtáil</string>
-    <string name="brink_label_speaker_controls">Rialuithe cainteoir</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Callairí ar an Wi-Fi seo</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stop agus lean ar aghaidh ar an bhfón</string>
     <string name="brink_label_stop_import">Cuir stop leis an allmhairiú</string>
     <string name="brink_label_unhide">Folaigh</string>
     <string name="brink_label_use_mobile_data">Úsáid sonraí soghluaiste</string>

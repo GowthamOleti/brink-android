@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Flyt til bunden</string>
     <string name="brink_label_move_to_top">Flyt til toppen</string>
     <string name="brink_label_new">Ny</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ingen Sonos højttalere fundet. Sørg for, at denne telefon er på den samme Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d af %2$d kontrolleret · %3$d fulgt · %4$d ikke tilgængelig</string>
     <string name="brink_label_page">Side %1$d</string>
     <string name="brink_label_played_inactive">Afspillet: %1$s · Inaktiv: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Rækker</string>
     <string name="brink_label_saved_at">Gemt på %1$s</string>
     <string name="brink_label_saved_moments">%1$d gemte øjeblikke</string>
-    <string name="brink_label_search_again">Søg igen</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekunder</string>
     <string name="brink_label_select_episodes">Vælg afsnit</string>
     <string name="brink_label_selected">%1$d valgt</string>
     <string name="brink_label_share_podcasts">Del %1$d podcasts</string>
     <string name="brink_label_show">Serie</string>
     <string name="brink_label_shuffle_up_next">Bland køen</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamer udgiverens lyd direkte. Trimning af lydløshed og lydstyrkeforstærkning gælder kun på denne telefon.</string>
     <string name="brink_label_sort">Sorter</string>
-    <string name="brink_label_speaker_controls">Højttaler kontrol</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Højttalere på dette Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stop og fortsæt på telefonen</string>
     <string name="brink_label_stop_import">Stop import</string>
     <string name="brink_label_unhide">Vis</string>
     <string name="brink_label_use_mobile_data">Brug mobildata</string>

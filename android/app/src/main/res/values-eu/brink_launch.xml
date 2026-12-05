@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Mugitu beherantz</string>
     <string name="brink_label_move_to_top">Mugitu goiko aldera</string>
     <string name="brink_label_new">Berria</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ez da Sonos hiztunik aurkitu. Ziurtatu telefono hau Wi-Fi berean dagoela.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d/%2$d egiaztatua · %3$d jarraitua · %4$d ez dago erabilgarri</string>
     <string name="brink_label_page">Orrialdea %1$d</string>
     <string name="brink_label_played_inactive">Erreproduzituta: %1$s · Inaktibo: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Errenkadak</string>
     <string name="brink_label_saved_at">%1$s helbidean gordeta</string>
     <string name="brink_label_saved_moments">%1$d gordetako uneak</string>
-    <string name="brink_label_search_again">Bilatu berriro</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segundo</string>
     <string name="brink_label_select_episodes">Aukeratu pasarteak</string>
     <string name="brink_label_selected">%1$d hautatua</string>
     <string name="brink_label_share_podcasts">Partekatu %1$d podcastak</string>
     <string name="brink_label_show">Erakutsi</string>
     <string name="brink_label_shuffle_up_next">Nahastu «Hurrengoa»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos argitaletxearen audioa zuzenean erreproduzitzen du. Isiltasuna moztea eta bolumena areagotzea telefono honetan soilik aplikatzen dira.</string>
     <string name="brink_label_sort">Ordenatu</string>
-    <string name="brink_label_speaker_controls">Bozgorailuaren kontrolak</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Wi-Fi honetako bozgorailuak</string>
-    <string name="brink_label_stop_and_continue_on_phone">Gelditu eta jarraitu telefonoan</string>
     <string name="brink_label_stop_import">Gelditu inportazioa</string>
     <string name="brink_label_unhide">Erakutsi</string>
     <string name="brink_label_use_mobile_data">Erabili datu mugikorrak</string>

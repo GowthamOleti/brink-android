@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Cuir comharra-leabhair air an àite làithreach</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Cuir comharra-leabhair air an earrann seo</string>
     <string name="brink_ui_brink_orange_248b5d">Orains Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Bidh Brink a’ leantainn air bhon àite far an do stad an glaodhaire</string>
     <string name="brink_ui_business_d6663d">Gnìomhachas</string>
     <string name="brink_ui_by_day_d27d4f">A-rèir latha</string>
     <string name="brink_ui_by_show_745e67">A-rèir taisbeanaidh</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → Settings → Export OPML (no Import &amp; export). Tagh am faidhle an seo.</string>
     <string name="brink_ui_phone_storage_e53bf8">Stòras na fòn</string>
     <string name="brink_ui_play_9507b9">Cluich %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Cluich episode an toiseach</string>
     <string name="brink_ui_play_chapter_5dee12">Cluich caibideal %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Cluich air Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Cluich no cuir na stad</string>
     <string name="brink_ui_play_podcast_94aeb8">Cluich am podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Cluich na thagh thu an ath rud</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Cha b’ urrainn dhuinn am faidhle far loidhne a shàbhaladh. Feuch an luchdadh sìos a-rithist.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Cha b’ urrainn don fhoillsichear am fuaim a thoirt seachad.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Chaidh ceangal an fhoillsichear ath-stiùireadh cus thursan.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Chan eil fuaim lìn aig an episode seo as urrainn do Sonos a shruthadh</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Cha b’ urrainn dhuinn an liosta podcast seo a luchdachadh.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Chan eil an inntrigeadh ciudha sàbhailte seo san leabharlann agad tuilleadh.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Chan eil an taisbeanadh seo san leabharlann agad tuilleadh.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Cha toil leam</string>
     <string name="brink_ui_unlike_episode_562aaf">Cha toil leam an episode</string>
     <string name="brink_ui_unplayed_count_44c362">Cunntas nan cinn nach deach a chluich</string>
-    <string name="brink_ui_updating_3ab0d7">Ag ùrachadh…</string>
     <string name="brink_ui_use_app_default_b42026">Cleachd bun-roghainn na h-aplacaid</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Cleachdaidh e pasgan. Deasaich an liosta-cluiche gus na taisbeanaidhean aige atharrachadh.</string>
     <string name="brink_ui_variable_speed_fefa7c">Astar caochlaideach</string>

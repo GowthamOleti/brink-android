@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">လက်ရှိနေရာကို စာညှပ်ထည့်ပါ</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">ဤအပိုင်းကို စာညှပ်ထည့်ပါ</string>
     <string name="brink_ui_brink_orange_248b5d">Brink လိမ္မော်ရောင်</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">စပီကာ ရပ်သွားသည့်နေရာမှ Brink ဆက်ဖွင့်ပါမည်</string>
     <string name="brink_ui_business_d6663d">စီးပွားရေး</string>
     <string name="brink_ui_by_day_d27d4f">ရက်အလိုက်</string>
     <string name="brink_ui_by_show_745e67">ရှိုးအလိုက်</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">ကိုယ်ပိုင် → ဆက်တင်များ → OPML ထုတ်ယူရန် (သို့မဟုတ် တင်သွင်းရန်နှင့် ထုတ်ယူရန်)။ ဖိုင်ကို ဤနေရာတွင် ရွေးပါ။</string>
     <string name="brink_ui_phone_storage_e53bf8">ဖုန်းသိုလှောင်ခန်း</string>
     <string name="brink_ui_play_9507b9">%1$s ကို ဖွင့်ပါ</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">အပိုင်းတစ်ခုကို အရင်ဖွင့်ပါ</string>
     <string name="brink_ui_play_chapter_5dee12">အခန်း %1$d ကို ဖွင့်ပါ</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos တွင် ဖွင့်ပါ</string>
     <string name="brink_ui_play_or_pause_fe13ca">ဖွင့်ပါ သို့မဟုတ် ခဏရပ်ပါ</string>
     <string name="brink_ui_play_podcast_94aeb8">ပေါ့ဒ်ကတ်ကို ဖွင့်ပါ</string>
     <string name="brink_ui_play_selected_next_042ed2">ရွေးထားသည်ကို နောက်ဆက်ဖွင့်ပါ</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">အော့ဖ်လိုင်းဖိုင်ကို မသိမ်းနိုင်ပါ။ ဒေါင်းလုဒ်ကို ထပ်စမ်းပါ။</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">ထုတ်ဝေသူက အသံကို မပေးနိုင်ပါ။</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">ထုတ်ဝေသူ၏လင့်ခ်သည် အကြိမ်များစွာ လမ်းကြောင်းပြောင်းထားသည်။</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">ဤအပိုင်းတွင် Sonos စီးဆင်းနိုင်သော ဝဘ်အသံ မရှိပါ</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">ဤပေါ့ဒ်ကတ်စာရင်းကို မဖွင့်နိုင်ပါ။</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">ဤသိမ်းထားသော တန်းစီမှတ်တမ်းသည် သင့်ဒစ်ဂျစ်တိုက်တွင် မရှိတော့ပါ။</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">ဤရှိုးသည် သင့်ဒစ်ဂျစ်တိုက်တွင် မရှိတော့ပါ။</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">မကြိုက်တော့ပါ</string>
     <string name="brink_ui_unlike_episode_562aaf">အပိုင်းကို မကြိုက်တော့ပါ</string>
     <string name="brink_ui_unplayed_count_44c362">မဖွင့်ရသေးသော အရေအတွက်</string>
-    <string name="brink_ui_updating_3ab0d7">အပ်ဒိတ်လုပ်နေသည်…</string>
     <string name="brink_ui_use_app_default_b42026">အက်ပ်မူလသတ်မှတ်ချက်ကို သုံးပါ</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ဖိုင်တွဲကို သုံးထားသည်။ ရှိုးများကို ပြောင်းရန် ပလေးလစ်စ်ကို တည်းဖြတ်ပါ။</string>
     <string name="brink_ui_variable_speed_fefa7c">ပြောင်းလဲနိုင်သော မြန်နှုန်း</string>

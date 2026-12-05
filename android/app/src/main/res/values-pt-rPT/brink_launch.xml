@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">Mover para o fim</string>
     <string name="brink_label_move_to_top">Mover para o topo</string>
     <string name="brink_label_new">Novo</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nenhum altifalante Sonos encontrado. Certifique-se de que este telefone está no mesmo Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d verificado · %3$d seguido · %4$d indisponível</string>
     <string name="brink_label_page">Página %1$d</string>
     <string name="brink_label_played_inactive">Reproduzido: %1$s · Inativo: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">Linhas</string>
     <string name="brink_label_saved_at">Guardado em %1$s</string>
     <string name="brink_label_saved_moments">%1$d momentos salvos</string>
-    <string name="brink_label_search_again">Pesquise novamente</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segundos</string>
     <string name="brink_label_select_episodes">Selecione episódios</string>
     <string name="brink_label_selected">%1$d selecionado</string>
     <string name="brink_label_share_podcasts">Partilhar %1$d podcasts</string>
     <string name="brink_label_show">Mostrar</string>
     <string name="brink_label_shuffle_up_next">Baralhar Seguintes</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos transmite o áudio do editor diretamente. O corte de silêncio e o aumento de volume aplicam-se apenas a este telefone.</string>
     <string name="brink_label_sort">Ordenar</string>
-    <string name="brink_label_speaker_controls">Controles de altifalante</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altifalantes nesta rede Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Parar e continuar no telemóvel</string>
     <string name="brink_label_stop_import">Parar importação</string>
     <string name="brink_label_unhide">Mostrar</string>
     <string name="brink_label_use_mobile_data">Usar dados móveis</string>

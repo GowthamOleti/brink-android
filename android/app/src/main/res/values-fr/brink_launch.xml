@@ -237,7 +237,6 @@
     <string name="brink_label_move_to_bottom">Déplacer vers le bas</string>
     <string name="brink_label_move_to_top">Déplacer vers le haut</string>
     <string name="brink_label_new">Nouveau</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Aucun haut-parleur Sonos trouvé. Assurez-vous que ce téléphone est sur le même Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d sur %2$d vérifié · %3$d suivi · %4$d indisponible</string>
     <string name="brink_label_page">Page %1$d</string>
     <string name="brink_label_played_inactive">Joué : %1$s · Inactif : %2$s</string>
@@ -251,18 +250,13 @@
     <string name="brink_label_rows">Lignes</string>
     <string name="brink_label_saved_at">Enregistré à %1$s</string>
     <string name="brink_label_saved_moments">%1$d moments sauvegardés</string>
-    <string name="brink_label_search_again">Rechercher à nouveau</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s secondes</string>
     <string name="brink_label_select_episodes">Sélectionner des épisodes</string>
     <string name="brink_label_selected">%1$d sélectionné</string>
     <string name="brink_label_share_podcasts">Partager %1$d podcasts</string>
     <string name="brink_label_show">Émission</string>
     <string name="brink_label_shuffle_up_next">Mélanger À suivre</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos diffuse directement l\'audio de l\'éditeur. La réduction du silence et l\'augmentation du volume s\'appliquent uniquement sur ce téléphone.</string>
     <string name="brink_label_sort">Trier</string>
-    <string name="brink_label_speaker_controls">Commandes des haut-parleurs</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Enceintes sur ce réseau Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Arrêter et continuer sur le téléphone</string>
     <string name="brink_label_stop_import">Arrêter l\'importation</string>
     <string name="brink_label_unhide">Afficher</string>
     <string name="brink_label_use_mobile_data">Utiliser les données mobiles</string>

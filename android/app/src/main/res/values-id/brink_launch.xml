@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Pindah ke bawah</string>
     <string name="brink_label_move_to_top">Pindah ke atas</string>
     <string name="brink_label_new">Baru</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Tidak ada Sonos speaker yang ditemukan. Pastikan ponsel ini menggunakan Wi-Fi yang sama.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d dari %2$d diperiksa · %3$d diikuti · %4$d tidak tersedia</string>
     <string name="brink_label_page">Halaman %1$d</string>
     <string name="brink_label_played_inactive">Diputar: %1$s · Tidak aktif: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Baris</string>
     <string name="brink_label_saved_at">Disimpan di %1$s</string>
     <string name="brink_label_saved_moments">%1$d momen yang disimpan</string>
-    <string name="brink_label_search_again">Cari lagi</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s detik</string>
     <string name="brink_label_select_episodes">Pilih episode</string>
     <string name="brink_label_selected">%1$d dipilih</string>
     <string name="brink_label_share_podcasts">Bagikan %1$d podcast</string>
     <string name="brink_label_show">Acara</string>
     <string name="brink_label_shuffle_up_next">Acak Berikutnya</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos mengalirkan audio penerbit secara langsung. Pemangkasan senyap dan peningkatan volume hanya berlaku di ponsel ini.</string>
     <string name="brink_label_sort">Urutkan</string>
-    <string name="brink_label_speaker_controls">Kontrol pengeras suara</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Speaker di Wi-Fi ini</string>
-    <string name="brink_label_stop_and_continue_on_phone">Hentikan dan lanjutkan di ponsel</string>
     <string name="brink_label_stop_import">Hentikan impor</string>
     <string name="brink_label_unhide">Tampilkan</string>
     <string name="brink_label_use_mobile_data">Gunakan data seluler</string>

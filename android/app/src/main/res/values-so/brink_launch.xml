@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Hoos u dhaqaaq</string>
     <string name="brink_label_move_to_top">U dhaqaaq xagga sare</string>
     <string name="brink_label_new">Cusub</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Lama helin Sonos ku hadla Hubi in taleefankani uu isku mid yahay Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ee %2$d la hubiyay · %3$d raacay · %4$d lama heli karo</string>
     <string name="brink_label_page">Bogga %1$d</string>
     <string name="brink_label_played_inactive">La ciyaaray: %1$s · Aan firfircoonayn: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Saf</string>
     <string name="brink_label_saved_at">Lagu kaydiyay %1$s</string>
     <string name="brink_label_saved_moments">%1$d daqiiqado la badbaadiyey</string>
-    <string name="brink_label_search_again">Mar labaad raadi</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s ilbiriqsi</string>
     <string name="brink_label_select_episodes">Dooro qaybaha</string>
     <string name="brink_label_selected">%1$d la doortay</string>
     <string name="brink_label_share_podcasts">La wadaag %1$d podcasts</string>
     <string name="brink_label_show">Muuji</string>
     <string name="brink_label_shuffle_up_next">Isku shaandhee Safka Dhageysiga</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos wuxuu si toos ah ugu shubaa maqalka daabacaha. Goynta aamusnaanta iyo kordhinta codka ayaa kaliya lagu dabaqayaa taleefankan.</string>
     <string name="brink_label_sort">Kala soocida</string>
-    <string name="brink_label_speaker_controls">kontaroolada afhayeenka</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Codbaahiyeyaasha ku jira Wi-Fi-gan</string>
-    <string name="brink_label_stop_and_continue_on_phone">Joogso oo sii wad taleefanka</string>
     <string name="brink_label_stop_import">Jooji soo dejinta</string>
     <string name="brink_label_unhide">Qarsoon</string>
     <string name="brink_label_use_mobile_data">Isticmaal xogta moobilka</string>

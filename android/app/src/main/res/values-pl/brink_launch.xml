@@ -278,7 +278,6 @@
     <string name="brink_label_move_to_bottom">Przenieś na dół</string>
     <string name="brink_label_move_to_top">Przenieś na górę</string>
     <string name="brink_label_new">Nowy</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nie znaleziono Sonos głośników. Upewnij się, że ten telefon jest na tym samym Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d z %2$d sprawdzone · %3$d śledzone · %4$d niedostępne</string>
     <string name="brink_label_page">Strona %1$d</string>
     <string name="brink_label_played_inactive">Odtworzono: %1$s · Nieaktywny: %2$s</string>
@@ -292,18 +291,13 @@
     <string name="brink_label_rows">Wiersze</string>
     <string name="brink_label_saved_at">Zapisano w %1$s</string>
     <string name="brink_label_saved_moments">%1$d zapisane chwile</string>
-    <string name="brink_label_search_again">Wyszukaj ponownie</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekund</string>
     <string name="brink_label_select_episodes">Wybierz odcinki</string>
     <string name="brink_label_selected">Wybrano %1$d.</string>
     <string name="brink_label_share_podcasts">Udostępnij %1$d podcastów</string>
     <string name="brink_label_show">Pokaż</string>
     <string name="brink_label_shuffle_up_next">Przetasuj Następne</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos bezpośrednio przesyła strumieniowo dźwięk wydawcy. Przycinanie ciszy i zwiększanie głośności działają tylko na tym telefonie.</string>
     <string name="brink_label_sort">Sortować</string>
-    <string name="brink_label_speaker_controls">Sterowanie głośnikami</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Głośniki w tej sieci Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Zatrzymaj się i kontynuuj na telefonie</string>
     <string name="brink_label_stop_import">Zatrzymaj import</string>
     <string name="brink_label_unhide">Pokaż</string>
     <string name="brink_label_use_mobile_data">Korzystaj z komórkowej transmisji danych</string>

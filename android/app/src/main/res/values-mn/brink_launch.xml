@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Доод руу шилжих</string>
     <string name="brink_label_move_to_top">Дээд талд шилжих</string>
     <string name="brink_label_new">Шинэ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos чанга яригч олдсонгүй. Энэ утас ижил Wi-Fi дээр байгаа эсэхийг шалгаарай.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d-ын %1$d нь шалгагдсан · %3$d нь дагасан · %4$d боломжгүй</string>
     <string name="brink_label_page">Хуудас %1$d</string>
     <string name="brink_label_played_inactive">Тоглуулсан: %1$s · Идэвхгүй: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Мөр</string>
     <string name="brink_label_saved_at">Хадгалсан %1$s</string>
     <string name="brink_label_saved_moments">%1$d хадгалсан мөчүүд</string>
-    <string name="brink_label_search_again">Дахин хайх</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s секунд</string>
     <string name="brink_label_select_episodes">Ангиудыг сонгоно уу</string>
     <string name="brink_label_selected">%1$d сонгосон</string>
     <string name="brink_label_share_podcasts">%1$d подкаст хуваалцах</string>
     <string name="brink_label_show">Үзүүлэх</string>
     <string name="brink_label_shuffle_up_next">«Дараагийнх» жагсаалтыг холих</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos нь нийтлэгчийн аудиог шууд дамжуулдаг. Чимээгүй тайрах болон дууны хэмжээг нэмэгдүүлэх нь зөвхөн энэ утсанд хамаарна.</string>
     <string name="brink_label_sort">Эрэмбэлэх</string>
-    <string name="brink_label_speaker_controls">Чанга яригчийн удирдлага</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Энэ Wi-Fi дээрх чанга яригчууд</string>
-    <string name="brink_label_stop_and_continue_on_phone">Зогсоогоод утсан дээр үргэлжлүүлэх</string>
     <string name="brink_label_stop_import">Импортыг зогсоо</string>
     <string name="brink_label_unhide">Ил гаргах</string>
     <string name="brink_label_use_mobile_data">Мобайл дата ашиглах</string>

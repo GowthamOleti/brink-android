@@ -226,7 +226,6 @@
     <string name="brink_label_move_to_bottom">Μετακίνηση προς τα κάτω</string>
     <string name="brink_label_move_to_top">Μετακίνηση στην κορυφή</string>
     <string name="brink_label_new">Νέο</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Δεν βρέθηκαν Sonos ηχεία. Βεβαιωθείτε ότι αυτό το τηλέφωνο είναι στο ίδιο Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d από %2$d ελεγμένα · %3$d ακολούθησαν · %4$d μη διαθέσιμο</string>
     <string name="brink_label_page">Σελίδα %1$d</string>
     <string name="brink_label_played_inactive">Παίχθηκε: %1$s · Ανενεργό: %2$s</string>
@@ -240,18 +239,13 @@
     <string name="brink_label_rows">Γραμμές</string>
     <string name="brink_label_saved_at">Αποθηκεύτηκε στο %1$s</string>
     <string name="brink_label_saved_moments">%1$d αποθηκευμένες στιγμές</string>
-    <string name="brink_label_search_again">Αναζήτηση ξανά</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s δευτερόλεπτα</string>
     <string name="brink_label_select_episodes">Επιλογή επεισοδίων</string>
     <string name="brink_label_selected">%1$d επιλεγμένο</string>
     <string name="brink_label_share_podcasts">Μοιραστείτε %1$d podcast</string>
     <string name="brink_label_show">Εκπομπή</string>
     <string name="brink_label_shuffle_up_next">Τυχαία σειρά στο Επόμενο</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Το Sonos μεταδίδει απευθείας τον ήχο του εκδότη. Η αθόρυβη περικοπή και η ενίσχυση της έντασης του ήχου ισχύουν μόνο σε αυτό το τηλέφωνο.</string>
     <string name="brink_label_sort">Ταξινόμηση</string>
-    <string name="brink_label_speaker_controls">Χειριστήρια ηχείων</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Ηχεία σε αυτό το Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Σταματήστε και συνεχίστε στο τηλέφωνο</string>
     <string name="brink_label_stop_import">Διακοπή εισαγωγής</string>
     <string name="brink_label_unhide">Εμφάνιση</string>
     <string name="brink_label_use_mobile_data">Χρήση δεδομένων κινητής τηλεφωνίας</string>

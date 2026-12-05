@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">ཕབ་ལེན་ཚང་མ་ཡོད་ཟིན།</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ཕབ་ལེན་གསར་པ་ SD བྱང་བུར་ཉར་ངེས།</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ཕབ་ལེན་གསར་པ་ཁ་པར་གྱི་ཉར་ཚགས་སུ་ཉར་ངེས།</string>
-    <string name="brink_msg_playing_on_a1b4b9">%1$s ཐོག་བསྐྱར་གཏོང་བཞིན་པ།</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">%1$s ཐོག་བསྐྱར་གཏོང་ཐུབ་མ་སོང་།</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">སྒྲ་སྐད་འདྲེན་ཆས་ཀྱིས་ལན་མ་བཏབ།</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">པོཌ་ཀཱསཊ་ཐོ་བཟོ་ཐུབ་མ་སོང་།</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">བྱང་བུ་བཟོ་ཐུབ་མ་སོང་།</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR ཨང་རྟགས་བཟོ་ཐུབ་མ་སོང་།</string>

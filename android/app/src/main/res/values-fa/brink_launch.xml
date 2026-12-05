@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">انتقال به انتها</string>
     <string name="brink_label_move_to_top">انتقال به ابتدا</string>
     <string name="brink_label_new">جدید</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">هیچ Sonos بلندگو پیدا نشد. مطمئن شوید که این تلفن روی همان Wi-Fi است.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d از %2$d بررسی شد · %3$d دنبال شد · %4$d در دسترس نیست</string>
     <string name="brink_label_page">صفحه %1$d</string>
     <string name="brink_label_played_inactive">پخش‌شده: %1$s · غیرفعال: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">ردیف ها</string>
     <string name="brink_label_saved_at">ذخیره شده در %1$s</string>
     <string name="brink_label_saved_moments">%1$d لحظات ذخیره شده</string>
-    <string name="brink_label_search_again">دوباره جستجو کنید</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s ثانیه</string>
     <string name="brink_label_select_episodes">قسمت ها را انتخاب کنید</string>
     <string name="brink_label_selected">%1$d انتخاب شد</string>
     <string name="brink_label_share_podcasts">اشتراک‌گذاری %1$d پادکست</string>
     <string name="brink_label_show">پادکست</string>
     <string name="brink_label_shuffle_up_next">ترتیب تصادفی صف پخش</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos صدای ناشر را مستقیماً پخش می‌کند. کوتاه کردن سکوت و افزایش صدا فقط در این گوشی اعمال می‌شود.</string>
     <string name="brink_label_sort">مرتب کردن</string>
-    <string name="brink_label_speaker_controls">کنترل های بلندگو</string>
-    <string name="brink_label_speakers_on_this_wi_fi">بلندگوهای این Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">توقف و ادامه در تلفن</string>
     <string name="brink_label_stop_import">واردات را متوقف کنید</string>
     <string name="brink_label_unhide">لغو پنهان‌سازی</string>
     <string name="brink_label_use_mobile_data">از داده های تلفن همراه استفاده کنید</string>

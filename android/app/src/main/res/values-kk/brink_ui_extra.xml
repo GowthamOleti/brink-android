@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Ағымдағы орынды бетбелгіге қосу</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Осы үзіндіні бетбелгіге қосу</string>
     <string name="brink_ui_brink_orange_248b5d">Brink қызғылт сары</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink динамик тоқтаған жерден жалғастырады</string>
     <string name="brink_ui_business_d6663d">Бизнес</string>
     <string name="brink_ui_by_day_d27d4f">Күн бойынша</string>
     <string name="brink_ui_by_show_745e67">Шоу бойынша</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Жеке → Параметрлер → OPML экспорттау (немесе Импорт және экспорт). Файлды осы жерден таңдаңыз.</string>
     <string name="brink_ui_phone_storage_e53bf8">Телефон жады</string>
     <string name="brink_ui_play_9507b9">%1$s ойнату</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Алдымен эпизодты ойнатыңыз</string>
     <string name="brink_ui_play_chapter_5dee12">%1$d-тарауды ойнату</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos-та ойнату</string>
     <string name="brink_ui_play_or_pause_fe13ca">Ойнату немесе кідірту</string>
     <string name="brink_ui_play_podcast_94aeb8">Подкастты ойнату</string>
     <string name="brink_ui_play_selected_next_042ed2">Таңдалғанды келесі ойнату</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Офлайн файл сақталмады. Жүктеуді қайталаңыз.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Жариялаушы аудионы бере алмады.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Жариялаушының сілтемесі тым көп рет қайта бағытталды.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Бұл эпизодта Sonos ағынмен жібере алатын веб-аудио жоқ</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Бұл подкаст тізімі жүктелмеді.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Бұл сақталған кезек жазбасы енді кітапханаңызда жоқ.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Бұл шоу енді кітапханаңызда жоқ.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Ұнатпау</string>
     <string name="brink_ui_unlike_episode_562aaf">Эпизодты ұнатпау</string>
     <string name="brink_ui_unplayed_count_44c362">Ойнатылмағандар саны</string>
-    <string name="brink_ui_updating_3ab0d7">Жаңартылуда…</string>
     <string name="brink_ui_use_app_default_b42026">Қолданба әдепкісін пайдалану</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Қалтаны пайдаланады. Шоуларын өзгерту үшін плейлистті өңдеңіз.</string>
     <string name="brink_ui_variable_speed_fefa7c">Ауыспалы жылдамдық</string>

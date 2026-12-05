@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Järjehoidja praegusele kohale</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Lisa sellele lõigule järjehoidja</string>
     <string name="brink_ui_brink_orange_248b5d">Brinki oranž</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink jätkab sealt, kus kõlar peatus</string>
     <string name="brink_ui_business_d6663d">Äri</string>
     <string name="brink_ui_by_day_d27d4f">Päevade kaupa</string>
     <string name="brink_ui_by_show_745e67">Saadete kaupa</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → Settings → Export OPML (või Import &amp; export). Vali fail siin.</string>
     <string name="brink_ui_phone_storage_e53bf8">Telefoni mälu</string>
     <string name="brink_ui_play_9507b9">Mängi: %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Esmalt mängi mõnda episoodi</string>
     <string name="brink_ui_play_chapter_5dee12">Mängi peatükk %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Mängi Sonoses</string>
     <string name="brink_ui_play_or_pause_fe13ca">Mängi või peata</string>
     <string name="brink_ui_play_podcast_94aeb8">Mängi podcasti</string>
     <string name="brink_ui_play_selected_next_042ed2">Mängi valitud järgmisena</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Võrguühenduseta faili ei õnnestunud salvestada. Proovi allalaadimist uuesti.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Kirjastaja ei suutnud heli pakkuda.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Kirjastaja link suunati liiga mitu korda ümber.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Sellel episoodil pole veebiheli, mida Sonos saaks voogedastada</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Seda podcastide loendit ei õnnestunud laadida.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">See salvestatud järjekorrakirje pole enam sinu raamatukogus.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">See saade pole enam sinu raamatukogus.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Ei meeldi enam</string>
     <string name="brink_ui_unlike_episode_562aaf">Eemalda episoodi meeldimine</string>
     <string name="brink_ui_unplayed_count_44c362">Kuulamata arv</string>
-    <string name="brink_ui_updating_3ab0d7">Värskendamine…</string>
     <string name="brink_ui_use_app_default_b42026">Kasuta rakenduse vaikeväärtust</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Kasutab kausta. Saadete muutmiseks muuda esitusloendit.</string>
     <string name="brink_ui_variable_speed_fefa7c">Muutuv kiirus</string>

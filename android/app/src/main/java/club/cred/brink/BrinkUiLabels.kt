@@ -72,7 +72,6 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "Bookmark this passage" -> R.string.brink_ui_bookmark_this_passage_de8d01
         "Bookmarks" -> R.string.brink_ui_bookmarks_96316f
         "Brink orange" -> R.string.brink_ui_brink_orange_248b5d
-        "Brink picks up where the speaker stopped" -> R.string.brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f
         "Business" -> R.string.brink_ui_business_d6663d
         "By day" -> R.string.brink_ui_by_day_d27d4f
         "By show" -> R.string.brink_ui_by_show_745e67
@@ -242,7 +241,6 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "Paused" -> R.string.brink_ui_paused_c7dfb6
         "Phone storage" -> R.string.brink_ui_phone_storage_e53bf8
         "Play" -> R.string.brink_ui_play_436e61
-        "Play an episode first" -> R.string.brink_ui_play_an_episode_first_cbdbc5
         "Play episode" -> R.string.brink_ui_play_episode_b717b4
         "Play last" -> R.string.brink_ui_play_last_2b8d5b
         "Play next" -> R.string.brink_ui_play_next_994ffa
@@ -328,7 +326,6 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "The publisher couldn’t provide the audio." -> R.string.brink_ui_the_publisher_couldn_t_provide_the_audio_46be38
         "The publisher’s link redirected too many times." -> R.string.brink_ui_the_publisher_s_link_redirected_too_many_001d30
         "Theme" -> R.string.brink_ui_theme_efb52e
-        "This episode has no web audio Sonos can stream" -> R.string.brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e
         "This week" -> R.string.brink_home_filter_this_week
         "Title" -> R.string.brink_ui_title_7e8cd2
         "Title A–Z" -> R.string.brink_ui_title_a_z_44a459
@@ -347,7 +344,6 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "Unplayed count" -> R.string.brink_ui_unplayed_count_44c362
         "Up Next" -> R.string.brink_ui_up_next_f9730e
         "Up Next swipe" -> R.string.brink_ui_up_next_swipe_4ee858
-        "Updating…" -> R.string.brink_ui_updating_3ab0d7
         "Use app default" -> R.string.brink_ui_use_app_default_b42026
         "Variable speed" -> R.string.brink_ui_variable_speed_fefa7c
         "Video only" -> R.string.brink_ui_video_only_0d3dc2

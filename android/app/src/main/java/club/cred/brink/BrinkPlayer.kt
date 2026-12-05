@@ -78,7 +78,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
     val castAvailable = remember(context) { BrinkCast.initialize(context) }
-    val sonosActive by model.sonos.collectAsStateWithLifecycle()
     val show = state.shows.find { it.id == episode.showId }
     val chapterArtwork = rememberPlayerChapterArtworkUrl(episode, state)
     val displayedArtwork = remember(episode, chapterArtwork) { chapterArtwork?.let { episode.copy(artworkUrl = it) } ?: episode }
@@ -102,7 +101,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     var chaptersVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
     var bookmarksVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
     val hasBookmarks = remember(episode.id, state.bookmarks) { state.bookmarks.any { it.episodeId == episode.id } }
-    var sonosVisible by rememberSaveable { mutableStateOf(false) }
     val transcriptShortcutAvailable = BrinkPlayerFeatureAvailability.transcript(episode, state)
     val chaptersAvailable = BrinkPlayerFeatureAvailability.chapters(episode, state)
     LaunchedEffect(episode.id, chaptersAvailable) {
@@ -200,10 +198,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             }
             BrinkSettingsAction(stringResource(R.string.brink_ui_episode_actions_5fdaa4), "", Icons.Default.MoreHoriz, enabled = canOpenEpisodeActions) {
                 queuedEpisodeActions = true; dismiss()
-            }
-            if (castAvailable) BrinkSettingsAction(if (sonosActive != null) stringResource(R.string.brink_msg_playing_on_a1b4b9, sonosActive?.speaker?.name.orEmpty())
-                else stringResource(R.string.brink_ui_play_on_sonos_ee7407), "", Icons.Default.Speaker) {
-                feedback(BrinkHaptic.Press); dismiss(); sonosVisible = true
             }
             extra.forEach { shortcut -> BrinkSettingsAction(shelfLabel(shortcut), "", shelfIcon(shortcut) ?: Icons.Default.MoreHoriz) {
                 feedback(BrinkHaptic.Press); dismiss(); runShelf(shortcut)
@@ -533,7 +527,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 close = { haptic(false); onClose() },
                                 notesVisible = inlineNotes, notes = { haptic(false); openNotes() },
                                 queue = { haptic(false); panel = "Up Next" },
-                                sonos = { haptic(false); sonosVisible = true },
                                 more = { haptic(false); shelfSheet = true })
                         }
                     }
@@ -597,7 +590,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             }
         }
     }
-    if (sonosVisible) BrinkSonosSheet(state, model, onDismiss = { sonosVisible = false })
     if (bookmarksVisible) BrinkPlayerBookmarkSheet(episode, state, model, onDismiss = { bookmarksVisible = false })
     if (chaptersVisible) BrinkPlayerChapterSheet(episode, state, model, onDismiss = { chaptersVisible = false })
     if (notesSheet) {
@@ -631,43 +623,57 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
 
 @Composable
 private fun BrinkPlayerTopGroup(width: androidx.compose.ui.unit.Dp, tones: BrinkPlayerButtonPalette, castAvailable: Boolean,
-    close: () -> Unit, notesVisible: Boolean, notes: () -> Unit, queue: () -> Unit, sonos: () -> Unit, more: () -> Unit) {
-    val group = BrinkPlayerButtonLayout.top
-    val sources = remember { List(group.size) { MutableInteractionSource() } }
-    val labels = listOf(stringResource(R.string.brink_ui_close_player_df6a15), stringResource(if (notesVisible) R.string.brink_ui_close_show_notes_127683 else R.string.brink_ui_show_notes_448a56),
-        stringResource(R.string.brink_ui_up_next_f9730e), stringResource(if (castAvailable) R.string.brink_ui_cast_60745a else R.string.brink_ui_play_on_sonos_ee7407),
-        stringResource(R.string.brink_ui_more_d47d7c))
-    val actions = listOf(close, notes, queue, sonos, more)
+    close: () -> Unit, notesVisible: Boolean, notes: () -> Unit, queue: () -> Unit, more: () -> Unit) {
+    // Output is the native Cast control; without Cast there is nothing to pick, so the slot is left out.
+    val group = remember(castAvailable) { BrinkPlayerButtonLayout.top(castAvailable) }
+    val sources = remember(group.size) { List(group.size) { MutableInteractionSource() } }
+    val closeLabel = stringResource(R.string.brink_ui_close_player_df6a15)
+    val notesLabel = stringResource(if (notesVisible) R.string.brink_ui_close_show_notes_127683 else R.string.brink_ui_show_notes_448a56)
+    val queueLabel = stringResource(R.string.brink_ui_up_next_f9730e)
+    val castLabel = stringResource(R.string.brink_ui_cast_60745a)
+    val moreLabel = stringResource(R.string.brink_ui_more_d47d7c)
+    fun label(button: BrinkPlayerButton) = when (button) {
+        BrinkPlayerButton.Close -> closeLabel
+        BrinkPlayerButton.Notes -> notesLabel
+        BrinkPlayerButton.Queue -> queueLabel
+        BrinkPlayerButton.Output -> castLabel
+        else -> moreLabel
+    }
+    fun action(button: BrinkPlayerButton): () -> Unit = when (button) {
+        BrinkPlayerButton.Close -> close
+        BrinkPlayerButton.Notes -> notes
+        BrinkPlayerButton.Queue -> queue
+        else -> more
+    }
     val iconColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tones.fill, contentColor = tones.ink)
     val textColors = ButtonDefaults.filledTonalButtonColors(containerColor = tones.fill, contentColor = tones.ink)
     ButtonGroup(modifier = Modifier.width(width), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-        horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), verticalAlignment = Alignment.CenterVertically) {
         group.forEachIndexed { index, button -> customItem(buttonGroupContent = {
             val interaction = sources[index]
             val (shape, pressedShape) = brinkPlayerGroupShapes(index, group.size)
             val modifier = Modifier.fillMaxWidth().height(48.dp)
             Box(Modifier.weight(if (button == BrinkPlayerButton.Queue) 2f else 1f).animateWidth(interaction, 3.dp)) {
-                if (button == BrinkPlayerButton.Output && castAvailable) BrinkCastButton(modifier, shape, tones)
-                else if (button == BrinkPlayerButton.Queue) FilledTonalButton(onClick = actions[index], modifier = modifier,
+                if (button == BrinkPlayerButton.Output) BrinkCastButton(modifier, shape, tones)
+                else if (button == BrinkPlayerButton.Queue) FilledTonalButton(onClick = action(button), modifier = modifier,
                     colors = textColors, interactionSource = interaction, shapes = ButtonDefaults.shapes(shape = shape, pressedShape = pressedShape),
-                    contentPadding = PaddingValues(horizontal = 4.dp)) {
-                    Text(labels[index], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    contentPadding = PaddingValues(horizontal = BrinkSpacing.space50)) {
+                    Text(label(button), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                else FilledTonalIconButton(onClick = actions[index], modifier = modifier, colors = iconColors,
+                else FilledTonalIconButton(onClick = action(button), modifier = modifier, colors = iconColors,
                     interactionSource = interaction, shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape)) {
                     val icon = when (button) {
                         BrinkPlayerButton.Close -> Icons.Default.KeyboardArrowDown
                         BrinkPlayerButton.Notes -> if (notesVisible) Icons.Default.Close else Icons.Default.Info
-                        BrinkPlayerButton.Output -> Icons.Default.Speaker
                         else -> Icons.Default.MoreHoriz
                     }
-                    Icon(icon, labels[index], Modifier.size(22.dp))
+                    Icon(icon, label(button), Modifier.size(22.dp))
                 }
             }
         }, menuContent = { menu ->
-            // The top row scrolls on unusually narrow windows, so the native Cast control stays mounted.
-            DropdownMenuItem(text = { Text(if (button == BrinkPlayerButton.Output) stringResource(R.string.brink_ui_play_on_sonos_ee7407) else labels[index]) },
-                onClick = { menu.dismiss(); actions[index]() })
+            // The top row scrolls on unusually narrow windows, so the native Cast control stays mounted and never overflows.
+            if (button != BrinkPlayerButton.Output) DropdownMenuItem(text = { Text(label(button)) },
+                onClick = { menu.dismiss(); action(button)() })
         }) }
     }
 }

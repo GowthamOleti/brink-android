@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">ᱞᱟᱛᱟᱨ ᱥᱮᱫ ᱥᱮᱱᱚᱜ ᱢᱮ</string>
     <string name="brink_label_move_to_top">ᱪᱮᱛᱟᱱ ᱥᱮᱱᱚᱜ ᱢᱮ</string>
     <string name="brink_label_new">ᱱᱟᱣᱟ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ᱵᱟᱝ Sonos ᱥᱯᱤᱠᱟᱨ ᱵᱟᱠᱚ ᱧᱟᱢ ᱞᱮᱱᱟ ᱾ ᱴᱷᱟᱹᱣᱠᱟᱹ ᱢᱮ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱫᱚ ᱚᱱᱟ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ Wi-Fi᱾</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ᱨᱮᱱᱟᱜ %2$d ᱧᱮᱞ ᱟᱠᱟᱱᱟ · %3$d ᱯᱟᱧᱡᱟ ᱟᱠᱟᱱᱟ · %4$d ᱵᱟᱝ ᱧᱟᱢᱚᱜ ᱠᱟᱱᱟ</string>
     <string name="brink_label_page">ᱥᱟᱦᱴᱟ %1$d</string>
     <string name="brink_label_played_inactive">ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱᱟ: %1$s · ᱤᱱᱮᱠᱴᱤᱵᱷ: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">ᱛᱷᱟᱨ ᱠᱚ</string>
     <string name="brink_label_saved_at">ᱥᱟᱸᱪᱟᱣ ᱟᱠᱟᱱᱟ %1$s</string>
     <string name="brink_label_saved_moments">%1$d ᱵᱟᱧᱪᱟᱣ ᱜᱷᱟᱹᱲᱤ</string>
-    <string name="brink_label_search_again">ᱫᱚᱦᱲᱟ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s ᱥᱮᱠᱮᱱᱰ</string>
     <string name="brink_label_select_episodes">ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ</string>
     <string name="brink_label_selected">%1$d ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱᱟ</string>
     <string name="brink_label_share_podcasts">ᱦᱟᱹᱴᱤᱧ ᱢᱮ %1$d ᱯᱚᱰᱠᱟᱥᱴ</string>
     <string name="brink_label_show">ᱩᱫᱩᱜ</string>
     <string name="brink_label_shuffle_up_next">ᱟᱯ ᱱᱮᱠᱥᱴ ᱥᱟᱯᱷᱚᱞ ᱢᱮ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ᱯᱟᱹᱵᱷᱩᱥᱟᱨ ᱟᱜ ᱚᱰᱤᱭᱳ ᱥᱚᱡᱷᱮ ᱥᱴᱨᱤᱢ ᱮᱫᱟᱭ ᱾ ᱥᱟᱭᱞᱮᱱᱥ ᱴᱨᱤᱢᱤᱝ ᱟᱨ ᱣᱚᱞᱭᱩᱢ ᱵᱩᱥᱴ ᱫᱚ ᱮᱠᱮᱱ ᱱᱤᱭᱟᱹ ᱯᱷᱚᱱ ᱨᱮ ᱜᱮ ᱞᱟᱹᱜᱩᱜᱼᱟ᱾</string>
     <string name="brink_label_sort">ᱵᱟᱪᱟᱳ</string>
-    <string name="brink_label_speaker_controls">ᱥᱯᱤᱠᱟᱨ ᱠᱚᱵᱚᱡᱽ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ᱱᱚᱶᱟ Wi-Fi ᱨᱮ ᱥᱯᱤᱠᱟᱨ ᱠᱚ</string>
-    <string name="brink_label_stop_and_continue_on_phone">ᱛᱷᱤᱨ ᱢᱮ ᱟᱨ ᱯᱷᱚᱱ ᱨᱮ ᱞᱟᱦᱟᱜ ᱢᱮ</string>
     <string name="brink_label_stop_import">ᱤᱢᱯᱚᱨᱴ ᱵᱚᱱᱫᱚᱭ ᱢᱮ</string>
     <string name="brink_label_unhide">ᱩᱠᱩ ᱵᱟᱝ ᱢᱮ</string>
     <string name="brink_label_use_mobile_data">ᱢᱚᱵᱟᱭᱤᱞ ᱰᱟᱴᱟ ᱵᱮᱵᱷᱟᱨ ᱢᱮ</string>

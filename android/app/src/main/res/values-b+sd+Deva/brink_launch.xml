@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">तलहटी ताईं हलायो</string>
     <string name="brink_label_move_to_top">चोटी ते हलायो</string>
     <string name="brink_label_new">नईं</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">न Sonos स्पीकर मिले । पक़िणकु कर्यो त ही फ़ोन उहो ई Wi-Fi ते आहे</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d मां %1$d चेक कयो व्यो · %3$d फॉलो कयो वियो · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पान %1$d</string>
     <string name="brink_label_played_inactive">ॿुधल: %1$s · निष्क्रिय: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">कतारूं</string>
     <string name="brink_label_saved_at">सहेजी वई %1$s</string>
     <string name="brink_label_saved_moments">%1$d बचियल पल</string>
-    <string name="brink_label_search_again">वरी खोजो</string>
     <string name="brink_label_seconds">%1$s Â %2$s · %3$s सेकण्ड</string>
     <string name="brink_label_select_episodes">एपिसोड चुनो</string>
     <string name="brink_label_selected">%1$d चइलो कयो व्यो</string>
     <string name="brink_label_share_podcasts">शेयर कर्यो %1$d पॉडकास्ट</string>
     <string name="brink_label_show">दिखाइणो</string>
     <string name="brink_label_shuffle_up_next">ईंदड़ कतार बेतरतीब कर्यो</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos पब्लिशर जे ऑडियो खे सिधो स्ट्रीम करे थो । साइलेंस ट्रिमिंग ऐं वॉल्यूम बूस्ट सिर्फ़ हिन फ़ोन ते लागू थिए थो</string>
     <string name="brink_label_sort">तरतीबु</string>
-    <string name="brink_label_speaker_controls">स्पीकर कंट्रोल</string>
-    <string name="brink_label_speakers_on_this_wi_fi">हिन Wi-Fi ते स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">रोकियो ऐं फ़ोन ते जारी रखो</string>
     <string name="brink_label_stop_import">आयात रोको</string>
     <string name="brink_label_unhide">छिपी थो</string>
     <string name="brink_label_use_mobile_data">मोबाइल डाटा इस्तेमाल कर्यो</string>

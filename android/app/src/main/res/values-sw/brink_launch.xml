@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Sogeza hadi chini</string>
     <string name="brink_label_move_to_top">Sogeza juu</string>
     <string name="brink_label_new">Mpya</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Hakuna wasemaji Sonos waliopatikana. Hakikisha simu hii iko sawa Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d kati ya %2$d imeangaliwa · %3$d ikifuatiwa · %4$d haipatikani</string>
     <string name="brink_label_page">Ukurasa %1$d</string>
     <string name="brink_label_played_inactive">Vilivyochezwa: %1$s · Visivyotumika: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Safu</string>
     <string name="brink_label_saved_at">Imehifadhiwa kwa %1$s</string>
     <string name="brink_label_saved_moments">%1$d matukio yaliyohifadhiwa</string>
-    <string name="brink_label_search_again">Tafuta tena</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekunde</string>
     <string name="brink_label_select_episodes">Chagua vipindi</string>
     <string name="brink_label_selected">%1$d imechaguliwa</string>
     <string name="brink_label_share_podcasts">Shiriki podikasti %1$d</string>
     <string name="brink_label_show">Onyesha</string>
     <string name="brink_label_shuffle_up_next">Changanya Foleni ya Kucheza</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos hutiririsha sauti ya mchapishaji moja kwa moja. Upunguzaji wa ukimya na kuongeza sauti hutumika kwenye simu hii pekee.</string>
     <string name="brink_label_sort">Panga</string>
-    <string name="brink_label_speaker_controls">Vidhibiti vya kipaza sauti</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Spika kwenye Wi-Fi hii</string>
-    <string name="brink_label_stop_and_continue_on_phone">Acha na uendelee kwenye simu</string>
     <string name="brink_label_stop_import">Acha kuagiza</string>
     <string name="brink_label_unhide">Onyesha</string>
     <string name="brink_label_use_mobile_data">Tumia data ya simu</string>

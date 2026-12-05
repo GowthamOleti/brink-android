@@ -237,7 +237,6 @@
     <string name="brink_label_move_to_bottom">Sposta in fondo</string>
     <string name="brink_label_move_to_top">Sposta in cima</string>
     <string name="brink_label_new">Nuovo</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nessun altoparlante Sonos trovato. Assicurati che questo telefono sia connesso alla stessa rete Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d di %2$d controllato · %3$d seguito · %4$d non disponibile</string>
     <string name="brink_label_page">Pagina %1$d</string>
     <string name="brink_label_played_inactive">Riprodotti: %1$s · Inattivi: %2$s</string>
@@ -251,18 +250,13 @@
     <string name="brink_label_rows">Righe</string>
     <string name="brink_label_saved_at">Salvato a %1$s</string>
     <string name="brink_label_saved_moments">%1$d momenti salvati</string>
-    <string name="brink_label_search_again">Cerca di nuovo</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s secondi</string>
     <string name="brink_label_select_episodes">Seleziona gli episodi</string>
     <string name="brink_label_selected">%1$d selezionato</string>
     <string name="brink_label_share_podcasts">Condividi %1$d podcast</string>
     <string name="brink_label_show">Mostra</string>
     <string name="brink_label_shuffle_up_next">Mescola la coda</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos trasmette direttamente in streaming l\'audio dell\'editore. La riduzione del silenzio e l\'aumento del volume si applicano solo su questo telefono.</string>
     <string name="brink_label_sort">Ordina</string>
-    <string name="brink_label_speaker_controls">Controlli degli altoparlanti</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altoparlanti su questa rete Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Interrompi e continua sul telefono</string>
     <string name="brink_label_stop_import">Interrompi l\'importazione</string>
     <string name="brink_label_unhide">Mostra</string>
     <string name="brink_label_use_mobile_data">Utilizza i dati mobili</string>

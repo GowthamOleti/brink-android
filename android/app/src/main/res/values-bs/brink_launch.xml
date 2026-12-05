@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">Premjesti na dno</string>
     <string name="brink_label_move_to_top">Premjesti na vrh</string>
     <string name="brink_label_new">Novo</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nije pronađen nijedan Sonos zvučnik. Provjerite je li ovaj telefon na istom Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d od %2$d provjereno · %3$d praćeno · %4$d nedostupno</string>
     <string name="brink_label_page">stranica %1$d</string>
     <string name="brink_label_played_inactive">Preslušano: %1$s · Neaktivno: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">Redovi</string>
     <string name="brink_label_saved_at">Sačuvano na %1$s</string>
     <string name="brink_label_saved_moments">%1$d sačuvani trenuci</string>
-    <string name="brink_label_search_again">Traži ponovo</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekundi</string>
     <string name="brink_label_select_episodes">Odaberite epizode</string>
     <string name="brink_label_selected">%1$d odabrano</string>
     <string name="brink_label_share_podcasts">Podijelite %1$d podcaste</string>
     <string name="brink_label_show">Pokaži</string>
     <string name="brink_label_shuffle_up_next">Izmiješaj „Na redu“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos direktno prenosi audiozapis izdavača. Isključivanje zvuka i pojačavanje jačine zvuka primjenjuju se samo na ovom telefonu.</string>
     <string name="brink_label_sort">Sortiraj</string>
-    <string name="brink_label_speaker_controls">Kontrole zvučnika</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Zvučnici na ovoj Wi-Fi mreži</string>
-    <string name="brink_label_stop_and_continue_on_phone">Zaustavi i nastavi na telefonu</string>
     <string name="brink_label_stop_import">Zaustavi uvoz</string>
     <string name="brink_label_unhide">Otkrij</string>
     <string name="brink_label_use_mobile_data">Koristite mobilne podatke</string>

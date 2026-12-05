@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Տեղափոխեք ներքև</string>
     <string name="brink_label_move_to_top">Տեղափոխել վերև</string>
     <string name="brink_label_new">Նոր</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos բարձրախոսներ չեն գտնվել: Համոզվեք, որ այս հեռախոսը նույնն է Wi-Fi:</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d-ը %2$d-ից ստուգված է · %3$d հետևել է · %4$d անհասանելի է</string>
     <string name="brink_label_page">Էջ %1$d</string>
     <string name="brink_label_played_inactive">Նվագարկված՝ %1$s · Ոչ ակտիվ՝ %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Շարքեր</string>
     <string name="brink_label_saved_at">Պահպանված է %1$s</string>
     <string name="brink_label_saved_moments">%1$d պահված պահեր</string>
-    <string name="brink_label_search_again">Նորից փնտրեք</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s վայրկյան</string>
     <string name="brink_label_select_episodes">Ընտրեք դրվագներ</string>
     <string name="brink_label_selected">%1$d ընտրված</string>
     <string name="brink_label_share_podcasts">Կիսվեք %1$d փոդքասթներով</string>
     <string name="brink_label_show">Ցույց տալ</string>
     <string name="brink_label_shuffle_up_next">Խառնել «Հաջորդը» ցանկը</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ուղիղ հեռարձակում է հրատարակչի աուդիոը: Լռության կրճատումը և ձայնի բարձրացումը կիրառվում են միայն այս հեռախոսի վրա:</string>
     <string name="brink_label_sort">Տեսակավորել</string>
-    <string name="brink_label_speaker_controls">Բարձրախոսի կառավարում</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Բարձրախոսներ այս Wi-Fi-ում</string>
-    <string name="brink_label_stop_and_continue_on_phone">Դադարեցրեք և շարունակեք հեռախոսով</string>
     <string name="brink_label_stop_import">Դադարեցրեք ներմուծումը</string>
     <string name="brink_label_unhide">Բացահայտել</string>
     <string name="brink_label_use_mobile_data">Օգտագործեք բջջային տվյալները</string>

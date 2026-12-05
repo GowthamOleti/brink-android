@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">अधः गच्छतु</string>
     <string name="brink_label_move_to_top">उपरि गच्छन्तु</string>
     <string name="brink_label_new">नूतनम्‌</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">न Sonos वक्तारः प्राप्ताः । अयं दूरभाषः समाने एव अस्ति इति सुनिश्चितं कुर्वन्तु Wi-Fi ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d of %2$d checked · %3$d अनुसरण · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठहरू %1$d .</string>
     <string name="brink_label_played_inactive">वादितम्: %1$s · निष्क्रियम्: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">पङ्क्तयः</string>
     <string name="brink_label_saved_at">%1$s इत्यत्र रक्षितम्</string>
     <string name="brink_label_saved_moments">%1$d क्षणाः रक्षिताः</string>
-    <string name="brink_label_search_again">पुनः अन्वेषणं कुर्वन्तु</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकण्ड</string>
     <string name="brink_label_select_episodes">प्रकरणानाम् चयनं कुर्वन्तु</string>
     <string name="brink_label_selected">%1$d चयनितम्</string>
     <string name="brink_label_share_podcasts">%1$d पॉडकास्ट् साझां कुर्वन्तु</string>
     <string name="brink_label_show">दर्शयतु</string>
     <string name="brink_label_shuffle_up_next">आगामिसूचीं यादृच्छिकं कुर्वन्तु</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशकस्य श्रव्यं प्रत्यक्षतया प्रवाहयति । सिलेन्स ट्रिमिंग्, वॉल्यूम बूस्ट् च केवलम् अस्मिन् दूरभाषे एव प्रवर्तते ।</string>
     <string name="brink_label_sort">प्रकारं</string>
-    <string name="brink_label_speaker_controls">स्पीकर नियन्त्रयति</string>
-    <string name="brink_label_speakers_on_this_wi_fi">अस्मिन् Wi-Fi जाले ध्वनिविस्तारकाः</string>
-    <string name="brink_label_stop_and_continue_on_phone">स्थगित्वा दूरभाषेण निरन्तरं कुर्वन्तु</string>
     <string name="brink_label_stop_import">आयातं स्थगयतु</string>
     <string name="brink_label_unhide">अनगोपयतु</string>
     <string name="brink_label_use_mobile_data">मोबाईल डाटा इत्यस्य उपयोगं कुर्वन्तु</string>

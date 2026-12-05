@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">ការទាញយកទាំងអស់មានរួចហើយ</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ការទាញយកថ្មីនឹងរក្សាទុកក្នុងកាត SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ការទាញយកថ្មីនឹងរក្សាទុកក្នុងទំហំផ្ទុកទូរសព្ទ</string>
-    <string name="brink_msg_playing_on_a1b4b9">កំពុងចាក់នៅលើ %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">មិនអាចចាក់នៅលើ %1$s បានទេ</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">ឧបករណ៍បំពង្រីកសំឡេងមិនឆ្លើយតប</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">មិនអាចបង្កើតបញ្ជីផតខាស្តបានទេ។</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">មិនអាចបង្កើតកាតបានទេ។</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">មិនអាចបង្កើតកូដ QR បានទេ។</string>

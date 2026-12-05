@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Gbogbo awọn igbasilẹ ti wa nibẹ tẹlẹ</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Awọn igbasilẹ tuntun yoo wa ni fipamọ si kaadi SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Awọn igbasilẹ tuntun yoo wa ni fipamọ si ibi ipamọ foonu</string>
-    <string name="brink_msg_playing_on_a1b4b9">N ṣiṣẹ lori %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Ko le ṣiṣẹ lori %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Agbohunsoke ko dahun</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Atokọ adarọ-ese ko le ṣẹda.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kaadi ko le ṣẹda.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Koodu QR ko le ṣẹda.</string>

@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">ဒေါင်းလုဒ်အားလုံး ရှိပြီးသား</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ဒေါင်းလုဒ်အသစ်များကို SD ကတ်သို့ သိမ်းမည်</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ဒေါင်းလုဒ်အသစ်များကို ဖုန်းသိမ်းဆည်းမှုသို့ သိမ်းမည်</string>
-    <string name="brink_msg_playing_on_a1b4b9">%1$s တွင် ဖွင့်နေသည်</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">%1$s တွင် မဖွင့်နိုင်ပါ</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">စပီကာ တုံ့ပြန်မှု မရှိပါ</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">ပေါ့ဒ်ကတ်စာရင်းကို ပြုလုပ်၍မရပါ။</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">ကတ်ကို ပြုလုပ်၍မရပါ။</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR ကုဒ်ကို ပြုလုပ်၍မရပါ။</string>

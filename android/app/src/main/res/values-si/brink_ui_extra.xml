@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">වත්මන් ස්ථානය පිටු සලකුණු කරන්න</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">මෙම කොටස පිටු සලකුණු කරන්න</string>
     <string name="brink_ui_brink_orange_248b5d">Brink තැඹිලි</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">ස්පීකරය නැවැත්වූ තැන සිට Brink දිගටම වාදනය කරයි</string>
     <string name="brink_ui_business_d6663d">ව්‍යාපාර</string>
     <string name="brink_ui_by_day_d27d4f">දිනය අනුව</string>
     <string name="brink_ui_by_show_745e67">ප්‍රසංගය අනුව</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → සැකසීම් → OPML අපනයනය (හෝ ආනයනය සහ අපනයනය). ගොනුව මෙහි තෝරන්න.</string>
     <string name="brink_ui_phone_storage_e53bf8">දුරකථන ගබඩාව</string>
     <string name="brink_ui_play_9507b9">%1$s වාදනය කරන්න</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">මුලින් කථාංගයක් වාදනය කරන්න</string>
     <string name="brink_ui_play_chapter_5dee12">පරිච්ඡේදය %1$d වාදනය කරන්න</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos මත වාදනය කරන්න</string>
     <string name="brink_ui_play_or_pause_fe13ca">වාදනය කරන්න හෝ විරාම කරන්න</string>
     <string name="brink_ui_play_podcast_94aeb8">පොඩ්කාස්ට් වාදනය කරන්න</string>
     <string name="brink_ui_play_selected_next_042ed2">තෝරාගත් ඒවා ඊළඟට වාදනය කරන්න</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">නොබැඳි ගොනුව සුරැකිය නොහැකි විය. බාගැනීම නැවත උත්සාහ කරන්න.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">ප්‍රකාශකයාට ශ්‍රව්‍ය ලබා දිය නොහැකි විය.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">ප්‍රකාශකයාගේ සබැඳිය වාර ගණනාවක් හරවා යැවිණි.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">මෙම කථාංගයේ Sonos හට ප්‍රවාහ කළ හැකි වෙබ් ශ්‍රව්‍ය නොමැත</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">මෙම පොඩ්කාස්ට් ලැයිස්තුව පූරණය කළ නොහැකි විය.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">මෙම සුරැකි පෝලිම් ඇතුළත් කිරීම තවදුරටත් ඔබගේ පුස්තකාලයේ නැත.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">මෙම ප්‍රසංගය තවදුරටත් ඔබගේ පුස්තකාලයේ නැත.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">අකැමති වන්න</string>
     <string name="brink_ui_unlike_episode_562aaf">කථාංගයට අකැමති වන්න</string>
     <string name="brink_ui_unplayed_count_44c362">වාදනය නොකළ ගණන</string>
-    <string name="brink_ui_updating_3ab0d7">යාවත්කාලීන කරමින්…</string>
     <string name="brink_ui_use_app_default_b42026">යෙදුමේ පෙරනිමිය භාවිත කරන්න</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ෆෝල්ඩරයක් භාවිත කරයි. එහි ප්‍රසංග වෙනස් කිරීමට ධාවන ලැයිස්තුව සංස්කරණය කරන්න.</string>
     <string name="brink_ui_variable_speed_fefa7c">විචල්‍ය වේගය</string>

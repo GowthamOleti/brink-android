@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Totes los telecargaments son ja aquí</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Los telecargaments novèls seràn enregistrats sus la carta SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Los telecargaments novèls seràn enregistrats dins l’emmagazinatge del telefòn</string>
-    <string name="brink_msg_playing_on_a1b4b9">Lectura sus %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Lectura impossibla sus %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">L’autoparlant a pas respondut</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">La lista de podcasts a pas pogut èsser creada.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">La carta a pas pogut èsser creada.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Lo còdi QR a pas pogut èsser creat.</string>

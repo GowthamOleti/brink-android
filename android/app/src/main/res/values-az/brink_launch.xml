@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Aşağıya keçin</string>
     <string name="brink_label_move_to_top">Yuxarı keçin</string>
     <string name="brink_label_new">Yeni</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos dinamik tapılmadı. Bu telefonun eyni Wi-Fi üzərində olduğuna əmin olun.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d-dən %1$d yoxlandı · %3$d izlədi · %4$d əlçatmaz</string>
     <string name="brink_label_page">Səhifə %1$d</string>
     <string name="brink_label_played_inactive">Oxudulub: %1$s · Qeyri-aktiv: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Sıralar</string>
     <string name="brink_label_saved_at">Saxlanıldı %1$s</string>
     <string name="brink_label_saved_moments">%1$d yadda saxlanan anlar</string>
-    <string name="brink_label_search_again">Yenidən axtarın</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s saniyə</string>
     <string name="brink_label_select_episodes">Epizodları seçin</string>
     <string name="brink_label_selected">%1$d seçildi</string>
     <string name="brink_label_share_podcasts">%1$d podkastları paylaşın</string>
     <string name="brink_label_show">Göstər</string>
     <string name="brink_label_shuffle_up_next">«Sonrakı» siyahısını qarışdır</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos naşirin audiosunu birbaşa yayımlayır. Səssiz kəsmə və səsin artırılması yalnız bu telefonda tətbiq edilir.</string>
     <string name="brink_label_sort">Sırala</string>
-    <string name="brink_label_speaker_controls">Dinamik nəzarətləri</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Bu Wi-Fi şəbəkəsindəki dinamiklər</string>
-    <string name="brink_label_stop_and_continue_on_phone">Dayan və telefonda davam et</string>
     <string name="brink_label_stop_import">İdxal dayandırın</string>
     <string name="brink_label_unhide">Gizlət</string>
     <string name="brink_label_use_mobile_data">Mobil datadan istifadə edin</string>

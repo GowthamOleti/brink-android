@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">I-bookmark ang kasamtangang posisyon</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">I-bookmark kini nga bahin</string>
     <string name="brink_ui_brink_orange_248b5d">Orange sa Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Ipadayon sa Brink sa asa mihunong ang speaker</string>
     <string name="brink_ui_business_d6663d">Negosyo</string>
     <string name="brink_ui_by_day_d27d4f">Matag adlaw</string>
     <string name="brink_ui_by_show_745e67">Matag show</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → Mga setting → Export OPML (o Import ug export). Pilia ang file dinhi.</string>
     <string name="brink_ui_phone_storage_e53bf8">Storage sa telepono</string>
     <string name="brink_ui_play_9507b9">I-play ang %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Pag-play una og episode</string>
     <string name="brink_ui_play_chapter_5dee12">I-play ang kapitulo %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">I-play sa Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">I-play o i-pause</string>
     <string name="brink_ui_play_podcast_94aeb8">I-play ang podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">I-play sunod ang gipili</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Dili matipigan ang offline nga file. Sulayi pag-usab ang pag-download.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Wala makahatag ang publisher og audio.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Ang link sa publisher naka-redirect og sobra ka daghan.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Kini nga episode walay web audio nga ma-stream sa Sonos</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Dili ma-load kining lista sa podcast.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Kining gitipigang entry sa queue wala na sa imong library.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Kini nga show wala na sa imong library.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Dili ganahan</string>
     <string name="brink_ui_unlike_episode_562aaf">Dili ganahan ang episode</string>
     <string name="brink_ui_unplayed_count_44c362">Gidaghanon nga wala pa na-play</string>
-    <string name="brink_ui_updating_3ab0d7">Nag-update…</string>
     <string name="brink_ui_use_app_default_b42026">Gamita ang default sa app</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Naggamit og folder. I-edit ang playlist aron usbon ang mga show niini.</string>
     <string name="brink_ui_variable_speed_fefa7c">Variable nga katulin</string>

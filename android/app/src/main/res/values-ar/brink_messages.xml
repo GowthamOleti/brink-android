@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">جميع التنزيلات موجودة بالفعل</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">ستُحفظ التنزيلات الجديدة على بطاقة SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">ستُحفظ التنزيلات الجديدة في مساحة تخزين الهاتف</string>
-    <string name="brink_msg_playing_on_a1b4b9">التشغيل على %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">تعذّر التشغيل على %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">لم تستجب السماعة</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">تعذّر إنشاء قائمة البودكاست.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">تعذّر إنشاء البطاقة.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">تعذّر إنشاء رمز QR.</string>

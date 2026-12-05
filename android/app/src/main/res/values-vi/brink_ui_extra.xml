@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Đặt dấu trang tại vị trí hiện tại</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Đặt dấu trang cho đoạn này</string>
     <string name="brink_ui_brink_orange_248b5d">Cam Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink tiếp tục từ nơi loa dừng lại</string>
     <string name="brink_ui_business_d6663d">Kinh doanh</string>
     <string name="brink_ui_by_day_d27d4f">Theo ngày</string>
     <string name="brink_ui_by_show_745e67">Theo chương trình</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Cá nhân → Cài đặt → Xuất OPML (hoặc Nhập &amp; xuất). Chọn tệp tại đây.</string>
     <string name="brink_ui_phone_storage_e53bf8">Bộ nhớ điện thoại</string>
     <string name="brink_ui_play_9507b9">Phát %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Hãy phát một tập trước</string>
     <string name="brink_ui_play_chapter_5dee12">Phát chương %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Phát trên Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Phát hoặc tạm dừng</string>
     <string name="brink_ui_play_podcast_94aeb8">Phát podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Phát mục đã chọn tiếp theo</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Không thể lưu tệp ngoại tuyến. Hãy thử tải xuống lại.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Nhà phát hành không thể cung cấp âm thanh.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Liên kết của nhà phát hành chuyển hướng quá nhiều lần.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Tập này không có âm thanh web để Sonos phát trực tuyến</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Không thể tải danh sách podcast này.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Mục hàng đợi đã lưu này không còn trong thư viện của bạn.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Chương trình này không còn trong thư viện của bạn.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Bỏ thích</string>
     <string name="brink_ui_unlike_episode_562aaf">Bỏ thích tập</string>
     <string name="brink_ui_unplayed_count_44c362">Số tập chưa phát</string>
-    <string name="brink_ui_updating_3ab0d7">Đang cập nhật…</string>
     <string name="brink_ui_use_app_default_b42026">Dùng mặc định của ứng dụng</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Dùng một thư mục. Hãy chỉnh sửa danh sách phát để đổi các chương trình.</string>
     <string name="brink_ui_variable_speed_fefa7c">Tốc độ thay đổi</string>

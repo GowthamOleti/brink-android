@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">নীচে সরান</string>
     <string name="brink_label_move_to_top">উপরে সরান</string>
     <string name="brink_label_new">নতুন</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">কোনো Sonos স্পিকার পাওয়া যায়নি। নিশ্চিত করুন যে এই ফোনটি একই Wi-Fi-তে আছে।</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d-এর মধ্যে %1$d চেক করা হয়েছে · %3$d অনুসরণ করা হয়েছে · %4$d অনুপলব্ধ</string>
     <string name="brink_label_page">পৃষ্ঠা %1$d</string>
     <string name="brink_label_played_inactive">শোনা: %1$s · নিষ্ক্রিয়: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">সারি</string>
     <string name="brink_label_saved_at">%1$s এ সংরক্ষিত</string>
     <string name="brink_label_saved_moments">%1$d সংরক্ষিত মুহূর্ত</string>
-    <string name="brink_label_search_again">আবার অনুসন্ধান করুন</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s সেকেন্ড</string>
     <string name="brink_label_select_episodes">পর্ব নির্বাচন করুন</string>
     <string name="brink_label_selected">%1$d নির্বাচিত</string>
     <string name="brink_label_share_podcasts">শেয়ার করুন %1$d পডকাস্ট</string>
     <string name="brink_label_show">দেখান</string>
     <string name="brink_label_shuffle_up_next">শাফেল আপ নেক্সট</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos সরাসরি প্রকাশকের অডিও স্ট্রিম করে। সাইলেন্স ট্রিমিং এবং ভলিউম বুস্ট শুধুমাত্র এই ফোনে প্রযোজ্য।</string>
     <string name="brink_label_sort">সাজান</string>
-    <string name="brink_label_speaker_controls">স্পিকার নিয়ন্ত্রণ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">এই Wi-Fi-এর স্পিকার</string>
-    <string name="brink_label_stop_and_continue_on_phone">থামিয়ে ফোনে চালিয়ে যান</string>
     <string name="brink_label_stop_import">আমদানি বন্ধ করুন</string>
     <string name="brink_label_unhide">আবার দেখান</string>
     <string name="brink_label_use_mobile_data">মোবাইল ডেটা ব্যবহার করুন</string>

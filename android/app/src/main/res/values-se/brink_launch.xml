@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">Sirdde vuolábeallái</string>
     <string name="brink_label_move_to_top">Sirdde bajás</string>
     <string name="brink_label_new">Ođas</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ii gávdnon Sonos hálli. Dárkkis ahte dát telefovdna lea seamma Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d %2$d dárkkistuvvon · %3$d čuovvoluvvon · %4$d ii gávdno</string>
     <string name="brink_label_page">Siidu %1$d</string>
     <string name="brink_label_played_inactive">Speallan: %1$s · Eahpeaktiivvalaš: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">Ráidu</string>
     <string name="brink_label_saved_at">Várrejuvvon čujuhussii %1$s</string>
     <string name="brink_label_saved_moments">%1$d seailluhuvvon áiggit</string>
-    <string name="brink_label_search_again">Ohcat fas</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekundda</string>
     <string name="brink_label_select_episodes">Vállje episohttaid</string>
     <string name="brink_label_selected">%1$d válljejuvvon</string>
     <string name="brink_label_share_podcasts">Juohkit %1$d podkásttaid</string>
     <string name="brink_label_show">Show</string>
     <string name="brink_label_shuffle_up_next">Seaguhit Boahtte-vuoru</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streame almmuheaddji jietnagirjji njuolga. Jietnaheiveheapmi ja jietnadási lasiheapmi gustojit dušše dán telefovdnii.</string>
     <string name="brink_label_sort">Šládja</string>
-    <string name="brink_label_speaker_controls">Hárjeheaddji stivremat</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Jietnaboksat dán Wi-Fi-fierpmádagas</string>
-    <string name="brink_label_stop_and_continue_on_phone">Bisána ja joatkke telefovnnain</string>
     <string name="brink_label_stop_import">Heaittihit buvttadeami</string>
     <string name="brink_label_unhide">Almmut</string>
     <string name="brink_label_use_mobile_data">Geavat mobiiladieđuid</string>

@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">تھلے لے جاؤ</string>
     <string name="brink_label_move_to_top">اتلے پاسے جاؤ</string>
     <string name="brink_label_new">نواں</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">کوئی Sonos بولن آلا نئیں ملیا۔ اس گل نوں یقینی بناؤ کہ ایہ فون اوسے Wi-Fi تے اے۔</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d دا %2$d چیک کیتا گیا · %3$d فالو کیتا گیا · %4$d دستیاب نئیں</string>
     <string name="brink_label_page">صفحہ %1$d</string>
     <string name="brink_label_played_inactive">چلائیاں: %1$s · غیر فعال: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">قطاراں</string>
     <string name="brink_label_saved_at">%1$s تے محفوظ کیتا گیا اے۔</string>
     <string name="brink_label_saved_moments">%1$d بچائے گئے لمحے</string>
-    <string name="brink_label_search_again">دوبارہ تلاش کرو</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s سیکنڈ</string>
     <string name="brink_label_select_episodes">قسطاں چنو</string>
     <string name="brink_label_selected">%1$d چنیا گیا</string>
     <string name="brink_label_share_podcasts">%1$d پوڈ کاسٹ شیئر کرو</string>
     <string name="brink_label_show">شو</string>
     <string name="brink_label_shuffle_up_next">\"اگلا\" شفل کرو</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos پبلشر دی آڈیو نو براہ راست سٹریم کردا اے۔ سائلنس ٹرمنگ تے وولٹیج بوسٹ صرف اس فون تے لاگو ہوندا اے۔</string>
     <string name="brink_label_sort">قسم</string>
-    <string name="brink_label_speaker_controls">سپیکر کنٹرول کردا اے</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ایس Wi-Fi تے سپیکر</string>
-    <string name="brink_label_stop_and_continue_on_phone">رک جاؤ تے فون تے جاری رکھو</string>
     <string name="brink_label_stop_import">درآمد بند کرو</string>
     <string name="brink_label_unhide">لُکا کے کھولو</string>
     <string name="brink_label_use_mobile_data">موبائل ڈیٹا ورتو</string>

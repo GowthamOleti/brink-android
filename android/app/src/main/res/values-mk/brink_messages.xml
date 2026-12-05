@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Сите преземања се веќе таму</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Новите преземања ќе се зачувуваат на SD-картичката</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Новите преземања ќе се зачувуваат во меморијата на телефонот</string>
-    <string name="brink_msg_playing_on_a1b4b9">Се пушта на: %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Не успеа пуштањето на: %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Звучникот не одговори</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Списокот со подкасти не можеше да се создаде.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Картичката не можеше да се создаде.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR-кодот не можеше да се создаде.</string>

@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Pastga siljiting</string>
     <string name="brink_label_move_to_top">Yuqoriga o\'ting</string>
     <string name="brink_label_new">Yangi</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Hech qanday Sonos karnay topilmadi. Bu telefon bir xil Wi-Fi ustida ekanligiga ishonch hosil qiling.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d, %2$d tekshirildi · %3$d kuzatildi · %4$d mavjud emas</string>
     <string name="brink_label_page">Sahifa %1$d</string>
     <string name="brink_label_played_inactive">Ijro etildi: %1$s · Faol emas: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Qatorlar</string>
     <string name="brink_label_saved_at">Saqlangan: %1$s</string>
     <string name="brink_label_saved_moments">%1$d saqlangan daqiqalar</string>
-    <string name="brink_label_search_again">Qayta qidiring</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s soniya</string>
     <string name="brink_label_select_episodes">Epizodlarni tanlang</string>
     <string name="brink_label_selected">%1$d tanlangan</string>
     <string name="brink_label_share_podcasts">%1$d podkastlarni baham ko\'ring</string>
     <string name="brink_label_show">Ko\'rsatish</string>
     <string name="brink_label_shuffle_up_next">«Keyingi» roʻyxatini aralashtirish</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos nashriyotchining audiosini bevosita uzatadi. Ovozni qisqartirish va ovoz balandligini oshirish faqat ushbu telefonda amal qiladi.</string>
     <string name="brink_label_sort">Saralash</string>
-    <string name="brink_label_speaker_controls">Karnay boshqaruvlari</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Ushbu Wi-Fi tarmogʻidagi karnaylar</string>
-    <string name="brink_label_stop_and_continue_on_phone">To\'xtating va telefonda davom eting</string>
     <string name="brink_label_stop_import">Importni to\'xtating</string>
     <string name="brink_label_unhide">Yashirish</string>
     <string name="brink_label_use_mobile_data">Mobil ma\'lumotlardan foydalaning</string>

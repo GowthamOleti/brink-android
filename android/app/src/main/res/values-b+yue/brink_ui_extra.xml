@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">為目前位置加書籤</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">為呢段內容加書籤</string>
     <string name="brink_ui_brink_orange_248b5d">Brink 橙</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink 會喺喇叭停低嘅位置繼續播放</string>
     <string name="brink_ui_business_d6663d">商業</string>
     <string name="brink_ui_by_day_d27d4f">按日</string>
     <string name="brink_ui_by_show_745e67">按節目</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">個人 → 設定 → 匯出 OPML（或者「匯入同匯出」）。喺呢度揀嗰個檔案。</string>
     <string name="brink_ui_phone_storage_e53bf8">手機儲存空間</string>
     <string name="brink_ui_play_9507b9">播放 %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">請先播放一集</string>
     <string name="brink_ui_play_chapter_5dee12">播放章節 %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">喺 Sonos 播放</string>
     <string name="brink_ui_play_or_pause_fe13ca">播放或暫停</string>
     <string name="brink_ui_play_podcast_94aeb8">播放 Podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">接住播放所選項目</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">儲存唔到離線檔案。請重試下載。</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">發佈者未能提供呢個音訊。</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">發佈者嘅連結重新導向次數太多。</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">呢個單集冇 Sonos 可以串流嘅網上音訊</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">載入唔到呢個 Podcast 列表。</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">呢個已儲存嘅佇列項目已經唔喺你嘅資料庫入面。</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">呢個節目已經唔喺你嘅資料庫入面。</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">取消鍾意</string>
     <string name="brink_ui_unlike_episode_562aaf">取消鍾意單集</string>
     <string name="brink_ui_unplayed_count_44c362">未播放數量</string>
-    <string name="brink_ui_updating_3ab0d7">正在更新…</string>
     <string name="brink_ui_use_app_default_b42026">使用應用程式預設值</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">使用資料夾。請編輯播放清單以更改佢嘅節目。</string>
     <string name="brink_ui_variable_speed_fefa7c">可變速度</string>

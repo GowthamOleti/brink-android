@@ -226,7 +226,6 @@
     <string name="brink_label_move_to_bottom">Flytta till botten</string>
     <string name="brink_label_move_to_top">Flytta till toppen</string>
     <string name="brink_label_new">Ny</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Inga Sonos högtalare hittades. Se till att den här telefonen är på samma Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d av %2$d markerad · %3$d följde · %4$d ej tillgänglig</string>
     <string name="brink_label_page">Sida %1$d</string>
     <string name="brink_label_played_inactive">Spelat: %1$s · Inaktivt: %2$s</string>
@@ -240,18 +239,13 @@
     <string name="brink_label_rows">Rader</string>
     <string name="brink_label_saved_at">Sparad på %1$s</string>
     <string name="brink_label_saved_moments">%1$d sparade ögonblick</string>
-    <string name="brink_label_search_again">Sök igen</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekunder</string>
     <string name="brink_label_select_episodes">Välj avsnitt</string>
     <string name="brink_label_selected">%1$d valt</string>
     <string name="brink_label_share_podcasts">Dela %1$d poddar</string>
     <string name="brink_label_show">Program</string>
     <string name="brink_label_shuffle_up_next">Blanda Nästa-kön</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos strömmar förlagets ljud direkt. Tystnadsjustering och volymhöjning gäller endast på den här telefonen.</string>
     <string name="brink_label_sort">Sortera</string>
-    <string name="brink_label_speaker_controls">Högtalarkontroller</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Högtalare på detta Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stanna och fortsätt på telefonen</string>
     <string name="brink_label_stop_import">Stoppa importen</string>
     <string name="brink_label_unhide">Visa</string>
     <string name="brink_label_use_mobile_data">Använd mobildata</string>

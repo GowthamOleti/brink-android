@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Bookmark ia ka jaka ba la</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Bookmark ia kane ka jaka</string>
     <string name="brink_ui_brink_orange_248b5d">Brink orange</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink la bud na ka jaka ba la kut u speaker</string>
     <string name="brink_ui_business_d6663d">Business</string>
     <string name="brink_ui_by_day_d27d4f">Ha ka sngi</string>
     <string name="brink_ui_by_show_745e67">Ha ka show</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → Settings → Export OPML (ne Import &amp; export). Jied ka file hangne.</string>
     <string name="brink_ui_phone_storage_e53bf8">Phone storage</string>
     <string name="brink_ui_play_9507b9">Pynsawa %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Pynsawa mynta ia kata ka episode</string>
     <string name="brink_ui_play_chapter_5dee12">Pynsawa ka chapter %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Pynsawa ha Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Pynsawa ne sangeh</string>
     <string name="brink_ui_play_podcast_94aeb8">Pynsawa podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Pynsawa ia ba la jied ha ka na hadien</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Ka offline file ym lah ban save. Tei shuh ka download.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">U publisher ym lah ban ai ia ka audio.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Ka link jong u publisher la redirect bun bor.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Kane ka episode ym don web audio ba lah stream ha Sonos</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Kane ka list podcast ym lah ban load.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Kane ka entry queue ba la save ym don shuh ha ka library jong phi.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Kane ka show ym don shuh ha ka library jong phi.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Unlike</string>
     <string name="brink_ui_unlike_episode_562aaf">Unlike episode</string>
     <string name="brink_ui_unplayed_count_44c362">Ka count ba ym pynsawa</string>
-    <string name="brink_ui_updating_3ab0d7">La update…</string>
     <string name="brink_ui_use_app_default_b42026">Pyndonkam default jong ka app</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Pyndonkam ka folder. Edit ka playlist ban pynkylla ki show.</string>
     <string name="brink_ui_variable_speed_fefa7c">Variable speed</string>

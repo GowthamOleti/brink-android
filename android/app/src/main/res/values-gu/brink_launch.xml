@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">તળિયે ખસેડો</string>
     <string name="brink_label_move_to_top">ટોચ પર ખસેડો</string>
     <string name="brink_label_new">નવી</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">કોઈ Sonos સ્પીકર મળ્યા નથી. ખાતરી કરો કે આ ફોન એ જ Wi-Fi પર છે.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d માંથી %1$d ચકાસાયેલ · %3$d અનુસરેલ · %4$d અનુપલબ્ધ</string>
     <string name="brink_label_page">પૃષ્ઠ %1$d</string>
     <string name="brink_label_played_inactive">વગાડ્યું: %1$s · નિષ્ક્રિય: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">પંક્તિઓ</string>
     <string name="brink_label_saved_at">%1$s પર સાચવેલ</string>
     <string name="brink_label_saved_moments">%1$d સાચવેલી પળો</string>
-    <string name="brink_label_search_again">ફરી શોધો</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s સેકન્ડ</string>
     <string name="brink_label_select_episodes">એપિસોડ્સ પસંદ કરો</string>
     <string name="brink_label_selected">%1$d પસંદ કરેલ</string>
     <string name="brink_label_share_podcasts">શેર કરો %1$d પોડકાસ્ટ</string>
     <string name="brink_label_show">બતાવો</string>
     <string name="brink_label_shuffle_up_next">અપ નેક્સ્ટ શફલ કરો</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos પ્રકાશકના ઓડિયોને સીધો સ્ટ્રીમ કરે છે. સાયલન્સ ટ્રિમિંગ અને વોલ્યુમ બૂસ્ટ ફક્ત આ ફોન પર લાગુ થાય છે.</string>
     <string name="brink_label_sort">સૉર્ટ કરો</string>
-    <string name="brink_label_speaker_controls">સ્પીકર નિયંત્રણો</string>
-    <string name="brink_label_speakers_on_this_wi_fi">આ Wi-Fi પરના સ્પીકર્સ</string>
-    <string name="brink_label_stop_and_continue_on_phone">રોકો અને ફોન પર ચાલુ રાખો</string>
     <string name="brink_label_stop_import">આયાત રોકો</string>
     <string name="brink_label_unhide">ફરી બતાવો</string>
     <string name="brink_label_use_mobile_data">મોબાઇલ ડેટાનો ઉપયોગ કરો</string>

@@ -278,7 +278,6 @@
     <string name="brink_label_move_to_bottom">Presuňte sa nadol</string>
     <string name="brink_label_move_to_top">Presunúť na začiatok</string>
     <string name="brink_label_new">Nové</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nenašli sa žiadne Sonos reproduktory. Uistite sa, že tento telefón je na rovnakom Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d z %2$d skontrolovaných · %3$d sledovaných · %4$d nedostupné</string>
     <string name="brink_label_page">Strana %1$d</string>
     <string name="brink_label_played_inactive">Prehraté: %1$s · Neaktívne: %2$s</string>
@@ -292,18 +291,13 @@
     <string name="brink_label_rows">Riadky</string>
     <string name="brink_label_saved_at">Uložené o %1$s</string>
     <string name="brink_label_saved_moments">%1$d uložené momenty</string>
-    <string name="brink_label_search_again">Hľadajte znova</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekúnd</string>
     <string name="brink_label_select_episodes">Vyber epizódy</string>
     <string name="brink_label_selected">%1$d vybrané</string>
     <string name="brink_label_share_podcasts">Zdieľajte %1$d podcastov</string>
     <string name="brink_label_show">Relácia</string>
     <string name="brink_label_shuffle_up_next">Zamiešať „Nasledujúce“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamuje zvuk vydavateľa priamo. Stlmenie orezania a zvýšenie hlasitosti sa vzťahuje iba na tento telefón.</string>
     <string name="brink_label_sort">Zoraď</string>
-    <string name="brink_label_speaker_controls">Ovládanie reproduktorov</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Reproduktory na tomto Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Zastavte a pokračujte na telefóne</string>
     <string name="brink_label_stop_import">Zastaviť import</string>
     <string name="brink_label_unhide">Zobraz</string>
     <string name="brink_label_use_mobile_data">Používajte mobilné dáta</string>

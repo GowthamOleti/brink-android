@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">ତଳକୁ ଯାଆନ୍ତୁ</string>
     <string name="brink_label_move_to_top">ଉପରକୁ ଯାଆନ୍ତୁ</string>
     <string name="brink_label_new">ନୂତନ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">କ [ଣସି Sonos ବକ୍ତା ମିଳିଲା ନାହିଁ। ନିଶ୍ଚିତ କରନ୍ତୁ ଯେ ଏହି ଫୋନ୍ ସମାନ ଅଛି Wi-Fi |</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ର %2$d ଯାଞ୍ଚ କରାଯାଇଛି · %3$d ଅନୁସରଣ · %4$d ଉପଲବ୍ଧ ନାହିଁ</string>
     <string name="brink_label_page">ପୃଷ୍ଠା %1$d</string>
     <string name="brink_label_played_inactive">ଚଲାଯାଇଛି: %1$s · ନିଷ୍କ୍ରିୟ: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">ଧାଡିଗୁଡିକ</string>
     <string name="brink_label_saved_at">%1$s ରେ ସଞ୍ଚୟ</string>
     <string name="brink_label_saved_moments">%1$d କ୍ଷଣଗୁଡିକ ସଞ୍ଚୟ କଲା</string>
-    <string name="brink_label_search_again">ପୁନର୍ବାର ଖୋଜ</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s ସେକେଣ୍ଡ</string>
     <string name="brink_label_select_episodes">ଏପିସୋଡ୍ ଚୟନ କରନ୍ତୁ</string>
     <string name="brink_label_selected">%1$d ମନୋନୀତ</string>
     <string name="brink_label_share_podcasts">%1$d ପୋଡକାଷ୍ଟ ଅଂଶୀଦାର କରନ୍ତୁ</string>
     <string name="brink_label_show">ଦେଖାନ୍ତୁ</string>
     <string name="brink_label_shuffle_up_next">ଆଗାମୀ ତାଲିକା ଶଫଲ୍ କରନ୍ତୁ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ପ୍ରକାଶକଙ୍କ ଅଡିଓକୁ ସିଧାସଳଖ ଷ୍ଟ୍ରିମ୍ କରେ। ନୀରବତା ଟ୍ରିମିଂ ଏବଂ ଭଲ୍ୟୁମ୍ ବୃଦ୍ଧି କେବଳ ଏହି ଫୋନରେ ପ୍ରଯୁଜ୍ୟ।</string>
     <string name="brink_label_sort">ସର୍ଟ କରନ୍ତୁ</string>
-    <string name="brink_label_speaker_controls">ସ୍ପିକର ନିୟନ୍ତ୍ରଣ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ଏହି Wi-Fi ରେ ଥିବା ସ୍ପିକର</string>
-    <string name="brink_label_stop_and_continue_on_phone">ବନ୍ଦ କରନ୍ତୁ ଏବଂ ଫୋନରେ ଜାରି ରଖନ୍ତୁ</string>
     <string name="brink_label_stop_import">ଆମଦାନୀ ବନ୍ଦ କରନ୍ତୁ</string>
     <string name="brink_label_unhide">ଲୁଚାନ୍ତୁ</string>
     <string name="brink_label_use_mobile_data">ମୋବାଇଲ୍ ଡାଟା ବ୍ୟବହାର କରନ୍ତୁ</string>

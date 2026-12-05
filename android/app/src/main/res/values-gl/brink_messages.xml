@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Todas as descargas xa están aquí</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">As descargas novas gardaranse na tarxeta SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">As descargas novas gardaranse no almacenamento do teléfono</string>
-    <string name="brink_msg_playing_on_a1b4b9">Reproducindo en %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Non se puido reproducir en %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">O altofalante non respondeu</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Non se puido crear a lista de podcasts.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Non se puido crear a tarxeta.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Non se puido crear o código QR.</string>

@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">सकयल वचचें</string>
     <string name="brink_label_move_to_top">वयल्यान वचचें</string>
     <string name="brink_label_new">नवें</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ना Sonos उलोवपी मेळ्ळे. हो फोन त्याच Wi-Fi चेर आसा हाची खात्री करात.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d च्या %1$d तपासले · %3$d उपरांत · %4$d उपलब्ध ना</string>
     <string name="brink_label_page">पृष्ठ %1$d 1.</string>
     <string name="brink_label_played_inactive">वाजयल्ले: %1$s · निष्क्रिय: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">वळी</string>
     <string name="brink_label_saved_at">%1$s हांगा जतनाय घेतल्या.</string>
     <string name="brink_label_saved_moments">%1$d खीण वाचयले</string>
-    <string name="brink_label_search_again">परतून सोदचें</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकंद</string>
     <string name="brink_label_select_episodes">एपिसोड वेंचून काडात</string>
     <string name="brink_label_selected">%1$d वेंचून काडले</string>
     <string name="brink_label_share_podcasts">%1$d पॉडकास्ट शेअर करात</string>
     <string name="brink_label_show">दाखोवचें</string>
     <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफल करात</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशकाचो ऑडियो थेट प्रवाहीत करता. सायलन्स ट्रिमिंग आनी व्हॉल्यूम बूस्ट फकत ह्या फोनाचेर लागू जाता.</string>
     <string name="brink_label_sort">वर्गवारी</string>
-    <string name="brink_label_speaker_controls">स्पीकर नियंत्रण दवरता</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ह्या Wi-Fi चेर आशिल्ले स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">थांबून फोनाचेर चालू दवरात</string>
     <string name="brink_label_stop_import">आयात बंद करात</string>
     <string name="brink_label_unhide">अनलिप करचें</string>
     <string name="brink_label_use_mobile_data">मोबायल डेटा वापरात</string>

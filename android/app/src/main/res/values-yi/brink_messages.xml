@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">אַלע דאַונלאָודז זענען שוין דאָ</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">נײַע דאַונלאָודז וועלן זיך היטן אויף דער SD־קאַרטע</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">נײַע דאַונלאָודז וועלן זיך היטן אין טעלעפֿאָן־אָפּהיטונג</string>
-    <string name="brink_msg_playing_on_a1b4b9">שפּילט אויף %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">האָט נישט געקענט שפּילן אויף %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">דער רעדנער האָט נישט געענטפֿערט</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">די פּאָדקאַסט־רשימה האָט זיך נישט געשאַפֿן.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">די קאַרטע האָט זיך נישט געשאַפֿן.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">דער QR־קאָד האָט זיך נישט געשאַפֿן.</string>

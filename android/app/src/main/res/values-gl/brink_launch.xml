@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">Mover ao fondo</string>
     <string name="brink_label_move_to_top">Mover arriba</string>
     <string name="brink_label_new">Novo</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Non se atoparon Sonos altofalantes. Asegúrate de que este teléfono estea no mesmo Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d marcado · %3$d seguido · %4$d non dispoñible</string>
     <string name="brink_label_page">Páxina %1$d</string>
     <string name="brink_label_played_inactive">Reproducido: %1$s · Inactivo: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">Filas</string>
     <string name="brink_label_saved_at">Gardado en %1$s</string>
     <string name="brink_label_saved_moments">%1$d momentos gardados</string>
-    <string name="brink_label_search_again">Busca de novo</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segundos</string>
     <string name="brink_label_select_episodes">Selecciona episodios</string>
     <string name="brink_label_selected">%1$d seleccionado</string>
     <string name="brink_label_share_podcasts">Comparte %1$d podcasts</string>
     <string name="brink_label_show">Mostrar</string>
     <string name="brink_label_shuffle_up_next">Mesturar «A continuación»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos transmite directamente o audio do editor. O recorte do silencio e o aumento de volume só aplícanse neste teléfono.</string>
     <string name="brink_label_sort">Ordenar</string>
-    <string name="brink_label_speaker_controls">Controis dos altofalantes</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altofalantes nesta rede Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Detén e continúa no teléfono</string>
     <string name="brink_label_stop_import">Deter a importación</string>
     <string name="brink_label_unhide">Amosar</string>
     <string name="brink_label_use_mobile_data">Usa datos móbiles</string>

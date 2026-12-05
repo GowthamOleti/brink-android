@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">A hnuai lam pan rawh</string>
     <string name="brink_label_move_to_top">Top ah kal rawh</string>
     <string name="brink_label_new">Thar</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Thusawitu Sonos an hmu lo. He phone hi a inang reng tih enfiah rawh Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d zinga %1$d checked · %3$d followed · %4$d a awm lo</string>
     <string name="brink_label_page">Phek %1$d tih a ni.</string>
     <string name="brink_label_played_inactive">Play tawh: %1$s · Inactive: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Rows a awm</string>
     <string name="brink_label_saved_at">%1$s ah dah a ni.</string>
     <string name="brink_label_saved_moments">%1$d chuan hun remchang a chhanhim</string>
-    <string name="brink_label_search_again">Search leh rawh</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s second chhung a ni</string>
     <string name="brink_label_select_episodes">Episode hrang hrang thlang rawh</string>
     <string name="brink_label_selected">%1$d thlan a ni</string>
     <string name="brink_label_share_podcasts">Podcast %1$d te chu share ve rawh</string>
     <string name="brink_label_show">Lantir</string>
     <string name="brink_label_shuffle_up_next">Up Next shuffle rawh</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos chuan a chhuahtu audio chu direct-in a stream a ni. Silence trimming leh volume boost hi he phone-ah chauh hman theih a ni.</string>
     <string name="brink_label_sort">Thliar</string>
-    <string name="brink_label_speaker_controls">Speaker control a ni</string>
-    <string name="brink_label_speakers_on_this_wi_fi">He Wi-Fi-a speaker-te</string>
-    <string name="brink_label_stop_and_continue_on_phone">Ding la, phone-ah chhunzawm rawh</string>
     <string name="brink_label_stop_import">Import kha titawp rawh</string>
     <string name="brink_label_unhide">Unhide rawh</string>
     <string name="brink_label_use_mobile_data">Mobile data hmang rawh</string>

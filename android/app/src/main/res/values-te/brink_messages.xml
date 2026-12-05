@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">అన్ని డౌన్‌లోడ్‌లు ఇప్పటికే ఉన్నాయి</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">కొత్త డౌన్‌లోడ్‌లు SD కార్డ్‌లో సేవ్ అవుతాయి</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">కొత్త డౌన్‌లోడ్‌లు ఫోన్ స్టోరేజ్‌లో సేవ్ అవుతాయి</string>
-    <string name="brink_msg_playing_on_a1b4b9">%1$sలో ప్లే అవుతోంది</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">%1$sలో ప్లే చేయలేకపోయాం</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">స్పీకర్ స్పందించలేదు</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">పాడ్‌క్యాస్ట్ జాబితాను సృష్టించలేకపోయాం.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">కార్డ్‌ను సృష్టించలేకపోయాం.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR కోడ్‌ను సృష్టించలేకపోయాం.</string>

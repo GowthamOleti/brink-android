@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">नीचे की तरफ जाये</string>
     <string name="brink_label_move_to_top">टॉप पे जाये</string>
     <string name="brink_label_new">नव नव</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">नो Sonos स्पीकर लूत . ये फ़ोन अस अस अस अस अस अस अस अस अस Wi-Fi</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ऑफ़ %2$d चेक करा · %3$d फॉलो क्र · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठ %1$d</string>
     <string name="brink_label_played_inactive">प्ले करनॖ आमुत: %1$s · ग़ैर फ़आल: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम</string>
     <string name="brink_label_saved_at">सेव्ड एट %1$s</string>
     <string name="brink_label_saved_moments">%1$d सेव्ड मोमेंट</string>
-    <string name="brink_label_search_again">खोज करो फिर से</string>
     <string name="brink_label_seconds">%1$s Â %2$s · %3$s सेकंड</string>
     <string name="brink_label_select_episodes">एपिसोड चुनें</string>
     <string name="brink_label_selected">%1$d चुनें</string>
     <string name="brink_label_share_podcasts">शेयर करो %1$d पॉडकास्ट</string>
     <string name="brink_label_show">दिखाये</string>
     <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफ़ल करिव</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos पब्लिशर ऑडियो डायरेक्टली स्ट्रीम करा . साइलेंस ट्रिमिंग ते वॉल्यूम बूस्ट छू सिर्फ अथ फोनस पेठ लागू .</string>
     <string name="brink_label_sort">छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम छुम</string>
-    <string name="brink_label_speaker_controls">स्पीकर कंट्रोल्स</string>
-    <string name="brink_label_speakers_on_this_wi_fi">अथ Wi-Fi पेठ स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">रोकिव तॖ फ़ोनस पेठ जॉरी थॉविव</string>
     <string name="brink_label_stop_import">आयात बंद करो</string>
     <string name="brink_label_unhide">छुप जाये</string>
     <string name="brink_label_use_mobile_data">मोबाइल डाटा इस्तेमाल करो</string>

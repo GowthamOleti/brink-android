@@ -300,7 +300,6 @@
     <string name="brink_label_move_to_bottom">Symud i\'r gwaelod</string>
     <string name="brink_label_move_to_top">Symud i\'r brig</string>
     <string name="brink_label_new">Newydd</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ni ddarganfuwyd Sonos o siaradwyr. Sicrhewch fod y ffôn hwn ar yr un peth Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d o %2$d wedi\'i wirio · %3$d wedi\'i ddilyn · %4$d ddim ar gael</string>
     <string name="brink_label_page">Tudalen %1$d</string>
     <string name="brink_label_played_inactive">Wedi chwarae: %1$s · Anactif: %2$s</string>
@@ -314,18 +313,13 @@
     <string name="brink_label_rows">Rhesi</string>
     <string name="brink_label_saved_at">Cadwyd ar %1$s</string>
     <string name="brink_label_saved_moments">%1$d eiliadau arbed</string>
-    <string name="brink_label_search_again">Chwiliwch eto</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s eiliad</string>
     <string name="brink_label_select_episodes">Dewiswch benodau</string>
     <string name="brink_label_selected">%1$d dethol</string>
     <string name="brink_label_share_podcasts">Rhannu %1$d podlediadau</string>
     <string name="brink_label_show">Sioe</string>
     <string name="brink_label_shuffle_up_next">Cymysgu ‘Nesaf’</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos yn ffrydio sain y cyhoeddwr yn uniongyrchol. Dim ond ar y ffôn hwn y mae tocio distawrwydd a hwb cyfaint yn berthnasol.</string>
     <string name="brink_label_sort">Trefnu</string>
-    <string name="brink_label_speaker_controls">Rheolaethau siaradwr</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Seinyddion ar y Wi-Fi hwn</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stopiwch a pharhau ar y ffôn</string>
     <string name="brink_label_stop_import">Rhoi\'r gorau i fewnforio</string>
     <string name="brink_label_unhide">Datguddio</string>
     <string name="brink_label_use_mobile_data">Defnyddio data symudol</string>

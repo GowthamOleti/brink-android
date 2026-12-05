@@ -226,7 +226,6 @@
     <string name="brink_label_move_to_bottom">Move to bottom</string>
     <string name="brink_label_move_to_top">Move to top</string>
     <string name="brink_label_new">New</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">No Sonos speakers found. Make sure this phone is on the same Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d of %2$d checked · %3$d followed · %4$d unavailable</string>
     <string name="brink_label_page">Page %1$d</string>
     <string name="brink_label_played_inactive">Played: %1$s · Inactive: %2$s</string>
@@ -240,18 +239,13 @@
     <string name="brink_label_rows">Rows</string>
     <string name="brink_label_saved_at">Saved at %1$s</string>
     <string name="brink_label_saved_moments">%1$d saved moments</string>
-    <string name="brink_label_search_again">Search again</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s seconds</string>
     <string name="brink_label_select_episodes">Select episodes</string>
     <string name="brink_label_selected">%1$d selected</string>
     <string name="brink_label_share_podcasts">Share %1$d podcasts</string>
     <string name="brink_label_show">Show</string>
     <string name="brink_label_shuffle_up_next">Shuffle Up Next</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streams the publisher\'s audio directly. Silence trimming and volume boost apply only on this phone.</string>
     <string name="brink_label_sort">Sort</string>
-    <string name="brink_label_speaker_controls">Speaker controls</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Speakers on this Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stop and continue on phone</string>
     <string name="brink_label_stop_import">Stop import</string>
     <string name="brink_label_unhide">Unhide</string>
     <string name="brink_label_use_mobile_data">Use mobile data</string>

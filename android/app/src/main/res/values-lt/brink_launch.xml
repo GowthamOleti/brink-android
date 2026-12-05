@@ -278,7 +278,6 @@
     <string name="brink_label_move_to_bottom">Perkelti į apačią</string>
     <string name="brink_label_move_to_top">Perkelti į viršų</string>
     <string name="brink_label_new">Nauja</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nerasta Sonos garsiakalbių. Įsitikinkite, kad šis telefonas prijungtas prie to paties Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d iš %2$d pažymėta · %3$d stebima · %4$d nepasiekiama</string>
     <string name="brink_label_page">Puslapis %1$d</string>
     <string name="brink_label_played_inactive">Išklausyta: %1$s · Neaktyvu: %2$s</string>
@@ -292,18 +291,13 @@
     <string name="brink_label_rows">Eilutės</string>
     <string name="brink_label_saved_at">Išsaugota %1$s</string>
     <string name="brink_label_saved_moments">%1$d išsaugotos akimirkos</string>
-    <string name="brink_label_search_again">Ieškokite dar kartą</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekundės</string>
     <string name="brink_label_select_episodes">Pasirink epizodus</string>
     <string name="brink_label_selected">%1$d pasirinkta</string>
     <string name="brink_label_share_podcasts">Bendrinkite %1$d podcast\'us</string>
     <string name="brink_label_show">Laida</string>
     <string name="brink_label_shuffle_up_next">Sumaišyti „Toliau“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos tiesiogiai transliuoja leidėjo garsą. Tylos apkarpymas ir garsumo didinimas taikomi tik šiame telefone.</string>
     <string name="brink_label_sort">Rikiuok</string>
-    <string name="brink_label_speaker_controls">Garsiakalbio valdikliai</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Garsiakalbiai šiame Wi-Fi tinkle</string>
-    <string name="brink_label_stop_and_continue_on_phone">Sustokite ir tęskite telefonu</string>
     <string name="brink_label_stop_import">Sustabdyti importavimą</string>
     <string name="brink_label_unhide">Rodyk</string>
     <string name="brink_label_use_mobile_data">Naudokite mobiliuosius duomenis</string>

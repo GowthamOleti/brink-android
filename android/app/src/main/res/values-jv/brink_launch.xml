@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Pindhah menyang ngisor</string>
     <string name="brink_label_move_to_top">Pindhah menyang ndhuwur</string>
     <string name="brink_label_new">Anyar</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ora ana Sonos pamicara sing ditemokake. Priksa manawa telpon iki ing padha Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d saka %2$d dicenthang · %3$d ngiring · %4$d ora kasedhiya</string>
     <string name="brink_label_page">Kaca %1$d</string>
     <string name="brink_label_played_inactive">Diputer: %1$s · Ora aktif: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Larik</string>
     <string name="brink_label_saved_at">Disimpen ing %1$s</string>
     <string name="brink_label_saved_moments">%1$d wektu sing disimpen</string>
-    <string name="brink_label_search_again">Nggoleki maneh</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s detik</string>
     <string name="brink_label_select_episodes">Pilih episode</string>
     <string name="brink_label_selected">%1$d dipilih</string>
     <string name="brink_label_share_podcasts">Nuduhake %1$d podcast</string>
     <string name="brink_label_show">Tampilake</string>
     <string name="brink_label_shuffle_up_next">Acak Sabanjure</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos stream audio penerbit langsung. Pangkasan bisu lan dorongan volume mung ditrapake ing telpon iki.</string>
     <string name="brink_label_sort">Urut</string>
-    <string name="brink_label_speaker_controls">Kontrol speaker</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Speaker ing Wi-Fi iki</string>
-    <string name="brink_label_stop_and_continue_on_phone">Mungkasi lan terus ing telpon</string>
     <string name="brink_label_stop_import">Stop ngimpor</string>
     <string name="brink_label_unhide">Unhide</string>
     <string name="brink_label_use_mobile_data">Gunakake data seluler</string>

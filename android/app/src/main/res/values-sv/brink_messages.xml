@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Alla nedladdningar finns redan</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Nya nedladdningar sparas på SD-kortet</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Nya nedladdningar sparas i telefonens lagring</string>
-    <string name="brink_msg_playing_on_a1b4b9">Spelar på %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Kunde inte spela på %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Högtalaren svarade inte</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Podcastlistan kunde inte skapas.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kortet kunde inte skapas.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR-koden kunde inte skapas.</string>

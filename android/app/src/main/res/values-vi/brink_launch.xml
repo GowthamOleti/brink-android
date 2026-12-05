@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Di chuyển xuống dưới cùng</string>
     <string name="brink_label_move_to_top">Di chuyển lên trên cùng</string>
     <string name="brink_label_new">Mới</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Không tìm thấy loa Sonos nào. Đảm bảo điện thoại này dùng cùng mạng Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d trong số %2$d đã kiểm tra · %3$d đã theo dõi · %4$d không có sẵn</string>
     <string name="brink_label_page">Trang %1$d</string>
     <string name="brink_label_played_inactive">Đã phát: %1$s · Không hoạt động: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Hàng</string>
     <string name="brink_label_saved_at">Được lưu tại %1$s</string>
     <string name="brink_label_saved_moments">%1$d khoảnh khắc đã lưu</string>
-    <string name="brink_label_search_again">Tìm kiếm lại</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s giây</string>
     <string name="brink_label_select_episodes">Chọn tập</string>
     <string name="brink_label_selected">%1$d đã chọn</string>
     <string name="brink_label_share_podcasts">Chia sẻ %1$d podcast</string>
     <string name="brink_label_show">Hiển thị</string>
     <string name="brink_label_shuffle_up_next">Xáo trộn danh sách Tiếp theo</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos phát trực tiếp âm thanh của nhà xuất bản. Việc cắt bớt im lặng và tăng âm lượng chỉ áp dụng trên điện thoại này.</string>
     <string name="brink_label_sort">Sắp xếp</string>
-    <string name="brink_label_speaker_controls">Điều khiển loa</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Loa trên Wi-Fi này</string>
-    <string name="brink_label_stop_and_continue_on_phone">Dừng và tiếp tục trên điện thoại</string>
     <string name="brink_label_stop_import">Dừng nhập</string>
     <string name="brink_label_unhide">Hiện</string>
     <string name="brink_label_use_mobile_data">Sử dụng dữ liệu di động</string>

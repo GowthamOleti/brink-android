@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Pynkylla shapoh</string>
     <string name="brink_label_move_to_top">Pynkylla sha jrong</string>
     <string name="brink_label_new">Bathymmai</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ki nongkren ki la lap Sonos. Pynthikna ba kane ka phone ka don ha kajuh ka Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d jong %2$d la peit bniah · %3$d la bud · %4$d ym lah ban ioh</string>
     <string name="brink_label_page">Sla %1$d</string>
     <string name="brink_label_played_inactive">La pynsawa: %1$s · Ym treikam: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Ki lain</string>
     <string name="brink_label_saved_at">La pynim ha ka %1$s.</string>
     <string name="brink_label_saved_moments">%1$d ki por ba la pynim .</string>
-    <string name="brink_label_search_again">Ka jingwad biang</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekhon</string>
     <string name="brink_label_select_episodes">Jied ia ki bynta</string>
     <string name="brink_label_selected">%1$d la jied</string>
     <string name="brink_label_share_podcasts">Shah %1$d ki podkast</string>
     <string name="brink_label_show">Ka tamasa</string>
     <string name="brink_label_shuffle_up_next">Pynkhleh ia ka lain \"Hadien\"</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ka pynmih beit ia ka sur jong u nongpynmih. Ka jingpynbeit ia ka jingsngap jar bad ka jingpynheh ia ka sur ka treikam tang ha kane ka phone.</string>
     <string name="brink_label_sort">Pynsaphrinag</string>
-    <string name="brink_label_speaker_controls">Ki jingpyniaid jong u nongkren</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Ki speaker ha kane ka Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Sangeh bad bteng ha ka phone .</string>
     <string name="brink_label_stop_import">Sangeh noh ban wanrah</string>
     <string name="brink_label_unhide">Pynpaw</string>
     <string name="brink_label_use_mobile_data">Pyndonkam ia ka mobile data</string>

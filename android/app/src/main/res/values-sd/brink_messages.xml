@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">سڀ ڊائون لوڊ اڳ ۾ ئي موجود آهن</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">نوان ڊائون لوڊ SD ڪارڊ تي محفوظ ٿيندا</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">نوان ڊائون لوڊ فون اسٽوريج تي محفوظ ٿيندا</string>
-    <string name="brink_msg_playing_on_a1b4b9">%1$s تي هلي رهيو آهي</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">%1$s تي هلائي نه سگهيو</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">اسپيڪر جواب نه ڏنو</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">پوڊڪاسٽ لسٽ ٺاهي نه سگهي.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">ڪارڊ ٺاهي نه سگهيو.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR ڪوڊ ٺاهي نه سگهيو.</string>

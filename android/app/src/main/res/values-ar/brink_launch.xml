@@ -270,7 +270,6 @@
     <string name="brink_label_move_to_bottom">نقل إلى الأسفل</string>
     <string name="brink_label_move_to_top">نقل إلى الأعلى</string>
     <string name="brink_label_new">جديد</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">لم يتم العثور على مكبرات صوت Sonos. تأكد من أن هذا الهاتف متصل بشبكة Wi-Fi نفسها.</string>
     <string name="brink_label_of_checked_followed_unavailable">تم فحص %1$d من %2$d · %3$d تمت متابعته · %4$d غير متاح</string>
     <string name="brink_label_page">صفحة %1$d</string>
     <string name="brink_label_played_inactive">تم تشغيلها: %1$s · غير نشطة: %2$s</string>
@@ -284,18 +283,13 @@
     <string name="brink_label_rows">صفوف</string>
     <string name="brink_label_saved_at">تم الحفظ في %1$s</string>
     <string name="brink_label_saved_moments">%1$d اللحظات المحفوظة</string>
-    <string name="brink_label_search_again">ابحث مرة أخرى</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s ثانية</string>
     <string name="brink_label_select_episodes">تحديد الحلقات</string>
     <string name="brink_label_selected">%1$d مختار</string>
     <string name="brink_label_share_podcasts">شارك %1$d بودكاست</string>
     <string name="brink_label_show">برنامج</string>
     <string name="brink_label_shuffle_up_next">ترتيب «التالي» عشوائيًا</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">تبث Sonos صوت الناشر مباشرةً. لا يُطبَّق اقتطاع فترات الصمت وتعزيز مستوى الصوت إلا على هذا الهاتف.</string>
     <string name="brink_label_sort">ترتيب</string>
-    <string name="brink_label_speaker_controls">عناصر التحكم في مكبر الصوت</string>
-    <string name="brink_label_speakers_on_this_wi_fi">مكبرات الصوت على شبكة Wi-Fi هذه</string>
-    <string name="brink_label_stop_and_continue_on_phone">التوقف والمتابعة على الهاتف</string>
     <string name="brink_label_stop_import">توقف عن الاستيراد</string>
     <string name="brink_label_unhide">إظهار</string>
     <string name="brink_label_use_mobile_data">استخدم بيانات الجوال</string>

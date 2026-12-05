@@ -226,7 +226,6 @@
     <string name="brink_label_move_to_bottom">Nach unten bewegen</string>
     <string name="brink_label_move_to_top">Nach oben verschieben</string>
     <string name="brink_label_new">Neu</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Keine Sonos Lautsprecher gefunden. Stellen Sie sicher, dass sich dieses Telefon auf derselben Wi-Fi befindet.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d von %2$d überprüft · %3$d gefolgt · %4$d nicht verfügbar</string>
     <string name="brink_label_page">Seite %1$d</string>
     <string name="brink_label_played_inactive">Gespielt: %1$s · Inaktiv: %2$s</string>
@@ -240,18 +239,13 @@
     <string name="brink_label_rows">Zeilen</string>
     <string name="brink_label_saved_at">Gespeichert bei %1$s</string>
     <string name="brink_label_saved_moments">%1$d gespeicherte Momente</string>
-    <string name="brink_label_search_again">Suchen Sie erneut</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s Sekunden</string>
     <string name="brink_label_select_episodes">Folgen auswählen</string>
     <string name="brink_label_selected">%1$d ausgewählt</string>
     <string name="brink_label_share_podcasts">Teilen Sie %1$d Podcasts</string>
     <string name="brink_label_show">Podcast</string>
     <string name="brink_label_shuffle_up_next">„Als Nächstes“ mischen</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamt die Audiodaten des Herausgebers direkt. Das Kürzen von Stille und die Lautstärkeerhöhung gelten nur auf diesem Telefon.</string>
     <string name="brink_label_sort">Sortieren</string>
-    <string name="brink_label_speaker_controls">Lautsprechersteuerung</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Lautsprecher in diesem WLAN</string>
-    <string name="brink_label_stop_and_continue_on_phone">Stoppen und auf dem Smartphone fortsetzen</string>
     <string name="brink_label_stop_import">Stoppen Sie den Import</string>
     <string name="brink_label_unhide">Einblenden</string>
     <string name="brink_label_use_mobile_data">Nutzen Sie mobile Daten</string>

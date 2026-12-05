@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Sakabéh undeuran geus aya</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Undeuran anyar bakal disimpen ka kartu SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Undeuran anyar bakal disimpen ka panyimpenan telepon</string>
-    <string name="brink_msg_playing_on_a1b4b9">Muter dina %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Teu bisa muter dina %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Spiker teu ngajawab</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Daptar podcast teu bisa dijieun.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kartu teu bisa dijieun.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Kode QR teu bisa dijieun.</string>

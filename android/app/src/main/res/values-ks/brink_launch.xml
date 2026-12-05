@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">بۄن کن ہاو</string>
     <string name="brink_label_move_to_top">ہیرس کن منتقل کر ۔</string>
     <string name="brink_label_new">نو ۔</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">کانٛہہ تہ Sonos سپیکر آو نہٕ ۔ یہ کٔرو یقینی ز یہ فون چھ امی Wi-Fi پٮ۪ٹھ ۔</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d %2$d چیک کر ۔ %3$d پتہٕ ۔ %4$d دستیاب نہٕ ۔</string>
     <string name="brink_label_page">صفحہ %1$d</string>
     <string name="brink_label_played_inactive">پلے کرنہٕ آمت: %1$s · غیر فعال: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">راۓ ۔</string>
     <string name="brink_label_saved_at">محفوظ کرکھ %1$s</string>
     <string name="brink_label_saved_moments">%1$d محفوظ شدہ لمحات</string>
-    <string name="brink_label_search_again">دوبارٕ ژھار ۔</string>
     <string name="brink_label_seconds">%1$s  %2$s · %3$s سیکنڈ</string>
     <string name="brink_label_select_episodes">اقساط ژھار</string>
     <string name="brink_label_selected">%1$d منتخب</string>
     <string name="brink_label_share_podcasts">پوڈ کاسٹ کر اشتراک %1$d</string>
     <string name="brink_label_show">ہاو ۔</string>
     <string name="brink_label_shuffle_up_next">اپ نیکسٹ شفل کٔرِو</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos چھ براہ راست ناشر سنٛد آڈیو سٹریم کران ۔ سائلنس ٹرمنگ تہٕ والیوم بوسٹ چھ صرف اتھ فونس پٮ۪ٹھ لاگو گژھان ۔</string>
     <string name="brink_label_sort">ترتیب ۔</string>
-    <string name="brink_label_speaker_controls">سپیکر کنٹرول</string>
-    <string name="brink_label_speakers_on_this_wi_fi">اتھ Wi-Fi پیٹھ سپیکر</string>
-    <string name="brink_label_stop_and_continue_on_phone">روکو تہٕ فونس پیٹھ جٲری تھوو ۔</string>
     <string name="brink_label_stop_import">درآمد رکاو ۔</string>
     <string name="brink_label_unhide">چھپاؤ ۔</string>
     <string name="brink_label_use_mobile_data">موبٕل ڈیٹا استعمال کر ۔</string>

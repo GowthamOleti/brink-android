@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">עברו למטה</string>
     <string name="brink_label_move_to_top">העבר למעלה</string>
     <string name="brink_label_new">חָדָשׁ</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">לא נמצאו Sonos רמקולים. ודא שהטלפון הזה נמצא באותו Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d מתוך %2$d מסומן · %3$d בעקבות · %4$d לא זמין</string>
     <string name="brink_label_page">עמוד %1$d</string>
     <string name="brink_label_played_inactive">הושמעו: %1$s · לא פעילים: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">שורות</string>
     <string name="brink_label_saved_at">נשמר ב-%1$s</string>
     <string name="brink_label_saved_moments">%1$d הציל רגעים</string>
-    <string name="brink_label_search_again">חפש שוב</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s שניות</string>
     <string name="brink_label_select_episodes">בחר פרקים</string>
     <string name="brink_label_selected">%1$d נבחר</string>
     <string name="brink_label_share_podcasts">שתף %1$d פודקאסטים</string>
     <string name="brink_label_show">תוכנית</string>
     <string name="brink_label_shuffle_up_next">ערבב את תור ההשמעה</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos מזרים את האודיו של המוציא לאור ישירות. חיתוך שקט והגברת עוצמת הקול חלים רק בטלפון זה.</string>
     <string name="brink_label_sort">סוּג</string>
-    <string name="brink_label_speaker_controls">בקרות רמקול</string>
-    <string name="brink_label_speakers_on_this_wi_fi">רמקולים ברשת Wi-Fi זו</string>
-    <string name="brink_label_stop_and_continue_on_phone">עצור והמשך בטלפון</string>
     <string name="brink_label_stop_import">עצור את הייבוא</string>
     <string name="brink_label_unhide">הצג</string>
     <string name="brink_label_use_mobile_data">השתמש בנתונים ניידים</string>

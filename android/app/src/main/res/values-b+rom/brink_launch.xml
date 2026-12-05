@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Dža tele</string>
     <string name="brink_label_move_to_top">Dža opre</string>
     <string name="brink_label_new">Nevo</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Na arakhline Sonos vorbitora. Sigurisare tut kaj akava telefono si pe sa kodo Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d katar %2$d kontrolisardo · %3$d śerdino · %4$d na-i disponibilo</string>
     <string name="brink_label_page">rig %1$d</string>
     <string name="brink_label_played_inactive">Bašavdo: %1$s · Inaktivno: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Riga</string>
     <string name="brink_label_saved_at">Garavdo ko %1$s</string>
     <string name="brink_label_saved_moments">%1$d arakhle momentura</string>
-    <string name="brink_label_search_again">Roden pale</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekunde</string>
     <string name="brink_label_select_episodes">Alosar epizode</string>
     <string name="brink_label_selected">%1$d alosardo</string>
     <string name="brink_label_share_podcasts">Ulaven %1$d podcastură</string>
     <string name="brink_label_show">Spektàkulo</string>
     <string name="brink_label_shuffle_up_next">Xamisar «Avutne»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos sikavel o audio e publikàtoresqo direkto. O ćhivipen e ćhibăqo thaj o vazdipen e glasosqo si numaj pe kadava telefono.</string>
     <string name="brink_label_sort">Tìpo</string>
-    <string name="brink_label_speaker_controls">Kontrole e vorbitoreske</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Difuzorura pe akava Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Ačhav thaj źa maj dur po telefono</string>
     <string name="brink_label_stop_import">Ačhav o importo</string>
     <string name="brink_label_unhide">Putar garavdo</string>
     <string name="brink_label_use_mobile_data">Ker buti e mobilno datasa</string>

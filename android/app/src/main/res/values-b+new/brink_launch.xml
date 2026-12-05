@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">क्वय् हुँ</string>
     <string name="brink_label_move_to_top">च्वय् हुँ</string>
     <string name="brink_label_new">न्हुगु</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos न्ववाइपिं मदु । थ्व फोन व हे Wi-Fi य् दु धकाः पक्का या ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d या %1$d जाँच यात · %3$d अनुसरण यात · %4$d उपलब्ध मजू</string>
     <string name="brink_label_page">पेज %1$d</string>
     <string name="brink_label_played_inactive">प्ले जूगु : %1$s · निष्क्रिय : %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">झ्वः</string>
     <string name="brink_label_saved_at">%1$s स बचय् यात</string>
     <string name="brink_label_saved_moments">%1$d क्षणत बचे यात</string>
-    <string name="brink_label_search_again">हाकनं मालास्व</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकेण्ड</string>
     <string name="brink_label_select_episodes">श्रृंखला ल्य</string>
     <string name="brink_label_selected">%1$d ल्यःगु</string>
     <string name="brink_label_share_podcasts">शेयर या %1$d पोडकास्ट</string>
     <string name="brink_label_show">क्यनेउ</string>
     <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफल या</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशकया अडियोयात प्रत्यक्ष रुपं स्ट्रिम याइ। साइलेन्स ट्रिमिंग व भोलुम बूस्ट थुगु फोनय् जक लागु जुइ ।</string>
     <string name="brink_label_sort">किसिम</string>
-    <string name="brink_label_speaker_controls">स्पिकरं नियन्त्रण याइ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">थुगु Wi-Fi य् दुगु स्पिकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">दिकि अले फोनय् न्ह्याकावं च्वँ</string>
     <string name="brink_label_stop_import">आयात दिकि</string>
     <string name="brink_label_unhide">अनहिड</string>
     <string name="brink_label_use_mobile_data">मोबाइल डाटा छ्य</string>

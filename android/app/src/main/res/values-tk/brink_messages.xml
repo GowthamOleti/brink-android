@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Ähli ýüklemeler eýýäm şu ýerde</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Täze ýüklemeler SD kartada saklanar</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Täze ýüklemeler telefonyň ýadynda saklanar</string>
-    <string name="brink_msg_playing_on_a1b4b9">%1$s enjamynda oýnaýar</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">%1$s enjamynda oýnap bolmady</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Dinamik jogap bermedi</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Podkast sanawyny ýasap bolmady.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Kartoçkany ýasap bolmady.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">QR kody ýasap bolmady.</string>

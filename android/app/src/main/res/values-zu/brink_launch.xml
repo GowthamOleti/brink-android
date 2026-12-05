@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Hamba uye phansi</string>
     <string name="brink_label_move_to_top">Hambisa phezulu</string>
     <string name="brink_label_new">Okusha</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Azikho izikhulumi ezingu-Sonos ezitholiwe. Qiniseka ukuthi le foni iyafana Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d kokungu-%2$d kuhloliwe · %3$d kulandelwe · %4$d akutholakali</string>
     <string name="brink_label_page">Ikhasi %1$d</string>
     <string name="brink_label_played_inactive">Kudlaliwe: %1$s · Akusebenzi: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Imigqa</string>
     <string name="brink_label_saved_at">Kulondolozwe kokuthi %1$s</string>
     <string name="brink_label_saved_moments">%1$d izikhathi ezilondoloziwe</string>
-    <string name="brink_label_search_again">Sesha futhi</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s imizuzwana</string>
     <string name="brink_label_select_episodes">Khetha iziqephu</string>
     <string name="brink_label_selected">%1$d ekhethiwe</string>
     <string name="brink_label_share_podcasts">Yabelana %1$d ngamaphodikasti</string>
     <string name="brink_label_show">Bonisa</string>
     <string name="brink_label_shuffle_up_next">Xuba Okulandelayo</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos isakaza umsindo womshicileli ngokuqondile. Ukunquma ukuthula nokukhushulwa kwevolumu kusebenza kuphela kule foni.</string>
     <string name="brink_label_sort">Hlunga</string>
-    <string name="brink_label_speaker_controls">Izilawuli zesipikha</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Izipikha kule Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Yima futhi uqhubeke ocingweni</string>
     <string name="brink_label_stop_import">Misa ukungenisa</string>
     <string name="brink_label_unhide">Ungafihli</string>
     <string name="brink_label_use_mobile_data">Sebenzisa idatha yeselula</string>

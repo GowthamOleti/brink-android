@@ -278,7 +278,6 @@
     <string name="brink_label_move_to_bottom">Přesunout dolů</string>
     <string name="brink_label_move_to_top">Přesunout nahoru</string>
     <string name="brink_label_new">Nové</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nebyly nalezeny žádné Sonos reproduktory. Ujistěte se, že je tento telefon na stejném Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d z %2$d zkontrolováno · %3$d sledováno · %4$d nedostupné</string>
     <string name="brink_label_page">strana %1$d</string>
     <string name="brink_label_played_inactive">Přehráno: %1$s · Neaktivní: %2$s</string>
@@ -292,18 +291,13 @@
     <string name="brink_label_rows">Řádky</string>
     <string name="brink_label_saved_at">Uloženo v %1$s</string>
     <string name="brink_label_saved_moments">%1$d uložené okamžiky</string>
-    <string name="brink_label_search_again">Hledejte znovu</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekund</string>
     <string name="brink_label_select_episodes">Vyber díly</string>
     <string name="brink_label_selected">%1$d vybráno</string>
     <string name="brink_label_share_podcasts">Sdílejte %1$d podcasty</string>
     <string name="brink_label_show">Pořad</string>
     <string name="brink_label_shuffle_up_next">Zamíchat „Nadcházející“</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamuje zvuk vydavatele přímo. Oříznutí ticha a zvýšení hlasitosti se vztahují pouze na tento telefon.</string>
     <string name="brink_label_sort">Seřaď</string>
-    <string name="brink_label_speaker_controls">Ovládání reproduktorů</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Reproduktory na tomto Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Zastavit a pokračovat v telefonu</string>
     <string name="brink_label_stop_import">Zastavit import</string>
     <string name="brink_label_unhide">Zobraz</string>
     <string name="brink_label_use_mobile_data">Používejte mobilní data</string>

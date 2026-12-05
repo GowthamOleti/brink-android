@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Sa e teleśarimata si dej adaj</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">E neve teleśarimata garadona pe SD karta</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">E neve teleśarimata garadona ando telefonosko ćhuvipen</string>
-    <string name="brink_msg_playing_on_a1b4b9">Bašavel pe %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Našti bašavel pe %1$s</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">O speaker na ćhingardilo</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">E lista e podcasturenqi našti ćerdili.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">O kardo našti ćerdilo.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">O QR kodo našti ćerdilo.</string>

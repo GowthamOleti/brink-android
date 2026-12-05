@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Boekmerk huidige posisie</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Boekmerk hierdie gedeelte</string>
     <string name="brink_ui_brink_orange_248b5d">Brink-oranje</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink gaan voort waar die luidspreker opgehou het</string>
     <string name="brink_ui_business_d6663d">Besigheid</string>
     <string name="brink_ui_by_day_d27d4f">Per dag</string>
     <string name="brink_ui_by_show_745e67">Per program</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Persoonlik → Instellings → Voer OPML uit (of Invoer en uitvoer). Kies die lêer hier.</string>
     <string name="brink_ui_phone_storage_e53bf8">Foonberging</string>
     <string name="brink_ui_play_9507b9">Speel %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Speel eers ’n episode</string>
     <string name="brink_ui_play_chapter_5dee12">Speel hoofstuk %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Speel op Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Speel of onderbreek</string>
     <string name="brink_ui_play_podcast_94aeb8">Speel podcast</string>
     <string name="brink_ui_play_selected_next_042ed2">Speel geselekteerde volgende</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Die vanlyn lêer kon nie gestoor word nie. Probeer die aflaai weer.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Die uitgewer kon nie die oudio verskaf nie.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Die uitgewer se skakel is te veel keer herlei.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Hierdie episode het geen webaudio wat Sonos kan stroom nie</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Hierdie podcastlys kon nie laai nie.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Hierdie gestoorde tou-inskrywing is nie meer in jou biblioteek nie.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Hierdie program is nie meer in jou biblioteek nie.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Ontlaaik</string>
     <string name="brink_ui_unlike_episode_562aaf">Ontlaaik episode</string>
     <string name="brink_ui_unplayed_count_44c362">Aantal ongespeeld</string>
-    <string name="brink_ui_updating_3ab0d7">Werk tans op…</string>
     <string name="brink_ui_use_app_default_b42026">Gebruik toepverstek</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Gebruik ’n gids. Wysig die snitlys om sy programme te verander.</string>
     <string name="brink_ui_variable_speed_fefa7c">Veranderlike spoed</string>

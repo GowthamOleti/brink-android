@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">नीचे चली जाओ</string>
     <string name="brink_label_move_to_top">ऊपर चली जाओ</string>
     <string name="brink_label_new">नमां</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">कोई Sonos बोलने वाले नहीं मिले। सुनिश्चित करो कि ए फोन उसी Wi-Fi पर ऐ।</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d दा %1$d चेक कीता · %3$d ने फॉलो कीता · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पेज %1$d ऐ</string>
     <string name="brink_label_played_inactive">चलाए गेदे: %1$s · निष्क्रिय: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">पंक्तियां</string>
     <string name="brink_label_saved_at">%1$s पर सेव कीता गेआ</string>
     <string name="brink_label_saved_moments">%1$d पल बचाई</string>
-    <string name="brink_label_search_again">फिर खोजें</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकंड दा</string>
     <string name="brink_label_select_episodes">एपिसोड चुनें</string>
     <string name="brink_label_selected">%1$d चयन कीता</string>
     <string name="brink_label_share_podcasts">%1$d पॉडकास्ट शेयर करो</string>
     <string name="brink_label_show">शो</string>
     <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफल करो</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशक दे ऑडियो गी सीधे स्ट्रीम करदा ऐ। साइलेंस ट्रिमिंग ते वॉल्यूम बूस्ट सिर्फ इस फोन पर गै लागू होंदा ऐ।</string>
     <string name="brink_label_sort">तालना</string>
-    <string name="brink_label_speaker_controls">स्पीकर नियंत्रण करदा ऐ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">इस Wi-Fi पर स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">रोको ते फोन पर जारी रक्खो</string>
     <string name="brink_label_stop_import">आयात बंद करो</string>
     <string name="brink_label_unhide">अनछुपा</string>
     <string name="brink_label_use_mobile_data">मोबाइल डेटा दा इस्तेमाल करो</string>

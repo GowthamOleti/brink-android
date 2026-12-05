@@ -289,7 +289,6 @@
     <string name="brink_label_move_to_bottom">Imxi lejn il-qiegħ</string>
     <string name="brink_label_move_to_top">Imxi fuq nett</string>
     <string name="brink_label_new">Ġdid</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">L-ebda Sonos kelliema ma nstab. Kun żgur li dan it-telefon ikun fuq l-istess Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d minn %2$d iċċekkjati · %3$d segwiti · %4$d mhux disponibbli</string>
     <string name="brink_label_page">Paġna %1$d</string>
     <string name="brink_label_played_inactive">Indaqqu: %1$s · Inattiv: %2$s</string>
@@ -303,18 +302,13 @@
     <string name="brink_label_rows">Ringieli</string>
     <string name="brink_label_saved_at">Salvat fi %1$s</string>
     <string name="brink_label_saved_moments">%1$d mumenti salvati</string>
-    <string name="brink_label_search_again">Erġa\' fittex</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekondi</string>
     <string name="brink_label_select_episodes">Agħżel episodji</string>
     <string name="brink_label_selected">%1$d magħżula</string>
     <string name="brink_label_share_podcasts">Aqsam %1$d podcasts</string>
     <string name="brink_label_show">Uri</string>
     <string name="brink_label_shuffle_up_next">Ħawwad Up Next</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos tixxandar l-awdjo tal-pubblikatur direttament. It-tirqim tas-silenzju u t-tisħiħ tal-volum japplikaw biss fuq dan it-telefon.</string>
     <string name="brink_label_sort">Issortja</string>
-    <string name="brink_label_speaker_controls">Kontrolli tal-ispeaker</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altoparlanti fuq dan il-Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Waqqaf u kompli fuq it-telefon</string>
     <string name="brink_label_stop_import">Waqqaf l-importazzjoni</string>
     <string name="brink_label_unhide">Ħabi</string>
     <string name="brink_label_use_mobile_data">Uża data mobbli</string>

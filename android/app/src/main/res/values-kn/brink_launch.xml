@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">ಕೆಳಕ್ಕೆ ಸರಿಸಿ</string>
     <string name="brink_label_move_to_top">ಮೇಲಕ್ಕೆ ಸರಿಸಿ</string>
     <string name="brink_label_new">ಹೊಸದು</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ಯಾವುದೇ Sonos ಸ್ಪೀಕರ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಈ ಫೋನ್ ಅದೇ Wi-Fi ನಲ್ಲಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d ರಲ್ಲಿ %1$d ಪರಿಶೀಲಿಸಲಾಗಿದೆ · %3$d ಅನುಸರಿಸಲಾಗಿದೆ · %4$d ಲಭ್ಯವಿಲ್ಲ</string>
     <string name="brink_label_page">ಪುಟ %1$d</string>
     <string name="brink_label_played_inactive">ಪ್ಲೇ ಮಾಡಿದ್ದು: %1$s · ನಿಷ್ಕ್ರಿಯ: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">ಸಾಲುಗಳು</string>
     <string name="brink_label_saved_at">%1$s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
     <string name="brink_label_saved_moments">%1$d ಉಳಿಸಿದ ಕ್ಷಣಗಳು</string>
-    <string name="brink_label_search_again">ಮತ್ತೆ ಹುಡುಕಿ</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s ಸೆಕೆಂಡುಗಳು</string>
     <string name="brink_label_select_episodes">ಸಂಚಿಕೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="brink_label_selected">%1$d ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ</string>
     <string name="brink_label_share_podcasts">%1$d ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="brink_label_show">ತೋರಿಸು</string>
     <string name="brink_label_shuffle_up_next">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಷಫಲ್ ಮಾಡಿ</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ಪ್ರಕಾಶಕರ ಆಡಿಯೊವನ್ನು ನೇರವಾಗಿ ಸ್ಟ್ರೀಮ್ ಮಾಡುತ್ತದೆ. ಸೈಲೆನ್ಸ್ ಟ್ರಿಮ್ಮಿಂಗ್ ಮತ್ತು ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟ್ ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.</string>
     <string name="brink_label_sort">ವಿಂಗಡಿಸು</string>
-    <string name="brink_label_speaker_controls">ಸ್ಪೀಕರ್ ನಿಯಂತ್ರಣಗಳು</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ಈ Wi-Fi ನಲ್ಲಿರುವ ಸ್ಪೀಕರ್‌ಗಳು</string>
-    <string name="brink_label_stop_and_continue_on_phone">ನಿಲ್ಲಿಸಿ ಮತ್ತು ಫೋನ್‌ನಲ್ಲಿ ಮುಂದುವರಿಸಿ</string>
     <string name="brink_label_stop_import">ಆಮದು ನಿಲ್ಲಿಸಿ</string>
     <string name="brink_label_unhide">ಮತ್ತೆ ತೋರಿಸು</string>
     <string name="brink_label_use_mobile_data">ಮೊಬೈಲ್ ಡೇಟಾವನ್ನು ಬಳಸಿ</string>

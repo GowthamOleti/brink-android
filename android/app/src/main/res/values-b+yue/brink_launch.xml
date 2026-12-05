@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">移去底部</string>
     <string name="brink_label_move_to_top">移去頂部</string>
     <string name="brink_label_new">新嘅</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">未搵到 Sonos 喇叭。確保呢部手機係用緊同一部 Wi-Fi 。</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d 嘅 %1$d 已經檢查咗 · %3$d 跟住咗 · %4$d 唔可用</string>
     <string name="brink_label_page">頁 %1$d</string>
     <string name="brink_label_played_inactive">已播放：%1$s · 閒置：%2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">行</string>
     <string name="brink_label_saved_at">儲存於 %1$s</string>
     <string name="brink_label_saved_moments">%1$d 慳咗時間</string>
-    <string name="brink_label_search_again">再搜尋一次</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s 秒</string>
     <string name="brink_label_select_episodes">揀啲劇集</string>
     <string name="brink_label_selected">選擇咗 %1$d</string>
     <string name="brink_label_share_podcasts">分享 %1$d 播客</string>
     <string name="brink_label_show">展示</string>
     <string name="brink_label_shuffle_up_next">隨機播放待播清單</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos 直接串流發佈者嘅音訊。靜音修剪同音量提升只適用於呢部手機。</string>
     <string name="brink_label_sort">種類</string>
-    <string name="brink_label_speaker_controls">喇叭控制</string>
-    <string name="brink_label_speakers_on_this_wi_fi">呢個 Wi-Fi 網絡上嘅喇叭</string>
-    <string name="brink_label_stop_and_continue_on_phone">停止並喺手機上繼續播放</string>
     <string name="brink_label_stop_import">停止匯入</string>
     <string name="brink_label_unhide">解除隱藏</string>
     <string name="brink_label_use_mobile_data">用流動數據</string>

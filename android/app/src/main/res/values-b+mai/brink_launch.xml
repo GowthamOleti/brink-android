@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">नीचाँ दिस बढ़ू</string>
     <string name="brink_label_move_to_top">ऊपर चलू</string>
     <string name="brink_label_new">नया</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">कोनो Sonos वक्ता नहि भेटल। सुनिश्चित करू जे ई फोन ओही Wi-Fi पर अछि।</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d के %1$d चेक कएल गेल · %3$d के बाद · %4$d अनुपलब्ध</string>
     <string name="brink_label_page">पृष्ठ %1$d</string>
     <string name="brink_label_played_inactive">बजाओल: %1$s · निष्क्रिय: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">पंक्ति</string>
     <string name="brink_label_saved_at">%1$s पर सहेजल गेल</string>
     <string name="brink_label_saved_moments">%1$d क्षण बचा लेलक</string>
-    <string name="brink_label_search_again">फेर खोजू</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s सेकण्ड</string>
     <string name="brink_label_select_episodes">एपिसोड चुनें</string>
     <string name="brink_label_selected">%1$d चयनित</string>
     <string name="brink_label_share_podcasts">शेयर %1$d पॉडकास्ट</string>
     <string name="brink_label_show">प्रदर्शन</string>
     <string name="brink_label_shuffle_up_next">अप नेक्स्ट शफल करू</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशक के ऑडियो सीधा स्ट्रीम करैत अछि. साइलेंस ट्रिमिंग आ वॉल्यूम बूस्ट केवल एहि फोन पर लागू होइत अछि ।</string>
     <string name="brink_label_sort">प्रकार</string>
-    <string name="brink_label_speaker_controls">स्पीकर नियंत्रण</string>
-    <string name="brink_label_speakers_on_this_wi_fi">एहि Wi-Fi पर स्पीकर</string>
-    <string name="brink_label_stop_and_continue_on_phone">रुकि कऽ फोन पर आगू बढ़ू</string>
     <string name="brink_label_stop_import">आयात बंद करू</string>
     <string name="brink_label_unhide">अनछुप करब</string>
     <string name="brink_label_use_mobile_data">मोबाइल डाटा के प्रयोग करू</string>

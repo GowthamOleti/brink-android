@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Weka alamisho kwenye nafasi ya sasa</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Weka alamisho kwenye kifungu hiki</string>
     <string name="brink_ui_brink_orange_248b5d">Machungwa ya Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink huendelea pale kipaza sauti kilipoishia</string>
     <string name="brink_ui_business_d6663d">Biashara</string>
     <string name="brink_ui_by_day_d27d4f">Kwa siku</string>
     <string name="brink_ui_by_show_745e67">Kwa podikasti</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Binafsi → Mipangilio → Hamisha OPML (au Leta na kuhamisha). Chagua faili hapa.</string>
     <string name="brink_ui_phone_storage_e53bf8">Hifadhi ya simu</string>
     <string name="brink_ui_play_9507b9">Cheza %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Cheza kipindi kwanza</string>
     <string name="brink_ui_play_chapter_5dee12">Cheza sura ya %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Cheza kwenye Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Cheza au sitisha</string>
     <string name="brink_ui_play_podcast_94aeb8">Cheza podikasti</string>
     <string name="brink_ui_play_selected_next_042ed2">Cheza vilivyochaguliwa vifuatavyo</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">Faili ya nje ya mtandao haikuweza kuhifadhiwa. Jaribu kupakua tena.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">Mchapishaji hakuweza kutoa sauti.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">Kiungo cha mchapishaji kilielekeza upya mara nyingi mno.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Kipindi hiki hakina sauti ya wavuti ambayo Sonos inaweza kutiririsha</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Orodha hii ya podikasti haikuweza kupakia.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Kipengee hiki kilichohifadhiwa cha foleni hakipo tena kwenye maktaba yako.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Podikasti hii haipo tena kwenye maktaba yako.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Acha kupenda</string>
     <string name="brink_ui_unlike_episode_562aaf">Acha kupenda kipindi</string>
     <string name="brink_ui_unplayed_count_44c362">Idadi ya ambavyo havijachezwa</string>
-    <string name="brink_ui_updating_3ab0d7">Inasasisha…</string>
     <string name="brink_ui_use_app_default_b42026">Tumia chaguomsingi la programu</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Hutumia folda. Hariri orodha ya kucheza ili kubadilisha podikasti zake.</string>
     <string name="brink_ui_variable_speed_fefa7c">Kasi inayobadilika</string>

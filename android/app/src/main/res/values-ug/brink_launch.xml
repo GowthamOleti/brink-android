@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">ئاستىغا يۆتكەڭ</string>
     <string name="brink_label_move_to_top">ئۈستىگە يۆتكەڭ</string>
     <string name="brink_label_new">يېڭى</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos ياڭراتقۇ تېپىلمىدى. بۇ تېلېفوننىڭ ئوخشاش ئىكەنلىكىنى جەزملەشتۈرۈڭ Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$d نىڭ %1$d تەكشۈرۈلگەن · %3$d كەينىدىن · %4$d ئىشلەتكىلى بولمايدۇ</string>
     <string name="brink_label_page">Page %1$d</string>
     <string name="brink_label_played_inactive">قويۇلدى: %1$s · ئاكتىپسىز: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">قۇر</string>
     <string name="brink_label_saved_at">%1$s دا ساقلاندى</string>
     <string name="brink_label_saved_moments">%1$d دەقىقىلەرنى تېجەپ قالدى</string>
-    <string name="brink_label_search_again">قايتا ئىزدەڭ</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s سېكۇنت</string>
     <string name="brink_label_select_episodes">بۆلەكلەرنى تاللاڭ</string>
     <string name="brink_label_selected">%1$d تاللانغان</string>
     <string name="brink_label_share_podcasts">ئورتاقلىشىش %1$d podcast</string>
     <string name="brink_label_show">Show</string>
     <string name="brink_label_shuffle_up_next">«كېيىنكى» تىزىملىكىنى ئارىلاشتۇرۇش</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos نەشرىياتنىڭ ئاۋازىنى بىۋاسىتە تارقىتىدۇ. جىمجىتلىقنى قىسقارتىش ۋە ئاۋازنى ئاشۇرۇش پەقەت بۇ تېلېفوندىلا قوللىنىلىدۇ.</string>
     <string name="brink_label_sort">تەرتىپلەش</string>
-    <string name="brink_label_speaker_controls">ياڭراتقۇ كونترول قىلىدۇ</string>
-    <string name="brink_label_speakers_on_this_wi_fi">بۇ Wi-Fi تورىدىكى ياڭراتقۇلار</string>
-    <string name="brink_label_stop_and_continue_on_phone">توختىتىپ تېلېفوندا داۋاملاشتۇرۇش</string>
     <string name="brink_label_stop_import">ئىمپورت قىلىشنى توختىتىڭ</string>
     <string name="brink_label_unhide">Unhide</string>
     <string name="brink_label_use_mobile_data">كۆچمە سانلىق مەلۇماتلارنى ئىشلىتىڭ</string>

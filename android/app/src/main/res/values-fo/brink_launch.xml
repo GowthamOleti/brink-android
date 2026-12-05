@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Flyt til botnin</string>
     <string name="brink_label_move_to_top">Flyt til toppin</string>
     <string name="brink_label_new">Nýgjgur</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Eingin Sonos hátalari funnin. Ansa eftir, at henda telefonin er á sama Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d av %2$d kannað · %3$d fylgt · %4$d ikki tøkt</string>
     <string name="brink_label_page">Síða %1$d</string>
     <string name="brink_label_played_inactive">Spælt: %1$s · Óvirkið: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Røðir</string>
     <string name="brink_label_saved_at">Goymt á %1$s</string>
     <string name="brink_label_saved_moments">%1$d bjargaðar løtur .</string>
-    <string name="brink_label_search_again">Leita aftur</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekund</string>
     <string name="brink_label_select_episodes">Vel sendingar</string>
     <string name="brink_label_selected">%1$d valt</string>
     <string name="brink_label_share_podcasts">Deil %1$d podvarp</string>
     <string name="brink_label_show">Vísa</string>
     <string name="brink_label_shuffle_up_next">Blanda bíðirøðina</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos stroymir ljóðið hjá útgevaranum beinleiðis. Tøgn trimming og styrkiøking eru bert galdandi á hesi telefonini.</string>
     <string name="brink_label_sort">Slag</string>
-    <string name="brink_label_speaker_controls">Stýringar av hátalarum</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Hátalarar á hesum Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Steðga á og halt áfram á telefon</string>
     <string name="brink_label_stop_import">Steðga innflutningi</string>
     <string name="brink_label_unhide">Avdúka</string>
     <string name="brink_label_use_mobile_data">Brúka fartelefon data</string>

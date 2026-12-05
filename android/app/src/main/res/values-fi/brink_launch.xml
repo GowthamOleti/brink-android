@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">Siirrä alas</string>
     <string name="brink_label_move_to_top">Siirrä ylös</string>
     <string name="brink_label_new">Uusi</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos kaiutinta ei löytynyt. Varmista, että tämä puhelin on samassa Wi-Fi:ssa.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d / %2$d tarkistettu · %3$d seurattu · %4$d ei saatavilla</string>
     <string name="brink_label_page">Sivu %1$d</string>
     <string name="brink_label_played_inactive">Toistettu: %1$s · Ei-aktiivinen: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">Rivit</string>
     <string name="brink_label_saved_at">Tallennettu %1$s</string>
     <string name="brink_label_saved_moments">%1$d tallennettuja hetkiä</string>
-    <string name="brink_label_search_again">Etsi uudelleen</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s sekuntia</string>
     <string name="brink_label_select_episodes">Valitse jaksot</string>
     <string name="brink_label_selected">%1$d valittu</string>
     <string name="brink_label_share_podcasts">Jaa %1$d podcasteja</string>
     <string name="brink_label_show">Ohjelma</string>
     <string name="brink_label_shuffle_up_next">Sekoita Seuraavaksi-jono</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos suoratoistaa julkaisijan äänen suoraan. Hiljaisuuden trimmaus ja äänenvoimakkuuden lisääminen koskevat vain tätä puhelinta.</string>
     <string name="brink_label_sort">Järjestellä</string>
-    <string name="brink_label_speaker_controls">Kaiuttimen säätimet</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Kaiuttimet tässä Wi-Fi-verkossa</string>
-    <string name="brink_label_stop_and_continue_on_phone">Pysäytä ja jatka puhelimessa</string>
     <string name="brink_label_stop_import">Lopeta tuonti</string>
     <string name="brink_label_unhide">Näytä</string>
     <string name="brink_label_use_mobile_data">Käytä mobiilidataa</string>

@@ -256,7 +256,6 @@
     <string name="brink_label_move_to_bottom">దిగువకు తరలించండి</string>
     <string name="brink_label_move_to_top">పైకి తరలించు</string>
     <string name="brink_label_new">కొత్తది</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos స్పీకర్లు కనుగొనబడలేదు. ఈ ఫోన్ అదే Wi-Fiలో ఉందని నిర్ధారించుకోండి.</string>
     <string name="brink_label_of_checked_followed_unavailable">%2$dలో %1$d తనిఖీ చేయబడింది · %3$d అనుసరించబడింది · %4$d అందుబాటులో లేదు</string>
     <string name="brink_label_page">పేజీ %1$d</string>
     <string name="brink_label_played_inactive">ప్లే చేసినవి: %1$s · నిష్క్రియం: %2$s</string>
@@ -270,18 +269,13 @@
     <string name="brink_label_rows">వరుసలు</string>
     <string name="brink_label_saved_at">%1$s వద్ద సేవ్ చేయబడింది</string>
     <string name="brink_label_saved_moments">%1$d క్షణాలు సేవ్ చేయబడ్డాయి</string>
-    <string name="brink_label_search_again">మళ్లీ వెతకండి</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s సెకన్లు</string>
     <string name="brink_label_select_episodes">ఎపిసోడ్‌లను ఎంచుకోండి</string>
     <string name="brink_label_selected">%1$d ఎంపిక చేయబడింది</string>
     <string name="brink_label_share_podcasts">%1$d పాడ్‌క్యాస్ట్‌లను భాగస్వామ్యం చేయండి</string>
     <string name="brink_label_show">పాడ్‌కాస్ట్</string>
     <string name="brink_label_shuffle_up_next">“తదుపరి”ని షఫుల్ చేయండి</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos పబ్లిషర్ ఆడియోను నేరుగా ప్రసారం చేస్తుంది. సైలెన్స్ ట్రిమ్మింగ్ మరియు వాల్యూమ్ బూస్ట్ ఈ ఫోన్‌లో మాత్రమే వర్తిస్తాయి.</string>
     <string name="brink_label_sort">క్రమబద్ధీకరించు</string>
-    <string name="brink_label_speaker_controls">స్పీకర్ నియంత్రణలు</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ఈ Wi-Fiలోని స్పీకర్‌లు</string>
-    <string name="brink_label_stop_and_continue_on_phone">ఫోన్‌లో ఆపి కొనసాగించండి</string>
     <string name="brink_label_stop_import">దిగుమతిని ఆపండి</string>
     <string name="brink_label_unhide">దాచడం తీసివేయి</string>
     <string name="brink_label_use_mobile_data">మొబైల్ డేటాను ఉపయోగించండి</string>

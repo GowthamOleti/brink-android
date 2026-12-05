@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">གཤམ་ལ་སྤོ་བ།</string>
     <string name="brink_label_move_to_top">མགོ་ལ་སྤོ་བ།</string>
     <string name="brink_label_new">གསར</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">སྐད་ཆ་བཤད་མཁན་ Sonos མ་རྙེད། ཁ་པར་འདི་ Wi-Fi གཅིག་པ་ཡིན་པར་ངེས་པར་དུ་བྱེད་དགོས།</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d ནས་ %2$d ཞིབ་བཤེར་བྱས། · %3$d རྗེས་འཇུག་ · %4$d མེད།</string>
     <string name="brink_label_page">ཤོག་ངོས།%1$d</string>
     <string name="brink_label_played_inactive">བཏང་ཟིན་: %1$s · འགུལ་མེད་: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">གྲལ་རིམ།</string>
     <string name="brink_label_saved_at">%1$s ལ་ཉར་ཚགས་བྱས།</string>
     <string name="brink_label_saved_moments">%1$d བསྐྱབས་པའི་དུས་སྐབས།</string>
-    <string name="brink_label_search_again">བསྐྱར་དུ་བཙལ།</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$sསྐར་ཆ།</string>
     <string name="brink_label_select_episodes">ལེ་ཚན་འདེམས།</string>
     <string name="brink_label_selected">%1$d བདམས་པ།</string>
     <string name="brink_label_share_podcasts">བརྗེ་རེས་ %1$d པོད་ཁཱསཊ།</string>
     <string name="brink_label_show">མངོན་སྟོན</string>
     <string name="brink_label_shuffle_up_next">\"རྗེས་མ\"ཡི་གོ་རིམ་བསྲེ།</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos དཔེ་སྐྲུན་ཁང་གི་སྒྲ་ཐད་ཀར་གཏོང་བ་རེད། ཁུ་སིམ་མེར་གཅོད་པ་དང་སྒྲ་ཆེ་རུ་གཏོང་བ་དེ་ཁ་པར་འདི་ལ་རྐྱངམ་གཅིག་འཇུག་ཐུབ།</string>
     <string name="brink_label_sort">རིགས</string>
-    <string name="brink_label_speaker_controls">སྒྲོག་མཁན་ཚོད་འཛིན།</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Wi-Fi འདིའི་ཐོག་གི་སྒྲ་སྒམ།</string>
-    <string name="brink_label_stop_and_continue_on_phone">མཚམས་འཇོག་དང་ཁ་པར་མུ་མཐུད་དུ་བསྐྱོད།</string>
     <string name="brink_label_stop_import">ནང་འདྲེན་མཚམས་འཇོག་པ།</string>
     <string name="brink_label_unhide">གསང་བ་ཕྱེ་བ།</string>
     <string name="brink_label_use_mobile_data">སྒུལ་བདེའི་གྲངས་གཞི་བེད་སྤྱོད།</string>

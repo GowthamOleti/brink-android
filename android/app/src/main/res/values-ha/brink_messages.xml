@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">Duk zazzagewar tana nan</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">Sababbin zazzagewa za su adana a katin SD</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">Sababbin zazzagewa za su adana a ma\'ajiyar waya</string>
-    <string name="brink_msg_playing_on_a1b4b9">Ana kunnawa a %1$s</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">Ba a iya kunnawa a %1$s ba</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">Lasifikar ba ta amsa ba</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">Ba a iya ƙirƙirar jerin podcast ɗin ba.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">Ba a iya ƙirƙirar katin ba.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">Ba a iya ƙirƙirar lambar QR ba.</string>

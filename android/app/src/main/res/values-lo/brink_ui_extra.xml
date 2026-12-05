@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">ບຸກມາກຕຳແໜ່ງປັດຈຸບັນ</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">ບຸກມາກຕອນນີ້</string>
     <string name="brink_ui_brink_orange_248b5d">ສີສົ້ມ Brink</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink ຈະສືບຕໍ່ຈາກບ່ອນທີ່ລຳໂພງຢຸດ</string>
     <string name="brink_ui_business_d6663d">ທຸລະກິດ</string>
     <string name="brink_ui_by_day_d27d4f">ຕາມມື້</string>
     <string name="brink_ui_by_show_745e67">ຕາມລາຍການ</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">ສ່ວນຕົວ → ການຕັ້ງຄ່າ → ສົ່ງອອກ OPML (ຫຼື ນຳເຂົ້າ ແລະ ສົ່ງອອກ). ເລືອກໄຟລ໌ຢູ່ບ່ອນນີ້.</string>
     <string name="brink_ui_phone_storage_e53bf8">ບ່ອນຈັດເກັບຂໍ້ມູນຂອງໂທລະສັບ</string>
     <string name="brink_ui_play_9507b9">ຫຼິ້ນ %1$s</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">ຫຼິ້ນຕອນໃດໜຶ່ງກ່ອນ</string>
     <string name="brink_ui_play_chapter_5dee12">ຫຼິ້ນບົດທີ %1$d</string>
-    <string name="brink_ui_play_on_sonos_ee7407">ຫຼິ້ນຢູ່ Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">ຫຼິ້ນ ຫຼື ຢຸດຊົ່ວຄາວ</string>
     <string name="brink_ui_play_podcast_94aeb8">ຫຼິ້ນພອດແຄສຕ໌</string>
     <string name="brink_ui_play_selected_next_042ed2">ຫຼິ້ນທີ່ເລືອກຕໍ່ໄປ</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">ບັນທຶກໄຟລ໌ອອບລາຍບໍ່ໄດ້. ລອງດາວໂຫຼດໃໝ່.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">ຜູ້ເຜີຍແຜ່ບໍ່ສາມາດໃຫ້ສຽງໄດ້.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">ລິ້ງຂອງຜູ້ເຜີຍແຜ່ປ່ຽນເສັ້ນທາງຫຼາຍເກີນໄປ.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">ຕອນນີ້ບໍ່ມີສຽງເວັບທີ່ Sonos ສາມາດສະຕຣີມໄດ້</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">ໂຫຼດລາຍການພອດແຄສຕ໌ນີ້ບໍ່ໄດ້.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">ລາຍການຄິວທີ່ບັນທຶກໄວ້ນີ້ບໍ່ຢູ່ໃນຄັງຂອງທ່ານອີກແລ້ວ.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">ລາຍການນີ້ບໍ່ຢູ່ໃນຄັງຂອງທ່ານອີກແລ້ວ.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">ເລີກມັກ</string>
     <string name="brink_ui_unlike_episode_562aaf">ເລີກມັກຕອນ</string>
     <string name="brink_ui_unplayed_count_44c362">ຈຳນວນທີ່ຍັງບໍ່ໄດ້ຫຼິ້ນ</string>
-    <string name="brink_ui_updating_3ab0d7">ກຳລັງອັບເດດ…</string>
     <string name="brink_ui_use_app_default_b42026">ໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງແອັບ</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ໃຊ້ໂຟນເດີ. ແກ້ໄຂເພລລິດເພື່ອປ່ຽນລາຍການຂອງມັນ.</string>
     <string name="brink_ui_variable_speed_fefa7c">ຄວາມໄວປ່ຽນແປງໄດ້</string>

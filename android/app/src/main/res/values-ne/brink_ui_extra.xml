@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">हालको स्थान बुकमार्क गर्नुहोस्</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">यो अंश बुकमार्क गर्नुहोस्</string>
     <string name="brink_ui_brink_orange_248b5d">Brink सुन्तला</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">स्पिकर जहाँ रोकिएको थियो Brink त्यहीँबाट सुरु गर्छ</string>
     <string name="brink_ui_business_d6663d">व्यापार</string>
     <string name="brink_ui_by_day_d27d4f">दिनअनुसार</string>
     <string name="brink_ui_by_show_745e67">शोअनुसार</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">व्यक्तिगत → सेटिङ → OPML निर्यात गर्नुहोस् (वा आयात र निर्यात)। फाइल यहाँ छान्नुहोस्।</string>
     <string name="brink_ui_phone_storage_e53bf8">फोन भण्डारण</string>
     <string name="brink_ui_play_9507b9">%1$s बजाउनुहोस्</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">पहिले एउटा एपिसोड बजाउनुहोस्</string>
     <string name="brink_ui_play_chapter_5dee12">अध्याय %1$d बजाउनुहोस्</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos मा बजाउनुहोस्</string>
     <string name="brink_ui_play_or_pause_fe13ca">बजाउनुहोस् वा रोक्नुहोस्</string>
     <string name="brink_ui_play_podcast_94aeb8">पडकास्ट बजाउनुहोस्</string>
     <string name="brink_ui_play_selected_next_042ed2">छानिएका अर्कोमा बजाउनुहोस्</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">अफलाइन फाइल सुरक्षित गर्न सकिएन। डाउनलोड पुनः प्रयास गर्नुहोस्।</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">प्रकाशकले अडियो उपलब्ध गराउन सकेनन्।</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">प्रकाशकको लिङ्क धेरै पटक रिडिरेक्ट भयो।</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">यो एपिसोडमा Sonos ले स्ट्रिम गर्न सक्ने वेब अडियो छैन</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">यो पडकास्ट सूची लोड हुन सकेन।</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">यो सुरक्षित लाइन प्रविष्टि अब तपाईंको पुस्तकालयमा छैन।</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">यो शो अब तपाईंको पुस्तकालयमा छैन।</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">नपराउनुहोस्</string>
     <string name="brink_ui_unlike_episode_562aaf">एपिसोड नपराउनुहोस्</string>
     <string name="brink_ui_unplayed_count_44c362">नसुनिएकाको सङ्ख्या</string>
-    <string name="brink_ui_updating_3ab0d7">अपडेट हुँदैछ…</string>
     <string name="brink_ui_use_app_default_b42026">एपको पूर्वनिर्धारित प्रयोग गर्नुहोस्</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">फोल्डर प्रयोग गर्छ। यसका शो बदल्न प्लेलिस्ट सम्पादन गर्नुहोस्।</string>
     <string name="brink_ui_variable_speed_fefa7c">परिवर्तनशील गति</string>

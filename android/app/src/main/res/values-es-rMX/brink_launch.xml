@@ -267,7 +267,6 @@
     <string name="brink_label_move_to_bottom">Mover al final</string>
     <string name="brink_label_move_to_top">Mover al principio</string>
     <string name="brink_label_new">Nuevo</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">No se encontraron altavoces Sonos. Asegúrese de que este teléfono esté en el mismo Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d comprobados · %3$d seguidos · %4$d no disponibles</string>
     <string name="brink_label_page">Página %1$d</string>
     <string name="brink_label_played_inactive">Reproducido: %1$s · Inactivo: %2$s</string>
@@ -281,18 +280,13 @@
     <string name="brink_label_rows">Filas</string>
     <string name="brink_label_saved_at">Guardado en %1$s</string>
     <string name="brink_label_saved_moments">%1$d momentos guardados</string>
-    <string name="brink_label_search_again">Buscar de nuevo</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segundos</string>
     <string name="brink_label_select_episodes">Seleccionar episodios</string>
     <string name="brink_label_selected">%1$d seleccionado</string>
     <string name="brink_label_share_podcasts">Compartir %1$d podcasts</string>
     <string name="brink_label_show">Mostrar</string>
     <string name="brink_label_shuffle_up_next">Mezclar Up Next</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos transmite el audio del editor directamente. El recorte de silencio y el aumento de volumen se aplican solo en este teléfono.</string>
     <string name="brink_label_sort">Clasificar</string>
-    <string name="brink_label_speaker_controls">Controles de altavoz</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altavoces en esta red Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Detener y continuar en el teléfono</string>
     <string name="brink_label_stop_import">Detener importación</string>
     <string name="brink_label_unhide">Mostrar</string>
     <string name="brink_label_use_mobile_data">Usar datos móviles</string>

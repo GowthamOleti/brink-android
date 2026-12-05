@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">தற்போதைய இடத்தை புக்மார்க் செய்</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">இந்தப் பகுதியை புக்மார்க் செய்</string>
     <string name="brink_ui_brink_orange_248b5d">Brink ஆரஞ்சு</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">ஸ்பீக்கர் நிறுத்திய இடத்திலிருந்து Brink தொடரும்</string>
     <string name="brink_ui_business_d6663d">வணிகம்</string>
     <string name="brink_ui_by_day_d27d4f">நாள் வாரியாக</string>
     <string name="brink_ui_by_show_745e67">ஷோ வாரியாக</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Personal → அமைப்புகள் → OPML ஏற்றுமதி (அல்லது இறக்குமதி &amp; ஏற்றுமதி). கோப்பை இங்கே தேர்ந்தெடுக்கவும்.</string>
     <string name="brink_ui_phone_storage_e53bf8">ஃபோன் சேமிப்பகம்</string>
     <string name="brink_ui_play_9507b9">%1$s ஐ இயக்கு</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">முதலில் ஓர் எபிசோடை இயக்கவும்</string>
     <string name="brink_ui_play_chapter_5dee12">அத்தியாயம் %1$d ஐ இயக்கு</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Sonos-இல் இயக்கு</string>
     <string name="brink_ui_play_or_pause_fe13ca">இயக்கு அல்லது இடைநிறுத்து</string>
     <string name="brink_ui_play_podcast_94aeb8">பாட்காஸ்டை இயக்கு</string>
     <string name="brink_ui_play_selected_next_042ed2">தேர்ந்தெடுத்தவற்றை அடுத்து இயக்கு</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">ஆஃப்லைன் கோப்பைச் சேமிக்க முடியவில்லை. பதிவிறக்கத்தை மீண்டும் முயலவும்.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">வெளியீட்டாளரால் ஆடியோவை வழங்க முடியவில்லை.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">வெளியீட்டாளரின் இணைப்பு பலமுறை திசைதிருப்பப்பட்டது.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">இந்த எபிசோடில் Sonos ஸ்ட்ரீம் செய்யக்கூடிய வலை ஆடியோ இல்லை</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">இந்தப் பாட்காஸ்ட் பட்டியலை ஏற்ற முடியவில்லை.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">இந்தச் சேமிக்கப்பட்ட வரிசை உள்ளீடு இனி உங்கள் நூலகத்தில் இல்லை.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">இந்த ஷோ இனி உங்கள் நூலகத்தில் இல்லை.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">விரும்பாதே</string>
     <string name="brink_ui_unlike_episode_562aaf">எபிசோடை விரும்பாதே</string>
     <string name="brink_ui_unplayed_count_44c362">இயக்காதவற்றின் எண்ணிக்கை</string>
-    <string name="brink_ui_updating_3ab0d7">புதுப்பிக்கிறது…</string>
     <string name="brink_ui_use_app_default_b42026">இயல்பு ஆப் அமைப்பைப் பயன்படுத்து</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">ஒரு கோப்புறையைப் பயன்படுத்துகிறது. ஷோக்களை மாற்ற பிளேலிஸ்ட்டைத் திருத்தவும்.</string>
     <string name="brink_ui_variable_speed_fefa7c">மாறுபடும் வேகம்</string>

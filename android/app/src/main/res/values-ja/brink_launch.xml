@@ -215,7 +215,6 @@
     <string name="brink_label_move_to_bottom">一番下に移動</string>
     <string name="brink_label_move_to_top">先頭に移動</string>
     <string name="brink_label_new">新着</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos スピーカーが見つかりません。この電話機が同じ Wi-Fi にあることを確認してください。</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d / %2$d がチェック済み · %3$d がフォロー中 · %4$d が利用不可</string>
     <string name="brink_label_page">ページ %1$d</string>
     <string name="brink_label_played_inactive">再生済み: %1$s · 非アクティブ: %2$s</string>
@@ -229,18 +228,13 @@
     <string name="brink_label_rows">行</string>
     <string name="brink_label_saved_at">%1$sに保存されました</string>
     <string name="brink_label_saved_moments">%1$d 件の保存された瞬間</string>
-    <string name="brink_label_search_again">再検索</string>
     <string name="brink_label_seconds">%1$s～%2$s・%3$s秒</string>
     <string name="brink_label_select_episodes">エピソードを選択</string>
     <string name="brink_label_selected">%1$dを選択しました</string>
     <string name="brink_label_share_podcasts">%1$d ポッドキャストを共有する</string>
     <string name="brink_label_show">番組</string>
     <string name="brink_label_shuffle_up_next">再生キューをシャッフル</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos は、発行者の音声を直接ストリーミングします。サイレント トリミングと音量ブーストはこの電話機にのみ適用されます。</string>
     <string name="brink_label_sort">並べ替え</string>
-    <string name="brink_label_speaker_controls">スピーカーコントロール</string>
-    <string name="brink_label_speakers_on_this_wi_fi">このWi-Fiのスピーカー</string>
-    <string name="brink_label_stop_and_continue_on_phone">停止してスマートフォンで続ける</string>
     <string name="brink_label_stop_import">インポートを停止</string>
     <string name="brink_label_unhide">表示</string>
     <string name="brink_label_use_mobile_data">モバイルデータを使用する</string>

@@ -237,7 +237,6 @@
     <string name="brink_label_move_to_bottom">Mou cap a baix</string>
     <string name="brink_label_move_to_top">Mou a dalt</string>
     <string name="brink_label_new">Nou</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">No s\'han trobat Sonos parlants. Assegureu-vos que aquest telèfon estigui al mateix Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d marcat · %3$d seguit · %4$d no disponible</string>
     <string name="brink_label_page">Pàgina %1$d</string>
     <string name="brink_label_played_inactive">Reproduït: %1$s · Inactiu: %2$s</string>
@@ -251,18 +250,13 @@
     <string name="brink_label_rows">Files</string>
     <string name="brink_label_saved_at">Desat a %1$s</string>
     <string name="brink_label_saved_moments">%1$d moments guardats</string>
-    <string name="brink_label_search_again">Cerca de nou</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s segons</string>
     <string name="brink_label_select_episodes">Selecciona episodis</string>
     <string name="brink_label_selected">%1$d seleccionat</string>
     <string name="brink_label_share_podcasts">Comparteix %1$d podcasts</string>
     <string name="brink_label_show">Programa</string>
     <string name="brink_label_shuffle_up_next">Barreja «Tot seguit»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos transmet directament l\'àudio de l\'editor. La retallada de silenci i l\'augment de volum només s\'apliquen en aquest telèfon.</string>
     <string name="brink_label_sort">Ordena</string>
-    <string name="brink_label_speaker_controls">Controls dels altaveus</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altaveus en aquesta xarxa Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Atura i continua al telèfon</string>
     <string name="brink_label_stop_import">Atura la importació</string>
     <string name="brink_label_unhide">Mostra</string>
     <string name="brink_label_use_mobile_data">Utilitzeu dades mòbils</string>

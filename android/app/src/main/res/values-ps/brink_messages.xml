@@ -77,9 +77,6 @@
     <string name="brink_msg_all_downloads_are_already_there_42fa27">ټول ډاونلوډونه مخکې شتون لري</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">نوي ډاونلوډونه به د SD کارت کې ثبت شي</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">نوي ډاونلوډونه به د تلیفون په ذخیره کې ثبت شي</string>
-    <string name="brink_msg_playing_on_a1b4b9">په %1$s کې غږېږي</string>
-    <string name="brink_msg_couldn_t_play_on_229ced">په %1$s کې ونه غږېد</string>
-    <string name="brink_msg_the_speaker_didn_t_respond_f98648">سپیکر ځواب ورنکړ</string>
     <string name="brink_msg_the_podcast_list_could_not_be_created_0b0ea2">د پوډکاسټونو لیست جوړ نه شو.</string>
     <string name="brink_msg_the_card_could_not_be_created_adcaa3">کارت جوړ نه شو.</string>
     <string name="brink_msg_the_qr_code_could_not_be_created_1c0bf5">د QR کوډ جوړ نه شو.</string>

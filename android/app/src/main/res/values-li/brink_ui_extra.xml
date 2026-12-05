@@ -40,7 +40,6 @@
     <string name="brink_ui_bookmark_current_position_1a8553">Hudige positie es boekmerk opslaon</string>
     <string name="brink_ui_bookmark_this_passage_de8d01">Dees passage es boekmerk opslaon</string>
     <string name="brink_ui_brink_orange_248b5d">Brink-oranje</string>
-    <string name="brink_ui_brink_picks_up_where_the_speaker_stopped_f4cd3f">Brink gaon wiejer woe de speaker stopde</string>
     <string name="brink_ui_business_d6663d">Zakelik</string>
     <string name="brink_ui_by_day_d27d4f">Per daag</string>
     <string name="brink_ui_by_show_745e67">Per show</string>
@@ -225,9 +224,7 @@
     <string name="brink_ui_personal_settings_export_opml_or_import_64fd71">Persoonlik → Instellinge → OPML exportere (of Importere en exportere). Kees ‘t bestand hei.</string>
     <string name="brink_ui_phone_storage_e53bf8">Telefoonopslag</string>
     <string name="brink_ui_play_9507b9">%1$s aafspele</string>
-    <string name="brink_ui_play_an_episode_first_cbdbc5">Spiel eerst ‘ne aaflevering aaf</string>
     <string name="brink_ui_play_chapter_5dee12">Hoofstök %1$d aafspele</string>
-    <string name="brink_ui_play_on_sonos_ee7407">Aafspele op Sonos</string>
     <string name="brink_ui_play_or_pause_fe13ca">Aafspele of pauzere</string>
     <string name="brink_ui_play_podcast_94aeb8">Podcast aafspele</string>
     <string name="brink_ui_play_selected_next_042ed2">Selectie es volgende aafspele</string>
@@ -315,7 +312,6 @@
     <string name="brink_ui_the_offline_file_could_not_be_saved_retr_429fcf">‘t Offline bestand kos neet opgeslage waere. Probeer de download opnuuj.</string>
     <string name="brink_ui_the_publisher_couldn_t_provide_the_audio_46be38">De oetgever kos de audio neet leveren.</string>
     <string name="brink_ui_the_publisher_s_link_redirected_too_many_001d30">De link van de oetgever is te vaak doorverwezen.</string>
-    <string name="brink_ui_this_episode_has_no_web_audio_sonos_can_3d7f0e">Dees aaflevering haet gein webaudio dat Sonos kin streame</string>
     <string name="brink_ui_this_podcast_list_could_not_load_568fe8">Dees podcastlies kos neet gelaje waere.</string>
     <string name="brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b">Dit opgeslage wachtrijitem is neet mie in diech biebliotéék.</string>
     <string name="brink_ui_this_show_is_no_longer_in_your_library_1bde5a">Dees show is neet mie in diech biebliotéék.</string>
@@ -337,7 +333,6 @@
     <string name="brink_ui_unlike_e4fc40">Neet mie lik</string>
     <string name="brink_ui_unlike_episode_562aaf">Aaflevering neet mie lik</string>
     <string name="brink_ui_unplayed_count_44c362">Aantal neet-aafgespeeld</string>
-    <string name="brink_ui_updating_3ab0d7">Bijwerke…</string>
     <string name="brink_ui_use_app_default_b42026">App-standaard gebroeke</string>
     <string name="brink_ui_uses_a_folder_edit_the_playlist_to_chang_7e479d">Gebroek ‘ne map. Bewirk de afspeellies um de shows te wijzige.</string>
     <string name="brink_ui_variable_speed_fefa7c">Variabele snelheid</string>

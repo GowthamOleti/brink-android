@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">ផ្លាស់ទីទៅបាត</string>
     <string name="brink_label_move_to_top">ផ្លាស់ទីទៅកំពូល</string>
     <string name="brink_label_new">ថ្មី។</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">រកមិនឃើញឧបករណ៍បំពងសម្លេង Sonos ទេ។ សូមប្រាកដថាទូរសព្ទនេះនៅលើដូចគ្នា Wi-Fi។</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d នៃ %2$d បានពិនិត្យ · %3$d បានធ្វើតាម · %4$d មិនអាចប្រើបាន</string>
     <string name="brink_label_page">ទំព័រ %1$d</string>
     <string name="brink_label_played_inactive">បានចាក់៖ %1$s · អសកម្ម៖ %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">ជួរដេក</string>
     <string name="brink_label_saved_at">បានរក្សាទុកនៅ %1$s</string>
     <string name="brink_label_saved_moments">%1$d ពេលវេលាដែលបានរក្សាទុក</string>
-    <string name="brink_label_search_again">ស្វែងរកម្តងទៀត</string>
     <string name="brink_label_seconds">%1$s – %2$s · %3$s វិនាទី</string>
     <string name="brink_label_select_episodes">ជ្រើសរើសភាគ</string>
     <string name="brink_label_selected">%1$d បានជ្រើសរើស</string>
     <string name="brink_label_share_podcasts">ចែករំលែក %1$d ផតខាស</string>
     <string name="brink_label_show">បង្ហាញ</string>
     <string name="brink_label_shuffle_up_next">សាប់ «បន្ទាប់»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ផ្សាយសំឡេងរបស់អ្នកបោះពុម្ពផ្សាយដោយផ្ទាល់។ ការកាត់បន្ថយភាពស្ងៀមស្ងាត់ និងការបង្កើនកម្រិតសំឡេងអនុវត្តតែលើទូរសព្ទនេះប៉ុណ្ណោះ។</string>
     <string name="brink_label_sort">តម្រៀប</string>
-    <string name="brink_label_speaker_controls">ការគ្រប់គ្រងឧបករណ៍បំពងសំឡេង</string>
-    <string name="brink_label_speakers_on_this_wi_fi">ឧបករណ៍បំពងសំឡេងនៅលើ Wi-Fi នេះ</string>
-    <string name="brink_label_stop_and_continue_on_phone">ឈប់ ហើយបន្តនៅលើទូរសព្ទ</string>
     <string name="brink_label_stop_import">បញ្ឈប់ការនាំចូល</string>
     <string name="brink_label_unhide">លាក់</string>
     <string name="brink_label_use_mobile_data">ប្រើទិន្នន័យចល័ត</string>

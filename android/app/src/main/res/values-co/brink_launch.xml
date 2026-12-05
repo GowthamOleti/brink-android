@@ -245,7 +245,6 @@
     <string name="brink_label_move_to_bottom">Sposta in fondu</string>
     <string name="brink_label_move_to_top">Sposta in cima</string>
     <string name="brink_label_new">Novu</string>
-    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nisun parlante Sonos trovu. Assicuratevi chì stu telefunu hè nantu à u listessu Wi-Fi.</string>
     <string name="brink_label_of_checked_followed_unavailable">%1$d di %2$d verificatu · %3$d seguitu · %4$d indisponibile</string>
     <string name="brink_label_page">Pagina %1$d</string>
     <string name="brink_label_played_inactive">Ripruduttu: %1$s · Inattivu: %2$s</string>
@@ -259,18 +258,13 @@
     <string name="brink_label_rows">Righe</string>
     <string name="brink_label_saved_at">Salvatu à %1$s</string>
     <string name="brink_label_saved_moments">%1$d mumenti salvati</string>
-    <string name="brink_label_search_again">Ricerca di novu</string>
     <string name="brink_label_seconds">%1$s - %2$s · %3$s seconde</string>
     <string name="brink_label_select_episodes">Selezziunà episodi</string>
     <string name="brink_label_selected">%1$d sceltu</string>
     <string name="brink_label_share_podcasts">Condividi %1$d podcasts</string>
     <string name="brink_label_show">Mostra</string>
     <string name="brink_label_shuffle_up_next">Mischjà «In fila»</string>
-    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos trasmette direttamente l\'audio di l\'editore. Silenziu trimming è vulume boost applicà solu nant\'à stu telefonu.</string>
     <string name="brink_label_sort">Sorte</string>
-    <string name="brink_label_speaker_controls">Cuntrolli di parlante</string>
-    <string name="brink_label_speakers_on_this_wi_fi">Altoparlanti nant\'à stu Wi-Fi</string>
-    <string name="brink_label_stop_and_continue_on_phone">Ferma è cuntinueghja nant\'à u telefonu</string>
     <string name="brink_label_stop_import">Arresta l\'importazione</string>
     <string name="brink_label_unhide">Unhide</string>
     <string name="brink_label_use_mobile_data">Utilizà i dati mobili</string>
