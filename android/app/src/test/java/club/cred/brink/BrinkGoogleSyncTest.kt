@@ -215,6 +215,51 @@ class BrinkGoogleSyncTest {
         assertEquals(listOf("b"), BrinkCollectionsStore.decode(untimed).folders.filter { "show" in it.showIds }.map { it.id })
     }
 
+    @Test fun aStalePhoneCannotReplaceTheOtherPhonesUpNext() {
+        fun document(current: String, position: Long, queue: List<String>, queueAt: Long, playheadAt: Long) = metadata()
+            .put("queue", JSONArray(queue))
+            .put("playback", PlaybackSnapshot(current, queue, position).json())
+            .put(BrinkSyncEditTimes.FIELD, JSONObject().put(BrinkSyncEditTimes.QUEUE, queueAt).put(BrinkSyncEditTimes.PLAYHEAD, playheadAt))
+        val base = document("old", 0, listOf("a", "b", "c"), 100, 100)
+        // The real phone queued x and y, finished a and is on "rogan". A stale phone started c by accident, later.
+        val real = document("rogan", 140_000, listOf("x", "y", "b", "c"), 5_000, 5_000)
+        val stale = document("c", 0, listOf("a", "b"), 9_000, 9_000)
+        for ((here, there) in listOf(stale to real, real to stale)) {
+            val merged = BrinkCloudLibraryMerge.metadata(base, here, there)
+            val queue = merged.getJSONArray("queue").let { rows -> List(rows.length()) { rows.getString(it) } }
+            // The stale phone's start is the newest playhead edit; the episode it displaced waits at the top of Up Next.
+            assertEquals("c", merged.getJSONObject("playback").getString("current"))
+            assertEquals(listOf("rogan", "b", "x", "y"), queue)
+            assertEquals(queue, merged.getJSONObject("playback").getJSONArray("queue").let { rows -> List(rows.length()) { rows.getString(it) } })
+        }
+        // Only one phone changed Up Next: that phone's queue is taken whole, as before.
+        val onlyReal = BrinkCloudLibraryMerge.metadata(base, base, real)
+        assertEquals(JSONArray(listOf("x", "y", "b", "c")).toString(), onlyReal.getJSONArray("queue").toString())
+    }
+
+    @Test fun mergedQueuesKeepAdditionsDropRemovalsAndFollowTheNewerOrder() {
+        val base = listOf("a", "b", "c", "d")
+        assertEquals(listOf("d", "b", "e", "f"),
+            BrinkCloudLibraryMerge.mergeQueues(base, listOf("d", "b", "c", "e"), listOf("b", "d", "f"), remoteFirst = false))
+        assertEquals(listOf("b", "d", "f", "e"),
+            BrinkCloudLibraryMerge.mergeQueues(base, listOf("d", "b", "c", "e"), listOf("b", "d", "f"), remoteFirst = true))
+    }
+
+    @Test fun playbackWritesTimeTheQueueAndPlayheadApart() {
+        val store = BrinkPlaybackStore(context)
+        store.save(PlaybackSnapshot("one", listOf("two"), 0))
+        val first = BrinkStorage.syncEditTimes(context)
+        assertTrue(first.has(BrinkSyncEditTimes.QUEUE) && first.has(BrinkSyncEditTimes.PLAYHEAD))
+        Thread.sleep(25)
+        store.save(PlaybackSnapshot("one", listOf("two"), 5_000))
+        val moved = BrinkStorage.syncEditTimes(context)
+        assertEquals(first.getLong(BrinkSyncEditTimes.QUEUE), moved.getLong(BrinkSyncEditTimes.QUEUE))
+        assertTrue(moved.getLong(BrinkSyncEditTimes.PLAYHEAD) > first.getLong(BrinkSyncEditTimes.PLAYHEAD))
+        Thread.sleep(25)
+        store.save(PlaybackSnapshot("one", listOf("two", "three"), 5_000))
+        assertTrue(BrinkStorage.syncEditTimes(context).getLong(BrinkSyncEditTimes.QUEUE) > moved.getLong(BrinkSyncEditTimes.QUEUE))
+    }
+
     @Test fun editsAreTimedButApplyingASyncVersionKeepsItsTimes() {
         val native = BrinkStorage.preferences(context, "brink-native")
         val before = System.currentTimeMillis()

@@ -48,6 +48,8 @@ internal object BrinkStorage {
     private var editTimesReplaced = false
     /** Set while another phone's linked-library change is applied: its edit time, not this moment, dates the write. */
     private var appliedEditAt = 0L
+    /** Fields a store named as edited in this transaction, beyond what its record names imply. */
+    private val markedFields = linkedSetOf<String>()
     private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "playback-position", "download-owner", "catalog-format")
     private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/") || name.startsWith("archive-v1/")
     private fun catalogRecord(name: String): Boolean = name == "catalog" || name.startsWith("catalog-v3/")
@@ -509,6 +511,7 @@ internal object BrinkStorage {
                 changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false
                 editTimesReplaced = false
                 appliedEditAt = 0
+                markedFields.clear()
             }
         }
     }
@@ -554,13 +557,21 @@ internal object BrinkStorage {
             key.startsWith("collections-v1/smart/") -> add("smartPlaylists")
             key == "collections-v1/manifest" -> { add("folders"); add("smartPlaylists") }
             key.startsWith(BrinkBookmarkFolderStore.PREFIX) -> add(BrinkBookmarkFolderStore.DOCUMENT_FIELD)
+            key == "playback-position" -> add(BrinkSyncEditTimes.PLAYHEAD)
         }
+        addAll(markedFields)
         if ("metered" in changes["brink-downloads"].orEmpty()) add("meteredDownloads")
     }
 
     private fun stampEdits(db: SQLiteDatabase, fields: Set<String>, at: Long) {
         for (field in fields) db.execSQL("INSERT INTO google_sync_edits(field, at) VALUES(?, ?) " +
             "ON CONFLICT(field) DO UPDATE SET at = max(at, excluded.at)", arrayOf<Any>(field, at))
+    }
+
+    /** Names a sync document field this transaction edits that its record alone does not identify. */
+    internal fun markEdited(field: String) {
+        check(transactionActive) { "An edited field needs a transaction" }
+        markedFields += field
     }
 
     /** Dates this transaction's writes with another phone's edit time instead of now. Must run inside a transaction. */

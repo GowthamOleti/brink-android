@@ -98,16 +98,31 @@ internal object BrinkCloudLibraryMerge {
         val localQueue = local.optJSONArray("queue")
         val remoteQueue = remote.optJSONArray("queue")
         val baseQueue = base?.opt("queue")
-        val queueFromLocal = base != null && !same(baseQueue, localQueue) && (same(baseQueue, remoteQueue) || !same(localQueue, remoteQueue))
-        val playheadFromLocal = base != null && !same(playhead(base), playhead(local)) &&
-            (same(playhead(base), playhead(remote)) || !same(playhead(local), playhead(remote)))
-        val queueSource = if (queueFromLocal || remoteQueue == null || base == null && remote.optJSONObject("playback") == null) local else remote
+        val localPlayhead = playhead(local)
+        val remotePlayhead = playhead(remote)
+        val playheadConflict = base != null && remote.optJSONObject("playback") != null && !same(playhead(base), localPlayhead) &&
+            !same(playhead(base), remotePlayhead) && !same(localPlayhead, remotePlayhead)
+        val playheadFromLocal = if (playheadConflict) times.compareStrict(BrinkSyncEditTimes.PLAYHEAD) <= 0 else
+            base != null && !same(playhead(base), localPlayhead)
         val playheadSource = if (playheadFromLocal || remote.optJSONObject("playback") == null) local else remote
         val playback = playheadSource.optJSONObject("playback")
         val current = playback?.takeUnless { it.isNull("current") }?.optString("current")
-        val queue = queueSource.getJSONArray("queue").let { rows ->
-            JSONArray().apply { for (i in 0 until rows.length()) rows.getString(i).takeIf { it != current }?.let(::put) }
+        val ordered: List<String> = when {
+            remoteQueue == null || base == null && remote.optJSONObject("playback") == null -> ids(localQueue)
+            base == null -> ids(remoteQueue)
+            same(baseQueue, remoteQueue) || same(localQueue, remoteQueue) -> ids(localQueue)
+            same(baseQueue, localQueue) -> ids(remoteQueue)
+            // Both phones changed Up Next: keep every episode either one added, drop every episode either one removed,
+            // and take the order of the phone that edited it last.
+            else -> mergeQueues(ids(baseQueue as? JSONArray), ids(localQueue), ids(remoteQueue),
+                remoteFirst = times.compareStrict(BrinkSyncEditTimes.QUEUE) > 0)
+        }.let { rows ->
+            // The other phone's current episode, when it lost the playhead, waits at the top of Up Next instead of vanishing.
+            val displaced = (if (playheadSource === local) remotePlayhead else localPlayhead)
+                ?.takeUnless { it.isNull("current") }?.optString("current")?.takeIf { playheadConflict && it.isNotEmpty() && it != current }
+            if (displaced == null || displaced in rows) rows else listOf(displaced) + rows
         }
+        val queue = JSONArray().apply { ordered.forEach { if (it != current) put(it) } }
         result.put("queue", queue)
         if (playback != null) {
             result.put("playback", JSONObject().apply {
@@ -131,6 +146,24 @@ internal object BrinkCloudLibraryMerge {
         val merged = ids(result)
         val guarded = BrinkDuplicateFollowMerge.guardFollowed(ids(local), ids(remote), merged, identity)
         if (guarded.size != merged.size) result.put("followed", JSONArray(guarded.toList()))
+    }
+
+    private fun ids(rows: JSONArray?): List<String> =
+        if (rows == null) emptyList() else List(rows.length()) { rows.getString(it) }.distinct()
+
+    /**
+     * Up Next changed on both phones since they last agreed. An episode either phone removed stays removed and one
+     * either phone added is kept, so a phone with a stale queue cannot replace the other's. Order follows the phone
+     * that edited last, and the other phone's additions follow in their own order.
+     */
+    internal fun mergeQueues(base: List<String>, local: List<String>, remote: List<String>, remoteFirst: Boolean): List<String> {
+        val baseSet = base.toHashSet(); val localSet = local.toHashSet(); val remoteSet = remote.toHashSet()
+        fun kept(id: String) = if (id in baseSet) id in localSet && id in remoteSet else true
+        val (first, second) = if (remoteFirst) remote to local else local to remote
+        val result = LinkedHashSet<String>()
+        first.filterTo(result, ::kept)
+        second.filterTo(result, ::kept)
+        return result.toList()
     }
 
     /** The current episode and its position, without the queue the playback snapshot also carries. */

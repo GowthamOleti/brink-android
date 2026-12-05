@@ -14,6 +14,16 @@ internal class BrinkSyncEditTimes(private val local: JSONObject?, private val re
         return time(remote, field) > time(local, field)
     }
 
+    /**
+     * Which phone edited [field] later, by that field's own time only: positive for the other phone, negative for this
+     * one, zero for a tie or when either phone has no time for it.
+     */
+    fun compareStrict(field: String): Int {
+        val mine = (local?.opt(field) as? Number)?.toLong() ?: return 0
+        val theirs = (remote?.opt(field) as? Number)?.toLong() ?: return 0
+        return theirs.compareTo(mine)
+    }
+
     /** Each field's newest edit on either phone, published with the merged version. */
     fun merged(): JSONObject = JSONObject().apply {
         for (times in listOfNotNull(local, remote)) times.keys().forEach { field ->
@@ -25,6 +35,10 @@ internal class BrinkSyncEditTimes(private val local: JSONObject?, private val re
     companion object {
         const val FIELD = "editedAt"
         const val ANY = "*"
+        /** Up Next order and membership. */
+        const val QUEUE = "queue"
+        /** The current episode and its position. */
+        const val PLAYHEAD = "playhead"
         val NONE = BrinkSyncEditTimes(null, null)
 
         /** brink-native preference keys stored under the same name in the sync document. */
