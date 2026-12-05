@@ -1,5 +1,30 @@
 # Android beta release gates — December 1, 2026
 
+## Next build: cloud sync on (December 5, after build 6)
+
+Cloud automation is on by default for phone builds, the Play beta included. Google sign-in requests Drive permission
+and connects live sync, automatic Drive backups and restore on sign-in; Library Backup is no longer a required step.
+Restore on a phone that already has data merges instead of opening a review. A sync head the server lost is
+republished from the phone that last synced it. Sync sessions renew quietly in their last 7 days. Before release,
+verify on the Play install: two phones editing the same library, a reinstall restoring by sign-in alone, Drive
+declined, a wrong-account sign-in, and Wi-Fi only on mobile data.
+
+## December 5 build 6 scope
+
+The phone candidate uses Google sign-in for identity and manual Google Drive backups. Sign-in does not request Drive consent or recover a library. In **Profile → Account → Library Backup**, connect Drive, save with **Back up now**, or choose a dated Drive version to preview and restore. Tags distinguish new manual backups, tagged scheduled backups, older library sync copies, and Drive copies without a source tag. Local export, iPhone backup file import, and Android system recovery remain available.
+
+The phone beta disables live Android and linked iPhone library sync, recurring Drive snapshots, and automatic cloud restore. It cancels previously scheduled cloud jobs and keeps existing snapshots available for manual restore. Check that an upgrade with Drive previously connected does not upload or apply cloud changes without an action. On the exact Play install, verify Google sign-in, Drive decline and reconnection, one verified manual backup, and restore of the selected date and source on a second device.
+
+`Brink-0.1.1-6-play-signed.aab` is archived in Brink Beta Ops. Its SHA-256 is `10145d6039d41ceacb10ee30e37aa41cc03589c37673c41f236ac5842bd4c09a`. The upload certificate, Google OAuth client, Play Billing configuration, and RevenueCat configuration match build 5. Bundletool confirmed `com.brinkpod.app`, version code 6 and 16 KB packaging. The four 64-bit native libraries passed ELF alignment checks. Release lint, 1,294 phone tests, 46 Wear tests, 4 TV tests, and Automotive compilation passed. One optional phone test was skipped. The pre-existing launch localization check remains open. Play review and physical acceptance are still pending.
+
+## December 4 Play Console and source update
+
+Closed testing → Alpha contains the signed **0.1.1 (5)** draft with an attached bundle and English release notes. The track is inactive. The Android support email, HTTPS website and beta feedback address are saved. The app-ads answer is saved for review. Brink’s Android player plays publisher-provided media and opens YouTube links externally. The verified build 5 bundle has no in-app ad SDK or advertising ID permission.
+
+The current Android source is **0.1.1 (6)**. New Apple sign-in is hidden by default and Google sign-in no longer opens Drive consent automatically. The draft on Play still has build 5 behavior. Use a signed build 6 to validate the new flow, then update the Closed draft and recheck its app disclosures. Internal 0.1.1 (2) remains the latest live build.
+
+Open items are the approved tester cohort, intended age groups, IARC terms and questionnaire, reviewer access for account and Brink+ features, the live Android privacy and account-deletion pages, and final Data safety. A Play install, disposable-account sign-in and deletion, licensed Brink+ checkout and restore, a Drive restore on a second device, and a physical low-end pass remain unverified. See the [December 4 app audit](ANDROID_M3E_DESIGN_AUDIT_2026_12_03.md#december-4-source-audit-and-implementation).
+
 Play's Internal track shows **0.1.1 (2)** active for `com.brinkpod.app`. The separate development package is `club.cred.brink`. Internal availability is not a closed beta, a waitlist invitation, a production review, or a device pass. Do not reconstruct or re-upload build 1.
 
 ## Scope update
@@ -7,6 +32,8 @@ Play's Internal track shows **0.1.1 (2)** active for `com.brinkpod.app`. The sep
 Android–iOS live sync and cross-platform handoff work are deferred. Preserve work in progress, but do not include post-build-4 sync changes in this candidate. Use signed Android 0.1.1 (4) for the next owner-only internal pass once the exact Play account, version availability and audience are confirmed. Internal build 2 remains the last verified distributed build. Native Android Google/Apple login and Play Billing remain in scope, independent of cross-device sync.
 
 ## Before inviting the first closed cohort
+
+The invited phone beta is planned for **December 4 at 6:00 a.m. IST**, with a readiness cutoff at **midnight IST**. Record the Play build number, device model, Android version, and result before sharing the Closed-track opt-in. Use a separate release check for TV, Wear, and Automotive.
 
 1. **Install the actual Play build.** On the owner’s enrolled Android device, use the [Internal opt-in](https://play.google.com/apps/internaltest/4701246447913705558) and confirm 0.1.1 (4) once available there, the Play installer, and Play signing identity. An install of the currently distributed build 2 does not count for build 4. A locally debug-resigned derivative is useful for packaging QA but cannot validate auth, billing or Play distribution.
 2. **Guest and playback.** Clean guest onboarding, follow/import, stream, download, airplane-mode resume, queue restore and media-key skips after a long pause. Prior Pixel validation was on a different candidate; the intermittent MP3 decoder error after a long pause is not closed. Rerun streaming and offline cases with a real device, and verify the same episode, playhead, and queue survive recovery.
@@ -16,7 +43,7 @@ Android–iOS live sync and cross-platform handoff work are deferred. Preserve w
 
 ## December 3 readiness run
 
-Build 4 is the current **archived, signed Android-only candidate**. Local exact-artifact checks and 1,310 host tests are recorded in [core parity QA](ANDROID_CORE_PARITY_QA_2026_12_01.md); the physical Pixel and signed Play path are still open. Build 3 is historical evidence only.
+Build 4 was the December 3 signed Android-only candidate. Local artifact checks and 1,310 host tests for build 4 are recorded in [core parity QA](ANDROID_CORE_PARITY_QA_2026_12_01.md). The physical Pixel and signed Play path are still open. Build 3 is historical evidence.
 
 Build 3 is a local signed candidate, not an installed or distributed build. Compared with build 2 it includes the dashboard-verified Google RevenueCat public SDK configuration, same Play upload certificate, and the local long-pause playback recovery changes. The new opt-in Gradle flag `-Pbrink.requireRevenueCat=true` rejects a RevenueCat release without the Play package and SDK key. No key is checked in. Release lint and bundle validation passed; 1,258 phone, 46 Wear and 4 TV host tests passed, and Automotive assembled. The separate synthetic large-library probe passed with 28,520 episodes; merge was about 1.15 seconds and apply about 1.48 seconds on the Mac test runner, not a low-memory device benchmark. Build 3's bundle configuration and native library alignment were both verified statically; Play-generated splits and actual 16 KB runtime are still open.
 
@@ -42,6 +69,8 @@ Do not treat the date as evidence. Recommend no-go for external testers if real 
 
 See [device screen coverage](ANDROID_DEVICE_SCREEN_COVERAGE.md), [Apple acceptance](ANDROID_APPLE_SIGN_IN_RELEASE.md) and [Play Console checklist](play-console/CONSOLE_DRAFT.md). This does not authorize promotion, invitations, declarations or any iOS changes.
 
-## December 1 account-deletion review
+## Account-deletion status
 
-No in-app deletion action was found in the current phone source; the Console draft has no verified public request URL. Existing sign-out and a backend endpoint are not evidence of a working request path. [Google Play requires both an in-app entry point and a public web request route](https://support.google.com/googleplay/android-developer/answer/13327111) for apps with account creation. The public policy could not be read with the web reader; that alone does not establish that the site is down. See the [account-deletion handoff](play-console/ANDROID_ACCOUNT_DELETION_DRAFT.md) for the proposed route and acceptance checks. No changes to the signed artifact, site, or Console.
+The current phone source offers **Delete account** under **Profile → Account** to users signed in with Google or Apple. Verify the action and server-side cleanup with disposable identities on the signed Play candidate. The public request URL still needs to be confirmed for the Play Console draft. See the [account-deletion handoff](play-console/ANDROID_ACCOUNT_DELETION_DRAFT.md) for the proposed route and acceptance checks.
+
+The archived, signed 0.1.1 (4) bundle contains the Play Billing permission and RevenueCat SDK configuration. Its resource table lacks the native account-deletion UI introduced on the source branch. Use build 4 for owner-only smoke testing while the Closed candidate's deletion path and public request page are validated.

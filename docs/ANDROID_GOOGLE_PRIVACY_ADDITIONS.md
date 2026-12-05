@@ -22,18 +22,27 @@ including its Limited Use requirements.
 
 ## Optional Google Drive backups
 
-Google Drive backup is a separate, optional connection. Brink requests access only
+Google Drive backup is a separate, optional connection. On the Android phone beta, choose
+**Connect Google Drive** in **Library Backup** and approve the permission to view saved versions
+or make a backup. Signing in to Brink does not open Drive or restore a library. Brink requests access only
 to its own hidden application-data folder in your Drive. It cannot browse your other
 Drive files with this permission. When you back up your library, a recovery snapshot
 is uploaded directly from your device to Google Drive. It contains the saved library,
 listening progress and preferences shown in the backup preview. It can contain private
-podcast feed addresses; treat these snapshots as personal data. Imported audio bytes,
-downloaded episode files and Google sign-in details are not included in the snapshot.
+podcast feed addresses. Downloaded podcast copies and Google sign-in details are excluded.
+If you turn on **Back up imported audio**, Brink can also store copies of audio files you
+imported. Turning this off stops new audio uploads and can leave copies in earlier backups.
 
-Automatic backups are opt-in and subject to Android's background scheduling. Brink
-normally retains the latest three successful snapshots; additional snapshots can
-remain if cleanup fails. Google stores these snapshots under its own terms and privacy
-policy. Brink does not add end-to-end encryption to Drive backups.
+In the Android phone beta, Brink uploads a Drive backup when you choose **Back up now**.
+Brink keeps the latest three verified snapshots per installation and the latest snapshot of
+each day within the latest seven days of saved versions. Additional versions can remain if
+cleanup fails. You can choose a saved version by its date and source before restoring it.
+Google stores the backups under its terms and privacy policy. Brink does not add end-to-end
+encryption to Drive backups.
+
+Android may also back up a trimmed library using the device’s system backup settings.
+Android device-to-device transfer can include the local library database. Both paths exclude
+Brink’s Google profile and Drive connection settings.
 
 ## Paired watch copies
 
@@ -46,9 +55,13 @@ the phone's copy is managed separately.
 
 ## Disconnecting and deleting data
 
-Signing out removes Brink's saved Google profile and session from this device,
-stops automatic Drive backups, and attempts to revoke the corresponding session and
-Drive authorization. Signing out does not delete the Brink account. Your local podcast library
+On Android, open **Profile → Account → Delete account** to request deletion of your
+Brink account and its associated server data. The app confirms the request and can
+show that cleanup is still in progress. If you have already uninstalled Brink,
+use the public account-deletion request page once its address is published.
+
+Signing out removes Brink's saved Google profile and session from this device and attempts
+to revoke the corresponding session and Drive authorization. Signing out does not delete the Brink account. Your local podcast library
 and existing Drive snapshots are retained. Disconnecting Drive likewise stops future
 backups without deleting existing snapshots. You can remove the app's hidden Drive
 data using Google Drive's application-management settings. You can also revoke Brink's
