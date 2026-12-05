@@ -47,6 +47,25 @@ class BrinkCastSearchTest {
         assertTrue(BrinkRemoteEpisodes.url("a b&c", "us").contains("term=a+b%26c") && BrinkRemoteEpisodes.url("x", "us").contains("entity=podcastEpisode"))
     }
 
+    @Test fun directoryEpisodesKeepOnlyAShortPlainSummary() {
+        val long = "Word ".repeat(400)
+        val rows = BrinkRemoteEpisodes.parse(JSONObject().put("results", JSONArray()
+            .put(row().put("description", "  Line one\n\n line   two ")).put(row(guid = "g2").put("shortDescription", long))).toString())
+        assertEquals("Line one line two", rows[0].summary)
+        assertTrue(rows[1].summary.length in 590..BrinkRemoteEpisodes.SUMMARY_LIMIT && !rows[1].summary.endsWith(" "))
+        assertEquals("", BrinkRemoteEpisodes.parse(JSONObject().put("results", JSONArray().put(row())).toString()).single().summary)
+    }
+
+    @Test fun directoryEpisodeIdMatchesTheIdTheFeedParserStores() {
+        val xml = """<rss><channel><title>Hard Fork</title><item><title>One</title><guid>g1</guid><enclosure url="https://cdn.example.com/1.mp3"/></item><item><title>Two</title><enclosure url="https://cdn.example.com/2.mp3"/></item></channel></rss>"""
+        val feed = "https://feed.example.com/rss"
+        val parsed = BrinkFeedParser.parse(xml, Show("feed-x", "Podcast", "", "Podcast", "", R.drawable.brink_podcast_placeholder, emptyList(), feed))
+        assertEquals(parsed.episodes.first { it.guid == "g1" }.id, BrinkRemoteEpisodes.expectedId(feed, "g1", "https://cdn.example.com/1.mp3"))
+        // Without a guid the audio URL names the episode.
+        assertEquals(parsed.episodes.first { it.guid.isEmpty() }.id, BrinkRemoteEpisodes.expectedId(feed, "", "https://cdn.example.com/2.mp3"))
+        assertNull(BrinkRemoteEpisodes.expectedId(feed, "", ""))
+    }
+
     @Test fun directoryEpisodesHideLibraryCopiesAndFollowTheCategory() {
         val rows = BrinkRemoteEpisodes.parse(JSONObject().put("results", JSONArray().put(row()).put(row(guid = "g2", audio = "https://cdn.example.com/2.mp3"))).toString())
         val local = listOf(Episode("x", "s", "t", "Show", "", "https://cdn.example.com/2.mp3", 1, "", 0))

@@ -88,8 +88,13 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
     val destination = if (readable) read?.takeIf { it.id == id && it.epoch == epoch }?.result ?: EpisodeDestinationState.Loading
         else EpisodeDestinationState.Loading
     val episode = (destination as? EpisodeDestinationState.Ready)?.episode
-    val artworkUrl = episode?.let { brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists) }.orEmpty()
-    val artworkTheme = episode?.let { rememberEdgeArtworkTheme(it.artwork, artworkUrl, holdKey = it.id) }
+    // A directory episode opens before its feed is stored: until the catalog has it, show what Search knew.
+    val pending = state.pendingEpisode?.takeIf { it.id == id && episode == null }
+    DisposableEffect(id) { onDispose { model.leavePendingEpisode(id) } }
+    val artworkUrl = episode?.let { brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists) } ?: pending?.row?.artworkUrl.orEmpty()
+    val artworkTheme = if (episode != null || pending != null) {
+        rememberEdgeArtworkTheme(episode?.artwork ?: R.drawable.brink_podcast_placeholder, artworkUrl, holdKey = id)
+    } else null
     val colors = artworkTheme?.colors ?: MaterialTheme.colorScheme
     val listState = key(id) { rememberLazyListState() }
     // The page scrolls from the very top under floating buttons; it counts as scrolled once the artwork has left
@@ -108,7 +113,10 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
                         is EpisodeDestinationState.Ready -> key(id) {
                             BrinkEpisodePage(destination.episode, artworkUrl, listState, scrolled, state, model, dismiss, onShow, play, playAt, handoffPosition)
                         }
-                        else -> BrinkEpisodePlaceholder(destination, dismiss, onLibrary, onRetry = { retry++ })
+                        // A read can fail while the feed's own write lands; the catalog version then reads it again.
+                        else -> if (pending != null) BrinkPendingEpisodePage(pending, listState, scrolled, dismiss,
+                            onRetry = { model.retryPendingEpisode() })
+                        else BrinkEpisodePlaceholder(destination, dismiss, onLibrary, onRetry = { retry++ })
                     }
                     // This page is its own window above the app's snackbar, so its messages ("Episode archived" with
                     // Undo, "Download added", "Added to Up Next") were never seen here.
@@ -179,6 +187,71 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
                         }
                     }
                     EpisodeDestinationState.Loading, is EpisodeDestinationState.Ready -> Unit
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A directory episode's page while its publisher feed loads: the search row's artwork, show, title, date, length
+ * and short summary, with the notes still loading. Nothing here can play yet, so it has no actions.
+ */
+@Composable
+private fun BrinkPendingEpisodePage(pending: BrinkPendingEpisode, listState: LazyListState, scrolled: Boolean,
+    onBack: () -> Unit, onRetry: () -> Unit) {
+    val row = pending.row
+    val feedback = LocalBrinkFeedback.current
+    val metadata = listOfNotNull(
+        row.publishedAt.takeIf { it > 0 }?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(it)) },
+        row.durationMs.takeIf { it > 0 }?.let(::brinkDuration),
+    ).joinToString(" · ")
+    BoxWithConstraints(Modifier.brinkReadableWidth().clipToBounds()) {
+        val wide = brinkArtworkDetailCoverWidth(maxWidth, LocalConfiguration.current.screenHeightDp.dp, LocalDensity.current.fontScale) != null
+        val notes: @Composable () -> Unit = {
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
+                if (pending.failed) {
+                    Text(stringResource(R.string.brink_ui_details_could_not_load_try_again_34eebc),
+                        style = MaterialTheme.typography.bodyLarge)
+                    FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); onRetry() }, shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.brink_ui_retry_942087))
+                    }
+                } else {
+                    Row(Modifier.brinkLoadingSemantics(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                        BrinkInlineLoadingIndicator(size = 20.dp)
+                        Text(stringResource(R.string.brink_ui_loading_episode_168ec0), style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (row.summary.isNotBlank()) Text(row.summary, style = MaterialTheme.typography.bodyLarge)
+                if (!pending.failed) BrinkTextSkeleton(paragraphs = if (row.summary.isBlank()) 2 else 1)
+            }
+        }
+        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(
+            bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300,
+        )) {
+            stickyHeader(key = "episode-toolbar") {
+                BrinkArtworkDetailToolbar(onBack = onBack, topInset = LocalBrinkPageTopInset.current, scrolled = scrolled)
+            }
+            item(key = "episode-header") {
+                BrinkArtworkDetailHeader(R.drawable.brink_podcast_placeholder, row.artworkUrl, showPlaceholder = true,
+                    wideAlignment = Alignment.Top) { modifier, sideBySide ->
+                    Column(modifier) {
+                        Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+                            if (row.showTitle.isNotBlank()) Text(row.showTitle, style = MaterialTheme.typography.labelLargeEmphasized,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(row.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized)
+                            if (metadata.isNotEmpty()) Text(metadata, style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (sideBySide) Box(Modifier.padding(top = BrinkSpacing.space300)) { notes() }
+                    }
+                }
+            }
+            if (!wide) item(key = "episode-notes") {
+                Box(Modifier.padding(start = BrinkSpacing.space300, end = BrinkSpacing.space300, top = BrinkSpacing.space300)) {
+                    notes()
                 }
             }
         }

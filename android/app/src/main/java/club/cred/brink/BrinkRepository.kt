@@ -313,6 +313,14 @@ class BrinkRepository(context: Context) {
         } finally { if (identity.isInitialized()) identity.value.close() }
     }
 
+    /**
+     * The ID [addFeed] gives a feed's episode: the parser hashes the stored feed URL with the guid, or the audio URL
+     * when there is none. Null for an unusable feed URL. Apple's audio URL can differ from the enclosure, so callers
+     * still match the stored episode and follow its real ID.
+     */
+    internal fun expectedEpisodeId(feedUrl: String, guid: String, audio: String): String? =
+        runCatching { https(feedUrl) }.getOrNull()?.let { BrinkRemoteEpisodes.expectedId(it, guid, audio) }
+
     /** Pocket Casts "Import OPML from URL": bounded download, then the same OPML parser as file import. */
     suspend fun opmlFeeds(url: String): List<String> = cancellablePublisherRequest { register ->
         BrinkFeedParser.parseOpml(fetch(url, register))

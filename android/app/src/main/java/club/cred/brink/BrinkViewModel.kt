@@ -92,6 +92,8 @@ data class BrinkState(
     val youtubePlayback: BrinkYouTubePlayback? = null,
     /** Start time from an opened brink:// link, offered as "Play from" on that episode's page (never autoplayed). */
     val linkStart: Pair<String, Long>? = null,
+    /** A directory episode whose page is open while its publisher feed loads; one small search row. */
+    val pendingEpisode: BrinkPendingEpisode? = null,
     /** A share card, QR code or clip is being prepared. */
     val sharing: Boolean = false,
     /** Recent search terms, newest first; device-local and excluded from backups. */
@@ -866,18 +868,50 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     /** Resolve an inbound link by feed + guid/audio in the library, else from the publisher feed without following it. */
     private var episodeResolution: Job? = null
     private var episodeResolutionGeneration = 0L
-    internal fun cancelEpisodeResolution() {
+    /** Opens the real episode if its feed gave it another ID than expected; dropped with [BrinkState.pendingEpisode]. */
+    private var pendingEpisodeOpen: ((String) -> Unit)? = null
+    internal fun cancelEpisodeResolution() = cancelEpisodeResolution(keepPending = false)
+    private fun cancelEpisodeResolution(keepPending: Boolean) {
         ++episodeResolutionGeneration
         episodeResolution?.cancel()
         episodeResolution = null
-        mutableState.update { if (it.linkStart == null) it else it.copy(linkStart = null) }
+        if (!keepPending) pendingEpisodeOpen = null
+        mutableState.update {
+            if (it.linkStart == null && (keepPending || it.pendingEpisode == null)) it
+            else it.copy(linkStart = null, pendingEpisode = if (keepPending) it.pendingEpisode else null)
+        }
     }
-    /** True while a tapped directory episode or link is still being looked up; Back then drops it and stays put. */
-    internal val openingEpisode: Boolean get() = episodeResolution?.isActive == true
-    /** Opens a directory episode: from the library when followed, otherwise by loading its publisher feed. */
-    internal fun openRemoteEpisode(row: BrinkRemoteEpisode, open: (String) -> Unit) = resolveLink(row.request, open = open)
-    internal fun resolveLink(link: BrinkShareLinks.Request, openShow: (String) -> Unit = {}, open: (String) -> Unit) {
-        cancelEpisodeResolution()
+    /**
+     * True while a tapped directory episode or link is still being looked up with nothing on screen for it yet; Back
+     * then drops it and stays put. Once its page is open (a directory episode opens at once), the page owns Back and
+     * the feed keeps loading after it closes, so Back on the page underneath must not be swallowed to cancel it.
+     */
+    internal val openingEpisode: Boolean get() = episodeResolution?.isActive == true && !episodeResolutionShowsPage
+    @Volatile private var episodeResolutionShowsPage = false
+    /**
+     * Opens a directory episode: from the library when followed, otherwise by loading its publisher feed. Loading
+     * a large feed took 5–9 s with nothing on screen, so a show outside the library opens the episode page at once
+     * with what Search already knows, and the page fills in when the feed is stored.
+     */
+    internal fun openRemoteEpisode(row: BrinkRemoteEpisode, open: (String) -> Unit) = resolveLink(row.request, preview = row, open = open)
+    /** Tries a failed directory episode again from its open page. */
+    internal fun retryPendingEpisode() {
+        val pending = mutableState.value.pendingEpisode?.takeIf { it.failed } ?: return
+        val open = pendingEpisodeOpen ?: return
+        // The page stays as it is, back to loading; opening it again would rebuild it and drop this retry.
+        mutableState.update { it.copy(pendingEpisode = pending.copy(failed = false)) }
+        resolveLink(pending.row.request, preview = pending.row, retrying = pending.id, open = open)
+    }
+    /** Its page closed: a late answer must not reopen it. The feed keeps loading into the catalog. */
+    internal fun leavePendingEpisode(id: String) {
+        if (mutableState.value.pendingEpisode?.id != id) return
+        pendingEpisodeOpen = null
+        mutableState.update { if (it.pendingEpisode?.id == id) it.copy(pendingEpisode = null) else it }
+    }
+    internal fun resolveLink(link: BrinkShareLinks.Request, openShow: (String) -> Unit = {}, preview: BrinkRemoteEpisode? = null,
+        retrying: String? = null, open: (String) -> Unit) {
+        cancelEpisodeResolution(keepPending = retrying != null)
+        episodeResolutionShowsPage = retrying != null
         val ticket = episodeResolutionGeneration
         val epoch = BrinkStorage.restoreEpoch()
         episodeResolution = work {
@@ -895,14 +929,40 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             val local = mutableState.value.shows.firstOrNull { it.feedUrl == request.feedUrl }?.let { show ->
                 readCatalog { app, check -> BrinkCatalogStore.browsePreviews(app, show.id, check).firstOrNull(::matches) }
             }
-            val episode = local ?: run {
-                val show = repository.addFeed(request.feedUrl)
-                readBackgroundCatalogUpdates()
-                readCatalog { app, check -> BrinkCatalogStore.browsePreviews(app, show.id, check).firstOrNull(::matches) }
-            } ?: brinkFail(R.string.brink_ui2_link_episode_gone)
-            if (ticket == episodeResolutionGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+            fun current() = ticket == episodeResolutionGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring
+            // The page opens under the ID the feed parser will give the episode; it reads the catalog again
+            // when the feed is stored, so no second navigation is needed unless the feed disagrees.
+            val pending = if (local == null && preview != null) repository.expectedEpisodeId(preview.feedUrl, preview.guid, preview.audio)
+                ?.let { BrinkPendingEpisode(it, preview) } else null
+            if (pending != null && current()) {
+                pendingEpisodeOpen = open
+                mutableState.update { it.copy(pendingEpisode = pending) }
+                episodeResolutionShowsPage = true
+                if (pending.id != retrying) open(pending.id)
+            }
+            val episode = try {
+                local ?: run {
+                    val show = repository.addFeed(request.feedUrl)
+                    readBackgroundCatalogUpdates()
+                    readCatalog { app, check ->
+                        // One targeted read usually finds it; only a disagreeing ID walks the show's previews.
+                        pending?.let { BrinkCatalogStore.preview(app, it.id) }?.takeIf(::matches)
+                            ?: BrinkCatalogStore.browsePreviews(app, show.id, check).firstOrNull(::matches)
+                    }
+                } ?: brinkFail(R.string.brink_ui2_link_episode_gone)
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                // Keep the open page, with what it already shows, and offer Retry there.
+                if (pending != null && current()) mutableState.update {
+                    if (it.pendingEpisode?.id == pending.id) it.copy(pendingEpisode = pending.copy(failed = true)) else it
+                }
+                throw failure
+            }
+            if (current()) {
                 mutableState.update { it.copy(linkStart = if (request.startMs > 0) episode.id to request.startMs else null) }
-                open(episode.id)
+                if (pending == null) open(episode.id)
+                // Only while that page is still open: closing it means the listener has moved on.
+                else if (episode.id != pending.id && mutableState.value.pendingEpisode?.id == pending.id) open(episode.id)
             }
         }
     }
@@ -2686,9 +2746,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
         var shows = typedShows
         var correction: String? = null
-        for (term in BrinkSearchUnderstanding.alternatives(query, vocabulary).take(2)) {
-            val found = runCatching { repository.search(term, current.shows, region) }
-                .getOrElse { if (it is CancellationException) throw it; emptyList() }
+        // Both retries go out together: one after the other added a whole directory round trip before any show
+        // appeared. They are still taken best first, and the other is dropped once one answers better.
+        val lookups = BrinkSearchUnderstanding.alternatives(query, vocabulary).take(2).map { term ->
+            term to async {
+                runCatching { repository.search(term, current.shows, region) }
+                    .getOrElse { if (it is CancellationException) throw it; emptyList() }
+            }
+        }
+        for ((term, lookup) in lookups) {
+            val found = lookup.await()
             val better = found.isNotEmpty() && (typedShows.isEmpty() ||
                 BrinkSearchUnderstanding.satisfied(term, found.map(Show::title)) && !BrinkSearchUnderstanding.satisfied(query, typedShows.map(Show::title), 1))
             if (better) {
@@ -2697,6 +2764,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 break
             }
         }
+        lookups.forEach { it.second.cancel() }
         var episodes = typedEpisodes.await()
         if (episodes.isEmpty() && correction != null) episodes = episodesFor(correction)
         SearchAnswer(shows, episodes, correction)

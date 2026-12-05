@@ -79,6 +79,8 @@ private enum class SearchResultsFilter { All, Shows, Episodes }
 private data class BrinkSearchPresentation(val query: String? = null, val category: String = "", val results: BrinkSearchResults = BrinkSearchResults())
 /** Typing pause before a local library scan; fast typists never scan intermediate queries. */
 private const val SEARCH_DEBOUNCE_MS = 200L
+/** Shows listed above episodes under All, the top result included; the Shows filter lists every one. */
+private const val SEARCH_SHOW_PREVIEW = 3
 
 @Composable
 internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
@@ -243,12 +245,16 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     val searchFollowActions = remember(discoverActions) {
         BrinkDiscoverActions(open = { openShow(it.id) }, follow = discoverActions.follow, followed = discoverActions.followed)
     }
-    val mixedResults = query.isNotEmpty() && shows.isNotEmpty() && (episodes.isNotEmpty() || directoryEpisodes.isNotEmpty())
-    val activeFilter = if (mixedResults) resultsFilter else SearchResultsFilter.All
-    val hasResults = shows.isNotEmpty() || episodes.isNotEmpty() || directoryEpisodes.isNotEmpty() ||
-        youtubeChannels.isNotEmpty() || linkOwnsResults
     val failure = state.searchError.takeIf { state.searchQuery == requestKey }?.let { stringResource(it) }
-    val loading = !ready || !offline && (state.searching || state.searchQuery != requestKey)
+    val remoteLoading = !offline && (state.searching || state.searchQuery != requestKey)
+    val loading = !ready || remoteLoading
+    val anyEpisodes = episodes.isNotEmpty() || directoryEpisodes.isNotEmpty()
+    // Library episodes are ready within a beat; the directory's shows take seconds and used to land above them,
+    // pushing the episode the listener was reading down the page. Their section is held open while they load.
+    val showsPending = searchable && remoteLoading && failure == null && !linkOwnsResults && anyEpisodes
+    val mixedResults = query.isNotEmpty() && (shows.isNotEmpty() || showsPending) && anyEpisodes
+    val activeFilter = if (mixedResults) resultsFilter else SearchResultsFilter.All
+    val hasResults = shows.isNotEmpty() || anyEpisodes || youtubeChannels.isNotEmpty() || linkOwnsResults
     val retry: () -> Unit = { model.searchRemote(query, immediate = true) }
     val results: LazyListScope.() -> Unit = results@{
         if (query.isEmpty()) {
@@ -330,21 +336,33 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         if (topShow != null) item(key = "top-result-${topShow.id}") {
             BrinkSearchTopResult(topShow, highlight, searchFollowActions)
         }
-        val listedShows = if (topShow != null) shows.drop(1) else shows
-        if (listedShows.isNotEmpty() && activeFilter != SearchResultsFilter.Episodes) {
+        val allShows = if (topShow != null) shows.drop(1) else shows
+        // Beside episodes, All shows a fixed handful of shows (Shows lists them all), so the section is the same
+        // height whether it is loading, holds library matches or holds the directory's answer.
+        val preview = activeFilter == SearchResultsFilter.All && anyEpisodes
+        val listedShows = if (preview) allShows.take((SEARCH_SHOW_PREVIEW - (if (topShow != null) 1 else 0)).coerceAtLeast(0)) else allShows
+        val reservedShows = if (showsPending && topShow == null && activeFilter != SearchResultsFilter.Episodes) {
+            (if (preview) SEARCH_SHOW_PREVIEW else 1) - listedShows.size
+        } else 0
+        if ((listedShows.isNotEmpty() || reservedShows > 0) && activeFilter != SearchResultsFilter.Episodes) {
             item(key = "search-shows-title") {
-                SectionHeading(stringResource(if (topShow != null) R.string.brink_design_search_more_shows else R.string.brink_design_search_shows),
-                    topSpacing = BrinkSpacing.space200)
+                val title = stringResource(if (topShow != null) R.string.brink_design_search_more_shows else R.string.brink_design_search_shows)
+                SectionHeading(title, topSpacing = BrinkSpacing.space200,
+                    action = if (preview && allShows.size > listedShows.size) ({ feedback(BrinkHaptic.Selection); resultsFilter = SearchResultsFilter.Shows }) else null)
             }
             items(listedShows, key = { row -> "show-${row.id}" }) { show ->
                 ShowRow(show, openShow, follow = searchFollowActions, highlight = highlight)
             }
+            // Same footprint as a show row with its follow button, so arrival swaps rows in place.
+            if (reservedShows > 0) item(key = "search-shows-pending") {
+                BrinkRowSkeletons(count = reservedShows, trailing = true)
+            }
         }
-        if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${derived.results.episodeMatches} results") }
+        if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item(key = "search-episodes-title") { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${derived.results.episodeMatches} results") }
         if (activeFilter != SearchResultsFilter.Shows) items(episodes, key = { it.id }) { episode ->
             EpisodeRow(episode, state, { playResult(episode) }, { openShow(episode.showId) }, { model.enqueue(episode) }, { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model)
         }
-        if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty() && directoryEpisodes.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_episodes_from_all_podcasts_415fef), "${directoryEpisodes.size} results") }
+        if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty() && directoryEpisodes.isNotEmpty()) item(key = "search-directory-title") { SectionHeading(stringResource(R.string.brink_ui_episodes_from_all_podcasts_415fef), "${directoryEpisodes.size} results") }
         if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty()) items(directoryEpisodes, key = { "directory:" + it.feedUrl + "|" + it.guid.ifBlank { it.audio } }) { row ->
             // The card already heads the row with the show name; the details line is date and length only.
             val details = listOfNotNull(

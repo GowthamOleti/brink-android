@@ -128,4 +128,36 @@ class BrinkSearchPolicyTest {
         assertFalse(transcript.acceptsFailure(textTicket, java.io.IOException("Pre-restore result")))
     }
 
+    @Test fun compactMatchingIgnoresSpacesButKeepsWordBreaks() {
+        assertEquals(0, BrinkSearchPolicy.compactIndexOf("hard fork", "hardfork"))
+        assertEquals(4, BrinkSearchPolicy.compactIndexOf("the hard fork show", "hardfork"))
+        assertEquals(0, BrinkSearchPolicy.compactIndexOf("hardfork", "hardfork"))
+        // The match must end on a word break: "hard for kids" is not Hard Fork.
+        assertEquals(-1, BrinkSearchPolicy.compactIndexOf("hard for kids", "hardfork"))
+        assertEquals(-1, BrinkSearchPolicy.compactIndexOf("ahard fork", "hardfork"))
+        assertNull(BrinkSearchPolicy.compactQuery("ab c"))
+        assertEquals("hardfork", BrinkSearchPolicy.compactQuery("hard fork"))
+    }
+    @Test fun squashedPunctuatedAndAccentedNamesFindTheShowAndItsEpisodes() {
+        BrinkSearchPolicy.clearIndex()
+        val hardFork = show("hard-fork", "Hard Fork", episodes = listOf(
+            Episode("e1", "hard-fork", "A.I. and the bubble", "Hard Fork", "", "https://example.com/e1.mp3", 100, "", 1)))
+        val other = show("other", "Hardcore History", episodes = listOf(
+            Episode("e2", "other", "Too hard for kids", "Hardcore History", "", "https://example.com/e2.mp3", 100, "", 1)))
+        val catalog = listOf(other, hardFork)
+        for (typed in listOf("hardfork", "HardFork", "Hard-Fork", "hárd fórk")) {
+            val result = BrinkSearchPolicy.results(typed, "All", catalog, emptySet(), emptyList())
+            assertEquals(typed, "hard-fork", result.shows.firstOrNull()?.id)
+            assertEquals(typed, listOf("e1"), result.episodes.map(Episode::id))
+        }
+        // Split the other way: a squashed title still answers the spelled-out name.
+        val squashed = show("squashed", "Hardfork Weekly")
+        assertEquals("squashed", BrinkSearchPolicy.results("hard fork", "All", listOf(squashed), emptySet(), emptyList()).shows.single().id)
+    }
+    @Test fun compactNameStillFindsAFollowedShowWhenTheDirectoryReturnsNothing() {
+        BrinkSearchPolicy.clearIndex()
+        val hardFork = show("hard-fork", "Hard Fork")
+        val result = BrinkSearchPolicy.results("hardfork", "All", listOf(show("x", "Exponent"), hardFork), setOf("hard-fork"), remote = emptyList())
+        assertEquals(listOf("hard-fork"), result.shows.map(Show::id))
+    }
 }
