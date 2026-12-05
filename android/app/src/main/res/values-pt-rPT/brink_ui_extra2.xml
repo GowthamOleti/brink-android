@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Mais episódios</string>
+    <string name="brink_ui2_recap_top_shows">Programas preferidos</string>
+    <string name="brink_ui2_files_episode_date">Importados</string>
+    <string name="brink_collection_liked_episodes">Episódios com gosto</string>
+    <string name="brink_bookmark_note_unsaved">Guardar as alterações?</string>
+    <string name="brink_collection_cleanup">Limpeza</string>
+    <string name="brink_playlist_suggestions">Adicionar uma lista de reprodução inteligente</string>
+    <string name="brink_bookmark_options">Opções do marcador</string>
+    <string name="brink_bookmark_folder_empty_support">Mova para aqui um marcador de Todos.</string>
+    <string name="brink_bookmark_folder_move_failed">Não foi possível mover este marcador. Volte a tentar.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Fechar a pesquisa na transcrição</string>
+    <string name="brink_ui2_transcript_search">Pesquisar na transcrição</string>
+    <string name="brink_ui2_transcript_search_this">Pesquisar nesta transcrição</string>
+    <string name="brink_ui2_transcript_search_publisher">Pesquisar nesta transcrição do editor</string>
+    <string name="brink_ui2_searching">A pesquisar…</string>
+    <string name="brink_ui2_match_position">%1$d de %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d de %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Texto do editor · Esta transcrição não tem informação de tempos</string>
+    <string name="brink_ui2_display_settings_failed">Não foi possível carregar as configurações de apresentação. Volte a abrir as configurações para tentar novamente.</string>
+    <string name="brink_ui2_display_settings_loading">A carregar configurações de apresentação…</string>
+    <string name="brink_ui2_episode_display_failed">Não foi possível carregar as configurações de apresentação dos episódios.</string>
+    <string name="brink_ui2_episodes_failed">Não foi possível carregar os episódios. Tente novamente.</string>
+</resources>

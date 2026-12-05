@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ट्रान्सक्रिप्ट मालेगु तिना</string>
+    <string name="brink_ui2_transcript_search">ट्रान्सक्रिप्टय् मा</string>
+    <string name="brink_ui2_transcript_search_this">थ्व ट्रान्सक्रिप्टय् मा</string>
+    <string name="brink_ui2_transcript_search_publisher">प्रकाशकया थ्व ट्रान्सक्रिप्टय् मा</string>
+    <string name="brink_ui2_searching">माला च्वना…</string>
+    <string name="brink_ui2_match_position">%2$d मध्ये %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ मध्ये %1$d</string>
+    <string name="brink_ui2_transcript_untimed">प्रकाशकया पाठ · थ्व ट्रान्सक्रिप्टय् ईया जानकारी मदु</string>
+    <string name="brink_ui2_display_settings_failed">क्यनेगु सेटिङ्ग लोड जुइ मफु। हानं कुतः यायेत सेटिङ्ग हानं चायेकि।</string>
+    <string name="brink_ui2_display_settings_loading">क्यनेगु सेटिङ्ग लोड जुयाच्वन…</string>
+    <string name="brink_ui2_episode_display_failed">श्रृंखला क्यनेगु सेटिङ्ग लोड जुइ मफु।</string>
+    <string name="brink_ui2_episodes_failed">श्रृंखला लोड जुइ मफु। हानं कुतः या।</string>
+</resources>

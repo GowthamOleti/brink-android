@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">بستن جستجوی رونوشت</string>
+    <string name="brink_ui2_transcript_search">جستجو در رونوشت</string>
+    <string name="brink_ui2_transcript_search_this">جستجو در این رونوشت</string>
+    <string name="brink_ui2_transcript_search_publisher">جستجو در این رونوشت ناشر</string>
+    <string name="brink_ui2_searching">در حال جستجو…</string>
+    <string name="brink_ui2_match_position">%1$d از %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d از %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">متن ناشر · این رونوشت اطلاعات زمان بندی ندارد</string>
+    <string name="brink_ui2_display_settings_failed">تنظیمات نمایش بارگیری نشد. برای امتحان دوباره، تنظیمات را دوباره باز کنید.</string>
+    <string name="brink_ui2_display_settings_loading">در حال بارگیری تنظیمات نمایش…</string>
+    <string name="brink_ui2_episode_display_failed">تنظیمات نمایش قسمت ها بارگیری نشد.</string>
+    <string name="brink_ui2_episodes_failed">قسمت ها بارگیری نشدند. دوباره امتحان کنید.</string>
+</resources>

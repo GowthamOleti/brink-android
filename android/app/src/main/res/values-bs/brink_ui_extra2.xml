@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Zatvori pretragu transkripta</string>
+    <string name="brink_ui2_transcript_search">Pretraži transkript</string>
+    <string name="brink_ui2_transcript_search_this">Pretraži ovaj transkript</string>
+    <string name="brink_ui2_transcript_search_publisher">Pretraži transkript izdavača</string>
+    <string name="brink_ui2_searching">Traženje…</string>
+    <string name="brink_ui2_match_position">%1$d od %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d od %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Tekst izdavača · Ovaj transkript nema podatke o vremenu</string>
+    <string name="brink_ui2_display_settings_failed">Postavke prikaza nije moguće učitati. Ponovo otvorite postavke i pokušajte opet.</string>
+    <string name="brink_ui2_display_settings_loading">Učitavanje postavki prikaza…</string>
+    <string name="brink_ui2_episode_display_failed">Postavke prikaza epizoda nije moguće učitati.</string>
+    <string name="brink_ui2_episodes_failed">Epizode nije moguće učitati. Pokušajte ponovo.</string>
+</resources>

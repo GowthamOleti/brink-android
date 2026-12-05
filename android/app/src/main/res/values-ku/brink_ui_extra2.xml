@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Lêgerîna transcriptê bigire</string>
+    <string name="brink_ui2_transcript_search">Di transcriptê de bigere</string>
+    <string name="brink_ui2_transcript_search_this">Di vê transcriptê de bigere</string>
+    <string name="brink_ui2_transcript_search_publisher">Di vê transcripta weşanger de bigere</string>
+    <string name="brink_ui2_searching">Tê gerandin…</string>
+    <string name="brink_ui2_match_position">%1$d ji %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d ji %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Nivîsa weşanger · Di vê transcriptê de agahiyên demê tune ne</string>
+    <string name="brink_ui2_display_settings_failed">Mîhengên nîşandanê nehatin barkirin. Ji bo ku dîsa biceribînî mîhengan ji nû ve veke.</string>
+    <string name="brink_ui2_display_settings_loading">Mîhengên nîşandanê tên barkirin…</string>
+    <string name="brink_ui2_episode_display_failed">Mîhengên nîşandana episodeyan nehatin barkirin.</string>
+    <string name="brink_ui2_episodes_failed">Episode nehatin barkirin. Dîsa biceribîne.</string>
+</resources>

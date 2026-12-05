@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Mechie ọchụchọ transcript</string>
+    <string name="brink_ui2_transcript_search">Chọọ na transcript</string>
+    <string name="brink_ui2_transcript_search_this">Chọọ na transcript a</string>
+    <string name="brink_ui2_transcript_search_publisher">Chọọ na transcript onye mbipụta a</string>
+    <string name="brink_ui2_searching">Na-achọ…</string>
+    <string name="brink_ui2_match_position">%1$d n\'ime %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d n\'ime %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Ederede onye mbipụta · Transcript a enweghị ozi oge</string>
+    <string name="brink_ui2_display_settings_failed">Enweghị ike ibu ntọala ngosi. Mepeghachi ntọala iji nwaa ọzọ.</string>
+    <string name="brink_ui2_display_settings_loading">Na-ebu ntọala ngosi…</string>
+    <string name="brink_ui2_episode_display_failed">Enweghị ike ibu ntọala ngosi ihe omume.</string>
+    <string name="brink_ui2_episodes_failed">Enweghị ike ibu ihe omume. Nwaa ọzọ.</string>
+</resources>

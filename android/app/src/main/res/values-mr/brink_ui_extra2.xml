@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">उताऱ्यातील शोध बंद करा</string>
+    <string name="brink_ui2_transcript_search">उताऱ्यात शोधा</string>
+    <string name="brink_ui2_transcript_search_this">या उताऱ्यात शोधा</string>
+    <string name="brink_ui2_transcript_search_publisher">प्रकाशकाच्या या उताऱ्यात शोधा</string>
+    <string name="brink_ui2_searching">शोधत आहे…</string>
+    <string name="brink_ui2_match_position">%2$d पैकी %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ पैकी %1$d</string>
+    <string name="brink_ui2_transcript_untimed">प्रकाशकाचा मजकूर · या उताऱ्यात वेळेची माहिती नाही</string>
+    <string name="brink_ui2_display_settings_failed">प्रदर्शन सेटिंग्ज लोड होऊ शकल्या नाहीत. पुन्हा प्रयत्न करण्यासाठी सेटिंग्ज पुन्हा उघडा.</string>
+    <string name="brink_ui2_display_settings_loading">प्रदर्शन सेटिंग्ज लोड होत आहेत…</string>
+    <string name="brink_ui2_episode_display_failed">भाग प्रदर्शनाच्या सेटिंग्ज लोड होऊ शकल्या नाहीत.</string>
+    <string name="brink_ui2_episodes_failed">भाग लोड होऊ शकले नाहीत. पुन्हा प्रयत्न करा.</string>
+</resources>

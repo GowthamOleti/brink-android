@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">प्रतिलिपि दी तपाश बंद करो</string>
+    <string name="brink_ui2_transcript_search">प्रतिलिपि च तपाश करो</string>
+    <string name="brink_ui2_transcript_search_this">इस प्रतिलिपि च तपाश करो</string>
+    <string name="brink_ui2_transcript_search_publisher">प्रकाशक दी इस प्रतिलिपि च तपाश करो</string>
+    <string name="brink_ui2_searching">तपाश होआ करदी ऐ…</string>
+    <string name="brink_ui2_match_position">%2$d चा %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ चा %1$d</string>
+    <string name="brink_ui2_transcript_untimed">प्रकाशक दा पाठ · इस प्रतिलिपि च समें दी जानकारी नेईं ऐ</string>
+    <string name="brink_ui2_display_settings_failed">दस्सने दियां सेटिंग्स लोड नेईं होई सकियां। दोबारा कोशिश करने आस्तै सेटिंग्स फ्ही खोल्लो।</string>
+    <string name="brink_ui2_display_settings_loading">दस्सने दियां सेटिंग्स लोड होआ करदियां न…</string>
+    <string name="brink_ui2_episode_display_failed">एपिसोड दस्सने दियां सेटिंग्स लोड नेईं होई सकियां।</string>
+    <string name="brink_ui2_episodes_failed">एपिसोड लोड नेईं होई सके। दोबारा कोशिश करो।</string>
+</resources>

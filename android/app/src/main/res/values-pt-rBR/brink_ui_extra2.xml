@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Mais episódios</string>
+    <string name="brink_ui2_recap_top_shows">Programas favoritos</string>
+    <string name="brink_ui2_files_episode_date">Importados</string>
+    <string name="brink_ui2_previous">Anterior</string>
+    <string name="brink_ui2_topic_product">Produto</string>
+    <string name="brink_ui2_topic_tech">Tecnologia</string>
+    <string name="brink_ui2_topic_health">Saúde</string>
+    <string name="brink_ui2_topic_sports">Esportes</string>
+    <string name="brink_ui2_topic_entertainment">Entretenimento</string>
+    <string name="brink_ui2_topic_history">Histórico</string>
+    <string name="brink_playlist_new_smart">Nova playlist inteligente</string>
+    <string name="brink_shortcut_no_downloads">Nada baixado ainda</string>
+    <string name="brink_search_liked">Buscar episódios curtidos</string>
+    <string name="brink_collection_liked_episodes">Episódios curtidos</string>
+    <string name="brink_bookmark_note_unsaved">Salvar suas alterações?</string>
+    <string name="brink_bookmark_note_play_clip">Reproduzir clipe</string>
+    <string name="brink_collection_cleanup">Limpeza</string>
+    <string name="brink_collection_play_all">Reproduzir Tudo</string>
+    <string name="brink_playlist_search">Buscar playlists e episódios</string>
+    <string name="brink_playlist_search_detail">Buscar na playlist</string>
+    <string name="brink_playlist_create">Criar Playlist</string>
+    <string name="brink_playlist_empty_hint">Crie uma playlist para manter os episódios juntos.</string>
+    <string name="brink_playlist_suggestions">Adicionar uma lista de reprodução inteligente</string>
+    <string name="brink_playlist_add_current_queue">Adicionar Fila Atual</string>
+    <string name="brink_bookmark_options">Opções do marcador</string>
+    <string name="brink_bookmark_pause">Pausar episódio</string>
+    <string name="brink_bookmark_folder_empty_support">Mova um marcador de Todos para cá.</string>
+    <string name="brink_bookmark_folder_move_failed">Não foi possível mover este marcador. Tente novamente.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Fechar a busca na transcrição</string>
+    <string name="brink_ui2_transcript_search">Buscar na transcrição</string>
+    <string name="brink_ui2_transcript_search_this">Buscar nesta transcrição</string>
+    <string name="brink_ui2_transcript_search_publisher">Buscar nesta transcrição do publicador</string>
+    <string name="brink_ui2_searching">Buscando…</string>
+    <string name="brink_ui2_match_position">%1$d de %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d de %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Texto do publicador · Esta transcrição não tem informações de tempo</string>
+    <string name="brink_ui2_display_settings_failed">Não foi possível carregar as configurações de exibição. Abra as configurações de novo para tentar novamente.</string>
+    <string name="brink_ui2_display_settings_loading">Carregando configurações de exibição…</string>
+    <string name="brink_ui2_episode_display_failed">Não foi possível carregar as configurações de exibição dos episódios.</string>
+    <string name="brink_ui2_episodes_failed">Não foi possível carregar os episódios. Tente novamente.</string>
+</resources>

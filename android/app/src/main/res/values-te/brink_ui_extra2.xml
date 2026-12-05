@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">లిఖిత రూపం శోధనను మూసివేయండి</string>
+    <string name="brink_ui2_transcript_search">లిఖిత రూపంలో వెతకండి</string>
+    <string name="brink_ui2_transcript_search_this">ఈ లిఖిత రూపంలో వెతకండి</string>
+    <string name="brink_ui2_transcript_search_publisher">ఈ పబ్లిషర్ లిఖిత రూపంలో వెతకండి</string>
+    <string name="brink_ui2_searching">వెతుకుతోంది…</string>
+    <string name="brink_ui2_match_position">%2$dలో %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+లో %1$d</string>
+    <string name="brink_ui2_transcript_untimed">పబ్లిషర్ టెక్స్ట్ · ఈ లిఖిత రూపంలో టైమింగ్ సమాచారం లేదు</string>
+    <string name="brink_ui2_display_settings_failed">డిస్‌ప్లే సెట్టింగ్‌లు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించడానికి సెట్టింగ్‌లను మళ్లీ తెరవండి.</string>
+    <string name="brink_ui2_display_settings_loading">డిస్‌ప్లే సెట్టింగ్‌లు లోడ్ అవుతున్నాయి…</string>
+    <string name="brink_ui2_episode_display_failed">ఎపిసోడ్ డిస్‌ప్లే సెట్టింగ్‌లు లోడ్ కాలేదు.</string>
+    <string name="brink_ui2_episodes_failed">ఎపిసోడ్‌లు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి.</string>
+</resources>

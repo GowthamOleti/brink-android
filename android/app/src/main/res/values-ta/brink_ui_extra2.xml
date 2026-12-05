@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">டிரான்ஸ்கிரிப்ட் தேடலை மூடு</string>
+    <string name="brink_ui2_transcript_search">டிரான்ஸ்கிரிப்ட்டில் தேடு</string>
+    <string name="brink_ui2_transcript_search_this">இந்த டிரான்ஸ்கிரிப்ட்டில் தேடு</string>
+    <string name="brink_ui2_transcript_search_publisher">இந்த வெளியீட்டாளர் டிரான்ஸ்கிரிப்ட்டில் தேடு</string>
+    <string name="brink_ui2_searching">தேடுகிறது…</string>
+    <string name="brink_ui2_match_position">%2$d இல் %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ இல் %1$d</string>
+    <string name="brink_ui2_transcript_untimed">வெளியீட்டாளர் உரை · இந்த டிரான்ஸ்கிரிப்ட்டில் நேரத் தகவல் இல்லை</string>
+    <string name="brink_ui2_display_settings_failed">காட்சி அமைப்புகளை ஏற்ற முடியவில்லை. மீண்டும் முயல அமைப்புகளை மீண்டும் திறக்கவும்.</string>
+    <string name="brink_ui2_display_settings_loading">காட்சி அமைப்புகளை ஏற்றுகிறது…</string>
+    <string name="brink_ui2_episode_display_failed">எபிசோடு காட்சி அமைப்புகளை ஏற்ற முடியவில்லை.</string>
+    <string name="brink_ui2_episodes_failed">எபிசோடுகளை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
+</resources>

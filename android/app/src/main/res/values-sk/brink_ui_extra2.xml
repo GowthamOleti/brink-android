@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podcasty</string>
+    <string name="brink_ui2_auto_more_episodes">Ďalšie epizódy</string>
+    <string name="brink_ui2_recap_top_shows">Top relácie</string>
+    <string name="brink_ui2_files_episode_date">Importované</string>
+    <string name="brink_ui2_previous">Predchádzajúce</string>
+    <string name="brink_ui2_topic_design">Dizajn</string>
+    <string name="brink_ui2_topic_product">Produkt</string>
+    <string name="brink_ui2_topic_health">Zdravie</string>
+    <string name="brink_ui2_topic_sports">Šport</string>
+    <string name="brink_ui2_topic_entertainment">Zábava</string>
+    <string name="brink_ui2_topic_lame_jokes">Trápne vtipy</string>
+    <string name="brink_ui2_topic_history">História</string>
+    <string name="brink_download_filter_title">Stav sťahovania</string>
+    <string name="brink_playlist_new_smart">Nový chytrý playlist</string>
+    <string name="brink_shortcut_no_downloads">Zatiaľ nič nie je stiahnuté</string>
+    <string name="brink_shortcut_no_likes">Zatiaľ nič nemáš odložené</string>
+    <string name="brink_shortcut_no_bookmarks">Zatiaľ žiadne označené okamihy</string>
+    <string name="brink_search_liked">Vyhľadaj epizódy so srdiečkom</string>
+    <string name="brink_collection_liked_episodes">Epizódy so srdiečkom</string>
+    <string name="brink_collection_favourites">TVOJE SRDIEČKA</string>
+    <string name="brink_bookmark_note_unsaved">Uložiť zmeny?</string>
+    <string name="brink_bookmark_note_play_clip">Prehraj klip</string>
+    <string name="brink_collection_offline">ULOŽENÉ OFFLINE</string>
+    <string name="brink_collection_cleanup">Uprac</string>
+    <string name="brink_collection_ready_offline">Pripravené offline</string>
+    <string name="brink_collection_play_all">Prehraj všetko</string>
+    <string name="brink_collection_new_releases">Nové vydania</string>
+    <string name="brink_playlist_saved">ULOŽENÝ PLAYLIST</string>
+    <string name="brink_playlist_search">Vyhľadaj playlisty a epizódy</string>
+    <string name="brink_playlist_search_detail">Vyhľadaj v playliste</string>
+    <string name="brink_playlist_sort">Zoraď playlisty</string>
+    <string name="brink_playlist_create">Vytvor playlist</string>
+    <string name="brink_playlist_empty_hint">Vytvor playlist a maj epizódy pokope.</string>
+    <string name="brink_playlist_suggestions">Pridaj chytrý playlist</string>
+    <string name="brink_playlist_add_current_queue">Pridaj aktuálne poradie</string>
+    <string name="brink_bookmark_options">Možnosti záložky</string>
+    <string name="brink_bookmark_pause">Pozastav epizódu</string>
+    <string name="brink_bookmark_folder_empty_support">Presuň sem záložku z priečinka Všetko.</string>
+    <string name="brink_bookmark_folder_move_failed">Záložku sa nepodarilo presunúť. Skús to znovu.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Zavrieť vyhľadávanie v prepise</string>
+    <string name="brink_ui2_transcript_search">Vyhľadaj v prepise</string>
+    <string name="brink_ui2_transcript_search_this">Vyhľadaj v tomto prepise</string>
+    <string name="brink_ui2_transcript_search_publisher">Vyhľadaj v prepise od vydavateľa</string>
+    <string name="brink_ui2_searching">Vyhľadávam…</string>
+    <string name="brink_ui2_match_position">%1$d z %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d z %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Text od vydavateľa · Tento prepis nemá časové údaje</string>
+    <string name="brink_ui2_display_settings_failed">Nastavenia zobrazenia sa nepodarilo načítať. Skús nastavenia otvoriť znova.</string>
+    <string name="brink_ui2_display_settings_loading">Načítavajú sa nastavenia zobrazenia…</string>
+    <string name="brink_ui2_episode_display_failed">Nastavenia zobrazenia epizód sa nepodarilo načítať.</string>
+    <string name="brink_ui2_episodes_failed">Epizódy sa nepodarilo načítať. Skús to znova.</string>
+</resources>

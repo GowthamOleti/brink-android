@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Бастани ҷустуҷӯ дар транскрипт</string>
+    <string name="brink_ui2_transcript_search">Ҷустуҷӯ дар транскрипт</string>
+    <string name="brink_ui2_transcript_search_this">Ҷустуҷӯ дар ин транскрипт</string>
+    <string name="brink_ui2_transcript_search_publisher">Ҷустуҷӯ дар ин транскрипти ношир</string>
+    <string name="brink_ui2_searching">Ҷустуҷӯ…</string>
+    <string name="brink_ui2_match_position">%1$d аз %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d аз %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Матни ношир · Ин транскрипт маълумоти вақт надорад</string>
+    <string name="brink_ui2_display_settings_failed">Танзимоти намоиш бор карда нашуд. Барои кӯшиши дубора танзимотро аз нав кушоед.</string>
+    <string name="brink_ui2_display_settings_loading">Боркунии танзимоти намоиш…</string>
+    <string name="brink_ui2_episode_display_failed">Танзимоти намоиши эпизодҳо бор карда нашуд.</string>
+    <string name="brink_ui2_episodes_failed">Эпизодҳо бор карда нашуданд. Аз нав кӯшиш кунед.</string>
+</resources>

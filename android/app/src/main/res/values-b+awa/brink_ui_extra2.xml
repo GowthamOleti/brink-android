@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">प्रतिलिपि कै खोज बंद करा</string>
+    <string name="brink_ui2_transcript_search">प्रतिलिपि मा ढूंढौ</string>
+    <string name="brink_ui2_transcript_search_this">ई प्रतिलिपि मा ढूंढौ</string>
+    <string name="brink_ui2_transcript_search_publisher">प्रकाशक कै ई प्रतिलिपि मा ढूंढौ</string>
+    <string name="brink_ui2_searching">ढूंढा जात है…</string>
+    <string name="brink_ui2_match_position">%2$d मा से %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ मा से %1$d</string>
+    <string name="brink_ui2_transcript_untimed">प्रकाशक कै पाठ · ई प्रतिलिपि मा समय कै जानकारी नाहीं अहै</string>
+    <string name="brink_ui2_display_settings_failed">देखावै कै सेटिंग्स लोड नाहीं होइ पाइन। फिर से कोशिश करै बरे सेटिंग्स दुबारा खोलौ।</string>
+    <string name="brink_ui2_display_settings_loading">देखावै कै सेटिंग्स लोड होत अहैं…</string>
+    <string name="brink_ui2_episode_display_failed">एपिसोड देखावै कै सेटिंग्स लोड नाहीं होइ पाइन।</string>
+    <string name="brink_ui2_episodes_failed">एपिसोड लोड नाहीं होइ पाए। फिर से कोशिश करा।</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">نقل دی کھوج بند کرو</string>
+    <string name="brink_ui2_transcript_search">نقل چ لبھو</string>
+    <string name="brink_ui2_transcript_search_this">ایس نقل وچ لبھو</string>
+    <string name="brink_ui2_transcript_search_publisher">پبلشر دی ایس نقل وچ لبھو</string>
+    <string name="brink_ui2_searching">لبھ رہے آں…</string>
+    <string name="brink_ui2_match_position">%2$d وچوں %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ وچوں %1$d</string>
+    <string name="brink_ui2_transcript_untimed">پبلشر دی لکھت · ایس نقل وچ ٹائمنگ دی کوئی معلومات نئیں</string>
+    <string name="brink_ui2_display_settings_failed">وکھان دیاں ترتیبات لوڈ نئیں ہو سکیاں۔ فیر کوشش کرن لئی ترتیبات دوبارہ کھولو۔</string>
+    <string name="brink_ui2_display_settings_loading">وکھان دیاں ترتیبات لوڈ ہو رہیاں نیں…</string>
+    <string name="brink_ui2_episode_display_failed">قسطاں وکھان دیاں ترتیبات لوڈ نئیں ہو سکیاں۔</string>
+    <string name="brink_ui2_episodes_failed">قسطاں لوڈ نئیں ہو سکیاں۔ فیر کوشش کرو۔</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ട്രാൻസ്ക്രിപ്റ്റ് തിരയൽ അടയ്ക്കുക</string>
+    <string name="brink_ui2_transcript_search">ട്രാൻസ്ക്രിപ്റ്റിൽ തിരയുക</string>
+    <string name="brink_ui2_transcript_search_this">ഈ ട്രാൻസ്ക്രിപ്റ്റിൽ തിരയുക</string>
+    <string name="brink_ui2_transcript_search_publisher">ഈ പ്രസാധക ട്രാൻസ്ക്രിപ്റ്റിൽ തിരയുക</string>
+    <string name="brink_ui2_searching">തിരയുന്നു…</string>
+    <string name="brink_ui2_match_position">%2$d-ൽ %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+-ൽ %1$d</string>
+    <string name="brink_ui2_transcript_untimed">പ്രസാധക ടെക്സ്റ്റ് · ഈ ട്രാൻസ്ക്രിപ്റ്റിൽ സമയ വിവരങ്ങളില്ല</string>
+    <string name="brink_ui2_display_settings_failed">ഡിസ്‌പ്ലേ ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ ക്രമീകരണങ്ങൾ വീണ്ടും തുറക്കുക.</string>
+    <string name="brink_ui2_display_settings_loading">ഡിസ്‌പ്ലേ ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="brink_ui2_episode_display_failed">എപ്പിസോഡ് ഡിസ്‌പ്ലേ ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല.</string>
+    <string name="brink_ui2_episodes_failed">എപ്പിസോഡുകൾ ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+</resources>

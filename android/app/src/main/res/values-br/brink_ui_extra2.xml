@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Serriñ ar c\'hlask en treuzskrivadur</string>
+    <string name="brink_ui2_transcript_search">Klask en treuzskrivadur</string>
+    <string name="brink_ui2_transcript_search_this">Klask en treuzskrivadur-mañ</string>
+    <string name="brink_ui2_transcript_search_publisher">Klask e treuzskrivadur an embanner</string>
+    <string name="brink_ui2_searching">O klask…</string>
+    <string name="brink_ui2_match_position">%1$d war %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d war %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Testenn an embanner · N\'eus titour amzer ebet en treuzskrivadur-mañ</string>
+    <string name="brink_ui2_display_settings_failed">N\'haller ket kargañ an arventennoù diskwel. Addigorit an arventennoù evit klask en-dro.</string>
+    <string name="brink_ui2_display_settings_loading">O kargañ an arventennoù diskwel…</string>
+    <string name="brink_ui2_episode_display_failed">N\'haller ket kargañ arventennoù diskwel ar rannoù.</string>
+    <string name="brink_ui2_episodes_failed">N\'haller ket kargañ ar rannoù. Klaskit en-dro.</string>
+</resources>

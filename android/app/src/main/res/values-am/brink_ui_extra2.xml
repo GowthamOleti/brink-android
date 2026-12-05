@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">የግልባጭ ፍለጋን ዝጋ</string>
+    <string name="brink_ui2_transcript_search">በግልባጭ ውስጥ ፈልግ</string>
+    <string name="brink_ui2_transcript_search_this">በዚህ ግልባጭ ውስጥ ይፈልጉ</string>
+    <string name="brink_ui2_transcript_search_publisher">በዚህ የአሳታሚ ግልባጭ ውስጥ ይፈልጉ</string>
+    <string name="brink_ui2_searching">በመፈለግ ላይ…</string>
+    <string name="brink_ui2_match_position">%1$d ከ%2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d ከ%2$d+</string>
+    <string name="brink_ui2_transcript_untimed">የአሳታሚ ጽሑፍ · ይህ ግልባጭ የጊዜ መረጃ የለውም</string>
+    <string name="brink_ui2_display_settings_failed">የማሳያ ቅንብሮች ሊጫኑ አልቻሉም። እንደገና ለመሞከር ቅንብሮችን እንደገና ይክፈቱ።</string>
+    <string name="brink_ui2_display_settings_loading">የማሳያ ቅንብሮችን በመጫን ላይ…</string>
+    <string name="brink_ui2_episode_display_failed">የክፍል ማሳያ ቅንብሮች ሊጫኑ አልቻሉም።</string>
+    <string name="brink_ui2_episodes_failed">ክፍሎች ሊጫኑ አልቻሉም። እንደገና ይሞክሩ።</string>
+</resources>

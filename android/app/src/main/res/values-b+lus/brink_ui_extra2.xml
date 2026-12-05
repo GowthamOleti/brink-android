@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Transcript zawnna khar rawh</string>
+    <string name="brink_ui2_transcript_search">Transcript-ah zawng rawh</string>
+    <string name="brink_ui2_transcript_search_this">He transcript-ah hian zawng rawh</string>
+    <string name="brink_ui2_transcript_search_publisher">He publisher transcript-ah hian zawng rawh</string>
+    <string name="brink_ui2_searching">Zawn mek…</string>
+    <string name="brink_ui2_match_position">%2$d zingah %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ zingah %1$d</string>
+    <string name="brink_ui2_transcript_untimed">Publisher thu · He transcript-ah hian hun chungchang a awm lo</string>
+    <string name="brink_ui2_display_settings_failed">Lantirna settings load theih a ni lo. Ti leh turin settings hawng leh rawh.</string>
+    <string name="brink_ui2_display_settings_loading">Lantirna settings load mek…</string>
+    <string name="brink_ui2_episode_display_failed">Episode lantirna settings load theih a ni lo.</string>
+    <string name="brink_ui2_episodes_failed">Episode te load theih a ni lo. Ti leh rawh.</string>
+</resources>

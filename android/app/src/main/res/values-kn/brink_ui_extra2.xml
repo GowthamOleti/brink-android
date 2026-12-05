@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ಪ್ರತಿಲಿಪಿ ಹುಡುಕಾಟವನ್ನು ಮುಚ್ಚಿ</string>
+    <string name="brink_ui2_transcript_search">ಪ್ರತಿಲಿಪಿಯಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="brink_ui2_transcript_search_this">ಈ ಪ್ರತಿಲಿಪಿಯಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="brink_ui2_transcript_search_publisher">ಈ ಪ್ರಕಾಶಕರ ಪ್ರತಿಲಿಪಿಯಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="brink_ui2_searching">ಹುಡುಕಲಾಗುತ್ತಿದೆ…</string>
+    <string name="brink_ui2_match_position">%2$d ರಲ್ಲಿ %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ ರಲ್ಲಿ %1$d</string>
+    <string name="brink_ui2_transcript_untimed">ಪ್ರಕಾಶಕರ ಪಠ್ಯ · ಈ ಪ್ರತಿಲಿಪಿಯಲ್ಲಿ ಸಮಯದ ಮಾಹಿತಿ ಇಲ್ಲ</string>
+    <string name="brink_ui2_display_settings_failed">ಪ್ರದರ್ಶನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.</string>
+    <string name="brink_ui2_display_settings_loading">ಪ್ರದರ್ಶನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
+    <string name="brink_ui2_episode_display_failed">ಸಂಚಿಕೆ ಪ್ರದರ್ಶನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.</string>
+    <string name="brink_ui2_episodes_failed">ಸಂಚಿಕೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

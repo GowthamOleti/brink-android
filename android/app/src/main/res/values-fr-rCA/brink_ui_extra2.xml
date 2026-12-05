@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Fermer la recherche dans la transcription</string>
+    <string name="brink_ui2_transcript_search">Rechercher dans la transcription</string>
+    <string name="brink_ui2_transcript_search_this">Rechercher dans cette transcription</string>
+    <string name="brink_ui2_transcript_search_publisher">Rechercher dans cette transcription de l’éditeur</string>
+    <string name="brink_ui2_searching">Recherche en cours…</string>
+    <string name="brink_ui2_match_position">%1$d sur %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d sur %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Texte de l’éditeur · Cette transcription n’a pas d’information de minutage</string>
+    <string name="brink_ui2_display_settings_failed">Impossible de charger les réglages d’affichage. Rouvrez les réglages pour réessayer.</string>
+    <string name="brink_ui2_display_settings_loading">Chargement des réglages d’affichage…</string>
+    <string name="brink_ui2_episode_display_failed">Impossible de charger les réglages d’affichage des épisodes.</string>
+    <string name="brink_ui2_episodes_failed">Impossible de charger les épisodes. Réessayez.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Transkripsiya qidiruvini yopish</string>
+    <string name="brink_ui2_transcript_search">Transkripsiyadan qidirish</string>
+    <string name="brink_ui2_transcript_search_this">Bu transkripsiyadan qidirish</string>
+    <string name="brink_ui2_transcript_search_publisher">Nashriyotchining bu transkripsiyasidan qidirish</string>
+    <string name="brink_ui2_searching">Qidirilmoqda…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Nashriyotchi matni · Bu transkripsiyada vaqt maʼlumotlari yoʻq</string>
+    <string name="brink_ui2_display_settings_failed">Koʻrsatish sozlamalari yuklanmadi. Qayta urinish uchun sozlamalarni qayta oching.</string>
+    <string name="brink_ui2_display_settings_loading">Koʻrsatish sozlamalari yuklanmoqda…</string>
+    <string name="brink_ui2_episode_display_failed">Epizodlarni koʻrsatish sozlamalari yuklanmadi.</string>
+    <string name="brink_ui2_episodes_failed">Epizodlar yuklanmadi. Qayta urinib koʻring.</string>
+</resources>

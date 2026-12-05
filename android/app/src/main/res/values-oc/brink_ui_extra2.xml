@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Tampar la recèrca dins la transcripcion</string>
+    <string name="brink_ui2_transcript_search">Cercar dins la transcripcion</string>
+    <string name="brink_ui2_transcript_search_this">Cercar dins aquesta transcripcion</string>
+    <string name="brink_ui2_transcript_search_publisher">Cercar dins aquesta transcripcion de l\'editor</string>
+    <string name="brink_ui2_searching">Recèrca…</string>
+    <string name="brink_ui2_match_position">%1$d de %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d de %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Tèxte de l\'editor · Aquesta transcripcion a pas d\'informacions de minutatge</string>
+    <string name="brink_ui2_display_settings_failed">Impossible de cargar los paramètres d\'afichatge. Tornatz dobrir los paramètres per ensajar tornamai.</string>
+    <string name="brink_ui2_display_settings_loading">Cargament dels paramètres d\'afichatge…</string>
+    <string name="brink_ui2_episode_display_failed">Impossible de cargar los paramètres d\'afichatge dels episòdis.</string>
+    <string name="brink_ui2_episodes_failed">Impossible de cargar los episòdis. Tornatz ensajar.</string>
+</resources>

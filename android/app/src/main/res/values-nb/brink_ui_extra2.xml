@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Flere episoder</string>
+    <string name="brink_ui2_recap_top_shows">Toppodkaster</string>
+    <string name="brink_ui2_files_episode_date">Importert</string>
+    <string name="brink_bookmark_note_unsaved">Vil du lagre endringene?</string>
+    <string name="brink_collection_cleanup">Rydd opp</string>
+    <string name="brink_playlist_suggestions">Legg til en smart spilleliste</string>
+    <string name="brink_bookmark_options">Bokmerkevalg</string>
+    <string name="brink_bookmark_folder_empty_support">Flytt et bokmerke hit fra Alle.</string>
+    <string name="brink_bookmark_folder_move_failed">Kunne ikke flytte bokmerket. Prøv igjen.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Lukk søk i avskrift</string>
+    <string name="brink_ui2_transcript_search">Søk i avskrift</string>
+    <string name="brink_ui2_transcript_search_this">Søk i denne avskriften</string>
+    <string name="brink_ui2_transcript_search_publisher">Søk i utgiverens avskrift</string>
+    <string name="brink_ui2_searching">Søker…</string>
+    <string name="brink_ui2_match_position">%1$d av %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d av %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Tekst fra utgiveren · Denne avskriften har ingen tidsinformasjon</string>
+    <string name="brink_ui2_display_settings_failed">Visningsinnstillingene kunne ikke lastes inn. Åpne innstillingene på nytt for å prøve igjen.</string>
+    <string name="brink_ui2_display_settings_loading">Laster inn visningsinnstillinger…</string>
+    <string name="brink_ui2_episode_display_failed">Visningsinnstillingene for episoder kunne ikke lastes inn.</string>
+    <string name="brink_ui2_episodes_failed">Episodene kunne ikke lastes inn. Prøv igjen.</string>
+</resources>

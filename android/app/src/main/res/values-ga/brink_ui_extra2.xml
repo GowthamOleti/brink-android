@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Dún cuardach na hathscríbhinne</string>
+    <string name="brink_ui2_transcript_search">Cuardaigh an athscríbhinn</string>
+    <string name="brink_ui2_transcript_search_this">Cuardaigh an athscríbhinn seo</string>
+    <string name="brink_ui2_transcript_search_publisher">Cuardaigh athscríbhinn an fhoilsitheora</string>
+    <string name="brink_ui2_searching">Á chuardach…</string>
+    <string name="brink_ui2_match_position">%1$d as %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d as %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Téacs an fhoilsitheora · Níl faisnéis ama san athscríbhinn seo</string>
+    <string name="brink_ui2_display_settings_failed">Níorbh fhéidir na socruithe taispeána a lódáil. Athoscail na socruithe chun triail eile a bhaint as.</string>
+    <string name="brink_ui2_display_settings_loading">Socruithe taispeána á lódáil…</string>
+    <string name="brink_ui2_episode_display_failed">Níorbh fhéidir socruithe taispeána na n-eipeasóidí a lódáil.</string>
+    <string name="brink_ui2_episodes_failed">Níorbh fhéidir na heipeasóidí a lódáil. Bain triail eile as.</string>
+</resources>

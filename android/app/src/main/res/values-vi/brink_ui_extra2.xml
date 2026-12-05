@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Nhiều tập hơn</string>
+    <string name="brink_ui2_recap_top_shows">Chương trình hàng đầu</string>
+    <string name="brink_ui2_files_episode_date">Đã nhập</string>
+    <string name="brink_bookmark_note_unsaved">Lưu các thay đổi của bạn?</string>
+    <string name="brink_collection_cleanup">Dọn dẹp</string>
+    <string name="brink_playlist_suggestions">Thêm danh sách phát thông minh</string>
+    <string name="brink_bookmark_options">Tùy chọn dấu trang</string>
+    <string name="brink_bookmark_folder_empty_support">Di chuyển một dấu trang từ Tất cả vào đây.</string>
+    <string name="brink_bookmark_folder_move_failed">Không thể di chuyển dấu trang này. Hãy thử lại.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Đóng tìm kiếm bản ghi</string>
+    <string name="brink_ui2_transcript_search">Tìm kiếm bản ghi</string>
+    <string name="brink_ui2_transcript_search_this">Tìm trong bản ghi này</string>
+    <string name="brink_ui2_transcript_search_publisher">Tìm trong bản ghi của nhà phát hành này</string>
+    <string name="brink_ui2_searching">Đang tìm kiếm…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Văn bản của nhà phát hành · Bản ghi này không có thông tin thời gian</string>
+    <string name="brink_ui2_display_settings_failed">Không tải được cài đặt hiển thị. Hãy mở lại cài đặt để thử lại.</string>
+    <string name="brink_ui2_display_settings_loading">Đang tải cài đặt hiển thị…</string>
+    <string name="brink_ui2_episode_display_failed">Không tải được cài đặt hiển thị tập.</string>
+    <string name="brink_ui2_episodes_failed">Không tải được các tập. Hãy thử lại.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ترانسكرىپسىيە ئىزدەشنى تاقاش</string>
+    <string name="brink_ui2_transcript_search">ترانسكرىپسىيەدىن ئىزدەش</string>
+    <string name="brink_ui2_transcript_search_this">بۇ ترانسكرىپسىيەدىن ئىزدەش</string>
+    <string name="brink_ui2_transcript_search_publisher">تارقاتقۇچىنىڭ بۇ ترانسكرىپسىيەسىدىن ئىزدەش</string>
+    <string name="brink_ui2_searching">ئىزدەۋاتىدۇ…</string>
+    <string name="brink_ui2_match_position">%2$d دىن %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ دىن %1$d</string>
+    <string name="brink_ui2_transcript_untimed">تارقاتقۇچى تېكىستى · بۇ ترانسكرىپسىيەدە ۋاقىت ئۇچۇرى يوق</string>
+    <string name="brink_ui2_display_settings_failed">كۆرسىتىش تەڭشىكىنى يۈكلىگىلى بولمىدى. قايتا سىناش ئۈچۈن تەڭشەكنى قايتا ئېچىڭ.</string>
+    <string name="brink_ui2_display_settings_loading">كۆرسىتىش تەڭشىكى يۈكلىنىۋاتىدۇ…</string>
+    <string name="brink_ui2_episode_display_failed">قىسىم كۆرسىتىش تەڭشىكىنى يۈكلىگىلى بولمىدى.</string>
+    <string name="brink_ui2_episodes_failed">قىسىملارنى يۈكلىگىلى بولمىدى. قايتا سىناڭ.</string>
+</resources>

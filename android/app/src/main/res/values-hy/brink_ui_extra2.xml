@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Փակել սղագրության որոնումը</string>
+    <string name="brink_ui2_transcript_search">Որոնել սղագրությունում</string>
+    <string name="brink_ui2_transcript_search_this">Որոնել այս սղագրությունում</string>
+    <string name="brink_ui2_transcript_search_publisher">Որոնել հրատարակչի այս սղագրությունում</string>
+    <string name="brink_ui2_searching">Որոնում…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Հրատարակչի տեքստ · Այս սղագրությունը ժամանակային տվյալներ չունի</string>
+    <string name="brink_ui2_display_settings_failed">Չհաջողվեց բեռնել ցուցադրման կարգավորումները։ Կրկին բացեք կարգավորումները՝ նորից փորձելու համար։</string>
+    <string name="brink_ui2_display_settings_loading">Ցուցադրման կարգավորումները բեռնվում են…</string>
+    <string name="brink_ui2_episode_display_failed">Չհաջողվեց բեռնել դրվագների ցուցադրման կարգավորումները։</string>
+    <string name="brink_ui2_episodes_failed">Չհաջողվեց բեռնել դրվագները։ Փորձեք կրկին։</string>
+</resources>

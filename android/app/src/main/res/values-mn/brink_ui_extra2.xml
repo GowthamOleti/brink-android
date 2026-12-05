@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Бичлэгийн хайлтыг хаах</string>
+    <string name="brink_ui2_transcript_search">Бичлэгээс хайх</string>
+    <string name="brink_ui2_transcript_search_this">Энэ бичлэгээс хайх</string>
+    <string name="brink_ui2_transcript_search_publisher">Нийтлэгчийн энэ бичлэгээс хайх</string>
+    <string name="brink_ui2_searching">Хайж байна…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Нийтлэгчийн текст · Энэ бичлэгт цаг хугацааны мэдээлэл байхгүй</string>
+    <string name="brink_ui2_display_settings_failed">Харагдах тохиргоог ачаалж чадсангүй. Дахин оролдохын тулд тохиргоог дахин нээнэ үү.</string>
+    <string name="brink_ui2_display_settings_loading">Харагдах тохиргоог ачаалж байна…</string>
+    <string name="brink_ui2_episode_display_failed">Ангийн харагдах тохиргоог ачаалж чадсангүй.</string>
+    <string name="brink_ui2_episodes_failed">Ангиудыг ачаалж чадсангүй. Дахин оролдоно уу.</string>
+</resources>

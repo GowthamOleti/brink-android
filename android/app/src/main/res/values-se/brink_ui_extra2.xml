@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Gidde čálusohcama</string>
+    <string name="brink_ui2_transcript_search">Oza čállosis</string>
+    <string name="brink_ui2_transcript_search_this">Oza dán čállosis</string>
+    <string name="brink_ui2_transcript_search_publisher">Oza almmuheaddji čállosis</string>
+    <string name="brink_ui2_searching">Ohcá…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Almmuheaddji teaksta · Dán čállosis eai leat áigedieđut</string>
+    <string name="brink_ui2_display_settings_failed">Čájehanásahusaid ii sáhttán viežžat. Raba ásahusaid ođđasit vai sáhtát geahččalit ođđasit.</string>
+    <string name="brink_ui2_display_settings_loading">Viežžá čájehanásahusaid…</string>
+    <string name="brink_ui2_episode_display_failed">Oasiid čájehanásahusaid ii sáhttán viežžat.</string>
+    <string name="brink_ui2_episodes_failed">Oasiid ii sáhttán viežžat. Geahččal ođđasit.</string>
+</resources>

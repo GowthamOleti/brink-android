@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">פֿאַרמאַכן טראַנסקריפּט־זוכן</string>
+    <string name="brink_ui2_transcript_search">זוכן אין טראַנסקריפּט</string>
+    <string name="brink_ui2_transcript_search_this">זוכן אין דעם טראַנסקריפּט</string>
+    <string name="brink_ui2_transcript_search_publisher">זוכן אין דעם פֿאַרלעגער־טראַנסקריפּט</string>
+    <string name="brink_ui2_searching">זוכט…</string>
+    <string name="brink_ui2_match_position">%1$d פֿון %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d פֿון %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">פֿאַרלעגער־טעקסט · דער טראַנסקריפּט האָט נישט קיין צײַט־אינפֿאָרמאַציע</string>
+    <string name="brink_ui2_display_settings_failed">די אַרויסווײַז סעטטינגס האָבן זיך נישט געלאָדן. עפֿנט ווידער די סעטטינגס כּדי צו פּרוּוון נאָכאַמאָל.</string>
+    <string name="brink_ui2_display_settings_loading">לאָדט אַרויסווײַז סעטטינגס…</string>
+    <string name="brink_ui2_episode_display_failed">די עפּיזאָד־אַרויסווײַז סעטטינגס האָבן זיך נישט געלאָדן.</string>
+    <string name="brink_ui2_episodes_failed">די עפּיזאָדן האָבן זיך נישט געלאָדן. פּרוּווט נאָכאַמאָל.</string>
+</resources>

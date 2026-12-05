@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Tinklalaidės</string>
+    <string name="brink_ui2_auto_more_episodes">Daugiau epizodų</string>
+    <string name="brink_ui2_recap_top_shows">Daugiausia klausytos laidos</string>
+    <string name="brink_ui2_files_episode_date">Importuota</string>
+    <string name="brink_ui2_previous">Ankstesnis</string>
+    <string name="brink_ui2_topic_design">Dizainas</string>
+    <string name="brink_ui2_topic_product">Produktai</string>
+    <string name="brink_ui2_topic_health">Sveikata</string>
+    <string name="brink_ui2_topic_sports">Sportas</string>
+    <string name="brink_ui2_topic_entertainment">Pramogos</string>
+    <string name="brink_ui2_topic_lame_jokes">Prasti juokeliai</string>
+    <string name="brink_ui2_topic_history">Istorija</string>
+    <string name="brink_download_filter_title">Atsisiuntimo būsena</string>
+    <string name="brink_playlist_new_smart">Naujas išmanusis grojaraštis</string>
+    <string name="brink_shortcut_no_downloads">Dar nieko neatsisiųsta</string>
+    <string name="brink_shortcut_no_likes">Kol kas nieko nepasilikai po ranka</string>
+    <string name="brink_shortcut_no_bookmarks">Pažymėtų akimirkų dar nėra</string>
+    <string name="brink_search_liked">Ieškok patikusių epizodų</string>
+    <string name="brink_collection_liked_episodes">Patikę epizodai</string>
+    <string name="brink_collection_favourites">TAVO MĖGSTAMIAUSI</string>
+    <string name="brink_bookmark_note_unsaved">Išsaugoti pakeitimus?</string>
+    <string name="brink_bookmark_note_play_clip">Leisk iškarpą</string>
+    <string name="brink_collection_offline">IŠSAUGOTA ĮRENGINYJE</string>
+    <string name="brink_collection_cleanup">Išvalyk</string>
+    <string name="brink_collection_ready_offline">Paruošta neprisijungus</string>
+    <string name="brink_collection_play_all">Leisk viską</string>
+    <string name="brink_collection_new_releases">Naujai pasirodę</string>
+    <string name="brink_playlist_saved">IŠSAUGOTAS GROJARAŠTIS</string>
+    <string name="brink_playlist_search">Ieškok grojaraščių ir epizodų</string>
+    <string name="brink_playlist_search_detail">Ieškok grojaraštyje</string>
+    <string name="brink_playlist_sort">Rikiuok grojaraščius</string>
+    <string name="brink_playlist_create">Sukurk grojaraštį</string>
+    <string name="brink_playlist_empty_hint">Sukurk grojaraštį, kad epizodai būtų kartu.</string>
+    <string name="brink_playlist_suggestions">Įtrauk išmanųjį grojaraštį</string>
+    <string name="brink_playlist_add_current_queue">Įtrauk dabartinę eilę</string>
+    <string name="brink_bookmark_options">Žymelės parinktys</string>
+    <string name="brink_bookmark_pause">Pristabdyk epizodą</string>
+    <string name="brink_bookmark_folder_empty_support">Perkelk žymelę čia iš aplanko „Visi“.</string>
+    <string name="brink_bookmark_folder_move_failed">Nepavyko perkelti šios žymelės. Bandyk dar kartą.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Uždaryti paiešką transkripcijoje</string>
+    <string name="brink_ui2_transcript_search">Ieškok transkripcijoje</string>
+    <string name="brink_ui2_transcript_search_this">Ieškok šioje transkripcijoje</string>
+    <string name="brink_ui2_transcript_search_publisher">Ieškok leidėjo transkripcijoje</string>
+    <string name="brink_ui2_searching">Ieškoma…</string>
+    <string name="brink_ui2_match_position">%1$d iš %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d iš %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Leidėjo tekstas · Šioje transkripcijoje nėra laiko informacijos</string>
+    <string name="brink_ui2_display_settings_failed">Nepavyko įkelti rodymo nustatymų. Atidaryk nustatymus iš naujo ir bandyk dar kartą.</string>
+    <string name="brink_ui2_display_settings_loading">Įkeliami rodymo nustatymai…</string>
+    <string name="brink_ui2_episode_display_failed">Nepavyko įkelti epizodų rodymo nustatymų.</string>
+    <string name="brink_ui2_episodes_failed">Nepavyko įkelti epizodų. Bandyk dar kartą.</string>
+</resources>

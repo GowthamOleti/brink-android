@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">စာသားမှတ်တမ်း ရှာဖွေမှုကို ပိတ်ရန်</string>
+    <string name="brink_ui2_transcript_search">စာသားမှတ်တမ်းကို ရှာရန်</string>
+    <string name="brink_ui2_transcript_search_this">ဤစာသားမှတ်တမ်းတွင် ရှာရန်</string>
+    <string name="brink_ui2_transcript_search_publisher">ဤထုတ်ဝေသူ၏ စာသားမှတ်တမ်းတွင် ရှာရန်</string>
+    <string name="brink_ui2_searching">ရှာနေသည်…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">ထုတ်ဝေသူ၏ စာသား · ဤစာသားမှတ်တမ်းတွင် အချိန်အချက်အလက် မပါပါ</string>
+    <string name="brink_ui2_display_settings_failed">ပြသမှု ဆက်တင်များကို ဖွင့်၍မရပါ။ ထပ်စမ်းရန် ဆက်တင်များကို ပြန်ဖွင့်ပါ။</string>
+    <string name="brink_ui2_display_settings_loading">ပြသမှု ဆက်တင်များကို ဖွင့်နေသည်…</string>
+    <string name="brink_ui2_episode_display_failed">အပိုင်းပြသမှု ဆက်တင်များကို ဖွင့်၍မရပါ။</string>
+    <string name="brink_ui2_episodes_failed">အပိုင်းများကို ဖွင့်၍မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+</resources>

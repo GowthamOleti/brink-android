@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">關閉逐字稿搜尋</string>
+    <string name="brink_ui2_transcript_search">搜尋逐字稿</string>
+    <string name="brink_ui2_transcript_search_this">搜尋這份逐字稿</string>
+    <string name="brink_ui2_transcript_search_publisher">搜尋這份發布者逐字稿</string>
+    <string name="brink_ui2_searching">正在搜尋…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">發布者文字 · 這份逐字稿沒有時間資訊</string>
+    <string name="brink_ui2_display_settings_failed">無法載入顯示設定。請重新開啟設定再試一次。</string>
+    <string name="brink_ui2_display_settings_loading">正在載入顯示設定…</string>
+    <string name="brink_ui2_episode_display_failed">無法載入單集顯示設定。</string>
+    <string name="brink_ui2_episodes_failed">無法載入單集，請再試一次。</string>
+</resources>

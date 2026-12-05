@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ಪ್ರತಿಲಿಪಿ ನಾಡುನೆನ್ ಮುಚ್ಚಿಲೆ</string>
+    <string name="brink_ui2_transcript_search">ಪ್ರತಿಲಿಪಿಡ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_ui2_transcript_search_this">ಈ ಪ್ರತಿಲಿಪಿಡ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_ui2_transcript_search_publisher">ಪ್ರಕಾಶಕೆರೆನ ಈ ಪ್ರತಿಲಿಪಿಡ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_ui2_searching">ನಾಡೊಂದು ಉಲ್ಲೆ…</string>
+    <string name="brink_ui2_match_position">%2$d ಟ್ %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ ಟ್ %1$d</string>
+    <string name="brink_ui2_transcript_untimed">ಪ್ರಕಾಶಕೆರೆನ ಪಠ್ಯ · ಈ ಪ್ರತಿಲಿಪಿಡ್ ಸಮಯದ ಮಾಹಿತಿ ಇಜ್ಜಿ</string>
+    <string name="brink_ui2_display_settings_failed">ತೋಜಾಪುನ ಸೆಟ್ಟಿಂಗ್ ಲು ಲೋಡ್ ಆಯಿಜಿ. ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪೆರೆ ಸೆಟ್ಟಿಂಗ್ ಲೆನ್ ಪಿರ ತೆರೆಲೆ.</string>
+    <string name="brink_ui2_display_settings_loading">ತೋಜಾಪುನ ಸೆಟ್ಟಿಂಗ್ ಲು ಲೋಡ್ ಆವೊಂದುಂಡು…</string>
+    <string name="brink_ui2_episode_display_failed">ಕಂತ್ ತೋಜಾಪುನ ಸೆಟ್ಟಿಂಗ್ ಲು ಲೋಡ್ ಆಯಿಜಿ.</string>
+    <string name="brink_ui2_episodes_failed">ಕಂತುಲು ಲೋಡ್ ಆಯಿಜಿ. ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+</resources>

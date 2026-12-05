@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ট্রান্সক্রিপ্ট থিবা লোইশিনবিয়ু</string>
+    <string name="brink_ui2_transcript_search">ট্রান্সক্রিপ্টতা থিবিয়ু</string>
+    <string name="brink_ui2_transcript_search_this">ট্রান্সক্রিপ্ট অসিদা থিবিয়ু</string>
+    <string name="brink_ui2_transcript_search_publisher">পব্লিশরগী ট্রান্সক্রিপ্ট অসিদা থিবিয়ু</string>
+    <string name="brink_ui2_searching">থিরি…</string>
+    <string name="brink_ui2_match_position">%2$d গী মনুংদগী %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ গী মনুংদগী %1$d</string>
+    <string name="brink_ui2_transcript_untimed">পব্লিশরগী তেক্স্ট · ট্রান্সক্রিপ্ট অসিদা মতমগী ৱারোল লৈতে</string>
+    <string name="brink_ui2_display_settings_failed">উৎপগী সেতিংশিং লোড তৌবা ঙম্দ্রে। অমুক হন্না হোৎনবা সেতিংশিং অমুক হন্না হাংদোকউ।</string>
+    <string name="brink_ui2_display_settings_loading">উৎপগী সেতিংশিং লোড তৌরি…</string>
+    <string name="brink_ui2_episode_display_failed">এপিসোদ উৎপগী সেতিংশিং লোড তৌবা ঙম্দ্রে।</string>
+    <string name="brink_ui2_episodes_failed">এপিসোদশিং লোড তৌবা ঙম্দ্রে। অমুক হন্না হোৎনবিয়ু।</string>
+</resources>

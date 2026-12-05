@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Funga utafutaji wa manukuu</string>
+    <string name="brink_ui2_transcript_search">Tafuta katika manukuu</string>
+    <string name="brink_ui2_transcript_search_this">Tafuta katika manukuu haya</string>
+    <string name="brink_ui2_transcript_search_publisher">Tafuta katika manukuu haya ya mchapishaji</string>
+    <string name="brink_ui2_searching">Inatafuta…</string>
+    <string name="brink_ui2_match_position">%1$d kati ya %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d kati ya %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Maandishi ya mchapishaji · Manukuu haya hayana maelezo ya muda</string>
+    <string name="brink_ui2_display_settings_failed">Mipangilio ya kuonyesha haikuweza kupakiwa. Fungua mipangilio tena ili ujaribu tena.</string>
+    <string name="brink_ui2_display_settings_loading">Inapakia mipangilio ya kuonyesha…</string>
+    <string name="brink_ui2_episode_display_failed">Mipangilio ya kuonyesha vipindi haikuweza kupakiwa.</string>
+    <string name="brink_ui2_episodes_failed">Vipindi havikuweza kupakiwa. Jaribu tena.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Закрыць пошук у расшыфроўцы</string>
+    <string name="brink_ui2_transcript_search">Пошук у расшыфроўцы</string>
+    <string name="brink_ui2_transcript_search_this">Шукаць у гэтай расшыфроўцы</string>
+    <string name="brink_ui2_transcript_search_publisher">Шукаць у расшыфроўцы ад выдаўца</string>
+    <string name="brink_ui2_searching">Шукаем…</string>
+    <string name="brink_ui2_match_position">%1$d з %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d з %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Тэкст ад выдаўца · У гэтай расшыфроўцы няма звестак пра час</string>
+    <string name="brink_ui2_display_settings_failed">Не ўдалося загрузіць налады адлюстравання. Адкрыйце налады зноў, каб паспрабаваць яшчэ раз.</string>
+    <string name="brink_ui2_display_settings_loading">Загрузка налад адлюстравання…</string>
+    <string name="brink_ui2_episode_display_failed">Не ўдалося загрузіць налады адлюстравання эпізодаў.</string>
+    <string name="brink_ui2_episodes_failed">Не ўдалося загрузіць эпізоды. Паспрабуйце яшчэ раз.</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Flere episoder</string>
+    <string name="brink_ui2_recap_top_shows">Toppodcasts</string>
+    <string name="brink_ui2_files_episode_date">Importeret</string>
+    <string name="brink_ui2_topic_history">Historie</string>
+    <string name="brink_collection_liked_episodes">Episoder, du synes godt om</string>
+    <string name="brink_bookmark_note_unsaved">Vil du gemme dine ændringer?</string>
+    <string name="brink_collection_cleanup">Ryd op</string>
+    <string name="brink_playlist_suggestions">Tilføj en smart afspilningsliste</string>
+    <string name="brink_bookmark_options">Bogmærkeindstillinger</string>
+    <string name="brink_bookmark_folder_empty_support">Flyt et bogmærke hertil fra Alle.</string>
+    <string name="brink_bookmark_folder_move_failed">Bogmærket kunne ikke flyttes. Prøv igen.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Luk søgning i afskrift</string>
+    <string name="brink_ui2_transcript_search">Søg i afskrift</string>
+    <string name="brink_ui2_transcript_search_this">Søg i dette afskrift</string>
+    <string name="brink_ui2_transcript_search_publisher">Søg i udgiverens afskrift</string>
+    <string name="brink_ui2_searching">Søger…</string>
+    <string name="brink_ui2_match_position">%1$d af %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d af %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Udgiverens tekst · Dette afskrift har ingen tidsoplysninger</string>
+    <string name="brink_ui2_display_settings_failed">Visningsindstillinger kunne ikke indlæses. Åbn indstillingerne igen for at prøve igen.</string>
+    <string name="brink_ui2_display_settings_loading">Indlæser visningsindstillinger…</string>
+    <string name="brink_ui2_episode_display_failed">Visningsindstillinger for episoder kunne ikke indlæses.</string>
+    <string name="brink_ui2_episodes_failed">Episoder kunne ikke indlæses. Prøv igen.</string>
+</resources>

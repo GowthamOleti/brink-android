@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ट्रांसक्रिप्ट नागिरनायखौ बन्द खालाम</string>
+    <string name="brink_ui2_transcript_search">ट्रांसक्रिप्टआव नागिर</string>
+    <string name="brink_ui2_transcript_search_this">बे ट्रांसक्रिप्टआव नागिर</string>
+    <string name="brink_ui2_transcript_search_publisher">बे पाब्लिसार ट्रांसक्रिप्टआव नागिर</string>
+    <string name="brink_ui2_searching">नागिरगासिनो दं…</string>
+    <string name="brink_ui2_match_position">%2$d नि %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ नि %1$d</string>
+    <string name="brink_ui2_transcript_untimed">पाब्लिसारनि लिरनाय · बे ट्रांसक्रिप्टआव समयनि खौरां गैया</string>
+    <string name="brink_ui2_display_settings_failed">दिन्थिनायनि सेटिंसखौ ल\'ड खालामनो हायाखै। फिन नाजानो थाखाय सेटिंसखौ फिन खेव।</string>
+    <string name="brink_ui2_display_settings_loading">दिन्थिनायनि सेटिंस ल\'ड जागासिनो दं…</string>
+    <string name="brink_ui2_episode_display_failed">एपिसोड दिन्थिनायनि सेटिंसखौ ल\'ड खालामनो हायाखै।</string>
+    <string name="brink_ui2_episodes_failed">एपिसोडफोरखौ ल\'ड खालामनो हायाखै। फिन नाजा।</string>
+</resources>

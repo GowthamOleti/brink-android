@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Poddar</string>
+    <string name="brink_ui2_auto_more_episodes">Fler avsnitt</string>
+    <string name="brink_ui2_recap_top_shows">Toppoddar</string>
+    <string name="brink_ui2_files_episode_date">Importerat</string>
+    <string name="brink_ui2_topic_product">Produkt</string>
+    <string name="brink_ui2_topic_tech">Teknik</string>
+    <string name="brink_ui2_topic_health">Hälsa</string>
+    <string name="brink_ui2_topic_sports">Sport</string>
+    <string name="brink_ui2_topic_entertainment">Underhållning</string>
+    <string name="brink_ui2_topic_history">Historia</string>
+    <string name="brink_shortcut_no_downloads">Inget hämtat än</string>
+    <string name="brink_search_liked">Sök bland gillade avsnitt</string>
+    <string name="brink_bookmark_note_unsaved">Vill du spara ändringarna?</string>
+    <string name="brink_bookmark_note_play_clip">Spela klippet</string>
+    <string name="brink_collection_cleanup">Rensa upp</string>
+    <string name="brink_collection_play_all">Spela alla</string>
+    <string name="brink_playlist_search">Sök spellistor och avsnitt</string>
+    <string name="brink_playlist_search_detail">Sök i spellistan</string>
+    <string name="brink_playlist_create">Skapa spellista</string>
+    <string name="brink_playlist_empty_hint">Skapa en spellista för att hålla ihop avsnitt.</string>
+    <string name="brink_playlist_suggestions">Lägg till en smart spellista</string>
+    <string name="brink_playlist_add_current_queue">Lägg till aktuell kö</string>
+    <string name="brink_bookmark_options">Bokmärkesalternativ</string>
+    <string name="brink_bookmark_pause">Pausa avsnittet</string>
+    <string name="brink_bookmark_folder_empty_support">Flytta hit ett bokmärke från Alla.</string>
+    <string name="brink_bookmark_folder_move_failed">Det gick inte att flytta bokmärket. Försök igen.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Stäng sökning i transkription</string>
+    <string name="brink_ui2_transcript_search">Sök i transkription</string>
+    <string name="brink_ui2_transcript_search_this">Sök i den här transkriptionen</string>
+    <string name="brink_ui2_transcript_search_publisher">Sök i utgivarens transkription</string>
+    <string name="brink_ui2_searching">Söker…</string>
+    <string name="brink_ui2_match_position">%1$d av %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d av %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Utgivarens text · Den här transkriptionen saknar tidsinformation</string>
+    <string name="brink_ui2_display_settings_failed">Visningsinställningarna kunde inte läsas in. Öppna inställningarna igen för att försöka på nytt.</string>
+    <string name="brink_ui2_display_settings_loading">Läser in visningsinställningar…</string>
+    <string name="brink_ui2_episode_display_failed">Visningsinställningarna för avsnitt kunde inte läsas in.</string>
+    <string name="brink_ui2_episodes_failed">Avsnitten kunde inte läsas in. Försök igen.</string>
+</resources>

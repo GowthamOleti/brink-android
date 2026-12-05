@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podcast</string>
+    <string name="brink_ui2_auto_more_episodes">Περισσότερα επεισόδια</string>
+    <string name="brink_ui2_recap_top_shows">Κορυφαίες εκπομπές</string>
+    <string name="brink_ui2_files_episode_date">Εισαγμένα</string>
+    <string name="brink_ui2_previous">Προηγούμενο</string>
+    <string name="brink_ui2_topic_design">Σχεδιασμός</string>
+    <string name="brink_ui2_topic_product">Προϊόν</string>
+    <string name="brink_ui2_topic_tech">Τεχνολογία</string>
+    <string name="brink_ui2_topic_health">Υγεία</string>
+    <string name="brink_ui2_topic_sports">Αθλητικά</string>
+    <string name="brink_ui2_topic_entertainment">Ψυχαγωγία</string>
+    <string name="brink_ui2_topic_lame_jokes">Σαχλά αστεία</string>
+    <string name="brink_ui2_topic_history">Ιστορία</string>
+    <string name="brink_download_filter_title">Κατάσταση λήψης</string>
+    <string name="brink_playlist_new_smart">Νέα έξυπνη λίστα αναπαραγωγής</string>
+    <string name="brink_shortcut_no_downloads">Καμία λήψη ακόμη</string>
+    <string name="brink_shortcut_no_likes">Δεν έχεις κρατήσει τίποτα ακόμη</string>
+    <string name="brink_shortcut_no_bookmarks">Δεν έχουν σημειωθεί στιγμές ακόμη</string>
+    <string name="brink_search_liked">Αναζήτηση στα επεισόδια που σου αρέσουν</string>
+    <string name="brink_collection_liked_episodes">Επεισόδια που σου αρέσουν</string>
+    <string name="brink_collection_favourites">ΤΑ ΑΓΑΠΗΜΕΝΑ ΣΟΥ</string>
+    <string name="brink_bookmark_note_unsaved">Θέλεις να αποθηκεύσεις τις αλλαγές;</string>
+    <string name="brink_bookmark_note_play_clip">Αναπαραγωγή κλιπ</string>
+    <string name="brink_collection_offline">ΑΠΟΘΗΚΕΥΜΕΝΑ ΓΙΑ ΧΡΗΣΗ ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
+    <string name="brink_collection_cleanup">Καθαρισμός</string>
+    <string name="brink_collection_ready_offline">Έτοιμο για χρήση εκτός σύνδεσης</string>
+    <string name="brink_collection_play_all">Αναπαραγωγή όλων</string>
+    <string name="brink_collection_new_releases">Νέες κυκλοφορίες</string>
+    <string name="brink_playlist_saved">ΑΠΟΘΗΚΕΥΜΕΝΗ ΛΙΣΤΑ ΑΝΑΠΑΡΑΓΩΓΗΣ</string>
+    <string name="brink_playlist_search">Αναζήτηση λιστών αναπαραγωγής και επεισοδίων</string>
+    <string name="brink_playlist_search_detail">Αναζήτηση στη λίστα αναπαραγωγής</string>
+    <string name="brink_playlist_sort">Ταξινόμηση λιστών αναπαραγωγής</string>
+    <string name="brink_playlist_create">Δημιουργία λίστας αναπαραγωγής</string>
+    <string name="brink_playlist_empty_hint">Δημιούργησε μια λίστα αναπαραγωγής για να κρατάς επεισόδια μαζί.</string>
+    <string name="brink_playlist_suggestions">Προσθήκη έξυπνης λίστας αναπαραγωγής</string>
+    <string name="brink_playlist_add_current_queue">Προσθήκη τρέχουσας ουράς</string>
+    <string name="brink_bookmark_options">Επιλογές σελιδοδείκτη</string>
+    <string name="brink_bookmark_pause">Παύση επεισοδίου</string>
+    <string name="brink_bookmark_folder_empty_support">Μετακίνησε εδώ έναν σελιδοδείκτη από το Όλα.</string>
+    <string name="brink_bookmark_folder_move_failed">Δεν ήταν δυνατή η μετακίνηση του σελιδοδείκτη. Δοκίμασε ξανά.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Κλείσιμο αναζήτησης στη μεταγραφή</string>
+    <string name="brink_ui2_transcript_search">Αναζήτηση στη μεταγραφή</string>
+    <string name="brink_ui2_transcript_search_this">Αναζήτηση σε αυτή τη μεταγραφή</string>
+    <string name="brink_ui2_transcript_search_publisher">Αναζήτηση σε αυτή τη μεταγραφή του εκδότη</string>
+    <string name="brink_ui2_searching">Αναζήτηση…</string>
+    <string name="brink_ui2_match_position">%1$d από %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d από %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Κείμενο εκδότη · Αυτή η μεταγραφή δεν έχει πληροφορίες χρονισμού</string>
+    <string name="brink_ui2_display_settings_failed">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων εμφάνισης. Ανοίξτε ξανά τις ρυθμίσεις για να δοκιμάσετε ξανά.</string>
+    <string name="brink_ui2_display_settings_loading">Φόρτωση ρυθμίσεων εμφάνισης…</string>
+    <string name="brink_ui2_episode_display_failed">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων εμφάνισης επεισοδίων.</string>
+    <string name="brink_ui2_episodes_failed">Δεν ήταν δυνατή η φόρτωση των επεισοδίων. Δοκιμάστε ξανά.</string>
+</resources>

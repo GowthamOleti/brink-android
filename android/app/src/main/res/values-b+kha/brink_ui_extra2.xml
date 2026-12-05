@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Khang ia ka jingwad ha ka jingthoh</string>
+    <string name="brink_ui2_transcript_search">Wad ha ka jingthoh</string>
+    <string name="brink_ui2_transcript_search_this">Wad ha kane ka jingthoh</string>
+    <string name="brink_ui2_transcript_search_publisher">Wad ha kane ka jingthoh na u nongpynmih</string>
+    <string name="brink_ui2_searching">Dang wad…</string>
+    <string name="brink_ui2_match_position">%1$d na %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d na %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Ka jingthoh na u nongpynmih · Kane ka jingthoh ym don ka jingtip shaphang ka por</string>
+    <string name="brink_ui2_display_settings_failed">Ym lah ban load ia ki jingpynbeit jingpyni. Plie biang ia ki jingpynbeit ban pyrshang biang.</string>
+    <string name="brink_ui2_display_settings_loading">Dang load ia ki jingpynbeit jingpyni…</string>
+    <string name="brink_ui2_episode_display_failed">Ym lah ban load ia ki jingpynbeit ban pyni ia ki bynta.</string>
+    <string name="brink_ui2_episodes_failed">Ym lah ban load ia ki bynta. Pyrshang biang.</string>
+</resources>

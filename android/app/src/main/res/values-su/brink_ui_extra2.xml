@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Tutup pilarian transkrip</string>
+    <string name="brink_ui2_transcript_search">Pilarian transkrip</string>
+    <string name="brink_ui2_transcript_search_this">Pilarian dina transkrip ieu</string>
+    <string name="brink_ui2_transcript_search_publisher">Pilarian dina transkrip penerbit ieu</string>
+    <string name="brink_ui2_searching">Milarian…</string>
+    <string name="brink_ui2_match_position">%1$d tina %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d tina %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Téks ti penerbit · Transkrip ieu teu gaduh inpormasi waktos</string>
+    <string name="brink_ui2_display_settings_failed">Setélan tampilan teu tiasa dimuat. Buka deui setélan pikeun nyobian deui.</string>
+    <string name="brink_ui2_display_settings_loading">Ngamuat setélan tampilan…</string>
+    <string name="brink_ui2_episode_display_failed">Setélan tampilan épisode teu tiasa dimuat.</string>
+    <string name="brink_ui2_episodes_failed">Épisode teu tiasa dimuat. Cobian deui.</string>
+</resources>

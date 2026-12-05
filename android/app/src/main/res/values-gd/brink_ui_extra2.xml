@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Dùin lorg an tar-sgrìobhaidh</string>
+    <string name="brink_ui2_transcript_search">Lorg san tar-sgrìobhadh</string>
+    <string name="brink_ui2_transcript_search_this">Lorg san tar-sgrìobhadh seo</string>
+    <string name="brink_ui2_transcript_search_publisher">Lorg ann an tar-sgrìobhadh an fhoillsicheir</string>
+    <string name="brink_ui2_searching">A’ lorg…</string>
+    <string name="brink_ui2_match_position">%1$d à %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d à %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Teacsa an fhoillsicheir · Chan eil fiosrachadh tìmeachaidh san tar-sgrìobhadh seo</string>
+    <string name="brink_ui2_display_settings_failed">Cha b’ urrainn dhuinn roghainnean an taisbeanaidh a luchdadh. Fosgail na suidhichidhean a-rithist airson feuchainn ris a-rithist.</string>
+    <string name="brink_ui2_display_settings_loading">A’ luchdadh roghainnean an taisbeanaidh…</string>
+    <string name="brink_ui2_episode_display_failed">Cha b’ urrainn dhuinn roghainnean taisbeanadh nan earrannan a luchdadh.</string>
+    <string name="brink_ui2_episodes_failed">Cha b’ urrainn dhuinn na h-earrannan a luchdadh. Feuch ris a-rithist.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Transkripsiýa gözlegini ýap</string>
+    <string name="brink_ui2_transcript_search">Transkripsiýada gözle</string>
+    <string name="brink_ui2_transcript_search_this">Bu transkripsiýada gözle</string>
+    <string name="brink_ui2_transcript_search_publisher">Neşirçiniň bu transkripsiýasynda gözle</string>
+    <string name="brink_ui2_searching">Gözlenýär…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Neşirçiniň teksti · Bu transkripsiýada wagt maglumaty ýok</string>
+    <string name="brink_ui2_display_settings_failed">Görkeziş sazlamalary ýüklenip bilinmedi. Gaýtadan synanyşmak üçin sazlamalary täzeden açyň.</string>
+    <string name="brink_ui2_display_settings_loading">Görkeziş sazlamalary ýüklenýär…</string>
+    <string name="brink_ui2_episode_display_failed">Bölümleriň görkeziş sazlamalary ýüklenip bilinmedi.</string>
+    <string name="brink_ui2_episodes_failed">Bölümler ýüklenip bilinmedi. Gaýtadan synanyşyň.</string>
+</resources>

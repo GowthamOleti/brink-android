@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">පිටපත් සෙවීම වසන්න</string>
+    <string name="brink_ui2_transcript_search">පිටපතේ සොයන්න</string>
+    <string name="brink_ui2_transcript_search_this">මෙම පිටපතේ සොයන්න</string>
+    <string name="brink_ui2_transcript_search_publisher">මෙම ප්‍රකාශක පිටපතේ සොයන්න</string>
+    <string name="brink_ui2_searching">සොයමින්…</string>
+    <string name="brink_ui2_match_position">%2$d න් %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ න් %1$d</string>
+    <string name="brink_ui2_transcript_untimed">ප්‍රකාශක පෙළ · මෙම පිටපතේ කාල තොරතුරු නැත</string>
+    <string name="brink_ui2_display_settings_failed">සංදර්ශන සැකසීම් පූරණය කළ නොහැකි විය. නැවත උත්සාහ කිරීමට සැකසීම් නැවත විවෘත කරන්න.</string>
+    <string name="brink_ui2_display_settings_loading">සංදර්ශන සැකසීම් පූරණය වෙමින්…</string>
+    <string name="brink_ui2_episode_display_failed">කථාංග සංදර්ශන සැකසීම් පූරණය කළ නොහැකි විය.</string>
+    <string name="brink_ui2_episodes_failed">කථාංග පූරණය කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Sykjen yn transkripsje slute</string>
+    <string name="brink_ui2_transcript_search">Transkripsje trochsykje</string>
+    <string name="brink_ui2_transcript_search_this">Dizze transkripsje trochsykje</string>
+    <string name="brink_ui2_transcript_search_publisher">De transkripsje fan de útjouwer trochsykje</string>
+    <string name="brink_ui2_searching">Sykje…</string>
+    <string name="brink_ui2_match_position">%1$d fan %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d fan %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Tekst fan de útjouwer · Dizze transkripsje hat gjin tiidynformaasje</string>
+    <string name="brink_ui2_display_settings_failed">Werjefte-ynstellings koene net laden wurde. Iepenje de ynstellings opnij om it nochris te besykjen.</string>
+    <string name="brink_ui2_display_settings_loading">Werjefte-ynstellings laden…</string>
+    <string name="brink_ui2_episode_display_failed">Werjefte-ynstellings foar ôfleverings koene net laden wurde.</string>
+    <string name="brink_ui2_episodes_failed">Ôfleverings koene net laden wurde. Besykje it opnij.</string>
+</resources>

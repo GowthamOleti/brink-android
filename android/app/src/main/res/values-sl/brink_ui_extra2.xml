@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podkasti</string>
+    <string name="brink_ui2_auto_more_episodes">Več epizod</string>
+    <string name="brink_ui2_recap_top_shows">Najbolj poslušane oddaje</string>
+    <string name="brink_ui2_files_episode_date">Uvoženo</string>
+    <string name="brink_ui2_previous">Prejšnje</string>
+    <string name="brink_ui2_topic_design">Oblikovanje</string>
+    <string name="brink_ui2_topic_product">Izdelki</string>
+    <string name="brink_ui2_topic_health">Zdravje</string>
+    <string name="brink_ui2_topic_sports">Šport</string>
+    <string name="brink_ui2_topic_entertainment">Razvedrilo</string>
+    <string name="brink_ui2_topic_lame_jokes">Plehke šale</string>
+    <string name="brink_ui2_topic_history">Zgodovina</string>
+    <string name="brink_download_filter_title">Stanje prenosa</string>
+    <string name="brink_playlist_new_smart">Nov pametni seznam predvajanja</string>
+    <string name="brink_shortcut_no_downloads">Še nič ni preneseno</string>
+    <string name="brink_shortcut_no_likes">Še nič ni pri roki</string>
+    <string name="brink_shortcut_no_bookmarks">Še ni označenih trenutkov</string>
+    <string name="brink_search_liked">Išči všečkane epizode</string>
+    <string name="brink_collection_liked_episodes">Všečkane epizode</string>
+    <string name="brink_collection_favourites">TVOJE NAJLJUBŠE</string>
+    <string name="brink_bookmark_note_unsaved">Želiš shraniti spremembe?</string>
+    <string name="brink_bookmark_note_play_clip">Predvajaj izsek</string>
+    <string name="brink_collection_offline">SHRANJENO V NAPRAVI</string>
+    <string name="brink_collection_cleanup">Počisti</string>
+    <string name="brink_collection_ready_offline">Na voljo brez povezave</string>
+    <string name="brink_collection_play_all">Predvajaj vse</string>
+    <string name="brink_collection_new_releases">Nove izdaje</string>
+    <string name="brink_playlist_saved">SHRANJENI SEZNAM PREDVAJANJA</string>
+    <string name="brink_playlist_search">Išči sezname predvajanja in epizode</string>
+    <string name="brink_playlist_search_detail">Išči na seznamu predvajanja</string>
+    <string name="brink_playlist_sort">Razvrsti sezname predvajanja</string>
+    <string name="brink_playlist_create">Ustvari seznam predvajanja</string>
+    <string name="brink_playlist_empty_hint">Ustvari seznam predvajanja, da bodo epizode skupaj.</string>
+    <string name="brink_playlist_suggestions">Dodaj pametni seznam predvajanja</string>
+    <string name="brink_playlist_add_current_queue">Dodaj trenutno čakalno vrsto</string>
+    <string name="brink_bookmark_options">Možnosti zaznamka</string>
+    <string name="brink_bookmark_pause">Začasno ustavi epizodo</string>
+    <string name="brink_bookmark_folder_empty_support">Premakni zaznamek sem iz mape Vse.</string>
+    <string name="brink_bookmark_folder_move_failed">Zaznamka ni bilo mogoče premakniti. Poskusi znova.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Zapri iskanje v transkripciji</string>
+    <string name="brink_ui2_transcript_search">Išči v transkripciji</string>
+    <string name="brink_ui2_transcript_search_this">Išči v tej transkripciji</string>
+    <string name="brink_ui2_transcript_search_publisher">Išči v transkripciji založnika</string>
+    <string name="brink_ui2_searching">Iskanje …</string>
+    <string name="brink_ui2_match_position">%1$d od %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d od %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Besedilo založnika · Ta transkripcija nima časovnih podatkov</string>
+    <string name="brink_ui2_display_settings_failed">Nastavitev prikaza ni bilo mogoče naložiti. Znova odpri nastavitve in poskusi znova.</string>
+    <string name="brink_ui2_display_settings_loading">Nalaganje nastavitev prikaza …</string>
+    <string name="brink_ui2_episode_display_failed">Nastavitev prikaza epizod ni bilo mogoče naložiti.</string>
+    <string name="brink_ui2_episodes_failed">Epizod ni bilo mogoče naložiti. Poskusi znova.</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podcast</string>
+    <string name="brink_ui2_auto_more_episodes">增加單集</string>
+    <string name="brink_ui2_recap_top_shows">最常聽的節目</string>
+    <string name="brink_ui2_files_episode_date">已匯入</string>
+    <string name="brink_ui2_previous">上一個</string>
+    <string name="brink_ui2_topic_design">設計</string>
+    <string name="brink_ui2_topic_product">產品</string>
+    <string name="brink_ui2_topic_tech">科技</string>
+    <string name="brink_ui2_topic_health">健康</string>
+    <string name="brink_ui2_topic_sports">運動</string>
+    <string name="brink_ui2_topic_entertainment">娛樂</string>
+    <string name="brink_ui2_topic_history">記錄記錄</string>
+    <string name="brink_playlist_new_smart">新建智慧播放清單</string>
+    <string name="brink_shortcut_no_downloads">還沒有下載任何內容</string>
+    <string name="brink_search_liked">搜尋已喜歡的單集</string>
+    <string name="brink_collection_liked_episodes">喜歡的單集</string>
+    <string name="brink_bookmark_note_unsaved">要儲存變更嗎？</string>
+    <string name="brink_bookmark_note_play_clip">播放片段</string>
+    <string name="brink_collection_cleanup">清理</string>
+    <string name="brink_collection_play_all">全部播放</string>
+    <string name="brink_playlist_search">搜尋播放清單和單集</string>
+    <string name="brink_playlist_search_detail">搜尋播放清單</string>
+    <string name="brink_playlist_create">新增播放清單</string>
+    <string name="brink_playlist_empty_hint">建立播放清單，把單集放在一起。</string>
+    <string name="brink_playlist_suggestions">加入智慧播放清單</string>
+    <string name="brink_playlist_add_current_queue">加入目前的待播清單</string>
+    <string name="brink_bookmark_options">書籤選項</string>
+    <string name="brink_bookmark_pause">暫停單集</string>
+    <string name="brink_bookmark_folder_empty_support">從「全部」將書籤移到這裡。</string>
+    <string name="brink_bookmark_folder_move_failed">無法移動這個書籤。請再試一次。</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">關閉逐字稿搜尋</string>
+    <string name="brink_ui2_transcript_search">搜尋逐字稿</string>
+    <string name="brink_ui2_transcript_search_this">搜尋這份逐字稿</string>
+    <string name="brink_ui2_transcript_search_publisher">搜尋這份發布者逐字稿</string>
+    <string name="brink_ui2_searching">正在搜尋…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">發布者文字 · 這份逐字稿沒有時間資訊</string>
+    <string name="brink_ui2_display_settings_failed">無法載入顯示設定。請重新開啟設定再試一次。</string>
+    <string name="brink_ui2_display_settings_loading">正在載入顯示設定…</string>
+    <string name="brink_ui2_episode_display_failed">無法載入單集顯示設定。</string>
+    <string name="brink_ui2_episodes_failed">無法載入單集，請再試一次。</string>
+</resources>

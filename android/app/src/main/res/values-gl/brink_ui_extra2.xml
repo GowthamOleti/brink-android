@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Pechar a busca na transcrición</string>
+    <string name="brink_ui2_transcript_search">Buscar na transcrición</string>
+    <string name="brink_ui2_transcript_search_this">Buscar nesta transcrición</string>
+    <string name="brink_ui2_transcript_search_publisher">Buscar nesta transcrición do editor</string>
+    <string name="brink_ui2_searching">Buscando…</string>
+    <string name="brink_ui2_match_position">%1$d de %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d de %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Texto do editor · Esta transcrición non ten información de tempos</string>
+    <string name="brink_ui2_display_settings_failed">Non se puido cargar a configuración de visualización. Volve abrir a configuración para tentalo de novo.</string>
+    <string name="brink_ui2_display_settings_loading">Cargando a configuración de visualización…</string>
+    <string name="brink_ui2_episode_display_failed">Non se puido cargar a configuración de visualización dos episodios.</string>
+    <string name="brink_ui2_episodes_failed">Non se puideron cargar os episodios. Téntao de novo.</string>
+</resources>

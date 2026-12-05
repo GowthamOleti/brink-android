@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Isara ang paghahanap sa transcript</string>
+    <string name="brink_ui2_transcript_search">Maghanap sa transcript</string>
+    <string name="brink_ui2_transcript_search_this">Maghanap sa transcript na ito</string>
+    <string name="brink_ui2_transcript_search_publisher">Maghanap sa transcript na ito ng publisher</string>
+    <string name="brink_ui2_searching">Naghahanap…</string>
+    <string name="brink_ui2_match_position">%1$d ng %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d ng %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Teksto ng publisher · Walang impormasyon sa timing ang transcript na ito</string>
+    <string name="brink_ui2_display_settings_failed">Hindi ma-load ang mga setting ng pagpapakita. Buksan ulit ang mga setting para subukan ulit.</string>
+    <string name="brink_ui2_display_settings_loading">Nilo-load ang mga setting ng pagpapakita…</string>
+    <string name="brink_ui2_episode_display_failed">Hindi ma-load ang mga setting ng pagpapakita ng episode.</string>
+    <string name="brink_ui2_episodes_failed">Hindi ma-load ang mga episode. Subukan ulit.</string>
+</resources>

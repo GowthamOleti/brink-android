@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Més episodis</string>
+    <string name="brink_ui2_recap_top_shows">Programes preferits</string>
+    <string name="brink_ui2_files_episode_date">Importat</string>
+    <string name="brink_ui2_previous">Anterior</string>
+    <string name="brink_ui2_topic_design">Disseny</string>
+    <string name="brink_ui2_topic_product">Producte</string>
+    <string name="brink_ui2_topic_tech">Tecnologia</string>
+    <string name="brink_ui2_topic_health">Salut</string>
+    <string name="brink_ui2_topic_sports">Esports</string>
+    <string name="brink_ui2_topic_entertainment">Entreteniment</string>
+    <string name="brink_ui2_topic_history">Historial</string>
+    <string name="brink_playlist_new_smart">Llista intel·ligent nova</string>
+    <string name="brink_shortcut_no_downloads">Encara no has baixat res</string>
+    <string name="brink_search_liked">Cerca als episodis que t\'agraden</string>
+    <string name="brink_collection_liked_episodes">Episodis que t\'agraden</string>
+    <string name="brink_bookmark_note_unsaved">Vols desar els canvis?</string>
+    <string name="brink_bookmark_note_play_clip">Reprodueix el clip</string>
+    <string name="brink_collection_cleanup">Neteja</string>
+    <string name="brink_collection_play_all">Reprodueix-ho tot</string>
+    <string name="brink_playlist_search">Cerca llistes i episodis</string>
+    <string name="brink_playlist_search_detail">Cerca a la llista</string>
+    <string name="brink_playlist_create">Crea una llista</string>
+    <string name="brink_playlist_empty_hint">Crea una llista per tenir els episodis junts.</string>
+    <string name="brink_playlist_suggestions">Afegeix una llista intel·ligent</string>
+    <string name="brink_playlist_add_current_queue">Afegeix la cua actual</string>
+    <string name="brink_bookmark_options">Opcions del marcador</string>
+    <string name="brink_bookmark_pause">Posa l\'episodi en pausa</string>
+    <string name="brink_bookmark_folder_empty_support">Mou un marcador aquí des de Tots.</string>
+    <string name="brink_bookmark_folder_move_failed">No s\'ha pogut moure aquest marcador. Torna-ho a provar.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Tanca la cerca a la transcripció</string>
+    <string name="brink_ui2_transcript_search">Cerca a la transcripció</string>
+    <string name="brink_ui2_transcript_search_this">Cerca en aquesta transcripció</string>
+    <string name="brink_ui2_transcript_search_publisher">Cerca en aquesta transcripció de l\'editor</string>
+    <string name="brink_ui2_searching">S\'està cercant…</string>
+    <string name="brink_ui2_match_position">%1$d de %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d de %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Text de l\'editor · Aquesta transcripció no té informació de temps</string>
+    <string name="brink_ui2_display_settings_failed">No s\'ha pogut carregar la configuració de visualització. Torna a obrir la configuració per tornar-ho a provar.</string>
+    <string name="brink_ui2_display_settings_loading">S\'està carregant la configuració de visualització…</string>
+    <string name="brink_ui2_episode_display_failed">No s\'ha pogut carregar la configuració de visualització dels episodis.</string>
+    <string name="brink_ui2_episodes_failed">No s\'han pogut carregar els episodis. Torna-ho a provar.</string>
+</resources>

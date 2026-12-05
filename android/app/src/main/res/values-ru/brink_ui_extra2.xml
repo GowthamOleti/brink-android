@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Подкасты</string>
+    <string name="brink_ui2_auto_more_episodes">Больше эпизодов</string>
+    <string name="brink_ui2_recap_top_shows">Главные подкасты</string>
+    <string name="brink_ui2_files_episode_date">Импортировано</string>
+    <string name="brink_ui2_previous">Назад</string>
+    <string name="brink_ui2_topic_design">Дизайн</string>
+    <string name="brink_ui2_topic_product">Продукт</string>
+    <string name="brink_ui2_topic_tech">Технологии</string>
+    <string name="brink_ui2_topic_health">Здоровье</string>
+    <string name="brink_ui2_topic_sports">Спорт</string>
+    <string name="brink_ui2_topic_entertainment">Развлечения</string>
+    <string name="brink_ui2_topic_history">История</string>
+    <string name="brink_playlist_new_smart">Новый умный плейлист</string>
+    <string name="brink_shortcut_no_downloads">Пока ничего не загружено</string>
+    <string name="brink_search_liked">Поиск по понравившимся</string>
+    <string name="brink_collection_liked_episodes">Понравившиеся эпизоды</string>
+    <string name="brink_bookmark_note_unsaved">Сохранить изменения?</string>
+    <string name="brink_bookmark_note_play_clip">Воспроизвести фрагмент</string>
+    <string name="brink_collection_cleanup">Очистка</string>
+    <string name="brink_collection_play_all">Воспроизвести все</string>
+    <string name="brink_playlist_search">Поиск по плейлистам и эпизодам</string>
+    <string name="brink_playlist_search_detail">Поиск по плейлисту</string>
+    <string name="brink_playlist_create">Создать плейлист</string>
+    <string name="brink_playlist_empty_hint">Создайте плейлист, чтобы держать эпизоды вместе.</string>
+    <string name="brink_playlist_suggestions">Добавить умный плейлист</string>
+    <string name="brink_playlist_add_current_queue">Добавить текущую очередь</string>
+    <string name="brink_bookmark_options">Параметры закладки</string>
+    <string name="brink_bookmark_pause">Приостановить эпизод</string>
+    <string name="brink_bookmark_folder_empty_support">Переместите сюда закладку из папки «Все».</string>
+    <string name="brink_bookmark_folder_move_failed">Не удалось переместить закладку. Повторите попытку.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Закрыть поиск по расшифровке</string>
+    <string name="brink_ui2_transcript_search">Поиск по расшифровке</string>
+    <string name="brink_ui2_transcript_search_this">Искать в этой расшифровке</string>
+    <string name="brink_ui2_transcript_search_publisher">Искать в расшифровке от издателя</string>
+    <string name="brink_ui2_searching">Ищем…</string>
+    <string name="brink_ui2_match_position">%1$d из %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d из %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Текст от издателя · В этой расшифровке нет данных о времени</string>
+    <string name="brink_ui2_display_settings_failed">Не удалось загрузить настройки отображения. Откройте настройки снова, чтобы повторить попытку.</string>
+    <string name="brink_ui2_display_settings_loading">Загрузка настроек отображения…</string>
+    <string name="brink_ui2_episode_display_failed">Не удалось загрузить настройки отображения выпусков.</string>
+    <string name="brink_ui2_episodes_failed">Не удалось загрузить выпуски. Повторите попытку.</string>
+</resources>

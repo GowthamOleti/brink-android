@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Tambah episod</string>
+    <string name="brink_ui2_recap_top_shows">Rancangan teratas</string>
+    <string name="brink_ui2_files_episode_date">Diimport</string>
+    <string name="brink_bookmark_note_unsaved">Simpan perubahan anda?</string>
+    <string name="brink_collection_cleanup">Bersihkan</string>
+    <string name="brink_playlist_suggestions">Tambah Senarai Main Pintar</string>
+    <string name="brink_bookmark_options">Pilihan Penanda Halaman</string>
+    <string name="brink_bookmark_folder_empty_support">Alihkan penanda halaman ke sini dari Semua.</string>
+    <string name="brink_bookmark_folder_move_failed">Tidak dapat mengalihkan penanda halaman ini. Cuba lagi.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Tutup carian transkrip</string>
+    <string name="brink_ui2_transcript_search">Cari transkrip</string>
+    <string name="brink_ui2_transcript_search_this">Cari dalam transkrip ini</string>
+    <string name="brink_ui2_transcript_search_publisher">Cari dalam transkrip penerbit ini</string>
+    <string name="brink_ui2_searching">Mencari…</string>
+    <string name="brink_ui2_match_position">%1$d daripada %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d daripada %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Teks penerbit · Transkrip ini tiada maklumat masa</string>
+    <string name="brink_ui2_display_settings_failed">Tetapan paparan tidak dapat dimuatkan. Buka semula tetapan untuk mencuba lagi.</string>
+    <string name="brink_ui2_display_settings_loading">Memuatkan tetapan paparan…</string>
+    <string name="brink_ui2_episode_display_failed">Tetapan paparan episod tidak dapat dimuatkan.</string>
+    <string name="brink_ui2_episodes_failed">Episod tidak dapat dimuatkan. Cuba lagi.</string>
+</resources>

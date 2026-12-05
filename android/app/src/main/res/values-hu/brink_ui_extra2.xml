@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podcastok</string>
+    <string name="brink_ui2_auto_more_episodes">További epizódok</string>
+    <string name="brink_ui2_recap_top_shows">Legnépszerűbb műsorok</string>
+    <string name="brink_ui2_files_episode_date">Importálva</string>
+    <string name="brink_ui2_previous">Előző</string>
+    <string name="brink_ui2_topic_design">Dizájn</string>
+    <string name="brink_ui2_topic_product">Termék</string>
+    <string name="brink_ui2_topic_health">Egészség</string>
+    <string name="brink_ui2_topic_sports">Sport</string>
+    <string name="brink_ui2_topic_entertainment">Szórakozás</string>
+    <string name="brink_ui2_topic_lame_jokes">Gyenge poénok</string>
+    <string name="brink_ui2_topic_history">Történelem</string>
+    <string name="brink_download_filter_title">Letöltés állapota</string>
+    <string name="brink_playlist_new_smart">Új intelligens lejátszási lista</string>
+    <string name="brink_shortcut_no_downloads">Még nincs letöltött elem</string>
+    <string name="brink_shortcut_no_likes">Még nincs semmi, amit kéznél tartanál</string>
+    <string name="brink_shortcut_no_bookmarks">Még nincsenek megjelölt pillanatok</string>
+    <string name="brink_search_liked">Keresés a kedvelt epizódok között</string>
+    <string name="brink_collection_liked_episodes">Kedvelt epizódok</string>
+    <string name="brink_collection_favourites">KEDVENCEID</string>
+    <string name="brink_bookmark_note_unsaved">Mented a módosításokat?</string>
+    <string name="brink_bookmark_note_play_clip">Klip lejátszása</string>
+    <string name="brink_collection_offline">OFFLINE MENTVE</string>
+    <string name="brink_collection_cleanup">Tisztítás</string>
+    <string name="brink_collection_ready_offline">Offline is kész</string>
+    <string name="brink_collection_play_all">Összes lejátszása</string>
+    <string name="brink_collection_new_releases">Új megjelenések</string>
+    <string name="brink_playlist_saved">MENTETT LEJÁTSZÁSI LISTA</string>
+    <string name="brink_playlist_search">Lejátszási listák és epizódok keresése</string>
+    <string name="brink_playlist_search_detail">Keresés a lejátszási listában</string>
+    <string name="brink_playlist_sort">Lejátszási listák rendezése</string>
+    <string name="brink_playlist_create">Lejátszási lista létrehozása</string>
+    <string name="brink_playlist_empty_hint">Hozz létre egy lejátszási listát, hogy együtt tartsd az epizódokat.</string>
+    <string name="brink_playlist_suggestions">Intelligens lejátszási lista hozzáadása</string>
+    <string name="brink_playlist_add_current_queue">Aktuális lejátszási sor hozzáadása</string>
+    <string name="brink_bookmark_options">Könyvjelző beállításai</string>
+    <string name="brink_bookmark_pause">Epizód szüneteltetése</string>
+    <string name="brink_bookmark_folder_empty_support">Helyezz át ide egy könyvjelzőt az Összes mappából.</string>
+    <string name="brink_bookmark_folder_move_failed">Nem sikerült áthelyezni a könyvjelzőt. Próbáld újra.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Átiratkeresés bezárása</string>
+    <string name="brink_ui2_transcript_search">Keresés az átiratban</string>
+    <string name="brink_ui2_transcript_search_this">Keresés ebben az átiratban</string>
+    <string name="brink_ui2_transcript_search_publisher">Keresés ebben a kiadói átiratban</string>
+    <string name="brink_ui2_searching">Keresés…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Kiadói szöveg · Ennek az átiratnak nincsenek időzítési adatai</string>
+    <string name="brink_ui2_display_settings_failed">A megjelenítési beállításokat nem sikerült betölteni. Nyisd meg újra a beállításokat az újrapróbáláshoz.</string>
+    <string name="brink_ui2_display_settings_loading">Megjelenítési beállítások betöltése…</string>
+    <string name="brink_ui2_episode_display_failed">Az epizódmegjelenítési beállításokat nem sikerült betölteni.</string>
+    <string name="brink_ui2_episodes_failed">Az epizódokat nem sikerült betölteni. Próbáld újra.</string>
+</resources>

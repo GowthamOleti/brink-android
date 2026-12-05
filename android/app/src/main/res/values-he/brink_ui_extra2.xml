@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">יותר פרקים</string>
+    <string name="brink_ui2_recap_top_shows">התוכניות המובילות</string>
+    <string name="brink_ui2_files_episode_date">הייבוא הושלם</string>
+    <string name="brink_collection_liked_episodes">פרקים שאהבתי</string>
+    <string name="brink_bookmark_note_unsaved">לשמור את השינויים?</string>
+    <string name="brink_collection_cleanup">ניקוי</string>
+    <string name="brink_playlist_suggestions">הוסף רשימת השמעה חכמה</string>
+    <string name="brink_bookmark_options">אפשרויות סימניה</string>
+    <string name="brink_bookmark_folder_empty_support">העבר לכאן סימניה מ״הכול״.</string>
+    <string name="brink_bookmark_folder_move_failed">לא ניתן להעביר את הסימניה. נסה שוב.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">סגור את החיפוש בתמלול</string>
+    <string name="brink_ui2_transcript_search">חפש בתמלול</string>
+    <string name="brink_ui2_transcript_search_this">חפש בתמלול הזה</string>
+    <string name="brink_ui2_transcript_search_publisher">חפש בתמלול הזה של המפרסם</string>
+    <string name="brink_ui2_searching">מחפש…</string>
+    <string name="brink_ui2_match_position">%1$d מתוך %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d מתוך %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">טקסט של המפרסם · לתמלול הזה אין נתוני תזמון</string>
+    <string name="brink_ui2_display_settings_failed">לא ניתן היה לטעון את הגדרות התצוגה. פתח שוב את ההגדרות כדי לנסות שוב.</string>
+    <string name="brink_ui2_display_settings_loading">טוען הגדרות תצוגה…</string>
+    <string name="brink_ui2_episode_display_failed">לא ניתן היה לטעון את הגדרות התצוגה של הפרקים.</string>
+    <string name="brink_ui2_episodes_failed">לא ניתן היה לטעון את הפרקים. נסה שוב.</string>
+</resources>

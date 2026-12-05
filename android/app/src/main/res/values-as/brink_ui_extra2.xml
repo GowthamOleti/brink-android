@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ট্ৰান্সক্ৰিপ্ট সন্ধান বন্ধ কৰক</string>
+    <string name="brink_ui2_transcript_search">ট্ৰান্সক্ৰিপ্টত সন্ধান কৰক</string>
+    <string name="brink_ui2_transcript_search_this">এই ট্ৰান্সক্ৰিপ্টত সন্ধান কৰক</string>
+    <string name="brink_ui2_transcript_search_publisher">প্ৰকাশকৰ এই ট্ৰান্সক্ৰিপ্টত সন্ধান কৰক</string>
+    <string name="brink_ui2_searching">সন্ধান কৰি থকা হৈছে…</string>
+    <string name="brink_ui2_match_position">%2$dৰ ভিতৰত %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ৰ ভিতৰত %1$d</string>
+    <string name="brink_ui2_transcript_untimed">প্ৰকাশকৰ পাঠ · এই ট্ৰান্সক্ৰিপ্টত সময়ৰ কোনো তথ্য নাই</string>
+    <string name="brink_ui2_display_settings_failed">দেখুওৱাৰ ছেটিংছ ল’ড কৰিব পৰা নগ’ল। পুনৰ চেষ্টা কৰিবলৈ ছেটিংছ পুনৰ খোলক।</string>
+    <string name="brink_ui2_display_settings_loading">দেখুওৱাৰ ছেটিংছ ল’ড হৈ আছে…</string>
+    <string name="brink_ui2_episode_display_failed">খণ্ড দেখুওৱাৰ ছেটিংছ ল’ড কৰিব পৰা নগ’ল।</string>
+    <string name="brink_ui2_episodes_failed">খণ্ডবোৰ ল’ড কৰিব পৰা নগ’ল। পুনৰ চেষ্টা কৰক।</string>
+</resources>

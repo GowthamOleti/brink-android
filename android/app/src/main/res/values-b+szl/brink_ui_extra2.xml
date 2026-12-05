@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Zawrzij szukanie w transkrypcie</string>
+    <string name="brink_ui2_transcript_search">Szukej w transkrypcie</string>
+    <string name="brink_ui2_transcript_search_this">Szukej w tym transkrypcie</string>
+    <string name="brink_ui2_transcript_search_publisher">Szukej w transkrypcie ôd wydowcy</string>
+    <string name="brink_ui2_searching">Szukōm…</string>
+    <string name="brink_ui2_match_position">%1$d ze %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d ze %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Tekst ôd wydowcy · Tyn transkrypt niy mo informacyji ô czasie</string>
+    <string name="brink_ui2_display_settings_failed">Niy szło zaladować ustawiyń pokazowanio. Ôtwōrz zaś ustawiynia, coby sprōbować jeszcze roz.</string>
+    <string name="brink_ui2_display_settings_loading">Ladowanie ustawiyń pokazowanio…</string>
+    <string name="brink_ui2_episode_display_failed">Niy szło zaladować ustawiyń pokazowanio tajlikōw.</string>
+    <string name="brink_ui2_episodes_failed">Niy szło zaladować tajlikōw. Sprōbuj zaś.</string>
+</resources>

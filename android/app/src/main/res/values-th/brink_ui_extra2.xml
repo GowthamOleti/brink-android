@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">พอดคาสท์</string>
+    <string name="brink_ui2_auto_more_episodes">เพิ่มจำนวนตอน</string>
+    <string name="brink_ui2_recap_top_shows">รายการโปรด</string>
+    <string name="brink_ui2_files_episode_date">นำเข้าแล้ว</string>
+    <string name="brink_ui2_topic_design">ดีไซน์</string>
+    <string name="brink_ui2_topic_product">ผลิตภัณฑ์</string>
+    <string name="brink_ui2_topic_tech">เทคโนโลยี</string>
+    <string name="brink_ui2_topic_health">สุขภาพ</string>
+    <string name="brink_ui2_topic_sports">กีฬา</string>
+    <string name="brink_ui2_topic_entertainment">บันเทิง</string>
+    <string name="brink_shortcut_no_downloads">ยังไม่ได้ดาวน์โหลดอะไรไว้</string>
+    <string name="brink_search_liked">ค้นหาตอนที่ถูกใจ</string>
+    <string name="brink_bookmark_note_unsaved">บันทึกการเปลี่ยนแปลงของคุณไหม</string>
+    <string name="brink_bookmark_note_play_clip">เล่นคลิป</string>
+    <string name="brink_collection_cleanup">ล้างข้อมูล</string>
+    <string name="brink_collection_play_all">เล่นทั้งหมด</string>
+    <string name="brink_playlist_search">ค้นหาเพลย์ลิสต์และตอน</string>
+    <string name="brink_playlist_search_detail">ค้นหาในเพลย์ลิสต์</string>
+    <string name="brink_playlist_create">สร้างเพลย์ลิสต์</string>
+    <string name="brink_playlist_suggestions">เพิ่มเพลย์ลิสต์อัจฉริยะ</string>
+    <string name="brink_playlist_add_current_queue">เพิ่มคิวปัจจุบัน</string>
+    <string name="brink_bookmark_options">ตัวเลือกบุ๊กมาร์ก</string>
+    <string name="brink_bookmark_pause">หยุดพักตอนนี้</string>
+    <string name="brink_bookmark_folder_empty_support">ย้ายบุ๊กมาร์กมาที่นี่จาก “ทั้งหมด”</string>
+    <string name="brink_bookmark_folder_move_failed">ไม่สามารถย้ายบุ๊กมาร์กนี้ได้ ลองอีกครั้ง</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ปิดการค้นหาการถอดเสียง</string>
+    <string name="brink_ui2_transcript_search">ค้นหาการถอดเสียง</string>
+    <string name="brink_ui2_transcript_search_this">ค้นหาในการถอดเสียงนี้</string>
+    <string name="brink_ui2_transcript_search_publisher">ค้นหาในการถอดเสียงจากผู้เผยแพร่นี้</string>
+    <string name="brink_ui2_searching">กำลังค้นหา…</string>
+    <string name="brink_ui2_match_position">%1$d จาก %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d จาก %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">ข้อความจากผู้เผยแพร่ · การถอดเสียงนี้ไม่มีข้อมูลเวลา</string>
+    <string name="brink_ui2_display_settings_failed">โหลดการตั้งค่าการแสดงผลไม่ได้ เปิดการตั้งค่าอีกครั้งเพื่อลองใหม่</string>
+    <string name="brink_ui2_display_settings_loading">กำลังโหลดการตั้งค่าการแสดงผล…</string>
+    <string name="brink_ui2_episode_display_failed">โหลดการตั้งค่าการแสดงตอนไม่ได้</string>
+    <string name="brink_ui2_episodes_failed">โหลดตอนไม่ได้ ลองอีกครั้ง</string>
+</resources>

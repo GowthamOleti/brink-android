@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Meer afleveringen</string>
+    <string name="brink_ui2_recap_top_shows">Toppodcasts</string>
+    <string name="brink_ui2_files_episode_date">Geïmporteerd</string>
+    <string name="brink_ui2_topic_health">Gezondheid</string>
+    <string name="brink_ui2_topic_sports">Sport</string>
+    <string name="brink_shortcut_no_downloads">Nog niets gedownload</string>
+    <string name="brink_search_liked">Zoek in favoriete afleveringen</string>
+    <string name="brink_collection_liked_episodes">Favoriete afleveringen</string>
+    <string name="brink_bookmark_note_unsaved">Je wijzigingen opslaan?</string>
+    <string name="brink_bookmark_note_play_clip">Clip afspelen</string>
+    <string name="brink_collection_cleanup">Opruimen</string>
+    <string name="brink_collection_play_all">Speel alles af</string>
+    <string name="brink_playlist_search">Zoek playlists en afleveringen</string>
+    <string name="brink_playlist_search_detail">Zoek in playlist</string>
+    <string name="brink_playlist_create">Playlist maken</string>
+    <string name="brink_playlist_suggestions">Voeg een slimme afspeellijst toe</string>
+    <string name="brink_playlist_add_current_queue">Huidige wachtrij toevoegen</string>
+    <string name="brink_bookmark_options">Bladwijzeropties</string>
+    <string name="brink_bookmark_pause">Aflevering pauzeren</string>
+    <string name="brink_bookmark_folder_empty_support">Verplaats hier een bladwijzer vanuit Alles.</string>
+    <string name="brink_bookmark_folder_move_failed">Kan deze bladwijzer niet verplaatsen. Probeer het opnieuw.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Zoeken in transcriptie sluiten</string>
+    <string name="brink_ui2_transcript_search">Transcriptie doorzoeken</string>
+    <string name="brink_ui2_transcript_search_this">Doorzoek deze transcriptie</string>
+    <string name="brink_ui2_transcript_search_publisher">Doorzoek de transcriptie van de uitgever</string>
+    <string name="brink_ui2_searching">Zoeken…</string>
+    <string name="brink_ui2_match_position">%1$d van %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d van %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Tekst van de uitgever · Deze transcriptie heeft geen tijdsinformatie</string>
+    <string name="brink_ui2_display_settings_failed">Weergave-instellingen konden niet worden geladen. Open de instellingen opnieuw om het nog eens te proberen.</string>
+    <string name="brink_ui2_display_settings_loading">Weergave-instellingen laden…</string>
+    <string name="brink_ui2_episode_display_failed">Weergave-instellingen voor afleveringen konden niet worden geladen.</string>
+    <string name="brink_ui2_episodes_failed">Afleveringen konden niet worden geladen. Probeer het opnieuw.</string>
+</resources>

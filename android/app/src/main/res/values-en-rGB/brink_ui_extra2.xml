@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Close transcript search</string>
+    <string name="brink_ui2_transcript_search">Search transcript</string>
+    <string name="brink_ui2_transcript_search_this">Search this transcript</string>
+    <string name="brink_ui2_transcript_search_publisher">Search this publisher transcript</string>
+    <string name="brink_ui2_searching">Searching…</string>
+    <string name="brink_ui2_match_position">%1$d of %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d of %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Publisher text · This transcript has no timing information</string>
+    <string name="brink_ui2_display_settings_failed">Display settings could not load. Reopen settings to try again.</string>
+    <string name="brink_ui2_display_settings_loading">Loading display settings…</string>
+    <string name="brink_ui2_episode_display_failed">Episode display settings could not load.</string>
+    <string name="brink_ui2_episodes_failed">Episodes could not load. Try again.</string>
+</resources>

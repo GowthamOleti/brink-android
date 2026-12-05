@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Подкасти</string>
+    <string name="brink_ui2_auto_more_episodes">Още епизоди</string>
+    <string name="brink_ui2_recap_top_shows">Топ предавания</string>
+    <string name="brink_ui2_files_episode_date">Импортирано</string>
+    <string name="brink_ui2_previous">Предишен</string>
+    <string name="brink_ui2_topic_design">Дизайн</string>
+    <string name="brink_ui2_topic_product">Продукт</string>
+    <string name="brink_ui2_topic_tech">Тех</string>
+    <string name="brink_ui2_topic_health">Здраве</string>
+    <string name="brink_ui2_topic_sports">Спорт</string>
+    <string name="brink_ui2_topic_entertainment">Забавление</string>
+    <string name="brink_ui2_topic_lame_jokes">Плоски шеги</string>
+    <string name="brink_ui2_topic_history">История</string>
+    <string name="brink_download_filter_title">Състояние на изтеглянето</string>
+    <string name="brink_playlist_new_smart">Нов умен плейлист</string>
+    <string name="brink_shortcut_no_downloads">Още няма изтеглени</string>
+    <string name="brink_shortcut_no_likes">Още няма нищо, което пазиш</string>
+    <string name="brink_shortcut_no_bookmarks">Още няма отбелязани моменти</string>
+    <string name="brink_search_liked">Търси в харесаните епизоди</string>
+    <string name="brink_collection_liked_episodes">Харесани епизоди</string>
+    <string name="brink_collection_favourites">ТВОИТЕ ЛЮБИМИ</string>
+    <string name="brink_bookmark_note_unsaved">Да се запазят ли промените?</string>
+    <string name="brink_bookmark_note_play_clip">Пусни клипа</string>
+    <string name="brink_collection_offline">ЗАПАЗЕНО НА УСТРОЙСТВОТО</string>
+    <string name="brink_collection_cleanup">Почисти</string>
+    <string name="brink_collection_ready_offline">Запазено на устройството</string>
+    <string name="brink_collection_play_all">Пусни всички</string>
+    <string name="brink_collection_new_releases">Нови издания</string>
+    <string name="brink_playlist_saved">ЗАПАЗЕН ПЛЕЙЛИСТ</string>
+    <string name="brink_playlist_search">Търси плейлисти и епизоди</string>
+    <string name="brink_playlist_search_detail">Търси в плейлиста</string>
+    <string name="brink_playlist_sort">Сортирай плейлистите</string>
+    <string name="brink_playlist_create">Създай плейлист</string>
+    <string name="brink_playlist_empty_hint">Създай плейлист, за да държиш епизодите заедно.</string>
+    <string name="brink_playlist_suggestions">Добави умен плейлист</string>
+    <string name="brink_playlist_add_current_queue">Добави текущата опашка</string>
+    <string name="brink_bookmark_options">Опции за отметката</string>
+    <string name="brink_bookmark_pause">Спри епизода на пауза</string>
+    <string name="brink_bookmark_folder_empty_support">Премести тук отметка от „Всички“.</string>
+    <string name="brink_bookmark_folder_move_failed">Отметката не можа да се премести. Опитай отново.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Затвори търсенето в транскрипцията</string>
+    <string name="brink_ui2_transcript_search">Търси в транскрипцията</string>
+    <string name="brink_ui2_transcript_search_this">Търси в тази транскрипция</string>
+    <string name="brink_ui2_transcript_search_publisher">Търси в транскрипцията от издателя</string>
+    <string name="brink_ui2_searching">Търсене…</string>
+    <string name="brink_ui2_match_position">%1$d от %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d от %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Текст от издателя · Тази транскрипция няма информация за време</string>
+    <string name="brink_ui2_display_settings_failed">Настройките за показване не можаха да се заредят. Отвори настройките отново, за да опиташ пак.</string>
+    <string name="brink_ui2_display_settings_loading">Зареждат се настройките за показване…</string>
+    <string name="brink_ui2_episode_display_failed">Настройките за показване на епизоди не можаха да се заредят.</string>
+    <string name="brink_ui2_episodes_failed">Епизодите не можаха да се заредят. Опитай отново.</string>
+</resources>

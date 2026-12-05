@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ᱴᱨᱟᱱᱥᱠᱨᱤᱯᱴ ᱯᱟᱱᱛᱮ ᱵᱚᱸᱫᱚᱭ ᱢᱮ</string>
+    <string name="brink_ui2_transcript_search">ᱴᱨᱟᱱᱥᱠᱨᱤᱯᱴ ᱨᱮ ᱯᱟᱱᱛᱮ ᱢᱮ</string>
+    <string name="brink_ui2_transcript_search_this">ᱱᱚᱶᱟ ᱴᱨᱟᱱᱥᱠᱨᱤᱯᱴ ᱨᱮ ᱯᱟᱱᱛᱮ ᱢᱮ</string>
+    <string name="brink_ui2_transcript_search_publisher">ᱯᱟᱵᱞᱤᱥᱟᱨ ᱨᱮᱭᱟᱜ ᱱᱚᱶᱟ ᱴᱨᱟᱱᱥᱠᱨᱤᱯᱴ ᱨᱮ ᱯᱟᱱᱛᱮ ᱢᱮ</string>
+    <string name="brink_ui2_searching">ᱯᱟᱱᱛᱮ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ…</string>
+    <string name="brink_ui2_match_position">%2$d ᱠᱷᱚᱱ %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ ᱠᱷᱚᱱ %1$d</string>
+    <string name="brink_ui2_transcript_untimed">ᱯᱟᱵᱞᱤᱥᱟᱨ ᱨᱮᱭᱟᱜ ᱚᱞ · ᱱᱚᱶᱟ ᱴᱨᱟᱱᱥᱠᱨᱤᱯᱴ ᱨᱮ ᱚᱠᱛᱚ ᱨᱮᱭᱟᱜ ᱠᱷᱚᱵᱚᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_ui2_display_settings_failed">ᱩᱫᱩᱜ ᱥᱮᱴᱤᱝ ᱠᱚ ᱞᱳᱰ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱞᱟᱹᱜᱤᱫ ᱥᱮᱴᱤᱝ ᱫᱚᱦᱲᱟ ᱡᱷᱤᱡᱽ ᱢᱮ᱾</string>
+    <string name="brink_ui2_display_settings_loading">ᱩᱫᱩᱜ ᱥᱮᱴᱤᱝ ᱠᱚ ᱞᱳᱰ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ…</string>
+    <string name="brink_ui2_episode_display_failed">ᱮᱯᱤᱥᱚᱰ ᱩᱫᱩᱜ ᱨᱮᱭᱟᱜ ᱥᱮᱴᱤᱝ ᱠᱚ ᱞᱳᱰ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾</string>
+    <string name="brink_ui2_episodes_failed">ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱞᱳᱰ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ᱾</string>
+</resources>

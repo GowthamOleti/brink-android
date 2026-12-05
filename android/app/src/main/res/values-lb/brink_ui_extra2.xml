@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Sich an der Transkriptioun zoumaachen</string>
+    <string name="brink_ui2_transcript_search">Transkriptioun duerchsichen</string>
+    <string name="brink_ui2_transcript_search_this">Dës Transkriptioun duerchsichen</string>
+    <string name="brink_ui2_transcript_search_publisher">D\'Transkriptioun vum Editeur duerchsichen</string>
+    <string name="brink_ui2_searching">Sichen…</string>
+    <string name="brink_ui2_match_position">%1$d vun %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d vun %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Text vum Editeur · Dës Transkriptioun huet keng Zäitinformatiounen</string>
+    <string name="brink_ui2_display_settings_failed">D\'Uweisastellunge konnten net geluede ginn. Maach d\'Astellungen nei op, fir et nach eng Kéier ze probéieren.</string>
+    <string name="brink_ui2_display_settings_loading">Uweisastellunge gi gelueden…</string>
+    <string name="brink_ui2_episode_display_failed">D\'Astellunge fir d\'Uweise vun den Episode konnten net geluede ginn.</string>
+    <string name="brink_ui2_episodes_failed">D\'Episode konnten net geluede ginn. Probéier nach eng Kéier.</string>
+</resources>

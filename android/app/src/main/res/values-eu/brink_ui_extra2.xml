@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Itxi transkripzioko bilaketa</string>
+    <string name="brink_ui2_transcript_search">Bilatu transkripzioan</string>
+    <string name="brink_ui2_transcript_search_this">Bilatu transkripzio honetan</string>
+    <string name="brink_ui2_transcript_search_publisher">Bilatu argitaratzailearen transkripzio honetan</string>
+    <string name="brink_ui2_searching">Bilatzen…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Argitaratzailearen testua · Transkripzio honek ez du denbora-informaziorik</string>
+    <string name="brink_ui2_display_settings_failed">Ezin izan dira kargatu bistaratze-ezarpenak. Ireki berriro ezarpenak berriro saiatzeko.</string>
+    <string name="brink_ui2_display_settings_loading">Bistaratze-ezarpenak kargatzen…</string>
+    <string name="brink_ui2_episode_display_failed">Ezin izan dira kargatu atalen bistaratze-ezarpenak.</string>
+    <string name="brink_ui2_episodes_failed">Ezin izan dira kargatu atalak. Saiatu berriro.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Chjode a ricerca in a trascrizione</string>
+    <string name="brink_ui2_transcript_search">Circà in a trascrizione</string>
+    <string name="brink_ui2_transcript_search_this">Circà in sta trascrizione</string>
+    <string name="brink_ui2_transcript_search_publisher">Circà in sta trascrizione di l\'editore</string>
+    <string name="brink_ui2_searching">Ricerca…</string>
+    <string name="brink_ui2_match_position">%1$d di %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d di %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Testu di l\'editore · Sta trascrizione ùn hà micca infurmazioni di tempu</string>
+    <string name="brink_ui2_display_settings_failed">I paràmetri di visualizazione ùn si sò pussuti caricà. Riaprite i paràmetri per ripruvà.</string>
+    <string name="brink_ui2_display_settings_loading">Caricamentu di i paràmetri di visualizazione…</string>
+    <string name="brink_ui2_episode_display_failed">I paràmetri di visualizazione di l\'episodii ùn si sò pussuti caricà.</string>
+    <string name="brink_ui2_episodes_failed">L\'episodii ùn si sò pussuti caricà. Ripruvate.</string>
+</resources>

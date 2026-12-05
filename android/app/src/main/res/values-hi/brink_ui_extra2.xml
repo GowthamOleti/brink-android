@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">पॉडकास्ट</string>
+    <string name="brink_ui2_auto_more_episodes">ज़्यादा एपिसोड</string>
+    <string name="brink_ui2_recap_top_shows">टॉप शो</string>
+    <string name="brink_ui2_files_episode_date">इंपोर्ट की गई</string>
+    <string name="brink_ui2_previous">पिछला</string>
+    <string name="brink_ui2_topic_design">डिज़ाइन</string>
+    <string name="brink_ui2_topic_product">प्रोडक्ट</string>
+    <string name="brink_ui2_topic_tech">टेक</string>
+    <string name="brink_ui2_topic_health">सेहत</string>
+    <string name="brink_ui2_topic_sports">खेल</string>
+    <string name="brink_ui2_topic_entertainment">मनोरंजन</string>
+    <string name="brink_ui2_topic_history">इतिहास</string>
+    <string name="brink_playlist_new_smart">नई स्मार्ट प्लेलिस्ट</string>
+    <string name="brink_shortcut_no_downloads">अभी कुछ डाउनलोड नहीं हुआ</string>
+    <string name="brink_search_liked">पसंद किए एपिसोड खोजें</string>
+    <string name="brink_collection_liked_episodes">पसंद किए गए एपिसोड</string>
+    <string name="brink_bookmark_note_unsaved">अपने बदलाव सहेजें?</string>
+    <string name="brink_bookmark_note_play_clip">क्लिप चलाएँ</string>
+    <string name="brink_collection_cleanup">सफ़ाई</string>
+    <string name="brink_collection_play_all">सभी चलाएँ</string>
+    <string name="brink_playlist_search">प्लेलिस्ट और एपिसोड खोजें</string>
+    <string name="brink_playlist_search_detail">प्लेलिस्ट खोजें</string>
+    <string name="brink_playlist_create">प्लेलिस्ट बनाएँ</string>
+    <string name="brink_playlist_empty_hint">एपिसोड एक साथ रखने के लिए प्लेलिस्ट बनाएँ।</string>
+    <string name="brink_playlist_suggestions">स्मार्ट प्लेलिस्ट जोड़ें</string>
+    <string name="brink_playlist_add_current_queue">मौजूदा क्यू जोड़ें</string>
+    <string name="brink_bookmark_options">बुकमार्क विकल्प</string>
+    <string name="brink_bookmark_pause">एपिसोड रोकें</string>
+    <string name="brink_bookmark_folder_empty_support">“सभी” से कोई बुकमार्क यहाँ ले आएँ।</string>
+    <string name="brink_bookmark_folder_move_failed">यह बुकमार्क ले जाया नहीं जा सका। फिर से कोशिश करें।</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ट्रांसक्रिप्ट खोज बंद करें</string>
+    <string name="brink_ui2_transcript_search">ट्रांसक्रिप्ट खोजें</string>
+    <string name="brink_ui2_transcript_search_this">इस ट्रांसक्रिप्ट में खोजें</string>
+    <string name="brink_ui2_transcript_search_publisher">प्रकाशक की इस ट्रांसक्रिप्ट में खोजें</string>
+    <string name="brink_ui2_searching">खोज रहे हैं…</string>
+    <string name="brink_ui2_match_position">%2$d में से %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ में से %1$d</string>
+    <string name="brink_ui2_transcript_untimed">प्रकाशक का टेक्स्ट · इस ट्रांसक्रिप्ट में टाइमिंग की जानकारी नहीं है</string>
+    <string name="brink_ui2_display_settings_failed">दिखाने की सेटिंग्स लोड नहीं हो सकीं। फिर से कोशिश करने के लिए सेटिंग्स दोबारा खोलें।</string>
+    <string name="brink_ui2_display_settings_loading">दिखाने की सेटिंग्स लोड हो रही हैं…</string>
+    <string name="brink_ui2_episode_display_failed">एपिसोड दिखाने की सेटिंग्स लोड नहीं हो सकीं।</string>
+    <string name="brink_ui2_episodes_failed">एपिसोड लोड नहीं हो सके। फिर से कोशिश करें।</string>
+</resources>

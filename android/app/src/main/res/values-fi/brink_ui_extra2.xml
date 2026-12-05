@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_auto_more_episodes">Enemmän jaksoja</string>
+    <string name="brink_ui2_recap_top_shows">Top-ohjelmat</string>
+    <string name="brink_ui2_files_episode_date">Tuotu</string>
+    <string name="brink_collection_liked_episodes">Tykätyt jaksot</string>
+    <string name="brink_bookmark_note_unsaved">Tallennetaanko muutokset?</string>
+    <string name="brink_collection_cleanup">Siivous</string>
+    <string name="brink_playlist_suggestions">Lisää älykäs soittolista</string>
+    <string name="brink_bookmark_options">Kirjanmerkin valinnat</string>
+    <string name="brink_bookmark_folder_empty_support">Siirrä kirjanmerkki tänne kansiosta Kaikki.</string>
+    <string name="brink_bookmark_folder_move_failed">Kirjanmerkkiä ei voitu siirtää. Yritä uudelleen.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Sulje transkriptiohaku</string>
+    <string name="brink_ui2_transcript_search">Hae transkriptiosta</string>
+    <string name="brink_ui2_transcript_search_this">Hae tästä transkriptiosta</string>
+    <string name="brink_ui2_transcript_search_publisher">Hae tästä julkaisijan transkriptiosta</string>
+    <string name="brink_ui2_searching">Haetaan…</string>
+    <string name="brink_ui2_match_position">%1$d/%2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d/%2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Julkaisijan teksti · Tässä transkriptiossa ei ole ajoitustietoja</string>
+    <string name="brink_ui2_display_settings_failed">Näyttöasetuksia ei voitu ladata. Avaa asetukset uudelleen ja yritä uudestaan.</string>
+    <string name="brink_ui2_display_settings_loading">Ladataan näyttöasetuksia…</string>
+    <string name="brink_ui2_episode_display_failed">Jaksojen näyttöasetuksia ei voitu ladata.</string>
+    <string name="brink_ui2_episodes_failed">Jaksoja ei voitu ladata. Yritä uudelleen.</string>
+</resources>

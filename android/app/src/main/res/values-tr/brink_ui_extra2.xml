@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podcast\'ler</string>
+    <string name="brink_ui2_auto_more_episodes">Daha fazla bölüm</string>
+    <string name="brink_ui2_recap_top_shows">En çok dinlenen programlar</string>
+    <string name="brink_ui2_files_episode_date">İçe aktarıldı</string>
+    <string name="brink_ui2_previous">Önceki</string>
+    <string name="brink_ui2_topic_design">Tasarım</string>
+    <string name="brink_ui2_topic_product">Ürün</string>
+    <string name="brink_ui2_topic_tech">Teknoloji</string>
+    <string name="brink_ui2_topic_health">Sağlık</string>
+    <string name="brink_ui2_topic_sports">Spor</string>
+    <string name="brink_ui2_topic_entertainment">Eğlence</string>
+    <string name="brink_ui2_topic_history">Geçmiş</string>
+    <string name="brink_playlist_new_smart">Yeni akıllı çalma listesi</string>
+    <string name="brink_shortcut_no_downloads">Henüz indirilen bir şey yok</string>
+    <string name="brink_search_liked">Beğenilen bölümlerde ara</string>
+    <string name="brink_collection_liked_episodes">Beğenilen bölümler</string>
+    <string name="brink_bookmark_note_unsaved">Değişikliklerin kaydedilsin mi?</string>
+    <string name="brink_bookmark_note_play_clip">Klibi oynat</string>
+    <string name="brink_collection_cleanup">Temizle</string>
+    <string name="brink_collection_play_all">Tümünü oynat</string>
+    <string name="brink_playlist_search">Çalma listeleri ve bölümlerde ara</string>
+    <string name="brink_playlist_search_detail">Çalma listesinde ara</string>
+    <string name="brink_playlist_create">Çalma listesi oluştur</string>
+    <string name="brink_playlist_empty_hint">Bölümleri bir arada tutmak için bir çalma listesi oluştur.</string>
+    <string name="brink_playlist_suggestions">Akıllı Çalma Listesi ekle</string>
+    <string name="brink_playlist_add_current_queue">Şu anki sırayı ekle</string>
+    <string name="brink_bookmark_options">Yer imi seçenekleri</string>
+    <string name="brink_bookmark_pause">Bölümü duraklat</string>
+    <string name="brink_bookmark_folder_empty_support">Tümü klasöründen buraya bir yer imi taşıyın.</string>
+    <string name="brink_bookmark_folder_move_failed">Bu yer imi taşınamadı. Yeniden deneyin.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Döküm aramasını kapat</string>
+    <string name="brink_ui2_transcript_search">Dökümde ara</string>
+    <string name="brink_ui2_transcript_search_this">Bu dökümde ara</string>
+    <string name="brink_ui2_transcript_search_publisher">Bu yayıncı dökümünde ara</string>
+    <string name="brink_ui2_searching">Aranıyor…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Yayıncı metni · Bu dökümde zamanlama bilgisi yok</string>
+    <string name="brink_ui2_display_settings_failed">Görüntüleme ayarları yüklenemedi. Tekrar denemek için ayarları yeniden açın.</string>
+    <string name="brink_ui2_display_settings_loading">Görüntüleme ayarları yükleniyor…</string>
+    <string name="brink_ui2_episode_display_failed">Bölüm görüntüleme ayarları yüklenemedi.</string>
+    <string name="brink_ui2_episodes_failed">Bölümler yüklenemedi. Tekrar deneyin.</string>
+</resources>

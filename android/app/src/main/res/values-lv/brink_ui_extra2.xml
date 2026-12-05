@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Aizvērt meklēšanu atšifrējumā</string>
+    <string name="brink_ui2_transcript_search">Meklēt atšifrējumā</string>
+    <string name="brink_ui2_transcript_search_this">Meklēt šajā atšifrējumā</string>
+    <string name="brink_ui2_transcript_search_publisher">Meklēt izdevēja atšifrējumā</string>
+    <string name="brink_ui2_searching">Meklē…</string>
+    <string name="brink_ui2_match_position">%1$d no %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d no %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Izdevēja teksts · Šim atšifrējumam nav laika informācijas</string>
+    <string name="brink_ui2_display_settings_failed">Neizdevās ielādēt attēlošanas iestatījumus. Atkārtoti atveriet iestatījumus, lai mēģinātu vēlreiz.</string>
+    <string name="brink_ui2_display_settings_loading">Notiek attēlošanas iestatījumu ielāde…</string>
+    <string name="brink_ui2_episode_display_failed">Neizdevās ielādēt epizožu attēlošanas iestatījumus.</string>
+    <string name="brink_ui2_episodes_failed">Neizdevās ielādēt epizodes. Mēģiniet vēlreiz.</string>
+</resources>

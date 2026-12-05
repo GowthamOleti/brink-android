@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">প্রতিলিপি অনুসন্ধান বন্ধ করুন</string>
+    <string name="brink_ui2_transcript_search">প্রতিলিপিতে অনুসন্ধান করুন</string>
+    <string name="brink_ui2_transcript_search_this">এই প্রতিলিপিতে অনুসন্ধান করুন</string>
+    <string name="brink_ui2_transcript_search_publisher">প্রকাশকের এই প্রতিলিপিতে অনুসন্ধান করুন</string>
+    <string name="brink_ui2_searching">অনুসন্ধান করা হচ্ছে…</string>
+    <string name="brink_ui2_match_position">%2$d-এর মধ্যে %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+-এর মধ্যে %1$d</string>
+    <string name="brink_ui2_transcript_untimed">প্রকাশকের টেক্সট · এই প্রতিলিপিতে সময়ের কোনো তথ্য নেই</string>
+    <string name="brink_ui2_display_settings_failed">দেখানোর সেটিংস লোড করা যায়নি। আবার চেষ্টা করতে সেটিংস আবার খুলুন।</string>
+    <string name="brink_ui2_display_settings_loading">দেখানোর সেটিংস লোড হচ্ছে…</string>
+    <string name="brink_ui2_episode_display_failed">পর্ব দেখানোর সেটিংস লোড করা যায়নি।</string>
+    <string name="brink_ui2_episodes_failed">পর্বগুলি লোড করা যায়নি। আবার চেষ্টা করুন।</string>
+</resources>

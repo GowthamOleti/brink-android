@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Подкасти</string>
+    <string name="brink_ui2_auto_more_episodes">Більше епізодів</string>
+    <string name="brink_ui2_recap_top_shows">Головні подкасти</string>
+    <string name="brink_ui2_files_episode_date">Імпортовано</string>
+    <string name="brink_ui2_topic_design">Дизайн</string>
+    <string name="brink_ui2_topic_product">Продукт</string>
+    <string name="brink_ui2_topic_tech">Технології</string>
+    <string name="brink_ui2_topic_health">Здоров’я</string>
+    <string name="brink_ui2_topic_sports">Спорт</string>
+    <string name="brink_ui2_topic_entertainment">Розваги</string>
+    <string name="brink_shortcut_no_downloads">Ще нічого не завантажено</string>
+    <string name="brink_search_liked">Пошук в улюблених епізодах</string>
+    <string name="brink_bookmark_note_unsaved">Зберегти зміни?</string>
+    <string name="brink_bookmark_note_play_clip">Відтворити кліп</string>
+    <string name="brink_collection_cleanup">Очищення</string>
+    <string name="brink_collection_play_all">Відтворити все</string>
+    <string name="brink_playlist_search">Пошук плейлистів і епізодів</string>
+    <string name="brink_playlist_search_detail">Пошук у плейлисті</string>
+    <string name="brink_playlist_create">Створити плейлист</string>
+    <string name="brink_playlist_suggestions">Додати розумний список відтворення</string>
+    <string name="brink_playlist_add_current_queue">Додати поточну чергу</string>
+    <string name="brink_bookmark_options">Параметри закладки</string>
+    <string name="brink_bookmark_pause">Призупинити епізод</string>
+    <string name="brink_bookmark_folder_empty_support">Перемістіть сюди закладку з папки «Усі».</string>
+    <string name="brink_bookmark_folder_move_failed">Не вдалося перемістити цю закладку. Спробуйте ще раз.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Закрити пошук у стенограмі</string>
+    <string name="brink_ui2_transcript_search">Пошук у стенограмі</string>
+    <string name="brink_ui2_transcript_search_this">Шукати в цій стенограмі</string>
+    <string name="brink_ui2_transcript_search_publisher">Шукати в стенограмі від видавця</string>
+    <string name="brink_ui2_searching">Шукаємо…</string>
+    <string name="brink_ui2_match_position">%1$d з %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d з %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Текст від видавця · У цій стенограмі немає даних про час</string>
+    <string name="brink_ui2_display_settings_failed">Не вдалося завантажити налаштування відображення. Відкрийте налаштування знову, щоб спробувати ще раз.</string>
+    <string name="brink_ui2_display_settings_loading">Завантаження налаштувань відображення…</string>
+    <string name="brink_ui2_episode_display_failed">Не вдалося завантажити налаштування відображення епізодів.</string>
+    <string name="brink_ui2_episodes_failed">Не вдалося завантажити епізоди. Спробуйте ще раз.</string>
+</resources>

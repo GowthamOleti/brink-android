@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Cau chwilio\'r trawsgrifiad</string>
+    <string name="brink_ui2_transcript_search">Chwilio\'r trawsgrifiad</string>
+    <string name="brink_ui2_transcript_search_this">Chwilio\'r trawsgrifiad hwn</string>
+    <string name="brink_ui2_transcript_search_publisher">Chwilio trawsgrifiad y cyhoeddwr</string>
+    <string name="brink_ui2_searching">Wrthi\'n chwilio…</string>
+    <string name="brink_ui2_match_position">%1$d o %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d o %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Testun y cyhoeddwr · Does dim gwybodaeth amseru yn y trawsgrifiad hwn</string>
+    <string name="brink_ui2_display_settings_failed">Doedd dim modd llwytho\'r gosodiadau dangos. Ailagorwch y gosodiadau i roi cynnig arall arni.</string>
+    <string name="brink_ui2_display_settings_loading">Wrthi\'n llwytho gosodiadau dangos…</string>
+    <string name="brink_ui2_episode_display_failed">Doedd dim modd llwytho gosodiadau dangos y penodau.</string>
+    <string name="brink_ui2_episodes_failed">Doedd dim modd llwytho\'r penodau. Rhowch gynnig arall arni.</string>
+</resources>

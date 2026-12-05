@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">البودكاست</string>
+    <string name="brink_ui2_auto_more_episodes">حلقات أكثر</string>
+    <string name="brink_ui2_recap_top_shows">أبرز البرامج</string>
+    <string name="brink_ui2_files_episode_date">تم الاستيراد</string>
+    <string name="brink_ui2_previous">السابق</string>
+    <string name="brink_ui2_topic_design">التصميم</string>
+    <string name="brink_ui2_topic_product">المنتج</string>
+    <string name="brink_ui2_topic_tech">التقنية</string>
+    <string name="brink_ui2_topic_health">الصحة</string>
+    <string name="brink_ui2_topic_sports">الرياضة</string>
+    <string name="brink_ui2_topic_entertainment">الترفيه</string>
+    <string name="brink_ui2_topic_lame_jokes">نكات سخيفة</string>
+    <string name="brink_ui2_topic_history">السجل</string>
+    <string name="brink_playlist_new_smart">قائمة تشغيل ذكية جديدة</string>
+    <string name="brink_shortcut_no_downloads">لا شيء مُنزَّل بعد</string>
+    <string name="brink_shortcut_no_likes">لا شيء في متناول يدك بعد</string>
+    <string name="brink_shortcut_no_bookmarks">لم تضع علامة على أي لحظة بعد</string>
+    <string name="brink_search_liked">ابحث في الحلقات المُعجَب بها</string>
+    <string name="brink_collection_liked_episodes">الحلقات المُعجَب بها</string>
+    <string name="brink_bookmark_note_unsaved">حفظ تغييراتك؟</string>
+    <string name="brink_bookmark_note_play_clip">تشغيل المقطع</string>
+    <string name="brink_collection_cleanup">تنظيف</string>
+    <string name="brink_collection_ready_offline">جاهزة دون اتصال</string>
+    <string name="brink_collection_play_all">تشغيل الكل</string>
+    <string name="brink_collection_new_releases">الإصدارات الجديدة</string>
+    <string name="brink_playlist_search">ابحث في قوائم التشغيل والحلقات</string>
+    <string name="brink_playlist_search_detail">البحث في قائمة التشغيل</string>
+    <string name="brink_playlist_create">إنشاء قائمة تشغيل</string>
+    <string name="brink_playlist_empty_hint">أنشئ قائمة تشغيل لتجمع الحلقات معًا.</string>
+    <string name="brink_playlist_suggestions">إضافة قائمة تشغيل ذكية</string>
+    <string name="brink_playlist_add_current_queue">إضافة القائمة الحالية</string>
+    <string name="brink_bookmark_options">خيارات العلامة</string>
+    <string name="brink_bookmark_pause">إيقاف الحلقة مؤقتًا</string>
+    <string name="brink_bookmark_folder_empty_support">انقل علامة إلى هنا من «الكل».</string>
+    <string name="brink_bookmark_folder_move_failed">تعذّر نقل هذه العلامة. حاول مجددًا.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">إغلاق البحث في النص</string>
+    <string name="brink_ui2_transcript_search">البحث في النص</string>
+    <string name="brink_ui2_transcript_search_this">ابحث في هذا النص</string>
+    <string name="brink_ui2_transcript_search_publisher">ابحث في نص الناشر هذا</string>
+    <string name="brink_ui2_searching">جارٍ البحث…</string>
+    <string name="brink_ui2_match_position">%1$d من %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d من %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">نص الناشر · لا يحتوي هذا النص على معلومات توقيت</string>
+    <string name="brink_ui2_display_settings_failed">تعذّر تحميل إعدادات العرض. أعد فتح الإعدادات للمحاولة مرة أخرى.</string>
+    <string name="brink_ui2_display_settings_loading">جارٍ تحميل إعدادات العرض…</string>
+    <string name="brink_ui2_episode_display_failed">تعذّر تحميل إعدادات عرض الحلقات.</string>
+    <string name="brink_ui2_episodes_failed">تعذّر تحميل الحلقات. حاول مرة أخرى.</string>
+</resources>

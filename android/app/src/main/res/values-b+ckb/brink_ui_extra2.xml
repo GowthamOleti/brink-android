@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">داخستنی گەڕانی نووسراو</string>
+    <string name="brink_ui2_transcript_search">گەڕان لە نووسراودا</string>
+    <string name="brink_ui2_transcript_search_this">لەم نووسراوەدا بگەڕێ</string>
+    <string name="brink_ui2_transcript_search_publisher">لەم نووسراوەی بڵاوکەرەوەدا بگەڕێ</string>
+    <string name="brink_ui2_searching">گەڕان…</string>
+    <string name="brink_ui2_match_position">%1$d لە %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d لە %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">دەقی بڵاوکەرەوە · ئەم نووسراوە زانیاری کاتی نییە</string>
+    <string name="brink_ui2_display_settings_failed">ڕێکخستنەکانی پیشاندان بار نەکران. ڕێکخستنەکان دووبارە بکەرەوە بۆ هەوڵدانەوە.</string>
+    <string name="brink_ui2_display_settings_loading">بارکردنی ڕێکخستنەکانی پیشاندان…</string>
+    <string name="brink_ui2_episode_display_failed">ڕێکخستنەکانی پیشاندانی ئەڵقە بار نەکران.</string>
+    <string name="brink_ui2_episodes_failed">ئەڵقەکان بار نەکران. دووبارە هەوڵ بدەرەوە.</string>
+</resources>

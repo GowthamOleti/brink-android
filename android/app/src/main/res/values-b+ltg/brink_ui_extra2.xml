@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Aiztaiseit meklēšonu pīrokstā</string>
+    <string name="brink_ui2_transcript_search">Meklēt pīrokstā</string>
+    <string name="brink_ui2_transcript_search_this">Meklēt itymā pīrokstā</string>
+    <string name="brink_ui2_transcript_search_publisher">Meklēt izdeveja pīrokstā</string>
+    <string name="brink_ui2_searching">Meklej…</string>
+    <string name="brink_ui2_match_position">%1$d nu %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d nu %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Izdeveja teksts · Itam pīrokstam nav laika informacejis</string>
+    <string name="brink_ui2_display_settings_failed">Naizadeve īluodeit attāluošonys īstatejumus. Atver īstatejumus vēļreiz, kab paraudzeitu nu jauna.</string>
+    <string name="brink_ui2_display_settings_loading">Īluodej attāluošonys īstatejumus…</string>
+    <string name="brink_ui2_episode_display_failed">Naizadeve īluodeit epizožu attāluošonys īstatejumus.</string>
+    <string name="brink_ui2_episodes_failed">Naizadeve īluodeit epizodis. Paraugi vēļreiz.</string>
+</resources>

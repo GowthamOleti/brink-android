@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ट्रांसक्रिप्ट खोज बंद कॅरिव</string>
+    <string name="brink_ui2_transcript_search">ट्रांसक्रिप्ट मंज़ खोज कॅरिव</string>
+    <string name="brink_ui2_transcript_search_this">यथ ट्रांसक्रिप्टस मंज़ खोज कॅरिव</string>
+    <string name="brink_ui2_transcript_search_publisher">पब्लिशर सुंदिस यथ ट्रांसक्रिप्टस मंज़ खोज कॅरिव</string>
+    <string name="brink_ui2_searching">खोज छि जारी…</string>
+    <string name="brink_ui2_match_position">%2$d मंज़ॅ %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ मंज़ॅ %1$d</string>
+    <string name="brink_ui2_transcript_untimed">पब्लिशर सुंद मतन · यथ ट्रांसक्रिप्टस मंज़ छुनॅ वखतॅच कांह जानकॉरी</string>
+    <string name="brink_ui2_display_settings_failed">डिस्प्ले सेटिंग्ज ह्येकि नॅ लोड गॅछिथ। दुबारॅ कोशिश करनॅ बापथ खोलिव सेटिंग्ज दुबारॅ।</string>
+    <string name="brink_ui2_display_settings_loading">डिस्प्ले सेटिंग्ज छि लोड गछान…</string>
+    <string name="brink_ui2_episode_display_failed">एपिसोड हावनॅच सेटिंग्ज ह्येकि नॅ लोड गॅछिथ।</string>
+    <string name="brink_ui2_episodes_failed">एपिसोड ह्येकि नॅ लोड गॅछिथ। दुबारॅ कोशिश कॅरिव।</string>
+</resources>

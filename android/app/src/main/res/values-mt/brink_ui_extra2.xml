@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Agħlaq it-tfittxija fit-traskrizzjoni</string>
+    <string name="brink_ui2_transcript_search">Fittex fit-traskrizzjoni</string>
+    <string name="brink_ui2_transcript_search_this">Fittex f\'din it-traskrizzjoni</string>
+    <string name="brink_ui2_transcript_search_publisher">Fittex f\'din it-traskrizzjoni tal-pubblikatur</string>
+    <string name="brink_ui2_searching">Qed infittxu…</string>
+    <string name="brink_ui2_match_position">%1$d minn %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d minn %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Test tal-pubblikatur · Din it-traskrizzjoni m\'għandhiex informazzjoni dwar il-ħin</string>
+    <string name="brink_ui2_display_settings_failed">Is-settings tal-wiri ma setgħux jitgħabbew. Erġa\' iftaħ is-settings biex terġa\' tipprova.</string>
+    <string name="brink_ui2_display_settings_loading">Qed jitgħabbew is-settings tal-wiri…</string>
+    <string name="brink_ui2_episode_display_failed">Is-settings tal-wiri tal-episodji ma setgħux jitgħabbew.</string>
+    <string name="brink_ui2_episodes_failed">L-episodji ma setgħux jitgħabbew. Erġa\' pprova.</string>
+</resources>

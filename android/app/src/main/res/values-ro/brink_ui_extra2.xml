@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podcasturi</string>
+    <string name="brink_ui2_auto_more_episodes">Mai multe episoade</string>
+    <string name="brink_ui2_recap_top_shows">Emisiuni de top</string>
+    <string name="brink_ui2_files_episode_date">Importate</string>
+    <string name="brink_ui2_previous">Anteriorul</string>
+    <string name="brink_ui2_topic_product">Produs</string>
+    <string name="brink_ui2_topic_health">Sănătate</string>
+    <string name="brink_ui2_topic_sports">Sport</string>
+    <string name="brink_ui2_topic_entertainment">Divertisment</string>
+    <string name="brink_ui2_topic_lame_jokes">Glume proaste</string>
+    <string name="brink_ui2_topic_history">Istoric</string>
+    <string name="brink_download_filter_title">Starea descărcării</string>
+    <string name="brink_playlist_new_smart">Playlist inteligent nou</string>
+    <string name="brink_shortcut_no_downloads">Nimic descărcat încă</string>
+    <string name="brink_shortcut_no_likes">Nimic păstrat aproape încă</string>
+    <string name="brink_shortcut_no_bookmarks">Niciun moment marcat încă</string>
+    <string name="brink_search_liked">Caută în episoadele apreciate</string>
+    <string name="brink_collection_liked_episodes">Episoade apreciate</string>
+    <string name="brink_collection_favourites">PREFERATELE TALE</string>
+    <string name="brink_bookmark_note_unsaved">Salvezi modificările?</string>
+    <string name="brink_bookmark_note_play_clip">Redă clipul</string>
+    <string name="brink_collection_offline">SALVAT OFFLINE</string>
+    <string name="brink_collection_cleanup">Curăță</string>
+    <string name="brink_collection_ready_offline">Pregătit offline</string>
+    <string name="brink_collection_play_all">Redă tot</string>
+    <string name="brink_collection_new_releases">Lansări noi</string>
+    <string name="brink_playlist_saved">PLAYLIST SALVAT</string>
+    <string name="brink_playlist_search">Caută playlisturi și episoade</string>
+    <string name="brink_playlist_search_detail">Caută în playlist</string>
+    <string name="brink_playlist_sort">Sortează playlisturile</string>
+    <string name="brink_playlist_create">Creează un playlist</string>
+    <string name="brink_playlist_empty_hint">Creează un playlist ca să ții episoadele împreună.</string>
+    <string name="brink_playlist_suggestions">Adaugă un playlist inteligent</string>
+    <string name="brink_playlist_add_current_queue">Adaugă coada curentă</string>
+    <string name="brink_bookmark_options">Opțiuni marcaj</string>
+    <string name="brink_bookmark_pause">Pune episodul pe pauză</string>
+    <string name="brink_bookmark_folder_empty_support">Mută aici un marcaj din Toate.</string>
+    <string name="brink_bookmark_folder_move_failed">Marcajul nu a putut fi mutat. Încearcă din nou.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Închide căutarea în transcriere</string>
+    <string name="brink_ui2_transcript_search">Caută în transcriere</string>
+    <string name="brink_ui2_transcript_search_this">Caută în această transcriere</string>
+    <string name="brink_ui2_transcript_search_publisher">Caută în această transcriere de la editor</string>
+    <string name="brink_ui2_searching">Se caută…</string>
+    <string name="brink_ui2_match_position">%1$d din %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d din %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Text de la editor · Această transcriere nu are informații de sincronizare</string>
+    <string name="brink_ui2_display_settings_failed">Configurările de afișare nu s-au putut încărca. Redeschide configurările pentru a încerca din nou.</string>
+    <string name="brink_ui2_display_settings_loading">Se încarcă configurările de afișare…</string>
+    <string name="brink_ui2_episode_display_failed">Configurările de afișare a episoadelor nu s-au putut încărca.</string>
+    <string name="brink_ui2_episodes_failed">Episoadele nu s-au putut încărca. Încearcă din nou.</string>
+</resources>

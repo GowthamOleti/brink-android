@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Sluit transkripsiesoektog</string>
+    <string name="brink_ui2_transcript_search">Deursoek transkripsie</string>
+    <string name="brink_ui2_transcript_search_this">Deursoek hierdie transkripsie</string>
+    <string name="brink_ui2_transcript_search_publisher">Deursoek hierdie uitgewer-transkripsie</string>
+    <string name="brink_ui2_searching">Soek tans…</string>
+    <string name="brink_ui2_match_position">%1$d van %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d van %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Uitgewer-teks · Hierdie transkripsie het geen tydsinligting nie</string>
+    <string name="brink_ui2_display_settings_failed">Vertooninstellings kon nie laai nie. Maak instellings weer oop om weer te probeer.</string>
+    <string name="brink_ui2_display_settings_loading">Laai tans vertooninstellings…</string>
+    <string name="brink_ui2_episode_display_failed">Episode-vertooninstellings kon nie laai nie.</string>
+    <string name="brink_ui2_episodes_failed">Episodes kon nie laai nie. Probeer weer.</string>
+</resources>

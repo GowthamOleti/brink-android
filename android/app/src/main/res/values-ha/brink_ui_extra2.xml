@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Rufe binciken rubutun</string>
+    <string name="brink_ui2_transcript_search">Bincika rubutun</string>
+    <string name="brink_ui2_transcript_search_this">Bincika wannan rubutun</string>
+    <string name="brink_ui2_transcript_search_publisher">Bincika wannan rubutun mawallafi</string>
+    <string name="brink_ui2_searching">Ana bincika…</string>
+    <string name="brink_ui2_match_position">%1$d cikin %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d cikin %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Rubutun mawallafi · Wannan rubutun ba shi da bayanan lokaci</string>
+    <string name="brink_ui2_display_settings_failed">Ba a iya loda saitunan nuni ba. Sake buɗe saituna don sake gwadawa.</string>
+    <string name="brink_ui2_display_settings_loading">Ana loda saitunan nuni…</string>
+    <string name="brink_ui2_episode_display_failed">Ba a iya loda saitunan nuna shirye-shirye ba.</string>
+    <string name="brink_ui2_episodes_failed">Ba a iya loda shirye-shirye ba. Sake gwadawa.</string>
+</resources>

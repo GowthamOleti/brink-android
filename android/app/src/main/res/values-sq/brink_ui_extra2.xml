@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Mbyll kërkimin në transkript</string>
+    <string name="brink_ui2_transcript_search">Kërko në transkript</string>
+    <string name="brink_ui2_transcript_search_this">Kërko në këtë transkript</string>
+    <string name="brink_ui2_transcript_search_publisher">Kërko në këtë transkript të botuesit</string>
+    <string name="brink_ui2_searching">Po kërkohet…</string>
+    <string name="brink_ui2_match_position">%1$d nga %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d nga %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Teksti i botuesit · Ky transkript nuk ka informacion kohor</string>
+    <string name="brink_ui2_display_settings_failed">Cilësimet e shfaqjes nuk u ngarkuan. Rihap cilësimet për të provuar përsëri.</string>
+    <string name="brink_ui2_display_settings_loading">Po ngarkohen cilësimet e shfaqjes…</string>
+    <string name="brink_ui2_episode_display_failed">Cilësimet e shfaqjes së episodeve nuk u ngarkuan.</string>
+    <string name="brink_ui2_episodes_failed">Episodet nuk u ngarkuan. Provo përsëri.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Транскрипттен издөөнү жабуу</string>
+    <string name="brink_ui2_transcript_search">Транскрипттен издөө</string>
+    <string name="brink_ui2_transcript_search_this">Бул транскрипттен издөө</string>
+    <string name="brink_ui2_transcript_search_publisher">Жарыялоочунун бул транскриптинен издөө</string>
+    <string name="brink_ui2_searching">Изделүүдө…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Жарыялоочунун тексти · Бул транскриптте убакыт маалыматы жок</string>
+    <string name="brink_ui2_display_settings_failed">Көрсөтүү орнотуулары жүктөлгөн жок. Кайра аракет кылуу үчүн орнотууларды кайра ачыңыз.</string>
+    <string name="brink_ui2_display_settings_loading">Көрсөтүү орнотуулары жүктөлүүдө…</string>
+    <string name="brink_ui2_episode_display_failed">Эпизоддорду көрсөтүү орнотуулары жүктөлгөн жок.</string>
+    <string name="brink_ui2_episodes_failed">Эпизоддор жүктөлгөн жок. Кайра аракет кылыңыз.</string>
+</resources>

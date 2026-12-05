@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Pa wiwa tiransikiripiti</string>
+    <string name="brink_ui2_transcript_search">Wa ninu tiransikiripiti</string>
+    <string name="brink_ui2_transcript_search_this">Wa ninu tiransikiripiti yii</string>
+    <string name="brink_ui2_transcript_search_publisher">Wa ninu tiransikiripiti olutẹjade yii</string>
+    <string name="brink_ui2_searching">Nwa…</string>
+    <string name="brink_ui2_match_position">%1$d ninu %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d ninu %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Ọrọ olutẹjade · Tiransikiripiti yii ko ni alaye akoko</string>
+    <string name="brink_ui2_display_settings_failed">Eto ifihan ko le gbe. Tun ṣii eto lati gbiyanju lẹẹkansi.</string>
+    <string name="brink_ui2_display_settings_loading">Nkojọpọ eto ifihan…</string>
+    <string name="brink_ui2_episode_display_failed">Eto ifihan iṣẹlẹ ko le gbe.</string>
+    <string name="brink_ui2_episodes_failed">Awọn iṣẹlẹ ko le gbe. Gbiyanju lẹẹkansi.</string>
+</resources>

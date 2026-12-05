@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">نقل تلاش بند کٔرِو</string>
+    <string name="brink_ui2_transcript_search">نقل منٛز تلاش کٔرِو</string>
+    <string name="brink_ui2_transcript_search_this">یتھ نقلہِ منٛز تلاش کٔرِو</string>
+    <string name="brink_ui2_transcript_search_publisher">پبلشرٕ سٕنزِ یتھ نقلہِ منٛز تلاش کٔرِو</string>
+    <string name="brink_ui2_searching">تلاش جٲری…</string>
+    <string name="brink_ui2_match_position">%2$d منٛزٕ %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ منٛزٕ %1$d</string>
+    <string name="brink_ui2_transcript_untimed">پبلشر سُند متن · یتھ نقلہِ منٛز چھےٚ نہٕ وقتٕچ کانٛہہ معلومات</string>
+    <string name="brink_ui2_display_settings_failed">ڈسپلے ترتیبات ہیٚکہٕ نہٕ لوڈ گٔژھِتھ۔ دوبارٕ کوشش کرنہٕ باپتھ کھولِو ترتیبات دوبارٕ۔</string>
+    <string name="brink_ui2_display_settings_loading">ڈسپلے ترتیبات چھِ لوڈ گژھان…</string>
+    <string name="brink_ui2_episode_display_failed">قسطن ہاونٕچ ترتیبات ہیٚکہٕ نہٕ لوڈ گٔژھِتھ۔</string>
+    <string name="brink_ui2_episodes_failed">اقساط ہیٚکہٕ نہٕ لوڈ گٔژھِتھ۔ دوبارٕ کوشش کٔرِو۔</string>
+</resources>

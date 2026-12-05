@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Lat leitingina í uppritinum aftur</string>
+    <string name="brink_ui2_transcript_search">Leita í uppriti</string>
+    <string name="brink_ui2_transcript_search_this">Leita í hesum uppriti</string>
+    <string name="brink_ui2_transcript_search_publisher">Leita í uppritinum hjá útgevaranum</string>
+    <string name="brink_ui2_searching">Leitar…</string>
+    <string name="brink_ui2_match_position">%1$d av %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d av %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Tekstur frá útgevaranum · Hetta uppritið hevur ongar tíðarupplýsingar</string>
+    <string name="brink_ui2_display_settings_failed">Vísingarstillingarnar kundu ikki heintast. Lat stillingarnar upp aftur fyri at royna aftur.</string>
+    <string name="brink_ui2_display_settings_loading">Heintar vísingarstillingar…</string>
+    <string name="brink_ui2_episode_display_failed">Vísingarstillingarnar fyri sendingar kundu ikki heintast.</string>
+    <string name="brink_ui2_episodes_failed">Sendingarnar kundu ikki heintast. Royn aftur.</string>
+</resources>

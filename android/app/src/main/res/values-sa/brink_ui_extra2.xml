@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">प्रतिलेखान्वेषणं पिदधातु</string>
+    <string name="brink_ui2_transcript_search">प्रतिलेखे अन्विष्यतु</string>
+    <string name="brink_ui2_transcript_search_this">अस्मिन् प्रतिलेखे अन्विष्यतु</string>
+    <string name="brink_ui2_transcript_search_publisher">अस्मिन् प्रकाशकप्रतिलेखे अन्विष्यतु</string>
+    <string name="brink_ui2_searching">अन्विष्यते…</string>
+    <string name="brink_ui2_match_position">%2$d मध्ये %1$d</string>
+    <string name="brink_ui2_match_position_more">%2$d+ मध्ये %1$d</string>
+    <string name="brink_ui2_transcript_untimed">प्रकाशकपाठः · अस्मिन् प्रतिलेखे समयसूचना नास्ति</string>
+    <string name="brink_ui2_display_settings_failed">प्रदर्शनसेटिंग्स् लोड् कर्तुं न शक्तानि। पुनः प्रयतितुं सेटिंग्स् पुनः उद्घाटयतु।</string>
+    <string name="brink_ui2_display_settings_loading">प्रदर्शनसेटिंग्स् लोड् भवन्ति…</string>
+    <string name="brink_ui2_episode_display_failed">प्रकरणप्रदर्शनस्य सेटिंग्स् लोड् कर्तुं न शक्तानि।</string>
+    <string name="brink_ui2_episodes_failed">प्रकरणानि लोड् कर्तुं न शक्तानि। पुनः प्रयततु।</string>
+</resources>

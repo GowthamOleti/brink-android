@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">បិទការស្វែងរកប្រតិចារិក</string>
+    <string name="brink_ui2_transcript_search">ស្វែងរកប្រតិចារិក</string>
+    <string name="brink_ui2_transcript_search_this">ស្វែងរកក្នុងប្រតិចារិកនេះ</string>
+    <string name="brink_ui2_transcript_search_publisher">ស្វែងរកក្នុងប្រតិចារិករបស់អ្នកបោះពុម្ពផ្សាយនេះ</string>
+    <string name="brink_ui2_searching">កំពុងស្វែងរក…</string>
+    <string name="brink_ui2_match_position">%1$d នៃ %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d នៃ %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">អត្ថបទពីអ្នកបោះពុម្ពផ្សាយ · ប្រតិចារិកនេះគ្មានព័ត៌មានពេលវេលាទេ</string>
+    <string name="brink_ui2_display_settings_failed">មិនអាចផ្ទុកការកំណត់ការបង្ហាញបានទេ។ បើកការកំណត់ម្ដងទៀត ដើម្បីសាកល្បងម្ដងទៀត។</string>
+    <string name="brink_ui2_display_settings_loading">កំពុងផ្ទុកការកំណត់ការបង្ហាញ…</string>
+    <string name="brink_ui2_episode_display_failed">មិនអាចផ្ទុកការកំណត់ការបង្ហាញភាគបានទេ។</string>
+    <string name="brink_ui2_episodes_failed">មិនអាចផ្ទុកភាគបានទេ។ សូមព្យាយាមម្ដងទៀត។</string>
+</resources>

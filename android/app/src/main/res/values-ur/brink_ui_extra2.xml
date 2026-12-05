@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">نقل کی تلاش بند کریں</string>
+    <string name="brink_ui2_transcript_search">نقل میں تلاش کریں</string>
+    <string name="brink_ui2_transcript_search_this">اس نقل میں تلاش کریں</string>
+    <string name="brink_ui2_transcript_search_publisher">پبلشر کی اس نقل میں تلاش کریں</string>
+    <string name="brink_ui2_searching">تلاش ہو رہی ہے…</string>
+    <string name="brink_ui2_match_position">%1$d از %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d از %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">پبلشر کا متن · اس نقل میں ٹائمنگ کی معلومات نہیں ہیں</string>
+    <string name="brink_ui2_display_settings_failed">ڈسپلے کی ترتیبات لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کرنے کے لیے ترتیبات دوبارہ کھولیں۔</string>
+    <string name="brink_ui2_display_settings_loading">ڈسپلے کی ترتیبات لوڈ ہو رہی ہیں…</string>
+    <string name="brink_ui2_episode_display_failed">ایپی سوڈ ڈسپلے کی ترتیبات لوڈ نہیں ہو سکیں۔</string>
+    <string name="brink_ui2_episodes_failed">ایپی سوڈز لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔</string>
+</resources>

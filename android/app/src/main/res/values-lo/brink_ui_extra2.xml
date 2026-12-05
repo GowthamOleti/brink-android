@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ປິດການຊອກຫາການຖອດຂໍ້ຄວາມ</string>
+    <string name="brink_ui2_transcript_search">ຊອກຫາການຖອດຂໍ້ຄວາມ</string>
+    <string name="brink_ui2_transcript_search_this">ຊອກຫາໃນການຖອດຂໍ້ຄວາມນີ້</string>
+    <string name="brink_ui2_transcript_search_publisher">ຊອກຫາໃນການຖອດຂໍ້ຄວາມຂອງຜູ້ເຜີຍແຜ່ນີ້</string>
+    <string name="brink_ui2_searching">ກຳລັງຊອກຫາ…</string>
+    <string name="brink_ui2_match_position">%1$d ຈາກ %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d ຈາກ %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">ຂໍ້ຄວາມຈາກຜູ້ເຜີຍແຜ່ · ການຖອດຂໍ້ຄວາມນີ້ບໍ່ມີຂໍ້ມູນເວລາ</string>
+    <string name="brink_ui2_display_settings_failed">ບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າການສະແດງຜົນໄດ້. ເປີດການຕັ້ງຄ່າຄືນໃໝ່ເພື່ອລອງອີກຄັ້ງ.</string>
+    <string name="brink_ui2_display_settings_loading">ກຳລັງໂຫຼດການຕັ້ງຄ່າການສະແດງຜົນ…</string>
+    <string name="brink_ui2_episode_display_failed">ບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າການສະແດງຕອນໄດ້.</string>
+    <string name="brink_ui2_episodes_failed">ບໍ່ສາມາດໂຫຼດຕອນໄດ້. ກະລຸນາລອງໃໝ່.</string>
+</resources>

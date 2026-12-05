@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">ტრანსკრიპტში ძიების დახურვა</string>
+    <string name="brink_ui2_transcript_search">ტრანსკრიპტში ძიება</string>
+    <string name="brink_ui2_transcript_search_this">ამ ტრანსკრიპტში ძიება</string>
+    <string name="brink_ui2_transcript_search_publisher">გამომცემლის ამ ტრანსკრიპტში ძიება</string>
+    <string name="brink_ui2_searching">ძიება…</string>
+    <string name="brink_ui2_match_position">%1$d / %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d / %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">გამომცემლის ტექსტი · ამ ტრანსკრიპტს დროითი ინფორმაცია არ აქვს</string>
+    <string name="brink_ui2_display_settings_failed">ჩვენების პარამეტრები ვერ ჩაიტვირთა. ხელახლა საცდელად თავიდან გახსენით პარამეტრები.</string>
+    <string name="brink_ui2_display_settings_loading">ჩვენების პარამეტრები იტვირთება…</string>
+    <string name="brink_ui2_episode_display_failed">ეპიზოდების ჩვენების პარამეტრები ვერ ჩაიტვირთა.</string>
+    <string name="brink_ui2_episodes_failed">ეპიზოდები ვერ ჩაიტვირთა. სცადეთ ხელახლა.</string>
+</resources>

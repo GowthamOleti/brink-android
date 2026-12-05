@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS, catalog SHA-256 d38d953e0f68805a35185ef0d101d69ca0630cf031edc075615c62c72603db2a. -->
+    <string name="brink_ui2_podcasts">Podcast</string>
+    <string name="brink_ui2_auto_more_episodes">Lebih banyak episode</string>
+    <string name="brink_ui2_recap_top_shows">Acara teratas</string>
+    <string name="brink_ui2_files_episode_date">Diimpor</string>
+    <string name="brink_ui2_previous">Sebelumnya</string>
+    <string name="brink_ui2_topic_design">Desain</string>
+    <string name="brink_ui2_topic_product">Produk</string>
+    <string name="brink_ui2_topic_tech">Teknologi</string>
+    <string name="brink_ui2_topic_health">Kesehatan</string>
+    <string name="brink_ui2_topic_sports">Olahraga</string>
+    <string name="brink_ui2_topic_entertainment">Hiburan</string>
+    <string name="brink_ui2_topic_history">Riwayat</string>
+    <string name="brink_playlist_new_smart">Daftar putar cerdas baru</string>
+    <string name="brink_shortcut_no_downloads">Belum ada yang diunduh</string>
+    <string name="brink_search_liked">Cari episode yang disukai</string>
+    <string name="brink_collection_liked_episodes">Episode yang Disukai</string>
+    <string name="brink_bookmark_note_unsaved">Simpan perubahanmu?</string>
+    <string name="brink_bookmark_note_play_clip">Putar klip</string>
+    <string name="brink_collection_cleanup">Bersihkan</string>
+    <string name="brink_collection_play_all">Putar semua</string>
+    <string name="brink_playlist_search">Cari daftar putar dan episode</string>
+    <string name="brink_playlist_search_detail">Cari daftar putar</string>
+    <string name="brink_playlist_create">Buat daftar putar</string>
+    <string name="brink_playlist_empty_hint">Buat daftar putar untuk menyatukan episode.</string>
+    <string name="brink_playlist_suggestions">Tambah Daftar Putar Cerdas</string>
+    <string name="brink_playlist_add_current_queue">Tambahkan antrean saat ini</string>
+    <string name="brink_bookmark_options">Opsi markah</string>
+    <string name="brink_bookmark_pause">Jeda episode</string>
+    <string name="brink_bookmark_folder_empty_support">Pindahkan markah ke sini dari Semua.</string>
+    <string name="brink_bookmark_folder_move_failed">Markah ini tidak bisa dipindahkan. Coba lagi.</string>
+    <!-- Exact screen-copy matches from Brink Android b85ca1f. -->
+    <string name="brink_ui2_transcript_search_close">Tutup pencarian transkrip</string>
+    <string name="brink_ui2_transcript_search">Cari transkrip</string>
+    <string name="brink_ui2_transcript_search_this">Cari di transkrip ini</string>
+    <string name="brink_ui2_transcript_search_publisher">Cari di transkrip penerbit ini</string>
+    <string name="brink_ui2_searching">Mencari…</string>
+    <string name="brink_ui2_match_position">%1$d dari %2$d</string>
+    <string name="brink_ui2_match_position_more">%1$d dari %2$d+</string>
+    <string name="brink_ui2_transcript_untimed">Teks dari penerbit · Transkrip ini tidak memiliki informasi waktu</string>
+    <string name="brink_ui2_display_settings_failed">Pengaturan tampilan tidak dapat dimuat. Buka kembali pengaturan untuk mencoba lagi.</string>
+    <string name="brink_ui2_display_settings_loading">Memuat pengaturan tampilan…</string>
+    <string name="brink_ui2_episode_display_failed">Pengaturan tampilan episode tidak dapat dimuat.</string>
+    <string name="brink_ui2_episodes_failed">Episode tidak dapat dimuat. Coba lagi.</string>
+</resources>
