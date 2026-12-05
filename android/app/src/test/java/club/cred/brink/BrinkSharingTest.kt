@@ -20,6 +20,8 @@ class BrinkSharingTest {
     private val episode = Episode("e1", "s1", "The Episode", "The Show", "", "https://cdn.example.com/e1.mp3", 3600, "", 0,
         feedUrl = "https://example.com/feed.xml", guid = "guid-1", link = "")
 
+    @org.junit.Before fun offline() { BrinkWebShareLinks.networkEnabled = false }
+
     @Test fun linksRoundTripAndCarryTheRange() {
         val uri = requireNotNull(BrinkShareLinks.link(episode, 754_000, 784_000))
         assertEquals("brink", uri.scheme)
@@ -41,23 +43,67 @@ class BrinkSharingTest {
         assertEquals(null, parse("brink://episode?feed=https://example.com/f&guid=g&t=30&end=10")?.endMs)
     }
 
-    @Test fun shareTextIncludesQuoteTimeAndBothLinks() {
+    @Test fun shareTextIncludesQuoteTimeAndTheBrinkWebLink() {
         val text = BrinkShareLinks.shareText(RuntimeEnvironment.getApplication(), episode, 90_000, quote = "  A   memorable\nline ")
         assertTrue(text.startsWith("“A memorable line”"))
         assertTrue(text.contains("From 1:30"))
-        assertTrue(text.contains("https://cdn.example.com/e1.mp3#t=90"))
-        assertTrue(text.contains("Open in Brink: brink://episode?"))
+        val link = text.lines().last()
+        assertTrue(link, link.startsWith("https://trybrink.app/p/") && link.endsWith("?time=90"))
+        assertFalse(text.contains("brink://"))
         assertEquals("1:02:03", BrinkShareLinks.clock(3_723_000))
     }
 
-    @Test fun bookmarkSharingIncludesItsSavedTimestampAndPassageButNeverItsPrivateNote() {
+    @Test fun webLinksMatchTheIphoneTokenFormat() {
+        val art = episode.copy(artworkUrl = "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/aa/bb/cc/600x600bb.jpg")
+        val expected = BrinkWebShareLinks.Payload("https://example.com/feed.xml", "The Show", "",
+            "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/aa/bb/cc/600x600bb.jpg", "The Episode", "guid-1", "https://cdn.example.com/e1.mp3")
+        // Made outside Brink (Python base64 + raw zlib), the way iOS and the share page encode v1 and v2 tokens.
+        val v1 = "MR9odHRwczovL2V4YW1wbGUuY29tL2ZlZWQueG1sH1RoZSBTaG93Hx9-YTovdjQvYWEvYmIvY2MfVGhlIEVwaXNvZGUfZ3VpZC0xH2h0dHBzOi8vY2RuLmV4YW1wbGUuY29tL2UxLm1wMw"
+        val v2 = "M5LPKCkpKLbS10-tSMwtyEnVS87P1U9LTU3Rq8jNkQ_JSFUIzsgvl5evS7TSLzPRT0zUT0rST04Gy7gWZBbnp6TKp5dmpugawk1KTsnTQzYt1VAvt8AYAA"
+        assertEquals(expected, BrinkWebShareLinks.decode(v1))
+        assertEquals(expected, BrinkWebShareLinks.decode(v2))
+        val url = requireNotNull(BrinkWebShareLinks.episodeUrl(art, 754_000))
+        val token = url.removePrefix("https://trybrink.app/p/").substringBefore('?')
+        assertTrue(token.length < v1.length)
+        assertEquals(expected, BrinkWebShareLinks.decode(token))
+        assertEquals(BrinkShareLinks.Request("https://example.com/feed.xml", "guid-1", "https://cdn.example.com/e1.mp3", 754_000),
+            BrinkShareLinks.parse(Uri.parse(url)))
+        // Long GUIDs become iOS's 12-byte SHA-256 prefix; resolution matches either form.
+        val long = "x".repeat(65)
+        assertEquals(16, BrinkWebShareLinks.episodeId(long, "").length)
+        assertEquals("https://cdn.example.com/e1.mp3", BrinkWebShareLinks.episodeId(" ", "https://cdn.example.com/e1.mp3"))
+        assertNull(BrinkWebShareLinks.episodeUrl(episode.copy(feedUrl = "https://www.patreon.com/rss/show?auth=secret"), 0))
+        assertNull(BrinkWebShareLinks.episodeUrl(episode.copy(showId = "local-files"), 0))
+    }
+
+    @Test fun inboundWebLinksCoverThePageButtonShortLinksAndShows() {
+        fun parse(raw: String) = BrinkShareLinks.parse(Uri.parse(raw))
+        val token = BrinkWebShareLinks.token(BrinkWebShareLinks.Payload("https://example.com/feed.xml", "The Show", episodeId = "guid-1"))
+        assertEquals(30_000L, parse("brink://podcast?d=$token&time=30")?.startMs)
+        assertEquals("guid-1", parse("https://www.trybrink.app/brink/p/$token")?.guid)
+        assertEquals(BrinkShareLinks.Request("", "", "", 5_000, shortId = "AbCdEf1234"), parse("https://trybrink.app/p/s_AbCdEf1234?time=5"))
+        val show = requireNotNull(parse("https://trybrink.app/p/" + BrinkWebShareLinks.token(BrinkWebShareLinks.Payload("https://example.com/feed.xml", "The Show"))))
+        assertTrue(show.isShow)
+        assertEquals(show, BrinkShareLinks.parse(BrinkShareLinks.uri(show)))
+        val short = requireNotNull(parse("https://trybrink.app/p/s_AbCdEf1234?time=5"))
+        assertEquals(short, BrinkShareLinks.parse(BrinkShareLinks.uri(short)))
+        assertNull(parse("https://trybrink.app/p/s_short"))
+        assertNull(parse("https://trybrink.app/p/$token?time=-1"))
+        assertNull(parse("https://evil.example/p/$token"))
+        assertNull(parse("https://trybrink.app/p/" + BrinkWebShareLinks.token(BrinkWebShareLinks.Payload("http://example.com/feed.xml"))))
+        assertNull(parse("https://trybrink.app/p/!!"))
+        assertEquals(BrinkWebShareLinks.Payload("https://example.com/feed.xml", artwork = "https://content.megaphone.fm/podcast/a.jpg"),
+            BrinkWebShareLinks.decode(BrinkWebShareLinks.token(BrinkWebShareLinks.Payload("https://example.com/feed.xml", artwork = "https://content.megaphone.fm/podcast/a.jpg"))))
+    }
+
+    @Test fun bookmarkSharingIncludesItsSavedTimestampAndPassageButNeverItsPrivateNote() = kotlinx.coroutines.runBlocking {
         val bookmark = Bookmark(episode.id, 95_000, "Private personal note", "A memorable line")
+        // Offline, shortening fails open to the long link.
         val text = requireNotNull(BrinkBookmarkSharing.text(RuntimeEnvironment.getApplication(), episode, bookmark))
         assertTrue(text.contains("From 1:35"))
         assertTrue(text.contains("A memorable line"))
         assertFalse(text.contains("Private personal note"))
-        assertTrue(text.contains("#t=95"))
-        assertEquals(95_000L, BrinkShareLinks.parse(Uri.parse(text.substringAfter("Open in Brink: ")))?.startMs)
+        assertEquals(95_000L, BrinkShareLinks.parse(Uri.parse(text.lines().last()))?.startMs)
         assertNull(BrinkBookmarkSharing.text(RuntimeEnvironment.getApplication(), episode, bookmark.copy(episodeId = "other")))
         assertFalse(BrinkBookmarkSharing.canShare(null))
         assertFalse(BrinkBookmarkSharing.canShare(episode.copy(showId = "local-files")))

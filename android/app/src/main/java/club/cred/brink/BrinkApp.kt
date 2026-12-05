@@ -202,7 +202,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 BrinkShortcutTarget.Resume -> { tab = 0; player = model.resumeFromShortcut() && state.playbackSettings.autoOpenPlayer }
                 is BrinkShortcutTarget.Episode -> { tab = 2; showEpisode(target.episodeId, request.token, request.handoffPositionMs) }
                 is BrinkShortcutTarget.Link -> { tab = 2; val visit = request.token
-                    model.resolveLink(target.request) { id -> showEpisode(id, visit) } }
+                    model.resolveLink(target.request, openShow = ::openShow) { id -> showEpisode(id, visit) } }
                 BrinkShortcutTarget.Bookmarks -> { tab = 2; enterCollection("Bookmarks") }
                 is BrinkShortcutTarget.Show -> {
                     tab = 2

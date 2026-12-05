@@ -351,7 +351,6 @@
     <string name="brink_ui2_profile_load_failed">Your profile could not load. The saved data has been kept; try again.</string>
     <string name="brink_ui2_profile_save_failed">Your profile change could not be saved. Please try again.</string>
     <string name="brink_ui2_share_from_time">From %1$s</string>
-    <string name="brink_ui2_share_open_in_brink">Open in Brink: %1$s</string>
     <string name="brink_ui2_opml_invalid_file">Choose a valid OPML subscriptions file</string>
     <string name="brink_ui2_opml_import_too_large">This OPML subscription list is too large to import safely</string>
     <string name="brink_ui2_feed_unsupported_url">This URL does not contain a supported RSS or Atom podcast feed</string>

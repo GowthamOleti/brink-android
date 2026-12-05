@@ -153,6 +153,22 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="brink" android:host="episode" />
             </intent-filter>
+            <!-- Brink share links, shared with Brink for iPhone: trybrink.app/p/<token> and the share page's Open app button. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="trybrink.app" />
+                <data android:host="www.trybrink.app" />
+                <data android:pathPrefix="/p/" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="brink" android:host="podcast" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

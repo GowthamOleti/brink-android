@@ -936,13 +936,22 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         mutableState.update { if (it.linkStart == null) it else it.copy(linkStart = null) }
     }
     /** Opens a directory episode: from the library when followed, otherwise by loading its publisher feed. */
-    internal fun openRemoteEpisode(row: BrinkRemoteEpisode, open: (String) -> Unit) = resolveLink(row.request, open)
-    internal fun resolveLink(request: BrinkShareLinks.Request, open: (String) -> Unit) {
+    internal fun openRemoteEpisode(row: BrinkRemoteEpisode, open: (String) -> Unit) = resolveLink(row.request, open = open)
+    internal fun resolveLink(link: BrinkShareLinks.Request, openShow: (String) -> Unit = {}, open: (String) -> Unit) {
         cancelEpisodeResolution()
         val ticket = episodeResolutionGeneration
         val epoch = BrinkStorage.restoreEpoch()
         episodeResolution = work {
-            fun matches(episode: Episode) = (request.guid.isNotEmpty() && episode.guid == request.guid) ||
+            // Short trybrink.app links name a record on Brink's worker; the rest carry the feed themselves.
+            val request = if (link.shortId.isEmpty()) link else BrinkWebShareLinks.resolve(link) ?: brinkFail(R.string.brink_ui2_link_episode_gone)
+            if (request.isShow) {
+                val show = mutableState.value.shows.firstOrNull { it.feedUrl == request.feedUrl } ?: repository.addFeed(request.feedUrl).also { readBackgroundCatalogUpdates() }
+                if (ticket == episodeResolutionGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) openShow(show.id)
+                return@work
+            }
+            // iPhone links carry a compact episode ID: the GUID, or a hash of a long one.
+            fun matches(episode: Episode) = (request.guid.isNotEmpty() && (episode.guid == request.guid ||
+                BrinkWebShareLinks.episodeId(episode.guid, episode.audio) == request.guid)) ||
                 (request.audio.isNotEmpty() && episode.audio == request.audio)
             val local = mutableState.value.shows.firstOrNull { it.feedUrl == request.feedUrl }?.let { show ->
                 readCatalog { app, check -> BrinkCatalogStore.browsePreviews(app, show.id, check).firstOrNull(::matches) }
@@ -970,20 +979,26 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun recordSearch(query: String) { BrinkSearchHistory.normalize(query)?.let { term -> writeSearchHistory { BrinkSearchHistory.add(it, term) } } }
     fun removeSearch(term: String) = writeSearchHistory { it - term }
     fun clearSearchHistory() = writeSearchHistory { emptyList() }
-    fun shareEpisode(episode: Episode, startMs: Long?, endMs: Long? = null, quote: String? = null) {
-        val app = getApplication<Application>()
-        runCatching { app.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-            type = "text/plain"; putExtra(android.content.Intent.EXTRA_TEXT, BrinkShareLinks.shareText(getApplication(), episode, startMs, endMs, quote))
-        }, app.getString(R.string.brink_ui_share_episode_5a0321)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { message(R.string.brink_msg_no_app_can_share_this_f61c5a) }
+    fun shareEpisode(episode: Episode, startMs: Long?, endMs: Long? = null, quote: String? = null) = viewModelScope.launch {
+        shareText(BrinkShareLinks.shortShareText(getApplication(), episode, startMs, endMs, quote), R.string.brink_ui_share_episode_5a0321)
     }
     internal fun shareBookmark(episode: Episode, bookmark: Bookmark) {
         val state = mutableState.value
         if (!state.loaded || state.restoring || state.loadFailed || bookmark !in state.bookmarks) return
-        val text = BrinkBookmarkSharing.text(getApplication(), episode, bookmark) ?: return
+        viewModelScope.launch {
+            shareText(BrinkBookmarkSharing.text(getApplication(), episode, bookmark) ?: return@launch, R.string.brink_ui2_share_bookmark)
+        }
+    }
+    fun shareShow(show: Show) = viewModelScope.launch {
+        val link = BrinkWebShareLinks.showUrl(show)?.let { BrinkWebShareLinks.shorten(it) } ?: show.link.takeIf { it.startsWith("https://", true) }
+        shareText(listOfNotNull(listOf(show.title, show.publisher).filter(String::isNotBlank).joinToString(" — "), link).joinToString("\n"),
+            R.string.brink_ui_share_29887a)
+    }
+    private fun shareText(text: String, @androidx.annotation.StringRes title: Int) {
         val app = getApplication<Application>()
         runCatching { app.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
             type = "text/plain"; putExtra(android.content.Intent.EXTRA_TEXT, text)
-        }, app.getString(R.string.brink_ui2_share_bookmark)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { message(R.string.brink_msg_no_app_can_share_this_f61c5a) }
+        }, app.getString(title)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { message(R.string.brink_msg_no_app_can_share_this_f61c5a) }
     }
     internal fun sharePodcastList(showIds: List<String>, title: String) = sharingJob(R.string.brink_msg_the_podcast_list_could_not_be_created_0b0ea2) {
         require(showIds.size in 1..100 && showIds.distinct().size == showIds.size && title.isNotBlank() && title.length <= 80)
@@ -1019,14 +1034,17 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     fun shareCard(episode: Episode, format: BrinkCardFormat, caption: String?, startMs: Long? = null, endMs: Long? = null,
-        style: BrinkCardStyle = BrinkCardStyle.Cover) = shareCard(BrinkCardContent(episode), format, caption, style,
-        BrinkShareLinks.shareText(getApplication(), episode, startMs, endMs))
+        style: BrinkCardStyle = BrinkCardStyle.Cover) = shareCard(BrinkCardContent(episode), format, caption, style) {
+        BrinkShareLinks.shortShareText(getApplication(), episode, startMs, endMs)
+    }
 
-    fun shareShowCard(show: Show, format: BrinkCardFormat, caption: String?, style: BrinkCardStyle) =
-        shareCard(BrinkCardContent(show), format, caption, style, listOf(show.title, show.publisher).filter(String::isNotBlank).joinToString(" — "))
+    fun shareShowCard(show: Show, format: BrinkCardFormat, caption: String?, style: BrinkCardStyle) = shareCard(BrinkCardContent(show), format, caption, style) {
+        listOfNotNull(listOf(show.title, show.publisher).filter(String::isNotBlank).joinToString(" — "),
+            BrinkWebShareLinks.showUrl(show)?.let { BrinkWebShareLinks.shorten(it) }).joinToString("\n")
+    }
 
     private fun shareCard(card: BrinkCardContent, format: BrinkCardFormat, caption: String?, style: BrinkCardStyle,
-        shareText: String) = sharingJob(R.string.brink_msg_the_card_could_not_be_created_adcaa3) {
+        shareText: suspend () -> String) = sharingJob(R.string.brink_msg_the_card_could_not_be_created_adcaa3) {
         val app = getApplication<Application>()
         val file = withContext(Dispatchers.IO) {
             val bitmap = BrinkShareCards.render(app, card, format, caption, style)
@@ -1037,18 +1055,18 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             } catch (failure: Exception) { out.delete(); throw failure }
             finally { bitmap.recycle() }
         }
-        app.startActivity(BrinkShareCards.shareFile(app, file, "image/jpeg", shareText))
+        app.startActivity(BrinkShareCards.shareFile(app, file, "image/jpeg", shareText()))
     }
     fun shareQr(episode: Episode, startMs: Long?) = sharingJob(R.string.brink_msg_the_qr_code_could_not_be_created_1c0bf5) {
         val app = getApplication<Application>()
-        val link = BrinkShareLinks.link(episode, startMs)?.toString() ?: BrinkShareLinks.publisherLink(episode, startMs)
+        val link = BrinkWebShareLinks.shorten(BrinkShareLinks.publisherLink(episode, startMs))
         val file = withContext(Dispatchers.IO) {
             val bitmap = BrinkQrCodes.bitmap(link)
             File(BrinkShareCards.shareDirectory(app), "brink-qr-${System.currentTimeMillis()}.png").also { out ->
                 out.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }; bitmap.recycle()
             }
         }
-        app.startActivity(BrinkShareCards.shareFile(app, file, "image/png", BrinkShareLinks.shareText(getApplication(), episode, startMs)))
+        app.startActivity(BrinkShareCards.shareFile(app, file, "image/png", BrinkShareLinks.shareText(getApplication(), episode, startMs, link = link)))
     }
     /** Audio clips come from the downloaded copy when present, otherwise the publisher stream. */
     fun exportClip(episode: Episode, startMs: Long, endMs: Long) = sharingJob(R.string.brink_msg_the_clip_could_not_be_created_63efe5) {
@@ -1062,7 +1080,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 BrinkClipExporter.export(app, source, startMs, endMs, out) { task.ensureActive() }
             }
         }
-        app.startActivity(BrinkShareCards.shareFile(app, file, "audio/mp4", BrinkShareLinks.shareText(getApplication(), episode, startMs, endMs)))
+        app.startActivity(BrinkShareCards.shareFile(app, file, "audio/mp4", BrinkShareLinks.shortShareText(getApplication(), episode, startMs, endMs)))
     }
     /** Video clip: episode card with a progress bar over the same AAC clip, for apps that only take video. */
     fun exportVideoClip(episode: Episode, startMs: Long, endMs: Long, format: BrinkCardFormat = BrinkCardFormat.Square) = sharingJob(R.string.brink_msg_the_video_clip_could_not_be_created_0e9d91) {
@@ -1084,7 +1102,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 }
             } finally { audio.delete() }
         }
-        app.startActivity(BrinkShareCards.shareFile(app, file, "video/mp4", BrinkShareLinks.shareText(getApplication(), episode, startMs, endMs)))
+        app.startActivity(BrinkShareCards.shareFile(app, file, "video/mp4", BrinkShareLinks.shortShareText(getApplication(), episode, startMs, endMs)))
     }
     private var clipPreview: Job? = null
     private var clipPreviewArmed = false
