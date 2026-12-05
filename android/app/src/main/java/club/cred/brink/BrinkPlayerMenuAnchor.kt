@@ -62,7 +62,7 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
         tooltip = {
             RichTooltip(title = { Text(stringResource(R.string.brink_ui_episode_actions_5fdaa4)) }, maxWidth = 340.dp,
                 text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
                         Text(title, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
                         when {
                             loading || target == null && !failed -> BrinkInlineLoadingIndicator()

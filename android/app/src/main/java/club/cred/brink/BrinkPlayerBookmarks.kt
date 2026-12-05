@@ -49,18 +49,19 @@ internal fun BrinkPlayerBookmarkSheet(
         var savedPosition by remember(episode.id) { mutableStateOf<Long?>(null) }
         var editing by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
         var deleting by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
+        var moving by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
         val saved = savedPosition?.let { position -> entries.firstOrNull { it.value.positionMs == position }?.value }
         val fillsHeight = LocalBrinkFoldingFeature.current != null || LocalConfiguration.current.screenHeightDp < 480
         BrinkSheet(onDismiss, tonalElevation = 0.dp) { dismiss ->
             Box(Modifier.fillMaxWidth().fillMaxHeight(if (fillsHeight) 1f else .88f), contentAlignment = Alignment.TopCenter) {
                 LazyColumn(
                     Modifier.brinkReadableWidth(640.dp),
-                    contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.gutter),
-                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+                    contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space300),
+                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
                 ) {
                     item(key = "header") {
                         BrinkBookmarkHeader(subtitle = null, onClose = dismiss)
-                        BrinkBookmarkEpisodeContext(episode, Modifier.padding(vertical = BrinkSpacing.small))
+                        BrinkBookmarkEpisodeContext(episode, Modifier.padding(vertical = BrinkSpacing.space50))
                     }
                     if (canAdd) item(key = "capture") {
                         BrinkBookmarkCapture(saving, saveFailed, saved, onAdd = {
@@ -113,13 +114,27 @@ internal fun BrinkPlayerBookmarkSheet(
             }
 
             editing?.let { bookmark ->
-                BrinkBookmarkNoteDialog(bookmark, episode.title, writable && bookmark in state.bookmarks,
-                    onDismiss = { editing = null },
-                    onSave = { note, excerpt -> model.editBookmark(bookmark, note, excerpt); editing = null })
+                val position = bookmarkPlaybackTimeMs(bookmark.positionMs)
+                BrinkBookmarkNoteSheet(bookmark, state.bookmarks, episode, writable, playbackAvailable,
+                    onSave = { original, note, excerpt -> model.editBookmark(original, note, excerpt) },
+                    onPlayClip = { model.previewClip(episode, position, position + BRINK_BOOKMARK_CLIP_MS) },
+                    onPlayInEpisode = { model.play(episode, position); dismiss() },
+                    onShare = if (BrinkBookmarkSharing.canShare(episode)) ({ latest -> model.shareBookmark(episode, latest) }) else null,
+                    onMove = { latest -> moving = latest },
+                    onDelete = { latest -> deleting = latest },
+                    onDismiss = { editing = null })
             }
             deleting?.let { bookmark ->
                 BrinkBookmarkDeleteDialog(bookmark, writable && bookmark in state.bookmarks,
-                    onDismiss = { deleting = null }, onDelete = { model.removeBookmark(bookmark); deleting = null })
+                    onDismiss = { deleting = null }, onDelete = {
+                        model.removeBookmark(bookmark)
+                        deleting = null
+                        // Deleted from its note sheet: the sheet has nothing left to show.
+                        if (editing?.sameMoment(bookmark) == true) editing = null
+                    })
+            }
+            moving?.let { bookmark ->
+                BrinkBookmarkFolderPicker(bookmark, state.bookmarkFolders, model, writable, onDismiss = { moving = null })
             }
         }
     }
@@ -127,20 +142,20 @@ internal fun BrinkPlayerBookmarkSheet(
 
 @Composable
 private fun BrinkBookmarkCapture(saving: Boolean, failed: Boolean, saved: Bookmark?, onAdd: () -> Unit, onNote: (Bookmark) -> Unit) {
-    Surface(Modifier.fillMaxWidth().padding(top = BrinkSpacing.small), shape = MaterialTheme.shapes.extraLarge,
+    Surface(Modifier.fillMaxWidth().padding(top = BrinkSpacing.space50), shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+        Column(Modifier.padding(BrinkSpacing.space150), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             BrinkBookmarkCaptureButton(saving, onAdd)
             if (failed) {
                 Text(stringResource(R.string.brink_onboarding_error),
-                    Modifier.padding(BrinkSpacing.small).semantics { liveRegion = LiveRegionMode.Polite },
+                    Modifier.padding(BrinkSpacing.space50).semantics { liveRegion = LiveRegionMode.Polite },
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (saved != null) {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
                     itemVerticalAlignment = Alignment.CenterVertically) {
-                    Row(Modifier.padding(horizontal = BrinkSpacing.small), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                    Row(Modifier.padding(horizontal = BrinkSpacing.space50), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                         Icon(Icons.Default.Check, null, Modifier.size(18.dp))
                         Text(stringResource(R.string.brink_label_saved_at, timestamp(bookmarkPlaybackTimeMs(saved.positionMs))),
                             Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelLarge)

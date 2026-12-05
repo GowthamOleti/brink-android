@@ -77,6 +77,72 @@ class BrinkTranscriptPresentationTest {
         assertTrue(blank.paragraphs.isEmpty())
         assertFalse(blank.timed)
     }
+    /** Word cues 300 ms long with 50 ms gaps, starting at [startMs]. */
+    private fun words(startMs: Long, text: String): List<TranscriptCue> =
+        text.split(' ').mapIndexed { index, word -> TranscriptCue(startMs + index * 350L, startMs + index * 350L + 300, word) }
+
+    @Test fun wordTimedCuesFollowSentenceLinesAndShortInterjectionsJoinTheNextSentence() {
+        val doc = BrinkTranscriptPresentation.build(words(0, "So this is a test. Yeah. And now the second sentence ends."))
+        val lines = doc.lines
+        assertEquals(2, lines.size)
+        val text = doc.paragraphs.single().phrases.joinToString(" ") { it.text }
+        assertEquals("So this is a test. Yeah.", text.substring(lines.range(0)))
+        assertEquals("And now the second sentence ends.", text.substring(lines.range(1)))
+        assertEquals(0, lines.paragraph(1))
+        // The word cue is still exact underneath; the reading view lights it through its line instead.
+        assertEquals(2, doc.activeCueAt(700))
+        assertEquals(-1, doc.highlightedCueAt(700))
+        assertEquals(1, lines.lineForCue(6))
+    }
+    @Test fun activeLineHoldsThroughWordGapsAndThePauseBeforeTheNextLine() {
+        val cues = words(1_000, "One two three four five six.") + words(4_000, "Seven eight nine ten eleven twelve.")
+        val lines = BrinkTranscriptPresentation.build(cues).lines
+        assertEquals(-1, lines.activeAt(999))
+        assertEquals(0, lines.activeAt(1_000))
+        assertEquals(0, lines.activeAt(1_320)) // between two words
+        assertEquals(0, lines.activeAt(3_999)) // pause before the next line
+        assertEquals(1, lines.activeAt(4_000))
+        val lastEnd = 4_000L + 5 * 350 + 300
+        assertEquals(1, lines.activeAt(lastEnd + 2_499))
+        assertEquals(-1, lines.activeAt(lastEnd + 2_500))
+        assertEquals(-1, lines.activeAt(-1))
+    }
+    @Test fun spokenWordsSweepWithinTheirOwnClockAndStayLitInGaps() {
+        val doc = BrinkTranscriptPresentation.build(words(0, "Alpha beta gamma delta epsilon zeta."))
+        val lines = doc.lines
+        assertEquals(-1, lines.spokenWord(0, -1))
+        assertEquals(2, lines.spokenWord(0, 850))
+        assertEquals(.5f, lines.wordProgress(2, 850), .01f)
+        assertEquals(2, lines.spokenWord(0, 1_020)) // gap after "gamma"
+        assertEquals(1f, lines.wordProgress(2, 1_020), 0f)
+        assertEquals(11, lines.wordOffset(2))
+        assertEquals(5, lines.wordLength(2))
+    }
+    @Test fun longPublisherWordClocksDoNotSlowTheSweep() {
+        val doc = BrinkTranscriptPresentation.build(listOf(TranscriptCue(0, 5_000, "Well…"), TranscriptCue(5_000, 5_300, "okay.")))
+        assertEquals(1f, doc.lines.wordProgress(0, BrinkTranscriptLines.WORD_SWEEP_MAX_MS), 0f)
+    }
+    @Test fun aRealPauseStartsANewLineEvenMidSentence() {
+        val cues = words(0, "We were talking about") + words(2_600, "the weather today and then more words follow.")
+        val doc = BrinkTranscriptPresentation.build(cues)
+        assertEquals(2, doc.lines.size)
+        assertEquals(1, doc.lines.activeAt(2_600))
+    }
+    @Test fun sentenceTimedTranscriptsKeepLightingEachCueWhole() {
+        val doc = BrinkTranscriptPresentation.build(listOf(TranscriptCue(0, 1000, "First sentence here."), TranscriptCue(1000, 2000, "Yes."),
+            TranscriptCue(2000, 3000, "Another full sentence.")))
+        assertEquals(0, doc.lines.size)
+        assertEquals(1, doc.highlightedCueAt(1500))
+        assertEquals(-1, doc.lines.activeAt(1500))
+    }
+    @Test fun highlightTimerWakesForWordsAndForTheEndOfALinesHold() {
+        val doc = BrinkTranscriptPresentation.build(words(0, "One two three four five six."))
+        assertEquals(300L, doc.nextHighlightChangeAfter(0))
+        assertEquals(350L, doc.nextHighlightChangeAfter(300))
+        val lastEnd = 5 * 350L + 300
+        assertEquals(lastEnd + 2_500, doc.nextHighlightChangeAfter(lastEnd))
+        assertNull(doc.nextHighlightChangeAfter(lastEnd + 2_500))
+    }
     @Test fun unsortedPublisherTimingsStillHaveCorrectSearchIndexWithoutRewritingProseOrder() {
         val doc = BrinkTranscriptPresentation.build(listOf(TranscriptCue(9000, 10000, "Later prose"), TranscriptCue(1000, 2000, "Earlier timing")))
         assertEquals(1, doc.activeCueAt(1500))

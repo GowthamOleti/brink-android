@@ -99,7 +99,7 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
     val loading = state.chaptersEpisodeId != episode.id || state.chaptersLoading
     val error = state.chaptersError.takeIf { state.chaptersEpisodeId == episode.id }
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         ChapterArrow(previous = true, enabled = state.connected && progress.previous != null,
             progress = elapsed, chapter = progress.previous, colors = colors) {
             progress.previous?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
@@ -109,7 +109,7 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
             else stringResource(R.string.brink_ui_open_chapters_49301c)
         TextButton(onClick = { feedback(BrinkHaptic.Press); sheet = true }, modifier = Modifier.weight(1f)
             .semantics { stateDescription = chapterState }, shapes = ButtonDefaults.shapes()) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 BrinkChangingText(title,
                     style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center),
                     alignment = Alignment.Center, maxLines = 2, order = progress.index.toLong())
@@ -185,15 +185,14 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
     // Monochrome like the player's Bookmarks, Playback and Bedtime sheets: under the artwork scheme the rows lost
     // their container and the checkboxes took the saturated accent, which belongs to play/pause and progress.
     MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
-    BrinkSheet(onDismiss, tonalElevation = 0.dp, closeOnFold = true) { dismiss ->
+    BrinkSheet(onDismiss, tonalElevation = 0.dp) { dismiss ->
         Column(Modifier.fillMaxWidth().heightIn(max = height)) {
-            Text(stringResource(R.string.brink_ui_chapters_983137), style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(horizontal = 24.dp))
+            BrinkSheetHeader(stringResource(R.string.brink_ui_chapters_983137), dismiss)
             Text(if (state.chaptersEpisodeId == episode.id && state.skippedChapters.isNotEmpty())
                 stringResource(R.string.brink_ui_skipped_clear_a_checkbox_to_skip_a_chapt_06db6d, state.skippedChapters.size)
                 else stringResource(R.string.brink_ui_clear_a_checkbox_to_skip_a_chapter_while_e3a5a8),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 24.dp).padding(top = 4.dp, bottom = 16.dp))
+                modifier = Modifier.padding(horizontal = BrinkSpacing.space300).padding(bottom = BrinkSpacing.space200))
             // A cleared ad already skips itself, and a jump onto a cleared chapter would leave Undo nowhere to return.
             val cleared = if (state.chaptersEpisodeId == episode.id) state.skippedChapters else emptySet()
             val start = progress.current?.takeIf { BrinkPublisherAdPolicy.marked(it.title) && it.startMs !in cleared &&
@@ -202,7 +201,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
             val hasAds = remember(timeline) { timeline.chapters.any { BrinkPublisherAdPolicy.marked(it.title) } }
             // Rows like Settings, with their own container and ink: the lone tonal button showed as a blank white pill.
             if (adAction || hasAds) BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh,
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 12.dp)) {
+                Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200).padding(bottom = BrinkSpacing.space150)) {
                 if (adAction) ListItem(
                     onClick = {
                         val undo = adUndo
@@ -226,18 +225,18 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                 ) { value -> model.updatePlaybackSettings { it.copy(skipPublisherAds = value) } }
             }
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false), state = listState,
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space300),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 if (loading && timeline.chapters.isEmpty()) item(key = "loading") {
                     BrinkRowSkeletons(artworkSize = 24.dp, trailing = true)
                 }
                 if (error != null) item(key = "error") {
                     if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_chapters),
                         hasContent = timeline.chapters.isNotEmpty(), compact = true)
-                    else Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    else Column(Modifier.padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         Text(stringResource(error), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); model.loadChapters(episode) }, shapes = ButtonDefaults.shapes()) {
-                            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_retry_942087))
+                            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_retry_942087))
                         }
                     }
                 }

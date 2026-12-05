@@ -145,7 +145,7 @@ internal fun brinkPlayerVerticalSpacing(compact: Boolean, video: Boolean): Brink
     BrinkPlayerVerticalSpacing(artworkTrimDp = if (compact || video) 0 else 8, titleGapDp = 8)
 
 internal fun brinkStackedArtworkHeight(widthDp: Float, bodyHeightDp: Float, fontScale: Float, titleInArtwork: Boolean): Float {
-    val clearance = if (titleInArtwork) 120f * fontScale.coerceAtLeast(1f) else BrinkSpacing.large.value
+    val clearance = if (titleInArtwork) 120f * fontScale.coerceAtLeast(1f) else BrinkSpacing.space200.value
     val artworkSpace = (bodyHeightDp - clearance).coerceAtLeast(72f)
     return minOf(widthDp, 500f, artworkSpace)
 }
@@ -163,7 +163,7 @@ internal fun brinkPlayerGroupShapes(index: Int, count: Int): Pair<androidx.compo
     when (brinkPlayerGroupPosition(index, count)) {
         BrinkPlayerGroupPosition.Only -> MaterialTheme.shapes.extraLarge to MaterialTheme.shapes.large
         BrinkPlayerGroupPosition.Leading -> ButtonGroupDefaults.connectedLeadingButtonShape to ButtonGroupDefaults.connectedLeadingButtonPressShape
-        BrinkPlayerGroupPosition.Middle -> MaterialTheme.shapes.small to MaterialTheme.shapes.extraSmall
+        BrinkPlayerGroupPosition.Middle -> MaterialTheme.shapes.small to ButtonGroupDefaults.connectedMiddleButtonPressShape
         BrinkPlayerGroupPosition.Trailing -> ButtonGroupDefaults.connectedTrailingButtonShape to ButtonGroupDefaults.connectedTrailingButtonPressShape
     }
 
@@ -201,6 +201,7 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     shortcuts: @Composable (openSpeed: () -> Unit, openSleep: () -> Unit) -> Unit) {
     val feedback = LocalBrinkFeedback.current
     val playInteraction = remember { MutableInteractionSource() }
+    val animateWidths = rememberBrinkDeviceProfile().decorativeEffects
     var speedMenu by rememberSaveable { mutableStateOf(false) }
     var sleepMenu by rememberSaveable { mutableStateOf(false) }
     var effectsShowId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -237,11 +238,11 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     val pageDirection = LocalLayoutDirection.current
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     scrubber()
-    Box(Modifier.fillMaxWidth().padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
-        top = (if (compact) BrinkSpacing.small else BrinkSpacing.medium) + transportOffset), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+        top = (if (compact) BrinkSpacing.space50 else BrinkSpacing.space100) + transportOffset), contentAlignment = Alignment.Center) {
         ButtonGroup(modifier = Modifier.widthIn(max = sizing.widthDp.dp).fillMaxWidth(),
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-            horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), verticalAlignment = Alignment.CenterVertically) {
             BrinkPlayerButtonLayout.transport.forEachIndexed { index, button ->
                 customItem(buttonGroupContent = {
                     val label = labelFor(button)
@@ -249,8 +250,10 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
                     val playingButton = button == BrinkPlayerButton.Play
                     val interaction = if (playingButton) playInteraction else sources[if (index == 0) 0 else 1]
                     val buttonModifier = Modifier.fillMaxWidth().height(sizing.heightDp.dp).semantics { contentDescription = label }
-                    val shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape)
-                    Box(Modifier.weight(if (playingButton) sizing.playWeight else 1f).animateWidth(interaction, 4.dp)) {
+                    val resting = if (playingButton) rememberBrinkCenterPlayPauseShape(state.playing) else shape
+                    val shapes = IconButtonDefaults.shapes(shape = resting, pressedShape = pressedShape)
+                    val widthMotion = if (animateWidths) Modifier.animateWidth(interaction, 4.dp) else Modifier
+                    Box(Modifier.weight(if (playingButton) sizing.playWeight else 1f).then(widthMotion)) {
                         if (playingButton) FilledIconButton(onClick = { perform(button) }, enabled = state.connected,
                             modifier = buttonModifier, interactionSource = interaction, shapes = shapes,
                             colors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk)) {
@@ -280,11 +283,13 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
         }
     }
     }
-    if (speedMenu) BrinkPlaybackSettingsSheet(global = state.playbackSettings,
-        showId = effectsShowId, showTitle = effectsShowTitle,
-        showPreferences = effectsShowId?.let { state.showPreferences[it] ?: BrinkShowPreferences() },
-        enabled = state.loaded && !state.restoring && !state.loadFailed,
-        onApply = model::applyPlaybackSettings, onDismiss = { speedMenu = false })
+    if (speedMenu) CompositionLocalProvider(LocalBrinkPlayerSelectedTones provides BrinkPlayerButtonPalette(playFill, playInk)) {
+        BrinkPlaybackSettingsSheet(global = state.playbackSettings,
+            showId = effectsShowId, showTitle = effectsShowTitle,
+            showPreferences = effectsShowId?.let { state.showPreferences[it] ?: BrinkShowPreferences() },
+            enabled = state.loaded && !state.restoring && !state.loadFailed,
+            onApply = model::applyPlaybackSettings, onDismiss = { speedMenu = false })
+    }
     if (sleepMenu) BrinkPlayerBedtimeSheet(state, model) { sleepMenu = false }
 }
 

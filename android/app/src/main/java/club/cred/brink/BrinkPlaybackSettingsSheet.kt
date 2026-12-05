@@ -32,12 +32,16 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -122,9 +126,10 @@ internal fun BrinkPlaybackSettingsSheet(
                 stringResource(R.string.brink_ui_playback_settings_b62622),
                 onDismiss,
                 centeredTitle = true,
-                itemSpacing = BrinkSpacing.large,
+                itemSpacing = BrinkSpacing.space200,
                 listState = listState,
                 edgeToEdge = true,
+                fullHeight = true,
                 floatingActions = { dismiss ->
                     BrinkPlaybackApplyToolbar(canEdit && draft != original, onCancel = dismiss, onApply = {
                         if (!committing) {
@@ -146,7 +151,7 @@ internal fun BrinkPlaybackSettingsSheet(
                 if (podcast != null) item("scope") {
                     Column(
                         Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small),
+                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50),
                     ) {
                         BrinkPlayerSettingsSegments(
                             listOf(
@@ -165,8 +170,8 @@ internal fun BrinkPlaybackSettingsSheet(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(horizontal = BrinkSpacing.small),
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = BrinkSpacing.space50),
                         )
                     }
                 }
@@ -378,8 +383,8 @@ internal fun BrinkHeadphoneSettings(
 @Composable
 private fun <T> BrinkSettingsSegmentedChoice(title: String, selected: T, options: List<T>, label: (T) -> String,
     enabled: Boolean, leading: (@Composable () -> Unit)? = null, change: (T) -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             leading?.invoke()
             Text(title, style = MaterialTheme.typography.bodyLarge)
         }
@@ -387,6 +392,9 @@ private fun <T> BrinkSettingsSegmentedChoice(title: String, selected: T, options
             enabled = { enabled }, onSelect = { change(options[it]) }, modifier = Modifier.fillMaxWidth())
     }
 }
+
+/** Opened from the player, a selected segment (speed 1×, …) wears the play/pause colour instead of black. */
+internal val LocalBrinkPlayerSelectedTones = staticCompositionLocalOf<BrinkPlayerButtonPalette?> { null }
 
 @Composable
 internal fun BrinkPlayerSettingsSegments(
@@ -423,14 +431,15 @@ internal fun BrinkPlayerSettingsSegments(
             }
         } else Row(
             Modifier.fillMaxWidth().selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            val playerSelection = LocalBrinkPlayerSelectedTones.current
             val colors = FilledTonalToggleButtonDefaults.colors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 contentColor = MaterialTheme.colorScheme.onSurface,
-                checkedContainerColor = MaterialTheme.colorScheme.primary,
-                checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+                checkedContainerColor = playerSelection?.fill ?: MaterialTheme.colorScheme.primary,
+                checkedContentColor = playerSelection?.ink ?: MaterialTheme.colorScheme.onPrimary,
             )
             labels.forEachIndexed { index, label ->
                 val isSelected = selected == index
@@ -445,12 +454,18 @@ internal fun BrinkPlayerSettingsSegments(
                     enabled = enabled(index),
                     shapes = shapes,
                     colors = colors,
-                    contentPadding = PaddingValues(horizontal = BrinkSpacing.medium, vertical = BrinkSpacing.small),
+                    contentPadding = PaddingValues(horizontal = BrinkSpacing.space100, vertical = BrinkSpacing.space50),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
                         role = Role.RadioButton
                         this.selected = isSelected
                     },
-                ) { Text(label, textAlign = TextAlign.Center) }
+                ) {
+                    // One line per segment: a long label ("Add bookmark") steps its type down rather than wrapping
+                    // into a taller button than its neighbours.
+                    val size = LocalTextStyle.current.fontSize
+                    Text(label, textAlign = TextAlign.Center, maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = size.takeIf { it.isSp } ?: 14.sp))
+                }
             }
         }
     }
@@ -588,14 +603,14 @@ private fun BrinkPlaybackApplyToolbar(enabled: Boolean, onCancel: () -> Unit, on
     HorizontalFloatingToolbar(expanded = true, contentPadding = PaddingValues(0.dp),
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = Color.Transparent),
         expandedShadowElevation = 0.dp, modifier = Modifier.widthIn(max = 400.dp).fillMaxWidth()) {
-        ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
             customItem(buttonGroupContent = {
                 FilledTonalButton(onClick = cancel, interactionSource = sources[0],
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                     modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[0], 4.dp)) {
-                    Icon(Icons.Default.Close, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_cancel_19766e))
+                    Icon(Icons.Default.Close, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_cancel_19766e))
                 }
             }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_cancel_19766e)) }, onClick = { menu.dismiss(); cancel() }) })
             customItem(buttonGroupContent = {
@@ -603,7 +618,7 @@ private fun BrinkPlaybackApplyToolbar(enabled: Boolean, onCancel: () -> Unit, on
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
                     modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[1], 4.dp)) {
-                    Icon(Icons.Default.Check, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_save_1509f5))
+                    Icon(Icons.Default.Check, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_save_1509f5))
                 }
             }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_save_1509f5)) }, enabled = enabled,
                 onClick = { menu.dismiss(); onApply() }) })
