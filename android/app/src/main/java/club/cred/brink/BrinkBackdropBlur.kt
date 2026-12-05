@@ -29,7 +29,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.content.ContextCompat
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazePerformanceMode
@@ -153,3 +156,35 @@ internal fun Modifier.brinkFrostedSurface(shape: Shape, tint: Color): Modifier {
 @Composable
 internal fun brinkFloatingContainerColor(fallback: Color): Color =
     if (backdropAvailable(LocalBrinkBackdropBlur.current)) Color.Transparent else fallback.copy(alpha = 1f)
+
+/** How far the app behind a dialog or sheet is blurred while it is open. */
+internal val BrinkWindowBlurBehindRadius = 24.dp
+
+/**
+ * The blur-behind radius for a modal window, or zero where cross-window blur is off (API < 31, the system or battery
+ * setting, memory pressure) or the device is constrained, leaving the plain scrim.
+ */
+@Composable
+internal fun brinkWindowBlurBehindRadius(): Dp =
+    if (LocalBrinkBackdropBlur.current.enabled) BrinkWindowBlurBehindRadius else 0.dp
+
+/**
+ * Blurs the app behind the modal window hosting this composition (a Material bottom sheet, which has no blur
+ * property of its own). Call it inside the window's content; it does nothing outside a dialog window.
+ */
+@Composable
+internal fun BrinkModalWindowBlurBehind(radius: Dp) {
+    if (Build.VERSION.SDK_INT < 31 || radius <= 0.dp) return
+    val view = LocalView.current
+    val px = with(LocalDensity.current) { radius.roundToPx() }
+    DisposableEffect(view, px) {
+        val window = generateSequence(view.parent) { it.parent }
+            .filterIsInstance<DialogWindowProvider>().firstOrNull()?.window
+            ?: (view as? DialogWindowProvider)?.window
+        if (window != null) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            window.attributes = window.attributes.also { it.blurBehindRadius = px }
+        }
+        onDispose { }
+    }
+}

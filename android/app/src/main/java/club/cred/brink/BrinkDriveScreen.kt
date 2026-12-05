@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -67,10 +68,15 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
             try { launcher.launch(request) } catch (error: Exception) { drive.failed(error) }
         }
     }
-    LazyColumn(Modifier.fillMaxSize(),
+    // Back stays put over the settings, which scroll the full height beneath a progressive blur.
+    val listState = rememberLazyListState()
+    BrinkFloatingTopBarPage(rememberBrinkScrollEdge(listState), Modifier.fillMaxSize(), bar = {
+        Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) { BrinkDetailTopBar(title, onBack, floating = true) }
+    }) { scroll, barHeight ->
+    CompositionLocalProvider(LocalBrinkPageTopInset provides barHeight) {
+    LazyColumn(Modifier.fillMaxSize().then(scroll), state = listState,
         contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.space200, top = 0.dp),
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
-        stickyHeader(key = "backup-toolbar") { BrinkDetailTopBar(title, onBack) }
         if (automation && signedIn.account != null && state.account != null && BrinkGoogleSyncClient.available) item(key = "cloud-sync") {
             BrinkSettingsSection(stringResource(R.string.brink_sync_title), bottomSpacing = 0.dp) {
                 BrinkSettingsAction(stringResource(R.string.brink_sync_now), stringResource(cloud.label), BrinkSymbols.CloudDone,
@@ -211,6 +217,8 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
                 Text(stringResource(R.string.brink_ui_disconnect_google_drive_23dbd7))
             }
         }
+    }
+    }
     }
     if (disconnect) BrinkAlertDialog(onDismissRequest = { disconnect = false }, title = { Text(stringResource(R.string.brink_ui_disconnect_google_drive_ec2573)) },
         text = { Text(stringResource(if (automation) R.string.brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787

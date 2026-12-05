@@ -78,10 +78,13 @@ internal object BrinkCloudLibraryMerge {
     }
 
     internal fun metadata(base: JSONObject?, local: JSONObject, remote: JSONObject): JSONObject {
-        val merged = merge("", base, local, remote, initial = base == null) as JSONObject
+        val times = BrinkSyncEditTimes.of(local, remote)
+        val merged = merge("", base, local, remote, initial = base == null, times) as JSONObject
         val result = JSONObject()
         merged.keys().forEach { result.put(it, merged.get(it)) }
-        normalizeFolders(result, base, local, remote)
+        result.put(BrinkSyncEditTimes.FIELD, times.merged())
+        normalizeFolders(result, base, local, remote, times)
+        combineSameNameFolders(result, remote)
         normalizeBookmarkFolders(result)
         // Up Next and the playhead merge separately. Listening here only moves the position, so it must not undo a
         // queue edit made on another phone, and a queue edit here must not move the other phone's playhead.
@@ -114,8 +117,54 @@ internal object BrinkCloudLibraryMerge {
         JSONObject().put("current", playback.opt("current")).put("position", playback.opt("position"))
     }
 
+    /**
+     * Two phones that each made a folder with the same name, such as a "Technology" folder made on a new phone before its
+     * first sync, have two IDs for it, and merging kept both. Show such folders once: the folder with more shows keeps
+     * its ID (the account's copy on a tie), takes the other's shows, and every reference to the other ID (smart playlist
+     * rules, folder sorts and colours) moves to it.
+     */
+    private fun combineSameNameFolders(result: JSONObject, remote: JSONObject) {
+        val folders = result.optJSONArray("folders") ?: return
+        val rows = (0 until folders.length()).map { folders.getJSONObject(it) }
+        val remoteIds = remote.optJSONArray("folders")?.let { remoteRows ->
+            (0 until remoteRows.length()).mapTo(HashSet()) { remoteRows.getJSONObject(it).getString("id") }
+        }.orEmpty()
+        val replaced = mutableMapOf<String, String>()
+        rows.groupBy { it.getString("name").trim().lowercase(java.util.Locale.ROOT) }.values.filter { it.size > 1 }.forEach { group ->
+            val kept = group.maxWith(compareBy({ it.getJSONArray("showIds").length() }, { it.getString("id") in remoteIds }))
+            group.filter { it !== kept }.forEach { replaced[it.getString("id")] = kept.getString("id") }
+        }
+        if (replaced.isEmpty()) return
+        val byId = rows.associateBy { it.getString("id") }
+        val combined = JSONArray()
+        for (row in rows) {
+            val id = row.getString("id")
+            if (id in replaced) continue
+            val shows = linkedSetOf<String>()
+            fun take(folder: JSONObject) { val ids = folder.getJSONArray("showIds"); for (i in 0 until ids.length()) shows += ids.getString(i) }
+            take(row)
+            replaced.filterValues { it == id }.keys.forEach { dropped -> byId[dropped]?.let(::take) }
+            combined.put(JSONObject().put("id", id).put("name", row.getString("name")).put("showIds", JSONArray(shows)))
+        }
+        result.put("folders", combined)
+        for (key in result.keys().asSequence().toList()) if (key != "folders") result.put(key, withFolderIds(result.get(key), replaced))
+    }
+
+    /** Folder IDs are random UUIDs, so an exact string or key match is a reference to that folder. */
+    private fun withFolderIds(value: Any, replaced: Map<String, String>): Any = when (value) {
+        is JSONObject -> JSONObject().apply {
+            val keys = value.keys().asSequence().toList()
+            // A setting already stored for the kept folder wins over the dropped folder's.
+            keys.filter { it !in replaced }.forEach { put(it, withFolderIds(value.get(it), replaced)) }
+            keys.filter { it in replaced }.forEach { key -> val to = replaced.getValue(key); if (!has(to)) put(to, withFolderIds(value.get(key), replaced)) }
+        }
+        is JSONArray -> JSONArray().apply { for (i in 0 until value.length()) put(withFolderIds(value.get(i), replaced)) }
+        is String -> replaced[value] ?: value
+        else -> value
+    }
+
     /** The same show can be moved to different folders on two phones. Preserve one assignment. */
-    private fun normalizeFolders(result: JSONObject, base: JSONObject?, local: JSONObject, remote: JSONObject) {
+    private fun normalizeFolders(result: JSONObject, base: JSONObject?, local: JSONObject, remote: JSONObject, times: BrinkSyncEditTimes) {
         val folders = result.optJSONArray("folders") ?: return
         fun memberships(document: JSONObject?): Map<String, String> = buildMap {
             val rows = document?.optJSONArray("folders") ?: return@buildMap
@@ -130,7 +179,7 @@ internal object BrinkCloudLibraryMerge {
         val remoteOwners = memberships(remote)
         val available = (0 until folders.length()).map { folders.getJSONObject(it).getString("id") }.toSet()
         val desired = (localOwners.keys + remoteOwners.keys).mapNotNull { show ->
-            val folder = merge("folder", previous[show], localOwners[show], remoteOwners[show], base == null) as? String
+            val folder = merge("folder", previous[show], localOwners[show], remoteOwners[show], base == null, times) as? String
             if (folder != null && folder in available) show to folder else null
         }.toMap()
         val byFolder = desired.entries.groupBy({ it.value }, { it.key })
@@ -150,7 +199,8 @@ internal object BrinkCloudLibraryMerge {
         result.put("folders", normalized)
     }
 
-    private fun merge(path: String, base: Any?, local: Any?, remote: Any?, initial: Boolean): Any? {
+    private fun merge(path: String, base: Any?, local: Any?, remote: Any?, initial: Boolean,
+        times: BrinkSyncEditTimes = BrinkSyncEditTimes.NONE): Any? {
         if (same(local, remote)) return local
         if (!initial && same(local, base)) return remote
         if (!initial && same(remote, base)) return local
@@ -159,12 +209,12 @@ internal object BrinkCloudLibraryMerge {
             return JSONObject().apply {
                 (local.keys().asSequence() + remote.keys().asSequence()).distinct().forEach { key ->
                     val child = if (path.isEmpty()) key else "$path.$key"
-                    merge(child, old?.opt(key), local.opt(key), remote.opt(key), initial)?.let { put(key, it) }
+                    merge(child, old?.opt(key), local.opt(key), remote.opt(key), initial, times)?.let { put(key, it) }
                 }
             }
         }
         if (local is JSONArray && remote is JSONArray && (path in keyed || path in stringSets))
-            return mergeItems(path, base as? JSONArray, local, remote, initial)
+            return mergeItems(path, base as? JSONArray, local, remote, initial, times)
         if (isListeningCounter(path) && local is Number && remote is Number) {
             val old = (base as? Number)?.toLong()
             val a = local.toLong()
@@ -176,7 +226,8 @@ internal object BrinkCloudLibraryMerge {
             }
         }
         if (initial) return remote ?: local
-        return local // Concurrent changes to the same value keep the applying phone's intent.
+        // Both phones changed this value since they last agreed: the newer edit wins, and a tie keeps this phone's.
+        return if (times.remoteNewer(path)) remote else local
     }
 
     private val listeningCounters = setOf("progress.total", "listeningStats.listenedMs", "listeningStats.speedSavedMs",
@@ -201,7 +252,8 @@ internal object BrinkCloudLibraryMerge {
         cleaned?.let { result.put("bookmarks", it) }
     }
 
-    private fun mergeItems(path: String, base: JSONArray?, local: JSONArray, remote: JSONArray, initial: Boolean): JSONArray {
+    private fun mergeItems(path: String, base: JSONArray?, local: JSONArray, remote: JSONArray, initial: Boolean,
+        times: BrinkSyncEditTimes): JSONArray {
         fun index(rows: JSONArray?): Map<String, Any> = buildMap {
             if (rows == null) return@buildMap
             for (i in 0 until rows.length()) {
@@ -226,7 +278,7 @@ internal object BrinkCloudLibraryMerge {
             if ((path == "progress.history" || path == "progress.resumes") && left is JSONObject && right is JSONObject &&
                 !same(left, previous) && !same(right, previous)) {
                 if (left.optLong("at") >= right.optLong("at")) left else right
-            } else merge("$path.item", previous, left, right, initial)
+            } else merge("$path.item", previous, left, right, initial, times)
         }
         val ordered = if (path == "progress.history") values.sortedByDescending { (it as JSONObject).optLong("at") }
             .take(BrinkProgressPolicy.HISTORY_LIMIT) else values

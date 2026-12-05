@@ -177,6 +177,7 @@ internal fun BrinkShakeToSendFeedback(onSend: () -> Unit) {
     }
     if (asking) AlertDialog(
         onDismissRequest = { asking = false },
+        properties = androidx.compose.ui.window.DialogProperties(blurBehindRadius = brinkWindowBlurBehindRadius()),
         title = { Text(stringResource(R.string.brink_feedback_shake_title)) },
         text = { Text(stringResource(R.string.brink_feedback_shake_body)) },
         confirmButton = {

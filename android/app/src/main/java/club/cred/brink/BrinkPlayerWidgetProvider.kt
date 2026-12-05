@@ -97,6 +97,7 @@ internal object BrinkPlayerWidgets {
                     val layout = if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
                     val changes = RemoteViews(context.packageName, layout).apply {
                         setProgressBar(R.id.widget_progress, 1000, progress, false)
+                        if (tall) setTextViewText(R.id.widget_time, timeLeft(context, position, playing.state.durationMs))
                     }
                     manager.partiallyUpdateAppWidget(id, changes)
                 }
@@ -127,9 +128,10 @@ internal object BrinkPlayerWidgets {
                     val art = if (state.phase == BrinkWidgetPhase.Restoring) null else BrinkSurfaceArtwork.load(context, state.artworkUrl, state.artworkRes, 160)
                     if (epoch != BrinkStorage.restoreEpoch() || ticket != revision.get()) continue
                     val palette = palette(context, art)
-                    val shaped = if (wide.isEmpty()) null else art?.let(BrinkWidgetArt::cookie)
+                    // Every layout draws the cover as the scalloped cookie; one shaped bitmap serves all instances.
+                    val shaped = art?.let(BrinkWidgetArt::cookie)
                     compact.forEach { id ->
-                        if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) updateWidget(manager, id, art) {
+                        if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) updateWidget(manager, id, shaped ?: art) {
                             views(context, id, state, it, compact = true, tall = false, palette = palette)
                         }
                     }
@@ -187,15 +189,20 @@ internal object BrinkPlayerWidgets {
     }
 
     @androidx.annotation.RequiresApi(31)
-    private fun RemoteViews.tint(palette: BrinkWidgetPalette, compact: Boolean) {
+    private fun RemoteViews.tint(palette: BrinkWidgetPalette, compact: Boolean, tall: Boolean) {
         fun tint(view: Int, method: String, color: Int) =
             setColorStateList(view, method, android.content.res.ColorStateList.valueOf(color))
-        tint(R.id.widget_root, "setBackgroundTintList", palette.surface)
         tint(R.id.widget_play, "setBackgroundTintList", palette.accent)
         tint(R.id.widget_play, "setImageTintList", palette.onAccent)
-        if (compact) return
+        // The compact sticker has no surface; its halo carries the surface colour instead.
+        if (compact) { tint(R.id.widget_play_halo, "setBackgroundTintList", palette.surface); return }
+        tint(R.id.widget_root, "setBackgroundTintList", palette.surface)
         setTextColor(R.id.widget_title, palette.ink)
         setTextColor(R.id.widget_detail, palette.muted)
+        if (tall) {
+            setTextColor(R.id.widget_time, palette.muted)
+            setInt(R.id.widget_deco, "setColorFilter", palette.container)
+        }
         listOf(R.id.widget_back, R.id.widget_forward).forEach {
             tint(it, "setBackgroundTintList", palette.container)
             tint(it, "setImageTintList", palette.ink)
@@ -204,23 +211,28 @@ internal object BrinkPlayerWidgets {
         tint(R.id.widget_progress, "setProgressBackgroundTintList", palette.container)
     }
 
+    /** "18m left" in the app language, reusing the Up Next row string. */
+    private fun timeLeft(context: Context, positionMs: Long, durationMs: Long): String =
+        context.getString(R.string.brink_queue_row_time_left, brinkDuration((durationMs - positionMs).coerceAtLeast(0),
+            context.resources.configuration.locales[0]))
+
     internal fun views(context: Context, id: Int, state: BrinkWidgetState, bitmap: android.graphics.Bitmap?, compact: Boolean, tall: Boolean,
         palette: BrinkWidgetPalette? = null): RemoteViews {
         val layout = if (compact) R.layout.brink_widget_compact else if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
         return RemoteViews(context.packageName, layout).apply {
             val open = BrinkWidgetIntents.open(context, id, state.episodeId)
             setOnClickPendingIntent(R.id.widget_root, open)
-            if (palette != null && android.os.Build.VERSION.SDK_INT >= 31) tint(palette, compact)
+            if (palette != null && android.os.Build.VERSION.SDK_INT >= 31) tint(palette, compact, tall)
             setOnClickPendingIntent(R.id.widget_art, open)
             setContentDescription(R.id.widget_art, if (state.episodeId == null) context.getString(R.string.brink_ui_open_brink_e18465)
                 else context.getString(R.string.brink_ui_open_416b51, state.title))
-            if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.ic_launcher_monochrome)
+            if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.brink_widget_art_placeholder)
             setImageViewResource(R.id.widget_play, if (state.pause) R.drawable.brink_widget_pause_icon else R.drawable.brink_widget_play_icon)
-            // M3 Expressive selected-shape morph: round (cookie or pill) while paused, a rounded square while playing.
+            // M3 Expressive selected-shape morph: round (cookie, or the tall pill) while paused, a rounded square while playing.
             setInt(R.id.widget_play, "setBackgroundResource", when {
                 state.pause -> R.drawable.brink_widget_pause_shape
-                compact -> R.drawable.brink_widget_play_cookie
-                else -> R.drawable.brink_widget_play
+                tall -> R.drawable.brink_widget_play
+                else -> R.drawable.brink_widget_play_cookie
             })
             setContentDescription(R.id.widget_play, context.getString(when {
                 state.phase == BrinkWidgetPhase.Restoring -> R.string.brink_ui_library_restoring_896307
@@ -238,7 +250,15 @@ internal object BrinkPlayerWidgets {
                 setOnClickPendingIntent(R.id.widget_title, open)
                 setOnClickPendingIntent(R.id.widget_detail, open)
                 setProgressBar(R.id.widget_progress, 1000, state.progress, state.phase == BrinkWidgetPhase.Buffering)
-                setViewVisibility(R.id.widget_progress, if (state.episodeId == null || state.phase == BrinkWidgetPhase.Restoring) View.INVISIBLE else View.VISIBLE)
+                val track = state.episodeId != null && state.phase != BrinkWidgetPhase.Restoring
+                setViewVisibility(R.id.widget_progress, if (track) View.VISIBLE else View.INVISIBLE)
+                if (tall) {
+                    val showTime = track && state.durationMs > 0
+                    setViewVisibility(R.id.widget_time, if (showTime) View.VISIBLE else View.GONE)
+                    if (showTime) setTextViewText(R.id.widget_time, timeLeft(context, state.positionMs, state.durationMs))
+                    // The sunny backdrop bleeds off the corner; it needs the root's outline clip, which arrives in Android 12.
+                    if (android.os.Build.VERSION.SDK_INT < 31) setViewVisibility(R.id.widget_deco, View.GONE)
+                }
                 listOf(R.id.widget_back to BrinkWidgetAction.Back, R.id.widget_forward to BrinkWidgetAction.Forward).forEach { (view, action) ->
                     setBoolean(view, "setEnabled", state.enabled)
                     setFloat(view, "setAlpha", if (state.enabled) 1f else .4f)

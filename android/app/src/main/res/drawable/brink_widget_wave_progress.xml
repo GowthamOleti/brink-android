@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3 Expressive wavy progress: a flat 3dp track with the wavy indicator clipped to the played part. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:top="4.5dp" android:bottom="4.5dp">
+        <shape><corners android:radius="1.5dp"/><solid android:color="#FFFFFFFF"/></shape></item>
+    <item android:id="@android:id/progress">
+        <clip android:clipOrientation="horizontal" android:gravity="start" android:drawable="@drawable/brink_widget_wave"/></item>
+</layer-list>

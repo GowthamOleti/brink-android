@@ -106,7 +106,7 @@ internal fun BrinkCollectionTopBar(
 ) {
     Box(Modifier.fillMaxWidth().padding(top = LocalBrinkPageTopInset.current)) {
         // The title and Back stay reachable as artwork and results scroll beneath them.
-        if (onBack != null) BrinkDetailTopBar(title, onBack, actions = actions)
+        if (onBack != null) BrinkDetailTopBar(title, onBack, floating = true, actions = actions)
         else BrinkCollectionToolbar(title, onClose = null, modifier = Modifier.padding(horizontal = BrinkSpacing.space200), actions = actions)
     }
 }

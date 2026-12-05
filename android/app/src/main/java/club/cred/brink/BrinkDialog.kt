@@ -27,7 +27,7 @@ internal fun BrinkAlertDialog(onDismissRequest: () -> Unit, confirmButton: @Comp
     text: (@Composable () -> Unit)? = null) {
     if (LocalBrinkFoldingFeature.current == null) {
         AlertDialog(onDismissRequest = onDismissRequest, confirmButton = confirmButton, dismissButton = dismissButton,
-            title = title, text = text)
+            title = title, text = text, properties = DialogProperties(blurBehindRadius = brinkWindowBlurBehindRadius()))
         return
     }
     BrinkDialog(onDismissRequest) {
@@ -52,8 +52,10 @@ internal fun BrinkAlertDialog(onDismissRequest: () -> Unit, confirmButton: @Comp
 internal fun BrinkDialog(onDismissRequest: () -> Unit, dismissOnClickOutside: Boolean = true, content: @Composable () -> Unit) {
     val folded = LocalBrinkFoldingFeature.current != null
     val latestDismiss by rememberUpdatedState(onDismissRequest)
+    // The app behind blurs natively; across a hinge the dialog fills the window, so there is nothing to blur.
+    val blurBehind = if (folded) 0.dp else brinkWindowBlurBehindRadius()
     Dialog(onDismissRequest, properties = DialogProperties(dismissOnClickOutside = dismissOnClickOutside && !folded,
-        usePlatformDefaultWidth = !folded, decorFitsSystemWindows = !folded)) {
+        usePlatformDefaultWidth = !folded, decorFitsSystemWindows = !folded, blurBehindRadius = blurBehind)) {
         if (!folded) content()
         else Box(Modifier.fillMaxSize()) {
             if (dismissOnClickOutside) Box(Modifier.matchParentSize().pointerInput(Unit) {

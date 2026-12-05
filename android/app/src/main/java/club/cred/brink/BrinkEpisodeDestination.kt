@@ -92,7 +92,13 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
     val artworkTheme = episode?.let { rememberEdgeArtworkTheme(it.artwork, artworkUrl, holdKey = it.id) }
     val colors = artworkTheme?.colors ?: MaterialTheme.colorScheme
     val listState = key(id) { rememberLazyListState() }
-    val scrolled by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
+    // The page scrolls from the very top under floating buttons; it counts as scrolled once the artwork has left
+    // the status bar and the bar's buttons.
+    val density = LocalDensity.current
+    val barBottomPx = WindowInsets.statusBars.getTop(density) + with(density) { EpisodeToolbarHeight.roundToPx() }
+    val scrolled by remember(listState, barBottomPx) { derivedStateOf {
+        listState.brinkScrolledPast("episode-header", index = 1, barBottomPx = barBottomPx)
+    } }
     val statusColor = artworkTheme?.top.takeUnless { scrolled }
     CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme?.top) {
         MaterialTheme(colorScheme = colors) {
@@ -112,6 +118,9 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
         }
     }
 }
+
+/** Material's small top app bar height, which the floating episode buttons occupy. */
+private val EpisodeToolbarHeight = 64.dp
 
 @Composable
 private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack: () -> Unit,
@@ -228,14 +237,12 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
         val notes: @Composable () -> Unit = {
             BrinkShowNotes(episode) { position -> if (state.connected) startAt(position) }
         }
-        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(
+        val topInset = LocalBrinkPageTopInset.current
+        LazyColumn(Modifier.fillMaxSize().brinkProgressiveTopBlur(listState, topInset + EpisodeToolbarHeight),
+            state = listState, contentPadding = PaddingValues(
             bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300,
         )) {
-            stickyHeader(key = "episode-toolbar") {
-                BrinkArtworkDetailToolbar(onBack = dismiss, topInset = LocalBrinkPageTopInset.current, scrolled = scrolled) {
-                    BrinkEpisodePageActions(episode, state, model, shortcuts, detailControls = controls)
-                }
-            }
+            item(key = "episode-top-extension") { BrinkArtworkTopExtension(topInset + EpisodeToolbarHeight) }
             item(key = "episode-header") {
                 BrinkArtworkDetailHeader(episode.artwork, artworkUrl, onArtworkClick = openShow, showPlaceholder = true,
                     wideAlignment = Alignment.Top) { modifier, sideBySide ->
@@ -259,6 +266,10 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
                     notes()
                 }
             }
+        }
+        BrinkProgressiveTopScrim(listState, topInset + EpisodeToolbarHeight)
+        BrinkArtworkDetailToolbar(onBack = dismiss, topInset = topInset, scrolled = scrolled, transparent = true) {
+            BrinkEpisodePageActions(episode, state, model, shortcuts, detailControls = controls)
         }
     }
     if (bookmarks) BrinkPlayerBookmarkSheet(episode, state, model, playerContext = false) { bookmarks = false }

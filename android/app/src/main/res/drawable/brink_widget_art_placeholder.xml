@@ -1,0 +1,5 @@
+<!-- Artwork fallback: the cookie with the monochrome Brink mark, so a missing cover keeps the widget's shape. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/brink_widget_art_cookie"/>
+    <item android:drawable="@drawable/ic_launcher_monochrome" android:left="8dp" android:top="8dp" android:right="8dp" android:bottom="8dp"/>
+</layer-list>

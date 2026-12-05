@@ -210,7 +210,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     if (!hasSelection) collectionState.SaveableStateProvider("playlist-grid") {
         BrinkPlaylistGrid(state, model, writable, onBack, onManual = { creating = true },
             onSmart = { editingSmart = true }, onOpen = { selected = it })
-    } else Column(Modifier.fillMaxSize().imePadding()) {
+    } else BrinkFloatingTopBarPage(rememberBrinkScrollEdge(detailList), Modifier.fillMaxSize().imePadding(), bar = {
         val name = smart?.name ?: manual?.name.orEmpty()
         if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
             BrinkBulkSelectionBar(selection, state, model, rows.map { it.id })
@@ -252,8 +252,10 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     onClick = { detailMenu = false; deleting = true })
             }
         }
-        LazyColumn(Modifier.weight(1f), state = detailList,
-            contentPadding = PaddingValues(bottom = pagePadding.calculateBottomPadding())) {
+    }) { scroll, barHeight ->
+        val name = smart?.name ?: manual?.name.orEmpty()
+        LazyColumn(Modifier.fillMaxSize().then(scroll), state = detailList,
+            contentPadding = PaddingValues(top = barHeight, bottom = pagePadding.calculateBottomPadding())) {
             if (!selection.active) item(key = "playlist-detail-search") {
                 BrinkPageSearchField(detailSearch, stringResource(R.string.brink_playlist_search_detail),
                     Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)) { detailSearch = it.take(120) }

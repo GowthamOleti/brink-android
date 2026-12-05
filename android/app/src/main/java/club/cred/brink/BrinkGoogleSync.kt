@@ -130,8 +130,37 @@ internal object BrinkGoogleSync {
     internal fun settleDelay(now: Long, lastChange: Long, requested: Boolean): Long =
         if (requested || lastChange == Long.MIN_VALUE) 0L else (lastChange + QUIET_MS - now).coerceIn(0L, QUIET_MS)
 
+    /** Wakes the foreground loop: an edit's item change goes out within seconds instead of at the next check. */
+    private val edits = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    /** How often an open app asks for other phones' item changes between library checks. */
+    internal const val ITEM_POLL_MS = 30_000L
+    /** Edits within this window go out together. */
+    private const val EDIT_BATCH_MS = 1_500L
+
+    /** Waits up to [ms]; true when an edit ended the wait early. */
+    private suspend fun awaitEdit(ms: Long): Boolean {
+        val edited = kotlinx.coroutines.withTimeoutOrNull(ms) { edits.receive() } != null
+        if (edited) delay(EDIT_BATCH_MS)
+        return edited
+    }
+
+    /**
+     * Waits [total] before the next library check, exchanging item changes every [ITEM_POLL_MS] so edits from another
+     * phone show up within half a minute. An edit here returns at once so it is sent without waiting.
+     */
+    private suspend fun pollItems(context: Context, model: BrinkViewModel, total: Long) {
+        var left = total
+        while (left > 0) {
+            val slice = minOf(left, ITEM_POLL_MS)
+            if (awaitEdit(slice)) return
+            left -= slice
+            if (left > 0) BrinkLinkedLibrary.synchronize(context, model)
+        }
+    }
+
     fun libraryChanged() {
         if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return
+        edits.trySend(Unit)
         lastLibraryChange = android.os.SystemClock.elapsedRealtime()
         mutable.compareAndSet(BrinkGoogleSyncPhase.Saved, BrinkGoogleSyncPhase.Waiting)
         BrinkDriveBackupTrigger.libraryChanged()
@@ -202,9 +231,11 @@ internal object BrinkGoogleSync {
                 // Delta exchange is independent of snapshot freshness, Drive permission and the backup quiet timer.
                 if (deltaAllowed(wifiOnly, metered, explicit)) BrinkLinkedLibrary.synchronize(context, model)
                 val settle = settleDelay(android.os.SystemClock.elapsedRealtime(), lastLibraryChange, requested.get())
-                if (settle > 0) { delay(settle); continue }
+                // An edit during the settle wakes the loop so its item change is sent at once; the library copy still
+                // waits for the edits to settle.
+                if (settle > 0) { awaitEdit(settle); continue }
                 attempt(context, model)
-                delay(if (mutable.value == BrinkGoogleSyncPhase.Waiting) 15_000 else 120_000)
+                pollItems(context, model, if (mutable.value == BrinkGoogleSyncPhase.Waiting) 15_000 else 120_000)
             }
         }
     }

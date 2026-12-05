@@ -243,6 +243,7 @@ internal object BrinkBackupSnapshot {
             .put("extras", BrinkExtrasBackup.export(context))
             .put("sleepSettings", BrinkSleepStore.encodeSettings(BrinkSleepStore.settings(context)))
             .put("listeningStats", BrinkListeningStatsCodec.encode(BrinkListeningStatsStore.read(context)))
+            .put(BrinkSyncEditTimes.FIELD, BrinkStorage.syncEditTimes(context))
             .also(::requireRestorable)
     }
 

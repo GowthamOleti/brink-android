@@ -272,10 +272,17 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     val listPadding = if (selection.active) PaddingValues(start = listGutter, end = listGutter,
         bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300)
         else brinkPageContentPadding(horizontal = listGutter, top = if (isRoot) BrinkSpacing.space100 else 0.dp)
-    LazyColumn(Modifier.weight(1f), state = list,
-        contentPadding = listPadding,
+    // Pushed from Library, Back floats over the queue, which scrolls the full height beneath a progressive blur.
+    BrinkFloatingTopBarPage(rememberBrinkScrollEdge(list), Modifier.weight(1f), bar = {
+        if (onBack != null && !selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
+            BrinkDetailTopBar(brinkUiLabel("Up Next"), onBack, floating = true)
+        }
+    }) { scroll, barHeight ->
+    val floatingBar = onBack != null && !selection.active
+    CompositionLocalProvider(LocalBrinkPageTopInset provides if (floatingBar) barHeight else LocalBrinkPageTopInset.current) {
+    LazyColumn(Modifier.fillMaxSize().then(if (floatingBar) scroll else Modifier), state = list,
+        contentPadding = if (floatingBar) brinkPageContentPadding(horizontal = listGutter, top = 0.dp) else listPadding,
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-        if (onBack != null) item(key = "queue-toolbar") { BrinkDetailTopBar(brinkUiLabel("Up Next"), onBack) }
         if (isRoot && !selection.active) item(key = "queue-page-header") {
             val actions = buildList {
                     if (order.isNotEmpty() && !search.isActive) add(BrinkIconAction(BrinkSymbols.Sort, "Sort Up Next",
@@ -557,6 +564,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 action = openInbox?.let { open -> { BrinkEmptyAction(stringResource(R.string.brink_queue_open_inbox), BrinkSymbols.Podcasts, open) } })
             else if (!state.loadFailed) BrinkFeedSkeleton(compact = !isRoot, horizontal = if (isRoot) 0.dp else pageGutter)
         }
+    }
+    }
     }
     }
     if (sortVisible) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_up_next_order_53c42f), { sortVisible = false }) { dismiss ->

@@ -1,0 +1,2 @@
+<!-- One-row widget surface: a full capsule (GradientDrawable clamps the radius to half the height). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/brink_widget_surface"/><corners android:radius="999dp"/></shape>

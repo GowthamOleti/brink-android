@@ -443,4 +443,7 @@
     <string name="brink_bookmark_folder_move_failed">Couldn’t move this bookmark. Try again.</string>
     <string name="brink_playlist_manual_order">Manual order</string>
     <string name="brink_ui2_widget_player_unavailable">Your player could not be loaded</string>
+    <string name="brink_ui2_turn_on_sync">Turn on sync</string>
+    <string name="brink_ui2_turn_on_sync_detail">Allow Google Drive so your library backs up and stays the same on every device</string>
+    <string name="brink_ui2_restoring_library_detail">Bringing back your shows, likes, bookmarks and playlists. Keep Brink open, this takes a moment.</string>
 </resources>

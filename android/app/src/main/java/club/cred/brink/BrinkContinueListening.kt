@@ -140,9 +140,15 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
             BrinkEpisodePaging.nearEnd(info.visibleItemsInfo.lastOrNull()?.index ?: -1, info.totalItemsCount)
         }.collect { nearEnd -> if (nearEnd) limit = BrinkEpisodePaging.next(limit, total) }
     }
-    LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = brinkPageContentPadding(top = 0.dp),
+    // Back stays put over the list, which scrolls the full height beneath a progressive blur.
+    BrinkFloatingTopBarPage(rememberBrinkScrollEdge(listState), Modifier.fillMaxSize(), bar = {
+        Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
+            BrinkDetailTopBar(stringResource(R.string.brink_continue_in_progress), onBack, floating = true)
+        }
+    }) { scroll, barHeight ->
+    CompositionLocalProvider(LocalBrinkPageTopInset provides barHeight) {
+    LazyColumn(Modifier.fillMaxSize().then(scroll), state = listState, contentPadding = brinkPageContentPadding(top = 0.dp),
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-        item(key = "continue-toolbar") { BrinkDetailTopBar(stringResource(R.string.brink_continue_in_progress), onBack) }
         if (episodes == null) item("loading") {
             BrinkFeedSkeleton(compact = false)
         } else if (episodes.isEmpty()) item("empty") {
@@ -164,6 +170,8 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
                     }
                 }, footer = { BrinkEpisodeButtons(episode, state, model, { play(episode) }, playLabel = stringResource(R.string.brink_ui_resume_b3bd0b), showQueue = false, height = 48.dp) })
         }
+    }
+    }
     }
 }
 

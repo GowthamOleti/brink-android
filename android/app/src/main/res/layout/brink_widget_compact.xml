@@ -1,5 +1,8 @@
-<!-- Compact: full-bleed artwork with an M3 Expressive cookie play button that squares off while playing. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/brink_widget_surface" android:padding="4dp">
- <ImageView android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/brink_widget_art" android:clipToOutline="true" android:scaleType="centerCrop" android:src="@drawable/ic_launcher_foreground" android:contentDescription="Open Brink" />
- <ImageButton android:id="@+id/widget_play" android:layout_width="52dp" android:layout_height="52dp" android:layout_gravity="bottom|end" android:layout_margin="6dp" android:padding="14dp" android:scaleType="fitCenter" android:background="@drawable/brink_widget_play_cookie" android:src="@drawable/brink_widget_play_icon" android:contentDescription="Play podcast" />
+<!-- Compact "sticker": a tilted scalloped cover floating on the wallpaper, with a cookie play button cut out of its corner
+     by a surface-coloured halo. The cookie squares off while playing (M3 Expressive selected-shape morph). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="2dp">
+ <ImageView android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="10dp" android:layout_marginBottom="10dp" android:rotation="-8" android:scaleType="fitCenter" android:src="@drawable/brink_widget_art_placeholder" android:contentDescription="Open Brink" />
+ <FrameLayout android:id="@+id/widget_play_halo" android:layout_width="62dp" android:layout_height="62dp" android:layout_gravity="bottom|end" android:background="@drawable/brink_widget_halo">
+  <ImageButton android:id="@+id/widget_play" android:layout_width="52dp" android:layout_height="52dp" android:layout_gravity="center" android:padding="14dp" android:scaleType="fitCenter" android:background="@drawable/brink_widget_play_cookie" android:src="@drawable/brink_widget_play_icon" android:contentDescription="Play podcast" />
+ </FrameLayout>
 </FrameLayout>

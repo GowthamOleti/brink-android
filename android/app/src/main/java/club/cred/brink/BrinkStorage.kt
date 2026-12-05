@@ -44,6 +44,8 @@ internal object BrinkStorage {
      * transaction otherwise re-read and re-parse the whole record on every call. */
     private val transactionDocuments = mutableMapOf<String, Map<String, Any>>()
     private var transactionActive = false
+    /** Set when a sync apply has written the merged version's edit times; its writes are not new edits. */
+    private var editTimesReplaced = false
     private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "playback-position", "download-owner", "catalog-format")
     private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/") || name.startsWith("archive-v1/")
     private fun catalogRecord(name: String): Boolean = name == "catalog" || name.startsWith("catalog-v3/")
@@ -99,6 +101,7 @@ internal object BrinkStorage {
                     db.execSQL("CREATE TABLE IF NOT EXISTS linked_library_queue (scope TEXT NOT NULL, revision TEXT NOT NULL, slot INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(scope, revision, slot))")
                     db.execSQL("CREATE INDEX IF NOT EXISTS episode_browse_audio ON episode_browse_keys(audio)")
                     db.execSQL("INSERT OR IGNORE INTO google_sync_state(id) VALUES (1)")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS google_sync_edits (field TEXT PRIMARY KEY NOT NULL, at INTEGER NOT NULL)")
                     db.execSQL("CREATE TABLE IF NOT EXISTS google_sync_audio (account TEXT NOT NULL COLLATE NOCASE, episode TEXT NOT NULL, path TEXT NOT NULL, modified INTEGER NOT NULL, bytes INTEGER NOT NULL, drive_id TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(account, episode))")
                 }
                 override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -474,6 +477,7 @@ internal object BrinkStorage {
             val result = action()
             googleChanged = googleSyncChanges()
             if (googleChanged) db.execSQL("UPDATE google_sync_state SET revision = revision + 1 WHERE id = 1")
+            if (googleChanged && !editTimesReplaced) stampEdits(db, editedFields(), System.currentTimeMillis())
             db.setTransactionSuccessful()
             successful = true
             result
@@ -501,6 +505,7 @@ internal object BrinkStorage {
                 commitActions.clear()
                 rollbackActions.clear()
                 changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false
+                editTimesReplaced = false
             }
         }
     }
@@ -520,6 +525,59 @@ internal object BrinkStorage {
             key == BrinkCatalogStore.localFilesRecord
     } || changes["brink-native"].orEmpty().any { it !in localOnlyNativeKeys } ||
         "metered" in changes["brink-downloads"].orEmpty()
+
+    /**
+     * The sync document fields this transaction edited, so the newer of two concurrent edits can win when two phones
+     * changed the same thing. A write that cannot be placed counts for every field without its own time ("*").
+     */
+    private fun editedFields(): Set<String> = buildSet {
+        for (key in writtenRecords) when {
+            key == "brink-native" -> for (name in changes[key].orEmpty()) when (name) {
+                in localOnlyNativeKeys -> Unit
+                "bookmarksRevision" -> add("bookmarks")
+                in BrinkSyncEditTimes.nativeFields -> add(name)
+                else -> add(BrinkSyncEditTimes.ANY)
+            }
+            key == "brink-extras" -> add("extras")
+            key == "brink-progress" || key == "progress-rows" -> add("progress")
+            key == BrinkListeningStatsStore.FAMILY -> add("listeningStats")
+            key == BrinkArchiveStore.FAMILY || key.startsWith("archive-v1/") -> add("archive")
+            key == BrinkShowPreferencesStore.FAMILY -> add("showPreferences")
+            key == BrinkAutoQueueStore.RULES_FAMILY || key.startsWith("collections-v1/auto-queue") -> add("autoQueue")
+            key == "brink-download-automation" -> if (!changes[key].orEmpty().all(::localOnlyDownloadAutomationKey) || changes[key].isNullOrEmpty())
+                add("downloadAutomation")
+            key.startsWith("collections-v1/show-display") -> add("showDisplay")
+            key.startsWith("collections-v1/folder/") -> add("folders")
+            key.startsWith("collections-v1/smart/") -> add("smartPlaylists")
+            key == "collections-v1/manifest" -> { add("folders"); add("smartPlaylists") }
+            key.startsWith(BrinkBookmarkFolderStore.PREFIX) -> add(BrinkBookmarkFolderStore.DOCUMENT_FIELD)
+        }
+        if ("metered" in changes["brink-downloads"].orEmpty()) add("meteredDownloads")
+    }
+
+    private fun stampEdits(db: SQLiteDatabase, fields: Set<String>, at: Long) {
+        for (field in fields) db.execSQL("INSERT INTO google_sync_edits(field, at) VALUES(?, ?) " +
+            "ON CONFLICT(field) DO UPDATE SET at = max(at, excluded.at)", arrayOf<Any>(field, at))
+    }
+
+    /** When this phone last edited each sync document field, in epoch milliseconds. */
+    internal fun syncEditTimes(context: Context): JSONObject = synchronized(lock) {
+        JSONObject().apply {
+            database(context).rawQuery("SELECT field, at FROM google_sync_edits", null).use { rows ->
+                while (rows.moveToNext()) put(rows.getString(0), rows.getLong(1))
+            }
+        }
+    }
+
+    /**
+     * Applying a merged sync version takes its edit times (each field's newest edit on any phone) instead of stamping
+     * its writes as edits made now. Must run inside the transaction that applies the version.
+     */
+    internal fun replaceSyncEditTimes(context: Context, times: JSONObject?) = transaction(context) {
+        val db = database(context)
+        editTimesReplaced = true
+        times?.keys()?.forEach { field -> (times.opt(field) as? Number)?.toLong()?.takeIf { it > 0 }?.let { stampEdits(db, setOf(field), it) } }
+    }
 
     internal fun markGoogleSyncDirty(context: Context) = transaction(context) {
         database(context).execSQL("UPDATE google_sync_state SET revision = revision + 1 WHERE id = 1")

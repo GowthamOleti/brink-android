@@ -77,6 +77,28 @@ internal fun BrinkArtworkDetailToolbar(onBack: () -> Unit, topInset: Dp = 0.dp, 
     }
 }
 
+/**
+ * The cover's top colour continued above full-bleed artwork, under the status bar and the floating bar buttons, so
+ * the artwork starts below them. It is the page's first row and scrolls away with it; beside an inset cover (wide
+ * windows) there is no artwork to continue and it keeps the page colour.
+ */
+@Composable
+internal fun BrinkArtworkTopExtension(height: Dp) {
+    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val insetCover = brinkArtworkDetailCoverWidth(maxWidth, screenHeight, fontScale) != null
+        val color = LocalBrinkCoverTop.current?.takeUnless { insetCover } ?: MaterialTheme.colorScheme.background
+        Spacer(Modifier.fillMaxWidth().height(height).background(color))
+    }
+}
+
+/** Whether the row keyed [key] (the artwork header) has scrolled out from under a floating bar [barBottomPx] tall. */
+internal fun androidx.compose.foundation.lazy.LazyListState.brinkScrolledPast(key: Any, index: Int, barBottomPx: Int): Boolean {
+    val row = layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }
+    return if (row == null) firstVisibleItemIndex > index else row.offset + row.size <= barBottomPx
+}
+
 /** A long, eased fade of full-bleed artwork into the [page] over the trailing ~45% of a pane [width] px wide. */
 internal fun brinkTrailingBlendBrush(page: Color, rtl: Boolean, width: Float): Brush {
     val stops = arrayOf(0f to page.copy(alpha = 0f), .55f to page.copy(alpha = 0f), .68f to page.copy(alpha = .1f),

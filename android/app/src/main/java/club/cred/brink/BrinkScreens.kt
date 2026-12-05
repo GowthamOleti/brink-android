@@ -518,9 +518,17 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
     val publisherUnavailable = refreshing && offline && !hasEpisodes
     val waitingForEpisodes = episodes.visibleCount == 0 && episodes.error == null &&
         (loadError == null || hasEpisodes) && !publisherUnavailable && (episodes.loading || refreshing)
+    val density = LocalDensity.current
+    val topInset = LocalBrinkPageTopInset.current
+    // The page scrolls from the very top: artwork runs under the status bar and the bar's buttons float over it.
+    // The bar counts as scrolled once the artwork has left the space beneath it.
+    val barBottomPx = with(density) { (topInset + ShowToolbarHeight).roundToPx() }
+    val scrolledUnderBar by remember(listState, barBottomPx) { derivedStateOf {
+        listState.brinkScrolledPast("show-header", index = 1, barBottomPx = barBottomPx)
+    } }
     val updateToolbar by rememberUpdatedState(onToolbarScrolled)
     LaunchedEffect(listState) {
-        snapshotFlow { split == null && listState.firstVisibleItemIndex > 0 }.collect { updateToolbar(it) }
+        snapshotFlow { split == null && scrolledUnderBar }.collect { updateToolbar(it) }
     }
     var previousFilter by rememberSaveable(show.id) { mutableStateOf(filter) }
     val selection = rememberBrinkEpisodeSelection("show:${show.id}:$filter")
@@ -551,14 +559,11 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
     val rowState = rememberUpdatedState(state)
     val episodeArtwork = BrinkArtworkSurface.Lists in state.librarySettings.episodeArtwork
     val playEpisode by rememberUpdatedState(play)
-    val topInset = LocalBrinkPageTopInset.current
     val bottomInset = LocalBrinkPageBottomInset.current
-    val density = LocalDensity.current
     var selectionHeight by remember(selection.active, density) { mutableIntStateOf(0) }
     val selectionInset = with(density) { selectionHeight.toDp() }
-    val scrolledUnderBar by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
     val toolbar: @Composable (Boolean) -> Unit = { scrolled ->
-        BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset, scrolled = scrolled, transparent = split != null) {
+        BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset, scrolled = scrolled, transparent = true) {
             BrinkShowPageActions(show, state, model, hasEpisodes) { playEpisode(it) }
         }
     }
@@ -611,11 +616,13 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
             }
             if (split.gap > 0f) Spacer(Modifier.width(split.gap.dp))
         }
-        LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = listState,
+        LazyColumn(Modifier.weight(1f).fillMaxHeight()
+            .then(if (split == null) Modifier.brinkProgressiveTopBlur(listState, topInset + ShowToolbarHeight) else Modifier),
+            state = listState,
             contentPadding = PaddingValues(top = if (split != null) topInset + ShowToolbarHeight + BrinkSpacing.space100 else 0.dp,
                 bottom = bottomInset + selectionInset + BrinkSpacing.space300)) {
         if (split == null) {
-            stickyHeader(key = "show-toolbar") { toolbar(scrolledUnderBar) }
+            item(key = "show-top-extension") { BrinkArtworkTopExtension(topInset + ShowToolbarHeight) }
             item(key = "show-header") { header() }
             if (hasShowLinks) item(key = "show-links") { links() }
         }
@@ -713,6 +720,10 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
     }
         }
         if (split != null) toolbar(false)
+        else {
+            BrinkProgressiveTopScrim(listState, topInset + ShowToolbarHeight)
+            toolbar(scrolledUnderBar)
+        }
         if (selection.active) {
             Box(Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset)
                 .onSizeChanged { selectionHeight = it.height }) {

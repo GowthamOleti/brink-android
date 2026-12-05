@@ -188,6 +188,66 @@ class BrinkGoogleSyncTest {
         assertEquals(listOf("b"), result.folders.filter { "show" in it.showIds }.map { it.id })
     }
 
+    @Test fun theNewerOfTwoConcurrentEditsWins() {
+        fun folder(id: String, vararg shows: String) = JSONObject().put("id", id).put("name", id)
+            .put("showIds", JSONArray(shows.toList()))
+        fun playlist(name: String) = JSONArray().put(JSONObject().put("id", "p").put("name", name).put("episodes", JSONArray()))
+        fun document(folder: String, name: String, folderAt: Long, playlistAt: Long) = metadata()
+            .put("folders", JSONArray().put(folder("a", *listOfNotNull("show".takeIf { folder == "a" }).toTypedArray()))
+                .put(folder("b", *listOfNotNull("show".takeIf { folder == "b" }).toTypedArray()))
+                .put(folder("c", *listOfNotNull("show".takeIf { folder == "c" }).toTypedArray())))
+            .put("playlists", playlist(name))
+            .put(BrinkSyncEditTimes.FIELD, JSONObject().put("folders", folderAt).put("playlists", playlistAt))
+        val base = document("a", "Old", 100, 100)
+        // This phone moved the show and renamed the playlist first; the other phone did both an hour later.
+        val here = document("b", "Mine", 1_000, 9_000)
+        val there = document("c", "Theirs", 4_600_000, 2_000)
+        val merged = BrinkCloudLibraryMerge.metadata(base, here, there)
+        assertEquals(listOf("c"), BrinkCollectionsStore.decode(merged).folders.filter { "show" in it.showIds }.map { it.id })
+        assertEquals("Mine", merged.getJSONArray("playlists").getJSONObject(0).getString("name"))
+        val times = merged.getJSONObject(BrinkSyncEditTimes.FIELD)
+        assertEquals(4_600_000, times.getLong("folders"))
+        assertEquals(9_000, times.getLong("playlists"))
+        // Versions from before edit times keep this phone's edit, as before.
+        val untimed = BrinkCloudLibraryMerge.metadata(base.apply { remove(BrinkSyncEditTimes.FIELD) },
+            JSONObject(here.toString()).apply { remove(BrinkSyncEditTimes.FIELD) }, JSONObject(there.toString()).apply { remove(BrinkSyncEditTimes.FIELD) })
+        assertEquals("Mine", untimed.getJSONArray("playlists").getJSONObject(0).getString("name"))
+        assertEquals(listOf("b"), BrinkCollectionsStore.decode(untimed).folders.filter { "show" in it.showIds }.map { it.id })
+    }
+
+    @Test fun editsAreTimedButApplyingASyncVersionKeepsItsTimes() {
+        val native = BrinkStorage.preferences(context, "brink-native")
+        val before = System.currentTimeMillis()
+        check(native.edit().putStringSet("liked", setOf("episode")).commit())
+        assertTrue(BrinkStorage.syncEditTimes(context).getLong("liked") >= before)
+        BrinkStorage.transaction(context) {
+            check(native.edit().putString("playlists", "[]").putStringSet("liked", setOf("episode", "other")).commit())
+            BrinkStorage.replaceSyncEditTimes(context, JSONObject().put("playlists", 5L))
+        }
+        val times = BrinkStorage.syncEditTimes(context)
+        assertEquals(5L, times.getLong("playlists"))
+        assertTrue(times.getLong("liked") < System.currentTimeMillis() + 1 && times.getLong("liked") >= before)
+        var published: JSONObject? = null
+        kotlin.concurrent.thread { published = BrinkBackupSnapshot.persisted(context).use { it.metadata.getJSONObject(BrinkSyncEditTimes.FIELD) } }.join()
+        assertEquals(5L, published?.getLong("playlists"))
+    }
+
+    @Test fun sameNameFoldersFromTwoPhonesBecomeOne() {
+        fun folder(id: String, name: String, vararg shows: String) = JSONObject().put("id", id).put("name", name)
+            .put("showIds", JSONArray(shows.toList()))
+        val phone = metadata().put("folders", JSONArray().put(folder("phone-tech", "Technology", "a", "b")).put(folder("news", "News", "n")))
+            .put("settings", JSONObject().put("folderColors", JSONObject().put("phone-tech", 3))
+                .put("folderSorts", JSONObject().put("phone-tech", "title")))
+        val account = metadata().put("folders", JSONArray().put(folder("account-tech", "technology ", "c", "d", "e")))
+        val merged = BrinkCloudLibraryMerge.metadata(null, phone, account)
+        val folders = BrinkCollectionsStore.decode(merged).folders
+        assertEquals(listOf("account-tech", "news"), folders.map { it.id }.sorted())
+        assertEquals(setOf("a", "b", "c", "d", "e"), folders.single { it.id == "account-tech" }.showIds.toSet())
+        assertFalse(merged.toString().contains("phone-tech"))
+        assertEquals(3, merged.getJSONObject("settings").getJSONObject("folderColors").getInt("account-tech"))
+        assertEquals("title", merged.getJSONObject("settings").getJSONObject("folderSorts").getString("account-tech"))
+    }
+
     @Test fun cloudAudioRejectsFileImportsAndRollsBackBytesWithCatalog() = runBlocking {
         val payload = "local audio fixture".toByteArray()
         val scratch = File(context.cacheDir, "cloud-audio-test").apply { writeBytes(payload) }

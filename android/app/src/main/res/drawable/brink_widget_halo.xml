@@ -1,0 +1,2 @@
+<!-- Sticker halo behind the compact widget's play button: the widget surface colour, so the button reads as cut out. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval"><solid android:color="@color/brink_widget_surface"/></shape>

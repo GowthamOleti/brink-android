@@ -32,6 +32,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.liveRegion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -513,7 +516,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 val topFade = if (state.loaded && !destination.startsWith("show:"))
                     Modifier.brinkPageTopFade(topInset, edgeToEdge = destination == "tab:0") {
                         activeHomeBackdrop?.statusColor ?: pageColor } else Modifier
-                Box(Modifier.fillMaxSize().brinkBackPreview(backPreview, destination).then(topFade),
+                // Tab pages scroll under the status bar with no floating bar of their own, so they blur there.
+                val statusBlur = if (state.loaded && destination.startsWith("tab:")) Modifier.brinkStatusBarBlur(topInset) else Modifier
+                Box(Modifier.fillMaxSize().brinkBackPreview(backPreview, destination).then(topFade).then(statusBlur),
                     contentAlignment = Alignment.TopCenter) { Box(Modifier.brinkReadableWidth(maxWidth)) {
                 val openProfile: (() -> Unit)? = if (layout.navigation == BrinkNavigation.Bottom) {
                     { model.cancelEpisodeResolution(); haptic(false); if (!profile) profileOpening++; profile = true }
@@ -697,10 +702,24 @@ internal fun BrinkRestoreConfirmation(state: BrinkState, model: BrinkViewModel, 
     }
     if (state.restoring) {
         BrinkDialog(onDismissRequest = {}, dismissOnClickOutside = false) {
-            Surface(shape = MaterialTheme.shapes.large) {
-                Column(Modifier.padding(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
-                    BrinkLoadingIndicator()
-                    Text(stringResource(R.string.brink_ui_restoring_your_library_3400af))
+            // Centred, monochrome card: the expressive indicator sits in a scalloped badge above a headline and a line
+            // saying what is coming back, so a wait of up to a minute reads as progress rather than a stalled spinner.
+            Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                modifier = Modifier.widthIn(min = 280.dp, max = 360.dp)
+                    .semantics(mergeDescendants = true) { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space400),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    BrinkShapedBadge(androidx.compose.material3.MaterialShapes.Cookie9Sided,
+                        MaterialTheme.colorScheme.surfaceContainerHighest, size = 96.dp) {
+                        BrinkLoadingIndicator(Modifier.size(56.dp))
+                    }
+                    Spacer(Modifier.height(BrinkSpacing.space300))
+                    Text(stringResource(R.string.brink_ui_restoring_your_library_61bde3),
+                        style = MaterialTheme.typography.headlineSmallEmphasized, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(BrinkSpacing.space100))
+                    Text(stringResource(R.string.brink_ui2_restoring_library_detail),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center)
                 }
             }
         }

@@ -1,3 +1,4 @@
+import os
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 P='/Users/gowthamoleti/Documents/brink-android/docs/press/'
@@ -59,22 +60,31 @@ def phone(name,end=1.0):
     scr=load(name,end).convert('RGBA'); m=Image.new('L',(SW*ss,SH*ss),0)
     ImageDraw.Draw(m).rounded_rectangle((0,0,SW*ss-1,SH*ss-1),radius=80*ss,fill=255)
     ph.paste(scr,(B,B),m.resize((SW,SH),Image.LANCZOS))
-    c=Image.new('RGBA',(PW*ss,PH*ss),(0,0,0,0)); cx=PW*ss//2; cy=(B+SBY)*ss; r=11*ss
-    ImageDraw.Draw(c).ellipse((cx-r,cy-r,cx+r,cy+r),fill=(10,10,12,255))
-    return Image.alpha_composite(ph,c.resize((PW,PH),Image.LANCZOS))
+    return ph
 S='pixel-10-pro/screens/'; G='glass-folders/'
-C='/Users/gowthamoleti/Documents/brink-android/docs/press/collage/screens/'
+C=os.path.join(os.path.dirname(os.path.abspath(__file__)),'screens')+'/'
 cols=[ (393, [(C+'library.png',.40),C+'player_lk.png',C+'show_songexploder.png']),
-       (1145,[C+'player_astrum.png',C+'folders2.png']),
+       (1145,[C+'player_astrum.png',C+'folders_new.png']),
        ((2160-PH)//2, [(C+'liked2.png',.36),C+'show_scamtown.png',C+'liked.png']),
-       (-300,[C+'player_cs.png',C+'ep_waitwait.png']),
+       (-300,[C+'inbox_list.png',C+'ep_seinfeld.png']),
        (700, [(C+'show_displaced.png',.55),C+'ep_viscera.png',C+'show_astrum.png'])]
 canvas=Image.new('RGBA',(W,Hc),bg+(255,)); m=(W-5*PW-4*GAP)//2; pitch=PH+GAP
+places=[]
 for i,(off,names) in enumerate(cols):
     x=m+i*(PW+GAP); y=off
     while y>0: y-=pitch
     for n in names:
         n,e=(n if isinstance(n,tuple) else (n,1.0))
-        canvas.alpha_composite(phone(n,e),(x,y)); y+=pitch
+        places.append((phone(n,e),x,y)); y+=pitch
+# Soft two-layer shadow (tight contact + wide ambient), drawn under every phone.
+sh=Image.new('L',(W,Hc),0); sd=ImageDraw.Draw(sh)
+def shadow(dy,blur,alpha,grow=0):
+    l=Image.new('L',(W,Hc),0); d=ImageDraw.Draw(l)
+    for _,x,y in places: d.rounded_rectangle((x-grow,y+dy-grow,x+PW+grow,y+PH+dy+grow),radius=96+grow,fill=alpha)
+    return l.filter(ImageFilter.GaussianBlur(blur))
+for l in (shadow(14,18,34),shadow(70,90,46,-20)):
+    sh=Image.fromarray(__import__('numpy').maximum(__import__('numpy').array(sh),__import__('numpy').array(l)))
+ink=Image.new('RGBA',(W,Hc),(20,18,40,255)); ink.putalpha(sh); canvas.alpha_composite(ink)
+for p,x,y in places: canvas.alpha_composite(p,(x,y))
 canvas.convert('RGB').save(out)
 print(out, m, PH)

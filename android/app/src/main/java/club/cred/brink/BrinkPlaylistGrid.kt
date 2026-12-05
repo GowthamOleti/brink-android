@@ -245,7 +245,7 @@ internal fun BrinkPlaylistGrid(
             if (scroll != 0f && gridState.scrollBy(scroll) != 0f) targeted = latestCardAt(position)
         }
     }
-    Column(Modifier.fillMaxSize().imePadding()) {
+    BrinkFloatingTopBarPage(rememberBrinkScrollEdge(gridState), Modifier.fillMaxSize().imePadding(), bar = {
         BrinkCollectionTopBar(stringResource(R.string.brink_ui_playlists_dcd0a4), onBack) {
             BrinkIconActionGroup(
                 listOf(
@@ -281,18 +281,19 @@ internal fun BrinkPlaylistGrid(
                 }
             }
         }
+    }) { scroll, barHeight ->
         val columns = if (LocalDensity.current.fontScale >= 1.5f) 1 else 2
         val padding = brinkPageContentPadding(horizontal = BrinkSpacing.space200)
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
-            modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 440.dp).fillMaxSize()
+            modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 440.dp).fillMaxSize().then(scroll)
                 .onGloballyPositioned { gridBounds = it.boundsInRoot() }
                 .dragAndDropTarget(target = target, shouldStartDragAndDrop = {
                     latestEnabled && it.toAndroidDragEvent().clipDescription?.hasMimeType(PLAYLIST_DRAG_TYPE) == true
                 }),
             state = gridState,
             contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
-                top = BrinkSpacing.space50, bottom = padding.calculateBottomPadding()),
+                top = barHeight + BrinkSpacing.space50, bottom = padding.calculateBottomPadding()),
             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space250),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
         ) {

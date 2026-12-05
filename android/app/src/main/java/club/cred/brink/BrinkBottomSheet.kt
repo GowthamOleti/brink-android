@@ -73,6 +73,8 @@ internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevati
         }
     } else {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = !allowPartialExpansion)
+        // Read here: the sheet's own window has no backdrop source, but the policy is the app's.
+        val blurBehind = brinkWindowBlurBehindRadius()
         val scope = rememberCoroutineScope()
         var closing by remember { mutableStateOf(false) }
         val dismiss: () -> Unit = {
@@ -83,6 +85,7 @@ internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevati
         }
         ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = color, tonalElevation = tonalElevation,
             contentWindowInsets = contentWindowInsets) {
+            BrinkModalWindowBlurBehind(blurBehind)
             content(dismiss)
         }
     }

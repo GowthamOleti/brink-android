@@ -138,8 +138,11 @@ private fun brinkHeaderControlColor(): Color = brinkChromeControlColor(MaterialT
 
 @Composable
 internal fun BrinkDetailTopBar(title: String, onBack: () -> Unit, edgePadding: Dp = 12.dp,
-    actions: @Composable RowScope.() -> Unit = {}) {
+    floating: Boolean = false, actions: @Composable RowScope.() -> Unit = {}) {
     CenterAlignedTopAppBar(
+        // A floating bar draws no container: the page scrolls beneath it with a progressive blur behind the buttons.
+        colors = if (floating) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent,
+            scrolledContainerColor = Color.Transparent) else TopAppBarDefaults.topAppBarColors(),
         title = {
             Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMediumEmphasized,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)

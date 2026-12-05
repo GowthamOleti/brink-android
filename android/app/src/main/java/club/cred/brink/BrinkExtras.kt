@@ -107,6 +107,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
             }
         }
         val google = account.account
+        val driveConnected = rememberBrinkDriveConnected()
         val shownName = profile.displayName.ifBlank { google?.name.orEmpty() }
         val context = LocalContext.current
         val photoEnabled = enabled && !profile.loading && !importingPhoto
@@ -240,6 +241,16 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                         }
                     }
                 }
+                // Signed in before Drive was granted (or the grant was declined): nothing backs up or syncs until it is.
+                if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED && google != null && !driveConnected && !recovery.pending) {
+                    item(key = "profile-turn-on-sync") {
+                        ProfileLink(stringResource(R.string.brink_ui2_turn_on_sync), BrinkSymbols.CloudOff, 1,
+                            subtitle = stringResource(R.string.brink_ui2_turn_on_sync_detail),
+                            enabled = enabled && !account.busy && !applePending, shape = MaterialShapes.Cookie9Sided) {
+                            accounts.retryBackupCheck("profile")
+                        }
+                    }
+                }
                 if (playPaywall != null) item(key = "profile-membership") {
                     BrinkPlusProfileEntry(enabled) { paywallOpen = true }
                 }
@@ -359,6 +370,23 @@ private fun BrinkPlusProfileEntry(enabled: Boolean, onClick: () -> Unit) {
     ProfileLink(stringResource(R.string.brink_plus), BrinkSymbols.GraphicEq, 1,
         subtitle = stringResource(R.string.brink_plus_profile_detail), enabled = enabled,
         shape = MaterialShapes.Cookie9Sided, onClick = onClick)
+}
+
+/** Whether Drive is connected for backups and sync, following the connection as it changes. */
+@Composable
+private fun rememberBrinkDriveConnected(): Boolean {
+    val context = LocalContext.current
+    val prefs = remember(context) { BrinkDriveBackup.prefs(context) }
+    var connected by remember(prefs) { mutableStateOf(prefs.getString("account", null) != null) }
+    DisposableEffect(prefs) {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { changed, key ->
+            if (key == null || key == "account") connected = changed.getString("account", null) != null
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        connected = prefs.getString("account", null) != null
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return connected
 }
 
 @Composable

@@ -95,16 +95,18 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
         if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
             BrinkBulkSelectionBar(selection, state, model, shownIds)
         }
-        LazyColumn(Modifier.weight(1f), state = listState, contentPadding =
-            if (selection.active || liked) PaddingValues(bottom = pagePadding.calculateBottomPadding()) else pagePadding) {
-            // Liked scrolls as one page: its bar is the first row, so the hero and episodes run up under the status bar.
-            // The hero carries the title, so the bar leaves it out until searching hides the hero.
-            if (liked && !selection.active) item(key = "liked-toolbar") {
-                BrinkCollectionTopBar(if (likedHero) "" else brinkUiLabel(title), onBack) {
-                    if (episodes.isNotEmpty()) ActionIcon(BrinkSymbols.Checklist, stringResource(R.string.brink_ui_select_2a7802),
-                        enabled = !state.bulkWorking) { selection.start() }
-                }
+        // Liked scrolls as one page under floating Back and Select, with a progressive blur behind them.
+        // The hero carries the title, so the bar leaves it out until searching hides the hero.
+        val floatingBar = liked && !selection.active
+        BrinkFloatingTopBarPage(rememberBrinkScrollEdge(listState), Modifier.weight(1f), bar = {
+            if (floatingBar) BrinkCollectionTopBar(if (likedHero) "" else brinkUiLabel(title), onBack) {
+                if (episodes.isNotEmpty()) ActionIcon(BrinkSymbols.Checklist, stringResource(R.string.brink_ui_select_2a7802),
+                    enabled = !state.bulkWorking) { selection.start() }
             }
+        }) { scroll, barHeight ->
+        LazyColumn(Modifier.fillMaxSize().then(if (floatingBar) scroll else Modifier), state = listState, contentPadding =
+            if (selection.active || liked) PaddingValues(top = if (floatingBar) barHeight else 0.dp,
+                bottom = pagePadding.calculateBottomPadding()) else pagePadding) {
             if (onBack == null && !selection.active && !liked) item(key = "collection-header") {
                 BrinkPageHeader(brinkUiLabel(title),
                     Modifier.padding(horizontal = BrinkSpacing.space200).padding(bottom = BrinkSpacing.space100)) { headerActionGroup() }
@@ -178,6 +180,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                         else androidx.compose.ui.res.pluralStringResource(R.plurals.brink_ui2_showing_first_episodes, 1000, 1000))
                 }
             }
+        }
         }
     }
     }

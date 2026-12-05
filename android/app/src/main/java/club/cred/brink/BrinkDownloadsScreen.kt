@@ -137,7 +137,8 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     val hasHero = offlineQueue.isNotEmpty()
     val pastHero by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex >= 2 } }
     val cleanup = stringResource(R.string.brink_collection_cleanup)
-    Column(Modifier.fillMaxSize().imePadding()) {
+    // Back and the page actions float over the list, which scrolls the full height beneath a progressive blur.
+    BrinkFloatingTopBarPage(rememberBrinkScrollEdge(listState), Modifier.fillMaxSize().imePadding(), bar = {
         if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
             BrinkBulkSelectionBar(selection, state, model, shownIds)
         } else BrinkCollectionTopBar(if (hasHero && !pastHero) "" else brinkUiLabel(BrinkLibraryCollection.Downloads.title), onBack) {
@@ -157,8 +158,9 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 }
             }
         }
-        LazyColumn(Modifier.weight(1f), state = listState,
-            contentPadding = PaddingValues(bottom = pagePadding.calculateBottomPadding())) {
+    }) { scroll, barHeight ->
+        LazyColumn(Modifier.fillMaxSize().then(scroll), state = listState,
+            contentPadding = PaddingValues(top = barHeight, bottom = pagePadding.calculateBottomPadding())) {
             if (!selection.active) item(key = "downloads-search") {
                 BrinkPageSearchField(search, stringResource(R.string.brink_search_downloads),
                     Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) { search = it.take(120) }

@@ -3598,6 +3598,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             showPreferencesStore.restore(document.optJSONObject("showPreferences") ?: JSONObject())
                             collectionsStore.save(BrinkCollectionsStore.decode(document))
                             downloadStore.setMetered(document.optBoolean("meteredDownloads", true))
+                            // A sync version keeps each field's newest edit time; restoring a file or an older Drive
+                            // version on purpose is an edit made now.
+                            if (expectedRevision != null) BrinkStorage.replaceSyncEditTimes(getApplication(), document.optJSONObject(BrinkSyncEditTimes.FIELD))
                             BrinkExtrasBackup.restore(getApplication(), document.optJSONObject("extras") ?: JSONObject())
                             val queue = document.getJSONArray("queue").let { rows -> List(rows.length()) { rows.getString(it) } }
                             val playback = document.optJSONObject("playback")?.let(PlaybackSnapshot::decode) ?: run {
