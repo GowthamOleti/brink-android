@@ -14,6 +14,15 @@ class BrinkSearchPolicyTest {
         assertEquals(BrinkSearchPolicy.normalizedText("café"), BrinkSearchPolicy.normalizedText("cafe\u0301"))
         assertEquals("x", BrinkSearchPolicy.normalizedText("x\u0308"))
     }
+    @Test fun theSinglePassNormalizerAgreesWithTheFoldingOne() {
+        val samples = listOf("Don\u2019t Panic \u2014 Episode 12\u2026", "  Hard\u00A0Fork: AI & You!! ", "\u201CQuoted\u201D \u2018single\u2019 \u2013 dash",
+            "UPPER lower 123 mixed_under-score", "", "!!!", "Caf\u00E9 na\u00EFve", "\uFF28\uFF41\uFF52\uFF44", "Emoji \uD83C\uDF99 show", "\u0939\u093F\u0902\u0926\u0940")
+        val random = java.util.Random(7)
+        val alphabet = "aZ09 .,'\u2019\u2014\u00A0\u00E9\t\n-_!"
+        val generated = List(500) { String(CharArray(random.nextInt(24)) { alphabet[random.nextInt(alphabet.length)] }) }
+        for (text in samples + generated) assertEquals(text, BrinkSearchPolicy.foldedText(text), BrinkSearchPolicy.normalizedText(text))
+    }
+
     @Test fun indicVowelsAndConjunctsAreNotStripped() {
         assertEquals("हिन्दी తెలుగు", BrinkSearchPolicy.normalizedText("हिन्दी తెలుగు"))
         assertNotEquals(BrinkSearchPolicy.normalizedText("कल"), BrinkSearchPolicy.normalizedText("काल"))
