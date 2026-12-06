@@ -29,6 +29,8 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
                 add(network)
             }
             .memoryCache { MemoryCache.Builder().maxSizeBytes(profile.imageCacheBytes).build() }
+            // Library and list covers are stored at 512 px (40-65 KB; BrinkArtworkSizing.storedBucket), so even
+            // the low-RAM 32 MB holds a 300-show Library with room for the larger covers the player draws.
             .diskCache { DiskCache.Builder().directory(context.cacheDir.resolve("artwork").toOkioPath())
                 .maxSizeBytes(if (profile.constrained) 32L * 1024 * 1024 else 64L * 1024 * 1024).build() }
             .build().also { artworkLoader = WeakReference(it) }

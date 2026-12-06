@@ -313,10 +313,24 @@ class BrinkRepository(context: Context) {
         } finally { if (identity.isInitialized()) identity.value.close() }
     }
 
+    /**
+     * The ID [addFeed] gives a feed's episode: the parser hashes the stored feed URL with the guid, or the audio URL
+     * when there is none. Null for an unusable feed URL. Apple's audio URL can differ from the enclosure, so callers
+     * still match the stored episode and follow its real ID.
+     */
+    internal fun expectedEpisodeId(feedUrl: String, guid: String, audio: String): String? =
+        runCatching { https(feedUrl) }.getOrNull()?.let { BrinkRemoteEpisodes.expectedId(it, guid, audio) }
+
     /** Pocket Casts "Import OPML from URL": bounded download, then the same OPML parser as file import. */
     suspend fun opmlFeeds(url: String): List<String> = cancellablePublisherRequest { register ->
         BrinkFeedParser.parseOpml(fetch(url, register))
     }
+    /**
+     * The saved show for a feed however its link is spelled, a followed copy first. An exact URL match let a feed
+     * added from Search (http) and again from a link or OPML file (https, a trailing slash) become two shows.
+     */
+    private fun savedShowForFeed(url: String): Show? =
+        BrinkFeedIdentity.find(cachedHeaders(), url, BrinkStorage.stringSet(app, "brink-native", "followed"))
     /** Stores a publisher feed and returns its header. Consumers resolve needed episodes from the catalog. */
     internal suspend fun addFeed(url: String, refreshExisting: Boolean = true,
         openConnection: (String) -> HttpURLConnection = { URI(it).toURL().openConnection() as HttpURLConnection },
@@ -328,7 +342,7 @@ class BrinkRepository(context: Context) {
             task.ensureActive()
             brinkCheck(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch(), R.string.brink_ui2_refresh_library_changed)
         }
-        val existing = withContext(Dispatchers.IO) { cachedHeaders().firstOrNull { it.feedUrl == normalized } }
+        val existing = withContext(Dispatchers.IO) { savedShowForFeed(normalized) }
         checkCurrent()
         if (existing != null) {
             val header = if (refreshExisting) refreshCatalogShow(existing.id, openConnection = openConnection) ?: existing else existing
@@ -364,7 +378,7 @@ class BrinkRepository(context: Context) {
     internal suspend fun previewFeed(url: String): Show {
         val task = kotlinx.coroutines.currentCoroutineContext()
         val normalized = https(url)
-        withContext(Dispatchers.IO) { cachedHeaders().firstOrNull { it.feedUrl == normalized } }?.let { return it }
+        withContext(Dispatchers.IO) { savedShowForFeed(normalized) }?.let { return it }
         val original = Show("feed-" + BrinkFeedParser.stableId(normalized), "Podcast", "", "Podcast", "",
             R.drawable.brink_podcast_placeholder, emptyList(), normalized)
         return cancellablePublisherRequest { register ->
@@ -399,8 +413,9 @@ class BrinkRepository(context: Context) {
     }
     suspend fun discover(country: String = storefront(), knownShows: List<Show>? = null, force: Boolean = false): List<Show> {
         val region = country.lowercase(Locale.ROOT).takeIf { it.matches(Regex("[a-z]{2}")) } ?: "in"
-        val knownByFeed = knownShows.orEmpty().associateBy(Show::feedUrl)
-        return podcastChart(region, force = force).map { knownByFeed[it.show.feedUrl] ?: it.show }
+        val known = knownShows.orEmpty()
+        val knownByFeed = BrinkFeedIdentity.ids(known).let { ids -> val byId = known.associateBy(Show::id); ids.mapValues { byId.getValue(it.value) } }
+        return podcastChart(region, force = force).map { row -> BrinkFeedIdentity.key(row.show.feedUrl)?.let(knownByFeed::get) ?: row.show }
     }
     internal suspend fun onboardingChart(topic: BrinkOnboardingTopic, expanded: Boolean): List<Show> {
         val region = storefront()
@@ -462,11 +477,15 @@ class BrinkRepository(context: Context) {
 
     private fun directoryRows(url: String, register: (HttpURLConnection) -> Unit, knownShows: List<Show>?): List<Show> {
         val rows = JSONObject(fetch(url, register)).optJSONArray("results") ?: JSONArray()
-        val cached = (knownShows ?: cachedHeaders()).associateBy { it.feedUrl }
+        // Matched by feed identity, not the exact URL: Apple often lists http:// for a feed saved as https://, and an
+        // unmatched row got its own "itunes-" ID that a follow then added beside the saved show.
+        val known = knownShows ?: cachedHeaders()
+        val byId = known.associateBy(Show::id)
+        val cached = BrinkFeedIdentity.ids(known, BrinkStorage.stringSet(app, "brink-native", "followed"))
         return (0 until rows.length()).mapNotNull { index ->
             val row = rows.getJSONObject(index)
             val feed = row.optString("feedUrl").takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
-            val old = cached[feed]
+            val old = BrinkFeedIdentity.key(feed)?.let(cached::get)?.let(byId::get)
             Show(old?.id ?: "itunes-${row.optLong("collectionId")}", row.optString("collectionName"), row.optString("artistName"),
                 row.optJSONArray("genres")?.optString(0) ?: "Podcast", old?.description.orEmpty(), old?.artwork ?: R.drawable.brink_podcast_placeholder,
                 old?.episodes.orEmpty(), feed, row.optString("artworkUrl600").ifBlank { row.optString("artworkUrl100") },

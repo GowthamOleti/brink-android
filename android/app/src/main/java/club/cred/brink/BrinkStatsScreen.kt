@@ -119,11 +119,17 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
     CompositionLocalProvider(LocalBrinkSettingsAccents provides true, LocalBrinkLiftedPastels provides true,
         LocalBrinkListeningEntrances provides entrances) {
         BrinkSubpageTransition(recap, depth = { if (it) 1 else 0 }, label = "Listening recap") { showingRecap ->
-            BrinkPushedPage(if (showingRecap) stringResource(R.string.brink_ui_your_in_podcasts_4af0f8, year) else brinkUiLabel("Listening stats"),
-                onBack = if (showingRecap) ({ recap = false }) else onBack) { listModifier ->
-            LazyColumn(listModifier.fillMaxSize(), state = if (showingRecap) recapListState else listState,
+            // Back floats over the list and stays below the status bar. With the collapsing pushed-page bar, a scrolled
+            // page left Back up under the status bar where it could not be tapped; only system Back worked.
+            val pageList = if (showingRecap) recapListState else listState
+            val pageTitle = if (showingRecap) stringResource(R.string.brink_ui_your_in_podcasts_4af0f8, year) else brinkUiLabel("Listening stats")
+            val pageBack = if (showingRecap) ({ recap = false }) else onBack
+            BrinkFloatingTopBarPage(rememberBrinkScrollEdge(pageList), Modifier.fillMaxSize(), bar = {
+                Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) { BrinkDetailTopBar(pageTitle, pageBack, floating = true) }
+            }) { listModifier, barHeight ->
+            LazyColumn(Modifier.fillMaxSize().then(listModifier), state = pageList,
                 contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
-                    top = BrinkSpacing.space50, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300),
+                    top = barHeight + BrinkSpacing.space50, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300),
                 verticalArrangement = Arrangement.spacedBy(if (showingRecap) BrinkSpacing.space200 else BrinkSpacing.space300)) {
                 if (!showingRecap) item(key = "stats-range") { BrinkStatsRange(thisYear) { thisYear = it } }
                 if (stats == null || yearly == null) {

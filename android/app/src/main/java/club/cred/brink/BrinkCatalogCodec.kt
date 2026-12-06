@@ -33,7 +33,7 @@ internal object BrinkCatalogCodec {
 
     fun show(header: JSONObject, episodes: List<Episode>): Show = Show(
         header.getString("id"), header.getString("title"), header.optString("publisher"), header.optString("category"),
-        header.optString("description"), BrinkArtworkFallback.forShow(header.getString("id")), episodes,
+        headerDescription(header.optString("description")), BrinkArtworkFallback.forShow(header.getString("id")), episodes,
         header.optString("feedUrl"), BrinkArtworkLinks.secure(header.optString("artworkUrl")), header.optString("link"),
         BrinkShowLinksPolicy.podroll(header.optJSONArray("podroll")), BrinkShowLinksPolicy.podroll(header.optJSONArray("publisherFeeds")),
         BrinkShowGenres.fromJson(header.optJSONArray("genres")))
@@ -68,6 +68,15 @@ internal object BrinkCatalogCodec {
         put("notesHtml", "")
         put("chapters", JSONArray())
     }
+    /**
+     * Headers saved by builds that decoded only five entities still hold "&nbsp;" or "&#8217;", and search and
+     * Discover rows reuse a saved header's description, so a show page showed them as typed until its feed was
+     * parsed again. Decoding on read fixes those headers without rewriting the catalog; text that is already clean
+     * has no entities and comes back unchanged.
+     */
+    internal fun headerDescription(value: String): String =
+        if ('&' !in value) value else BrinkFeedParser.decodeEntities(value).replace(collapsedSpace, " ").trim()
+    private val collapsedSpace = Regex("[ \\t]{2,}")
     private fun previewText(value: String): String {
         if (value.length <= 500) return value
         val end = if (Character.isHighSurrogate(value[499]) && Character.isLowSurrogate(value[500])) 499 else 500

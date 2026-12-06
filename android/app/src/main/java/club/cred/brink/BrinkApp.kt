@@ -133,6 +133,19 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         var profileOpening by rememberSaveable { mutableIntStateOf(0) }
         var profileAccountOpening by rememberSaveable { mutableIntStateOf(0) }
         var player by rememberSaveable { mutableStateOf(false) }
+        // The episode page is its own window, so opening its show closes it. Back from that show reopens it.
+        var returnEpisodeId by rememberSaveable { mutableStateOf<String?>(null) }
+        var returnShowId by rememberSaveable { mutableStateOf<String?>(null) }
+        var returnUnderShowId by rememberSaveable { mutableStateOf<String?>(null) }
+        fun recordEpisodeReturn(value: BrinkEpisodeReturn?) {
+            returnEpisodeId = value?.episodeId; returnShowId = value?.showId; returnUnderShowId = value?.underShowId
+        }
+        // Read when called, not captured: pages keep the back() of the composition that built them.
+        fun episodeReturn() = returnEpisodeId?.let { id -> returnShowId?.let { BrinkEpisodeReturn(id, it, returnUnderShowId) } }
+        LaunchedEffect(showId) {
+            val recorded = episodeReturn()
+            if (BrinkBackPolicy.keep(recorded, showId) != recorded) recordEpisodeReturn(null)
+        }
         val playerZoomAnchor = remember { BrinkPlayerZoomAnchor() }
         var zoomFromMiniPlayer by remember { mutableStateOf(false) }
         // The strip's cover entrance plays once per episode; rotation or a remount of the strip does not replay it.
@@ -226,7 +239,19 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             onLaunchConsumed(request.token)
         }
         fun back() {
+            val step = BrinkBackPolicy.step(model.openingEpisode, pageAboveShow = backup || settings || profile, showId, episodeReturn())
             model.cancelEpisodeResolution()
+            when (step) {
+                // Back while a tapped search result is loading used to cancel it and leave Search for the Inbox.
+                BrinkBackPolicy.Step.CancelEpisodeOpen -> return
+                is BrinkBackPolicy.Step.ReturnToEpisode -> {
+                    recordEpisodeReturn(null)
+                    showId = step.underShowId
+                    showEpisode(step.episodeId)
+                    return
+                }
+                BrinkBackPolicy.Step.PopPage -> Unit
+            }
             when {
                 backup -> backup = false
                 settings -> settings = false
@@ -245,7 +270,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val backSettle = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         PredictiveBackHandler(!playerCovering && episodeId == null &&
             (backup || profile || settings || showId != null || collection != null || tab != 0)) { events ->
-            val animate = (kotlin.coroutines.coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) > 0f
+            // Back during a pending episode open only cancels it, so the page does not preview leaving.
+            val stay = model.openingEpisode
+            val animate = !stay && (kotlin.coroutines.coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) > 0f
             try {
                 events.collect { event ->
                     if (animate) {
@@ -253,7 +280,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         backPreview.track(route, event.progress * direction)
                     }
                 }
-                backPreview.commit(route)
+                if (!stay) backPreview.commit(route)
                 back()
             } catch (cancelled: CancellationException) {
                 pageScope.launch { backPreview.cancel(route, backSettle) }
@@ -626,7 +653,11 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             BrinkEpisodeDestination(destinationEpisode, state, model,
                 handoffPosition = episodeHandoffPosition, snackbar = snackbar,
                 onClose = { if (episodeVisit == destinationVisit) episodeId = null },
-                onShow = { if (episodeVisit == destinationVisit) openShow(it) },
+                onShow = { if (episodeVisit == destinationVisit) {
+                    val under = showId
+                    openShow(it)
+                    recordEpisodeReturn(BrinkBackPolicy.opened(destinationEpisode, under, showId))
+                } },
                 onLibrary = { if (episodeVisit == destinationVisit) {
                     episodeId = null; tab = 2; showId = null; collection = null; collectionFromProfile = false; profile = false
                 } }, play = play,

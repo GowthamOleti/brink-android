@@ -609,6 +609,14 @@ internal object BrinkStorage {
         times?.keys()?.forEach { field -> (times.opt(field) as? Number)?.toLong()?.takeIf { it > 0 }?.let { stampEdits(db, setOf(field), it) } }
     }
 
+    /**
+     * For cleanups the app runs on its own (folding duplicate follows or default smart playlists): the current
+     * transaction's writes still publish, but keep each field's edit time instead of stamping it as edited now. Stamped,
+     * an automatic fold looked like the listener had just edited likes, progress, bookmarks and playlists, and in the
+     * next conflict it beat another phone's real, newer edits. Must run inside the transaction that writes.
+     */
+    internal fun keepSyncEditTimes(context: Context) = replaceSyncEditTimes(context, null)
+
     internal fun markGoogleSyncDirty(context: Context) = transaction(context) {
         database(context).execSQL("UPDATE google_sync_state SET revision = revision + 1 WHERE id = 1")
     }

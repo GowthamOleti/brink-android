@@ -28,11 +28,14 @@ import java.io.OutputStream
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 import kotlin.coroutines.cancellation.CancellationException
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okio.Buffer
 import okio.FileSystem
@@ -52,7 +55,7 @@ internal class BrinkArtworkFetcher private constructor(
     private val imageLoader: ImageLoader, private val data: Uri, private val factory: Factory,
 ) : Fetcher {
     /** Requests look up [bucket] and larger; a download is stored (and deduplicated) at [stored]. */
-    private val stored = BrinkArtworkSizing.storedBucket(url, bucket)
+    private val stored = BrinkArtworkSizing.storedBucket(bucket)
     private val key = BrinkArtworkSizing.cacheKey(url, stored)
 
     override suspend fun fetch(): FetchResult? {
@@ -92,7 +95,10 @@ internal class BrinkArtworkFetcher private constructor(
         if (!options.diskCachePolicy.writeEnabled) {
             return SourceFetchResult(ImageSource(snapshot.data, cache.fileSystem, url, snapshot), null, DataSource.DISK)
         }
-        val result = snapshot.use { withContext(NonCancellable) { store(cache, snapshot.data.toFile(), null, DataSource.DISK) } }
+        val caller = currentCoroutineContext()[Job]
+        val result = snapshot.use {
+            withContext(NonCancellable) { store(cache, snapshot.data.toFile(), null, DataSource.DISK) { caller?.isActive == false } }
+        }
         cache.remove(url)
         return result
     }
@@ -109,21 +115,29 @@ internal class BrinkArtworkFetcher private constructor(
                 if (sized == url || code !in 400..499 || code == 408 || code == 429) throw failure
                 get(url, staged)
             }
-            // The bytes are already here; finishing the copy is cheaper than downloading it again.
-            return withContext(NonCancellable) { store(cache, staged, mimeType, DataSource.NETWORK) }
+            // The bytes are already here; finishing the copy is cheaper than downloading it again, unless
+            // covers still on screen are waiting to be shrunk (see BrinkArtworkShrinkGate).
+            val caller = currentCoroutineContext()[Job]
+            return withContext(NonCancellable) { store(cache, staged, mimeType, DataSource.NETWORK) { caller?.isActive == false } }
         } finally {
             staged.delete()
         }
     }
 
-    private suspend fun get(source: String, target: File): String? =
-        factory.client().executeRequest(NetworkRequest(source)) { response ->
+    private suspend fun get(source: String, target: File): String? {
+        val caller = currentCoroutineContext()[Job]
+        return factory.client().executeRequest(NetworkRequest(source)) { response ->
             if (response.code !in 200..299) throw HttpException(response)
             val body = response.body ?: throw IOException("Artwork response has no body")
             target.sink().use { file ->
                 val limited = object : ForwardingSink(file) {
                     var total = 0L
                     override fun write(source: Buffer, byteCount: Long) {
+                        // Coil's client only cancels a call before its headers arrive; after that the body
+                        // read blocks to the end. A row a fling carried past kept pulling a 1-6 MB original
+                        // over the shared HTTP/2 connection while the rows the list stopped on waited behind
+                        // it. Stop reading instead: closing the unread body resets just this stream.
+                        caller?.ensureActive()
                         total += byteCount
                         if (total > MAX_DOWNLOAD_BYTES) throw ArtworkTooLargeException()
                         super.write(source, byteCount)
@@ -134,13 +148,18 @@ internal class BrinkArtworkFetcher private constructor(
             }
             response.headers["Content-Type"]
         }
+    }
 
-    /** Writes the shrunk copy (or the original when already small) and returns it as the image source. */
-    private suspend fun store(cache: DiskCache?, input: File, mimeType: String?, dataSource: DataSource): FetchResult {
+    /**
+     * Writes the shrunk copy (or the original when already small) and returns it as the image source.
+     * [orphaned] reports that the cover's row has left the screen; see BrinkArtworkShrinkGate.
+     */
+    private suspend fun store(cache: DiskCache?, input: File, mimeType: String?, dataSource: DataSource,
+        orphaned: () -> Boolean): FetchResult {
         if (cache != null && options.diskCachePolicy.writeEnabled) {
             cache.openEditor(key)?.let { editor ->
                 try {
-                    val written = write(input, cache.fileSystem, editor.data) ?: mimeType
+                    val written = write(input, cache.fileSystem, editor.data, orphaned) ?: mimeType
                     editor.commitAndOpenSnapshot()?.let { snapshot ->
                         return SourceFetchResult(ImageSource(snapshot.data, cache.fileSystem, key, snapshot), written, dataSource)
                     }
@@ -153,7 +172,7 @@ internal class BrinkArtworkFetcher private constructor(
         // No cache entry: the copy lives exactly as long as Coil's image source.
         val copy = factory.stagingFile()
         try {
-            val written = write(input, FileSystem.SYSTEM, copy.toOkioPath()) ?: mimeType
+            val written = write(input, FileSystem.SYSTEM, copy.toOkioPath(), orphaned) ?: mimeType
             return SourceFetchResult(ImageSource(copy.toOkioPath(), FileSystem.SYSTEM, null, AutoCloseable { copy.delete() }),
                 written, dataSource)
         } catch (failure: Throwable) {
@@ -163,12 +182,15 @@ internal class BrinkArtworkFetcher private constructor(
     }
 
     /** The shrunk image's MIME type, or null after copying an original that is already small. */
-    private suspend fun write(input: File, fileSystem: FileSystem, target: okio.Path): String? =
-        factory.decodes.withPermit {
-            val shrunk = fileSystem.sink(target).buffer().outputStream().use { BrinkArtworkDownscale.write(input, stored, it) }
+    private suspend fun write(input: File, fileSystem: FileSystem, target: okio.Path, orphaned: () -> Boolean): String? {
+        var shrunk: String? = null
+        val ran = factory.decodes.run(orphaned) {
+            shrunk = fileSystem.sink(target).buffer().outputStream().use { BrinkArtworkDownscale.write(input, stored, it) }
             if (shrunk == null) fileSystem.write(target) { FileSystem.SYSTEM.source(input.toOkioPath()).use { writeAll(it) } }
-            shrunk
         }
+        if (!ran) throw CancellationException("Artwork row left the screen while covers on screen wait to be shrunk")
+        return shrunk
+    }
 
     class Factory(
         context: Context, private val networkClient: () -> NetworkClient,
@@ -179,7 +201,7 @@ internal class BrinkArtworkFetcher private constructor(
         internal val flings = BrinkArtworkFlingGuard()
         private val client by lazy(networkClient)
         /** Decoding a 3000 px original takes up to ~36 MB of native memory; never fan that out. */
-        internal val decodes = Semaphore(if (constrained) 1 else 2)
+        internal val decodes = BrinkArtworkShrinkGate(if (constrained) 1 else 2)
         // Created on the first fetch (an IO thread). Leftovers from a killed process are discarded.
         private val staging by lazy { File(cacheDir, "artwork-staging").apply { deleteRecursively(); mkdirs() } }
 
@@ -251,9 +273,13 @@ internal class BrinkArtworkFlingGuard(private val windowMs: Long = 1_000, privat
         prune(now)
     }
 
+    /**
+     * Only while cancellations are still landing. The burst stays inside [windowMs] for up to a second
+     * after a fling ends, and holding then made every row the list stopped on wait [HOLD_MS] for nothing.
+     */
     @Synchronized fun holding(now: Long): Boolean {
         prune(now)
-        return recent.size >= burst
+        return recent.size >= burst && now - recent.last() <= HOLD_MS
     }
 
     private fun prune(now: Long) {
@@ -263,6 +289,44 @@ internal class BrinkArtworkFlingGuard(private val windowMs: Long = 1_000, privat
     companion object {
         const val HOLD_MS = 300L
         private const val MAX_TRACKED = 64
+    }
+}
+
+/**
+ * Permits for shrinking downloaded originals (100-400 ms of decode and encode each, so few run at once).
+ * A download that finishes after its row left the screen is still shrunk, since the bytes are already
+ * here, but only when no other cover is waiting: after a fling, queued shrinks for rows carried past used
+ * to hold the one or two permits while the rows the list stopped on stayed blank behind them.
+ */
+internal class BrinkArtworkShrinkGate(permits: Int) {
+    private val semaphore = Semaphore(permits)
+    private val waiting = AtomicInteger()
+
+    /** Runs [block] under a permit and returns true, or returns false without running it for an [orphaned] cover. */
+    suspend fun run(orphaned: () -> Boolean, block: () -> Unit): Boolean {
+        if (!acquire(orphaned)) return false
+        try {
+            block()
+        } finally {
+            semaphore.release()
+        }
+        return true
+    }
+
+    private suspend fun acquire(orphaned: () -> Boolean): Boolean {
+        if (orphaned()) return waiting.get() == 0 && semaphore.tryAcquire()
+        waiting.incrementAndGet()
+        try {
+            semaphore.acquire()
+        } finally {
+            waiting.decrementAndGet()
+        }
+        // Its row left while it queued: pass the permit on to a cover that is still waiting.
+        if (orphaned() && waiting.get() > 0) {
+            semaphore.release()
+            return false
+        }
+        return true
     }
 }
 

@@ -851,6 +851,118 @@ class BrinkDownloads(private val context: Context) {
         catch (_: SecurityException) { return false }
         finally { staged.delete() }
     }
+    /** Episode IDs with any download record (finished, running, failed or waiting for a slot), without a platform query. */
+    internal fun recordedIds(): Set<String> = ids().keys + pendingRecords().keys().asSequence().toSet()
+
+    /** What [repoint] would do for one episode, decided before the merge writes anything. */
+    internal enum class Repoint { None, Rekey, MoveFile, KeepBoth, Busy }
+
+    private class RepointSource(val owned: Long?, val move: MoveSource?)
+
+    /**
+     * Classifies the download of [from] for [BrinkDuplicateFollowMerge]: nothing to do, a record without a file to
+     * re-key, a finished copy to move, a copy to leave because [to] has its own download, or Busy when a transfer is
+     * still running or the copy cannot be verified. Busy leaves the whole feed for a later launch.
+     */
+    internal fun repointPlan(from: String, to: String): Repoint = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        classify(from, to).first
+    } }
+
+    private fun classify(from: String, to: String): Pair<Repoint, RepointSource?> {
+        val owned = ids()[from]
+        val waiting = pendingRecords().has(from)
+        if (owned == null && !waiting) return Repoint.None to null
+        // A download of the kept episode already exists: both stay, the dropped copy's file under its own episode.
+        if (ids()[to] != null || pendingRecords().has(to)) return Repoint.KeepBoth to null
+        if (journal.hasEntries() || from in BrinkDownloadPlaybackProtection.snapshot()) return Repoint.Busy to null
+        if (owned == null) return Repoint.Rekey to RepointSource(null, null)
+        if (owned > 0) {
+            val row = BrinkDownloadRepairInventory.queryFresh(context, listOf(owned))[owned]
+                ?: return Repoint.Rekey to RepointSource(owned, null)
+            return when (row.status) {
+                in ACTIVE_PHASES -> Repoint.Busy to null
+                DownloadManager.STATUS_FAILED -> Repoint.Rekey to RepointSource(owned, null)
+                DownloadManager.STATUS_SUCCESSFUL -> movable(owned, to, completedMoveSource(from, row) ?: halfMoved(from, to, row))
+                else -> Repoint.Busy to null
+            }
+        }
+        if (owned == -2L) return movable(owned, to, completedMoveSource(from, null) ?: halfMoved(from, to, null))
+        return Repoint.Busy to null
+    }
+
+    /** A verified copy can move unless some other file already holds [to]'s name in that folder. */
+    private fun movable(owned: Long, to: String, source: MoveSource?): Pair<Repoint, RepointSource?> {
+        source ?: return Repoint.Busy to null
+        val destination = File(File(source.evidence.canonicalPath).parentFile, BrinkDownloadCopyStore.filename(to))
+        if (source.evidence.canonicalPath != destination.path && destination.exists()) return Repoint.Busy to null
+        return Repoint.MoveFile to RepointSource(owned, source)
+    }
+
+    /**
+     * A finished copy already renamed to [to]'s file name by a merge whose transaction then rolled back (the process
+     * died between the rename and the commit, so the rollback could not rename it back). The old name is gone and the
+     * new one holds a file of the recorded size: finish the move rather than report the download missing.
+     */
+    private fun halfMoved(from: String, to: String, row: BrinkDownloadRepairInventory.Row?): MoveSource? {
+        val receipt = if (row == null) BrinkDownloadCopyStore.metadata(context, from, ownerToken) ?: return null else null
+        val old = BrinkDownloadCopyStore.fileForUri(context, from, row?.localUri ?: receipt?.fileUri) ?: return null
+        if (old.exists()) return null
+        val renamed = BrinkDownloadCopyStore.evidence(context, to, File(old.parentFile, BrinkDownloadCopyStore.filename(to))) ?: return null
+        val expected = row?.total?.takeIf { it > 0 } ?: receipt?.bytes ?: return null
+        if (renamed.bytes != expected) return null
+        return MoveSource(row?.id ?: receipt!!.downloadId, row?.id, renamed)
+    }
+
+    /**
+     * Moves the download record of [from] to [to] (see [repointPlan]); must run inside the merge's transaction. A
+     * finished file is renamed to [to]'s name in its own folder, since every download check binds the file name to
+     * the episode ID; nothing is copied or downloaded again. If the transaction rolls back the file is renamed back.
+     */
+    internal fun repoint(from: String, to: String, toShowId: String): Repoint = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        val (decision, source) = classify(from, to)
+        if (decision != Repoint.Rekey && decision != Repoint.MoveFile) return@synchronized decision
+        val owned = source?.owned
+        val automatic = automaticRecords()
+        val pending = pendingRecords()
+        val sources = sources()
+        var target = owned
+        val move = source?.move
+        if (decision == Repoint.MoveFile && move != null) {
+            val destination = File(File(move.evidence.canonicalPath).parentFile, BrinkDownloadCopyStore.filename(to))
+            if (move.evidence.canonicalPath != destination.path) {
+                val old = File(move.evidence.canonicalPath)
+                check(!destination.exists()) { "Another file already uses this download name" }
+                Files.move(old.toPath(), destination.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+                BrinkStorage.onRollback { runCatching { Files.move(destination.toPath(), old.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE) } }
+            }
+            val evidence = checkNotNull(BrinkDownloadCopyStore.evidence(context, to, destination)) { "The moved download could not be read" }
+            checkNotNull(BrinkDownloadCopyStore.recordCompleted(context, to, move.receiptId, evidence, ownerToken))
+            BrinkDownloadCopyStore.forget(context, from, ownerToken)
+            target = -2L
+            move.platformId?.let { platform -> BrinkStorage.onCommit { runCatching { manager.remove(platform) } } }
+        }
+        automatic.optJSONObject(from)?.let { record ->
+            automatic.remove(from)
+            if (owned == null || record.optLong("downloadId") == owned)
+                automatic.put(to, JSONObject(record.toString()).put("showId", toShowId).apply { if (target != null) put("downloadId", target) })
+        }
+        pending.optJSONObject(from)?.let { pending.remove(from); pending.put(to, it) }
+        sources.optJSONObject(from)?.let { row ->
+            sources.remove(from)
+            sources.put(to, JSONObject(row.toString()).put("id", to).put("showId", toShowId))
+        }
+        val owners = ids() - from + (if (target != null) mapOf(to to target) else emptyMap())
+        check(prefs.edit().putString("ids", JSONObject(owners).toString()).putString("automatic", automatic.toString())
+            .putString("pending", pending.toString()).putString("sources", sources.toString()).commit())
+        synchronized(copySnapshotLock) { copySnapshots.remove(from); copySnapshots.remove(to) }
+        decision
+    } }
+
+    /** A deliberate removal of the dropped copy's download must not be undone by automation fetching the kept copy. */
+    internal fun moveSuppression(from: String, to: String) {
+        if (isAutoSuppressed(from) && !isAutoSuppressed(to)) suppressAutomatic(to)
+    }
+
     fun setMetered(enabled: Boolean) { prefs.edit().putBoolean("metered", enabled).apply() }
     fun location(): String = prefs.getString("location", BrinkDownloadLocation.PRIMARY) ?: BrinkDownloadLocation.PRIMARY
     fun setLocation(value: String) { require(value in BrinkDownloadLocation.values); check(prefs.edit().putString("location", value).commit()) }
