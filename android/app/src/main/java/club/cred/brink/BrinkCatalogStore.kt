@@ -289,6 +289,44 @@ internal object BrinkCatalogStore {
     fun showEpisodeVersion(context: Context, showId: String): String = BrinkStorage.transaction(context) {
         if (!BrinkStorage.hasRecord(context, showKey(showId))) "" else document(context, showKey(showId)).getString("idVersion")
     }
+    /** Shows with saved episodes, in [browsePreviews] order, each with a fingerprint of its episode list. */
+    fun searchShows(context: Context): List<BrinkSearchPolicy.EpisodeShow> = BrinkStorage.transaction(context) {
+        showIds(context).mapNotNull { id ->
+            val stored = document(context, showKey(id))
+            if (stored.getInt("episodeCount") == 0) null else BrinkSearchPolicy.EpisodeShow(id, searchFingerprint(stored))
+        }
+    }
+    private fun searchFingerprint(stored: JSONObject) =
+        stored.getString("slot") + "|" + stored.getString("idVersion") + "|" + stored.getInt("episodeCount")
+
+    /**
+     * Browse records for indexed episodes, in the order given. Search reads back only its ranked matches this way.
+     * It may rank with an index from before a refresh, so a show whose episode list has changed since (another
+     * fingerprint) is left out rather than read at a position that now holds another episode.
+     */
+    fun searchPreviews(context: Context, refs: List<BrinkSearchPolicy.EpisodeRef>, checkCurrent: () -> Unit = {}): List<Episode> =
+        if (refs.isEmpty()) emptyList() else BrinkStorage.transaction(context) {
+        val slots = HashMap<Pair<String, String>, String?>()
+        val pages = HashMap<Pair<String, Int>, JSONArray>()
+        val names = refs.mapNotNull { ref ->
+            val slot = slots.getOrPut(ref.showId to ref.fingerprint) {
+                BrinkStorage.read(context, showKey(ref.showId))?.let(::JSONObject)
+                    ?.takeIf { searchFingerprint(it) == ref.fingerprint }?.getString("slot")
+            } ?: return@mapNotNull null
+            val ids = pages.getOrPut(slot to ref.position / PAGE_SIZE) { idPage(context, slot, ref.position / PAGE_SIZE) }
+            previewKey(slot, ids.optString(ref.position % PAGE_SIZE).ifEmpty { return@mapNotNull null })
+        }
+        val decoded = HashMap<String, Episode>(names.size * 2)
+        for (batch in names.distinct().chunked(BrinkStorage.CATALOG_PREVIEW_BATCH_SIZE)) {
+            checkCurrent()
+            BrinkStorage.readCatalogPreviews(context, batch, requireBodies = false) { name, value ->
+                decoded[name] = BrinkCatalogCodec.episode(JSONObject(value), detailsLoaded = false)
+            }
+        }
+        checkCurrent()
+        names.mapNotNull { decoded[it] }
+    }
+
     private fun appendPreviews(context: Context, slot: String, total: Int, offset: Int, limit: Int, result: MutableList<Episode>) {
         val end = minOf(total.toLong(), offset.toLong() + limit).toInt()
         var at = offset

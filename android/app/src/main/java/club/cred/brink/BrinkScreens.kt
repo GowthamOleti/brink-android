@@ -79,9 +79,12 @@ private fun ShowRow(show: Show, onShow: (String) -> Unit, follow: BrinkDiscoverA
 
 private enum class SearchResultsFilter { All, Shows, Episodes }
 
-private data class BrinkSearchPresentation(val query: String? = null, val category: String = "", val results: BrinkSearchResults = BrinkSearchResults())
+/** [partial]: the library's shows are ranked, its episodes are still on the way (the search index is building). */
+private data class BrinkSearchPresentation(val query: String? = null, val category: String = "", val results: BrinkSearchResults = BrinkSearchResults(),
+    val partial: Boolean = false)
 /** Typing pause before a local library scan; fast typists never scan intermediate queries. */
 private const val SEARCH_DEBOUNCE_MS = 200L
+private const val SEARCH_DEBOUNCE_CONSTRAINED_MS = 450L
 /** Shows listed above episodes under All, the top result included; the Shows filter lists every one. */
 private const val SEARCH_SHOW_PREVIEW = 3
 
@@ -165,33 +168,50 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     // The last results seed the next visit: leaving Search drops its index, and coming back from a show used to
     // show online results first, then the library's matches seconds later, losing the scroll position.
     val resultsMemory = BrinkPageMemory.key("search")
-    val derived by produceState(BrinkPageMemory.get(resultsMemory) ?: BrinkSearchPresentation(), query, category, state.shows, state.catalogVersion, state.restoring, state.followed, remote, correction) {
+    // A library scan takes seconds on an entry-level phone; a longer pause there keeps keystrokes from starting
+    // scans that the next key only cancels.
+    val debounceMs = if (rememberBrinkDeviceProfile().constrained) SEARCH_DEBOUNCE_CONSTRAINED_MS else SEARCH_DEBOUNCE_MS
+    val derived by produceState(BrinkPageMemory.get(resultsMemory) ?: BrinkSearchPresentation(), query, category, state.shows, state.catalogVersion, state.restoring, state.followed, remote, correction, model.searchIndexGeneration) {
         if (query.isEmpty()) {
             value = BrinkSearchPresentation()
             return@produceState
         }
         // Each keystroke restarts this producer; waiting first means only the settled query scans the library.
-        if (query.isNotBlank() && value.query != query) kotlinx.coroutines.delay(SEARCH_DEBOUNCE_MS)
+        if (query.isNotBlank() && value.query != query) kotlinx.coroutines.delay(debounceMs)
         try {
+            val searchesEpisodes = BrinkSearchPolicy.searchesEpisodes(query)
+            var episodeIndex = if (searchesEpisodes) model.searchEpisodeIndex(wait = false) else null
+            if (searchesEpisodes && episodeIndex == null) {
+                // The first query of a visit: its shows don't wait for the episode index.
+                val showsOnly = model.readCatalog { _, check ->
+                    BrinkSearchPolicy.results(query, category, state.shows, state.followed, remote,
+                        episodeSource = { emptySequence() }, checkActive = check, correction = correction)
+                }
+                value = BrinkSearchPresentation(query, category, showsOnly, partial = true)
+                episodeIndex = model.searchEpisodeIndex()
+            }
             val results = model.readCatalog { app, check ->
                 BrinkSearchPolicy.results(query, category, state.shows, state.followed, remote,
                     episodeSource = { BrinkCatalogStore.browsePreviews(app, checkCurrent = check) }, checkActive = check,
-                    correction = correction)
+                    correction = correction, episodeIndex = episodeIndex?.takeIf { it.epoch == BrinkStorage.restoreEpoch() }, readEpisodes = { refs -> BrinkCatalogStore.searchPreviews(app, refs, check) })
             }
             value = BrinkPageMemory.remember(resultsMemory, BrinkSearchPresentation(query, category, results))
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-        catch (_: Exception) {
+        catch (failure: Exception) {
+            android.util.Log.w("BrinkSearch", "Library search did not finish: $failure")
             // Keep the last results while the catalog settles; a new query still counts as answered (with no library
             // matches) so the directory's rows, held until then, can show.
             if (value.query != query || value.category != category) value = BrinkSearchPresentation(query, category)
+            else if (value.partial) value = value.copy(partial = false)
         }
     }
-    val ready = derived.query == query && derived.category == category
+    val ready = derived.query == query && derived.category == category && !derived.partial
     // Keep the previous results on screen while the next keystroke computes; blanking them
     // tears down and rebuilds every visible row on each key.
     val shows = derived.results.shows
     val episodes = derived.results.episodes
-    DisposableEffect(Unit) { onDispose { model.stopSearch(); BrinkSearchPolicy.clearIndex() } }
+    DisposableEffect(Unit) { onDispose { model.stopSearch(); model.releaseSearchIndex() } }
+    LaunchedEffect(searchExpanded) { if (searchExpanded) model.prepareSearchIndex() }
     // Row callbacks read the latest query when invoked, so they stay the same instances across
     // keystrokes and visible result rows can skip recomposition while the user types.
     val currentQuery by rememberUpdatedState(query)

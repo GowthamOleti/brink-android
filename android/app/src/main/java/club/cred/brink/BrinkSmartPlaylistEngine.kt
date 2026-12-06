@@ -20,7 +20,14 @@ enum class BrinkSmartMediaType { Any, Audio, Video }
 internal object BrinkMediaTypePolicy {
     private val videoExtensions = setOf("mp4", "m4v", "mov", "webm", "mkv", "3gp")
     private val mediaType = Regex("(?:audio|video)/[a-z0-9!#$&^_.+\\-]+|application/ogg")
+    // Every decoded catalog episode normalizes its type, and a library has only a handful of distinct values.
+    private val normalized = java.util.concurrent.ConcurrentHashMap<String, String>()
     fun normalize(raw: String): String {
+        if (raw.isEmpty()) return ""
+        normalized[raw]?.let { return it }
+        return normalizeUncached(raw).also { if (raw.length <= 100 && normalized.size < 64) normalized[raw] = it }
+    }
+    private fun normalizeUncached(raw: String): String {
         val type = raw.substringBefore(';').trim().lowercase(java.util.Locale.ROOT)
         if (BrinkPublisherVideo.isHlsType(type)) return BrinkPublisherVideo.HLS_TYPE
         return type.takeIf { it.length <= 100 && mediaType.matches(it) }.orEmpty()

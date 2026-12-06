@@ -44,4 +44,45 @@ class BrinkCatalogPreviewsTest {
         BrinkCatalogStore.save(context, listOf(show("a", listOf(episode("a1", "a")))))
         assertTrue(BrinkCatalogStore.previews(context, emptyList()).isEmpty())
     }
+
+    @Test fun searchReadsShowFingerprintsAndRankedMatchesBack() {
+        val a = show("a", (1..5).map { episode("a$it", "a") })
+        val b = show("b", (1..3).map { episode("b$it", "b") })
+        BrinkCatalogStore.save(context, listOf(a, b, show("empty", emptyList())))
+        val shows = BrinkCatalogStore.searchShows(context)
+        // The same order browsePreviews streams, without shows that have no episodes.
+        assertEquals(BrinkCatalogStore.browsePreviews(context).map { it.showId }.distinct().toList(), shows.map { it.id })
+        val fingerprint = shows.associate { it.id to it.fingerprint }
+        fun ref(show: String, position: Int, print: String = fingerprint.getValue(show)) = BrinkSearchPolicy.EpisodeRef(show, print, position)
+        val matches = BrinkCatalogStore.searchPreviews(context, listOf(ref("b", 1), ref("a", 0), ref("a", 99), ref("a", 2, "stale"),
+            BrinkSearchPolicy.EpisodeRef("gone", "x", 0), ref("a", 4)))
+        assertEquals(listOf("b2", "a1", "a5"), matches.map { it.id })
+        assertTrue(matches.none { it.detailsLoaded })
+        // New episodes change only that show's fingerprint.
+        BrinkCatalogStore.save(context, listOf(a, b.copy(episodes = b.episodes + episode("b4", "b"))))
+        val after = BrinkCatalogStore.searchShows(context).associate { it.id to it.fingerprint }
+        val before = shows.associate { it.id to it.fingerprint }
+        assertEquals(before["a"], after["a"])
+        assertNotEquals(before["b"], after["b"])
+    }
+
+    @Test fun overflowedIndexStreamsTheSavedLibrary() {
+        val a = show("a", (1..5).map { episode("a$it", "a") })
+        BrinkCatalogStore.save(context, listOf(a))
+        val index = BrinkSearchPolicy.buildEpisodeIndex(1, 1, BrinkCatalogStore.searchShows(context),
+            { id -> BrinkCatalogStore.browsePreviews(context, showId = id) }, maxChars = 10)
+        try {
+            assertTrue(index.overflow)
+            val result = BrinkSearchPolicy.results("episode a3", "All", listOf(a), emptySet(), emptyList(),
+                episodeSource = { BrinkCatalogStore.browsePreviews(context) }, episodeIndex = index,
+                readEpisodes = { refs -> BrinkCatalogStore.searchPreviews(context, refs) })
+            assertEquals("a3", result.episodes.firstOrNull()?.id)
+            val full = BrinkSearchPolicy.buildEpisodeIndex(2, 1, BrinkCatalogStore.searchShows(context),
+                { id -> BrinkCatalogStore.browsePreviews(context, showId = id) })
+            val indexed = BrinkSearchPolicy.results("episode a3", "All", listOf(a), emptySet(), emptyList(),
+                episodeSource = { error("unused") }, episodeIndex = full,
+                readEpisodes = { refs -> BrinkCatalogStore.searchPreviews(context, refs) })
+            assertEquals("a3", indexed.episodes.firstOrNull()?.id)
+        } finally { BrinkSearchPolicy.clearIndex() }
+    }
 }

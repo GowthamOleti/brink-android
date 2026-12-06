@@ -1273,6 +1273,60 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         repository.cachedHeaders() to BrinkStorage.playbackRevision().library
     }
 
+    private var searchIndexBuild: kotlinx.coroutines.Deferred<BrinkSearchPolicy.EpisodeIndex>? = null
+    /** Bumped when a newer episode index is ready, so Search ranks the settled query again with it. */
+    private val searchIndexReady = androidx.compose.runtime.mutableIntStateOf(0)
+    internal val searchIndexGeneration: Int get() = searchIndexReady.intValue
+
+    /**
+     * The library's episode search text, built once per Search visit and library revision. The build runs in
+     * this model's scope, so a keystroke that cancels one query's ranking does not throw away the build. While a refresh changes the library,
+     * the previous index answers (its matches are read back from the current records) and the new one is built
+     * behind it. Main thread only.
+     */
+    internal suspend fun searchEpisodeIndex(): BrinkSearchPolicy.EpisodeIndex = searchEpisodeIndex(wait = true)!!
+
+    /** Starts building the index if it is missing or behind; with [wait] false, null instead of waiting for it. */
+    internal suspend fun searchEpisodeIndex(wait: Boolean): BrinkSearchPolicy.EpisodeIndex? {
+        val key = BrinkStorage.playbackRevision().library to BrinkStorage.restoreEpoch()
+        BrinkSearchPolicy.episodeIndex(key.first, key.second)?.let { return it }
+        // One build at a time: one for an older revision finishes first, and its completion asks Search to rank
+        // again, which then brings the index up to date (only the shows that changed).
+        val build = searchIndexBuild?.takeIf { it.isActive } ?: viewModelScope.async(Dispatchers.IO) {
+            // Not one read of the whole library: a refresh may write shows meanwhile. Each show is read in one
+            // transaction, and a show written after its read is picked up by the next build (its fingerprint).
+            val app = getApplication<Application>()
+            val job = currentCoroutineContext()
+            val check = {
+                job.ensureActive()
+                brinkCheck(!BrinkStorage.restoring && key.second == BrinkStorage.restoreEpoch(), R.string.brink_ui2_library_changed_loading)
+            }
+            check()
+            BrinkSearchPolicy.buildEpisodeIndex(key.first, key.second, BrinkCatalogStore.searchShows(app),
+                { id -> BrinkCatalogStore.browsePreviews(app, showId = id, checkCurrent = check) }, check)
+        }.also { started ->
+            searchIndexBuild = started
+            started.invokeOnCompletion { failure ->
+                if (failure == null) viewModelScope.launch(Dispatchers.Main) { if (searchIndexBuild === started) searchIndexReady.intValue++ }
+            }
+        }
+        // Same restore epoch only: a restore replaces the library, so nothing of the old one may answer.
+        return BrinkSearchPolicy.latestEpisodeIndex()?.takeIf { it.epoch == key.second && !it.overflow }
+            ?: if (wait) build.await() else null
+    }
+
+    /** Search opened: start building while the listener types the first query. */
+    internal fun prepareSearchIndex() {
+        viewModelScope.launch { runCatching { searchEpisodeIndex(wait = false) } }
+    }
+
+    /** Search closed: stop any index build and drop the indexes. */
+    internal fun releaseSearchIndex() {
+        searchIndexBuild?.cancel()
+        searchIndexBuild = null
+        BrinkSearchPolicy.clearIndex()
+    }
+
     internal suspend fun <T> readCatalog(action: (Application, () -> Unit) -> T): T = withContext(Dispatchers.IO) {
         val job = currentCoroutineContext()
         val epoch = BrinkStorage.restoreEpoch()

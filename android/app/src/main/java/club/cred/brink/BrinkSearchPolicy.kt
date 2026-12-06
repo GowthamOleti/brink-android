@@ -13,7 +13,30 @@ internal object BrinkSearchPolicy {
     private val whitespace = Regex("\\s+")
     fun requestKey(query: String): String = query.trim().replace(whitespace, " ").lowercase(Locale.ROOT)
 
-    fun normalizedText(value: String): String {
+    fun normalizedText(value: String): String = asciiNormalized(value) ?: foldedText(value)
+
+    /**
+     * [foldedText] for the common case, in one pass and one allocation: ASCII plus the punctuation podcast feeds
+     * use most (curly quotes, dashes, ellipsis, no-break space), all of which only break words there too. Search
+     * normalizes every library episode's title and description, and the general path's per-character strings
+     * kept the collector busy enough to stall typing on a 4 GB phone. Null hands anything else to [foldedText].
+     */
+    private fun asciiNormalized(value: String): String? {
+        val out = StringBuilder(value.length)
+        var pendingSpace = false
+        for (char in value) {
+            when {
+                char in 'a'..'z' || char in '0'..'9' -> { if (pendingSpace) out.append(' '); pendingSpace = false; out.append(char) }
+                char in 'A'..'Z' -> { if (pendingSpace) out.append(' '); pendingSpace = false; out.append(char + 32) }
+                char.code < 128 || char in wordBreaks -> pendingSpace = out.isNotEmpty()
+                else -> return null
+            }
+        }
+        return out.toString()
+    }
+    private const val wordBreaks = "\u00A0\u2010\u2011\u2012\u2013\u2014\u2018\u2019\u201A\u201C\u201D\u201E\u2022\u2026"
+
+    internal fun foldedText(value: String): String {
         val folded = StringBuilder()
         var latinBase = false
         Normalizer.normalize(value, Normalizer.Form.NFKC).codePoints().forEach { cp ->
@@ -66,8 +89,97 @@ internal object BrinkSearchPolicy {
         val slots: Map<String, ShowSlot>)
     private val cachedIndex = AtomicReference<Index?>()
 
-    /** Release the library-sized index when Search closes or memory is tight; it rebuilds on demand. */
-    fun clearIndex() { cachedIndex.set(null) }
+    /**
+     * The library's episodes as normalized search text only, in catalog order, for one library revision. Search
+     * used to decode and normalize every saved episode again after each pause in typing; on a 4 GB phone with a
+     * few hundred shows that took seconds and churned the collector enough to stall the keyboard into an ANR.
+     * Built once per Search visit, it holds no Episode or ID (the matches are read back by position) and only the
+     * [searchedDescription] of each episode: a few MB for most libraries, about 20 MB for 80,000 episodes. Each
+     * show's run is kept with its [EpisodeShow.fingerprint], so a feed refresh rebuilds only the shows whose episodes
+     * changed. A library too large for [EPISODE_INDEX_MAX_CHARS] is marked [overflow] and searched by streaming.
+     */
+    internal class EpisodeIndex(val library: Long, val epoch: Long, val showIds: Array<String>,
+        val fingerprints: Array<String>, val starts: IntArray, val shows: IntArray, val titles: Array<String>,
+        val showTitles: Array<String>, val descriptions: Array<String>, val publishedAt: LongArray, val overflow: Boolean) {
+        val size: Int get() = titles.size
+        fun end(show: Int): Int = if (show + 1 < starts.size) starts[show + 1] else titles.size
+        /** Episode [at] as its show and its position in that show's saved list, which [fingerprints] pins. */
+        fun ref(at: Int): EpisodeRef = shows[at].let { EpisodeRef(showIds[it], fingerprints[it], at - starts[it]) }
+    }
+    /** An indexed episode: [position] in show [showId]'s saved episode list, valid while its [fingerprint] is. */
+    internal data class EpisodeRef(val showId: String, val fingerprint: String, val position: Int)
+    /** A show with saved episodes; [fingerprint] changes whenever its episode list does. */
+    internal data class EpisodeShow(val id: String, val fingerprint: String)
+    private val cachedEpisodes = AtomicReference<EpisodeIndex?>()
+
+    fun episodeIndex(library: Long, epoch: Long): EpisodeIndex? =
+        cachedEpisodes.get()?.takeIf { it.library == library && it.epoch == epoch }
+
+    /** The last built index, for any library revision. */
+    fun latestEpisodeIndex(): EpisodeIndex? = cachedEpisodes.get()
+
+    /** [shows] in catalog order; [episodes] reads one show's episodes, and is called only for shows that changed. */
+    fun buildEpisodeIndex(library: Long, epoch: Long, shows: List<EpisodeShow>, episodes: (String) -> Sequence<Episode>,
+        checkActive: () -> Unit = {}, maxChars: Long = EPISODE_INDEX_MAX_CHARS): EpisodeIndex {
+        val previous = cachedEpisodes.get()?.takeIf { it.epoch == epoch && !it.overflow }
+        val reusable = HashMap<String, Int>()
+        previous?.showIds?.forEachIndexed { at, id -> reusable[id] = at }
+        val starts = IntArray(shows.size)
+        val owners = ArrayList<Int>()
+        val titles = ArrayList<String>()
+        val showTitles = ArrayList<String>()
+        val descriptions = ArrayList<String>()
+        val published = ArrayList<Long>()
+        val shared = HashMap<String, String>()
+        var chars = 0L
+        for ((slot, show) in shows.withIndex()) {
+            checkActive()
+            starts[slot] = titles.size
+            val old = reusable[show.id]?.takeIf { previous!!.fingerprints[it] == show.fingerprint }
+            if (old != null) {
+                for (at in previous!!.starts[old] until previous.end(old)) {
+                    owners += slot; titles += previous.titles[at]
+                    showTitles += previous.showTitles[at]; descriptions += previous.descriptions[at]; published += previous.publishedAt[at]
+                    chars += previous.titles[at].length + previous.descriptions[at].length
+                }
+            } else for (episode in episodes(show.id)) {
+                checkActive()
+                val title = normalizedText(episode.title)
+                val description = searchedDescription(episode.description)
+                // One show's episodes share their show title, so it is kept once.
+                val showTitle = normalizedText(episode.showTitle).let { shared.getOrPut(it) { it } }
+                owners += slot; titles += title; showTitles += showTitle
+                descriptions += description; published += episode.publishedAt
+                chars += title.length + description.length
+            }
+            if (chars > maxChars) {
+                return EpisodeIndex(library, epoch, emptyArray(), emptyArray(), IntArray(0), IntArray(0), emptyArray(),
+                    emptyArray(), emptyArray(), LongArray(0), overflow = true).also(cachedEpisodes::set)
+            }
+        }
+        checkActive()
+        return EpisodeIndex(library, epoch, Array(shows.size) { shows[it].id }, Array(shows.size) { shows[it].fingerprint },
+            starts, owners.toIntArray(), titles.toTypedArray(), showTitles.toTypedArray(),
+            descriptions.toTypedArray(), published.toLongArray(), overflow = false).also(cachedEpisodes::set)
+    }
+
+    /**
+     * The part of a description search looks through: its first [DESCRIPTION_SEARCH_LENGTH] normalized
+     * characters, ending on a whole word. Library search held every episode's description in memory, and the
+     * openings name the guests and topics; the rest cost a 4 GB phone tens of MB in a large library.
+     */
+    internal fun searchedDescription(description: String): String {
+        val text = normalizedText(if (description.length > DESCRIPTION_SEARCH_LENGTH * 2) description.substring(0, DESCRIPTION_SEARCH_LENGTH * 2) else description)
+        if (text.length <= DESCRIPTION_SEARCH_LENGTH) return text
+        val cut = text.lastIndexOf(' ', DESCRIPTION_SEARCH_LENGTH)
+        return text.substring(0, if (cut > 0) cut else DESCRIPTION_SEARCH_LENGTH)
+    }
+
+    /** Release the library-sized indexes when Search closes or memory is tight; they rebuild on demand. */
+    fun clearIndex() {
+        cachedIndex.set(null)
+        cachedEpisodes.set(null)
+    }
 
     private fun hasWord(text: String, word: String): Boolean {
         var from = 0
@@ -128,7 +240,7 @@ internal object BrinkSearchPolicy {
             }
             val episodes = if (!includeEpisodes) old?.episodes else old?.episodes ?: show.episodes.map { episode ->
                 checkActive()
-                EpisodeEntry(episode, normalizedText(episode.title), normalizedText(episode.showTitle), normalizedText(episode.description), entry.category)
+                EpisodeEntry(episode, normalizedText(episode.title), normalizedText(episode.showTitle), searchedDescription(episode.description), entry.category)
             }
             slots[show.id] = ShowSlot(show, entry, episodes)
         }
@@ -162,8 +274,15 @@ internal object BrinkSearchPolicy {
 
     private fun withoutArticle(value: String): String = value.removePrefix("the ")
 
+    /** Whether [results] looks through episodes for [query]: one Latin letter would match nearly all of them. */
+    fun searchesEpisodes(query: String): Boolean {
+        val normalized = normalizedText(query)
+        return normalized.codePointCount(0, normalized.length) >= 2 || normalized.codePoints().anyMatch { it > 127 }
+    }
+
     fun results(query: String, category: String, catalog: List<Show>, followed: Set<String>,
         remote: List<Show>, episodeSource: (() -> Sequence<Episode>)? = null, correction: String? = null,
+        episodeIndex: EpisodeIndex? = null, readEpisodes: ((List<EpisodeRef>) -> List<Episode>)? = null,
         checkActive: () -> Unit = {}): BrinkSearchResults {
         val normalized = normalizedText(query)
         val alias = correction?.let(::normalizedText)?.takeIf { it.isNotBlank() && it != normalized }
@@ -172,7 +291,7 @@ internal object BrinkSearchPolicy {
         fun accepts(value: String) = category == "All" || value.contains(genre)
         fun identity(show: Show) = show.feedUrl.trim().ifBlank { show.id }
         val savedByFeed = catalog.associateBy(::identity)
-        val includeEpisodes = normalized.codePointCount(0, normalized.length) >= 2 || normalized.codePoints().anyMatch { it > 127 }
+        val includeEpisodes = searchesEpisodes(query)
         val local = index(catalog, includeEpisodes && episodeSource == null, checkActive)
         val tokens = normalizedTokens(normalized)
         val aliasTokens = alias?.let(::normalizedTokens).orEmpty()
@@ -202,46 +321,76 @@ internal object BrinkSearchPolicy {
             }
         }
         val shows = (0..2).flatMap { tiers[it].orEmpty() }
-        val episodeEntries = when {
-            !includeEpisodes -> emptySequence()
-            episodeSource == null -> local.episodes.asSequence()
-            else -> episodeSource().mapNotNull { episode ->
-                checkActive()
-                val genreKey = local.slots[episode.showId]?.entry?.category.orEmpty()
-                if (!accepts(genreKey)) null else EpisodeEntry(episode, normalizedText(episode.title),
-                    normalizedText(episode.showTitle), normalizedText(episode.description), genreKey)
-            }
-        }
         // Two letters are a substring of nearly every description; only titles match that early.
         val matchDescriptions = normalized.codePointCount(0, normalized.length) >= DESCRIPTION_MATCH_MIN_LENGTH
-        // Keep only the best EPISODE_RESULT_LIMIT matches (same order as a stable full sort) so memory
-        // stays bounded however large the library or short the query; count every match for the heading.
-        val order = compareByDescending<RankedEpisode> { it.score }.thenByDescending { it.episode.publishedAt }.thenBy { it.index }
-        val kept = java.util.PriorityQueue(EPISODE_RESULT_LIMIT + 1, order.reversed())
-        var matches = 0
-        episodeEntries.filter { accepts(it.category) }.forEachIndexed { index, entry ->
-            checkActive()
-            val titlePhrase = entry.title.contains(normalized) || compact != null && compactIndexOf(entry.title, compact) >= 0
-            val showPhrase = entry.showTitle.contains(normalized) || compact != null && compactIndexOf(entry.showTitle, compact) >= 0
-            val descriptionPhrase = matchDescriptions && entry.description.contains(normalized)
-            val allTokens = tokens.isNotEmpty() && tokens.all(entry::containsWord)
+        fun containsWord(title: String, showTitle: String, description: String, word: String) =
+            hasWord(title, word) || hasWord(showTitle, word) || hasWord(description, word)
+        /** The episode's score, or 0 when it does not match. */
+        fun episodeScore(title: String, showTitle: String, description: String): Int {
+            val titlePhrase = title.contains(normalized) || compact != null && compactIndexOf(title, compact) >= 0
+            val showPhrase = showTitle.contains(normalized) || compact != null && compactIndexOf(showTitle, compact) >= 0
+            val descriptionPhrase = matchDescriptions && description.contains(normalized)
+            val allTokens = tokens.isNotEmpty() && tokens.all { containsWord(title, showTitle, description, it) }
             // The spelling fix only widens the net; it scores below the words as typed.
             val aliasMatch = !titlePhrase && !showPhrase && !descriptionPhrase && !allTokens && alias != null &&
-                (entry.title.contains(alias) || entry.showTitle.contains(alias) || aliasTokens.isNotEmpty() && aliasTokens.all(entry::containsWord))
-            if (!titlePhrase && !showPhrase && !descriptionPhrase && !allTokens && !aliasMatch) return@forEachIndexed
-            val score = (if (aliasMatch && entry.title.contains(alias!!)) 300 else 0) + (if (entry.title == normalized) 1000 else 0) + (if (entry.title.startsWith(normalized)) 650 else 0) +
+                (title.contains(alias) || showTitle.contains(alias) || aliasTokens.isNotEmpty() && aliasTokens.all { containsWord(title, showTitle, description, it) })
+            if (!titlePhrase && !showPhrase && !descriptionPhrase && !allTokens && !aliasMatch) return 0
+            // Every match scores at least 1, so 0 can mean no match.
+            return 1 + (if (aliasMatch && title.contains(alias!!)) 300 else 0) + (if (title == normalized) 1000 else 0) + (if (title.startsWith(normalized)) 650 else 0) +
                 (if (titlePhrase) 400 else 0) + (if (showPhrase) 180 else 0) + (if (descriptionPhrase) 60 else 0)
+        }
+        // Keep only the best EPISODE_RESULT_LIMIT matches (same order as a stable full sort) so memory
+        // stays bounded however large the library or short the query; count every match for the heading.
+        val order = compareByDescending<RankedEpisode> { it.score }.thenByDescending { it.publishedAt }.thenBy { it.index }
+        val kept = java.util.PriorityQueue(EPISODE_RESULT_LIMIT + 1, order.reversed())
+        var matches = 0
+        fun keep(ranked: RankedEpisode) {
             matches++
-            kept.add(RankedEpisode(entry.episode, score, index))
+            kept.add(ranked)
             if (kept.size > EPISODE_RESULT_LIMIT) kept.poll()
         }
-        val episodes = kept.sortedWith(order).map { it.episode }.distinctBy { it.id }
+        val indexed = episodeIndex?.takeIf { includeEpisodes && !it.overflow && readEpisodes != null }
+        val episodes = if (indexed != null) {
+            val genres = Array(indexed.showIds.size) { local.slots[indexed.showIds[it]]?.entry?.category.orEmpty() }
+            val acceptedShows = BooleanArray(genres.size) { accepts(genres[it]) }
+            var accepted = 0
+            for (at in 0 until indexed.size) {
+                if (at and 255 == 0) checkActive()
+                if (!acceptedShows[indexed.shows[at]]) continue
+                val score = episodeScore(indexed.titles[at], indexed.showTitles[at], indexed.descriptions[at])
+                if (score > 0) keep(RankedEpisode(null, at, score, indexed.publishedAt[at], accepted))
+                accepted++
+            }
+            val best = kept.sortedWith(order)
+            readEpisodes!!(best.map { indexed.ref(it.position) })
+        } else {
+            val episodeEntries = when {
+                !includeEpisodes -> emptySequence()
+                episodeSource == null -> local.episodes.asSequence()
+                else -> episodeSource().mapNotNull { episode ->
+                    checkActive()
+                    val genreKey = local.slots[episode.showId]?.entry?.category.orEmpty()
+                    if (!accepts(genreKey)) null else EpisodeEntry(episode, normalizedText(episode.title),
+                        normalizedText(episode.showTitle), searchedDescription(episode.description), genreKey)
+                }
+            }
+            episodeEntries.filter { accepts(it.category) }.forEachIndexed { index, entry ->
+                checkActive()
+                val score = episodeScore(entry.title, entry.showTitle, entry.description)
+                if (score > 0) keep(RankedEpisode(entry.episode, index, score, entry.episode.publishedAt, index))
+            }
+            kept.sortedWith(order).map { it.episode!! }
+        }.distinctBy { it.id }
         return BrinkSearchResults(shows, episodes, episodeMatches = maxOf(matches, episodes.size))
     }
 
-    private class RankedEpisode(val episode: Episode, val score: Int, val index: Int)
+    /** [episode] is null for an [EpisodeIndex] match, which is read back by [position] once ranked. */
+    private class RankedEpisode(val episode: Episode?, val position: Int, val score: Int, val publishedAt: Long, val index: Int)
     internal const val EPISODE_RESULT_LIMIT = 200
+    /** About 24 MB of (mostly Latin-1) text: some 90,000 episodes. Larger libraries search by streaming. */
+    internal const val EPISODE_INDEX_MAX_CHARS = 24_000_000L
     internal const val DESCRIPTION_MATCH_MIN_LENGTH = 3
+    internal const val DESCRIPTION_SEARCH_LENGTH = 200
     /** Shorter runs ("abc") would match across the word breaks of nearly any title. */
     internal const val COMPACT_MATCH_MIN_LENGTH = 5
     private const val FUZZY_SHOW_MIN = .6f
