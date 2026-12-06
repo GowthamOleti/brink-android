@@ -329,12 +329,14 @@ internal fun BrinkPlaylistGrid(
                 Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                     Text(stringResource(R.string.brink_playlist_suggestions), Modifier.semantics { heading() },
                         style = MaterialTheme.typography.titleSmallEmphasized)
+                    val plusPaywall = LocalBrinkPlusPaywall.current
+                    val smartAllowed = { brinkPlusAllows(plusPaywall, BrinkPlusFeature.SmartPlaylists) }
                     if (empty) {
                         BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
                             templates.forEach { template ->
                                 val name = stringResource(template.title)
                                 ListItem(
-                                    onClick = { if (writable) model.saveSmartPlaylist(null, name, template.rules) },
+                                    onClick = { if (writable && smartAllowed()) model.saveSmartPlaylist(null, name, template.rules) },
                                     leadingContent = { Icon(template.icon, null) },
                                     trailingContent = { Icon(BrinkSymbols.Add, null) },
                                     content = { Text(name) },
@@ -348,7 +350,7 @@ internal fun BrinkPlaylistGrid(
                             items(templates.size) { index ->
                                 val template = templates[index]
                                 val name = stringResource(template.title)
-                                BrinkActionPill(onClick = { model.saveSmartPlaylist(null, name, template.rules) }, enabled = writable,
+                                BrinkActionPill(onClick = { if (smartAllowed()) model.saveSmartPlaylist(null, name, template.rules) }, enabled = writable,
                                     label = { Text(name) }, leadingIcon = { Icon(template.icon, null, Modifier.size(18.dp)) })
                             }
                         }

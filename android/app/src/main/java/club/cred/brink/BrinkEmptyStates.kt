@@ -6,11 +6,6 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings as AndroidSettings
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -30,6 +25,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import androidx.graphics.shapes.RoundedPolygon
 import kotlin.math.roundToInt
 
@@ -130,16 +126,38 @@ private class BrinkListPlace {
     }
 }
 
+/** One swing from side to side; the sway goes back and forth for as long as the empty state is shown. */
+private const val EmptySwayMs = 4200
+/**
+ * Pause between sway updates, about 28 a second. The page is the frosted toolbar's blur source, so every update
+ * re-renders that blur; the slow swing looks the same at this rate and costs about a third of a full-rate one.
+ */
+private const val EmptySwayStepMs = 28L
+private val EmptySwayEasing = FastOutSlowInEasing
+
+/** The sway at [elapsedMs]: -1 to 1 and back, eased at each end. */
+internal fun brinkEmptySway(elapsedMs: Long): Float {
+    val phase = (elapsedMs % (EmptySwayMs * 2L)).toFloat() / EmptySwayMs
+    return if (phase < 1f) -1f + 2f * EmptySwayEasing.transform(phase) else 1f - 2f * EmptySwayEasing.transform(phase - 1f)
+}
+
 @Composable
 private fun BrinkEmptyShapes(icon: ImageVector, style: BrinkEmptyStyle, compact: Boolean) {
     val (container, ink) = brinkPastelPair(style.pastel)
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
-    var animate by remember { mutableStateOf(false) }
+    val sway = remember { mutableFloatStateOf(0f) }
     LaunchedEffect(decorative) {
-        animate = decorative && (coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) > 0f
+        if (!decorative || (coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) <= 0f) {
+            sway.floatValue = 0f
+            return@LaunchedEffect
+        }
+        // Start mid-swing, where the shapes already rest, so the first update does not jump.
+        val start = withFrameMillis { it } - EmptySwayMs / 2
+        while (true) {
+            sway.floatValue = brinkEmptySway(withFrameMillis { it } - start)
+            delay(EmptySwayStepMs)
+        }
     }
-    val sway = if (animate) rememberInfiniteTransition(label = "Empty state").animateFloat(-1f, 1f,
-        infiniteRepeatable(tween(4200, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "Empty state sway") else null
     val size = if (compact) 72.dp else 120.dp
     val main = style.shape.toShape()
     val (firstPolygon, secondPolygon) = style.accents
@@ -148,15 +166,15 @@ private fun BrinkEmptyShapes(icon: ImageVector, style: BrinkEmptyStyle, compact:
     val firstColor = brinkPastelAccent(style.pastel + 1)
     val secondColor = brinkPastelAccent(style.pastel + 3)
     Box(Modifier.size(size * 1.4f).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-        Box(Modifier.size(size).graphicsLayer { rotationZ = (sway?.value ?: 0f) * 10f }.background(container, main))
+        Box(Modifier.size(size).graphicsLayer { rotationZ = sway.floatValue * 10f }.background(container, main))
         Icon(icon, null, Modifier.size(size * .4f), tint = ink)
         Box(Modifier.align(Alignment.TopEnd).padding(size * .05f).size(size * .32f).graphicsLayer {
-            val swing = sway?.value ?: 0f
+            val swing = sway.floatValue
             translationY = swing * size.toPx() * .03f
             rotationZ = 12f - swing * 24f
         }.background(firstColor, first))
         Box(Modifier.align(Alignment.BottomStart).padding(size * .08f).size(size * .22f).graphicsLayer {
-            val swing = sway?.value ?: 0f
+            val swing = sway.floatValue
             translationY = -swing * size.toPx() * .025f
             rotationZ = swing * 30f
         }.background(secondColor, second))

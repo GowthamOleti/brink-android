@@ -13,6 +13,7 @@
         <exclude domain="sharedpref" path="brink-download-enqueue.xml" />
         <exclude domain="sharedpref" path="brink-drive.xml" />
         <exclude domain="sharedpref" path="brink-account.xml" />
+        <exclude domain="sharedpref" path="brink-plus.xml" />
         <exclude domain="database" path="exoplayer_internal.db" />
         <exclude domain="database" path="exoplayer_internal.db-wal" />
         <exclude domain="database" path="exoplayer_internal.db-shm" />
@@ -22,6 +23,7 @@
         <exclude domain="sharedpref" path="brink-download-enqueue.xml" />
         <exclude domain="sharedpref" path="brink-drive.xml" />
         <exclude domain="sharedpref" path="brink-account.xml" />
+        <exclude domain="sharedpref" path="brink-plus.xml" />
         <exclude domain="database" path="exoplayer_internal.db" />
         <exclude domain="database" path="exoplayer_internal.db-wal" />
         <exclude domain="database" path="exoplayer_internal.db-shm" />

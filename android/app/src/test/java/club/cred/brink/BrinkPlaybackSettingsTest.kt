@@ -107,7 +107,7 @@ class BrinkPlaybackSettingsTest {
         assertEquals(latestGlobal.copy(speed = 1.5f), savedGlobal)
 
         val show = BrinkShowPreferences(customPlayback = true, speed = 2f, skipBackSeconds = 15)
-        val latestShow = show.copy(skipForwardSeconds = 60, notifications = true)
+        val latestShow = show.copy(skipForwardSeconds = 60, notifications = false)
         val savedShow = latestShow.withPlaybackEdits(show, show.copy(skipIntroSeconds = 15))
         assertEquals(latestShow.copy(skipIntroSeconds = 15), savedShow)
         assertEquals(2f, BrinkPlaybackSettingsPolicy.effective(savedShow, savedGlobal).speed)

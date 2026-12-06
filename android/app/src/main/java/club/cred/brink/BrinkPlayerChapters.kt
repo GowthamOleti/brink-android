@@ -197,6 +197,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
             val cleared = if (state.chaptersEpisodeId == episode.id) state.skippedChapters else emptySet()
             val start = progress.current?.takeIf { BrinkPublisherAdPolicy.marked(it.title) && it.startMs !in cleared &&
                 progress.next?.let { next -> !BrinkPublisherAdPolicy.marked(next.title) && next.startMs !in cleared } == true }?.startMs
+            val plusPaywall = LocalBrinkPlusPaywall.current
             val adAction = state.connected && state.current?.id == episode.id && (adUndo != null || (!loading && start != null))
             val hasAds = remember(timeline) { timeline.chapters.any { BrinkPublisherAdPolicy.marked(it.title) } }
             // Rows like Settings, with their own container and ink: the lone tonal button showed as a blank white pill.
@@ -205,6 +206,8 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                 if (adAction) ListItem(
                     onClick = {
                         val undo = adUndo
+                        // Skipping a marked ad is Brink+; undoing a skip always works.
+                        if (undo == null && !brinkPlusAllows(plusPaywall, BrinkPlusFeature.AdSkipping)) return@ListItem
                         feedback(BrinkHaptic.Press)
                         adBusy = true
                         scope.launch {
@@ -222,7 +225,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                 if (hasAds) BrinkSettingsSwitch(stringResource(R.string.brink_publisher_ad_auto),
                     stringResource(R.string.brink_publisher_ad_auto_help), state.playbackSettings.skipPublisherAds,
                     state.loaded && !state.restoring && !state.loadFailed,
-                ) { value -> model.updatePlaybackSettings { it.copy(skipPublisherAds = value) } }
+                ) { value -> if (!value || brinkPlusAllows(plusPaywall, BrinkPlusFeature.AdSkipping)) model.updatePlaybackSettings { it.copy(skipPublisherAds = value) } }
             }
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false), state = listState,
                 contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space300),
@@ -266,7 +269,12 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 if (index == progress.index) Icon(Icons.Default.Check, stringResource(R.string.brink_ui_current_chapter_50309f))
                                 Checkbox(checked = included, enabled = state.chaptersEpisodeId == episode.id && !loading,
-                                    onCheckedChange = { value -> feedback(BrinkHaptic.Selection); model.setChapterIncluded(episode.id, chapter.startMs, value) },
+                                    onCheckedChange = { value ->
+                                        // Skipping chapters is Brink+; putting a skipped chapter back always works.
+                                        if (value || brinkPlusAllows(plusPaywall, BrinkPlusFeature.Chapters)) {
+                                            feedback(BrinkHaptic.Selection); model.setChapterIncluded(episode.id, chapter.startMs, value)
+                                        }
+                                    },
                                     // Checked means the chapter plays. The label used to name the action instead, so
                                     // TalkBack read "Skip <chapter>, checked" for a chapter that will play.
                                     modifier = Modifier.semantics { contentDescription = playChapterLabel })

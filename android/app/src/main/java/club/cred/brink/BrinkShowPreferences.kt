@@ -6,7 +6,13 @@ import org.json.JSONObject
 enum class BrinkShowSortOrder { Newest, Oldest }
 
 data class BrinkShowPreferences(
-    val priority: Boolean = false, val notifications: Boolean = false,
+    val priority: Boolean = false,
+    /**
+     * New-episode alerts for a followed show: on unless the listener turns the bell off, as on iPhone.
+     * Saved as `episodeAlerts`. The older `notifications` key meant opt-in (off unless turned on) and
+     * could not tell "never touched" from "turned off", so it is no longer read.
+     */
+    val notifications: Boolean = true,
     val customPlayback: Boolean = false, val speed: Float = 1f,
     val skipSilence: Boolean = false, val volumeBoost: Boolean = false,
     val skipBackSeconds: Int = 30, val skipForwardSeconds: Int = 30,
@@ -29,21 +35,21 @@ data class BrinkShowPreferences(
         require(skipBackSeconds in 5..120 && skipForwardSeconds in 5..120) { "Skip interval must be between 5 and 120 seconds" }
         require(skipIntroSeconds in 0..600 && skipOutroSeconds in 0..600) { "Intro/outro skip must be at most 600 seconds" }
     }
-    internal fun json(): JSONObject = JSONObject().put("priority", priority).put("notifications", notifications)
+    internal fun json(): JSONObject = JSONObject().put("priority", priority).put("episodeAlerts", notifications)
         .put("customPlayback", customPlayback).put("speed", speed).put("skipSilence", skipSilence).put("volumeBoost", volumeBoost)
         .put("skipBackSeconds", skipBackSeconds).put("skipForwardSeconds", skipForwardSeconds)
         .put("skipIntroSeconds", skipIntroSeconds).put("skipOutroSeconds", skipOutroSeconds).put("resumeRewind", resumeRewind)
         .put("sortOrder", sortOrder.name).put("includeCompleted", includeCompleted).put("autoDownload", autoDownload).put("trimMode", trimMode.name).put("customSkipIntervals", customSkipIntervals).apply { autoDownloadLimit?.let { put("autoDownloadLimit", it) } }
     companion object {
         internal fun decode(json: JSONObject): BrinkShowPreferences {
-            val booleans = listOf("priority", "notifications", "customPlayback", "skipSilence", "volumeBoost", "resumeRewind", "includeCompleted", "autoDownload", "customSkipIntervals")
+            val booleans = listOf("priority", "notifications", "episodeAlerts", "customPlayback", "skipSilence", "volumeBoost", "resumeRewind", "includeCompleted", "autoDownload", "customSkipIntervals")
             booleans.forEach { require(!json.has(it) || json.get(it) is Boolean) { "Invalid show preference $it" } }
             listOf("autoDownloadLimit", "skipBackSeconds", "skipForwardSeconds", "skipIntroSeconds", "skipOutroSeconds").forEach {
                 if (json.has(it)) { val n = json.get(it); require(n is Number && n.toDouble() == n.toInt().toDouble()) { "Invalid show preference $it" } }
             }
             require(!json.has("speed") || json.get("speed") is Number)
             require(!json.has("trimMode") || json.get("trimMode") is String) { "Invalid trim mode" }
-            return BrinkShowPreferences(json.optBoolean("priority", false), json.optBoolean("notifications", false),
+            return BrinkShowPreferences(json.optBoolean("priority", false), json.optBoolean("episodeAlerts", true),
                 json.optBoolean("customPlayback", false), json.optDouble("speed", 1.0).toFloat(),
                 json.optBoolean("skipSilence", false), json.optBoolean("volumeBoost", false),
                 json.optInt("skipBackSeconds", 30), json.optInt("skipForwardSeconds", 30),

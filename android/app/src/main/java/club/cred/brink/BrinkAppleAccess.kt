@@ -150,6 +150,7 @@ internal class BrinkAppleAccessViewModel(
         try {
             val active = withContext(Dispatchers.IO) { api.access(current) }
             mutableState.value = mutableState.value.copy(active = active, message = null)
+            BrinkPlusAccess.reportApple(active)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (failure: Exception) {
@@ -328,6 +329,8 @@ internal class BrinkAppleAccessViewModel(
         signedInJustNow = false
         withContext(Dispatchers.IO) { vault.clear() }
         session = null
+        // Without an Apple session, iPhone Brink+ no longer unlocks this device.
+        BrinkPlusAccess.reportApple(false)
     }
 
     private fun runRequest(action: suspend () -> Unit) {

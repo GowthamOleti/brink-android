@@ -13,4 +13,5 @@
     <exclude domain="sharedpref" path="brink-download-enqueue.xml" />
         <exclude domain="sharedpref" path="brink-drive.xml" />
         <exclude domain="sharedpref" path="brink-account.xml" />
+        <exclude domain="sharedpref" path="brink-plus.xml" />
 </full-backup-content>

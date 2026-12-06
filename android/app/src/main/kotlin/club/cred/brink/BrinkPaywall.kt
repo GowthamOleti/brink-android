@@ -11,6 +11,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -32,12 +33,27 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-internal val brinkPlayPaywall: BrinkPaywallContent? = { onClose, openAppleAccess ->
-    BrinkPaywall(onClose, openAppleAccess)
+internal val brinkPlayPaywall: BrinkPaywallContent? = { feature, onClose, openAppleAccess ->
+    BrinkPaywall(feature, onClose, openAppleAccess)
 }
 
+/** Brink+ features lock only in builds that can sell it, or when `-Pbrink.previewPlusLocks=true` previews the locks. */
+internal val brinkPlusLocksFeatures: Boolean =
+    BuildConfig.PLAY_BILLING_PUBLIC_KEY.isNotEmpty() || BuildConfig.PLUS_PREVIEW_LOCKS
+
+/**
+ * Keeps app-wide Brink+ access current while the app is open: Play ownership on every resume (it notices expiry,
+ * refunds and pauses) and iPhone access once per launch. Both report into [BrinkPlusAccess].
+ */
+internal val brinkPlusAccessMonitor: (@Composable () -> Unit)? = if (!brinkPlusLocksFeatures) null else { {
+    val billing: BrinkPlayBillingViewModel = viewModel()
+    val apple: BrinkAppleAccessViewModel = viewModel()
+    LaunchedEffect(Unit) { apple.refresh() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { billing.refresh() }
+} }
+
 @Composable
-private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
+private fun BrinkPaywall(feature: BrinkPlusFeature?, onClose: () -> Unit, openAppleAccess: () -> Unit) {
     val billing: BrinkPlayBillingViewModel = viewModel()
     val play by billing.state.collectAsStateWithLifecycle()
     val apple: BrinkAppleAccessViewModel = viewModel()
@@ -93,7 +109,7 @@ private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
                 ) {
                     Icon(Icons.Default.Close, stringResource(R.string.brink_plus_close))
                 }
-                BrinkPaywallHero(active)
+                BrinkPaywallHero(active, feature)
                 if (showPlans) {
                     BrinkPaywallPlans(play.prices, selected, play.refreshing || play.checkout) {
                         feedback(BrinkHaptic.Selection)
@@ -169,7 +185,7 @@ private fun BrinkPaywallCheckout(disclosure: String, busy: Boolean, enabled: Boo
 }
 
 @Composable
-private fun BrinkPaywallHero(active: Boolean) {
+private fun BrinkPaywallHero(active: Boolean, feature: BrinkPlusFeature?) {
     val (peach, ink) = brinkPastelPair(1)
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -182,11 +198,28 @@ private fun BrinkPaywallHero(active: Boolean) {
             Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
                 Text(stringResource(R.string.brink_plus), Modifier.semantics { heading() },
                     style = MaterialTheme.typography.displayMediumEmphasized)
-                Text(stringResource(if (active) R.string.brink_plus_thanks else R.string.brink_plus_headline),
-                    style = MaterialTheme.typography.headlineSmallEmphasized)
+                Text(stringResource(when {
+                        active -> R.string.brink_plus_thanks
+                        feature != null -> feature.title
+                        else -> R.string.brink_plus_headline
+                    }), style = MaterialTheme.typography.headlineSmallEmphasized)
                 if (!active) {
                     Text(stringResource(R.string.brink_plus_description), style = MaterialTheme.typography.bodyLarge)
+                    BrinkPaywallBenefits()
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkPaywallBenefits() {
+    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
+        for (benefit in listOf(R.string.brink_plus_benefit_stats, R.string.brink_plus_benefit_library,
+            R.string.brink_plus_benefit_listening, R.string.brink_plus_benefit_icons)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(20.dp))
+                Text(stringResource(benefit), style = MaterialTheme.typography.bodyLarge)
             }
         }
     }

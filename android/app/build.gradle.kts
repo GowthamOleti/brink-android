@@ -12,6 +12,12 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// New-episode push. google-services.json comes from the Firebase console and must list the package
+// being built (club.cred.brink, and com.brinkpod.app for Play). Without the file the app still
+// builds and runs: it has no Firebase app, so it registers nowhere and keeps the hourly on-device check.
+val brinkFirebaseConfigured = file("google-services.json").exists()
+if (brinkFirebaseConfigured) apply(plugin = "com.google.gms.google-services")
+
 android {
     namespace = "club.cred.brink"
     compileSdk {
@@ -73,6 +79,9 @@ android {
             require(playBillingKey.isNotEmpty()) { "RevenueCat reporting needs Brink's Play Billing licensing public key." }
         }
         buildConfigField("String", "REVENUECAT_GOOGLE_PUBLIC_SDK_KEY", "\"${revenueCatKey.takeIf { playPackage }.orEmpty()}\"")
+        // Lock Brink+ features in a build without Brink's Play Billing key, to check the locks and paywall entry points.
+        buildConfigField("boolean", "PLUS_PREVIEW_LOCKS",
+            (providers.gradleProperty("brink.previewPlusLocks").orNull == "true").toString())
     }
 
     buildTypes {
@@ -156,6 +165,8 @@ dependencies {
     // On-device episode transcription with Gemini Nano (AICore); offered only where checkStatus allows it.
     implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
+    // New-episode push from the Brink notifications worker. Messaging only: no Analytics.
+    implementation("com.google.firebase:firebase-messaging:26.0.2")
     // QR codes for share links (encoder only; Apache 2.0, notice in assets/licenses/zxing).
     implementation("com.google.zxing:core:3.5.3")
     // Google Play in-app review prompt (Play decides whether it appears) and Engage "Continue listening".

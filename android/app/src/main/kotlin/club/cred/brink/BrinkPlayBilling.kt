@@ -265,6 +265,7 @@ internal class BrinkPlayBillingViewModel(application: Application) : AndroidView
             suspended = records.any { it.purchased && it.receipt.isSuspended },
             pending = records.any { it.receipt.purchaseState == Purchase.PurchaseState.PENDING },
         )
+        BrinkPlusAccess.reportPlay(mutableState.value.active, checked)
     }
 
     private suspend fun acknowledge(billing: BillingClient, purchases: List<BrinkPlayPurchase>) {
