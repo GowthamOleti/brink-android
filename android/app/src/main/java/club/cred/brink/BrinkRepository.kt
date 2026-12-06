@@ -133,12 +133,15 @@ class BrinkRepository(context: Context) {
             connection.setRequestProperty("User-Agent", "Brink-Android/1.0")
             connection.setRequestProperty("Accept", "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9")
             BrinkFeedCredentials.authorization(app, target)?.let { connection.setRequestProperty("Authorization", it) }
-            prior?.optString("etag")?.takeIf { it.isNotBlank() }?.let { connection.setRequestProperty("If-None-Match", it) }
+            val sentTag = prior?.optString("etag")
+            BrinkFeedValidators.ifNoneMatch(sentTag)?.let { connection.setRequestProperty("If-None-Match", it) }
             prior?.optString("modified")?.takeIf { it.isNotBlank() }?.let { connection.setRequestProperty("If-Modified-Since", it) }
             try {
                 register(connection)
                 val status = connection.responseCode
-                if (status == HttpURLConnection.HTTP_NOT_MODIFIED && prior != null) {
+                // Some hosts (NPR) ignore If-None-Match yet return the same tag; return before reading the body.
+                if (prior != null && (status == HttpURLConnection.HTTP_NOT_MODIFIED ||
+                        status == HttpURLConnection.HTTP_OK && BrinkFeedValidators.sameEntity(sentTag, connection.getHeaderField("ETag")))) {
                     checkCurrent()
                     return original
                 }
