@@ -25,12 +25,13 @@ class BrinkAutomaticDownloadsTest {
     private fun episode(id: String = "episode") = Episode(id, "show", "Episode", "Show", "", "https://example.invalid/$id.mp3", 60, "", 0)
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
+        drainBrinkPersistence()
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-extras", "brink-downloads").forEach {
             context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit()
         }
     }
-    @After fun teardown() { BrinkStorage.closeForTests() }
+    @After fun teardown() { drainBrinkPersistence(); BrinkStorage.closeForTests() }
     @Test fun manualRequestPromotesAutomaticFileWithoutDuplicatingAndProtectsItFromCleanup() {
         val downloads = BrinkDownloads(context)
         downloads.request(episode(), automatic = true, unmeteredOnly = true, expectedBytes = 10_000)

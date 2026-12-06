@@ -15,7 +15,6 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowDownloadManager
-import java.util.concurrent.TimeUnit
 import java.net.URI
 
 @RunWith(RobolectricTestRunner::class)
@@ -26,13 +25,13 @@ class BrinkDownloadManagementTest {
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
         // Download scheduling uses a process-wide executor that survives between Robolectric tests.
-        BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
+        drainBrinkPersistence()
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-downloads").forEach { context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit() }
         BrinkDownloadPlaybackProtection.update(emptySet())
     }
     @After fun teardown() {
-        BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
+        drainBrinkPersistence()
         BrinkDownloadPlaybackProtection.update(emptySet())
         BrinkStorage.closeForTests()
     }

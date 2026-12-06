@@ -360,7 +360,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             }
         }, state = pullState) {
     LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = brinkPageContentPadding()) {
-        item(key = "home-header") {
+        item(key = "home-header", contentType = "home-header") {
             var inboxMenu by remember { mutableStateOf(false) }
             val ink = if (smallLibrary || backdrop == null) MaterialTheme.colorScheme.onBackground
                 else if (backdrop.darkStatusIcons) Color.Black else Color.White
@@ -383,10 +383,10 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             InboxHeroRail(hero, state, model, listState, carouselState, openEpisode, show, play)
         } else if (heroLoading) item(key = "hero-loading", contentType = "hero") { InboxHeroSkeleton() }
         if (unfinished.isNotEmpty()) {
-            item(key = "continue-heading") { BrinkContinueListeningHeading(openContinueListening, afterCarousel = hero.isNotEmpty() || heroLoading) }
-            item(key = "continue-rail") { BrinkContinueListeningRail(unfinished, state, model, openEpisode, show, play) }
+            item(key = "continue-heading", contentType = "continue-heading") { BrinkContinueListeningHeading(openContinueListening, afterCarousel = hero.isNotEmpty() || heroLoading) }
+            item(key = "continue-rail", contentType = "continue-rail") { BrinkContinueListeningRail(unfinished, state, model, openEpisode, show, play) }
         }
-        if (state.followed.isNotEmpty()) item(key = "inbox-filters") {
+        if (state.followed.isNotEmpty()) item(key = "inbox-filters", contentType = "inbox-filters") {
             val hasShelvesAbove = hero.isNotEmpty() || heroLoading || unfinished.isNotEmpty()
             Box(Modifier.padding(top = if (hasShelvesAbove) BrinkSpacing.space400 else 0.dp, bottom = BrinkSpacing.space200)) {
                 BrinkInboxFilterBar(settings, scope, refinement, facet, rows?.counts.orEmpty(), rows?.facets.orEmpty(),
@@ -396,24 +396,24 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                     selectEpisodes = { selection.start() }, canSelect = rowCount > 0, customize = { customize = true })
             }
         }
-        if (selection.active) item(key = "inbox-selection") {
+        if (selection.active) item(key = "inbox-selection", contentType = "inbox-selection") {
             BrinkBulkSelectionBar(selection, state, model, visibleIds, onInboxArchive = {
                 model.archiveFromInbox(it)
                 selection.clear()
             })
         }
         when {
-            state.followed.isEmpty() -> item(key = "no-follows") {
+            state.followed.isEmpty() -> item(key = "no-follows", contentType = "no-follows") {
                 EmptyCollection(stringResource(R.string.brink_ui_your_next_good_listen_starts_here_7c52b1),
                     stringResource(R.string.brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec), Icons.Default.Podcasts,
                     centerInList = unfinished.isEmpty()) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_find_podcasts_6701cc), Icons.Default.Search, discover)
                 }
             }
-            rows == null -> item(key = "loading-releases") {
+            rows == null -> item(key = "loading-releases", contentType = "loading-releases") {
                 BrinkFeedSkeleton(settings.compact)
             }
-            rowCount == 0 -> item(key = "empty-filter") {
+            rowCount == 0 -> item(key = "empty-filter", contentType = "empty-filter") {
                 val refined = facet != null || refinement != BrinkInboxRefinement.All
                 val filtered = scope != BrinkInboxScope.All || refined
                 when {
@@ -471,11 +471,11 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                         }
                     }
                 }
-                if (visibleCount < rowCount) item(key = "inbox-more") {
+                if (visibleCount < rowCount) item(key = "inbox-more", contentType = "inbox-more") {
                     TextButton(onClick = { haptic(false); visibleCount = BrinkEpisodePaging.next(visibleCount, rowCount) }, modifier = Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
                         Text(stringResource(R.string.brink_label_load_more_releases_of, visibleCount, rowCount))
                     }
-                } else if (!smallLibrary) item(key = "inbox-end") {
+                } else if (!smallLibrary) item(key = "inbox-end", contentType = "inbox-end") {
                     Text(stringResource(R.string.brink_ui_that_s_it_for_now_852ea0), Modifier.fillMaxWidth().padding(BrinkSpacing.space200),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

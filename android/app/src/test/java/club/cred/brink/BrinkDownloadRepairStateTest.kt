@@ -31,6 +31,7 @@ class BrinkDownloadRepairStateTest {
     private fun save(state: BrinkDownloadRepairState) = BrinkStorage.write(context, root, BrinkDownloadRepair.encode(state).toString())
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
+        drainBrinkPersistence()
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-extras", "brink-downloads").forEach {
             context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit()
@@ -42,7 +43,7 @@ class BrinkDownloadRepairStateTest {
         nativeNonce(initial.id); save(initial)
     }
     @After fun cleanup() {
-        BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
+        drainBrinkPersistence(); BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
     }
     @Test fun all161RowsResumeIn32RowPagesAcrossProcessStorageReopens() {
         val visited = linkedSetOf<String>()
