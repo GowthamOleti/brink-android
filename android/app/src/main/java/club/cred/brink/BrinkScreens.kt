@@ -555,7 +555,10 @@ private val ShowToolbarHeight = 64.dp
 private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewModel, openShow: (String) -> Unit,
     onBack: () -> Unit, onToolbarScrolled: (Boolean) -> Unit, onOpenEpisode: (String) -> Unit, play: (Episode) -> Unit,
     split: BrinkFoldSplit?) {
-    var filter by rememberSaveable(show.id) { mutableStateOf("Episodes") }
+    var filterKey by rememberSaveable(show.id) { mutableStateOf(BrinkShowFilter.Episodes.key) }
+    val filter = BrinkShowFilter.entries.firstOrNull { it.key == filterKey } ?: BrinkShowFilter.Episodes
+    val showResources = androidx.compose.ui.platform.LocalResources.current
+    val numberedPodcast = remember(showResources) { { number: Int -> showResources.getString(R.string.brink_show_link_podcast_numbered, number) } }
     var showArchived by rememberSaveable(show.id) { mutableStateOf(state.librarySettings.showArchived) }
     var bookmarks by rememberSaveable(show.id) { mutableStateOf(false) }
     var showDetails by rememberSaveable(show.id) { mutableStateOf(false) }
@@ -593,8 +596,8 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
     LaunchedEffect(listState) {
         snapshotFlow { split == null && scrolledUnderBar }.collect { updateToolbar(it) }
     }
-    var previousFilter by rememberSaveable(show.id) { mutableStateOf(filter) }
-    val selection = rememberBrinkEpisodeSelection("show:${show.id}:$filter")
+    var previousFilter by rememberSaveable(show.id) { mutableStateOf(filterKey) }
+    val selection = rememberBrinkEpisodeSelection("show:${show.id}:${filter.key}")
     val shownIds = if (selection.active) remember(index, episodes.visibleCount) {
         List(minOf(episodes.visibleCount, PocketCastsSelectionPolicy.LIMIT)) { requireNotNull(index).idAt(it) }
     } else emptyList()
@@ -608,7 +611,7 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
         selection.prune(retained + (selection.ids - selected))
     }
     LaunchedEffect(filter) {
-        if (previousFilter != filter) { listState.scrollToItem(0); previousFilter = filter }
+        if (previousFilter != filterKey) { listState.scrollToItem(0); previousFilter = filterKey }
     }
     val requestMore by rememberUpdatedState(episodes.more)
     LaunchedEffect(listState, episodes.visibleCount, episodes.hasMore, episodes.error) {
@@ -643,7 +646,7 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
     val links: @Composable () -> Unit = {
             Column(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                 if (show.publisherFeeds.isNotEmpty()) {
-                    val publisherLabels = remember(show.publisherFeeds, state.shows) { BrinkShowLinksPolicy.labels(show.publisherFeeds, state.shows) }
+                    val publisherLabels = remember(show.publisherFeeds, state.shows, numberedPodcast) { BrinkShowLinksPolicy.labels(show.publisherFeeds, state.shows, numberedPodcast) }
                     Text(stringResource(R.string.brink_ui_publisher_network_55541f), Modifier.padding(horizontal = BrinkSpacing.space300), style = MaterialTheme.typography.titleSmall)
                     LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space300), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         items(show.publisherFeeds, key = { it.feedUrl }) { publisher ->
@@ -654,7 +657,7 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
                     }
                 }
                 if (show.podroll.isNotEmpty()) {
-                    val podrollLabels = remember(show.podroll, state.shows) { BrinkShowLinksPolicy.labels(show.podroll, state.shows) }
+                    val podrollLabels = remember(show.podroll, state.shows, numberedPodcast) { BrinkShowLinksPolicy.labels(show.podroll, state.shows, numberedPodcast) }
                     Text(stringResource(R.string.brink_ui_recommended_by_this_show_ae1637), Modifier.padding(horizontal = BrinkSpacing.space300), style = MaterialTheme.typography.titleSmall)
                     LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space300), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                         items(show.podroll, key = { it.feedUrl }) { pick ->
@@ -696,10 +699,10 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
         }
         item(key = "show-filters") {
             LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space300), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                items(listOf("Episodes", "In progress", "Liked", "Completed", "Archived")) { option ->
-                    BrinkFilterPill(selected = filter == option, onClick = { filter = option }, label = { Text(brinkUiLabel(option)) }, artwork = true)
+                items(BrinkShowFilter.entries, key = { it.key }) { option ->
+                    BrinkFilterPill(selected = filter == option, onClick = { filterKey = option.key }, label = { Text(stringResource(option.label)) }, artwork = true)
                 }
-                if (filter == "Episodes") item { BrinkFilterPill(selected = showArchived, onClick = { showArchived = !showArchived },
+                if (filter == BrinkShowFilter.Episodes) item { BrinkFilterPill(selected = showArchived, onClick = { showArchived = !showArchived },
                     label = { Text(stringResource(R.string.brink_ui_show_archived_e9de9f)) }, leadingIcon = { Icon(BrinkSymbols.Inventory2, null, Modifier.size(18.dp)) },
                     artwork = true) }
                 item { BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); bookmarks = true },
@@ -764,21 +767,21 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
                 publisherUnavailable -> BrinkOfflineState(stringResource(R.string.brink_empty_offline_show), centerInList = true)
                 // Episodes lists what's left to hear. A fully played show said "No episodes available" and offered a
                 // refresh, as if its feed were empty.
-                filter == "Episodes" && hasEpisodes -> EmptyCollection(stringResource(R.string.brink_library_caught_up),
+                filter == BrinkShowFilter.Episodes && hasEpisodes -> EmptyCollection(stringResource(R.string.brink_library_caught_up),
                     stringResource(if (showArchived) R.string.brink_ui_played_episodes_are_under_completed_a8439e
                         else R.string.brink_ui_played_episodes_are_under_completed_arch_5e49d4),
                     BrinkSymbols.CheckCircle, action = {
-                        BrinkEmptyAction(stringResource(R.string.brink_ui_show_completed_200034), BrinkSymbols.CheckCircle) { feedback(BrinkHaptic.Selection); filter = "Completed" }
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_show_completed_200034), BrinkSymbols.CheckCircle) { feedback(BrinkHaptic.Selection); filterKey = BrinkShowFilter.Completed.key }
                     }, centerInList = true)
                 else -> {
                     val (title, message, icon) = when (filter) {
-                        "Completed" -> Triple(R.string.brink_empty_completed, R.string.brink_empty_completed_support, BrinkSymbols.CheckCircle)
-                        "Archived" -> Triple(R.string.brink_empty_archived, R.string.brink_empty_archived_support, BrinkSymbols.Archive)
-                        "Liked" -> Triple(R.string.brink_empty_liked, R.string.brink_empty_liked_support, BrinkSymbols.FavoriteBorder)
-                        "In progress" -> Triple(R.string.brink_empty_in_progress, R.string.brink_empty_in_progress_support, BrinkSymbols.PauseCircleOutline)
-                        else -> Triple(R.string.brink_empty_show_episodes, 0, BrinkSymbols.Podcasts)
+                        BrinkShowFilter.Completed -> Triple(R.string.brink_empty_completed, R.string.brink_empty_completed_support, BrinkSymbols.CheckCircle)
+                        BrinkShowFilter.Archived -> Triple(R.string.brink_empty_archived, R.string.brink_empty_archived_support, BrinkSymbols.Archive)
+                        BrinkShowFilter.Liked -> Triple(R.string.brink_empty_liked, R.string.brink_empty_liked_support, BrinkSymbols.FavoriteBorder)
+                        BrinkShowFilter.InProgress -> Triple(R.string.brink_empty_in_progress, R.string.brink_empty_in_progress_support, BrinkSymbols.PauseCircleOutline)
+                        BrinkShowFilter.Episodes -> Triple(R.string.brink_empty_show_episodes, 0, BrinkSymbols.Podcasts)
                     }
-                    val refresh: (@Composable () -> Unit)? = if (filter == "Episodes" && show.feedUrl.isNotBlank() && !offline) ({
+                    val refresh: (@Composable () -> Unit)? = if (filter == BrinkShowFilter.Episodes && show.feedUrl.isNotBlank() && !offline) ({
                         BrinkEmptyAction(stringResource(R.string.brink_ui_refresh_show_8afdef), BrinkSymbols.Refresh) { model.refreshShow(show.id) }
                     }) else null
                     EmptyCollection(stringResource(title), if (message == 0) "" else stringResource(message), icon, action = refresh, centerInList = true)

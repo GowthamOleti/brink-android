@@ -186,6 +186,12 @@ class BrinkLibrarySettingsTest {
         ), BrinkShowLinksPolicy.labels(picks, known))
     }
 
+    @Test fun recommendationsWithoutAHostUseTheTranslatedNumberedName() {
+        val picks = listOf(BrinkPodrollItem("https:///first.xml"), BrinkPodrollItem("https:///second.xml"))
+        assertEquals(mapOf("https:///first.xml" to "Podcast-1", "https:///second.xml" to "Podcast-2"),
+            BrinkShowLinksPolicy.labels(picks, emptyList()) { "Podcast-$it" })
+    }
+
     @Test fun feedParserReadsWebsiteAndPodroll() {
         val xml = """<rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>Show</title><link>https://example.com/site</link>
             <podcast:funding url="https://example.com/support">Support</podcast:funding>

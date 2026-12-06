@@ -115,7 +115,7 @@ internal object BrinkShowLinksPolicy {
      * until tapped, so a missing title falls back to a show already in the library at that feed, then to the
      * feed's host, numbered when several picks share it (otherwise six chips all read "feeds.buzzsprout.com").
      */
-    fun labels(picks: List<BrinkPodrollItem>, known: List<Show>): Map<String, String> {
+    fun labels(picks: List<BrinkPodrollItem>, known: List<Show>, numbered: (Int) -> String = { "Podcast $it" }): Map<String, String> {
         fun key(url: String) = url.trim().trimEnd('/').lowercase(java.util.Locale.ROOT).removePrefix("http://").removePrefix("https://")
         val titles = known.asSequence().filter { it.feedUrl.isNotBlank() && it.title.isNotBlank() }.associate { key(it.feedUrl) to it.title }
         val named = picks.associate { it.feedUrl to it.title.ifBlank { titles[key(it.feedUrl)].orEmpty() } }
@@ -127,7 +127,7 @@ internal object BrinkShowLinksPolicy {
                 val host = host(pick.feedUrl)
                 val same = unnamed.getValue(host)
                 when {
-                    host.isBlank() -> "Podcast ${same.indexOf(pick) + 1}"
+                    host.isBlank() -> numbered(same.indexOf(pick) + 1)
                     same.size == 1 -> host
                     else -> "$host ${same.indexOf(pick) + 1}"
                 }
