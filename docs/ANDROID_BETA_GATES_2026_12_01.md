@@ -1,5 +1,23 @@
 # Android beta release gates — December 1, 2026
 
+## December 6 source readiness (after build 6)
+
+**Source is go for a signed build 7. External testers are still no-go until the owner gates below pass on that Play install.**
+
+Fixed in source since build 6 and verified on the R8 benchmark build (Pixel 7 and the 4 GB, 2-core `Brink_LowEnd` emulator with a 177-show, 83k-episode library):
+
+- **Search ANR on 4 GB phones.** Each typing pause re-read and decoded every saved episode, and the collector starved the keyboard into "Brink isn't responding". Search now keeps a per-visit episode text index (about 20 MB at 83k episodes, released on leave or memory trim) and searches the first 200 characters of each description. Typing a query costs 1.2 s of CPU instead of 7.7–13.6 s, and the 90th-percentile frame time is 32 ms instead of 117 ms.
+- **Earlier on December 6:** the clip preview no longer moves the playhead or Up Next, search results no longer jump when the library answers after the directory, duplicate follows of one feed merge, and sync merges per field. Profile no longer promises dark mode.
+
+Checked with no defects found:
+- Pixel cold start 248 ms; every tab, show and episode page, player, Profile, stats and Settings with no crash; PSS 271 MB.
+- Low-end emulator: OPML import of 177 shows (PSS peak 110 MB), widgets, and a 15-minute pause resumed by a headset key with no decoder error.
+- Buzzcast chapters: the list, next chapter, seek and skip.
+
+Product default to confirm: manual downloads use mobile data out of the box ("Downloads on mobile data" in Storage & Data). Automatic downloads stay on Wi-Fi.
+
+Still owner-only (unchanged): a release-signed build 7 upload; Play Console cohort, IARC, Data safety, and privacy and deletion URLs; Google sign-in and account deletion with a disposable identity; a Brink+ license-tester checkout and restore; a physical low-end phone and a 16 KB-page runtime. A generated Macrobenchmark baseline profile is a follow-up: about 15% of low-end CPU still runs in the interpreter during scrolling.
+
 ## Next build: cloud sync on (December 5, after build 6)
 
 Cloud automation is on by default for phone builds, the Play beta included. Google sign-in requests Drive permission
