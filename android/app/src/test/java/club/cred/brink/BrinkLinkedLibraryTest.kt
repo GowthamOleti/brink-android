@@ -59,6 +59,23 @@ class BrinkLinkedLibraryTest {
         pass { apply(page(2), JSONArray().put(deletion)); assertEquals(0, pending().length()) }
     }
 
+    @Test fun aSentChangeCarriesWhenItWasMadeAndAnAppliedOneKeepsTheOtherPhonesTime() {
+        val follow = JSONObject().put("kind", "follow").put("feedURL", feed).put("title", "A Show")
+        pass { apply(page(1, change("follow", feed, "upsert", "remote-follow", follow)), JSONArray()) }
+        // Applying another phone's follow is not an edit made now on this phone.
+        assertEquals(Instant.parse(time).toEpochMilli(), BrinkStorage.syncEditTimes(context).getLong("followed"))
+        val prefs = BrinkStorage.preferences(context, "brink-native")
+        val before = System.currentTimeMillis()
+        prefs.edit().putStringSet("followed", emptySet()).commit()
+        val edited = BrinkStorage.syncEditTimes(context).getLong("followed")
+        assertTrue(edited >= before)
+        Thread.sleep(25)
+        // Sent later, as when this phone comes back online, the unfollow still carries the moment it was made.
+        val deletion = pass { capture(); pending().getJSONObject(0) }
+        assertEquals("delete", deletion.getString("operation"))
+        assertEquals(edited, Instant.parse(deletion.getString("clientModifiedAt")).toEpochMilli())
+    }
+
     @Test fun driveFreeOwnershipRejectsAnotherAccountEvenAfterRestart() {
         pass { BrinkLinkedLibrary.requireLocalOwner(context, "google-owner") }
         BrinkStorage.closeForTests()
