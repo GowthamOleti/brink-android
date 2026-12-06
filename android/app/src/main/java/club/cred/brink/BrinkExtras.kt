@@ -271,8 +271,10 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                 }
                 item(key = "profile-appearance") {
                     BrinkSettingsSection(brinkUiLabel("Look and feel"), bottomSpacing = 0.dp, nativeSegments = true) {
-                        ProfileLink(stringResource(R.string.brink_profile_theme), BrinkSymbols.Palette, 1,
-                            subtitle = brinkUiLabel(state.librarySettings.theme.label), enabled = enabled) {
+                        // Dark mode is held back (BRINK_DARK_MODE_AVAILABLE), so the row can't promise it or show "Light".
+                        ProfileLink(stringResource(if (BRINK_DARK_MODE_AVAILABLE) R.string.brink_profile_theme else R.string.brink_settings_category_appearance),
+                            BrinkSymbols.Palette, 1,
+                            subtitle = if (BRINK_DARK_MODE_AVAILABLE) brinkUiLabel(state.librarySettings.theme.label) else null, enabled = enabled) {
                             onSettings(BrinkSettingsCategory.Appearance)
                         }
                     }
