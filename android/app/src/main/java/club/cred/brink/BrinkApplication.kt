@@ -42,6 +42,8 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         BrinkMainThreadMonitor.start(this)
         // Material 3 contrast level (Android 14+), read before the first frame and kept current.
         BrinkContrast.observe(this)
+        // Starts reading the cached Brink+ answer now, so the first locked control already knows it.
+        BrinkPlusAccess.install(this)
         BrinkPersistenceExecutor.submit {
             // SQLite recovers an interrupted transaction when the first worker opens it.
             BrinkStorage.initialize(this)
@@ -60,6 +62,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
             BrinkWearSyncStore.install(this)
             BrinkAutoQueueAutomation.install(this)
             BrinkShowUpdates.install(this)
+            BrinkPushAlerts.install(this)
             BrinkDownloadAutomation.install(this)
             BrinkRetentionMaintenance.install(this)
             BrinkReminders.install(this)

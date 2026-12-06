@@ -46,6 +46,8 @@ internal object BrinkStorage {
     private var transactionActive = false
     /** Set when a sync apply has written the merged version's edit times; its writes are not new edits. */
     private var editTimesReplaced = false
+    /** Fields a store named as edited in this transaction, beyond what its record names imply. */
+    private val markedFields = linkedSetOf<String>()
     private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "playback-position", "download-owner", "catalog-format")
     private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/") || name.startsWith("archive-v1/")
     private fun catalogRecord(name: String): Boolean = name == "catalog" || name.startsWith("catalog-v3/")
@@ -506,13 +508,16 @@ internal object BrinkStorage {
                 rollbackActions.clear()
                 changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false
                 editTimesReplaced = false
+                markedFields.clear()
             }
         }
     }
     private val googleSyncRecords = setOf("brink-extras", "brink-progress", "progress-rows",
         "playback", "playback-position", BrinkListeningStatsStore.FAMILY, BrinkArchiveStore.FAMILY,
         BrinkShowPreferencesStore.FAMILY, BrinkAutoQueueStore.RULES_FAMILY, "brink-download-automation")
-    private val localOnlyNativeKeys = setOf("lastRefreshAt", "sleepUntil", "sleepTimer")
+    // Not part of the sync document: which inbox rows were seen and the post-restore feed refill stay on this phone, so
+    // writing them must not publish the whole library again.
+    private val localOnlyNativeKeys = setOf("lastRefreshAt", "sleepUntil", "sleepTimer", "inboxSeen", "refillFeedsAfterRestore")
 
     /** Automatic-download bookkeeping: per-show clock baselines and completion receipts stay on this phone. */
     private fun localOnlyDownloadAutomationKey(key: String) =
@@ -536,7 +541,9 @@ internal object BrinkStorage {
                 in localOnlyNativeKeys -> Unit
                 "bookmarksRevision" -> add("bookmarks")
                 in BrinkSyncEditTimes.nativeFields -> add(name)
-                else -> add(BrinkSyncEditTimes.ANY)
+                // A key with no field of its own is not dated: a catch-all time would make every untimed field look
+                // newly edited and win conflicts it has nothing to do with.
+                else -> Unit
             }
             key == "brink-extras" -> add("extras")
             key == "brink-progress" || key == "progress-rows" -> add("progress")
@@ -551,7 +558,9 @@ internal object BrinkStorage {
             key.startsWith("collections-v1/smart/") -> add("smartPlaylists")
             key == "collections-v1/manifest" -> { add("folders"); add("smartPlaylists") }
             key.startsWith(BrinkBookmarkFolderStore.PREFIX) -> add(BrinkBookmarkFolderStore.DOCUMENT_FIELD)
+            key == "playback-position" -> add(BrinkSyncEditTimes.PLAYHEAD)
         }
+        addAll(markedFields)
         if ("metered" in changes["brink-downloads"].orEmpty()) add("meteredDownloads")
     }
 
@@ -559,6 +568,27 @@ internal object BrinkStorage {
         for (field in fields) db.execSQL("INSERT INTO google_sync_edits(field, at) VALUES(?, ?) " +
             "ON CONFLICT(field) DO UPDATE SET at = max(at, excluded.at)", arrayOf<Any>(field, at))
     }
+
+    /** Names a sync document field this transaction edits that its record alone does not identify. */
+    internal fun markEdited(field: String) {
+        check(transactionActive) { "An edited field needs a transaction" }
+        markedFields += field
+    }
+
+    /**
+     * Another phone's change to [field], made at [at], is being written in this transaction. Nothing written in it is
+     * dated now; each applied change dates only its own field, so one page of changes cannot give an old follow the
+     * time of a newer history entry. Must run inside a transaction.
+     */
+    internal fun appliedEdit(context: Context, field: String?, at: Long) {
+        check(transactionActive) { "An applied edit time needs a transaction" }
+        editTimesReplaced = true
+        if (field != null) stampEdits(database(context), setOf(field), at.coerceIn(1, System.currentTimeMillis()))
+    }
+
+    /** When this phone last edited [field], or null if it has no record of an edit. Must run under the storage lock. */
+    internal fun editTime(db: SQLiteDatabase, field: String): Long? =
+        db.rawQuery("SELECT at FROM google_sync_edits WHERE field = ?", arrayOf(field)).use { if (it.moveToFirst()) it.getLong(0) else null }
 
     /** When this phone last edited each sync document field, in epoch milliseconds. */
     internal fun syncEditTimes(context: Context): JSONObject = synchronized(lock) {

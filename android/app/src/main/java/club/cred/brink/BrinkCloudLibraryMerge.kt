@@ -22,11 +22,26 @@ internal object BrinkCloudLibraryMerge {
         preserveLinkedFamilies: Boolean = false,
         checkActive: () -> Unit,
     ): BrinkPreparedBackup {
-        val fields = metadata(baseline?.metadata, local.metadata, remote.metadata)
+        // With a linked library this phone keeps its own folders, so same-name folders must not be combined: the
+        // references they rewrite would point at a folder this phone does not have.
+        val fields = metadata(baseline?.metadata, local.metadata, remote.metadata, combineFolders = !preserveLinkedFamilies)
         if (preserveLinkedFamilies) {
-            for (key in listOf("followed", "liked", "folders", "queue", "playback", "bookmarks", "playlists")) {
+            for (key in listOf("followed", "liked", "folders", "queue", "bookmarks", "playlists")) {
                 val value = local.metadata.opt(key)
                 if (value == null) fields.remove(key) else fields.put(key, value)
+            }
+            // The linked library carries Up Next but not the current episode: that still merges between phones here,
+            // around this phone's own queue.
+            fields.optJSONObject("playback")?.let { playback ->
+                val current = playback.takeUnless { it.isNull("current") }?.optString("current")
+                val queue = JSONArray().apply {
+                    ids(local.metadata.optJSONArray("queue")).forEach { if (it != current) put(it) }
+                }
+                fields.put("queue", queue)
+                fields.put("playback", JSONObject().apply {
+                    playback.keys().forEach { put(it, playback.get(it)) }
+                    put("queue", queue)
+                })
             }
             normalizeBookmarkFolders(fields)
             val sourceProgress = local.metadata.getJSONObject("progress")
@@ -77,30 +92,47 @@ internal object BrinkCloudLibraryMerge {
         }
     }
 
-    internal fun metadata(base: JSONObject?, local: JSONObject, remote: JSONObject): JSONObject {
+    internal fun metadata(base: JSONObject?, local: JSONObject, remote: JSONObject, combineFolders: Boolean = true): JSONObject {
         val times = BrinkSyncEditTimes.of(local, remote)
         val merged = merge("", base, local, remote, initial = base == null, times) as JSONObject
         val result = JSONObject()
         merged.keys().forEach { result.put(it, merged.get(it)) }
         result.put(BrinkSyncEditTimes.FIELD, times.merged())
         normalizeFolders(result, base, local, remote, times)
-        combineSameNameFolders(result, remote)
+        if (combineFolders) combineSameNameFolders(result, remote)
         normalizeBookmarkFolders(result)
         // Up Next and the playhead merge separately. Listening here only moves the position, so it must not undo a
         // queue edit made on another phone, and a queue edit here must not move the other phone's playhead.
         val localQueue = local.optJSONArray("queue")
         val remoteQueue = remote.optJSONArray("queue")
         val baseQueue = base?.opt("queue")
-        val queueFromLocal = base != null && !same(baseQueue, localQueue) && (same(baseQueue, remoteQueue) || !same(localQueue, remoteQueue))
-        val playheadFromLocal = base != null && !same(playhead(base), playhead(local)) &&
-            (same(playhead(base), playhead(remote)) || !same(playhead(local), playhead(remote)))
-        val queueSource = if (queueFromLocal || remoteQueue == null || base == null && remote.optJSONObject("playback") == null) local else remote
+        val localPlayhead = playhead(local)
+        val remotePlayhead = playhead(remote)
+        val playheadConflict = base != null && remote.optJSONObject("playback") != null && !same(playhead(base), localPlayhead) &&
+            !same(playhead(base), remotePlayhead) && !same(localPlayhead, remotePlayhead)
+        val playheadFromLocal = if (playheadConflict) times.compareStrict(BrinkSyncEditTimes.PLAYHEAD) <= 0 else
+            base != null && !same(playhead(base), localPlayhead)
         val playheadSource = if (playheadFromLocal || remote.optJSONObject("playback") == null) local else remote
         val playback = playheadSource.optJSONObject("playback")
         val current = playback?.takeUnless { it.isNull("current") }?.optString("current")
-        val queue = queueSource.getJSONArray("queue").let { rows ->
-            JSONArray().apply { for (i in 0 until rows.length()) rows.getString(i).takeIf { it != current }?.let(::put) }
+        val ordered: List<String> = when {
+            remoteQueue == null || base == null && remote.optJSONObject("playback") == null -> ids(localQueue)
+            base == null -> ids(remoteQueue)
+            same(baseQueue, remoteQueue) || same(localQueue, remoteQueue) -> ids(localQueue)
+            same(baseQueue, localQueue) -> ids(remoteQueue)
+            // Both phones changed Up Next: keep every episode either one added, drop every episode either one removed,
+            // and take the order of the phone that edited it last.
+            // A base without Up Next (an old file) cannot tell additions from removals: take the newer phone's queue.
+            baseQueue !is JSONArray -> if (times.compareStrict(BrinkSyncEditTimes.QUEUE) > 0) ids(remoteQueue) else ids(localQueue)
+            else -> mergeQueues(ids(baseQueue), ids(localQueue), ids(remoteQueue),
+                remoteFirst = times.compareStrict(BrinkSyncEditTimes.QUEUE) > 0)
+        }.let { rows ->
+            // The other phone's current episode, when it lost the playhead, waits at the top of Up Next instead of vanishing.
+            val displaced = (if (playheadSource === local) remotePlayhead else localPlayhead)
+                ?.takeUnless { it.isNull("current") }?.optString("current")?.takeIf { playheadConflict && it.isNotEmpty() && it != current }
+            if (displaced == null || displaced in rows) rows else listOf(displaced) + rows
         }
+        val queue = JSONArray().apply { ordered.forEach { if (it != current) put(it) } }
         result.put("queue", queue)
         if (playback != null) {
             result.put("playback", JSONObject().apply {
@@ -110,6 +142,24 @@ internal object BrinkCloudLibraryMerge {
         } else result.remove("playback")
         result.put("createdAt", System.currentTimeMillis())
         return result
+    }
+
+    private fun ids(rows: JSONArray?): List<String> =
+        if (rows == null) emptyList() else List(rows.length()) { rows.getString(it) }.distinct()
+
+    /**
+     * Up Next changed on both phones since they last agreed. An episode either phone removed stays removed and one
+     * either phone added is kept, so a phone with a stale queue cannot replace the other's. Order follows the phone
+     * that edited last, and the other phone's additions follow in their own order.
+     */
+    internal fun mergeQueues(base: List<String>, local: List<String>, remote: List<String>, remoteFirst: Boolean): List<String> {
+        val baseSet = base.toHashSet(); val localSet = local.toHashSet(); val remoteSet = remote.toHashSet()
+        fun kept(id: String) = if (id in baseSet) id in localSet && id in remoteSet else true
+        val (first, second) = if (remoteFirst) remote to local else local to remote
+        val result = LinkedHashSet<String>()
+        first.filterTo(result, ::kept)
+        second.filterTo(result, ::kept)
+        return result.toList()
     }
 
     /** The current episode and its position, without the queue the playback snapshot also carries. */
@@ -226,6 +276,10 @@ internal object BrinkCloudLibraryMerge {
             }
         }
         if (initial) return remote ?: local
+        // A playlist both phones edited keeps every episode either one added and drops what either one removed.
+        if (path == "playlists.item.episodes" && local is JSONArray && remote is JSONArray && (base == null || base is JSONArray) &&
+            listOf(local, remote, base as JSONArray?).all { rows -> rows == null || (0 until rows.length()).all { rows.opt(it) is String } })
+            return JSONArray(mergeQueues(ids(base as JSONArray?), ids(local), ids(remote), remoteFirst = times.remoteNewer(path)))
         // Both phones changed this value since they last agreed: the newer edit wins, and a tie keeps this phone's.
         return if (times.remoteNewer(path)) remote else local
     }

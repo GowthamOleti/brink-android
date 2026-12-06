@@ -55,7 +55,10 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
                 widgetColors = value; BrinkWidgetColors.set(context, value); BrinkPlayerWidgets.refresh(context)
             }
         }
+        val plusPaywall = LocalBrinkPlusPaywall.current
         BrinkSettingsChoice(stringResource(R.string.brink_ui_app_icon_56244b), icon, BrinkAppIcon.entries, { it.label }, enabled) { value ->
+            // Alternate icons are Brink+; going back to the standard icon always works.
+            if (value != BrinkAppIcon.Default && !brinkPlusAllows(plusPaywall, BrinkPlusFeature.AppIcons)) return@BrinkSettingsChoice
             BrinkAppIcons.apply(context, value); icon = value
             model.message(R.string.brink_msg_your_launcher_may_take_a_moment_to_show_52eec9)
         }

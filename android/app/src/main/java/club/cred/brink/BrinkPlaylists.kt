@@ -86,6 +86,9 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     opening: Int = 0) {
     var creating by rememberSaveable { mutableStateOf(false) }
     var editingSmart by rememberSaveable { mutableStateOf(false) }
+    val plusPaywall = LocalBrinkPlusPaywall.current
+    // Smart playlists are Brink+. Existing ones keep updating and playing; creating and editing rules need Brink+.
+    val editSmart = { if (brinkPlusAllows(plusPaywall, BrinkPlusFeature.SmartPlaylists)) editingSmart = true }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     // A fresh open from Library or Profile ([opening]) shows the playlists, not the one left open on an
     // earlier visit; coming back from a show or episode page keeps it.
@@ -209,7 +212,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     val collectionState = rememberSaveableStateHolder()
     if (!hasSelection) collectionState.SaveableStateProvider("playlist-grid") {
         BrinkPlaylistGrid(state, model, writable, onBack, onManual = { creating = true },
-            onSmart = { editingSmart = true }, onOpen = { selected = it })
+            onSmart = editSmart, onOpen = { selected = it })
     } else BrinkFloatingTopBarPage(rememberBrinkScrollEdge(detailList), Modifier.fillMaxSize().imePadding(), bar = {
         val name = smart?.name ?: manual?.name.orEmpty()
         if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
@@ -232,7 +235,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     text = { Text(stringResource(if (smart != null) R.string.brink_playlist_edit_rules else R.string.brink_ui_rename_playlist_b89f2c)) },
                     leadingIcon = { Icon(BrinkSymbols.Edit, null) }, onClick = {
                         detailMenu = false
-                        if (smart != null) editingSmart = true else { rename = name; renaming = true }
+                        if (smart != null) editSmart() else { rename = name; renaming = true }
                     })
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.brink_ui_colour_3a9dfa)) },
@@ -310,7 +313,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     BrinkSymbols.QueueMusic, centerInList = true) {
                     if (writable) {
                         if (smart != null) BrinkEmptyAction(stringResource(R.string.brink_playlist_edit_rules), BrinkSymbols.Edit) {
-                            editingSmart = true
+                            editSmart()
                         } else BrinkEmptyAction(stringResource(R.string.brink_playlist_add_episodes), BrinkSymbols.PlaylistAdd) {
                             addingEpisodes = true
                         }

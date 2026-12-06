@@ -81,6 +81,12 @@
         </receiver>
         <receiver android:name=".BrinkWidgetActionReceiver" android:exported="false" />
         <receiver android:name=".BrinkWearEpisodeActionReceiver" android:exported="false" />
+        <!-- New-episode push: a data message names the feed and Brink checks that show itself. -->
+        <service android:name=".BrinkFirebaseMessagingService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
         <receiver android:name=".BrinkEpisodeNotificationActionReceiver" android:exported="false" />
         <receiver android:name=".BrinkBookmarkActionReceiver" android:exported="false" />
         <!-- Engage republish requests come from Google Play services; the receiver only republishes. -->

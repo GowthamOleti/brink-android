@@ -24,7 +24,7 @@ All app controls are native Material 3 components. No WebView wrapper is used.
 
 Podcast metadata/audio/transcripts are supplied by publishers; availability varies by show. A transcript or chapter panel reports when the publisher provides none. The bundled 36 episodes provide a starter/offline metadata catalog; live search and refreshed feeds enrich that same durable catalog.
 
-Library storage remains local so listening and browsing saved data work offline. Google Drive holds Android recovery versions and explicitly backed up imported audio. The Brink Worker verifies Google identity separately and coordinates the latest Android library generation. Google Play billing, push delivery registration, AI-generated transcripts/summaries, and platform-specific iOS features remain separate work. Complete iOS feature parity and production readiness are not yet verified.
+Library storage remains local so listening and browsing saved data work offline. Google Drive holds Android recovery versions and explicitly backed up imported audio. The Brink Worker verifies Google identity separately and coordinates the latest Android library generation. Google Play billing, AI-generated transcripts/summaries, and platform-specific iOS features remain separate work. Complete iOS feature parity and production readiness are not yet verified.
 
 ## Google Drive setup
 
@@ -37,6 +37,22 @@ Before testing account access:
 3. Register an **Android OAuth client** with package **`club.cred.brink`** and this machine's debug certificate SHA-1: **`30:FB:3E:44:91:4B:D4:C7:5E:BD:A0:6D:51:78:D2:16:AA:8B:99:F4`**. Confirm the current certificate with `./gradlew :app:signingReport` on other development machines.
 4. Register the production Play App Signing SHA-1 before distributing a Play build. Release signing accepts an externally supplied upload keystore; see the production setup guide. No production key is configured on this machine. Keep Android clients for the same app in the intended Google Cloud project so users can recover their app data across builds.
 5. Complete required consent/publication review for the chosen distribution audience. Brink’s testing profile and debug Android client are now configured in project `future-mystery-447509-g1`, with Drive enabled. See [current Google production setup](../docs/ANDROID_GOOGLE_PRODUCTION_SETUP.md) for the public client identifiers, signing configuration and remaining release blockers.
+
+### Brink+ locks
+
+Phone builds with Brink's Play Billing key lock these features behind Brink+. Tapping a locked control opens the paywall with that feature's headline:
+
+- listening stats
+- automatic downloads (global, per show and playlist)
+- creating or editing smart playlists
+- on-device transcription
+- trim silence and voice boost
+- skipping ads and chapters
+- alternate app icons
+
+Listening, publisher transcripts, speed and every "turn off" path stay free. Settings that were made before Brink+ locked keep running. A Play purchase or iPhone Brink+ (Apple sign-in) unlocks them. `BrinkPlusAccess` caches the last confirmed answer from each store in `brink-plus.xml`, which is excluded from backups. A failed check never locks a subscriber.
+
+Builds without the key (dev, TV, Automotive, XR) lock nothing. Add `-Pbrink.previewPlusLocks=true` to a dev build to check the locks and entry points. Its paywall reports that purchases are unavailable in this build.
 
 ### Brink+ and iPhone library migration
 
@@ -106,6 +122,24 @@ before the restore can undo it. Sync sessions last 30 days, and the app renews t
 quietly in their last week. **Library Backup** still lists saved Drive versions by date
 and source for **Back up now** and manual restore. `-Pbrink.libraryCloudAutomation=false`
 builds a phone app with manual Drive backup only.
+
+### New-episode push
+
+Phone builds get new-episode alerts from the Brink notifications worker that serves the iPhone app
+(`ProjectBrink/Backend/notifications`, "Android devices (FCM)" in its README). The phone registers an
+anonymous device id and its FCM token, then uploads the feeds of followed shows, which alert by default; turning a show's bell off removes it. Member and
+password feeds are left out (`BrinkLinkedPrivacy`, `BrinkFeedCredentials`) and stay on the hourly on-device
+check. A push carries only the feed that changed: `BrinkPushAlerts` refreshes that show through
+`BrinkShowUpdates.check`, so the alert, its buttons and its ledger are the same as the hourly pass and
+neither can alert twice. The hourly pass remains the fallback. TV, Automotive and XR builds have no Firebase.
+
+Setup:
+
+1. Add Firebase to the Cloud project, register `club.cred.brink` and `com.brinkpod.app`, and save the
+   downloaded file as `android/app/google-services.json`. The Gradle plugin is applied only when the file
+   exists; without it the app builds, registers nowhere and uses the hourly check alone.
+2. On the worker, set `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL` and `FCM_PRIVATE_KEY_PEM` from a Firebase
+   service-account key, then deploy it.
 
 ### Backup and restore behavior
 

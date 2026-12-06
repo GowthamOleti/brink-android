@@ -58,7 +58,11 @@ internal class BrinkPlaybackStore(context: Context) {
     fun save(snapshot: PlaybackSnapshot) = BrinkStorage.transaction(app) {
         // The service re-saves the same timeline after every restore and relaunch. Each write stamps a new position
         // generation, which counts as a library edit, so an unchanged timeline would make Google sync publish again.
-        if (runCatching { existingSnapshot() }.getOrNull() == snapshot) return@transaction
+        val old = runCatching { existingSnapshot() }.getOrNull()
+        if (old == snapshot) return@transaction
+        // Up Next and the playhead merge apart in Google sync, each by its own newest edit.
+        if (old?.queue != snapshot.queue) BrinkStorage.markEdited(BrinkSyncEditTimes.QUEUE)
+        if (old?.currentId != snapshot.currentId || old?.positionMs != snapshot.positionMs) BrinkStorage.markEdited(BrinkSyncEditTimes.PLAYHEAD)
         val document = snapshot.json()
         snapshot.currentId?.let { id ->
             val generation = UUID.randomUUID().toString()

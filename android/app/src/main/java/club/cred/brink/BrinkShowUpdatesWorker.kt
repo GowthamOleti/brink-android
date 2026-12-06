@@ -59,12 +59,13 @@ internal object BrinkShowReleasePolicy {
         List(minOf(4, ids.size)) { ids[(cursor.mod(ids.size) + it) % ids.size] }
 }
 
-/** Show bells opt into release alerts only: they never queue, download or archive automatically; buttons act only when tapped. */
+/** Followed shows alert for new releases unless their bell is off. Alerts never queue, download or archive automatically; buttons act only when tapped. */
 internal object BrinkShowUpdates {
     private const val WORK = "brink-show-release-alerts"
     const val CHANNEL_ID = "brink-show-releases"
     private const val CHANNEL = CHANNEL_ID
     private const val LEDGERS = "brink-release-ledgers"
+    private const val BASELINE_BATCH = 16
     private var listener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     private fun native(context: Context) = BrinkStorage.preferences(context, "brink-native")
     private fun ledgers(context: Context) = BrinkStorage.preferences(context, LEDGERS)
@@ -80,8 +81,10 @@ internal object BrinkShowUpdates {
     }
     private fun active(context: Context): List<String> {
         val followed = native(context).getStringSet("followed", emptySet()).orEmpty()
-        return BrinkShowPreferencesStore(context).snapshot().filter { (id, prefs) -> id in followed && prefs.notifications }
-            .entries.sortedWith(compareByDescending<Map.Entry<String, BrinkShowPreferences>> { it.value.priority }.thenBy { it.key }).map { it.key }
+        // Only shows with a changed setting have a saved record; the rest alert by default.
+        val saved = BrinkShowPreferencesStore(context).snapshot()
+        return followed.filter { saved[it]?.notifications ?: true }
+            .sortedWith(compareByDescending<String> { saved[it]?.priority == true }.thenBy { it })
     }
     fun install(context: Context) {
         val app = context.applicationContext
@@ -105,11 +108,14 @@ internal object BrinkShowUpdates {
         val editor = ledgers(context).edit()
         ledgers(context).all.keys.filter { it.startsWith("show:") && it !in validKeys }.forEach(editor::remove)
         check(editor.commit())
-        ids.forEach { id ->
-            if (ledger(context, id) == null && BrinkCatalogStore.containsShow(context, id)) {
-                saveLedger(context, id, BrinkShowReleasePolicy.baseline(BrinkCatalogStore.browseKeys(context, id), System.currentTimeMillis()))
-            }
+        // Every followed show needs a baseline, which reads its episode index. This queue also serves
+        // playback, so a large library is baselined a few shows at a time. A show checked before its turn
+        // is baselined by that check, without alerting.
+        val pending = ids.filter { id -> !ledgers(context).contains(key(id)) && BrinkCatalogStore.containsShow(context, id) }
+        pending.take(BASELINE_BATCH).forEach { id ->
+            saveLedger(context, id, BrinkShowReleasePolicy.baseline(BrinkCatalogStore.browseKeys(context, id), System.currentTimeMillis()))
         }
+        if (pending.size > BASELINE_BATCH) BrinkPersistenceExecutor.submit { reconcile(context) }
         val manager = WorkManager.getInstance(context)
         if (ids.isEmpty()) manager.cancelUniqueWork(WORK)
         else manager.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP,
@@ -123,10 +129,55 @@ internal object BrinkShowUpdates {
         manager.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.brink_ui2_new_episodes_channel), NotificationManager.IMPORTANCE_DEFAULT))
         return NotificationManagerCompat.from(context).areNotificationsEnabled() && manager.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
     }
+    /** The followed shows with their bell on, for the push roster and a pushed release. */
+    fun alertingShows(context: Context): List<String> = active(context)
+    fun alertsAllowed(context: Context): Boolean = notificationsAllowed(context)
+
+    /**
+     * Refreshes one opted-in show and alerts for releases its ledger has not seen. The hourly pass and a
+     * pushed release both come through here, so the ledger keeps either from alerting twice.
+     * True when an alert was posted.
+     */
+    suspend fun check(context: Context, repository: BrinkRepository, id: String, epoch: Long): Boolean {
+        val task = currentCoroutineContext()
+        BrinkPersistenceExecutor.submit {
+            if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring || id !in active(context) || !BrinkCatalogStore.containsShow(context, id)) null
+            else BrinkCatalogStore.header(context, id)
+        }.get() ?: return false
+        val fetched = repository.refreshSavedShow(id)
+        task.ensureActive()
+        val release = BrinkPersistenceExecutor.mutate(context, epoch) {
+            task.ensureActive()
+            if (id !in active(context)) return@mutate null
+            if (!BrinkCatalogStore.containsShow(context, id)) return@mutate null
+            val current = BrinkCatalogStore.header(context, id)
+            val result = BrinkShowReleasePolicy.advance(ledger(context, id), fetched.episodes, System.currentTimeMillis())
+            BrinkCatalogStore.addReleases(context, fetched)
+            saveLedger(context, id, result.first)
+            task.ensureActive()
+            current.getString("title") to result.second
+        }.get() ?: return false
+        return BrinkPersistenceExecutor.submit {
+            task.ensureActive()
+            if (epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring && id in active(context) && notificationsAllowed(context) && release.second.isNotEmpty()) {
+                val intent = BrinkEpisodeLaunchIntents.pendingIntent(context, release.second.first().id)
+                val text = if (release.second.size == 1) release.second.first().title else context.resources.getQuantityString(
+                    R.plurals.brink_ui2_new_episodes_notification, release.second.size, release.second.size, release.second.first().title)
+                val tag = BrinkEpisodeLaunchIntents.notificationTag(id)
+                val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
+                    .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
+                    .setContentIntent(intent).setAutoCancel(true)
+                BrinkEpisodeNotificationActions.add(builder, context, BrinkPlaybackSettingsStore(context).snapshot().newEpisodeActions,
+                    release.second.first(), tag)
+                context.getSystemService(NotificationManager::class.java).notify(tag, 0, builder.build())
+                true
+            } else false
+        }.get()
+    }
+
     suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!notificationsAllowed(context)) return@withContext ListenableWorker.Result.success()
         val epoch = BrinkStorage.restoreEpoch()
-        val task = currentCoroutineContext()
         val selected = BrinkPersistenceExecutor.submit {
             if (BrinkStorage.restoring) emptyList() else {
                 val ids = active(context)
@@ -141,40 +192,8 @@ internal object BrinkShowUpdates {
         try { for (id in selected) {
             ensureActive()
             if (!notificationsAllowed(context)) break
-            try {
-                BrinkPersistenceExecutor.submit {
-                    if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring || id !in active(context) || !BrinkCatalogStore.containsShow(context, id)) null
-                    else BrinkCatalogStore.header(context, id)
-                }.get() ?: continue
-                val fetched = repository.refreshSavedShow(id)
-                ensureActive()
-                val release = BrinkPersistenceExecutor.mutate(context, epoch) {
-                    task.ensureActive()
-                    if (id !in active(context)) return@mutate null
-                    if (!BrinkCatalogStore.containsShow(context, id)) return@mutate null
-                    val current = BrinkCatalogStore.header(context, id)
-                    val result = BrinkShowReleasePolicy.advance(ledger(context, id), fetched.episodes, System.currentTimeMillis())
-                    BrinkCatalogStore.addReleases(context, fetched)
-                    saveLedger(context, id, result.first)
-                    task.ensureActive()
-                    current.getString("title") to result.second
-                }.get() ?: continue
-                BrinkPersistenceExecutor.submit {
-                    task.ensureActive()
-                    if (epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring && id in active(context) && notificationsAllowed(context) && release.second.isNotEmpty()) {
-                        val intent = BrinkEpisodeLaunchIntents.pendingIntent(context, release.second.first().id)
-                        val text = if (release.second.size == 1) release.second.first().title else context.resources.getQuantityString(
-                            R.plurals.brink_ui2_new_episodes_notification, release.second.size, release.second.size, release.second.first().title)
-                        val tag = BrinkEpisodeLaunchIntents.notificationTag(id)
-                        val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
-                            .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
-                            .setContentIntent(intent).setAutoCancel(true)
-                        BrinkEpisodeNotificationActions.add(builder, context, BrinkPlaybackSettingsStore(context).snapshot().newEpisodeActions,
-                            release.second.first(), tag)
-                        context.getSystemService(NotificationManager::class.java).notify(tag, 0, builder.build())
-                    }
-                }.get()
-            } catch (cancelled: CancellationException) { throw cancelled }
+            try { check(context, repository, id, epoch) }
+            catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { /* One unavailable publisher must not starve the next opted-in show. */ }
             finally { progress?.advance() }
         } } finally { progress?.close() }

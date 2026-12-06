@@ -62,6 +62,13 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(model::importDocument) }
     val audio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(model::importAudio) }
     val mainUi = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    // One Brink+ paywall for the whole app: locked features, Settings and Profile all open it here, above the player.
+    var plusPaywallOpen by rememberSaveable { mutableStateOf(false) }
+    var plusPaywallFeature by rememberSaveable { mutableStateOf<BrinkPlusFeature?>(null) }
+    val openPlusPaywall: (BrinkPlusFeature?) -> Unit = remember {
+        { feature -> if (brinkPlayPaywall != null) { plusPaywallFeature = feature; plusPaywallOpen = true } }
+    }
+    brinkPlusAccessMonitor?.invoke()
     BrinkTheme(state, playbackPosition) {
         // Keep the episode visible if its video track ends or is disabled while the window is pinned.
         if (pictureInPicture) {
@@ -77,6 +84,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             }
             return@BrinkTheme
         }
+        CompositionLocalProvider(LocalBrinkPlusPaywall provides openPlusPaywall) {
         mainUi.SaveableStateProvider("main") {
         state.current?.let { BrinkPlayerChapterLoader(it, state, model) }
         val chapterArtwork = rememberPlayerChapterArtworkUrl(state.current, state)
@@ -123,6 +131,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         var expectedReleases by rememberSaveable { mutableStateOf(false) }
         var profile by rememberSaveable { mutableStateOf(false) }
         var profileOpening by rememberSaveable { mutableIntStateOf(0) }
+        var profileAccountOpening by rememberSaveable { mutableIntStateOf(0) }
         var player by rememberSaveable { mutableStateOf(false) }
         val playerZoomAnchor = remember { BrinkPlayerZoomAnchor() }
         var zoomFromMiniPlayer by remember { mutableStateOf(false) }
@@ -541,7 +550,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         onSettings = { category -> settingsCategory = category?.name; settings = true },
                         onBackup = { backup = true },
                         onCollection = { name -> profile = false; showId = null; enterCollection(name); collectionFromProfile = true },
-                        opening = profileOpening)
+                        opening = profileOpening, accountOpening = profileAccountOpening)
                     destination.startsWith("show:") -> state.shows.find { it.id == destination.removePrefix("show:") }?.let { destinationShow ->
                         // The page keeps its own theme. Back clears the open show first, and rebuilding the
                         // theme for the page on its way out (a new colour scheme, then the confirmed swatch)
@@ -679,6 +688,18 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             BrinkFullScreen(onDismiss = { model.requestPlaylist(null) }) { dismiss ->
                 PlaylistPicker(state, model, onClose = dismiss)
             }
+        }
+        val playPaywall = brinkPlayPaywall
+        if (playPaywall != null && plusPaywallOpen) {
+            BrinkFullScreen(onDismiss = { plusPaywallOpen = false }, showTopFade = false) { dismiss ->
+                playPaywall(plusPaywallFeature, dismiss) {
+                    // "Use iPhone purchase" opens Profile → Account, where Apple sign-in lives.
+                    dismiss(); player = false
+                    if (!profile) profileOpening++
+                    profileAccountOpening++; profile = true
+                }
+            }
+        }
         }
 
         }

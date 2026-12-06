@@ -804,6 +804,22 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                     }
                 }
             }
+            if (filter.isEmpty() && brinkPlayPaywall != null) item(key = "settings-brink-plus") {
+                val openPaywall = LocalBrinkPlusPaywall.current
+                val member = BrinkPlusAccess.locksFeatures && rememberBrinkPlusUnlocked()
+                val (container, content) = brinkPastelPair(1)
+                Box(Modifier.padding(bottom = BrinkSpacing.space200)) {
+                    SegmentedListItem(onClick = { feedback(BrinkHaptic.Press); openPaywall(null) },
+                        selected = false,
+                        shapes = ListItemDefaults.segmentedShapes(0, 1),
+                        content = { Text(stringResource(R.string.brink_plus)) },
+                        supportingContent = { Text(stringResource(if (member) R.string.brink_plus_profile_member else R.string.brink_plus_profile_detail)) },
+                        leadingContent = { BrinkShapedIcon(BrinkSymbols.GraphicEq, MaterialShapes.Cookie9Sided, container, content, size = 36.dp) },
+                        trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) },
+                        modifier = Modifier.heightIn(min = 60.dp),
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer))
+                }
+            }
             val matching = BrinkSettingsCategory.entries.filter { category ->
                 resources.getString(category.title).contains(filter, ignoreCase = true) ||
                     resources.getString(category.summary).contains(filter, ignoreCase = true) ||
@@ -903,7 +919,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_keep_screen_awake_4a6be3), stringResource(R.string.brink_ui_while_audio_is_playing_and_brink_is_open_10c337), state.playbackSettings.keepScreenAwake, enabled) { value -> model.updatePlaybackSettings { it.copy(keepScreenAwake = value) } }
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_adjust_remaining_time_025558), stringResource(R.string.brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0), state.playbackSettings.adjustRemainingTime, enabled) { value -> model.updatePlaybackSettings { it.copy(adjustRemainingTime = value) } }
                 } }
-                item { BrinkSettingsSection(stringResource(R.string.brink_playback_interruptions)) {
+                item { val plusPaywall = LocalBrinkPlusPaywall.current; BrinkSettingsSection(stringResource(R.string.brink_playback_interruptions)) {
                     val interruptionLabels = BrinkPlayOverNotifications.entries.associateWith { stringResource(brinkPlayOverNotificationsLabel(it)) }
                     BrinkSettingsChoice(
                         stringResource(R.string.brink_playback_notifications), state.playbackSettings.playOverNotifications,
@@ -912,7 +928,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                     BrinkSettingsSwitch(
                         stringResource(R.string.brink_publisher_ad_auto), stringResource(R.string.brink_publisher_ad_auto_help),
                         state.playbackSettings.skipPublisherAds, enabled,
-                    ) { value -> model.updatePlaybackSettings { it.copy(skipPublisherAds = value) } }
+                    ) { value -> if (!value || brinkPlusAllows(plusPaywall, BrinkPlusFeature.AdSkipping)) model.updatePlaybackSettings { it.copy(skipPublisherAds = value) } }
                 } }
             }
             BrinkSettingsCategory.Notifications -> item { BrinkNotificationSettingsSection(state, model, enabled) }
@@ -950,12 +966,12 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 BrinkSettingsChoice(stringResource(R.string.brink_ui_archive_inactive_episodes_0140ff), state.retentionSettings.inactive, BrinkArchiveInactive.entries, ::brinkInactiveRetentionLabel, enabled) { value -> model.updateRetentionSettings { it.copy(inactive = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_include_liked_episodes_b4c1bc), stringResource(R.string.brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1), state.retentionSettings.includeLiked, enabled) { value -> model.updateRetentionSettings { it.copy(includeLiked = value) } }
             } }
-            BrinkSettingsCategory.AutoDownload -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_auto_download_7bfee2)) {
-                BrinkSettingsSwitch(stringResource(R.string.brink_ui_automatic_downloads_349326), stringResource(R.string.brink_ui_allow_background_download_rules_27ad66), automation.enabled, enabled) { value -> model.updateDownloadAutomation { it.copy(enabled = value) } }
-                BrinkSettingsSwitch(stringResource(R.string.brink_ui_download_up_next_ba42ff), stringResource(R.string.brink_ui_save_queued_episodes_for_offline_listening_a4bf1e), automation.autoDownloadUpNext, enabled) { value -> model.updateDownloadAutomation { it.copy(autoDownloadUpNext = value) } }
-                BrinkSettingsSwitch(stringResource(R.string.brink_ui_download_when_following_89693a), stringResource(R.string.brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1), automation.autoDownloadOnFollow, enabled) { value -> model.updateDownloadAutomation { it.copy(autoDownloadOnFollow = value) } }
+            BrinkSettingsCategory.AutoDownload -> item { val paywall = LocalBrinkPlusPaywall.current; BrinkSettingsSection(stringResource(R.string.brink_ui_auto_download_7bfee2)) {
+                BrinkSettingsSwitch(stringResource(R.string.brink_ui_automatic_downloads_349326), stringResource(R.string.brink_ui_allow_background_download_rules_27ad66), automation.enabled, enabled) { value -> if (!value || brinkPlusAllows(paywall, BrinkPlusFeature.SmartDownloads)) model.updateDownloadAutomation { it.copy(enabled = value) } }
+                BrinkSettingsSwitch(stringResource(R.string.brink_ui_download_up_next_ba42ff), stringResource(R.string.brink_ui_save_queued_episodes_for_offline_listening_a4bf1e), automation.autoDownloadUpNext, enabled) { value -> if (!value || brinkPlusAllows(paywall, BrinkPlusFeature.SmartDownloads)) model.updateDownloadAutomation { it.copy(autoDownloadUpNext = value) } }
+                BrinkSettingsSwitch(stringResource(R.string.brink_ui_download_when_following_89693a), stringResource(R.string.brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1), automation.autoDownloadOnFollow, enabled) { value -> if (!value || brinkPlusAllows(paywall, BrinkPlusFeature.SmartDownloads)) model.updateDownloadAutomation { it.copy(autoDownloadOnFollow = value) } }
                 BrinkSettingsAction(stringResource(R.string.brink_ui_download_playlists_automatically_1f4e1b), stringResource(R.string.brink_label_selected, playlistOptions.count { it.first in automation.playlistIds }), BrinkSymbols.PlaylistPlay,
-                    enabled && playlistOptions.isNotEmpty()) { playlists = true }
+                    enabled && playlistOptions.isNotEmpty()) { if (brinkPlusAllows(paywall, BrinkPlusFeature.SmartDownloads)) playlists = true }
                 BrinkSettingsChoice(stringResource(R.string.brink_ui_limit_per_show_480ff0), automation.perShowLimit, listOf(1, 2, 3, 5, 10), { resources.getQuantityString(R.plurals.brink_queue_episodes, it, it) }, enabled) { value -> model.updateDownloadAutomation { it.copy(perShowLimit = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_only_on_wi_fi_60e232), stringResource(R.string.brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763), automation.wifiOnly, enabled) { value -> model.updateDownloadAutomation { it.copy(wifiOnly = value) } }
                 BrinkSettingsSwitch(stringResource(R.string.brink_ui_only_while_charging_06587d), stringResource(R.string.brink_ui_applies_to_automatic_downloads_0d13d8), automation.onlyWhenCharging, enabled) { value -> model.updateDownloadAutomation { it.copy(onlyWhenCharging = value) } }

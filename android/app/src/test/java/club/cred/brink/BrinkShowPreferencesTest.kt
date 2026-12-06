@@ -10,13 +10,25 @@ class BrinkShowPreferencesTest {
         assertEquals(0, BrinkShowPreferencesStore.encodeMap(mapOf("a" to BrinkShowPreferences())).length())
     }
     @Test fun allSupportedSettingsRoundTripWithoutLeakingAcrossShows() {
-        val custom = BrinkShowPreferences(priority = true, notifications = true, customPlayback = true, speed = 1.75f,
+        val custom = BrinkShowPreferences(priority = true, notifications = false, customPlayback = true, speed = 1.75f,
             skipSilence = true, volumeBoost = true, skipBackSeconds = 10, skipForwardSeconds = 90,
             skipIntroSeconds = 45, skipOutroSeconds = 60, resumeRewind = true,
             sortOrder = BrinkShowSortOrder.Oldest, includeCompleted = false, autoDownload = true)
         val decoded = BrinkShowPreferencesStore.decodeMap(BrinkShowPreferencesStore.encodeMap(mapOf("one" to custom)))
         assertEquals(mapOf("one" to custom), decoded)
         assertNull(decoded["two"])
+    }
+    @Test fun followedShowsAlertUnlessTheBellIsTurnedOffAndTheOptInKeyIsRetired() {
+        assertTrue(BrinkShowPreferences().notifications)
+        // Records saved while alerts were opt-in: neither value says the listener chose it.
+        assertTrue(BrinkShowPreferences.decode(JSONObject().put("notifications", false).put("priority", true)).notifications)
+        assertTrue(BrinkShowPreferences.decode(JSONObject().put("notifications", true)).notifications)
+        val off = BrinkShowPreferences(notifications = false)
+        assertFalse(off.json().has("notifications"))
+        assertFalse(BrinkShowPreferences.decode(off.json()).notifications)
+        // Turning the bell off is a saved change; turning it back on is the default again.
+        assertEquals(1, BrinkShowPreferencesStore.encodeMap(mapOf("a" to off)).length())
+        assertEquals(0, BrinkShowPreferencesStore.encodeMap(mapOf("a" to off.copy(notifications = true))).length())
     }
     @Test fun customEffectsOverrideOnlyWhenEnabledAndBehaviorRemainsPerShow() {
         val settings = BrinkShowPreferences(speed = 2f, skipSilence = true, volumeBoost = true, skipBackSeconds = 15)
@@ -50,7 +62,7 @@ class BrinkShowPreferencesTest {
     @Test fun invalidBackupTypesAndRangesAreRejected() {
         for (json in listOf(JSONObject().put("speed", 5.1), JSONObject().put("speed", "1.5"),
             JSONObject().put("skipIntroSeconds", 601), JSONObject().put("skipBackSeconds", 2),
-            JSONObject().put("skipForwardSeconds", 5.5), JSONObject().put("notifications", "true"),
+            JSONObject().put("skipForwardSeconds", 5.5), JSONObject().put("notifications", "true"), JSONObject().put("episodeAlerts", "true"),
             JSONObject().put("sortOrder", "random"))) {
             assertThrows(IllegalArgumentException::class.java) { BrinkShowPreferences.decode(json) }
         }

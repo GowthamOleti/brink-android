@@ -57,7 +57,13 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     var settings by rememberSaveable(show.id) { mutableStateOf(false) }
     val sheetSnackbar = if (settings) remember(show.id) { SnackbarHostState() } else null
     val sheetScope = if (sheetSnackbar != null) rememberCoroutineScope() else null
+    fun alertsPermitted() = Build.VERSION.SDK_INT < 33 ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    // Alerts are on by default, but Android can still refuse them: the bell reads on only when they can arrive.
+    var permitted by remember { mutableStateOf(alertsPermitted()) }
+    val alerts = preferences.notifications && permitted
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        permitted = granted
         if (granted && show.id in model.state.value.followed) model.updateShowPreferences(show.id) { it.copy(notifications = true) }
         else if (!granted) {
             val message = resources.getString(R.string.brink_ui_allow_notifications_in_android_settings_cc6c18)
@@ -65,10 +71,12 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
             else model.message(message)
         }
     }
+    // Following a show turns its alerts on, so that is when Android is asked. A refusal here stays quiet.
+    val followPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permitted = it }
     val notifications: (Boolean) -> Unit = { enabled ->
-        if (enabled && Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-        } else model.updateShowPreferences(show.id) { it.copy(notifications = enabled) }
+        permitted = alertsPermitted()
+        if (enabled && !permitted) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        else model.updateShowPreferences(show.id) { it.copy(notifications = enabled) }
     }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
@@ -80,13 +88,16 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     val unit = (FollowGroupWidth - gap * 3) / 4
     // Unfollowing was one silent tap on the check mark, and it drops the show's place in a custom Library order.
     var confirmUnfollow by rememberSaveable(show.id) { mutableStateOf(false) }
-    val toggleFollow = { if (followed) { feedback(BrinkHaptic.Press); confirmUnfollow = true } else { feedback(BrinkHaptic.Confirm); model.follow(show.id) } }
+    val toggleFollow = { if (followed) { feedback(BrinkHaptic.Press); confirmUnfollow = true } else {
+        feedback(BrinkHaptic.Confirm); model.follow(show.id)
+        if (!alertsPermitted()) followPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    } }
     if (confirmUnfollow) BrinkUnfollowDialog(show, model) { confirmUnfollow = false }
     val composeFollowed = transition.currentState || transition.targetState
     val followedActions = listOf(
-        BrinkIconAction(if (preferences.notifications) BrinkSymbols.NotificationsActive else BrinkSymbols.NotificationsNone,
-            stringResource(if (preferences.notifications) R.string.brink_ui_turn_off_episode_alerts_e87a78 else R.string.brink_ui_turn_on_episode_alerts_0f0836),
-            checked = preferences.notifications) { feedback(BrinkHaptic.Selection); notifications(!preferences.notifications) },
+        BrinkIconAction(if (alerts) BrinkSymbols.NotificationsActive else BrinkSymbols.NotificationsNone,
+            stringResource(if (alerts) R.string.brink_ui_turn_off_episode_alerts_e87a78 else R.string.brink_ui_turn_on_episode_alerts_0f0836),
+            checked = alerts) { feedback(BrinkHaptic.Selection); notifications(!alerts) },
         BrinkIconAction(BrinkSymbols.Settings, stringResource(R.string.brink_podcast_settings_title)) { feedback(BrinkHaptic.Press); settings = true },
         BrinkIconAction(if (preferences.priority) BrinkSymbols.Star else BrinkSymbols.StarBorder,
             stringResource(if (preferences.priority) R.string.brink_ui_remove_priority_156793 else R.string.brink_ui_make_this_a_priority_show_1fa9b3),
@@ -140,7 +151,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
 
         }
     }
-    if (sheetSnackbar != null) BrinkShowSettingsSheet(show, state.downloadAutomation.enabled, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, notifications,
+    if (sheetSnackbar != null) BrinkShowSettingsSheet(show, state.downloadAutomation.enabled, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, alerts, notifications,
         enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed,
         displayVersion = state.showDisplayVersion, autoQueueVersion = state.autoQueueVersion, followed = show.id in state.followed,
         smartPlaylists = state.smartPlaylists, followedShows = state.followed, snackbar = sheetSnackbar) { settings = false }
@@ -172,6 +183,7 @@ private fun BrinkShowSettingsSheet(
     global: BrinkPlaybackSettings,
     retention: BrinkRetentionOverrides,
     model: BrinkViewModel,
+    alerts: Boolean,
     notifications: (Boolean) -> Unit,
     enabled: Boolean,
     displayVersion: Long,
@@ -237,7 +249,7 @@ private fun BrinkShowSettingsSheet(
                             BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
                                 BrinkSettingsSwitch(
                                     stringResource(R.string.brink_podcast_settings_alerts), "",
-                                    preferences.notifications, enabled, notifications,
+                                    alerts, enabled, notifications,
                                 )
                             }
                         }
@@ -279,6 +291,7 @@ private fun BrinkShowSettingsSheet(
                     }
                     PodcastSettingsPage.Playback -> brinkPodcastPlaybackSections(preferences, global, enabled, ::update)
                     PodcastSettingsPage.Downloads -> item {
+                        val paywall = LocalBrinkPlusPaywall.current
                         BrinkSettingsSection(
                             stringResource(R.string.brink_ui_auto_download_7bfee2),
                             stringResource(R.string.brink_ui_save_new_releases_automatically_existing_episodes__24cb2f),
@@ -290,7 +303,7 @@ private fun BrinkShowSettingsSheet(
                                 if (automaticDownloads) stringResource(R.string.brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c)
                                 else stringResource(R.string.brink_ui_automatic_downloads_are_off_in_settings_b9f625),
                                 preferences.autoDownload, enabled,
-                            ) { download -> update { it.copy(autoDownload = download) } }
+                            ) { download -> if (!download || brinkPlusAllows(paywall, BrinkPlusFeature.SmartDownloads)) update { it.copy(autoDownload = download) } }
                             BrinkSettingsChoice(
                                 stringResource(R.string.brink_ui_episode_limit_a8e22c), preferences.autoDownloadLimit,
                                 listOf<Int?>(null, 1, 2, 3, 5, 10),

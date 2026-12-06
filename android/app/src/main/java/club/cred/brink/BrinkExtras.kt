@@ -50,30 +50,31 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-internal typealias BrinkPaywallContent = @Composable (onClose: () -> Unit, openAppleAccess: () -> Unit) -> Unit
+internal typealias BrinkPaywallContent = @Composable (feature: BrinkPlusFeature?, onClose: () -> Unit, openAppleAccess: () -> Unit) -> Unit
 
 @Composable
 internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit, onSettings: (BrinkSettingsCategory?) -> Unit,
-    onBackup: () -> Unit, onCollection: (String) -> Unit, opening: Int = 0) {
+    onBackup: () -> Unit, onCollection: (String) -> Unit, opening: Int = 0, accountOpening: Int = 0) {
     var statsOpen by rememberSaveable { mutableStateOf(false) }
     var accountOpen by rememberSaveable { mutableStateOf(false) }
-    var paywallOpen by rememberSaveable { mutableStateOf(false) }
     var personalizing by rememberSaveable { mutableStateOf(false) }
     // Pages keep their state while you visit Settings or a collection and come back. A fresh tap on the Profile
     // button (a new [opening]) starts at Profile itself: it used to reopen Account or Stats, wherever you last were.
     var seenOpening by rememberSaveable { mutableIntStateOf(opening) }
     if (seenOpening != opening) {
-        seenOpening = opening; statsOpen = false; accountOpen = false; paywallOpen = false; personalizing = false
+        seenOpening = opening; statsOpen = false; accountOpen = false; personalizing = false
+    }
+    // "Use iPhone purchase" on the paywall lands here, on Account, where Apple sign-in lives.
+    var seenAccountOpening by rememberSaveable { mutableIntStateOf(accountOpening) }
+    if (seenAccountOpening != accountOpening) {
+        seenAccountOpening = accountOpening; statsOpen = false; personalizing = false; accountOpen = true
     }
     val profileList = rememberLazyListState()
     val accountList = rememberLazyListState()
-    // The first billing pilot uses English storefront and purchase disclosures.
-    val playPaywall = brinkPlayPaywall.takeIf { androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "en" }
-    if (playPaywall != null && paywallOpen) {
-        BrinkFullScreen(onDismiss = { paywallOpen = false }, showTopFade = false) { dismiss ->
-            playPaywall(dismiss) { accountOpen = true; dismiss() }
-        }
-    }
+    // BrinkApp hosts the paywall, above every page and the player.
+    val playPaywall = brinkPlayPaywall
+    val openPaywall = LocalBrinkPlusPaywall.current
+    val openStats = brinkPlusGate(BrinkPlusFeature.ListeningStats) { statsOpen = true }
     // Listening stats and the account page slide in over the profile like any deeper page.
     BrinkSubpageTransition(statsOpen, depth = { if (it) 1 else 0 }, label = "Profile stats") { showingStats ->
         if (showingStats) {
@@ -180,7 +181,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                             enabled = enabled && !account.busy, onClick = onBackup)
                     }
                     if (playPaywall != null) item(key = "account-play-billing") {
-                        BrinkPlusProfileEntry(enabled) { paywallOpen = true }
+                        BrinkPlusProfileEntry(enabled) { openPaywall(null) }
                     }
                     if (BuildConfig.APPLE_SIGN_IN_ENABLED || appleState.signedIn) item(key = "profile-brink-plus") {
                         BrinkAppleAccessControls(Modifier.fillMaxWidth(),
@@ -217,7 +218,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                         Text(stringResource(R.string.brink_profile_listened_for), Modifier.padding(top = BrinkSpacing.space100),
                             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         val (pill, pillInk) = brinkPastelPair(2)
-                        FilledTonalButton(onClick = { haptic(false); statsOpen = true },
+                        FilledTonalButton(onClick = { haptic(false); openStats() },
                             shapes = ButtonDefaults.shapes(shape = CircleShape),
                             colors = ButtonDefaults.filledTonalButtonColors(containerColor = pill, contentColor = pillInk),
                             contentPadding = PaddingValues(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
@@ -252,7 +253,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     }
                 }
                 if (playPaywall != null) item(key = "profile-membership") {
-                    BrinkPlusProfileEntry(enabled) { paywallOpen = true }
+                    BrinkPlusProfileEntry(enabled) { openPaywall(null) }
                 }
                 item(key = "profile-settings") {
                     BrinkSettingsSection(stringResource(R.string.brink_ui_settings_74a883), bottomSpacing = 0.dp, nativeSegments = true) {
@@ -281,7 +282,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                         BrinkProfileSection.entries.forEachIndexed { index, section ->
                             ProfileLink(brinkUiLabel(section.title), section.icon, section.ordinal + 1, shape = section.shape,
                                 shapes = ListItemDefaults.segmentedShapes(index, BrinkProfileSection.entries.size)) {
-                                if (section == BrinkProfileSection.Stats) statsOpen = true else onCollection(section.collection)
+                                if (section == BrinkProfileSection.Stats) openStats() else onCollection(section.collection)
                             }
                         }
                     }
@@ -367,8 +368,9 @@ private fun BrinkProfileAvatar(name: String, photo: String?, googlePhoto: String
 
 @Composable
 private fun BrinkPlusProfileEntry(enabled: Boolean, onClick: () -> Unit) {
+    val member = BrinkPlusAccess.locksFeatures && rememberBrinkPlusUnlocked()
     ProfileLink(stringResource(R.string.brink_plus), BrinkSymbols.GraphicEq, 1,
-        subtitle = stringResource(R.string.brink_plus_profile_detail), enabled = enabled,
+        subtitle = stringResource(if (member) R.string.brink_plus_profile_member else R.string.brink_plus_profile_detail), enabled = enabled,
         shape = MaterialShapes.Cookie9Sided, onClick = onClick)
 }
 

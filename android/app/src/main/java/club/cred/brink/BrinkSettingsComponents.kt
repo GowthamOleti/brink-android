@@ -213,7 +213,7 @@ internal fun BrinkSettingsGlyph(icon: ImageVector, polygon: RoundedPolygon, acce
 @Composable
 internal fun <T> BrinkSettingsStepSlider(title: String, selected: T, options: List<T>, label: (T) -> String,
     enabled: Boolean, labelEveryStop: Boolean = options.size <= 5, leading: (@Composable (T) -> Unit)? = null,
-    change: (T) -> Unit) {
+    allow: (T) -> Boolean = { true }, change: (T) -> Unit) {
     if (options.isEmpty()) return
     val feedback = LocalBrinkFeedback.current
     val selectedIndex = options.indexOf(selected).coerceAtLeast(0)
@@ -235,7 +235,8 @@ internal fun <T> BrinkSettingsStepSlider(title: String, selected: T, options: Li
             },
             onValueChangeFinished = {
                 val chosen = options[slider.value.roundToInt().coerceIn(0, options.lastIndex)]
-                if (enabled && chosen != selected) change(chosen)
+                // A refused stop (a locked Brink+ option) springs back to the current one.
+                if (enabled && chosen != selected) { if (allow(chosen)) change(chosen) else slider.value = selectedIndex.toFloat() }
             },
             enabled = enabled,
             // Plain values only: a state read inside semantics crashes recycled list rows (see BrinkUpNext).

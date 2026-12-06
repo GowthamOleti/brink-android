@@ -304,12 +304,16 @@ private fun BrinkPlaybackAudioControls(
     speed: Float, trim: BrinkTrimMode, boost: Boolean, enabled: Boolean,
     onSpeed: (Float) -> Unit, onTrim: (BrinkTrimMode) -> Unit, onBoost: (Boolean) -> Unit,
 ) {
+    // Trim silence and voice boost are Brink+. Turning either off, and speed, stay free.
+    val plusPaywall = LocalBrinkPlusPaywall.current
+    val effectAllowed = { brinkPlusAllows(plusPaywall, BrinkPlusFeature.PlaybackEffects) }
     BrinkSettingsSpeed(speed, enabled,
         leading = { BrinkSettingsGlyph(Icons.Default.Speed, MaterialShapes.Cookie9Sided, 0, turn = (speed - 1f) * 40f) },
         change = onSpeed)
     BrinkSettingsStepSlider(
         stringResource(R.string.brink_ui_trim_silence_f521df), trim, BrinkTrimMode.entries, ::brinkTrimModeLabel, enabled,
         leading = { mode -> BrinkSettingsGlyph(BrinkSymbols.ContentCut, MaterialShapes.Clover4Leaf, 1, turn = mode.ordinal * 45f) },
+        allow = { mode -> mode == BrinkTrimMode.Off || effectAllowed() },
         change = onTrim,
     )
     BrinkSettingsSwitch(
@@ -317,7 +321,7 @@ private fun BrinkPlaybackAudioControls(
         stringResource(R.string.brink_ui_make_quiet_voices_easier_to_hear_a4672f),
         boost, enabled,
         leading = { BrinkSettingsGlyph(Icons.Default.RecordVoiceOver, MaterialShapes.Cookie4Sided, 4) },
-        change = onBoost,
+        change = { on -> if (!on || effectAllowed()) onBoost(on) },
     )
 }
 

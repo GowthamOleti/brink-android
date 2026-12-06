@@ -101,7 +101,10 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     }
     val deviceRunning = deviceJob != null && deviceJob.phase !is BrinkDeviceTranscriptPhase.Done && deviceJob.phase !is BrinkDeviceTranscriptPhase.Failed
     val deviceFinished = deviceCues.isNotEmpty() && !deviceRunning && BrinkDeviceTranscriptStore.finished(context, episode.id).exists()
+    // Publisher transcripts stay free (they are also an accessibility aid). Transcribing on device is Brink+.
+    val plusPaywall = LocalBrinkPlusPaywall.current
     fun startDevice() {
+        if (!brinkPlusAllows(plusPaywall, BrinkPlusFeature.Transcripts)) return
         val uri = downloadedAudio ?: return
         val file = BrinkDownloadCopyStore.fileForUri(context, episode.id, uri) ?: return
         BrinkDeviceTranscriber.start(context, episode.id, file)
