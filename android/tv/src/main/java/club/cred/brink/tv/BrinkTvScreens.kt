@@ -51,6 +51,7 @@ import androidx.tv.material3.Text
 import club.cred.brink.BrinkAutoPlaySource
 import club.cred.brink.BrinkCatalogStore
 import club.cred.brink.BrinkRepository
+import club.cred.brink.BrinkShowFilter
 import club.cred.brink.BrinkSpacing
 import club.cred.brink.BrinkState
 import club.cred.brink.BrinkViewModel
@@ -305,7 +306,7 @@ internal fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, na
     val colors = rememberEdgeArtworkTheme(show.artwork, show.artworkUrl).colors
     ArtworkTheme(colors) {
         val listState = rememberLazyListState()
-        val episodes = rememberBrinkShowEpisodes(show, "Episodes", state, model, listState, firstEpisodeRow = 1, includeGroupHeaders = false)
+        val episodes = rememberBrinkShowEpisodes(show, BrinkShowFilter.Episodes, state, model, listState, firstEpisodeRow = 1, includeGroupHeaders = false)
         val index = episodes.index
         val focus = rememberInitialFocus()
         Row(Modifier.fillMaxSize().padding(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
