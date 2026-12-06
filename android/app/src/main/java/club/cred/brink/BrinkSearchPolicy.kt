@@ -80,6 +80,37 @@ internal object BrinkSearchPolicy {
         }
     }
 
+    /**
+     * Where [needle] (a query with its spaces removed) starts in [text] when the spaces between words are
+     * ignored, or -1. "hardfork" is in "hard fork" and "hard fork" is in "hardfork": listeners type a show's
+     * name squashed or split, and the plain substring test only matched it as spelled. The match must start and
+     * end on word breaks, so "hardfork" does not find "hard for kids". Allocation-free, so it can run over every
+     * library episode on a 4 GB phone.
+     */
+    internal fun compactIndexOf(text: String, needle: String): Int {
+        if (needle.isEmpty()) return -1
+        var start = 0
+        while (start < text.length) {
+            if (text[start] == needle[0] && (start == 0 || text[start - 1] == ' ')) {
+                var at = start
+                var matched = 0
+                while (at < text.length && matched < needle.length) {
+                    val char = text[at++]
+                    if (char == ' ') continue
+                    if (char != needle[matched]) break
+                    matched++
+                }
+                if (matched == needle.length && (at == text.length || text[at] == ' ')) return start
+            }
+            start++
+        }
+        return -1
+    }
+
+    /** The query as one run of letters for [compactIndexOf]; null when it is too short to match across words. */
+    internal fun compactQuery(normalized: String): String? =
+        normalized.replace(" ", "").takeIf { it.codePointCount(0, it.length) >= COMPACT_MATCH_MIN_LENGTH }
+
     private fun index(catalog: List<Show>, includeEpisodes: Boolean, checkActive: () -> Unit): Index {
         val previous = cachedIndex.get()
         previous?.takeIf { it.source === catalog && (!includeEpisodes || it.includesEpisodes) }?.let { return it }
@@ -107,11 +138,16 @@ internal object BrinkSearchPolicy {
             includeEpisodes, slots).also(cachedIndex::set)
     }
 
-    private fun showScore(entry: ShowEntry, query: String, tokens: Set<String>): Int {
+    private fun showScore(entry: ShowEntry, query: String, tokens: Set<String>, compact: String?): Int {
         var score = 0
         if (entry.title == query) score += 1000
         if (entry.title.startsWith(query)) score += 650
         if (entry.title.contains(query)) score += 400
+        else if (compact != null) {
+            // "hardfork" names Hard Fork as plainly as "hard fork" does, so it scores as the spelled-out name.
+            val at = compactIndexOf(entry.title, compact)
+            if (at >= 0) score += 400 + (if (at == 0) 650 else 0) + (if (entry.title.replace(" ", "") == compact) 1000 else 0)
+        }
         if (entry.author == query) score += 300
         if (entry.author.contains(query)) score += 180
         if (entry.category.contains(query)) score += 100
@@ -140,9 +176,12 @@ internal object BrinkSearchPolicy {
         val local = index(catalog, includeEpisodes && episodeSource == null, checkActive)
         val tokens = normalizedTokens(normalized)
         val aliasTokens = alias?.let(::normalizedTokens).orEmpty()
+        // Squashed or split names ("hardfork", "pod save") still find the show and its episodes.
+        val compact = compactQuery(normalized)
+        val aliasCompact = alias?.let(::compactQuery)
         val ranked = local.shows.asSequence().filter { accepts(it.category) }
-            .map { checkActive(); it to maxOf(showScore(it, normalized, tokens),
-                alias?.let { fixed -> showScore(it, fixed, normalizedTokens(fixed)) * 9 / 10 } ?: 0) }.filter { it.second > 0 }
+            .map { checkActive(); it to maxOf(showScore(it, normalized, tokens, compact),
+                alias?.let { fixed -> showScore(it, fixed, normalizedTokens(fixed), aliasCompact) * 9 / 10 } ?: 0) }.filter { it.second > 0 }
             .sortedWith(compareByDescending<Pair<ShowEntry, Int>> { it.second }.thenBy { it.first.title }).map { it.first.show }.toList()
         val personal = ranked.filter { it.id in followed }.take(2)
         // Preserve the provider's relevance order instead of the durable catalog's insertion order.
@@ -182,8 +221,8 @@ internal object BrinkSearchPolicy {
         var matches = 0
         episodeEntries.filter { accepts(it.category) }.forEachIndexed { index, entry ->
             checkActive()
-            val titlePhrase = entry.title.contains(normalized)
-            val showPhrase = entry.showTitle.contains(normalized)
+            val titlePhrase = entry.title.contains(normalized) || compact != null && compactIndexOf(entry.title, compact) >= 0
+            val showPhrase = entry.showTitle.contains(normalized) || compact != null && compactIndexOf(entry.showTitle, compact) >= 0
             val descriptionPhrase = matchDescriptions && entry.description.contains(normalized)
             val allTokens = tokens.isNotEmpty() && tokens.all(entry::containsWord)
             // The spelling fix only widens the net; it scores below the words as typed.
@@ -203,6 +242,8 @@ internal object BrinkSearchPolicy {
     private class RankedEpisode(val episode: Episode, val score: Int, val index: Int)
     internal const val EPISODE_RESULT_LIMIT = 200
     internal const val DESCRIPTION_MATCH_MIN_LENGTH = 3
+    /** Shorter runs ("abc") would match across the word breaks of nearly any title. */
+    internal const val COMPACT_MATCH_MIN_LENGTH = 5
     private const val FUZZY_SHOW_MIN = .6f
 }
 
@@ -253,14 +294,26 @@ internal object BrinkSearchHistory {
     }
 }
 
-/** An episode from the directory's global episode search (Pocket Casts D01). Small: no notes or descriptions kept. */
+/**
+ * An episode from the directory's global episode search (Pocket Casts D01). Small: no notes, and only a short
+ * plain-text [summary] for the episode page shown while the publisher feed loads.
+ */
 data class BrinkRemoteEpisode(val title: String, val showTitle: String, val feedUrl: String, val guid: String,
-    val audio: String, val publishedAt: Long, val durationMs: Long, val artworkUrl: String, val genres: List<String>) {
+    val audio: String, val publishedAt: Long, val durationMs: Long, val artworkUrl: String, val genres: List<String>,
+    val summary: String = "") {
     internal val request get() = BrinkShareLinks.Request(feedUrl, guid, audio, 0)
 }
 
+/** A directory episode's page, open under [id] before its feed is stored; [failed] once the feed could not load. */
+data class BrinkPendingEpisode(val id: String, val row: BrinkRemoteEpisode, val failed: Boolean = false)
+
 internal object BrinkRemoteEpisodes {
     const val LIMIT = 25
+    const val SUMMARY_LIMIT = 600
+    private val whitespace = Regex("\\s+")
+    /** The ID [BrinkFeedParser] gives this episode in the feed stored at [storedFeedUrl]; null without an identity. */
+    fun expectedId(storedFeedUrl: String, guid: String, audio: String): String? =
+        if (guid.isBlank() && audio.isBlank()) null else BrinkFeedParser.stableId(storedFeedUrl + "|" + guid.ifBlank { audio })
     fun url(query: String, storefront: String): String =
         "https://itunes.apple.com/search?term=${java.net.URLEncoder.encode(query.trim(), "UTF-8")}&media=podcast&entity=podcastEpisode&limit=$LIMIT&country=$storefront"
     /** Parses Apple's episode search; rows without an HTTPS feed or a guid/audio to match later are dropped. */
@@ -278,9 +331,12 @@ internal object BrinkRemoteEpisodes {
             val published = runCatching { java.time.Instant.parse(row.optString("releaseDate")).toEpochMilli() }.getOrDefault(0L)
             val genres = row.optJSONArray("genres")?.let { list -> (0 until list.length()).mapNotNull { i ->
                 list.optJSONObject(i)?.optString("name")?.takeIf(String::isNotBlank) ?: list.optString(i).takeIf { it.isNotBlank() && !it.startsWith("{") } } }.orEmpty()
+            // Apple's descriptions are plain text; a short cap keeps 25 rows small on a 4 GB phone.
+            val summary = row.optString("shortDescription").ifBlank { row.optString("description") }.trim()
+                .replace(whitespace, " ").take(SUMMARY_LIMIT).dropLastWhile(Character::isHighSurrogate).trimEnd()
             BrinkRemoteEpisode(title, row.optString("collectionName").trim().take(300), feed, guid, audio, published,
                 row.optLong("trackTimeMillis").coerceAtLeast(0), row.optString("artworkUrl600").ifBlank { row.optString("artworkUrl160") }
-                    .takeIf { it.startsWith("https://") }.orEmpty(), genres)
+                    .takeIf { it.startsWith("https://") }.orEmpty(), genres, summary)
         }.distinctBy { it.feedUrl + "|" + it.guid.ifBlank { it.audio } }.take(LIMIT)
     }
     /** Drops directory rows already shown from the library, and applies the category chip. */

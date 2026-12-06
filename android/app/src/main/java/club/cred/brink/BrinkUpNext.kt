@@ -77,11 +77,12 @@ private fun rememberQueueListeningEstimate(state: BrinkState, epoch: Long, reada
             ?.let { last -> if (last.ids == ids) last else last.copy(ids = ids, rows = last.rows.filter { it.id in ids }) }
     }
     val globalSpeed = state.playbackSettings.speed
+    val adjust = state.playbackSettings.adjustRemainingTime
     val estimateMemory = BrinkPageMemory.key("upnext:estimate")
     val estimate by produceState(BrinkPageMemory.get(estimateMemory) ?: BrinkQueueListeningEstimate(), read, state.resumes, state.completed,
-        globalSpeed, state.showPreferences) {
+        globalSpeed, state.showPreferences, adjust) {
         value = if (read == null) BrinkQueueListeningEstimate() else BrinkPageMemory.remember(estimateMemory, withContext(Dispatchers.Default) {
-            BrinkQueueListeningTime.estimate(read.rows, state.resumes, state.completed, globalSpeed, state.showPreferences)
+            BrinkQueueListeningTime.estimate(read.rows, state.resumes, state.completed, globalSpeed, state.showPreferences, adjust)
         })
     }
     return if (read == null) BrinkQueueListeningEstimate() else estimate
@@ -93,9 +94,10 @@ private fun BrinkQueueTimeSummary(state: BrinkState, pending: BrinkQueueListenin
     val currentEpisode = state.current.takeIf { includeCurrent }
     val currentDuration = currentEpisode?.let { state.durationMs.takeIf { duration -> duration > 0 }
         ?: BrinkQueueListeningTime.duration(it.durationSeconds) } ?: 0L
-    val label = remember(livePosition, pending, currentDuration, state.speed) {
+    val settings = state.playbackSettings
+    val label = remember(livePosition, pending, currentDuration, state.speed, settings) {
         derivedStateOf {
-            val current = BrinkPlaybackTimeDisplay.remaining(livePosition.value, currentDuration, state.speed, adjust = true)
+            val current = BrinkPlaybackTimeDisplay.remaining(livePosition.value, currentDuration, state.speed, settings)
             val total = pending.remainingMs + current.coerceAtMost(Long.MAX_VALUE - pending.remainingMs)
             brinkDuration(total)
         }
@@ -329,8 +331,10 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 val livePosition = LocalBrinkPlaybackPosition.current
                 val duration = state.durationMs.takeIf { it > 0 } ?: BrinkQueueListeningTime.duration(current.durationSeconds)
                 val speed = state.speed
-                val time by remember(livePosition, duration, speed) { derivedStateOf {
-                    brinkDuration(BrinkPlaybackTimeDisplay.remaining(livePosition.value, duration, speed, adjust = true))
+                // The player's rule, so one episode never shows two different times left.
+                val settings = state.playbackSettings
+                val time by remember(livePosition, duration, speed, settings) { derivedStateOf {
+                    brinkDuration(BrinkPlaybackTimeDisplay.remaining(livePosition.value, duration, speed, settings))
                 } }
                 EpisodeRow(current, state, { play(current) }, { show(current.showId) }, {},
                     { model.like(current.id) }, { model.requestPlaylist(current.id) }, model,
@@ -473,7 +477,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         }
                     val remaining = BrinkQueueListeningTime.remaining(
                         BrinkQueueDuration(episode.id, episode.showId, BrinkQueueListeningTime.duration(episode.durationSeconds)),
-                        state.resumes, state.completed, state.playbackSettings.speed, state.showPreferences)
+                        state.resumes, state.completed, state.playbackSettings.speed, state.showPreferences,
+                        state.playbackSettings.adjustRemainingTime)
                     val menuContent: @Composable () -> Unit = {
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_episode_b717b4)) },

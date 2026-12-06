@@ -239,7 +239,15 @@ internal class BrinkHeadphoneControls(
     }
 }
 
+/**
+ * Every "time left" label goes through here with the "Adjust remaining time" setting. Up Next used to divide by
+ * speed regardless while the player followed the setting, so one episode read "56m left" in one place and
+ * "−1:07:35" in the other.
+ */
 internal object BrinkPlaybackTimeDisplay {
+    fun remaining(positionMs: Long, durationMs: Long, speed: Float, settings: BrinkPlaybackSettings): Long =
+        remaining(positionMs, durationMs, speed, settings.adjustRemainingTime)
+
     fun remaining(positionMs: Long, durationMs: Long, speed: Float, adjust: Boolean): Long {
         val remaining = (durationMs.coerceAtLeast(0) - positionMs.coerceAtLeast(0)).coerceAtLeast(0)
         return if (adjust && speed.isFinite() && speed in .5f..5f) (remaining / speed.toDouble()).toLong() else remaining

@@ -66,7 +66,11 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
                     state.shows.firstOrNull { it.id == episode.showId }?.artworkUrl.orEmpty()
                 }
                 BrinkContinueCard(episode, showArtwork, cover = BrinkShapes.ContinueCovers[index.mod(BrinkShapes.ContinueCovers.size)],
-                    progress = progress, timeLeft = if (duration > position) brinkDuration(duration - position) else null,
+                    // Time left follows "Adjust remaining time" through the same helper as the player and Up Next.
+                    progress = progress, timeLeft = if (duration > position) BrinkQueueListeningTime.remaining(
+                        BrinkQueueDuration(episode.id, episode.showId, duration), state.resumes, emptySet(),
+                        state.playbackSettings.speed, state.showPreferences, state.playbackSettings.adjustRemainingTime,
+                    )?.let(::brinkDuration) else null,
                     canResume = canResume, resume = resume, showMenu = { menu = true }, show = { show(episode.showId) },
                     modifier = Modifier.width(width)) {
                     BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)

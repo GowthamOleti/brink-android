@@ -28,7 +28,9 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
     val position = remember(episode.id, page, current) { if (current) live.value else 0L }
     val feedback = LocalBrinkFeedback.current
     BrinkPlaybackModalSheet(stringResource(when (page) { "card" -> R.string.brink_ui_share_card_61f132; "qr" -> R.string.brink_ui_qr_code_2c24d3
-        "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss) { dismiss ->
+        "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss,
+        // Back from the card, QR or clip page returns to the share options; it closed the whole sheet.
+        onBack = { page = "menu" }.takeIf { page != "menu" }) { dismiss ->
         when (page) {
             "card" -> item { BrinkShareCardEditor(BrinkCardContent(episode), state.sharing) { format, caption, style ->
                 model.shareCard(episode, format, caption, style = style); dismiss()
@@ -131,6 +133,7 @@ private fun BrinkClipEditor(episode: Episode, state: BrinkState, model: BrinkVie
     var end by rememberSaveable(episode.id) { mutableLongStateOf(initial.second) }
     fun set(newStart: Long, newEnd: Long) { BrinkClipPolicy.normalize(newStart, newEnd, duration).let { start = it.first; end = it.second } }
     var format by rememberSaveable(episode.id) { mutableStateOf(BrinkCardFormat.Square) }
+    DisposableEffect(episode.id) { onDispose { model.stopClipPreview() } }
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
         Text(stringResource(R.string.brink_label_seconds, BrinkShareLinks.clock(start), BrinkShareLinks.clock(end), (end - start) / 1000), style = MaterialTheme.typography.titleMedium)
         @Composable fun Adjust(label: String, onChange: (Long) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
@@ -145,7 +148,7 @@ private fun BrinkClipEditor(episode: Episode, state: BrinkState, model: BrinkVie
         Adjust(stringResource(R.string.brink_ui2_clip_end)) { set(start, end + it) }
         if (state.current?.id == episode.id) TextButton(onClick = { val now = live.value; set(now, now + (end - start)) }) { Text(stringResource(R.string.brink_ui_start_at_current_position_58cf3d)) }
         Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-            OutlinedButton(onClick = { model.previewClip(episode, start, end) }, enabled = state.connected) { Icon(BrinkSymbols.PlayArrow, null); Text(stringResource(R.string.brink_ui_preview_324b13)) }
+            OutlinedButton(onClick = { model.previewClip(episode, start, end) }) { Icon(BrinkSymbols.PlayArrow, null); Text(stringResource(R.string.brink_ui_preview_324b13)) }
             FilledTonalButton(onClick = { model.exportClip(episode, start, end); dismiss() }, enabled = !state.sharing, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_share_audio_f3a243)) }
         }
         Text(stringResource(R.string.brink_ui_card_and_video_format_a46170), style = MaterialTheme.typography.labelLarge)

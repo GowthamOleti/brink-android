@@ -28,12 +28,17 @@ internal object BrinkListeningInsights {
         .filter { (day, ms) -> ms > 0 && (year == null || day.startsWith("$year-")) }
         .mapNotNull { (day, ms) -> runCatching { LocalDate.parse(day) }.getOrNull()?.let { it to ms } }
 
-    /** Listening per elapsed day, counting days without listening (Jan 1 or the first listening day → today). */
+    /**
+     * Listening per elapsed day, counting quiet days in between. The span starts at the first listening day in the
+     * period, not January 1, so someone who began nine days ago sees their total over nine days rather than over the
+     * whole year (which read as "7 seconds"). It ends today, or on December 31 for a past year.
+     */
     fun dailyAverageMs(stats: BrinkListeningStats, today: LocalDate, year: Int?): Long {
         val rows = days(stats, year).filter { !it.first.isAfter(today) }.toList()
         if (rows.isEmpty()) return 0
-        val start = if (year != null) LocalDate.of(year, 1, 1) else rows.minOf { it.first }
-        val elapsed = (ChronoUnit.DAYS.between(start, today) + 1).coerceAtLeast(1)
+        val start = rows.minOf { it.first }
+        val end = if (year != null) minOf(LocalDate.of(year, 12, 31), today) else today
+        val elapsed = (ChronoUnit.DAYS.between(start, end) + 1).coerceAtLeast(1)
         return rows.sumOf { it.second } / elapsed
     }
 

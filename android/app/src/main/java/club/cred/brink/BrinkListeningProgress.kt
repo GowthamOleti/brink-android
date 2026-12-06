@@ -26,6 +26,28 @@ import androidx.compose.ui.unit.dp
  */
 internal val LocalBrinkPlaybackPosition = staticCompositionLocalOf<State<Long>> { mutableLongStateOf(0L) }
 
+/**
+ * Steps for a list row's progress bar: finer than a pixel on a phone-width bar, so the drawing looks continuous.
+ * See [brinkProgressStep].
+ */
+internal const val BrinkBarProgressSteps = 1000
+
+/**
+ * [positionMs] of [durationMs] as a fraction, rounded down to whole 1/[steps].
+ *
+ * Material's progress indicators read their progress inside their semantics block. Fed the raw position, the
+ * indicator's semantics changed on every playback tick (twice a second), and every semantics change in the window
+ * makes an accessibility service or content capture rebuild and re-sort the window's whole semantics tree, even when
+ * the indicator sits inside a row whose semantics are cleared. Read through a derived state of this, the semantics
+ * and the drawing change only when the indicator would move by a step smaller than a pixel: every few seconds for a
+ * long episode instead of every tick.
+ */
+internal fun brinkProgressStep(positionMs: Long, durationMs: Long, steps: Int): Float {
+    if (durationMs <= 0L || steps <= 0) return 0f
+    val fraction = (positionMs.toDouble() / durationMs).coerceIn(0.0, 1.0)
+    return (kotlin.math.floor(fraction * steps) / steps).toFloat()
+}
+
 /** Native determinate Material progress; seeking remains a Slider in the full player. */
 @Composable
 internal fun BrinkListeningProgress(positionMs: Long, durationMs: Long, modifier: Modifier = Modifier) {
@@ -37,7 +59,10 @@ internal fun BrinkListeningProgress(positionMs: Long, durationMs: Long, modifier
 internal fun BrinkListeningProgress(positionMs: () -> Long, durationMs: Long, modifier: Modifier = Modifier) {
     if (durationMs <= 0) return
     val progressLabel = stringResource(R.string.brink_episode_listening_progress)
-    LinearProgressIndicator(progress = { (positionMs().toFloat() / durationMs).coerceIn(0f, 1f) },
+    val step = remember(positionMs, durationMs) {
+        derivedStateOf { brinkProgressStep(positionMs(), durationMs, BrinkBarProgressSteps) }
+    }
+    LinearProgressIndicator(progress = { step.value },
         modifier = modifier.fillMaxWidth().semantics { contentDescription = progressLabel })
 }
 
@@ -81,8 +106,11 @@ internal fun BrinkShowListeningProgress(ui: BrinkEpisodeRowUi, modifier: Modifie
             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (ui.durationMs > 0) {
             val progressLabel = stringResource(R.string.brink_episode_listening_progress)
+            val step = remember(position, ui.durationMs) {
+                derivedStateOf { brinkProgressStep(position(), ui.durationMs, BrinkBarProgressSteps) }
+            }
             LinearProgressIndicator(
-                progress = { (position().toFloat() / ui.durationMs).coerceIn(0f, 1f) },
+                progress = { step.value },
                 modifier = Modifier.fillMaxWidth().height(4.dp).semantics { contentDescription = progressLabel },
                 trackColor = MaterialTheme.colorScheme.secondaryContainer, gapSize = 0.dp, drawStopIndicator = {},
             )

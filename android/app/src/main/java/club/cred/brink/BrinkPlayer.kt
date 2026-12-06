@@ -272,7 +272,10 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val shortcuts = BrinkPlayerButtonLayout.availableShortcuts(transcriptShortcutAvailable, shareAvailable)
         val controls: @Composable () -> Unit = {
             val seekState = rememberSliderState()
-            val duration = state.durationMs.coerceAtLeast(1).toFloat()
+            // Before the player is prepared (after a relaunch or an update) its duration is 0; the feed's length keeps the
+            // bar and the time left meaningful instead of a full bar and "−0:00".
+            val knownDuration = state.durationMs.takeIf { it > 0 } ?: state.current?.durationSeconds?.times(1_000L) ?: 0L
+            val duration = knownDuration.coerceAtLeast(1).toFloat()
             val livePosition = LocalBrinkPlaybackPosition.current
             val latestDuration by rememberUpdatedState(duration)
             // Push ticks straight into the slider instead of recomposing the whole control column.
@@ -364,7 +367,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                             waveSpeed = if (waveActive) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp)
                                     }
                                 }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = playbackPositionLabel })
-                            PlayerTimeLabels(seekPosition?.toLong(), state.durationMs, state.speed, state.playbackSettings.adjustRemainingTime)
+                            PlayerTimeLabels(seekPosition?.toLong(), knownDuration, state.speed, state.playbackSettings)
                         }
                     }) { openSpeed, openSleep ->
                     LazyRow(
@@ -741,12 +744,13 @@ internal fun BrinkVideoSurface(state: BrinkState, model: BrinkViewModel, compact
 
 /** Elapsed/remaining labels; recomposes only when the shown text changes, about once a second. */
 @Composable
-private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Float, adjustRemaining: Boolean) {
+private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Float, settings: BrinkPlaybackSettings) {
     val live = LocalBrinkPlaybackPosition.current
     val latestSeek by rememberUpdatedState(seekPositionMs)
-    val labels by remember(live, durationMs, speed, adjustRemaining) { derivedStateOf {
+    val labels by remember(live, durationMs, speed, settings) { derivedStateOf {
         val position = latestSeek ?: live.value
-        timestamp(position) to "−${timestamp(BrinkPlaybackTimeDisplay.remaining(position, durationMs, speed, adjustRemaining))}"
+        // Elapsed stays in audio time, matching the scrubber; only the remaining label follows the setting.
+        timestamp(position) to "−${timestamp(BrinkPlaybackTimeDisplay.remaining(position, durationMs, speed, settings))}"
     } }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         Text(labels.first, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall.brinkTabular())

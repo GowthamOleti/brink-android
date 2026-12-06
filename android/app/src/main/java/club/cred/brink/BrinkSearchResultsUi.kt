@@ -1,6 +1,12 @@
 package club.cred.brink
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -76,6 +82,36 @@ internal fun BrinkSearchTopResult(show: Show, query: String, actions: BrinkDisco
                 }
                 BrinkDiscoverFollow(show, actions, size = 48.dp,
                     containerColor = palette?.primaryContainer ?: MaterialTheme.colorScheme.surfaceContainerHighest)
+            }
+        }
+    }
+}
+
+/**
+ * The top result's footprint while the directory answers: the same heading line, then a card with the same padding
+ * around a 104 dp cover and a 48 dp follow button. A top result that arrives takes its place without moving the
+ * rows below. Its height is the cover's, as for any top result whose title fits beside it.
+ */
+@Composable
+internal fun BrinkSearchTopResultSkeleton(modifier: Modifier = Modifier) {
+    Column(modifier.padding(horizontal = BrinkSpacing.space200).brinkLoadingSemantics(),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+        // The heading's own text, drawn clear, so the line is as tall as the real one at every font size.
+        Box(Modifier.padding(top = BrinkSpacing.space200), contentAlignment = Alignment.CenterStart) {
+            Text(stringResource(R.string.brink_search_top_result), style = MaterialTheme.typography.titleLargeEmphasized,
+                color = Color.Transparent)
+            BrinkSkeletonLine(.36f, 20.dp)
+        }
+        Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+            Row(Modifier.fillMaxWidth().padding(BrinkSpacing.space200), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
+                verticalAlignment = Alignment.CenterVertically) {
+                BrinkSkeletonBlock(Modifier.size(104.dp), RoundedCornerShape(8.dp), artwork = true)
+                Column(Modifier.weight(1f)) {
+                    BrinkSkeletonLine(.82f, 20.dp)
+                    BrinkSkeletonLine(.56f, 14.dp)
+                    BrinkSkeletonLine(.38f, 12.dp)
+                }
+                BrinkSkeletonBlock(Modifier.size(48.dp))
             }
         }
     }

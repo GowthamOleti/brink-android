@@ -57,10 +57,11 @@ private data class PlaylistFolder(
     val smartRules: BrinkSmartRules? = null,
 )
 
-private enum class SmartPlaylistTemplate(val title: Int, val icon: ImageVector, val rules: BrinkSmartRules) {
-    NewReleases(R.string.brink_collection_new_releases, BrinkSymbols.AutoAwesome, BrinkSmartRules(releasedWithinDays = 14)),
-    InProgress(R.string.brink_ui_in_progress_c1f88e, BrinkSymbols.PlayCircle, BrinkSmartRules(status = BrinkSmartStatus.InProgress)),
-    Liked(R.string.brink_collection_liked_episodes, BrinkSymbols.Favorite, BrinkSmartRules(likedOnly = true, includeArchived = true)),
+private enum class SmartPlaylistTemplate(val title: Int, val icon: ImageVector, val template: BrinkSmartPlaylistDefaults.Template) {
+    NewReleases(R.string.brink_collection_new_releases, BrinkSymbols.AutoAwesome, BrinkSmartPlaylistDefaults.Template.NewReleases),
+    InProgress(R.string.brink_ui_in_progress_c1f88e, BrinkSymbols.PlayCircle, BrinkSmartPlaylistDefaults.Template.InProgress),
+    Liked(R.string.brink_collection_liked_episodes, BrinkSymbols.Favorite, BrinkSmartPlaylistDefaults.Template.Liked);
+    val rules: BrinkSmartRules get() = template.rules
 }
 
 @Composable
@@ -336,7 +337,7 @@ internal fun BrinkPlaylistGrid(
                             templates.forEach { template ->
                                 val name = stringResource(template.title)
                                 ListItem(
-                                    onClick = { if (writable && smartAllowed()) model.saveSmartPlaylist(null, name, template.rules) },
+                                    onClick = { if (writable && smartAllowed()) model.addSmartPlaylistTemplate(template.template, name) },
                                     leadingContent = { Icon(template.icon, null) },
                                     trailingContent = { Icon(BrinkSymbols.Add, null) },
                                     content = { Text(name) },
@@ -350,7 +351,7 @@ internal fun BrinkPlaylistGrid(
                             items(templates.size) { index ->
                                 val template = templates[index]
                                 val name = stringResource(template.title)
-                                BrinkActionPill(onClick = { if (smartAllowed()) model.saveSmartPlaylist(null, name, template.rules) }, enabled = writable,
+                                BrinkActionPill(onClick = { if (smartAllowed()) model.addSmartPlaylistTemplate(template.template, name) }, enabled = writable,
                                     label = { Text(name) }, leadingIcon = { Icon(template.icon, null, Modifier.size(18.dp)) })
                             }
                         }

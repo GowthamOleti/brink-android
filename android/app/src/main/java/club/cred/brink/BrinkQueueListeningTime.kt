@@ -7,23 +7,24 @@ internal object BrinkQueueListeningTime {
     fun duration(seconds: Long): Long = seconds.coerceIn(0L, Long.MAX_VALUE / 1_000L) * 1_000L
 
     fun estimate(rows: List<BrinkQueueDuration>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
-        globalSpeed: Float, showPreferences: Map<String, BrinkShowPreferences>): BrinkQueueListeningEstimate {
+        globalSpeed: Float, showPreferences: Map<String, BrinkShowPreferences>, adjust: Boolean): BrinkQueueListeningEstimate {
         var total = 0L
         var known = 0
         for (row in rows) {
-            val remaining = remaining(row, resumes, completed, globalSpeed, showPreferences) ?: continue
+            val remaining = remaining(row, resumes, completed, globalSpeed, showPreferences, adjust) ?: continue
             total += remaining.coerceAtMost(Long.MAX_VALUE - total)
             known++
         }
         return BrinkQueueListeningEstimate(total, known)
     }
 
+    /** [adjust] is the "Adjust remaining time" setting, so queue totals agree with the player's remaining time. */
     fun remaining(row: BrinkQueueDuration, resumes: Map<String, ListeningEntry>, completed: Set<String>,
-        globalSpeed: Float, showPreferences: Map<String, BrinkShowPreferences>): Long? {
+        globalSpeed: Float, showPreferences: Map<String, BrinkShowPreferences>, adjust: Boolean): Long? {
         if (row.durationMs <= 0) return null
         val show = showPreferences[row.showId]
         val speed = if (show?.customPlayback == true) show.speed else globalSpeed
         val position = if (row.id in completed) 0L else resumes[row.id]?.positionMs ?: 0L
-        return BrinkPlaybackTimeDisplay.remaining(position, row.durationMs, speed, adjust = true)
+        return BrinkPlaybackTimeDisplay.remaining(position, row.durationMs, speed, adjust)
     }
 }

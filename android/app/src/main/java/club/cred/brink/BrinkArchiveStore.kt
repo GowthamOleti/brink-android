@@ -117,6 +117,29 @@ internal class BrinkArchiveStore(context: Context) {
         if (updated != old || !BrinkStorage.hasRecord(app, key(id))) put(updated)
         updated
     }
+    /**
+     * Entries of episodes folded into the kept copy of a feed followed twice (see [BrinkDuplicateFollowMerge]). The
+     * kept episode takes the dropped one's archive choice when that was the later decision, and the dropped entry is
+     * cleared so the choice is not counted twice. Running it again changes nothing.
+     */
+    internal fun moveEntries(moves: Map<String, String>) = BrinkStorage.transaction(app) {
+        var edited = false
+        for ((from, to) in moves) {
+            val moved = entry(from) ?: continue
+            val kept = entry(to)
+            val merged = BrinkDuplicateFollowMerge.mergeArchive(kept, moved, to)
+            if (merged != kept) {
+                put(merged); updateBucket("archived", to, merged.archived); updateBucket("pending", to, merged.pendingDelete)
+                edited = true
+            }
+            if (moved.archived || moved.excludeLimit || moved.pendingDelete) {
+                put(moved.copy(archived = false, excludeLimit = false, pendingDelete = false))
+                updateBucket("archived", from, false); updateBucket("pending", from, false)
+                edited = true
+            }
+        }
+        if (edited) changed()
+    }
     internal fun clearPending(id: String) = BrinkStorage.transaction(app) {
         entry(id)?.takeIf { it.pendingDelete }?.let { put(it.copy(pendingDelete = false)); updateBucket("pending", id, false) }
     }

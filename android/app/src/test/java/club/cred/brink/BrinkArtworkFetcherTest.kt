@@ -30,6 +30,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okio.Buffer
+import okio.buffer
 import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -104,50 +105,82 @@ class BrinkArtworkFetcherTest {
         assertEquals(DataSource.NETWORK, first.dataSource)
         assertEquals("image/jpeg", first.mimeType)
         val bounds = first.bounds()
-        // This host cannot resize, so the one download is kept at the shared size for larger surfaces.
-        assertEquals(1024, bounds.outWidth); assertEquals(1024, bounds.outHeight)
+        // A Library row is stored at the Library size, not the 1024 one the player draws.
+        assertEquals(512, bounds.outWidth); assertEquals(512, bounds.outHeight)
         assertNull("the original is not kept", cache.openSnapshot(url))
 
+        // The small and large grids read the row's copy.
         val again = fetch(url, 200)!!
         assertEquals(DataSource.DISK, again.dataSource); again.source.close()
+        val grid = fetch(url, 493)!!
+        assertEquals(DataSource.DISK, grid.dataSource); grid.source.close()
+        assertEquals(listOf(url), requested)
+
+        // The player needs more pixels than the Library copy has: it downloads once and keeps 1024.
         val player = fetch(url, 945)!!
-        assertEquals(DataSource.DISK, player.dataSource); player.source.close()
+        assertEquals(DataSource.NETWORK, player.dataSource)
+        assertEquals(1024, player.bounds().outWidth)
+        val playerAgain = fetch(url, 1080)!!
+        assertEquals(DataSource.DISK, playerAgain.dataSource); playerAgain.source.close()
         // Colour sampling (64 px, cache only) and larger cached buckets serve smaller requests.
         val sample = fetch(url, 64, CachePolicy.READ_ONLY, online = false)!!
         assertEquals(DataSource.DISK, sample.dataSource); sample.source.close()
-        assertEquals(listOf(url), requested)
+        assertEquals(listOf(url, url), requested)
 
+        assertNotNull(cache.openSnapshot(BrinkArtworkSizing.cacheKey(url, 512))?.also { it.close() })
         assertNotNull(cache.openSnapshot(BrinkArtworkSizing.cacheKey(url, 1024))?.also { it.close() })
         assertNull(cache.openSnapshot(BrinkArtworkSizing.cacheKey(url, 256)))
         BrinkArtworkFetcher.openCached(cache, url, 256)!!.close()
     }
 
+    @Test fun offlineLargeRequestsFallBackToTheLibraryCopy() {
+        val url = "https://f.prxu.org/3492/images/b/TILE.png"
+        served[url] = 200 to image(2400, 2400)
+        fetch(url, 168)!!.source.close()
+        val offline = fetch(url, 945, CachePolicy.READ_ONLY, online = false)!!
+        assertEquals(DataSource.DISK, offline.dataSource)
+        assertEquals(512, offline.bounds().outWidth)
+        assertEquals(listOf(url), requested)
+    }
+
+    @Test fun libraryListAndGridShareOneResizedCopy() {
+        val url = "https://image.simplecastcdn.com/images/a/b/3000x3000/tile.jpg?aid=rss_feed"
+        // 640 is Simplecast's first size at or above the Library bucket.
+        val sized = url.replace("3000x3000", "640x640")
+        served[sized] = 200 to image(640, 640, Bitmap.CompressFormat.JPEG)
+        fetch(url, 168)!!.source.close()
+        val grid = fetch(url, 493)!!
+        assertEquals(DataSource.DISK, grid.dataSource); grid.source.close()
+        assertEquals(listOf(sized), requested)
+    }
+
     @Test fun resizableHostsAreAskedForTheBucketAndFallBackWhenRefused() {
         val url = "https://image.simplecastcdn.com/images/a/b/3000x3000/tile.jpg?aid=rss_feed"
-        val sized = url.replace("3000x3000", "300x300")
-        served[sized] = 200 to image(300, 300, Bitmap.CompressFormat.JPEG)
-        fetch(url, 147)!!.source.close()
+        val sized = url.replace("3000x3000", "1400x1400")
+        served[sized] = 200 to image(1400, 1400, Bitmap.CompressFormat.JPEG)
+        fetch(url, 945)!!.source.close()
         assertEquals(listOf(sized), requested)
 
         requested.clear()
-        val larger = url.replace("3000x3000", "640x640")
+        val other = "https://image.simplecastcdn.com/images/c/d/3000x3000/tile.jpg"
+        val larger = other.replace("3000x3000", "640x640")
         served[larger] = 403 to ByteArray(0)
-        served[url] = 200 to image(1000, 1000)
-        val fallback = fetch(url, 400)!!
-        assertEquals(listOf(larger, url), requested)
+        served[other] = 200 to image(1000, 1000)
+        val fallback = fetch(other, 400)!!
+        assertEquals(listOf(larger, other), requested)
         assertEquals(512, fallback.bounds().outWidth)
     }
 
-    @Test fun resizableHostsStoreTheRequestedSizeAndNonResizableOnesShareOneCopy() {
-        assertEquals(256, BrinkArtworkSizing.storedBucket("https://www.omnycontent.com/d/a/image.jpg?size=Large", 256))
-        assertEquals(1024, BrinkArtworkSizing.storedBucket("https://www.omnycontent.com/d/a/image.jpg?size=Large", 1024))
-        assertEquals(1024, BrinkArtworkSizing.storedBucket("https://megaphone-images.spotifycdn.com/a.jpg?max-w=3000", 256))
-        assertEquals(2048, BrinkArtworkSizing.storedBucket("https://megaphone-images.spotifycdn.com/a.jpg?max-w=3000", 2048))
+    @Test fun smallRequestsAreStoredAtTheLibraryBucketAndLargeOnesAtTheirOwn() {
+        assertEquals(512, BrinkArtworkSizing.storedBucket(256))
+        assertEquals(512, BrinkArtworkSizing.storedBucket(512))
+        assertEquals(1024, BrinkArtworkSizing.storedBucket(1024))
+        assertEquals(2048, BrinkArtworkSizing.storedBucket(2048))
     }
 
     @Test fun serverErrorsStillReachTheCoverRetryPolicy() {
         val url = "https://image.simplecastcdn.com/images/a/b/3000x3000/tile.jpg"
-        served[url.replace("3000x3000", "300x300")] = 503 to ByteArray(0)
+        served[url.replace("3000x3000", "640x640")] = 503 to ByteArray(0)
         val failure = assertThrows(HttpException::class.java) { fetch(url, 100) }
         assertEquals(503, failure.response.code)
         assertTrue(File(context.cacheDir, "artwork-staging").listFiles().orEmpty().isEmpty())
@@ -187,7 +220,7 @@ class BrinkArtworkFetcherTest {
         cache.openEditor(url)!!.apply { data.toFile().writeBytes(image(1600, 1600)) }.commit()
         val result = fetch(url, 120)!!
         assertEquals(DataSource.DISK, result.dataSource)
-        assertEquals(1024, result.bounds().outWidth)
+        assertEquals(512, result.bounds().outWidth)
         assertTrue(requested.isEmpty())
         assertNull(cache.openSnapshot(url))
     }
@@ -208,7 +241,68 @@ class BrinkArtworkFetcherTest {
         assertFalse("a few cancellations are ordinary navigation", guard.holding(200))
         guard.cancelled(300)
         assertTrue(guard.holding(400))
+        assertTrue(guard.holding(300 + BrinkArtworkFlingGuard.HOLD_MS))
+        assertFalse("rows the list stops on do not wait once cancellations stop landing",
+            guard.holding(301 + BrinkArtworkFlingGuard.HOLD_MS))
         assertFalse("the burst ends once scrolling stops", guard.holding(1_400))
+    }
+
+    @Test fun rowsCarriedPastStopReadingTheirOriginal() = runBlocking {
+        val url = "https://megaphone-images.spotifycdn.com/podcasts/a/image/c.png?max-w=3000"
+        val total = 4L * 1024 * 1024
+        var read = 0L
+        lateinit var row: kotlinx.coroutines.Job
+        val slow = object : NetworkClient {
+            override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (response: NetworkResponse) -> T): T {
+                val body = object : okio.Source {
+                    override fun read(sink: Buffer, byteCount: Long): Long {
+                        if (read >= total) return -1
+                        // The row scrolls off once the first part of the original has arrived.
+                        if (read >= 64 * 1024) row.cancel()
+                        val chunk = minOf(byteCount, 8_192L, total - read)
+                        sink.write(ByteArray(chunk.toInt()))
+                        read += chunk
+                        return chunk
+                    }
+                    override fun timeout() = okio.Timeout.NONE
+                    override fun close() = Unit
+                }
+                return block(NetworkResponse(code = 200, body = NetworkResponseBody(body.buffer())))
+            }
+        }
+        val streaming = BrinkArtworkFetcher.Factory(context, { slow }, offlineFallback, constrained = false)
+        // Started only once assigned: the body is read on an IO thread, and its cancel hook reads [row].
+        row = launch(Dispatchers.IO, start = kotlinx.coroutines.CoroutineStart.LAZY) {
+            streaming.create(url.toUri(), Options(context, size = Size(147, 147)), loader)!!.fetch()
+        }
+        row.start()
+        row.join()
+        assertTrue("read $read of $total bytes", read < 256 * 1024)
+        assertNull(BrinkArtworkFetcher.openCached(cache, url, 147))
+        assertTrue(File(context.cacheDir, "artwork-staging").listFiles().orEmpty().isEmpty())
+    }
+
+    @Test fun coversStillOnScreenAreShrunkBeforeRowsCarriedPast() = runBlocking {
+        val gate = BrinkArtworkShrinkGate(1)
+        val release = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val order = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val passingLeft = java.util.concurrent.atomic.AtomicBoolean(false)
+        val busy = launch(Dispatchers.IO) { gate.run({ false }) { runBlocking { release.await() }; order += "busy" } }
+        delay(50)
+        // Queued while its row was on screen, then carried past before a permit freed up.
+        val passing = async(Dispatchers.IO) { gate.run({ passingLeft.get() }) { order += "passing" } }
+        delay(50)
+        val visible = async(Dispatchers.IO) { gate.run({ false }) { order += "visible" } }
+        delay(50)
+        passingLeft.set(true)
+        release.complete(Unit)
+        busy.join()
+        assertFalse("the passing row hands its permit to the visible one", passing.await())
+        assertTrue(visible.await())
+        assertEquals(listOf("busy", "visible"), order)
+        // With nothing waiting, a finished download for a row carried past is still kept.
+        assertTrue(gate.run({ true }) { order += "idle" })
+        assertEquals("idle", order.last())
     }
 
     @Test fun rowsCancelledDuringAFlingNeverReachTheNetwork() = runBlocking {
