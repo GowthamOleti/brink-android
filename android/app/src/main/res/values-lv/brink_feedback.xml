@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Atsauksme pa e-pastu</string>
+    <string name="brink_feedback_email_summary">Raksti uz %1$s; tiks pievienota informācija par ierīci, būvējumu un diagnostika</string>
+    <string name="brink_feedback_no_mail_app">Nav atrasta e-pasta lietotne. Raksti uz %1$s</string>
+    <string name="brink_feedback_send">Sūtīt atsauksmi</string>
+    <string name="brink_feedback_shake_body">Uzraksti Brink komandai pa e-pastu, ko tu darīji. Tavas ierīces, lietotnes būvējuma un diagnostikas faila dati tiek pievienoti automātiski. Kratīšanu vari izslēgt sadaļā Iestatījumi → Palīdzība un atsauksmes.</string>
+    <string name="brink_feedback_shake_setting">Sakrati, lai nosūtītu atsauksmi</string>
+    <string name="brink_feedback_shake_setting_summary">Sakrati tālruni, kamēr Brink ir atvērts, lai uzrakstītu komandai</string>
+    <string name="brink_feedback_shake_title">Vai sūtīt atsauksmi?</string>
+</resources>

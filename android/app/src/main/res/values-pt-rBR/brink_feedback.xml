@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Enviar feedback por e-mail</string>
+    <string name="brink_feedback_email_summary">Escreva para %1$s com os dados do seu dispositivo, da versão e dos diagnósticos adicionados</string>
+    <string name="brink_feedback_no_mail_app">Nenhum app de e-mail encontrado. Escreva para %1$s</string>
+    <string name="brink_feedback_send">Enviar feedback</string>
+    <string name="brink_feedback_shake_body">Envie um e-mail para a equipe do Brink sobre o que você estava fazendo. Os dados do seu dispositivo, a versão do app e um arquivo de diagnóstico são adicionados para você. Você pode desativar o gesto de sacudir em Configurações → Ajuda e feedback.</string>
+    <string name="brink_feedback_shake_setting">Sacudir para enviar feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Sacuda o telefone com o Brink aberto para enviar um e-mail à equipe</string>
+    <string name="brink_feedback_shake_title">Enviar feedback?</string>
+</resources>

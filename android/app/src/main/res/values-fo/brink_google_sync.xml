@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Goym eitt avrit, nær ið tú vilt, ella vel eina goymda útgávu at endurskapa.</string>
+    <string name="brink_drive_connected">Drive er knýtt</string>
+    <string name="brink_drive_not_connected">Drive er ikki knýtt</string>
+    <string name="brink_drive_saved_versions">Goymdar útgávur</string>
+    <string name="brink_drive_source_drive">Google Drive-trygdaravrit</string>
+    <string name="brink_drive_source_manual">Handvirkt trygdaravrit</string>
+    <string name="brink_drive_source_scheduled">Ætlað trygdaravrit</string>
+    <string name="brink_drive_source_sync">Fyrr Google-bókasavnssamstilling</string>
+    <string name="brink_drive_disconnect_detail">Goymdar útgávur verða verandi í Google Drive.</string>
+</resources>

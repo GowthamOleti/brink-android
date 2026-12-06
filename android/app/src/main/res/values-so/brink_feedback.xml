@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Dir ra\'yi-celin?</string>
+    <string name="brink_feedback_shake_body">Iimayl u dir kooxda Brink wixii aad sameynaysay. Qalabkaaga, dhismaha app-ka iyo faylka baaritaanka ayaa laguu darayaa. Waxaad ka damin kartaa lulista Dejinta → Caawimo iyo ra\'yi-celin.</string>
+    <string name="brink_feedback_send">Dir ra\'yi-celin</string>
+    <string name="brink_feedback_email">Iimayl ra\'yi-celin</string>
+    <string name="brink_feedback_email_summary">Ku qor %1$s adigoo ku daraya qalabkaaga, dhismaha iyo baaritaannada</string>
+    <string name="brink_feedback_shake_setting">Lulo si aad ra\'yi-celin u dirto</string>
+    <string name="brink_feedback_shake_setting_summary">Lulo taleefankaaga marka Brink furan yahay si aad iimayl ugu dirto kooxda</string>
+    <string name="brink_feedback_no_mail_app">App iimayl ah lama helin. Ku qor %1$s</string>
+</resources>

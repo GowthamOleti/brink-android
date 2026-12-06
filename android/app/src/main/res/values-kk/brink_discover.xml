@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Санатты тазалау</string>
+    <string name="brink_discover_featured">Ұсынылатындар</string>
+    <string name="brink_discover_most_popular">%1$s өңіріндегі ең танымалдар</string>
+    <string name="brink_discover_select_region">Контент өңірін таңдаңыз</string>
+    <string name="brink_discover_show_all">Барлығын көрсету</string>
+    <string name="brink_discover_trending">Тренд</string>
+</resources>

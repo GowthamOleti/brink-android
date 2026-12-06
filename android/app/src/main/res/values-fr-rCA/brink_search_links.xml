@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Rechercher des émissions</string>
+    <string name="brink_search_ticker_rss">Ajouter un lien RSS</string>
+    <string name="brink_search_ticker_youtube">Ajouter un lien YouTube</string>
+    <string name="brink_search_ticker_spoken">Rechercher des émissions, ajouter un lien RSS ou un lien YouTube</string>
+    <string name="brink_link_finding_show">Recherche de l’émission…</string>
+    <string name="brink_link_finding_youtube">Recherche de l’émission YouTube…</string>
+    <string name="brink_link_add">Ajouter</string>
+    <string name="brink_link_open">Ouvrir</string>
+    <string name="brink_link_adding">Ajout…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Impossible d’ajouter ce lien</string>
+    <string name="brink_link_not_followable">Ce lien ne semble pas être un lien que Brink peut suivre.</string>
+    <string name="brink_link_unreachable">Rien de lisible à ce lien. Vérifiez-le et réessayez.</string>
+    <string name="brink_link_offline">Reconnectez-vous, puis réessayez ce lien.</string>
+    <string name="brink_link_save_failed">Brink n’a pas pu enregistrer cet abonnement. Réessayez.</string>
+    <string name="brink_feed_password_required">Mot de passe requis</string>
+    <string name="brink_feed_password_required_body">Ce flux est protégé par mot de passe. Connectez-vous avec le nom d’utilisateur et le mot de passe fournis par l’éditeur.</string>
+    <string name="brink_feed_password_sign_in">Se connecter</string>
+    <string name="brink_feed_password_title">Se connecter à ce flux</string>
+    <string name="brink_feed_password_body">Brink les conserve uniquement sur ce téléphone et ne les envoie qu’à %1$s.</string>
+    <string name="brink_feed_password_username">Nom d’utilisateur</string>
+    <string name="brink_feed_password_password">Mot de passe</string>
+    <string name="brink_feed_password_rejected">Ce nom d’utilisateur et ce mot de passe n’ont pas fonctionné. Vérifiez-les et réessayez.</string>
+    <string name="brink_feed_password_not_saved">Brink n’a pas pu enregistrer le mot de passe. Réessayez.</string>
+    <string name="brink_youtube_load_failed">Impossible de charger ce lien YouTube</string>
+    <string name="brink_youtube_add_failed">Impossible d’ajouter cette émission YouTube</string>
+    <string name="brink_youtube_daily_limit_title">Les ajouts YouTube sont temporairement indisponibles</string>
+    <string name="brink_youtube_daily_limit">Réessayez plus tard.</string>
+    <string name="brink_youtube_rate_limited">Trop de recherches YouTube en peu de temps. Attendez quelques minutes et réessayez.</string>
+    <string name="brink_youtube_in_progress">Brink recherche encore cette émission. Réessayez dans un instant.</string>
+    <string name="brink_youtube_not_found">Vérifiez le lien ou collez un autre lien de chaîne YouTube.</string>
+    <string name="brink_youtube_unavailable_now">YouTube est temporairement indisponible. Réessayez dans un instant.</string>
+    <string name="brink_youtube_offline">Reconnectez-vous, puis réessayez ce lien YouTube.</string>
+    <string name="brink_youtube_up_next_unsupported">Les vidéos YouTube se lisent sur leur propre page, elles ne peuvent donc pas rejoindre la file d’attente.</string>
+    <string name="brink_youtube_player_close">Fermer la vidéo</string>
+    <string name="brink_youtube_player_error">Cette vidéo ne peut pas être lue dans Brink.</string>
+    <string name="brink_youtube_player_open_app">Ouvrir dans YouTube</string>
+    <string name="brink_search_top_result">Meilleur résultat</string>
+    <string name="brink_search_showing_for">Résultats pour « %1$s »</string>
+    <string name="brink_search_use_spelling">Utiliser ceci</string>
+    <string name="brink_design_search_more_shows">Plus d’émissions</string>
+</resources>

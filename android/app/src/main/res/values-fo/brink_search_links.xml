@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Leita eftir podcast</string>
+    <string name="brink_search_ticker_rss">Legg RSS-leinkju afturat</string>
+    <string name="brink_search_ticker_youtube">Legg YouTube-leinkju afturat</string>
+    <string name="brink_search_ticker_spoken">Leita eftir podcast, legg eina RSS-leinkju afturat ella legg eina YouTube-leinkju afturat</string>
+    <string name="brink_link_finding_show">Finnur podcast…</string>
+    <string name="brink_link_finding_youtube">Finnur YouTube-podcast…</string>
+    <string name="brink_link_add">Legg afturat</string>
+    <string name="brink_link_open">Opna</string>
+    <string name="brink_link_adding">Leggur afturat…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Hendan leinkjan kundi ikki leggjast afturat</string>
+    <string name="brink_link_not_followable">Hetta sær ikki út sum ein leinkja, Brink kann fylgja.</string>
+    <string name="brink_link_unreachable">Einki lesiligt á hesi leinkjuni. Kanna hana og royn aftur.</string>
+    <string name="brink_link_offline">Fá samband aftur og royn so hesa leinkjuna aftur.</string>
+    <string name="brink_link_save_failed">Brink kundi ikki goyma hesa fylgingina. Royn aftur.</string>
+    <string name="brink_feed_password_required">Loyniorð kravt</string>
+    <string name="brink_feed_password_required_body">Hetta feedið er verjað við loyniorði. Rita inn við brúkaranavninum og loyniorðinum, sum útgevarin gav tær.</string>
+    <string name="brink_feed_password_sign_in">Rita inn</string>
+    <string name="brink_feed_password_title">Rita inn á hetta feedið</string>
+    <string name="brink_feed_password_body">Brink goymir hesi bert á hesi telefonini og sendir tey bert til %1$s.</string>
+    <string name="brink_feed_password_username">Brúkaranavn</string>
+    <string name="brink_feed_password_password">Loyniorð</string>
+    <string name="brink_feed_password_rejected">Tað brúkaranavnið og loyniorðið virkaðu ikki. Kanna tey og royn aftur.</string>
+    <string name="brink_feed_password_not_saved">Brink kundi ikki goyma loyniorðið. Royn aftur.</string>
+    <string name="brink_youtube_load_failed">Hendan YouTube-leinkjan kundi ikki lastast</string>
+    <string name="brink_youtube_add_failed">Hetta YouTube-podcastið kundi ikki leggjast afturat</string>
+    <string name="brink_youtube_daily_limit_title">At leggja YouTube afturat er mitt í tíðina ikki tøkt</string>
+    <string name="brink_youtube_daily_limit">Royn aftur seinni.</string>
+    <string name="brink_youtube_rate_limited">Ov nógvar YouTube-uppslög á stuttari tíð. Bíða nøkur minuttir og royn aftur.</string>
+    <string name="brink_youtube_in_progress">Brink leitar framvegis eftir hesum podcastinum. Royn aftur um eina løtu.</string>
+    <string name="brink_youtube_not_found">Kanna leinkjuna ella set eina aðra YouTube-rásarleinkju inn.</string>
+    <string name="brink_youtube_unavailable_now">YouTube er mitt í tíðina ikki tøkt. Royn aftur um eina løtu.</string>
+    <string name="brink_youtube_offline">Fá samband aftur og royn so hesa YouTube-leinkjuna aftur.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-sjónvarp spælast á egnari síðu, so tey kunnu ikki koma í Bíðirøð.</string>
+    <string name="brink_youtube_player_close">Lat video aftur</string>
+    <string name="brink_youtube_player_error">Hetta videoið kann ikki spælast í Brink.</string>
+    <string name="brink_youtube_player_open_app">Opna í YouTube</string>
+    <string name="brink_search_top_result">Besta úrslit</string>
+    <string name="brink_search_showing_for">Vísir úrslit fyri “%1$s”</string>
+    <string name="brink_search_use_spelling">Brúka hetta</string>
+    <string name="brink_design_search_more_shows">Fleiri podcast</string>
+</resources>

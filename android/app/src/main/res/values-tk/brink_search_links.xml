@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Podkast gözle</string>
+    <string name="brink_search_ticker_rss">RSS baglanyşygyny goş</string>
+    <string name="brink_search_ticker_youtube">YouTube baglanyşygyny goş</string>
+    <string name="brink_search_ticker_spoken">Podkast gözle, RSS baglanyşygyny ýa-da YouTube baglanyşygyny goş</string>
+    <string name="brink_link_finding_show">Podkast gözlenýär…</string>
+    <string name="brink_link_finding_youtube">YouTube podkasty gözlenýär…</string>
+    <string name="brink_link_add">Goş</string>
+    <string name="brink_link_open">Aç</string>
+    <string name="brink_link_adding">Goşulýar…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Bu baglanyşyk goşulyp bilmedi</string>
+    <string name="brink_link_not_followable">Bu Brink-iň yzarlap biljek baglanyşygyna meňzemeýär.</string>
+    <string name="brink_link_unreachable">Bu baglanyşykda okalýan zat ýok. Ony barla-da, täzeden synanyş.</string>
+    <string name="brink_link_offline">Täzeden birikdir-de, bu baglanyşygy täzeden synanyş.</string>
+    <string name="brink_link_save_failed">Brink bu yzarlamany saklap bilmedi. Täzeden synanyş.</string>
+    <string name="brink_feed_password_required">Parol gerek</string>
+    <string name="brink_feed_password_required_body">Bu lenta parol bilen goralýar. Neşirçiniň beren ulanyjy adyň we parolyň bilen gir.</string>
+    <string name="brink_feed_password_sign_in">Gir</string>
+    <string name="brink_feed_password_title">Bu lentada gir</string>
+    <string name="brink_feed_password_body">Brink muny diňe şu telefonda saklaýar we diňe %1$s-a iberýär.</string>
+    <string name="brink_feed_password_username">Ulanyjy ady</string>
+    <string name="brink_feed_password_password">Parol</string>
+    <string name="brink_feed_password_rejected">Bu ulanyjy ady we parol işlemedi. Olary barla-da, täzeden synanyş.</string>
+    <string name="brink_feed_password_not_saved">Brink paroly saklap bilmedi. Täzeden synanyş.</string>
+    <string name="brink_youtube_load_failed">Bu YouTube baglanyşygy ýüklenip bilmedi</string>
+    <string name="brink_youtube_add_failed">Bu YouTube podkasty goşulyp bilmedi</string>
+    <string name="brink_youtube_daily_limit_title">YouTube goşmalary wagtlaýyn elýeterli däl</string>
+    <string name="brink_youtube_daily_limit">Soňrak täzeden synanyş.</string>
+    <string name="brink_youtube_rate_limited">Gysga wagtda YouTube gözlegleri gaty köp. Birnäçe minut garaş-da, täzeden synanyş.</string>
+    <string name="brink_youtube_in_progress">Brink bu podkasty henizem gözleýär. Birazdan täzeden synanyş.</string>
+    <string name="brink_youtube_not_found">Baglanyşygy barla ýa-da başga YouTube kanal baglanyşygyny ýelmä.</string>
+    <string name="brink_youtube_unavailable_now">YouTube wagtlaýyn elýeterli däl. Birazdan täzeden synanyş.</string>
+    <string name="brink_youtube_offline">Täzeden birikdir-de, bu YouTube baglanyşygyny täzeden synanyş.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube wideolary öz sahypasynda oýnaýar, şonuň üçin Indiki sanawa goşulyp bilmeýär.</string>
+    <string name="brink_youtube_player_close">Wideony ýap</string>
+    <string name="brink_youtube_player_error">Bu wideo Brink-de oýnap bilmeýär.</string>
+    <string name="brink_youtube_player_open_app">YouTube-da aç</string>
+    <string name="brink_search_top_result">Iň ýokary netije</string>
+    <string name="brink_search_showing_for">“%1$s” üçin netijeler görkezilýär</string>
+    <string name="brink_search_use_spelling">Muny ulan</string>
+    <string name="brink_design_search_more_shows">Has köp podkast</string>
+</resources>

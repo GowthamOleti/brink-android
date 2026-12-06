@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Meer podcasts</string>
+    <string name="brink_feed_password_body">Brink bewaart deze gegevens alleen op deze telefoon en stuurt ze alleen naar %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink kon het wachtwoord niet opslaan. Probeer het opnieuw.</string>
+    <string name="brink_feed_password_password">Wachtwoord</string>
+    <string name="brink_feed_password_rejected">Die gebruikersnaam en dat wachtwoord werkten niet. Controleer ze en probeer het opnieuw.</string>
+    <string name="brink_feed_password_required">Wachtwoord vereist</string>
+    <string name="brink_feed_password_required_body">Deze feed is beveiligd met een wachtwoord. Meld u aan met de gebruikersnaam en het wachtwoord die u van de uitgever hebt gekregen.</string>
+    <string name="brink_feed_password_sign_in">Aanmelden</string>
+    <string name="brink_feed_password_title">Aanmelden bij deze feed</string>
+    <string name="brink_feed_password_username">Gebruikersnaam</string>
+    <string name="brink_link_add">Toevoegen</string>
+    <string name="brink_link_add_failed">Deze link kon niet worden toegevoegd</string>
+    <string name="brink_link_adding">Toevoegen…</string>
+    <string name="brink_link_finding_show">Podcast zoeken…</string>
+    <string name="brink_link_finding_youtube">YouTube-podcast zoeken…</string>
+    <string name="brink_link_not_followable">Dit lijkt niet op een link die Brink kan volgen.</string>
+    <string name="brink_link_offline">Maak opnieuw verbinding en probeer deze link nogmaals.</string>
+    <string name="brink_link_open">Openen</string>
+    <string name="brink_link_save_failed">Brink kon deze podcast niet opslaan als gevolgd. Probeer het opnieuw.</string>
+    <string name="brink_link_unreachable">Op die link staat niets leesbaars. Controleer de link en probeer het opnieuw.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Resultaten voor “%1$s”</string>
+    <string name="brink_search_ticker_rss">RSS-link toevoegen</string>
+    <string name="brink_search_ticker_shows">Zoeken naar podcasts</string>
+    <string name="brink_search_ticker_spoken">Zoek naar podcasts, voeg een RSS-link of een YouTube-link toe</string>
+    <string name="brink_search_ticker_youtube">YouTube-link toevoegen</string>
+    <string name="brink_search_top_result">Beste resultaat</string>
+    <string name="brink_search_use_spelling">Dit gebruiken</string>
+    <string name="brink_youtube_add_failed">Deze YouTube-podcast kon niet worden toegevoegd</string>
+    <string name="brink_youtube_daily_limit">Probeer het later opnieuw.</string>
+    <string name="brink_youtube_daily_limit_title">Het toevoegen van YouTube-podcasts is tijdelijk niet beschikbaar</string>
+    <string name="brink_youtube_in_progress">Brink zoekt deze podcast nog op. Probeer het zo meteen opnieuw.</string>
+    <string name="brink_youtube_load_failed">Deze YouTube-link kon niet worden geladen</string>
+    <string name="brink_youtube_not_found">Controleer de link of plak de link naar een ander YouTube-kanaal.</string>
+    <string name="brink_youtube_offline">Maak opnieuw verbinding en probeer deze YouTube-link nogmaals.</string>
+    <string name="brink_youtube_player_close">Video sluiten</string>
+    <string name="brink_youtube_player_error">Deze video kan niet worden afgespeeld in Brink.</string>
+    <string name="brink_youtube_player_open_app">Openen in YouTube</string>
+    <string name="brink_youtube_rate_limited">Te veel YouTube-zoekopdrachten in korte tijd. Wacht een paar minuten en probeer het opnieuw.</string>
+    <string name="brink_youtube_unavailable_now">YouTube is tijdelijk niet beschikbaar. Probeer het zo meteen opnieuw.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-video\'s worden op hun eigen pagina afgespeeld en kunnen daarom niet aan Hierna worden toegevoegd.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">फीडबॅक ईमेल करा</string>
+    <string name="brink_feedback_email_summary">तुमचे डिव्हाइस, बिल्ड आणि डायग्नोस्टिक्ससह %1$s ला लिहा</string>
+    <string name="brink_feedback_no_mail_app">ईमेल अॅप सापडले नाही. %1$s ला लिहा</string>
+    <string name="brink_feedback_send">फीडबॅक पाठवा</string>
+    <string name="brink_feedback_shake_body">तुम्ही काय करत होता याबद्दल Brink टीमला ईमेल करा. तुमचे डिव्हाइस, अॅप बिल्ड आणि डायग्नोस्टिक्स फाइल आपोआप जोडली जाते. सेटिंग्ज → मदत आणि फीडबॅक मध्ये तुम्ही शेक करणे बंद करू शकता.</string>
+    <string name="brink_feedback_shake_setting">फीडबॅक पाठवण्यासाठी शेक करा</string>
+    <string name="brink_feedback_shake_setting_summary">Brink उघडे असताना टीमला ईमेल करण्यासाठी फोन हलवा</string>
+    <string name="brink_feedback_shake_title">फीडबॅक पाठवायचा?</string>
+</resources>

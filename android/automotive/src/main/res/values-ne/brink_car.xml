@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">यो बिल्डमा Google पुस्तकालय सिङ्क उपलब्ध छैन।</string>
+    <string name="brink_car_sync_description">आफ्ना पोडकास्ट, प्लेलिस्ट र सुन्ने प्रगति सिङ्क गर्न फोनमा प्रयोग गरेकै Google खाता प्रयोग गर्नुहोस्।</string>
+    <string name="brink_car_opml_link">OPML फाइलको HTTPS लिङ्क</string>
+</resources>

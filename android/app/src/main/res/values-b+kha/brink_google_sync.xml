@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Buh ïa ka copy ha ka por ba phi kwah, ne wad ïa ka version ba la buh ban pynbha biang.</string>
+    <string name="brink_drive_connected">La kylli ia Drive</string>
+    <string name="brink_drive_not_connected">Drive la pynkhreh</string>
+    <string name="brink_drive_saved_versions">Ki version ba la buh</string>
+    <string name="brink_drive_source_drive">Ka backup ha Google Drive</string>
+    <string name="brink_drive_source_manual">Ka backup ha kti</string>
+    <string name="brink_drive_source_scheduled">Ka backup ba la pynkhlain</string>
+    <string name="brink_drive_source_sync">Ka sync jong ka Library ha Google ba kyrmen</string>
+    <string name="brink_drive_disconnect_detail">Ki version ba la buh ki lah ban don ha Google Drive.</string>
+</resources>

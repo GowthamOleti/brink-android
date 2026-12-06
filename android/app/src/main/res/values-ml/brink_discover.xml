@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">ശ്രദ്ധേയമായവ</string>
+    <string name="brink_discover_trending">ട്രെൻഡിംഗ്</string>
+    <string name="brink_discover_most_popular">%1$s-ൽ ഏറ്റവും ജനപ്രിയം</string>
+    <string name="brink_discover_select_region">ഉള്ളടക്ക മേഖല തിരഞ്ഞെടുക്കുക</string>
+    <string name="brink_discover_clear_category">വിഭാഗം മായ്ക്കുക</string>
+    <string name="brink_discover_show_all">എല്ലാം കാണിക്കുക</string>
+</resources>

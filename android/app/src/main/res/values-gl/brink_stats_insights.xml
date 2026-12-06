@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Actividade de escoita</string>
+    <string name="brink_stats_best_streak">Mellor racha</string>
+    <string name="brink_stats_busiest_month">Mes máis activo: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Escoita por mes</string>
+    <string name="brink_stats_by_weekday">Escoita por día da semana</string>
+    <string name="brink_stats_current_streak">Racha actual</string>
+    <string name="brink_stats_daily_average">Media diaria</string>
+    <string name="brink_stats_genre_other">Outros</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">O que escoitas</string>
+    <string name="brink_stats_genres_description">Escoita por xénero</string>
+    <string name="brink_stats_heatmap_description">Escoita diaria en %1$d</string>
+    <string name="brink_stats_heatmap_less">Menos</string>
+    <string name="brink_stats_heatmap_more">Máis</string>
+    <string name="brink_stats_last_12_months">Últimos 12 meses</string>
+    <string name="brink_stats_pattern">Patrón de escoita</string>
+    <string name="brink_stats_pattern_familiar">Unha voz familiar</string>
+    <string name="brink_stats_pattern_familiar_detail">O %1$d%% da túa escoita foi para %2$s.</string>
+    <string name="brink_stats_pattern_genre">Foco en %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">O %1$d%% da túa escoita foi de %2$s.</string>
+    <string name="brink_stats_pattern_long">Unha tempada de contido longo</string>
+    <string name="brink_stats_pattern_long_detail">%1$s de escoita, e sumando.</string>
+    <string name="brink_stats_pattern_shape">Aínda collendo forma</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s ata agora, en %1$d podcast.</item>
+        <item quantity="many">%2$s ata agora, en %1$d podcasts.</item>
+        <item quantity="other">%2$s ata agora, en %1$d podcasts.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Un hábito constante</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">No teu mellor momento, escoitaches %d día seguido.</item>
+        <item quantity="many">No teu mellor momento, escoitaches %d días seguidos.</item>
+        <item quantity="other">No teu mellor momento, escoitaches %d días seguidos.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Ao longo da semana</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Escoitaches %d día da semana.</item>
+        <item quantity="many">Escoitaches %d días distintos da semana.</item>
+        <item quantity="other">Escoitaches %d días distintos da semana.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Un ritmo de fin de semana</string>
+    <string name="brink_stats_pattern_weekend_detail">O %1$d%% da túa escoita foi en sábado ou domingo.</string>
+    <string name="brink_stats_pattern_wide">Unha rotación ampla</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Pasaches por %d podcast sen quedar cun favorito.</item>
+        <item quantity="many">Pasaches por %d podcasts sen quedar cun favorito.</item>
+        <item quantity="other">Pasaches por %d podcasts sen quedar cun favorito.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ritmo de escoita</string>
+    <string name="brink_stats_rhythm_months">Meses</string>
+    <string name="brink_stats_rhythm_top_day">Día máis activo</string>
+    <string name="brink_stats_rhythm_top_month">Mes máis activo</string>
+    <string name="brink_stats_rhythm_weekdays">Días laborables</string>
+    <string name="brink_stats_shows_listened">Podcasts escoitados</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d día</item>
+        <item quantity="many">%d días</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Podcasts principais</string>
+    <string name="brink_stats_top_shows_kept">Deste ano e do anterior</string>
+    <string name="brink_stats_top_weekday">Máis escoita o %1$s</string>
+</resources>

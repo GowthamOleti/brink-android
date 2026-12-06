@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">వర్గాన్ని క్లియర్ చేయి</string>
+    <string name="brink_discover_featured">ప్రత్యేకం</string>
+    <string name="brink_discover_most_popular">%1$sలో అత్యంత ప్రజాదరణ పొందినవి</string>
+    <string name="brink_discover_select_region">కంటెంట్ ప్రాంతాన్ని ఎంచుకోండి</string>
+    <string name="brink_discover_show_all">అన్నీ చూపించు</string>
+    <string name="brink_discover_trending">ట్రెండింగ్</string>
+</resources>

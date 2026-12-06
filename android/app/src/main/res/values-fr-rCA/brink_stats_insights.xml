@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Émissions écoutées</string>
+    <string name="brink_stats_daily_average">Moyenne quotidienne</string>
+    <string name="brink_stats_top_shows">Émissions les plus écoutées</string>
+    <string name="brink_stats_top_shows_kept">Sur cette année et la précédente</string>
+    <string name="brink_stats_activity">Activité d’écoute</string>
+    <string name="brink_stats_current_streak">Série en cours</string>
+    <string name="brink_stats_best_streak">Meilleure série</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="many">%d jours</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Écoute quotidienne en %1$d</string>
+    <string name="brink_stats_heatmap_less">Moins</string>
+    <string name="brink_stats_heatmap_more">Plus</string>
+    <string name="brink_stats_rhythm">Rythme d’écoute</string>
+    <string name="brink_stats_rhythm_months">Mois</string>
+    <string name="brink_stats_rhythm_weekdays">Jours de semaine</string>
+    <string name="brink_stats_by_month">Écoute par mois</string>
+    <string name="brink_stats_busiest_month">Mois le plus actif : %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 derniers mois</string>
+    <string name="brink_stats_rhythm_top_month">Mois le plus actif</string>
+    <string name="brink_stats_rhythm_top_day">Jour le plus actif</string>
+    <string name="brink_stats_by_weekday">Écoute par jour de la semaine</string>
+    <string name="brink_stats_top_weekday">Le plus d’écoute : %1$s</string>
+    <string name="brink_stats_genres">Ce que vous écoutez</string>
+    <string name="brink_stats_genres_description">Écoute par genre</string>
+    <string name="brink_stats_genre_other">Autre</string>
+    <string name="brink_stats_genre_percent">%1$d %%</string>
+    <string name="brink_stats_pattern">Habitude d’écoute</string>
+    <string name="brink_stats_pattern_familiar">Une voix familière</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d %% de votre écoute est allée à %2$s.</string>
+    <string name="brink_stats_pattern_wide">Une large rotation</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Vous êtes passé par %d émission sans choisir de favorite.</item>
+        <item quantity="many">Vous êtes passé par %d émissions sans choisir de favorite.</item>
+        <item quantity="other">Vous êtes passé par %d émissions sans choisir de favorite.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Une habitude régulière</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Au meilleur de votre forme, vous avez écouté %d jour d’affilée.</item>
+        <item quantity="many">Au meilleur de votre forme, vous avez écouté %d jours d’affilée.</item>
+        <item quantity="other">Au meilleur de votre forme, vous avez écouté %d jours d’affilée.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Un rythme de fin de semaine</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d %% de votre écoute a eu lieu un samedi ou un dimanche.</string>
+    <string name="brink_stats_pattern_week">Sur toute la semaine</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Vous avez écouté %d jour de la semaine.</item>
+        <item quantity="many">Vous avez écouté %d jours différents de la semaine.</item>
+        <item quantity="other">Vous avez écouté %d jours différents de la semaine.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Un penchant pour %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d %% de votre écoute était %2$s.</string>
+    <string name="brink_stats_pattern_long">Une saison au long cours</string>
+    <string name="brink_stats_pattern_long_detail">%1$s d’écoute, et ça continue.</string>
+    <string name="brink_stats_pattern_shape">Encore en formation</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s jusqu’ici, sur %1$d émission.</item>
+        <item quantity="many">%2$s jusqu’ici, sur %1$d émissions.</item>
+        <item quantity="other">%2$s jusqu’ici, sur %1$d émissions.</item>
+    </plurals>
+</resources>

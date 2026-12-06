@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">فیڈ بیک بھیجݨی اے؟</string>
+    <string name="brink_feedback_shake_body">تسیں کی کر رہے سو، اس بارے Brink ٹیم نوں ای میل کرو۔ تہاڈا ڈیوائس، ایپ بلڈ تے ڈائیگناسٹکس فائل تہاڈے لئی آپݨے آپ جڑ جاندی اے۔ تسیں ترتیبات ← مدد تے فیڈ بیک وچ ہلاؤݨا بند کر سکدے او۔</string>
+    <string name="brink_feedback_send">فیڈ بیک بھیجو</string>
+    <string name="brink_feedback_email">ای میل راہیں فیڈ بیک بھیجو</string>
+    <string name="brink_feedback_email_summary">اپنا ڈیوائس، بلڈ تے ڈائیگناسٹکس جوڑ کے %1$s نوں لکھو</string>
+    <string name="brink_feedback_shake_setting">فیڈ بیک بھیجن لئی ہلاؤ</string>
+    <string name="brink_feedback_shake_setting_summary">Brink کھلی ہووے تاں فون ہلا کے ٹیم نوں ای میل کرو</string>
+    <string name="brink_feedback_no_mail_app">کوئی ای میل ایپ نئیں لبھی۔ %1$s نوں لکھو</string>
+</resources>

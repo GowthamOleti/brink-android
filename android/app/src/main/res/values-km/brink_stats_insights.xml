@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">កម្មវិធីដែលបានស្ដាប់</string>
+    <string name="brink_stats_daily_average">មធ្យមភាគប្រចាំថ្ងៃ</string>
+    <string name="brink_stats_top_shows">កម្មវិធីកំពូល</string>
+    <string name="brink_stats_top_shows_kept">ក្នុងឆ្នាំនេះ និងឆ្នាំមុន</string>
+    <string name="brink_stats_activity">សកម្មភាពស្ដាប់</string>
+    <string name="brink_stats_current_streak">ស៊េរីបច្ចុប្បន្ន</string>
+    <string name="brink_stats_best_streak">ស៊េរីល្អបំផុត</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d ថ្ងៃ</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">ការស្ដាប់ប្រចាំថ្ងៃក្នុងឆ្នាំ %1$d</string>
+    <string name="brink_stats_heatmap_less">តិចជាង</string>
+    <string name="brink_stats_heatmap_more">ច្រើនជាង</string>
+    <string name="brink_stats_rhythm">ចង្វាក់ស្ដាប់</string>
+    <string name="brink_stats_rhythm_months">ខែ</string>
+    <string name="brink_stats_rhythm_weekdays">ថ្ងៃក្នុងសប្ដាហ៍</string>
+    <string name="brink_stats_by_month">ការស្ដាប់តាមខែ</string>
+    <string name="brink_stats_busiest_month">ខែដែលរវល់បំផុត៖ %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 ខែចុងក្រោយ</string>
+    <string name="brink_stats_rhythm_top_month">ខែដែលរវល់បំផុត</string>
+    <string name="brink_stats_rhythm_top_day">ថ្ងៃដែលរវល់បំផុត</string>
+    <string name="brink_stats_by_weekday">ការស្ដាប់តាមថ្ងៃក្នុងសប្ដាហ៍</string>
+    <string name="brink_stats_top_weekday">ស្ដាប់ច្រើនបំផុតនៅថ្ងៃ%1$s</string>
+    <string name="brink_stats_genres">អ្វីដែលអ្នកស្ដាប់</string>
+    <string name="brink_stats_genres_description">ការស្ដាប់តាមប្រភេទ</string>
+    <string name="brink_stats_genre_other">ផ្សេងៗ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">លំនាំស្ដាប់</string>
+    <string name="brink_stats_pattern_familiar">សំឡេងដែលធ្លាប់ស្គាល់</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% នៃការស្ដាប់របស់អ្នកសម្រាប់ %2$s។</string>
+    <string name="brink_stats_pattern_wide">ការផ្លាស់ប្ដូរជាច្រើន</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">អ្នកបានផ្លាស់ប្ដូររវាងកម្មវិធី %d ដោយមិនកំណត់ចំណូលចិត្តមួយ។</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ទម្លាប់ជាប់លាប់</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">ពេលល្អបំផុត អ្នកបានស្ដាប់ %d ថ្ងៃជាប់គ្នា។</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ចង្វាក់ចុងសប្ដាហ៍</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% នៃការស្ដាប់របស់អ្នកធ្លាក់លើថ្ងៃសៅរ៍ ឬអាទិត្យ។</string>
+    <string name="brink_stats_pattern_week">ពេញមួយសប្ដាហ៍</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">អ្នកបានស្ដាប់ក្នុង %d ថ្ងៃផ្សេងគ្នានៃសប្ដាហ៍។</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">ការផ្ដោតលើ %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% នៃការស្ដាប់របស់អ្នកគឺ %2$s។</string>
+    <string name="brink_stats_pattern_long">រដូវនៃមាតិកាវែង</string>
+    <string name="brink_stats_pattern_long_detail">ស្ដាប់បាន %1$s ហើយនៅបន្តទៀត។</string>
+    <string name="brink_stats_pattern_shape">កំពុងបង្កើតរូបរាង</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">រហូតមកទល់ពេលនេះ %2$s ក្នុងកម្មវិធី %1$d។</item>
+    </plurals>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive संयुक्तम्</string>
+    <string name="brink_drive_disconnect_detail">रक्षितसंस्करणानि Google Drive मध्ये एव स्थास्यन्ति।</string>
+    <string name="brink_drive_manual_detail">यदा इच्छथ तदा प्रतिलिपिं रक्षन्तु, अथवा पुनःस्थापनार्थं रक्षितसंस्करणं चिनुत।</string>
+    <string name="brink_drive_not_connected">Drive वियोजितम्</string>
+    <string name="brink_drive_saved_versions">रक्षितसंस्करणानि</string>
+    <string name="brink_drive_source_drive">Google Drive बैक अप</string>
+    <string name="brink_drive_source_manual">हस्तचालितं बैक अप</string>
+    <string name="brink_drive_source_scheduled">नियोजितं बैक अप</string>
+    <string name="brink_drive_source_sync">पूर्वतनः Google पुस्तकालय-समकालीकरणम्</string>
+</resources>

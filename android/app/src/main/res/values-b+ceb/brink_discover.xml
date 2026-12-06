@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Gipasiugda</string>
+    <string name="brink_discover_trending">Uso</string>
+    <string name="brink_discover_most_popular">Labing sikat sa %1$s</string>
+    <string name="brink_discover_select_region">Pilia ang rehiyon sa sulod</string>
+    <string name="brink_discover_clear_category">I-clear ang kategorya</string>
+    <string name="brink_discover_show_all">Ipakita ang tanan</string>
+</resources>

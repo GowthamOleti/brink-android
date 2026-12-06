@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">ꯌꯨꯃꯕꯥ ꯁꯣꯁꯤꯡ</string>
+    <string name="brink_stats_daily_average">ꯅꯨꯃꯤꯇ ꯈꯨꯗꯤꯡꯒꯤ ꯑꯦꯚꯥꯔꯦꯖ</string>
+    <string name="brink_stats_top_shows">ꯇꯄ ꯁꯣꯁꯤꯡ</string>
+    <string name="brink_stats_top_shows_kept">ꯆꯍꯤ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯃꯈꯥꯗꯥ ꯆꯍꯤꯒꯤ ꯃꯅꯨꯡꯗꯥ</string>
+    <string name="brink_stats_activity">ꯌꯨꯃꯕꯥ ꯑꯦꯛꯇꯤꯚꯤꯇꯤ</string>
+    <string name="brink_stats_current_streak">ꯍꯧꯖꯤꯀꯒꯤ ꯁ꯭ꯇꯤꯔꯤꯀ</string>
+    <string name="brink_stats_best_streak">ꯍꯦꯟꯅꯥ ꯐꯖꯕꯥ ꯁ꯭ꯇꯤꯔꯤꯀ</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">ꯅꯨꯃꯤꯇ %d</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d ꯗꯥ ꯅꯨꯃꯤꯇ ꯈꯨꯗꯤꯡ ꯌꯨꯃꯕꯥ</string>
+    <string name="brink_stats_heatmap_less">ꯍꯦꯅꯥ ꯑꯅꯧꯕꯥ</string>
+    <string name="brink_stats_heatmap_more">ꯍꯦꯅꯥ ꯌꯥꯝꯅꯥ</string>
+    <string name="brink_stats_rhythm">ꯌꯨꯃꯕꯥ ꯔꯤꯗꯃ</string>
+    <string name="brink_stats_rhythm_months">ꯂꯥꯁꯤꯡ</string>
+    <string name="brink_stats_rhythm_weekdays">ꯅꯨꯃꯤꯇ ꯑꯔꯦꯡꯁꯤꯡ</string>
+    <string name="brink_stats_by_month">ꯂꯥꯒꯤ ꯌꯨꯃꯕꯥ</string>
+    <string name="brink_stats_busiest_month">ꯍꯦꯟꯅꯥ ꯃꯁꯀ꯭ꯂꯕꯥ ꯂꯥ: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">ꯃꯈꯥꯗꯥ ꯂꯥ 12</string>
+    <string name="brink_stats_rhythm_top_month">ꯍꯦꯟꯅꯥ ꯃꯁꯀ꯭ꯂꯕꯥ ꯂꯥ</string>
+    <string name="brink_stats_rhythm_top_day">ꯍꯦꯟꯅꯥ ꯃꯁꯀ꯭ꯂꯕꯥ ꯅꯨꯃꯤꯇ</string>
+    <string name="brink_stats_by_weekday">ꯅꯨꯃꯤꯇ ꯑꯔꯦꯡꯒꯤ ꯌꯨꯃꯕꯥ</string>
+    <string name="brink_stats_top_weekday">%1$s ꯗꯥ ꯍꯦꯟꯅꯥ ꯌꯨꯝꯂꯤ</string>
+    <string name="brink_stats_genres">ꯅꯍꯥꯛꯅꯥ ꯌꯨꯃꯕꯥ</string>
+    <string name="brink_stats_genres_description">ꯖꯅꯔꯒꯤ ꯌꯨꯃꯕꯥ</string>
+    <string name="brink_stats_genre_other">ꯑꯅꯨꯄ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">ꯌꯨꯃꯕꯥ ꯄꯦꯇꯔꯅ</string>
+    <string name="brink_stats_pattern_familiar">ꯃꯅꯥ ꯏꯔꯕꯥ ꯈꯣꯉ</string>
+    <string name="brink_stats_pattern_familiar_detail">ꯅꯍꯥꯛꯀꯤ ꯌꯨꯃꯕꯥꯒꯤ %1$d%% %2$s ꯗꯥ ꯆꯠꯈ꯭ꯔꯦ꯫</string>
+    <string name="brink_stats_pattern_wide">ꯉꯥꯡꯕꯥ ꯔꯣꯇꯦꯁꯅ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">ꯅꯍꯥꯛꯅꯥ ꯁꯣꯁꯤꯡ %d ꯃꯅꯨꯡꯗꯥ ꯍꯂ꯭ꯂꯦ, ꯄꯥꯝꯂꯕꯥ ꯑꯃꯥ ꯐꯤꯗ꯭ꯔꯦ꯫</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ꯁ꯭ꯇꯦꯗꯤ ꯍꯦꯕꯤꯇ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">ꯅꯍꯥꯛꯀꯤ ꯍꯦꯟꯅꯥ ꯐꯖꯕꯥ ꯃꯇꯃꯗꯥ ꯅꯍꯥꯛꯅꯥ ꯅꯨꯃꯤꯇ %d ꯃꯃꯤꯟꯅꯥ ꯌꯨꯝꯂꯦ꯫</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ꯎꯏꯀꯑꯦꯟꯗ ꯔꯤꯗꯃ</string>
+    <string name="brink_stats_pattern_weekend_detail">ꯅꯍꯥꯛꯀꯤ ꯌꯨꯃꯕꯥꯒꯤ %1$d%% ꯅꯨꯃꯤꯇ ꯁꯅ꯭ꯅꯃꯍꯤ ꯅꯇ꯭ꯔꯒꯥ ꯅꯣꯡꯃꯥꯏꯖꯤꯡꯗꯥ ꯑꯣꯏꯔꯦ꯫</string>
+    <string name="brink_stats_pattern_week">ꯁꯄ꯭ꯇꯥꯍ ꯄꯨꯝꯅꯃꯀ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">ꯅꯍꯥꯛꯅꯥ ꯁꯄ꯭ꯇꯥꯍꯒꯤ ꯅꯨꯃꯤꯇ ꯑꯔꯦꯡ %d ꯗꯥ ꯌꯨꯝꯂꯦ꯫</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s ꯐꯣꯀꯥꯁ</string>
+    <string name="brink_stats_pattern_genre_detail">ꯅꯍꯥꯛꯀꯤ ꯌꯨꯃꯕꯥꯒꯤ %1$d%% %2$s ꯑꯣꯏꯔꯤ꯫</string>
+    <string name="brink_stats_pattern_long">ꯑꯔꯤꯕꯥ ꯁꯤꯖꯅ</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ꯌꯨꯃꯕꯥ, ꯑꯃꯁꯨꯡ ꯆꯠꯂꯤ꯫</string>
+    <string name="brink_stats_pattern_shape">ꯍꯧꯖꯤꯀꯇꯥ ꯁꯦꯄ ꯐꯪꯅꯥ</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">ꯁꯣ %1$d ꯃꯅꯨꯡꯗꯥ ꯍꯧꯖꯤꯀ %2$s꯫</item>
+    </plurals>
+</resources>

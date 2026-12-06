@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Esiletõstetud</string>
+    <string name="brink_discover_trending">Trendikad</string>
+    <string name="brink_discover_most_popular">Populaarseimad piirkonnas %1$s</string>
+    <string name="brink_discover_select_region">Vali sisu piirkond</string>
+    <string name="brink_discover_clear_category">Tühjenda kategooria</string>
+    <string name="brink_discover_show_all">Kuva kõik</string>
+</resources>

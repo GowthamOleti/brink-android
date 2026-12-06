@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Пікірді электрондық поштамен жіберу</string>
+    <string name="brink_feedback_email_summary">Құрылғыңыз, құрастыруыңыз және диагностика деректері қосылып, %1$s мекенжайына жазыңыз</string>
+    <string name="brink_feedback_no_mail_app">Электрондық пошта қолданбасы табылмады. %1$s мекенжайына жазыңыз</string>
+    <string name="brink_feedback_send">Пікір жіберу</string>
+    <string name="brink_feedback_shake_body">Не істеп жатқаныңыз туралы Brink тобына электрондық пошта жіберіңіз. Құрылғыңыз, қолданба құрастыруы және диагностика файлы автоматты түрде қосылады. Сілкуді Параметрлер → Анықтама және пікір бөлімінде өшіруге болады.</string>
+    <string name="brink_feedback_shake_setting">Пікір жіберу үшін сілкіңіз</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ашық кезде телефонды сілкіп, топқа электрондық пошта жіберіңіз</string>
+    <string name="brink_feedback_shake_title">Пікір жіберілсін бе?</string>
+</resources>

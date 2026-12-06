@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Онцлох</string>
+    <string name="brink_discover_trending">Трэнд</string>
+    <string name="brink_discover_most_popular">%1$s дахь хамгийн алдартай</string>
+    <string name="brink_discover_select_region">Контентын бүс сонгох</string>
+    <string name="brink_discover_clear_category">Ангиллыг арилгах</string>
+    <string name="brink_discover_show_all">Бүгдийг харуулах</string>
+</resources>

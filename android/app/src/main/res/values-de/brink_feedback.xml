@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Feedback per E-Mail senden</string>
+    <string name="brink_feedback_email_summary">Schreiben Sie an %1$s – Gerät, Build und Diagnosedaten werden automatisch ergänzt</string>
+    <string name="brink_feedback_no_mail_app">Keine E-Mail-App gefunden. Schreiben Sie an %1$s</string>
+    <string name="brink_feedback_send">Feedback senden</string>
+    <string name="brink_feedback_shake_body">Schreiben Sie dem Brink-Team per E-Mail, was Sie gerade gemacht haben. Gerät, App-Build und eine Diagnosedatei werden automatisch angehängt. Das Schütteln können Sie unter Einstellungen → Hilfe &amp; Feedback deaktivieren.</string>
+    <string name="brink_feedback_shake_setting">Zum Feedback-Senden schütteln</string>
+    <string name="brink_feedback_shake_setting_summary">Schütteln Sie Ihr Smartphone, während Brink geöffnet ist, um dem Team eine E-Mail zu schreiben</string>
+    <string name="brink_feedback_shake_title">Feedback senden?</string>
+</resources>

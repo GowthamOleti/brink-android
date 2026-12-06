@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Gorde kopia bat nahi duzunean, edo aukeratu gordetako bertsio bat berreskuratzeko.</string>
+    <string name="brink_drive_connected">Drive konektatuta</string>
+    <string name="brink_drive_not_connected">Drive deskonektatuta</string>
+    <string name="brink_drive_saved_versions">Gordetako bertsioak</string>
+    <string name="brink_drive_source_drive">Google Drive babeskopia</string>
+    <string name="brink_drive_source_manual">Eskuzko babeskopia</string>
+    <string name="brink_drive_source_scheduled">Programatutako babeskopia</string>
+    <string name="brink_drive_source_sync">Google liburutegiaren aurreko sinkronizazioa</string>
+    <string name="brink_drive_disconnect_detail">Gordetako bertsioak Google Drive-n geratuko dira.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Her gava bixwazî kopiyekê tomar bike, an jî ji bo vegerandinê guhertoyeke tomarkirî hilbijêre.</string>
+    <string name="brink_drive_connected">Drive hat girêdan</string>
+    <string name="brink_drive_not_connected">Girêdana Drive hate birîn</string>
+    <string name="brink_drive_saved_versions">Guhertoyên tomarkirî</string>
+    <string name="brink_drive_source_drive">Yedeka Google Drive</string>
+    <string name="brink_drive_source_manual">Yedeka destî</string>
+    <string name="brink_drive_source_scheduled">Yedeka plansazkirî</string>
+    <string name="brink_drive_source_sync">Hevdemkirina berê ya pirtûkxaneya Google</string>
+    <string name="brink_drive_disconnect_detail">Guhertoyên tomarkirî dê di Google Drive de bimînin.</string>
+</resources>

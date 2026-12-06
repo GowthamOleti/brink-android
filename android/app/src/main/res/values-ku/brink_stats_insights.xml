@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Podcastên hatine guhdarkirin</string>
+    <string name="brink_stats_daily_average">Navînî ya rojane</string>
+    <string name="brink_stats_top_shows">Podcastên herî zêde hatine guhdarkirin</string>
+    <string name="brink_stats_top_shows_kept">Di vê salê û ya borî de</string>
+    <string name="brink_stats_activity">Çalakiya guhdarkirinê</string>
+    <string name="brink_stats_current_streak">Rêzeya heyî</string>
+    <string name="brink_stats_best_streak">Rêzeya çêtirîn</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d roj</item>
+        <item quantity="other">%d roj</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Guhdarkirina rojane di %1$d de</string>
+    <string name="brink_stats_heatmap_less">Kêmtir</string>
+    <string name="brink_stats_heatmap_more">Zêdetir</string>
+    <string name="brink_stats_rhythm">Rîtma guhdarkirinê</string>
+    <string name="brink_stats_rhythm_months">Meh</string>
+    <string name="brink_stats_rhythm_weekdays">Rojên hefteyê</string>
+    <string name="brink_stats_by_month">Guhdarkirin li gorî mehê</string>
+    <string name="brink_stats_busiest_month">Meha herî mijûl: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 mehên dawî</string>
+    <string name="brink_stats_rhythm_top_month">Meha herî mijûl</string>
+    <string name="brink_stats_rhythm_top_day">Roja herî mijûl</string>
+    <string name="brink_stats_by_weekday">Guhdarkirin li gorî rojên hefteyê</string>
+    <string name="brink_stats_top_weekday">Herî zêde guhdarkirin di %1$s de</string>
+    <string name="brink_stats_genres">Tu çi guhdarî dikî</string>
+    <string name="brink_stats_genres_description">Guhdarkirin li gorî cureyê</string>
+    <string name="brink_stats_genre_other">Yên din</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Qalibê guhdarkirinê</string>
+    <string name="brink_stats_pattern_familiar">Dengekî nas</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% ji guhdarkirina te çû ser %2$s.</string>
+    <string name="brink_stats_pattern_wide">Zivirîneke fireh</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Te di navbera %d podcastê de gerand bêyî ku yeke bijare hilbijêrî.</item>
+        <item quantity="other">Te di navbera %d podcastan de gerand bêyî ku yeke bijare hilbijêrî.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Adeteke domdar</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Di çêtirîn rewşa xwe de te %d roj li pey hev guhdarî kir.</item>
+        <item quantity="other">Di çêtirîn rewşa xwe de te %d roj li pey hev guhdarî kir.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Rîtmeke dawiya hefteyê</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% ji guhdarkirina te li Şemiyê an Yekşemiyê ket.</string>
+    <string name="brink_stats_pattern_week">Di seranserê hefteyê de</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Te di %d rojê hefteyê de guhdarî kir.</item>
+        <item quantity="other">Te di %d rojên cuda yên hefteyê de guhdarî kir.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Balkişandineke %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% ji guhdarkirina te %2$s bû.</string>
+    <string name="brink_stats_pattern_long">Demsalekî dirêj</string>
+    <string name="brink_stats_pattern_long_detail">%1$s guhdarkirin, û didome.</string>
+    <string name="brink_stats_pattern_shape">Hê şekil digire</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Heta niha %2$s, di %1$d podcastê de.</item>
+        <item quantity="other">Heta niha %2$s, di %1$d podcastan de.</item>
+    </plurals>
+</resources>

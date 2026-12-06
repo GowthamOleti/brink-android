@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ಶೋಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="brink_search_ticker_rss">RSS ಲಿಂಕ್ ಸೇರಿಸಿ</string>
+    <string name="brink_search_ticker_youtube">YouTube ಲಿಂಕ್ ಸೇರಿಸಿ</string>
+    <string name="brink_search_ticker_spoken">ಶೋಗಳನ್ನು ಹುಡುಕಿ, RSS ಲಿಂಕ್ ಸೇರಿಸಿ ಅಥವಾ YouTube ಲಿಂಕ್ ಸೇರಿಸಿ</string>
+    <string name="brink_link_finding_show">ಶೋ ಹುಡುಕಲಾಗುತ್ತಿದೆ…</string>
+    <string name="brink_link_finding_youtube">YouTube ಶೋ ಹುಡುಕಲಾಗುತ್ತಿದೆ…</string>
+    <string name="brink_link_add">ಸೇರಿಸಿ</string>
+    <string name="brink_link_open">ತೆರೆಯಿರಿ</string>
+    <string name="brink_link_adding">ಸೇರಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ಈ ಲಿಂಕ್ ಅನ್ನು ಸೇರಿಸಲು ಆಗಲಿಲ್ಲ</string>
+    <string name="brink_link_not_followable">ಇದು Brink ಅನುಸರಿಸಬಹುದಾದ ಲಿಂಕ್‌ನಂತೆ ಕಾಣುತ್ತಿಲ್ಲ.</string>
+    <string name="brink_link_unreachable">ಆ ಲಿಂಕ್‌ನಲ್ಲಿ ಓದಬಹುದಾದ ಏನೂ ಇಲ್ಲ. ಅದನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_link_offline">ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ, ನಂತರ ಈ ಲಿಂಕ್ ಅನ್ನು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_link_save_failed">Brink ಗೆ ಈ ಅನುಸರಣೆಯನ್ನು ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_feed_password_required">ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ</string>
+    <string name="brink_feed_password_required_body">ಈ ಫೀಡ್ ಪಾಸ್‌ವರ್ಡ್-ರಕ್ಷಿತವಾಗಿದೆ. ಪ್ರಕಾಶಕರು ನಿಮಗೆ ನೀಡಿದ ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+    <string name="brink_feed_password_sign_in">ಸೈನ್ ಇನ್</string>
+    <string name="brink_feed_password_title">ಈ ಫೀಡ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="brink_feed_password_body">Brink ಇವುಗಳನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ ಮತ್ತು %1$s ಗೆ ಮಾತ್ರ ಕಳುಹಿಸುತ್ತದೆ.</string>
+    <string name="brink_feed_password_username">ಬಳಕೆದಾರ ಹೆಸರು</string>
+    <string name="brink_feed_password_password">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="brink_feed_password_rejected">ಆ ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ಅವುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_feed_password_not_saved">Brink ಗೆ ಪಾಸ್‌ವರ್ಡ್ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_youtube_load_failed">ಈ YouTube ಲಿಂಕ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ</string>
+    <string name="brink_youtube_add_failed">ಈ YouTube ಶೋ ಅನ್ನು ಸೇರಿಸಲು ಆಗಲಿಲ್ಲ</string>
+    <string name="brink_youtube_daily_limit_title">YouTube ಸೇರ್ಪಡೆಗಳು ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="brink_youtube_daily_limit">ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_youtube_rate_limited">ಅಲ್ಪ ಸಮಯದಲ್ಲಿ ಹಲವಾರು YouTube ಹುಡುಕಾಟಗಳು ನಡೆದಿವೆ. ಕೆಲವು ನಿಮಿಷ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_youtube_in_progress">Brink ಇನ್ನೂ ಈ ಶೋ ಅನ್ನು ಹುಡುಕುತ್ತಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_youtube_not_found">ಲಿಂಕ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಬೇರೆ YouTube ಚಾನೆಲ್ ಲಿಂಕ್ ಅನ್ನು ಅಂಟಿಸಿ.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_youtube_offline">ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ, ನಂತರ ಈ YouTube ಲಿಂಕ್ ಅನ್ನು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ವೀಡಿಯೊಗಳು ತಮ್ಮದೇ ಪುಟದಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತವೆ, ಆದ್ದರಿಂದ ಅವು ಅಪ್ ನೆಕ್ಸ್ಟ್‌ಗೆ ಸೇರಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="brink_youtube_player_close">ವೀಡಿಯೊ ಮುಚ್ಚಿ</string>
+    <string name="brink_youtube_player_error">ಈ ವೀಡಿಯೊ Brink ನಲ್ಲಿ ಪ್ಲೇ ಆಗುವುದಿಲ್ಲ.</string>
+    <string name="brink_youtube_player_open_app">YouTube ನಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="brink_search_top_result">ಟಾಪ್ ಫಲಿತಾಂಶ</string>
+    <string name="brink_search_showing_for">“%1$s” ಗಾಗಿ ಫಲಿತಾಂಶಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="brink_search_use_spelling">ಇದನ್ನು ಬಳಸಿ</string>
+    <string name="brink_design_search_more_shows">ಇನ್ನಷ್ಟು ಶೋಗಳು</string>
+</resources>

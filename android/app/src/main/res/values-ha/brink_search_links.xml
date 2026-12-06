@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Ƙarin shirye-shirye</string>
+    <string name="brink_feed_password_body">Brink na adana waɗannan a wannan wayar kawai, kuma tana aika su zuwa %1$s kawai.</string>
+    <string name="brink_feed_password_not_saved">Brink ba ta iya adana kalmar sirrin ba. Sake gwadawa.</string>
+    <string name="brink_feed_password_password">Kalmar sirri</string>
+    <string name="brink_feed_password_rejected">Sunan mai amfani da kalmar sirrin ba su yi aiki ba. Duba su ka sake gwadawa.</string>
+    <string name="brink_feed_password_required">Ana buƙatar kalmar sirri</string>
+    <string name="brink_feed_password_required_body">An kare wannan feed da kalmar sirri. Shiga da sunan mai amfani da kalmar sirrin da mawallafin ya ba ka.</string>
+    <string name="brink_feed_password_sign_in">Shiga</string>
+    <string name="brink_feed_password_title">Shiga cikin wannan feed</string>
+    <string name="brink_feed_password_username">Sunan mai amfani</string>
+    <string name="brink_link_add">Ƙara</string>
+    <string name="brink_link_add_failed">Ba a iya ƙara wannan hanyar haɗin ba</string>
+    <string name="brink_link_adding">Ana ƙarawa…</string>
+    <string name="brink_link_finding_show">Ana neman shiri…</string>
+    <string name="brink_link_finding_youtube">Ana neman shirin YouTube…</string>
+    <string name="brink_link_not_followable">Wannan ba ya kama da hanyar haɗin da Brink za ta iya bi.</string>
+    <string name="brink_link_offline">Sake haɗawa, sannan ka sake gwada wannan hanyar haɗin.</string>
+    <string name="brink_link_open">Buɗe</string>
+    <string name="brink_link_save_failed">Brink ba ta iya adana wannan bin ba. Sake gwadawa.</string>
+    <string name="brink_link_unreachable">Babu abin da za a karanta a wannan hanyar haɗin. Duba ta ka sake gwadawa.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Sakamako na “%1$s”</string>
+    <string name="brink_search_ticker_rss">Ƙara hanyar haɗin RSS</string>
+    <string name="brink_search_ticker_shows">Nemi shirye-shirye</string>
+    <string name="brink_search_ticker_spoken">Nemi shirye-shirye, ƙara hanyar haɗin RSS ko ƙara hanyar haɗin YouTube</string>
+    <string name="brink_search_ticker_youtube">Ƙara hanyar haɗin YouTube</string>
+    <string name="brink_search_top_result">Sakamako na sama</string>
+    <string name="brink_search_use_spelling">Yi amfani da wannan</string>
+    <string name="brink_youtube_add_failed">Ba a iya ƙara wannan shirin YouTube ba</string>
+    <string name="brink_youtube_daily_limit">Da fatan a sake gwadawa daga baya.</string>
+    <string name="brink_youtube_daily_limit_title">Ƙara YouTube ba ya samuwa na ɗan lokaci</string>
+    <string name="brink_youtube_in_progress">Brink na ci gaba da neman wannan shirin. Sake gwadawa nan da ɗan lokaci.</string>
+    <string name="brink_youtube_load_failed">Ba a iya loda wannan hanyar haɗin YouTube ba</string>
+    <string name="brink_youtube_not_found">Duba hanyar haɗin ko ka liƙa wata hanyar haɗin tashar YouTube daban.</string>
+    <string name="brink_youtube_offline">Sake haɗawa, sannan ka sake gwada wannan hanyar haɗin YouTube.</string>
+    <string name="brink_youtube_player_close">Rufe bidiyo</string>
+    <string name="brink_youtube_player_error">Wannan bidiyon ba ya kunnawa a Brink.</string>
+    <string name="brink_youtube_player_open_app">Buɗe a YouTube</string>
+    <string name="brink_youtube_rate_limited">Neman YouTube da yawa a ɗan gajeren lokaci. Jira minti kaɗan ka sake gwadawa.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ba ta samuwa na ɗan lokaci. Sake gwadawa nan da ɗan lokaci.</string>
+    <string name="brink_youtube_up_next_unsupported">Bidiyon YouTube na kunnawa a shafinsu, saboda haka ba za su shiga Jerin Na Gaba ba.</string>
+</resources>

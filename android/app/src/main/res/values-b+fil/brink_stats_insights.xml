@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Mga palabas na napakinggan</string>
+    <string name="brink_stats_daily_average">Pang-araw-araw na average</string>
+    <string name="brink_stats_top_shows">Mga nangungunang palabas</string>
+    <string name="brink_stats_top_shows_kept">Sa taong ito at nakaraang taon</string>
+    <string name="brink_stats_activity">Aktibidad sa pakikinig</string>
+    <string name="brink_stats_current_streak">Kasalukuyang streak</string>
+    <string name="brink_stats_best_streak">Pinakamahabang streak</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d araw</item>
+        <item quantity="other">%d araw</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Pang-araw-araw na pakikinig noong %1$d</string>
+    <string name="brink_stats_heatmap_less">Mas kaunti</string>
+    <string name="brink_stats_heatmap_more">Mas marami</string>
+    <string name="brink_stats_rhythm">Ritmo ng pakikinig</string>
+    <string name="brink_stats_rhythm_months">Mga buwan</string>
+    <string name="brink_stats_rhythm_weekdays">Mga araw ng linggo</string>
+    <string name="brink_stats_by_month">Pakikinig kada buwan</string>
+    <string name="brink_stats_busiest_month">Pinakaabalang buwan: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Huling 12 buwan</string>
+    <string name="brink_stats_rhythm_top_month">Pinakaabalang buwan</string>
+    <string name="brink_stats_rhythm_top_day">Pinakaabalang araw</string>
+    <string name="brink_stats_by_weekday">Pakikinig kada araw ng linggo</string>
+    <string name="brink_stats_top_weekday">Pinakamaraming pakikinig tuwing %1$s</string>
+    <string name="brink_stats_genres">Ano ang pinakikinggan mo</string>
+    <string name="brink_stats_genres_description">Pakikinig ayon sa genre</string>
+    <string name="brink_stats_genre_other">Iba pa</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Pattern ng pakikinig</string>
+    <string name="brink_stats_pattern_familiar">Pamilyar na boses</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% ng pakikinig mo ay napunta sa %2$s.</string>
+    <string name="brink_stats_pattern_wide">Malawak na pag-ikot</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Lumipat-lipat ka sa %d palabas nang walang piniling paborito.</item>
+        <item quantity="other">Lumipat-lipat ka sa %d palabas nang walang piniling paborito.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Tuloy-tuloy na gawi</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Sa pinakamahusay mo, nakinig ka nang %d araw na magkakasunod.</item>
+        <item quantity="other">Sa pinakamahusay mo, nakinig ka nang %d araw na magkakasunod.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ritmo ng weekend</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% ng pakikinig mo ay nangyari tuwing Sabado o Linggo.</string>
+    <string name="brink_stats_pattern_week">Sa buong linggo</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Nakinig ka sa %d araw ng linggo.</item>
+        <item quantity="other">Nakinig ka sa %d magkakaibang araw ng linggo.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Pokus sa %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% ng pakikinig mo ay %2$s.</string>
+    <string name="brink_stats_pattern_long">Mahabang season</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ng pakikinig, at dumarami pa.</string>
+    <string name="brink_stats_pattern_shape">Hinuhubog pa</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s sa ngayon, sa %1$d palabas.</item>
+        <item quantity="other">%2$s sa ngayon, sa %1$d palabas.</item>
+    </plurals>
+</resources>

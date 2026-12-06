@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Көбірек шоу</string>
+    <string name="brink_feed_password_body">Brink мұны тек осы телефонда сақтайды және тек %1$s мекенжайына жібереді.</string>
+    <string name="brink_feed_password_not_saved">Brink құпия сөзді сақтай алмады. Қайталап көріңіз.</string>
+    <string name="brink_feed_password_password">Құпия сөз</string>
+    <string name="brink_feed_password_rejected">Пайдаланушы аты мен құпия сөз жұмыс істемеді. Оларды тексеріп, қайталап көріңіз.</string>
+    <string name="brink_feed_password_required">Құпия сөз қажет</string>
+    <string name="brink_feed_password_required_body">Бұл арна құпия сөзбен қорғалған. Жариялаушы берген пайдаланушы аты мен құпия сөзбен кіріңіз.</string>
+    <string name="brink_feed_password_sign_in">Кіру</string>
+    <string name="brink_feed_password_title">Осы арнаға кіру</string>
+    <string name="brink_feed_password_username">Пайдаланушы аты</string>
+    <string name="brink_link_add">Қосу</string>
+    <string name="brink_link_add_failed">Бұл сілтемені қосу мүмкін болмады</string>
+    <string name="brink_link_adding">Қосылуда…</string>
+    <string name="brink_link_finding_show">Шоу ізделуде…</string>
+    <string name="brink_link_finding_youtube">YouTube шоуы ізделуде…</string>
+    <string name="brink_link_not_followable">Бұл Brink бақылай алатын сілтемеге ұқсамайды.</string>
+    <string name="brink_link_offline">Қайта қосылып, бұл сілтемені қайталап көріңіз.</string>
+    <string name="brink_link_open">Ашу</string>
+    <string name="brink_link_save_failed">Brink бұл бақылауды сақтай алмады. Қайталап көріңіз.</string>
+    <string name="brink_link_unreachable">Бұл сілтемеде оқуға болатын ештеңе жоқ. Оны тексеріп, қайталап көріңіз.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” бойынша нәтижелер көрсетілуде</string>
+    <string name="brink_search_ticker_rss">RSS сілтемесін қосу</string>
+    <string name="brink_search_ticker_shows">Шоу іздеу</string>
+    <string name="brink_search_ticker_spoken">Шоу іздеңіз, RSS сілтемесін немесе YouTube сілтемесін қосыңыз</string>
+    <string name="brink_search_ticker_youtube">YouTube сілтемесін қосу</string>
+    <string name="brink_search_top_result">Үздік нәтиже</string>
+    <string name="brink_search_use_spelling">Осыны пайдалану</string>
+    <string name="brink_youtube_add_failed">Бұл YouTube шоуын қосу мүмкін болмады</string>
+    <string name="brink_youtube_daily_limit">Кейінірек қайталап көріңіз.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube қосулары уақытша қолжетімсіз</string>
+    <string name="brink_youtube_in_progress">Brink бұл шоуды әлі іздеп жатыр. Сәлден кейін қайталап көріңіз.</string>
+    <string name="brink_youtube_load_failed">Бұл YouTube сілтемесі жүктелмеді</string>
+    <string name="brink_youtube_not_found">Сілтемені тексеріңіз немесе басқа YouTube арнасының сілтемесін қойыңыз.</string>
+    <string name="brink_youtube_offline">Қайта қосылып, бұл YouTube сілтемесін қайталап көріңіз.</string>
+    <string name="brink_youtube_player_close">Бейнені жабу</string>
+    <string name="brink_youtube_player_error">Бұл бейне Brink-те ойнатылмайды.</string>
+    <string name="brink_youtube_player_open_app">YouTube-та ашу</string>
+    <string name="brink_youtube_rate_limited">Қысқа уақытта YouTube іздеулері тым көп болды. Бірнеше минут күтіп, қайталап көріңіз.</string>
+    <string name="brink_youtube_unavailable_now">YouTube уақытша қолжетімсіз. Сәлден кейін қайталап көріңіз.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube бейнелері өз бетінде ойнатылады, сондықтан Келесіге қосыла алмайды.</string>
+</resources>

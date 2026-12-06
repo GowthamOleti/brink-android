@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">बे बिल्डआव Google लाइब्रेरी सिङ्क गैया।</string>
+    <string name="brink_car_sync_description">नोंथांनि पडकास्टफोर, प्लेलिस्टफोर आरो थुनाय प्रगतिखौ सिङ्क खालामनो नोंथांनि फोनआव दं मोनसे Google एकाउन्ट बाहायनो।</string>
+    <string name="brink_car_opml_link">OPML फाइलनि HTTPS लिङ्क</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">नुनाय शोफोर</string>
+    <string name="brink_stats_daily_average">सानारि औसत</string>
+    <string name="brink_stats_top_shows">गासैबो गोजाम शोफोर</string>
+    <string name="brink_stats_top_shows_kept">बे बोसोर आरो उदैनि बोसोरआव</string>
+    <string name="brink_stats_activity">नुनायनि गतिविधि</string>
+    <string name="brink_stats_current_streak">दिनैनि लगातार सान</string>
+    <string name="brink_stats_best_streak">गासैबो मोजां लगातार सान</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d सान</item>
+        <item quantity="other">%d सान</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d आव सानारि नुनाय</string>
+    <string name="brink_stats_heatmap_less">खम</string>
+    <string name="brink_stats_heatmap_more">गोजाम</string>
+    <string name="brink_stats_rhythm">नुनायनि लय</string>
+    <string name="brink_stats_rhythm_months">दाननि</string>
+    <string name="brink_stats_rhythm_weekdays">हप्तानि सानफोर</string>
+    <string name="brink_stats_by_month">दान गारोआ नुनाय</string>
+    <string name="brink_stats_busiest_month">गासैबो बिजिलि दान: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">उदैनि 12 दान</string>
+    <string name="brink_stats_rhythm_top_month">गासैबो बिजिलि दान</string>
+    <string name="brink_stats_rhythm_top_day">गासैबो बिजिलि सान</string>
+    <string name="brink_stats_by_weekday">हप्तानि सान गारोआ नुनाय</string>
+    <string name="brink_stats_top_weekday">%1$s आव गासैबो गोजाम नुनाय</string>
+    <string name="brink_stats_genres">नों माब्लाखौ नुनो</string>
+    <string name="brink_stats_genres_description">अन्थु गारोआ नुनाय</string>
+    <string name="brink_stats_genre_other">गोसो</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">नुनायनि ढाँचा</string>
+    <string name="brink_stats_pattern_familiar">बुजिनाय सोर</string>
+    <string name="brink_stats_pattern_familiar_detail">नोंथांनि नुनायनि %1$d%% %2$s खौ गेल।</string>
+    <string name="brink_stats_pattern_wide">गोजाम सिरिङ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">नों %d शोनि गेजेराव सिरिङो, मोनसे मोजां सायाखै।</item>
+        <item quantity="other">नों %d शोफोरनि गेजेराव सिरिङो, मोनसे मोजां सायाखै।</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">थुलुङा बानाय</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">गासैबो मोजां समाव नों लगातार %d सान नुनो।</item>
+        <item quantity="other">गासैबो मोजां समाव नों लगातार %d सान नुनो।</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">हप्ता उब्रिनि लय</string>
+    <string name="brink_stats_pattern_weekend_detail">नोंथांनि नुनायनि %1$d%% सनिबार एबा रबिबार जादों।</string>
+    <string name="brink_stats_pattern_week">हप्ता गेजेराव</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">नों हप्तानि %d सान नुनो।</item>
+        <item quantity="other">नों हप्तानि %d गोसो गोसो सान नुनो।</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s आव नायनाय</string>
+    <string name="brink_stats_pattern_genre_detail">नोंथांनि नुनायनि %1$d%% %2$s जादों।</string>
+    <string name="brink_stats_pattern_long">गाजरि गारोआ समाय</string>
+    <string name="brink_stats_pattern_long_detail">%1$s नुनाय, आरो जागायगासिनो दं।</string>
+    <string name="brink_stats_pattern_shape">दिनैसिम आकार मोनगासिनो दं</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d शोआव दिनैसिम %2$s।</item>
+        <item quantity="other">%1$d शोफोरआव दिनैसिम %2$s।</item>
+    </plurals>
+</resources>

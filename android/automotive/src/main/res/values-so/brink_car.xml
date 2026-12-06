@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Isku xidhka maktabadda Google lagama heli karo nooca hadda.</string>
+    <string name="brink_car_sync_description">Isticmaal koontada Google ee isku mid ah ee taleefankaaga si aad isugu xidhto podcast-yadaada, liisaska-ciyaaraha iyo horumarka dhegaysiga.</string>
+    <string name="brink_car_opml_link">Isku xidhka HTTPS ee faylka OPML</string>
+</resources>

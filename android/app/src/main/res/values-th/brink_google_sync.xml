@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">เชื่อมต่อไดรฟ์แล้ว</string>
+    <string name="brink_drive_disconnect_detail">เวอร์ชันที่บันทึกไว้จะยังอยู่ใน Google Drive</string>
+    <string name="brink_drive_manual_detail">บันทึกสำเนาเมื่อใดก็ได้ที่คุณต้องการ หรือเลือกเวอร์ชันที่บันทึกไว้เพื่อคืนค่า</string>
+    <string name="brink_drive_not_connected">ยกเลิกการเชื่อมต่อไดรฟ์แล้ว</string>
+    <string name="brink_drive_saved_versions">เวอร์ชันที่บันทึกไว้</string>
+    <string name="brink_drive_source_drive">การสำรองข้อมูลใน Google Drive</string>
+    <string name="brink_drive_source_manual">การสำรองข้อมูลด้วยตนเอง</string>
+    <string name="brink_drive_source_scheduled">การสำรองข้อมูลตามกำหนด</string>
+    <string name="brink_drive_source_sync">การซิงก์คลังเสียงก่อนหน้าผ่าน Google</string>
+</resources>

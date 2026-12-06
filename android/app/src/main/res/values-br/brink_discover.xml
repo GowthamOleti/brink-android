@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Ennodet</string>
+    <string name="brink_discover_trending">Er c\'hiz</string>
+    <string name="brink_discover_most_popular">Ar re brudetañ e %1$s</string>
+    <string name="brink_discover_select_region">Dibab rannvro an endalc\'h</string>
+    <string name="brink_discover_clear_category">Diverkañ ar rummad</string>
+    <string name="brink_discover_show_all">Diskouez pep tra</string>
+</resources>

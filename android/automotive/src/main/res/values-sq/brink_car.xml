@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Sinkronizimi i bibliotekës së Google nuk është i disponueshëm në këtë version.</string>
+    <string name="brink_car_sync_description">Përdorni të njëjtën llogari Google si në telefonin tuaj për të sinkronizuar podcastet, listat e luajtjes dhe ecurinë e dëgjimit tuaj.</string>
+    <string name="brink_car_opml_link">Lidhje HTTPS për një skedar OPML</string>
+</resources>

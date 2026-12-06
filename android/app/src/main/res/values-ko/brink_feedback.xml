@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">피드백을 보낼까요?</string>
+    <string name="brink_feedback_shake_body">사용 중이던 내용에 대해 Brink 팀에 이메일을 보내세요. 기기, 앱 빌드, 진단 파일이 자동으로 첨부됩니다. 설정 → 도움말 및 피드백에서 흔들기를 끌 수 있습니다.</string>
+    <string name="brink_feedback_send">피드백 보내기</string>
+    <string name="brink_feedback_email">이메일로 피드백 보내기</string>
+    <string name="brink_feedback_email_summary">기기, 빌드, 진단 정보를 포함해 %1$s(으)로 보내기</string>
+    <string name="brink_feedback_shake_setting">흔들어서 피드백 보내기</string>
+    <string name="brink_feedback_shake_setting_summary">Brink가 열려 있을 때 휴대전화를 흔들어 팀에 이메일 보내기</string>
+    <string name="brink_feedback_no_mail_app">이메일 앱을 찾을 수 없습니다. %1$s(으)로 보내세요</string>
+</resources>

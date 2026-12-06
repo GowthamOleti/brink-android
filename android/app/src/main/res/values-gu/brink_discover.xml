@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">શ્રેણી સાફ કરો</string>
+    <string name="brink_discover_featured">ખાસ પસંદગી</string>
+    <string name="brink_discover_most_popular">%1$s માં સૌથી લોકપ્રિય</string>
+    <string name="brink_discover_select_region">કન્ટેન્ટ પ્રદેશ પસંદ કરો</string>
+    <string name="brink_discover_show_all">બધા બતાવો</string>
+    <string name="brink_discover_trending">ટ્રેન્ડિંગ</string>
+</resources>

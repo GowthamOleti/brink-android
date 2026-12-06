@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Awọn ètò diẹ sii</string>
+    <string name="brink_feed_password_body">Brink n tọju awọn wọnyi sori foonu yii nikan, o si n fi wọn ranṣẹ si %1$s nikan.</string>
+    <string name="brink_feed_password_not_saved">Brink ko le fi ọrọ igbaniwọle pamọ. Gbiyanju lẹẹkansi.</string>
+    <string name="brink_feed_password_password">Ọrọ igbaniwọle</string>
+    <string name="brink_feed_password_rejected">Orukọ olumulo ati ọrọ igbaniwọle yẹn ko ṣiṣẹ. Ṣayẹwo wọn ki o tun gbiyanju.</string>
+    <string name="brink_feed_password_required">Ọrọ igbaniwọle nilo</string>
+    <string name="brink_feed_password_required_body">Ifunni yii ni aabo ọrọ igbaniwọle. Wọle pẹlu orukọ olumulo ati ọrọ igbaniwọle ti olutẹjade fun ọ.</string>
+    <string name="brink_feed_password_sign_in">Wọle</string>
+    <string name="brink_feed_password_title">Wọle si ifunni yii</string>
+    <string name="brink_feed_password_username">Orukọ olumulo</string>
+    <string name="brink_link_add">Ṣafikun</string>
+    <string name="brink_link_add_failed">Ko le ṣafikun ọna asopọ yii</string>
+    <string name="brink_link_adding">N ṣafikun…</string>
+    <string name="brink_link_finding_show">N wa ètò…</string>
+    <string name="brink_link_finding_youtube">N wa ètò YouTube…</string>
+    <string name="brink_link_not_followable">Iyẹn ko dabi ọna asopọ ti Brink le tẹle.</string>
+    <string name="brink_link_offline">Tun sopọ, lẹhinna tun gbiyanju ọna asopọ yii.</string>
+    <string name="brink_link_open">Ṣii</string>
+    <string name="brink_link_save_failed">Brink ko le fi atẹle yii pamọ. Gbiyanju lẹẹkansi.</string>
+    <string name="brink_link_unreachable">Ko si nǹkan ti a le ka ni ọna asopọ yẹn. Ṣayẹwo rẹ ki o tun gbiyanju.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Awọn abajade fun “%1$s”</string>
+    <string name="brink_search_ticker_rss">Ṣafikun ọna asopọ RSS</string>
+    <string name="brink_search_ticker_shows">Wa awọn ètò</string>
+    <string name="brink_search_ticker_spoken">Wa awọn ètò, ṣafikun ọna asopọ RSS tabi ṣafikun ọna asopọ YouTube</string>
+    <string name="brink_search_ticker_youtube">Ṣafikun ọna asopọ YouTube</string>
+    <string name="brink_search_top_result">Abajade akọkọ</string>
+    <string name="brink_search_use_spelling">Lo eyi</string>
+    <string name="brink_youtube_add_failed">Ko le ṣafikun ètò YouTube yii</string>
+    <string name="brink_youtube_daily_limit">Jọwọ tun gbiyanju nigbamii.</string>
+    <string name="brink_youtube_daily_limit_title">Awọn afikun YouTube ko si fun igba diẹ</string>
+    <string name="brink_youtube_in_progress">Brink ṣi n wa ètò yii. Gbiyanju lẹẹkansi laipẹ.</string>
+    <string name="brink_youtube_load_failed">Ko le kojọpọ ọna asopọ YouTube yii</string>
+    <string name="brink_youtube_not_found">Ṣayẹwo ọna asopọ naa tabi lẹẹmọ ọna asopọ ikanni YouTube miiran.</string>
+    <string name="brink_youtube_offline">Tun sopọ, lẹhinna tun gbiyanju ọna asopọ YouTube yii.</string>
+    <string name="brink_youtube_player_close">Pa fidio</string>
+    <string name="brink_youtube_player_error">Fidio yii ko le ṣiṣẹ ninu Brink.</string>
+    <string name="brink_youtube_player_open_app">Ṣii ni YouTube</string>
+    <string name="brink_youtube_rate_limited">Awọn wiwa YouTube pọ ju ni igba kukuru. Duro iṣẹju diẹ ki o tun gbiyanju.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ko si fun igba diẹ. Gbiyanju lẹẹkansi laipẹ.</string>
+    <string name="brink_youtube_up_next_unsupported">Awọn fidio YouTube n ṣiṣẹ lori oju-iwe tiwọn, nitorinaa wọn ko le darapọ mọ Atẹle.</string>
+</resources>

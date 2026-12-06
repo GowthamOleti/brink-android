@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">اس بلڈ میں Google لائبریری سنک دستیاب نہیں ہے۔</string>
+    <string name="brink_car_sync_description">اپنے پوڈکاسٹ، پلے لسٹس اور سننے کی پیش رفت کو سنک کرنے کے لیے وہی Google اکاؤنٹ استعمال کریں جو آپ کے فون پر ہے۔</string>
+    <string name="brink_car_opml_link">OPML فائل کا HTTPS لنک</string>
+</resources>

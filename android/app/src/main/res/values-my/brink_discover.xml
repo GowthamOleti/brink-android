@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">အထူးပြု</string>
+    <string name="brink_discover_trending">လူကြိုက်များနေသည်</string>
+    <string name="brink_discover_most_popular">%1$s တွင် လူကြိုက်အများဆုံး</string>
+    <string name="brink_discover_select_region">အကြောင်းအရာ ဒေသကို ရွေးပါ</string>
+    <string name="brink_discover_clear_category">အမျိုးအစားကို ရှင်းပါ</string>
+    <string name="brink_discover_show_all">အားလုံးပြပါ</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">تایبەت</string>
+    <string name="brink_discover_trending">باو</string>
+    <string name="brink_discover_most_popular">بەناوبانگترین لە %1$s</string>
+    <string name="brink_discover_select_region">ناوچەی ناوەڕۆک هەڵبژێرە</string>
+    <string name="brink_discover_clear_category">پۆلەکە پاک بکەرەوە</string>
+    <string name="brink_discover_show_all">هەموو پیشان بدە</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Send afturmelding?</string>
+    <string name="brink_feedback_shake_body">Send Brink-toyminum teldupost um tað, sum tú gjørdi. Eindin, app-útgávan og ein diagnostikkfíla verða løgd afturat fyri teg. Tú kanst sløkkja at rista í Innstillingum → Hjálp og afturmelding.</string>
+    <string name="brink_feedback_send">Send afturmelding</string>
+    <string name="brink_feedback_email">Send afturmelding við telduposti</string>
+    <string name="brink_feedback_email_summary">Skriva til %1$s við eind, útgávu og diagnostikki lagt afturat</string>
+    <string name="brink_feedback_shake_setting">Rista fyri at senda afturmelding</string>
+    <string name="brink_feedback_shake_setting_summary">Rista telefonina, meðan Brink er opið, fyri at senda toyminum teldupost</string>
+    <string name="brink_feedback_no_mail_app">Eingin teldupostapp funnin. Skriva til %1$s</string>
+</resources>

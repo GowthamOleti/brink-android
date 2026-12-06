@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">مزید شوز</string>
+    <string name="brink_feed_password_body">Brink انہیں صرف اسی فون پر رکھتا ہے اور صرف %1$s کو بھیجتا ہے۔</string>
+    <string name="brink_feed_password_not_saved">Brink پاس ورڈ محفوظ نہیں کر سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="brink_feed_password_password">پاس ورڈ</string>
+    <string name="brink_feed_password_rejected">وہ صارف نام اور پاس ورڈ کام نہیں آئے۔ انہیں چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="brink_feed_password_required">پاس ورڈ درکار ہے</string>
+    <string name="brink_feed_password_required_body">یہ فیڈ پاس ورڈ سے محفوظ ہے۔ پبلشر کے دیے ہوئے صارف نام اور پاس ورڈ سے سائن اِن کریں۔</string>
+    <string name="brink_feed_password_sign_in">سائن اِن کریں</string>
+    <string name="brink_feed_password_title">اس فیڈ میں سائن اِن کریں</string>
+    <string name="brink_feed_password_username">صارف نام</string>
+    <string name="brink_link_add">شامل کریں</string>
+    <string name="brink_link_add_failed">یہ لنک شامل نہیں ہو سکا</string>
+    <string name="brink_link_adding">شامل کیا جا رہا ہے…</string>
+    <string name="brink_link_finding_show">شو تلاش کیا جا رہا ہے…</string>
+    <string name="brink_link_finding_youtube">YouTube شو تلاش کیا جا رہا ہے…</string>
+    <string name="brink_link_not_followable">یہ ایسا لنک نہیں لگتا جسے Brink فالو کر سکے۔</string>
+    <string name="brink_link_offline">دوبارہ کنیکٹ کریں، پھر یہ لنک دوبارہ آزمائیں۔</string>
+    <string name="brink_link_open">کھولیں</string>
+    <string name="brink_link_save_failed">Brink یہ فالو محفوظ نہیں کر سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="brink_link_unreachable">اس لنک پر کچھ پڑھنے کے قابل نہیں ملا۔ اسے چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” کے نتائج</string>
+    <string name="brink_search_ticker_rss">RSS لنک شامل کریں</string>
+    <string name="brink_search_ticker_shows">شوز تلاش کریں</string>
+    <string name="brink_search_ticker_spoken">شوز تلاش کریں، RSS لنک یا YouTube لنک شامل کریں</string>
+    <string name="brink_search_ticker_youtube">YouTube لنک شامل کریں</string>
+    <string name="brink_search_top_result">سرفہرست نتیجہ</string>
+    <string name="brink_search_use_spelling">یہ استعمال کریں</string>
+    <string name="brink_youtube_add_failed">یہ YouTube شو شامل نہیں ہو سکا</string>
+    <string name="brink_youtube_daily_limit">براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="brink_youtube_daily_limit_title">YouTube سے اضافہ عارضی طور پر دستیاب نہیں</string>
+    <string name="brink_youtube_in_progress">Brink ابھی اس شو کو تلاش کر رہا ہے۔ کچھ دیر بعد دوبارہ کوشش کریں۔</string>
+    <string name="brink_youtube_load_failed">یہ YouTube لنک لوڈ نہیں ہو سکا</string>
+    <string name="brink_youtube_not_found">لنک چیک کریں یا کسی اور YouTube چینل کا لنک پیسٹ کریں۔</string>
+    <string name="brink_youtube_offline">دوبارہ کنیکٹ کریں، پھر یہ YouTube لنک دوبارہ آزمائیں۔</string>
+    <string name="brink_youtube_player_close">ویڈیو بند کریں</string>
+    <string name="brink_youtube_player_error">یہ ویڈیو Brink میں نہیں چل سکتی۔</string>
+    <string name="brink_youtube_player_open_app">YouTube میں کھولیں</string>
+    <string name="brink_youtube_rate_limited">تھوڑے وقت میں YouTube کی بہت زیادہ تلاشیں ہوئیں۔ چند منٹ انتظار کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="brink_youtube_unavailable_now">YouTube عارضی طور پر دستیاب نہیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ویڈیوز اپنے صفحے پر چلتی ہیں، اس لیے وہ اگلا میں شامل نہیں ہو سکتیں۔</string>
+</resources>

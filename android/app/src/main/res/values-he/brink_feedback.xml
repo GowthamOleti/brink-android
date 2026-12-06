@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">שליחת משוב באימייל</string>
+    <string name="brink_feedback_email_summary">כתבו אל %1$s עם פרטי המכשיר, הגרסה והאבחון שנוספים אוטומטית</string>
+    <string name="brink_feedback_no_mail_app">לא נמצאה אפליקציית אימייל. כתבו אל %1$s</string>
+    <string name="brink_feedback_send">שליחת משוב</string>
+    <string name="brink_feedback_shake_body">כתבו לצוות Brink מה עשיתם. פרטי המכשיר, גרסת האפליקציה וקובץ אבחון נוספים עבורכם. אפשר לכבות את הניעור בהגדרות ← עזרה ומשוב.</string>
+    <string name="brink_feedback_shake_setting">ניעור לשליחת משוב</string>
+    <string name="brink_feedback_shake_setting_summary">נערו את הטלפון בזמן ש-Brink פתוחה כדי לשלוח אימייל לצוות</string>
+    <string name="brink_feedback_shake_title">לשלוח משוב?</string>
+</resources>

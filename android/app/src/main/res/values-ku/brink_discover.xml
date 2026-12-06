@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Bijartî</string>
+    <string name="brink_discover_trending">Trend</string>
+    <string name="brink_discover_most_popular">Di %1$s de herî populer</string>
+    <string name="brink_discover_select_region">Herêma naverokê hilbijêre</string>
+    <string name="brink_discover_clear_category">Kategoriyê paqij bike</string>
+    <string name="brink_discover_show_all">Hemûyan nîşan bide</string>
+</resources>

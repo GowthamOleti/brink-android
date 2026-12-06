@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">用電郵回饋</string>
+    <string name="brink_feedback_email_summary">寫信畀 %1$s，並附上你嘅裝置、版本同診斷資料</string>
+    <string name="brink_feedback_no_mail_app">搵唔到電郵應用程式。請寫信畀 %1$s</string>
+    <string name="brink_feedback_send">傳送回饋</string>
+    <string name="brink_feedback_shake_body">用電郵話畀 Brink 團隊知你當時喺度做緊啲乜。你嘅裝置、應用程式版本同診斷檔案會自動附上。你可以喺「設定」→「說明與回饋」入面關閉搖機功能。</string>
+    <string name="brink_feedback_shake_setting">搖一搖傳送回饋</string>
+    <string name="brink_feedback_shake_setting_summary">開住 Brink 時搖一搖手機，就可以寫電郵畀團隊</string>
+    <string name="brink_feedback_shake_title">要傳送回饋嗎？</string>
+</resources>

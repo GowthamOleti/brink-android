@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">ເຊື່ອມຕໍ່ Drive ແລ້ວ</string>
+    <string name="brink_drive_disconnect_detail">ເວີຊັນທີ່ບັນທຶກໄວ້ຈະຍັງຢູ່ໃນ Google Drive.</string>
+    <string name="brink_drive_manual_detail">ບັນທຶກສຳເນົາເມື່ອໃດກໍໄດ້ທີ່ທ່ານຕ້ອງການ ຫຼື ເລືອກເວີຊັນທີ່ບັນທຶກໄວ້ເພື່ອຟື້ນຟູ.</string>
+    <string name="brink_drive_not_connected">ຕັດການເຊື່ອມຕໍ່ Drive ແລ້ວ</string>
+    <string name="brink_drive_saved_versions">ເວີຊັນທີ່ບັນທຶກໄວ້</string>
+    <string name="brink_drive_source_drive">ການສຳຮອງຂໍ້ມູນ Google Drive</string>
+    <string name="brink_drive_source_manual">ການສຳຮອງຂໍ້ມູນດ້ວຍຕົນເອງ</string>
+    <string name="brink_drive_source_scheduled">ການສຳຮອງຂໍ້ມູນຕາມເວລາທີ່ກຳນົດ</string>
+    <string name="brink_drive_source_sync">ການຊິງຄ໌ຄັງ Google ກ່ອນໜ້າ</string>
+</resources>

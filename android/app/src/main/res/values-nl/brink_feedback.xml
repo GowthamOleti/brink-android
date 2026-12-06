@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Feedback mailen</string>
+    <string name="brink_feedback_email_summary">Schrijf naar %1$s, met uw apparaat, build en diagnostische gegevens erbij</string>
+    <string name="brink_feedback_no_mail_app">Geen e-mailapp gevonden. Schrijf naar %1$s</string>
+    <string name="brink_feedback_send">Feedback sturen</string>
+    <string name="brink_feedback_shake_body">Mail het Brink-team over wat u aan het doen was. Uw apparaat, appbuild en een diagnosebestand worden automatisch toegevoegd. U kunt schudden uitzetten via Instellingen → Help en feedback.</string>
+    <string name="brink_feedback_shake_setting">Schudden om feedback te sturen</string>
+    <string name="brink_feedback_shake_setting_summary">Schud uw telefoon terwijl Brink geopend is om het team te mailen</string>
+    <string name="brink_feedback_shake_title">Feedback sturen?</string>
+</resources>

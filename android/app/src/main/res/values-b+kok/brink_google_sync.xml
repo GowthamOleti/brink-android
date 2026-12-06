@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">तुमकां जालें तेन्ना प्रत जतन करात, वा जतन केल्ली आवृत्ती वेंचून परतून मेळयात.</string>
+    <string name="brink_drive_connected">ड्राइव्ह जोडल्लें</string>
+    <string name="brink_drive_not_connected">ड्राइव्ह तोडल्लें</string>
+    <string name="brink_drive_saved_versions">जतन केल्ल्यो आवृत्ती</string>
+    <string name="brink_drive_source_drive">Google Drive बॅकअप</string>
+    <string name="brink_drive_source_manual">हातान घेतिल्लो बॅकअप</string>
+    <string name="brink_drive_source_scheduled">वेळापत्रकाप्रमाणें बॅकअप</string>
+    <string name="brink_drive_source_sync">पयलें Google लायब्ररी समक्रमण</string>
+    <string name="brink_drive_disconnect_detail">जतन केल्ल्यो आवृत्ती Google Drive वयर उरतले.</string>
+</resources>

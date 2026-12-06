@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Lorg thaisbeanaidhean</string>
+    <string name="brink_search_ticker_rss">Cuir ceangal RSS ris</string>
+    <string name="brink_search_ticker_youtube">Cuir ceangal YouTube ris</string>
+    <string name="brink_search_ticker_spoken">Lorg thaisbeanaidhean, cuir ceangal RSS ris no cuir ceangal YouTube ris</string>
+    <string name="brink_link_finding_show">A’ lorg taisbeanaidh…</string>
+    <string name="brink_link_finding_youtube">A’ lorg taisbeanaidh YouTube…</string>
+    <string name="brink_link_add">Cuir ris</string>
+    <string name="brink_link_open">Fosgail</string>
+    <string name="brink_link_adding">Ga chur ris…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Cha b’ urrainn an ceangal seo a chur ris</string>
+    <string name="brink_link_not_followable">Chan eil sin coltach ri ceangal as urrainn do Brink a leantainn.</string>
+    <string name="brink_link_unreachable">Chan eil dad ri leughadh aig an cheangal sin. Thoir sùil air agus feuch a-rithist.</string>
+    <string name="brink_link_offline">Ath-cheangail, an uairsin feuch an ceangal seo a-rithist.</string>
+    <string name="brink_link_save_failed">Cha b’ urrainn do Brink an leantainn seo a shàbhaladh. Feuch a-rithist.</string>
+    <string name="brink_feed_password_required">Tha facal-faire riatanach</string>
+    <string name="brink_feed_password_required_body">Tha am fead seo dìonta le facal-faire. Clàraich a-steach leis an ainm-cleachdaiche agus am facal-faire a thug am foillsichear dhut.</string>
+    <string name="brink_feed_password_sign_in">Clàraich a-steach</string>
+    <string name="brink_feed_password_title">Clàraich a-steach don fhead seo</string>
+    <string name="brink_feed_password_body">Cumaidh Brink iad seo air an fhòn seo a-mhàin agus cha chuir e iad ach gu %1$s.</string>
+    <string name="brink_feed_password_username">Ainm-cleachdaiche</string>
+    <string name="brink_feed_password_password">Facal-faire</string>
+    <string name="brink_feed_password_rejected">Cha do dh’obraich an t-ainm-cleachdaiche is am facal-faire sin. Thoir sùil orra agus feuch a-rithist.</string>
+    <string name="brink_feed_password_not_saved">Cha b’ urrainn do Brink am facal-faire a shàbhaladh. Feuch a-rithist.</string>
+    <string name="brink_youtube_load_failed">Cha b’ urrainn an ceangal YouTube seo luchdadh</string>
+    <string name="brink_youtube_add_failed">Cha b’ urrainn an taisbeanadh YouTube seo a chur ris</string>
+    <string name="brink_youtube_daily_limit_title">Chan eil cur ri YouTube ri fhaighinn airson greis</string>
+    <string name="brink_youtube_daily_limit">Feuch a-rithist nas fhaide air adhart.</string>
+    <string name="brink_youtube_rate_limited">Cus lorgan YouTube ann an ùine ghoirid. Fuirich beagan mhionaidean agus feuch a-rithist.</string>
+    <string name="brink_youtube_in_progress">Tha Brink fhathast a’ lorg an taisbeanaidh seo. Feuch a-rithist ann am mionaid.</string>
+    <string name="brink_youtube_not_found">Thoir sùil air an cheangal no cuir a-steach ceangal seanail YouTube eile.</string>
+    <string name="brink_youtube_unavailable_now">Chan eil YouTube ri fhaighinn airson greis. Feuch a-rithist ann am mionaid.</string>
+    <string name="brink_youtube_offline">Ath-cheangail, an uairsin feuch an ceangal YouTube seo a-rithist.</string>
+    <string name="brink_youtube_up_next_unsupported">Bidh bhideothan YouTube a’ cluich air an duilleag fhèin, mar sin chan urrainn dhaibh a dhol a-steach do Ri thighinn.</string>
+    <string name="brink_youtube_player_close">Dùin am bhidio</string>
+    <string name="brink_youtube_player_error">Chan urrainn don bhidio seo cluich ann am Brink.</string>
+    <string name="brink_youtube_player_open_app">Fosgail ann an YouTube</string>
+    <string name="brink_search_top_result">An toradh as fheàrr</string>
+    <string name="brink_search_showing_for">A’ sealltainn thoraidhean airson “%1$s”</string>
+    <string name="brink_search_use_spelling">Cleachd seo</string>
+    <string name="brink_design_search_more_shows">Barrachd thaisbeanaidhean</string>
+</resources>

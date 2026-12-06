@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ᱯᱷᱤᱰᱵᱮᱠ ᱦᱟᱹᱴᱤᱧ ᱥᱮ?</string>
+    <string name="brink_feedback_shake_body">ᱟᱢ ᱪᱮᱫ ᱠᱚᱨᱟᱣ ᱠᱟᱱᱟ ᱚᱱᱟ ᱵᱟᱵᱚᱛ Brink ᱴᱤᱢ ᱥᱟᱶ ᱤᱢᱮᱞ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱰᱤᱵᱷᱟᱤᱥ, ᱮᱯ ᱵᱤᱞᱰ ᱟᱨ ᱰᱟᱭᱜᱱᱳᱥᱴᱤᱠᱥ ᱯᱷᱟᱤᱞ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱡᱚᱲᱟᱣ ᱦᱩᱭᱟᱭ᱾ ᱟᱢ ᱥᱮᱴᱤᱝ → ᱜᱚᱲᱚ ᱟᱨ ᱯᱷᱤᱰᱵᱮᱠ ᱨᱮ ᱠᱷᱟᱯ ᱠᱚᱨᱟᱣ ᱵᱚᱱᱫ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾</string>
+    <string name="brink_feedback_send">ᱯᱷᱤᱰᱵᱮᱠ ᱦᱟᱹᱴᱤᱧ ᱢᱮ</string>
+    <string name="brink_feedback_email">ᱯᱷᱤᱰᱵᱮᱠ ᱤᱢᱮᱞ ᱢᱮ</string>
+    <string name="brink_feedback_email_summary">ᱟᱢᱟᱜ ᱰᱤᱵᱷᱟᱤᱥ, ᱵᱤᱞᱰ ᱟᱨ ᱰᱟᱭᱜᱱᱳᱥᱴᱤᱠᱥ ᱡᱚᱲᱟᱣ ᱥᱟᱶ %1$s ᱥᱮᱱ ᱚᱞ ᱢᱮ</string>
+    <string name="brink_feedback_shake_setting">ᱯᱷᱤᱰᱵᱮᱠ ᱦᱟᱹᱴᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱠᱚᱨᱟᱣ ᱢᱮ</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ᱠᱷᱩᱞᱟᱹ ᱛᱟᱦᱮᱱ ᱚᱠᱛᱚ ᱨᱮ ᱯᱷᱚᱱ ᱠᱚᱨᱟᱣ ᱢᱮ ᱴᱤᱢ ᱥᱟᱶ ᱤᱢᱮᱞ ᱞᱟᱹᱜᱤᱫ</string>
+    <string name="brink_feedback_no_mail_app">ᱤᱢᱮᱞ ᱮᱯ ᱵᱟᱝ ᱧᱟᱢ ᱮᱱᱟ᱾ %1$s ᱥᱮᱱ ᱚᱞ ᱢᱮ</string>
+</resources>

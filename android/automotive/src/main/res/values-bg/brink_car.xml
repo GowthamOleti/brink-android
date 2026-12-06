@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Синхронизирането на библиотеката с Google не е налично в тази версия.</string>
+    <string name="brink_car_sync_description">Използвайте същия акаунт в Google като на телефона си, за да синхронизирате подкастите, плейлистите и напредъка при слушане.</string>
+    <string name="brink_car_opml_link">HTTPS връзка към OPML файл</string>
+</resources>

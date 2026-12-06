@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">ئاڭلانغان پودكاستلار</string>
+    <string name="brink_stats_daily_average">كۈنلۈك ئوتتۇچە</string>
+    <string name="brink_stats_top_shows">ئەڭ كۆپ ئاڭلانغان پودكاستلار</string>
+    <string name="brink_stats_top_shows_kept">بۇ يىل ۋە ئۆتكەن يىل بويىچە</string>
+    <string name="brink_stats_activity">ئاڭلاش پائالىيىتى</string>
+    <string name="brink_stats_current_streak">نۆۋەتتىكى ئۇدا ئاڭلاش</string>
+    <string name="brink_stats_best_streak">ئەڭ ياخشى ئۇدا ئاڭلاش</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d كۈن</item>
+        <item quantity="other">%d كۈن</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d يىلىدىكى كۈنلۈك ئاڭلاش</string>
+    <string name="brink_stats_heatmap_less">ئاز</string>
+    <string name="brink_stats_heatmap_more">كۆپ</string>
+    <string name="brink_stats_rhythm">ئاڭلاش ئىرغىقى</string>
+    <string name="brink_stats_rhythm_months">ئايلار</string>
+    <string name="brink_stats_rhythm_weekdays">ھەپتە كۈنلىرى</string>
+    <string name="brink_stats_by_month">ئاي بويىچە ئاڭلاش</string>
+    <string name="brink_stats_busiest_month">ئەڭ ئالدىراش ئاي: %1$s، %2$s</string>
+    <string name="brink_stats_last_12_months">ئاخىرقى 12 ئاي</string>
+    <string name="brink_stats_rhythm_top_month">ئەڭ ئالدىراش ئاي</string>
+    <string name="brink_stats_rhythm_top_day">ئەڭ ئالدىراش كۈن</string>
+    <string name="brink_stats_by_weekday">ھەپتە كۈنى بويىچە ئاڭلاش</string>
+    <string name="brink_stats_top_weekday">%1$s ئەڭ كۆپ ئاڭلانغان</string>
+    <string name="brink_stats_genres">نېمە ئاڭلايسىز</string>
+    <string name="brink_stats_genres_description">ژانىر بويىچە ئاڭلاش</string>
+    <string name="brink_stats_genre_other">باشقىلار</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">ئاڭلاش ئەندىزىسى</string>
+    <string name="brink_stats_pattern_familiar">تونۇش ئاۋاز</string>
+    <string name="brink_stats_pattern_familiar_detail">ئاڭلىشىڭىزنىڭ %1$d%% ى %2$s غا كەتتى.</string>
+    <string name="brink_stats_pattern_wide">كەڭ ئايلىنىش</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">ياقتۇرىدىغىنىڭىزنى تاللىماي %d پودكاست ئارىسىدا ئالماشتىڭىز.</item>
+        <item quantity="other">ياقتۇرىدىغىنىڭىزنى تاللىماي %d پودكاست ئارىسىدا ئالماشتىڭىز.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">مۇقىم ئادەت</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">ئەڭ ياخشى ھالىتىڭىزدە ئۇدا %d كۈن ئاڭلىدىڭىز.</item>
+        <item quantity="other">ئەڭ ياخشى ھالىتىڭىزدە ئۇدا %d كۈن ئاڭلىدىڭىز.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">دەم ئېلىش كۈنى ئىرغىقى</string>
+    <string name="brink_stats_pattern_weekend_detail">ئاڭلىشىڭىزنىڭ %1$d%% ى شەنبە ياكى يەكشەنبىگە توغرا كەلدى.</string>
+    <string name="brink_stats_pattern_week">ھەپتە بويى</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">ھەپتىنىڭ %d كۈنى ئاڭلىدىڭىز.</item>
+        <item quantity="other">ھەپتىنىڭ %d ئوخشىمىغان كۈنىدە ئاڭلىدىڭىز.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s ئاساسى</string>
+    <string name="brink_stats_pattern_genre_detail">ئاڭلىشىڭىزنىڭ %1$d%% ى %2$s بولدى.</string>
+    <string name="brink_stats_pattern_long">ئۇزۇن مەزمۇنلۇق پەسىل</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ئاڭلاندى، داۋاملىشىۋاتىدۇ.</string>
+    <string name="brink_stats_pattern_shape">تېخى شەكىللىنىۋاتىدۇ</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d پودكاست بويىچە ھازىرچە %2$s.</item>
+        <item quantity="other">%1$d پودكاست بويىچە ھازىرچە %2$s.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">דרײַוו פֿאַרבונדן</string>
+    <string name="brink_drive_disconnect_detail">געהיטענע ווערסיעס בלײַבן אין Google Drive.</string>
+    <string name="brink_drive_manual_detail">היט אַ קאָפּיע ווען איר ווילט, אָדער קלײַבט אויס אַ געהיטענע ווערסיע צו אומקערן.</string>
+    <string name="brink_drive_not_connected">דרײַוו נישט פֿאַרבונדן</string>
+    <string name="brink_drive_saved_versions">געהיטענע ווערסיעס</string>
+    <string name="brink_drive_source_drive">Google Drive באַקאַפּ</string>
+    <string name="brink_drive_source_manual">מאַנועלער באַקאַפּ</string>
+    <string name="brink_drive_source_scheduled">געפּלאַנטער באַקאַפּ</string>
+    <string name="brink_drive_source_sync">פֿריִערדיקע Google ביבליאָטעק־סינכראָניזאַציע</string>
+</resources>

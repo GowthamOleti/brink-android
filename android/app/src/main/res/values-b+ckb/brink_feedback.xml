@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">فیدباک بنێردرێت؟</string>
+    <string name="brink_feedback_shake_body">ئیمێڵ بۆ تیمی Brink بنووسە دەربارەی ئەوەی دەتکرد. ئامێر، وەشانی بەرنامە و فایلی دیاگنۆستیکت بۆ زیاد دەکرێت. دەتوانیت لەقاندن لە ڕێکخستنەکان ← یارمەتی و فیدباک بکوژێنیتەوە.</string>
+    <string name="brink_feedback_send">فیدباک بنێرە</string>
+    <string name="brink_feedback_email">فیدباک بە ئیمێڵ بنێرە</string>
+    <string name="brink_feedback_email_summary">بۆ %1$s بنووسە، ئامێر، وەشان و دیاگنۆستیکی لەگەڵ زیاد دەکرێت</string>
+    <string name="brink_feedback_shake_setting">بۆ ناردنی فیدباک بیلەقێنە</string>
+    <string name="brink_feedback_shake_setting_summary">مۆبایلەکەت بلەقێنە کاتێک Brink کراوەیە بۆ ناردنی ئیمێڵ بۆ تیمەکە</string>
+    <string name="brink_feedback_no_mail_app">هیچ بەرنامەیەکی ئیمێڵ نەدۆزرایەوە. بۆ %1$s بنووسە</string>
+</resources>

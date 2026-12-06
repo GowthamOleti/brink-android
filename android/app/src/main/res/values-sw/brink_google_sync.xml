@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive imeunganishwa</string>
+    <string name="brink_drive_disconnect_detail">Matoleo yaliyohifadhiwa yatabaki kwenye Google Drive.</string>
+    <string name="brink_drive_manual_detail">Hifadhi nakala wakati wowote unapotaka, au chagua toleo lililohifadhiwa ili kulirejesha.</string>
+    <string name="brink_drive_not_connected">Drive haijaunganishwa</string>
+    <string name="brink_drive_saved_versions">Matoleo yaliyohifadhiwa</string>
+    <string name="brink_drive_source_drive">Nakala rudufu ya Google Drive</string>
+    <string name="brink_drive_source_manual">Nakala rudufu ya mkono</string>
+    <string name="brink_drive_source_scheduled">Nakala rudufu iliyopangwa</string>
+    <string name="brink_drive_source_sync">Usawazishaji wa awali wa maktaba ya Google</string>
+</resources>

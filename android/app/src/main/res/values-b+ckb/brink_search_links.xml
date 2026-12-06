@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">بۆ پۆدکاست بگەڕێ</string>
+    <string name="brink_search_ticker_rss">بەستەری RSS زیاد بکە</string>
+    <string name="brink_search_ticker_youtube">بەستەری YouTube زیاد بکە</string>
+    <string name="brink_search_ticker_spoken">بۆ پۆدکاست بگەڕێ، بەستەری RSS یان بەستەری YouTube زیاد بکە</string>
+    <string name="brink_link_finding_show">پۆدکاست دەدۆزرێتەوە…</string>
+    <string name="brink_link_finding_youtube">پۆدکاستی YouTube دەدۆزرێتەوە…</string>
+    <string name="brink_link_add">زیاد بکە</string>
+    <string name="brink_link_open">بیکەرەوە</string>
+    <string name="brink_link_adding">زیاد دەکرێت…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ئەم بەستەرە زیاد نەکرا</string>
+    <string name="brink_link_not_followable">ئەمە وەک بەستەرێک نییە کە Brink بتوانێت شوێنی بکەوێت.</string>
+    <string name="brink_link_unreachable">هیچ شتێکی خوێندراو لەم بەستەرەدا نییە. بپشکنە و دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_link_offline">دووبارە ببەستەرەوە، پاشان ئەم بەستەرە دووبارە تاقی بکەرەوە.</string>
+    <string name="brink_link_save_failed">Brink نەیتوانی ئەم شوێنکەوتنە پاشەکەوت بکات. دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_feed_password_required">وشەی نهێنی پێویستە</string>
+    <string name="brink_feed_password_required_body">ئەم فیدە بە وشەی نهێنی پارێزراوە. بە ناوی بەکارهێنەر و وشەی نهێنییەی بڵاوکەرەوە پێی داویت بچۆ ژوورەوە.</string>
+    <string name="brink_feed_password_sign_in">چوونەژوورەوە</string>
+    <string name="brink_feed_password_title">بچۆ ژوورەوە بۆ ئەم فیدە</string>
+    <string name="brink_feed_password_body">Brink ئەمانە تەنها لەسەر ئەم مۆبایلە دەهێڵێتەوە و تەنها بۆ %1$s دەینێرێت.</string>
+    <string name="brink_feed_password_username">ناوی بەکارهێنەر</string>
+    <string name="brink_feed_password_password">وشەی نهێنی</string>
+    <string name="brink_feed_password_rejected">ئەو ناوی بەکارهێنەر و وشەی نهێنییە کاری نەکرد. بیانپشکنە و دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_feed_password_not_saved">Brink نەیتوانی وشەی نهێنی پاشەکەوت بکات. دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_youtube_load_failed">ئەم بەستەری YouTube بار نەبوو</string>
+    <string name="brink_youtube_add_failed">ئەم پۆدکاستی YouTube زیاد نەکرا</string>
+    <string name="brink_youtube_daily_limit_title">زیادکردنی YouTube بۆ ماوەیەک بەردەست نییە</string>
+    <string name="brink_youtube_daily_limit">تکایە دواتر دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_youtube_rate_limited">لە ماوەیەکی کورت گەڕانی YouTube زۆر بوو. چەند خولەکێک چاوەڕێ بکە و دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_youtube_in_progress">Brink هێشتا بەدوای ئەم پۆدکاستەدا دەگەڕێت. دوای کەمێک دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_youtube_not_found">بەستەرەکە بپشکنە یان بەستەری کەناڵێکی تری YouTube بلکێنە.</string>
+    <string name="brink_youtube_unavailable_now">YouTube بۆ ماوەیەک بەردەست نییە. دوای کەمێک دووبارە هەوڵ بدەرەوە.</string>
+    <string name="brink_youtube_offline">دووبارە ببەستەرەوە، پاشان ئەم بەستەری YouTube دووبارە تاقی بکەرەوە.</string>
+    <string name="brink_youtube_up_next_unsupported">ڤیدیۆکانی YouTube لە پەڕەی خۆیاندا دەلێدرێن، بۆیە ناتوانن بچنە ناو داهاتوو.</string>
+    <string name="brink_youtube_player_close">ڤیدیۆ دابخە</string>
+    <string name="brink_youtube_player_error">ئەم ڤیدیۆیە لە Brink ناتوانرێت بلێدرێت.</string>
+    <string name="brink_youtube_player_open_app">لە YouTube بیکەرەوە</string>
+    <string name="brink_search_top_result">باشترین ئەنجام</string>
+    <string name="brink_search_showing_for">ئەنجامەکانی “%1$s” پیشان دەدرێن</string>
+    <string name="brink_search_use_spelling">ئەمە بەکاربهێنە</string>
+    <string name="brink_design_search_more_shows">پۆدکاستی زیاتر</string>
+</resources>

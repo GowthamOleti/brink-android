@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Podcast lurtað eftir</string>
+    <string name="brink_stats_daily_average">Miðal dagliga</string>
+    <string name="brink_stats_top_shows">Bestu podcast</string>
+    <string name="brink_stats_top_shows_kept">Yvir hetta árið og fyrra árið</string>
+    <string name="brink_stats_activity">Lurtavirksemi</string>
+    <string name="brink_stats_current_streak">Núverandi røð</string>
+    <string name="brink_stats_best_streak">Besta røð</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dagur</item>
+        <item quantity="other">%d dagar</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dagligur lurtan í %1$d</string>
+    <string name="brink_stats_heatmap_less">Minni</string>
+    <string name="brink_stats_heatmap_more">Meiri</string>
+    <string name="brink_stats_rhythm">Lurtatakt</string>
+    <string name="brink_stats_rhythm_months">Mánaðir</string>
+    <string name="brink_stats_rhythm_weekdays">Vikudagar</string>
+    <string name="brink_stats_by_month">Lurtan eftir mánaða</string>
+    <string name="brink_stats_busiest_month">Mest virkni mánaði: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Seinastu 12 mánaðirnar</string>
+    <string name="brink_stats_rhythm_top_month">Mest virkni mánaði</string>
+    <string name="brink_stats_rhythm_top_day">Mest virkni dagur</string>
+    <string name="brink_stats_by_weekday">Lurtan eftir vikudegi</string>
+    <string name="brink_stats_top_weekday">Mest lurtað á %1$s</string>
+    <string name="brink_stats_genres">Hvat tú lurtar eftir</string>
+    <string name="brink_stats_genres_description">Lurtan eftir slagi</string>
+    <string name="brink_stats_genre_other">Annað</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Lurtamynstur</string>
+    <string name="brink_stats_pattern_familiar">Ein kend rødd</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% av lurtanini hjá tær fór til %2$s.</string>
+    <string name="brink_stats_pattern_wide">Ein breið skifting</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Tú skifti millum %d podcast uttan at velja ein yndismann.</item>
+        <item quantity="other">Tú skifti millum %d podcast uttan at velja ein yndismann.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Ein støðug vani</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Best lurtaði tú %d dag í røð.</item>
+        <item quantity="other">Best lurtaði tú %d dagar í røð.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ein vikuskiftistakt</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% av lurtanini hjá tær var á leygardegi ella sunnudegi.</string>
+    <string name="brink_stats_pattern_week">Alla vikuna</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Tú lurtaði á %d dag í vikuni.</item>
+        <item quantity="other">Tú lurtaði á %d ymiskum døgum í vikuni.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Ein %1$s-áherðsla</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% av lurtanini hjá tær var %2$s.</string>
+    <string name="brink_stats_pattern_long">Ein long árstíð</string>
+    <string name="brink_stats_pattern_long_detail">%1$s av lurtan, og tað heldur fram.</string>
+    <string name="brink_stats_pattern_shape">Tekur framvegis lag</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s higartil, yvir %1$d podcast.</item>
+        <item quantity="other">%2$s higartil, yvir %1$d podcast.</item>
+    </plurals>
+</resources>

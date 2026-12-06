@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Esborra la categoria</string>
+    <string name="brink_discover_featured">Destacats</string>
+    <string name="brink_discover_most_popular">Més populars a %1$s</string>
+    <string name="brink_discover_select_region">Selecciona la regió del contingut</string>
+    <string name="brink_discover_show_all">Mostra-ho tot</string>
+    <string name="brink_discover_trending">Tendències</string>
+</resources>

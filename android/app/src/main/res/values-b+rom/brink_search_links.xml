@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Rod emisie</string>
+    <string name="brink_search_ticker_rss">Ćhuv RSS link</string>
+    <string name="brink_search_ticker_youtube">Ćhuv YouTube link</string>
+    <string name="brink_search_ticker_spoken">Rod emisie, ćhuv RSS link vaj ćhuv YouTube link</string>
+    <string name="brink_link_finding_show">Rodel e emisia…</string>
+    <string name="brink_link_finding_youtube">Rodel e YouTube emisia…</string>
+    <string name="brink_link_add">Ćhuv</string>
+    <string name="brink_link_open">Putar</string>
+    <string name="brink_link_adding">Ćhuvel…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Kava link našti ćhuvdo</string>
+    <string name="brink_link_not_followable">Kodo nane sar link save o Brink šaj ʒal palal.</string>
+    <string name="brink_link_unreachable">Nane khanči te ʒanes te genes ando kodo link. Dikh les thaj rodes pale.</string>
+    <string name="brink_link_offline">Ćhuv tut pale ando internet, pale rodes pale kava link.</string>
+    <string name="brink_link_save_failed">O Brink našti garadilo kava ʒal palal. Rodes pale.</string>
+    <string name="brink_feed_password_required">Mangel pes parola</string>
+    <string name="brink_feed_password_required_body">Kava feed si garado e parolaja. Prijav tut e nav thaj parola save delas tut o publisher.</string>
+    <string name="brink_feed_password_sign_in">Prijav tut</string>
+    <string name="brink_feed_password_title">Prijav tut ando kava feed</string>
+    <string name="brink_feed_password_body">O Brink garavel len samo ando kava telefoni thaj bičhalel len samo ko %1$s.</string>
+    <string name="brink_feed_password_username">Nav e manušesqo</string>
+    <string name="brink_feed_password_password">Parola</string>
+    <string name="brink_feed_password_rejected">Kodo nav thaj parola na kerde buti. Dikh len thaj rodes pale.</string>
+    <string name="brink_feed_password_not_saved">O Brink našti garadilo e parola. Rodes pale.</string>
+    <string name="brink_youtube_load_failed">Kava YouTube link našti ladilo</string>
+    <string name="brink_youtube_add_failed">Kaja YouTube emisia našti ćhuvdi</string>
+    <string name="brink_youtube_daily_limit_title">E YouTube ćhuvipena nane akana</string>
+    <string name="brink_youtube_daily_limit">Rodes pale maj palal.</string>
+    <string name="brink_youtube_rate_limited">But YouTube rodipena ando tikno vaxt. Ažutar nesavi minuti thaj rodes pale.</string>
+    <string name="brink_youtube_in_progress">O Brink rodel ʒikaj kaja emisia. Rodes pale ando ekh moment.</string>
+    <string name="brink_youtube_not_found">Dikh o link vaj ćhuv aver YouTube kanali link.</string>
+    <string name="brink_youtube_unavailable_now">O YouTube nane akana. Rodes pale ando ekh moment.</string>
+    <string name="brink_youtube_offline">Ćhuv tut pale ando internet, pale rodes pale kava YouTube link.</string>
+    <string name="brink_youtube_up_next_unsupported">E YouTube videa bašaven pes pe peska paǵina, vaś kodo našti ʒan ando Avutne.</string>
+    <string name="brink_youtube_player_close">Phand o video</string>
+    <string name="brink_youtube_player_error">Kava video našti bašavel ando Brink.</string>
+    <string name="brink_youtube_player_open_app">Putar ando YouTube</string>
+    <string name="brink_search_top_result">Maj šukar rezultato</string>
+    <string name="brink_search_showing_for">Rezultati vaś “%1$s”</string>
+    <string name="brink_search_use_spelling">Lel kava</string>
+    <string name="brink_design_search_more_shows">Maj but emisie</string>
+</resources>

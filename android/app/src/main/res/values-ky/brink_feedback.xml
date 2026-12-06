@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Пикир жөнөтөсүзбү?</string>
+    <string name="brink_feedback_shake_body">Эмне кылып жатканыңыз тууралуу Brink командасына электрондук почта аркылуу жазыңыз. Түзмөгүңүз, колдонмонун нускасы жана диагностика файлы автоматтык түрдө кошулат. Силкүүнү Орнотуулар → Жардам жана пикир бөлүмүндө өчүрсөңүз болот.</string>
+    <string name="brink_feedback_send">Пикир жөнөтүү</string>
+    <string name="brink_feedback_email">Пикирди электрондук почта аркылуу жөнөтүү</string>
+    <string name="brink_feedback_email_summary">Түзмөк, нускама жана диагностика кошулган %1$s дарегине жазыңыз</string>
+    <string name="brink_feedback_shake_setting">Пикир жөнөтүү үчүн силкүү</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ачык турганда телефонду силкип, командага электрондук кат жазыңыз</string>
+    <string name="brink_feedback_no_mail_app">Электрондук почта колдонмосу табылган жок. %1$s дарегине жазыңыз</string>
+</resources>

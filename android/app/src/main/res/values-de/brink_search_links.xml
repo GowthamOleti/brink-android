@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Weitere Podcasts</string>
+    <string name="brink_feed_password_body">Brink speichert diese Daten nur auf diesem Smartphone und sendet sie nur an %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink konnte das Passwort nicht speichern. Versuchen Sie es erneut.</string>
+    <string name="brink_feed_password_password">Passwort</string>
+    <string name="brink_feed_password_rejected">Benutzername oder Passwort war falsch. Prüfen Sie beides und versuchen Sie es erneut.</string>
+    <string name="brink_feed_password_required">Passwort erforderlich</string>
+    <string name="brink_feed_password_required_body">Dieser Feed ist passwortgeschützt. Melden Sie sich mit dem Benutzernamen und dem Passwort an, die Sie vom Herausgeber erhalten haben.</string>
+    <string name="brink_feed_password_sign_in">Anmelden</string>
+    <string name="brink_feed_password_title">Bei diesem Feed anmelden</string>
+    <string name="brink_feed_password_username">Benutzername</string>
+    <string name="brink_link_add">Hinzufügen</string>
+    <string name="brink_link_add_failed">Dieser Link konnte nicht hinzugefügt werden</string>
+    <string name="brink_link_adding">Wird hinzugefügt…</string>
+    <string name="brink_link_finding_show">Podcast wird gesucht…</string>
+    <string name="brink_link_finding_youtube">YouTube-Podcast wird gesucht…</string>
+    <string name="brink_link_not_followable">Das sieht nicht nach einem Link aus, dem Brink folgen kann.</string>
+    <string name="brink_link_offline">Stellen Sie die Verbindung wieder her und versuchen Sie es mit diesem Link erneut.</string>
+    <string name="brink_link_open">Öffnen</string>
+    <string name="brink_link_save_failed">Brink konnte dieses Abo nicht speichern. Versuchen Sie es erneut.</string>
+    <string name="brink_link_unreachable">Unter diesem Link gibt es nichts Lesbares. Prüfen Sie ihn und versuchen Sie es erneut.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Ergebnisse für „%1$s“</string>
+    <string name="brink_search_ticker_rss">RSS-Link hinzufügen</string>
+    <string name="brink_search_ticker_shows">Nach Podcasts suchen</string>
+    <string name="brink_search_ticker_spoken">Nach Podcasts suchen, einen RSS-Link oder einen YouTube-Link hinzufügen</string>
+    <string name="brink_search_ticker_youtube">YouTube-Link hinzufügen</string>
+    <string name="brink_search_top_result">Bestes Ergebnis</string>
+    <string name="brink_search_use_spelling">Übernehmen</string>
+    <string name="brink_youtube_add_failed">Dieser YouTube-Podcast konnte nicht hinzugefügt werden</string>
+    <string name="brink_youtube_daily_limit">Bitte versuchen Sie es später erneut.</string>
+    <string name="brink_youtube_daily_limit_title">Das Hinzufügen von YouTube-Podcasts ist vorübergehend nicht möglich</string>
+    <string name="brink_youtube_in_progress">Brink sucht noch nach diesem Podcast. Versuchen Sie es gleich noch einmal.</string>
+    <string name="brink_youtube_load_failed">Dieser YouTube-Link konnte nicht geladen werden</string>
+    <string name="brink_youtube_not_found">Prüfen Sie den Link oder fügen Sie den Link zu einem anderen YouTube-Kanal ein.</string>
+    <string name="brink_youtube_offline">Stellen Sie die Verbindung wieder her und versuchen Sie es mit diesem YouTube-Link erneut.</string>
+    <string name="brink_youtube_player_close">Video schließen</string>
+    <string name="brink_youtube_player_error">Dieses Video kann in Brink nicht abgespielt werden.</string>
+    <string name="brink_youtube_player_open_app">In YouTube öffnen</string>
+    <string name="brink_youtube_rate_limited">Zu viele YouTube-Abfragen in kurzer Zeit. Warten Sie ein paar Minuten und versuchen Sie es erneut.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ist vorübergehend nicht verfügbar. Versuchen Sie es gleich noch einmal.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-Videos werden auf ihrer eigenen Seite abgespielt und können daher nicht in die Warteschlange.</string>
+</resources>

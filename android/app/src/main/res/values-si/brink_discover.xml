@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">ප්‍රවර්ගය ඉවත් කරන්න</string>
+    <string name="brink_discover_featured">විශේෂාංග</string>
+    <string name="brink_discover_most_popular">%1$s හි වඩාත්ම ජනප්‍රිය</string>
+    <string name="brink_discover_select_region">අන්තර්ගත කලාපය තෝරන්න</string>
+    <string name="brink_discover_show_all">සියල්ල පෙන්වන්න</string>
+    <string name="brink_discover_trending">ප්‍රවණතා</string>
+</resources>

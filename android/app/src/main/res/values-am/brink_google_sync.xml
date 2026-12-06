@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">በፈለጉት ጊዜ ቅጂ ያስቀምጡ፣ ወይም ለመመለስ የተቀመጠ ስሪት ይምረጡ።</string>
+    <string name="brink_drive_connected">Drive ተገናኝቷል</string>
+    <string name="brink_drive_not_connected">Drive ተቋርጧል</string>
+    <string name="brink_drive_saved_versions">የተቀመጡ ስሪቶች</string>
+    <string name="brink_drive_source_drive">የGoogle Drive ምትኬ</string>
+    <string name="brink_drive_source_manual">በእጅ የተሠራ ምትኬ</string>
+    <string name="brink_drive_source_scheduled">የታቀደ ምትኬ</string>
+    <string name="brink_drive_source_sync">ቀዳሚው የGoogle ቤተ መፃህፍት ማመሳሰል</string>
+    <string name="brink_drive_disconnect_detail">የተቀመጡ ስሪቶች በGoogle Drive ውስጥ ይቆያሉ።</string>
+</resources>

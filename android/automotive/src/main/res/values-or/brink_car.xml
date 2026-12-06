@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ଏହି ବିଲ୍ଡରେ Google ଲାଇବ୍ରେରୀ ସିଙ୍କ ଉପଲବ୍ଧ ନାହିଁ।</string>
+    <string name="brink_car_sync_description">ଆପଣଙ୍କ ପୋଡକାଷ୍ଟ, ପ୍ଲେଲିଷ୍ଟ ଏବଂ ଶୁଣିବା ପ୍ରଗତି ସିଙ୍କ କରିବା ପାଇଁ ଆପଣଙ୍କ ଫୋନରେ ଥିବା Google ଆକାଉଣ୍ଟ ବ୍ୟବହାର କରନ୍ତୁ।</string>
+    <string name="brink_car_opml_link">OPML ଫାଇଲ ପାଇଁ HTTPS ଲିଙ୍କ</string>
+</resources>

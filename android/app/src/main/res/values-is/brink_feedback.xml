@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Senda endurgjöf?</string>
+    <string name="brink_feedback_shake_body">Sendu Brink-teyminu tölvupóst um hvað þú varst að gera. Tækið þitt, útgáfa forritsins og greiningarskrá bætast sjálfkrafa við. Þú getur slökkt á hristingi í Stillingar → Hjálp og endurgjöf.</string>
+    <string name="brink_feedback_send">Senda endurgjöf</string>
+    <string name="brink_feedback_email">Senda endurgjöf með tölvupósti</string>
+    <string name="brink_feedback_email_summary">Skrifaðu til %1$s með tækinu þínu, útgáfu og greiningargögnum bætt við</string>
+    <string name="brink_feedback_shake_setting">Hrista til að senda endurgjöf</string>
+    <string name="brink_feedback_shake_setting_summary">Hristu símann meðan Brink er opið til að senda teyminu tölvupóst</string>
+    <string name="brink_feedback_no_mail_app">Ekkert tölvupóstforrit fannst. Skrifaðu til %1$s</string>
+</resources>

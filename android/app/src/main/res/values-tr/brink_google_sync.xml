@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive bağlandı</string>
+    <string name="brink_drive_disconnect_detail">Kaydedilen sürümler Google Drive\'da kalır.</string>
+    <string name="brink_drive_manual_detail">İstediğin zaman bir kopya kaydet ya da geri yüklemek için kaydedilmiş bir sürüm seç.</string>
+    <string name="brink_drive_not_connected">Drive bağlı değil</string>
+    <string name="brink_drive_saved_versions">Kaydedilen sürümler</string>
+    <string name="brink_drive_source_drive">Google Drive yedeği</string>
+    <string name="brink_drive_source_manual">Elle alınan yedek</string>
+    <string name="brink_drive_source_scheduled">Zamanlanmış yedek</string>
+    <string name="brink_drive_source_sync">Önceki Google kitaplık senkronizasyonu</string>
+</resources>

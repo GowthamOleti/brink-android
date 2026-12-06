@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Acara liyane</string>
+    <string name="brink_feed_password_body">Brink nyimpen iki mung ing ponsel iki lan mung dikirim menyang %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink ora bisa nyimpen tembung sandhi. Coba maneh.</string>
+    <string name="brink_feed_password_password">Tembung sandhi</string>
+    <string name="brink_feed_password_rejected">Jeneng pangguna lan tembung sandhi kuwi ora bisa. Priksa lan coba maneh.</string>
+    <string name="brink_feed_password_required">Perlu tembung sandhi</string>
+    <string name="brink_feed_password_required_body">Feed iki dikunci nganggo tembung sandhi. Mlebua nganggo jeneng pangguna lan tembung sandhi saka penerbit.</string>
+    <string name="brink_feed_password_sign_in">Mlebu</string>
+    <string name="brink_feed_password_title">Mlebu menyang feed iki</string>
+    <string name="brink_feed_password_username">Jeneng pangguna</string>
+    <string name="brink_link_add">Tambah</string>
+    <string name="brink_link_add_failed">Link iki ora bisa ditambahake</string>
+    <string name="brink_link_adding">Nambah…</string>
+    <string name="brink_link_finding_show">Nggolèki acara…</string>
+    <string name="brink_link_finding_youtube">Nggolèki acara YouTube…</string>
+    <string name="brink_link_not_followable">Kuwi ketoke dudu link sing bisa diikuti Brink.</string>
+    <string name="brink_link_offline">Sambungen maneh, banjur coba link iki maneh.</string>
+    <string name="brink_link_open">Bukak</string>
+    <string name="brink_link_save_failed">Brink ora bisa nyimpen ikutan iki. Coba maneh.</string>
+    <string name="brink_link_unreachable">Ora ana sing bisa diwaca ing link kuwi. Priksa lan coba maneh.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Nuduhake asil kanggo “%1$s”</string>
+    <string name="brink_search_ticker_rss">Tambah link RSS</string>
+    <string name="brink_search_ticker_shows">Goleki acara</string>
+    <string name="brink_search_ticker_spoken">Goleki acara, tambah link RSS, utawa tambah link YouTube</string>
+    <string name="brink_search_ticker_youtube">Tambah link YouTube</string>
+    <string name="brink_search_top_result">Asil paling dhuwur</string>
+    <string name="brink_search_use_spelling">Gunakake iki</string>
+    <string name="brink_youtube_add_failed">Acara YouTube iki ora bisa ditambahake</string>
+    <string name="brink_youtube_daily_limit">Mangga coba maneh mengko.</string>
+    <string name="brink_youtube_daily_limit_title">Panambahan YouTube lagi ora kasedhiya</string>
+    <string name="brink_youtube_in_progress">Brink isih nggoleki acara iki. Coba maneh sedhela maneh.</string>
+    <string name="brink_youtube_load_failed">Link YouTube iki ora bisa dimuat</string>
+    <string name="brink_youtube_not_found">Priksa link utawa tempelna link kanal YouTube liyane.</string>
+    <string name="brink_youtube_offline">Sambungen maneh, banjur coba link YouTube iki maneh.</string>
+    <string name="brink_youtube_player_close">Tutup video</string>
+    <string name="brink_youtube_player_error">Video iki ora bisa diputer ing Brink.</string>
+    <string name="brink_youtube_player_open_app">Bukak ing YouTube</string>
+    <string name="brink_youtube_rate_limited">Pamriksa YouTube kakehan ing wektu cendhak. Antenana sawetara menit lan coba maneh.</string>
+    <string name="brink_youtube_unavailable_now">YouTube lagi ora kasedhiya. Coba maneh sedhela maneh.</string>
+    <string name="brink_youtube_up_next_unsupported">Video YouTube diputer ing kaca dhewe, mula ora bisa mlebu Sabanjure.</string>
+</resources>

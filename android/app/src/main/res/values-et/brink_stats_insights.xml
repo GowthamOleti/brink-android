@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Kuulatud saated</string>
+    <string name="brink_stats_daily_average">Päevane keskmine</string>
+    <string name="brink_stats_top_shows">Enim kuulatud saated</string>
+    <string name="brink_stats_top_shows_kept">Sel ja eelmisel aastal</string>
+    <string name="brink_stats_activity">Kuulamistegevus</string>
+    <string name="brink_stats_current_streak">Praegune seeria</string>
+    <string name="brink_stats_best_streak">Parim seeria</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d päev</item>
+        <item quantity="other">%d päeva</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Päevane kuulamine aastal %1$d</string>
+    <string name="brink_stats_heatmap_less">Vähem</string>
+    <string name="brink_stats_heatmap_more">Rohkem</string>
+    <string name="brink_stats_rhythm">Kuulamisrütm</string>
+    <string name="brink_stats_rhythm_months">Kuud</string>
+    <string name="brink_stats_rhythm_weekdays">Nädalapäevad</string>
+    <string name="brink_stats_by_month">Kuulamine kuude kaupa</string>
+    <string name="brink_stats_busiest_month">Kõige tihedam kuu: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Viimased 12 kuud</string>
+    <string name="brink_stats_rhythm_top_month">Kõige tihedam kuu</string>
+    <string name="brink_stats_rhythm_top_day">Kõige tihedam päev</string>
+    <string name="brink_stats_by_weekday">Kuulamine nädalapäevade kaupa</string>
+    <string name="brink_stats_top_weekday">Kõige rohkem kuulati päeval %1$s</string>
+    <string name="brink_stats_genres">Mida sa kuulad</string>
+    <string name="brink_stats_genres_description">Kuulamine žanri järgi</string>
+    <string name="brink_stats_genre_other">Muu</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Kuulamismuster</string>
+    <string name="brink_stats_pattern_familiar">Tuttav hääl</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% sinu kuulamisest läks saatele %2$s.</string>
+    <string name="brink_stats_pattern_wide">Lai valik</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Sa liikusid %d saate vahel ilma lemmikut valimata.</item>
+        <item quantity="other">Sa liikusid %d saate vahel ilma lemmikut valimata.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Püsiv harjumus</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Parimal hetkel kuulasid %d päeva järjest.</item>
+        <item quantity="other">Parimal hetkel kuulasid %d päeva järjest.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Nädalavahetuse rütm</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% sinu kuulamisest langes laupäevale või pühapäevale.</string>
+    <string name="brink_stats_pattern_week">Terve nädal</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Kuulasid %d nädalapäeval.</item>
+        <item quantity="other">Kuulasid %d erineval nädalapäeval.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fookuses %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% sinu kuulamisest oli %2$s.</string>
+    <string name="brink_stats_pattern_long">Pikk hooaeg</string>
+    <string name="brink_stats_pattern_long_detail">%1$s kuulamist ja see jätkub.</string>
+    <string name="brink_stats_pattern_shape">Alles kujunemas</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s siiani, %1$d saatel.</item>
+        <item quantity="other">%2$s siiani, %1$d saatel.</item>
+    </plurals>
+</resources>

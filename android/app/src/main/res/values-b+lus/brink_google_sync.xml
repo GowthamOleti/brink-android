@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">I duh hun apiangin copy a vawng la, emaw vawn tawhte zinga pakhat thlang la restore rawh.</string>
+    <string name="brink_drive_connected">Drive a inzawm</string>
+    <string name="brink_drive_not_connected">Drive a inzawm lo</string>
+    <string name="brink_drive_saved_versions">Version vawn tawhte</string>
+    <string name="brink_drive_source_drive">Google Drive backup</string>
+    <string name="brink_drive_source_manual">Backup kut hmanga siam</string>
+    <string name="brink_drive_source_scheduled">Backup ruahman</string>
+    <string name="brink_drive_source_sync">Google library sync hmasa</string>
+    <string name="brink_drive_disconnect_detail">Version vawn tawhte hi Google Drive-ah a la awm reng ang.</string>
+</resources>

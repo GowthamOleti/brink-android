@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">خاص</string>
+    <string name="brink_discover_trending">ٹرینڈنگ</string>
+    <string name="brink_discover_most_popular">%1$s وچ سبھ توں مشہور</string>
+    <string name="brink_discover_select_region">مواد دا خطہ چنو</string>
+    <string name="brink_discover_clear_category">زمرہ ہٹاؤ</string>
+    <string name="brink_discover_show_all">سبھ وکھاؤ</string>
+</resources>

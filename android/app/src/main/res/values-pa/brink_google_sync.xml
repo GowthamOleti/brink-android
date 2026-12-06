@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">ਡਰਾਈਵ ਜੁੜੀ ਹੋਈ ਹੈ</string>
+    <string name="brink_drive_disconnect_detail">ਸੰਭਾਲੇ ਵਰਜਨ Google Drive ਵਿੱਚ ਰਹਿਣਗੇ।</string>
+    <string name="brink_drive_manual_detail">ਜਦੋਂ ਚਾਹੋ ਇੱਕ ਕਾਪੀ ਸੰਭਾਲੋ, ਜਾਂ ਰੀਸਟੋਰ ਕਰਨ ਲਈ ਸੰਭਾਲਿਆ ਵਰਜਨ ਚੁਣੋ।</string>
+    <string name="brink_drive_not_connected">ਡਰਾਈਵ ਜੁੜੀ ਨਹੀਂ ਹੈ</string>
+    <string name="brink_drive_saved_versions">ਸੰਭਾਲੇ ਵਰਜਨ</string>
+    <string name="brink_drive_source_drive">Google Drive ਬੈਕਅੱਪ</string>
+    <string name="brink_drive_source_manual">ਹੱਥੀਂ ਬੈਕਅੱਪ</string>
+    <string name="brink_drive_source_scheduled">ਨਿਯਤ ਕੀਤਾ ਬੈਕਅੱਪ</string>
+    <string name="brink_drive_source_sync">ਪਿਛਲੀ Google ਲਾਇਬ੍ਰੇਰੀ ਸਿੰਕ</string>
+</resources>

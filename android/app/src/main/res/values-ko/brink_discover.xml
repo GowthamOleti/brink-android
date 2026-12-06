@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">추천</string>
+    <string name="brink_discover_trending">인기 급상승</string>
+    <string name="brink_discover_most_popular">%1$s에서 가장 인기 있는 항목</string>
+    <string name="brink_discover_select_region">콘텐츠 지역 선택</string>
+    <string name="brink_discover_clear_category">카테고리 해제</string>
+    <string name="brink_discover_show_all">모두 보기</string>
+</resources>

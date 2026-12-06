@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Synchronizácia knižnice Google nie je v tomto zostavení dostupná.</string>
+    <string name="brink_car_sync_description">Na synchronizáciu podcastov, playlistov a priebehu počúvania použite rovnaký účet Google ako vo svojom telefóne.</string>
+    <string name="brink_car_opml_link">Odkaz HTTPS na súbor OPML</string>
+</resources>

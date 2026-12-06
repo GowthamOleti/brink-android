@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">शो सोदात</string>
+    <string name="brink_search_ticker_rss">RSS दुवो जोडात</string>
+    <string name="brink_search_ticker_youtube">YouTube दुवो जोडात</string>
+    <string name="brink_search_ticker_spoken">शो सोदात, RSS दुवो जोडात वा YouTube दुवो जोडात</string>
+    <string name="brink_link_finding_show">शो सोदता…</string>
+    <string name="brink_link_finding_youtube">YouTube शो सोदता…</string>
+    <string name="brink_link_add">जोडात</string>
+    <string name="brink_link_open">उगडात</string>
+    <string name="brink_link_adding">जोडटा…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">हो दुवो जोडूंक जालो ना</string>
+    <string name="brink_link_not_followable">हो Brink अनुसरण करूंक शकता असलो दुवो दिसना.</string>
+    <string name="brink_link_unreachable">त्या दुव्यार वाचपाजोगें कितेंच ना. तो तपासात आनी परतून यत्न करात.</string>
+    <string name="brink_link_offline">परतून जोडात आनी हो दुवो परतून आजमायात.</string>
+    <string name="brink_link_save_failed">Brink ल्या हें अनुसरण जतन करूंक जालें ना. परतून यत्न करात.</string>
+    <string name="brink_feed_password_required">पासवर्ड जाय</string>
+    <string name="brink_feed_password_required_body">हो फीड पासवर्डान सुरक्षीत केला. प्रकाशकान दिल्लो यूजरनेम आनी पासवर्ड वापरून साइन इन करात.</string>
+    <string name="brink_feed_password_sign_in">साइन इन करात</string>
+    <string name="brink_feed_password_title">ह्या फीडांत साइन इन करात</string>
+    <string name="brink_feed_password_body">Brink हें फकत ह्या फोनाचेर दवरता आनी फकत %1$s कडेन धाडटा.</string>
+    <string name="brink_feed_password_username">यूजरनेम</string>
+    <string name="brink_feed_password_password">पासवर्ड</string>
+    <string name="brink_feed_password_rejected">तो यूजरनेम आनी पासवर्ड चलना. तपासात आनी परतून यत्न करात.</string>
+    <string name="brink_feed_password_not_saved">Brink ल्या पासवर्ड जतन करूंक जालो ना. परतून यत्न करात.</string>
+    <string name="brink_youtube_load_failed">हो YouTube दुवो लोड जावंक शकलो ना</string>
+    <string name="brink_youtube_add_failed">हो YouTube शो जोडूंक जालो ना</string>
+    <string name="brink_youtube_daily_limit_title">YouTube जोडप तात्पुरतें उपलब्ध ना</string>
+    <string name="brink_youtube_daily_limit">उपरांत परतून यत्न करात.</string>
+    <string name="brink_youtube_rate_limited">थोड्या वेळांत YouTube सोद चड जाले. कांय मिनटां थांबात आनी परतून यत्न करात.</string>
+    <string name="brink_youtube_in_progress">Brink अजून हो शो सोदता. थोड्यावेळान परतून यत्न करात.</string>
+    <string name="brink_youtube_not_found">दुवो तपासात वा दुसरो YouTube चॅनेल दुवो पेस्ट करात.</string>
+    <string name="brink_youtube_unavailable_now">YouTube तात्पुरतें उपलब्ध ना. थोड्यावेळान परतून यत्न करात.</string>
+    <string name="brink_youtube_offline">परतून जोडात आनी हो YouTube दुवो परतून आजमायात.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube व्हिडिओ आपल्याच पानार वाजतात, देखून ते अप नेक्स्टांत येवंक शकनात.</string>
+    <string name="brink_youtube_player_close">व्हिडिओ बंद करात</string>
+    <string name="brink_youtube_player_error">हो व्हिडिओ Brink मदीं वाजोवंक शकना.</string>
+    <string name="brink_youtube_player_open_app">YouTube मदीं उगडात</string>
+    <string name="brink_search_top_result">अव्वल निकाल</string>
+    <string name="brink_search_showing_for">“%1$s” खातीर निकाल दाखयता</string>
+    <string name="brink_search_use_spelling">हें वापरात</string>
+    <string name="brink_design_search_more_shows">आनी शो</string>
+</resources>

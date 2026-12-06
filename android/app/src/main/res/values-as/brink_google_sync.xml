@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">ড্ৰাইভ সংযুক্ত</string>
+    <string name="brink_drive_disconnect_detail">ছেভ কৰা সংস্কৰণসমূহ Google Driveত থাকিব।</string>
+    <string name="brink_drive_manual_detail">যিমান বেলিকে বিচাৰে এটা প্ৰতিলিপি ছেভ কৰক, অথবা পুনৰুদ্ধাৰ কৰিবলৈ এটা ছেভ কৰা সংস্কৰণ বাছনি কৰক।</string>
+    <string name="brink_drive_not_connected">ড্ৰাইভ বিচ্ছিন্ন</string>
+    <string name="brink_drive_saved_versions">ছেভ কৰা সংস্কৰণসমূহ</string>
+    <string name="brink_drive_source_drive">Google Drive বেক আপ</string>
+    <string name="brink_drive_source_manual">হস্তকৃত বেক আপ</string>
+    <string name="brink_drive_source_scheduled">নিৰ্ধাৰিত বেক আপ</string>
+    <string name="brink_drive_source_sync">পূৰ্বৰ Google লাইব্ৰেৰী ছিংক</string>
+</resources>

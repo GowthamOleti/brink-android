@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Kategória törlése</string>
+    <string name="brink_discover_featured">Kiemelt</string>
+    <string name="brink_discover_most_popular">Legnépszerűbb itt: %1$s</string>
+    <string name="brink_discover_select_region">Tartalmi régió kiválasztása</string>
+    <string name="brink_discover_show_all">Összes megjelenítése</string>
+    <string name="brink_discover_trending">Felkapott</string>
+</resources>

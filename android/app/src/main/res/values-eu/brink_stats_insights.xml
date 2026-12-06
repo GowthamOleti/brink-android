@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Entzundako saioak</string>
+    <string name="brink_stats_daily_average">Eguneko batez bestekoa</string>
+    <string name="brink_stats_top_shows">Saio nagusiak</string>
+    <string name="brink_stats_top_shows_kept">Aurtengo eta iazkoen artean</string>
+    <string name="brink_stats_activity">Entzute-jarduera</string>
+    <string name="brink_stats_current_streak">Uneko segida</string>
+    <string name="brink_stats_best_streak">Segidarik onena</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d egun</item>
+        <item quantity="other">%d egun</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Eguneko entzuketa %1$d urtean</string>
+    <string name="brink_stats_heatmap_less">Gutxiago</string>
+    <string name="brink_stats_heatmap_more">Gehiago</string>
+    <string name="brink_stats_rhythm">Entzute-erritmoa</string>
+    <string name="brink_stats_rhythm_months">Hilabeteak</string>
+    <string name="brink_stats_rhythm_weekdays">Asteko egunak</string>
+    <string name="brink_stats_by_month">Entzuketa hilabeteka</string>
+    <string name="brink_stats_busiest_month">Hilabete aktiboena: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Azken 12 hilabeteak</string>
+    <string name="brink_stats_rhythm_top_month">Hilabete aktiboena</string>
+    <string name="brink_stats_rhythm_top_day">Egun aktiboena</string>
+    <string name="brink_stats_by_weekday">Entzuketa asteko egunez</string>
+    <string name="brink_stats_top_weekday">Entzuketa gehien: %1$s</string>
+    <string name="brink_stats_genres">Zer entzuten duzun</string>
+    <string name="brink_stats_genres_description">Entzuketa generoka</string>
+    <string name="brink_stats_genre_other">Beste batzuk</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Entzute-patroia</string>
+    <string name="brink_stats_pattern_familiar">Ahots ezaguna</string>
+    <string name="brink_stats_pattern_familiar_detail">Zure entzuketaren %1$d%% %2$s saiora joan zen.</string>
+    <string name="brink_stats_pattern_wide">Txandaketa zabala</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Saio %d batean ibili zara, gogokorik finkatu gabe.</item>
+        <item quantity="other">%d saiotan ibili zara, gogokorik finkatu gabe.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Ohitura finkoa</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Onenean, egun %d jarraian entzun duzu.</item>
+        <item quantity="other">Onenean, %d egun jarraian entzun duzu.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Asteburuko erritmoa</string>
+    <string name="brink_stats_pattern_weekend_detail">Zure entzuketaren %1$d%% larunbatean edo igandean izan zen.</string>
+    <string name="brink_stats_pattern_week">Astean zehar</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Asteko %d egunean entzun duzu.</item>
+        <item quantity="other">Asteko %d egun desberdinetan entzun duzu.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s fokua</string>
+    <string name="brink_stats_pattern_genre_detail">Zure entzuketaren %1$d%% %2$s izan zen.</string>
+    <string name="brink_stats_pattern_long">Formatu luzeko denboraldia</string>
+    <string name="brink_stats_pattern_long_detail">%1$s entzuketa, eta kontatzen.</string>
+    <string name="brink_stats_pattern_shape">Forma hartzen oraindik</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s orain arte, saio %1$d batean.</item>
+        <item quantity="other">%2$s orain arte, %1$d saiotan.</item>
+    </plurals>
+</resources>

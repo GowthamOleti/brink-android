@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Tyhjennä kategoria</string>
+    <string name="brink_discover_featured">Esittelyssä</string>
+    <string name="brink_discover_most_popular">Suosituimmat: %1$s</string>
+    <string name="brink_discover_select_region">Valitse sisältöalue</string>
+    <string name="brink_discover_show_all">Näytä kaikki</string>
+    <string name="brink_discover_trending">Nousussa</string>
+</resources>

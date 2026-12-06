@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Acara lainnya</string>
+    <string name="brink_feed_password_body">Brink menyimpannya hanya di ponsel ini dan hanya mengirimkannya ke %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink tidak dapat menyimpan kata sandi. Coba lagi.</string>
+    <string name="brink_feed_password_password">Kata sandi</string>
+    <string name="brink_feed_password_rejected">Nama pengguna dan kata sandi itu tidak berhasil. Periksa lalu coba lagi.</string>
+    <string name="brink_feed_password_required">Kata sandi diperlukan</string>
+    <string name="brink_feed_password_required_body">Feed ini dilindungi kata sandi. Masuk dengan nama pengguna dan kata sandi dari penerbit.</string>
+    <string name="brink_feed_password_sign_in">Masuk</string>
+    <string name="brink_feed_password_title">Masuk ke feed ini</string>
+    <string name="brink_feed_password_username">Nama pengguna</string>
+    <string name="brink_link_add">Tambah</string>
+    <string name="brink_link_add_failed">Tidak dapat menambahkan tautan ini</string>
+    <string name="brink_link_adding">Menambahkan…</string>
+    <string name="brink_link_finding_show">Mencari acara…</string>
+    <string name="brink_link_finding_youtube">Mencari acara YouTube…</string>
+    <string name="brink_link_not_followable">Itu tampaknya bukan tautan yang dapat diikuti Brink.</string>
+    <string name="brink_link_offline">Sambungkan kembali, lalu coba tautan ini lagi.</string>
+    <string name="brink_link_open">Buka</string>
+    <string name="brink_link_save_failed">Brink tidak dapat menyimpan ikutan ini. Coba lagi.</string>
+    <string name="brink_link_unreachable">Tidak ada yang bisa dibaca di tautan itu. Periksa lalu coba lagi.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Menampilkan hasil untuk “%1$s”</string>
+    <string name="brink_search_ticker_rss">Tambah tautan RSS</string>
+    <string name="brink_search_ticker_shows">Cari acara</string>
+    <string name="brink_search_ticker_spoken">Cari acara, tambah tautan RSS, atau tambah tautan YouTube</string>
+    <string name="brink_search_ticker_youtube">Tambah tautan YouTube</string>
+    <string name="brink_search_top_result">Hasil teratas</string>
+    <string name="brink_search_use_spelling">Gunakan ini</string>
+    <string name="brink_youtube_add_failed">Tidak dapat menambahkan acara YouTube ini</string>
+    <string name="brink_youtube_daily_limit">Silakan coba lagi nanti.</string>
+    <string name="brink_youtube_daily_limit_title">Penambahan YouTube sementara tidak tersedia</string>
+    <string name="brink_youtube_in_progress">Brink masih mencari acara ini. Coba lagi sebentar lagi.</string>
+    <string name="brink_youtube_load_failed">Tidak dapat memuat tautan YouTube ini</string>
+    <string name="brink_youtube_not_found">Periksa tautannya atau tempel tautan kanal YouTube yang lain.</string>
+    <string name="brink_youtube_offline">Sambungkan kembali, lalu coba tautan YouTube ini lagi.</string>
+    <string name="brink_youtube_player_close">Tutup video</string>
+    <string name="brink_youtube_player_error">Video ini tidak dapat diputar di Brink.</string>
+    <string name="brink_youtube_player_open_app">Buka di YouTube</string>
+    <string name="brink_youtube_rate_limited">Terlalu banyak pencarian YouTube dalam waktu singkat. Tunggu beberapa menit lalu coba lagi.</string>
+    <string name="brink_youtube_unavailable_now">YouTube sementara tidak tersedia. Coba lagi sebentar lagi.</string>
+    <string name="brink_youtube_up_next_unsupported">Video YouTube diputar di halamannya sendiri, jadi tidak dapat masuk ke Berikutnya.</string>
+</resources>

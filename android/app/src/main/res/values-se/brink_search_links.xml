@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Ohcca podkásttaid</string>
+    <string name="brink_search_ticker_rss">Lasit RSS-liŋkka</string>
+    <string name="brink_search_ticker_youtube">Lasit YouTube-liŋkka</string>
+    <string name="brink_search_ticker_spoken">Ohcca podkásttaid, lasit RSS-liŋkka dahje lasit YouTube-liŋkka</string>
+    <string name="brink_link_finding_show">Gávdná podkástta…</string>
+    <string name="brink_link_finding_youtube">Gávdná YouTube-podkástta…</string>
+    <string name="brink_link_add">Lasit</string>
+    <string name="brink_link_open">Rahpa</string>
+    <string name="brink_link_adding">Lasiha…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Dát liŋkka ii sáhttán lasihuvvot</string>
+    <string name="brink_link_not_followable">Dat ii oainnát liŋkan maid Brink sáhttá čuovvut.</string>
+    <string name="brink_link_unreachable">Dan liŋkkas ii leat maidege lohkkahahtti. Dárkkis dan ja geahččal fas.</string>
+    <string name="brink_link_offline">Čatnasahte fas ja geahččal dán liŋkka fas.</string>
+    <string name="brink_link_save_failed">Brink ii sáhttán vurket dán čuovvuma. Geahččal fas.</string>
+    <string name="brink_feed_password_required">Čoavddasátni dárbbahuvvo</string>
+    <string name="brink_feed_password_required_body">Dát feed lea čoavddasániin suddjejuvvon. Čále sisa geavaheaddjinama ja čoavddasáni mii almmuheaddji lea dutnje addán.</string>
+    <string name="brink_feed_password_sign_in">Čále sisa</string>
+    <string name="brink_feed_password_title">Čále sisa dán feeddas</string>
+    <string name="brink_feed_password_body">Brink vurke dáid dušše dán telefovdnii ja sádde daid dušše %1$s.</string>
+    <string name="brink_feed_password_username">Geavaheaddjinamma</string>
+    <string name="brink_feed_password_password">Čoavddasátni</string>
+    <string name="brink_feed_password_rejected">Dat geavaheaddjinamma ja čoavddasátni eai doaibman. Dárkkis daid ja geahččal fas.</string>
+    <string name="brink_feed_password_not_saved">Brink ii sáhttán vurket čoavddasáni. Geahččal fas.</string>
+    <string name="brink_youtube_load_failed">Dát YouTube-liŋkka ii sáhttán viežžojuvvot</string>
+    <string name="brink_youtube_add_failed">Dát YouTube-podkásta ii sáhttán lasihuvvot</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-lasihemit eai leat dál olámuttos</string>
+    <string name="brink_youtube_daily_limit">Geahččal fas maŋŋelis.</string>
+    <string name="brink_youtube_rate_limited">Menddo ollu YouTube-ohcamat oanehis áiggis. Vuordde moatti minuhta ja geahččal fas.</string>
+    <string name="brink_youtube_in_progress">Brink ohccá ain dán podkástta. Geahččal fas hetkii.</string>
+    <string name="brink_youtube_not_found">Dárkkis liŋkka dahje bija eará YouTube-kanálaliŋkka.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ii leat dál olámuttos. Geahččal fas hetkii.</string>
+    <string name="brink_youtube_offline">Čatnasahte fas ja geahččal dán YouTube-liŋkka fas.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-videot čuojahuvvojit iežaset siidduin, ja nu eai sáhte boahtit Boahtte-listui.</string>
+    <string name="brink_youtube_player_close">Gidde video</string>
+    <string name="brink_youtube_player_error">Dát video ii sáhte čuojahuvvot Brinkas.</string>
+    <string name="brink_youtube_player_open_app">Rahpa YouTubes</string>
+    <string name="brink_search_top_result">Buoremus bohtosa</string>
+    <string name="brink_search_showing_for">Čájeha bohtosiid „%1$s“ várás</string>
+    <string name="brink_search_use_spelling">Geavat dán</string>
+    <string name="brink_design_search_more_shows">Eambbo podkásttat</string>
+</resources>

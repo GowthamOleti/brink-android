@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">ਸੁਣਨ ਦੀ ਸਰਗਰਮੀ</string>
+    <string name="brink_stats_best_streak">ਸਭ ਤੋਂ ਲੰਮੀ ਲੜੀ</string>
+    <string name="brink_stats_busiest_month">ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲਾ ਮਹੀਨਾ: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">ਮਹੀਨੇ ਅਨੁਸਾਰ ਸੁਣਨਾ</string>
+    <string name="brink_stats_by_weekday">ਹਫ਼ਤੇ ਦੇ ਦਿਨ ਅਨੁਸਾਰ ਸੁਣਨਾ</string>
+    <string name="brink_stats_current_streak">ਮੌਜੂਦਾ ਲੜੀ</string>
+    <string name="brink_stats_daily_average">ਰੋਜ਼ਾਨਾ ਔਸਤ</string>
+    <string name="brink_stats_genre_other">ਹੋਰ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">ਤੁਸੀਂ ਕੀ ਸੁਣਦੇ ਹੋ</string>
+    <string name="brink_stats_genres_description">ਵੰਨਗੀ ਅਨੁਸਾਰ ਸੁਣਨਾ</string>
+    <string name="brink_stats_heatmap_description">%1$d ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਸੁਣਨਾ</string>
+    <string name="brink_stats_heatmap_less">ਘੱਟ</string>
+    <string name="brink_stats_heatmap_more">ਵੱਧ</string>
+    <string name="brink_stats_last_12_months">ਪਿਛਲੇ 12 ਮਹੀਨੇ</string>
+    <string name="brink_stats_pattern">ਸੁਣਨ ਦਾ ਢੰਗ</string>
+    <string name="brink_stats_pattern_familiar">ਜਾਣੀ-ਪਛਾਣੀ ਆਵਾਜ਼</string>
+    <string name="brink_stats_pattern_familiar_detail">ਤੁਹਾਡੇ ਸੁਣਨ ਦਾ %1$d%% ਹਿੱਸਾ %2$s ਨੂੰ ਗਿਆ।</string>
+    <string name="brink_stats_pattern_genre">%1$s \'ਤੇ ਧਿਆਨ</string>
+    <string name="brink_stats_pattern_genre_detail">ਤੁਹਾਡੇ ਸੁਣਨ ਦਾ %1$d%% ਹਿੱਸਾ %2$s ਸੀ।</string>
+    <string name="brink_stats_pattern_long">ਲੰਮਾ ਸੀਜ਼ਨ</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ਸੁਣਿਆ, ਅਤੇ ਹਾਲੇ ਜਾਰੀ ਹੈ।</string>
+    <string name="brink_stats_pattern_shape">ਹਾਲੇ ਰੂਪ ਲੈ ਰਿਹਾ ਹੈ</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d ਸ਼ੋਅ ਵਿੱਚ ਹੁਣ ਤੱਕ %2$s।</item>
+        <item quantity="other">%1$d ਸ਼ੋਅ ਵਿੱਚ ਹੁਣ ਤੱਕ %2$s।</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ਪੱਕੀ ਆਦਤ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">ਆਪਣੇ ਸਭ ਤੋਂ ਵਧੀਆ ਸਮੇਂ ਵਿੱਚ ਤੁਸੀਂ ਲਗਾਤਾਰ %d ਦਿਨ ਸੁਣਿਆ।</item>
+        <item quantity="other">ਆਪਣੇ ਸਭ ਤੋਂ ਵਧੀਆ ਸਮੇਂ ਵਿੱਚ ਤੁਸੀਂ ਲਗਾਤਾਰ %d ਦਿਨ ਸੁਣਿਆ।</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">ਪੂਰੇ ਹਫ਼ਤੇ ਵਿੱਚ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">ਤੁਸੀਂ ਹਫ਼ਤੇ ਦੇ %d ਦਿਨ ਸੁਣਿਆ।</item>
+        <item quantity="other">ਤੁਸੀਂ ਹਫ਼ਤੇ ਦੇ %d ਵੱਖ-ਵੱਖ ਦਿਨ ਸੁਣਿਆ।</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ਵੀਕਐਂਡ ਦੀ ਲੈਅ</string>
+    <string name="brink_stats_pattern_weekend_detail">ਤੁਹਾਡੇ ਸੁਣਨ ਦਾ %1$d%% ਹਿੱਸਾ ਸ਼ਨੀਵਾਰ ਜਾਂ ਐਤਵਾਰ ਨੂੰ ਪਿਆ।</string>
+    <string name="brink_stats_pattern_wide">ਵਿਆਪਕ ਅਦਲਾ-ਬਦਲੀ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">ਤੁਸੀਂ ਕੋਈ ਪਸੰਦੀਦਾ ਚੁਣੇ ਬਿਨਾਂ %d ਸ਼ੋਅ ਵਿੱਚ ਘੁੰਮਦੇ ਰਹੇ।</item>
+        <item quantity="other">ਤੁਸੀਂ ਕੋਈ ਪਸੰਦੀਦਾ ਚੁਣੇ ਬਿਨਾਂ %d ਸ਼ੋਅ ਵਿੱਚ ਘੁੰਮਦੇ ਰਹੇ।</item>
+    </plurals>
+    <string name="brink_stats_rhythm">ਸੁਣਨ ਦੀ ਲੈਅ</string>
+    <string name="brink_stats_rhythm_months">ਮਹੀਨੇ</string>
+    <string name="brink_stats_rhythm_top_day">ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲਾ ਦਿਨ</string>
+    <string name="brink_stats_rhythm_top_month">ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲਾ ਮਹੀਨਾ</string>
+    <string name="brink_stats_rhythm_weekdays">ਕੰਮ ਦੇ ਦਿਨ</string>
+    <string name="brink_stats_shows_listened">ਸੁਣੇ ਗਏ ਸ਼ੋਅ</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ਦਿਨ</item>
+        <item quantity="other">%d ਦਿਨ</item>
+    </plurals>
+    <string name="brink_stats_top_shows">ਸਿਖਰਲੇ ਸ਼ੋਅ</string>
+    <string name="brink_stats_top_shows_kept">ਇਸ ਸਾਲ ਅਤੇ ਪਿਛਲੇ ਸਾਲ ਵਿੱਚ</string>
+    <string name="brink_stats_top_weekday">%1$s ਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਸੁਣਿਆ</string>
+</resources>

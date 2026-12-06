@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Aika ra\'ayi ta imel</string>
+    <string name="brink_feedback_email_summary">Rubuta zuwa %1$s tare da na\'urarka, nau\'in manhaja da bayanan bincike da aka ƙara</string>
+    <string name="brink_feedback_no_mail_app">Babu manhajar imel. Rubuta zuwa %1$s</string>
+    <string name="brink_feedback_send">Aika ra\'ayi</string>
+    <string name="brink_feedback_shake_body">Aika wa ƙungiyar Brink imel game da abin da kake yi. Za a ƙara na\'urarka, nau\'in manhaja da fayil ɗin bincike maka. Za ka iya kashe girgiza a Saituna → Taimako da ra\'ayi.</string>
+    <string name="brink_feedback_shake_setting">Girgiza don aika ra\'ayi</string>
+    <string name="brink_feedback_shake_setting_summary">Girgiza wayarka yayin da Brink ke buɗe don aika wa ƙungiyar imel</string>
+    <string name="brink_feedback_shake_title">Aika ra\'ayi?</string>
+</resources>

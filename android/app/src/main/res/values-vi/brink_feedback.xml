@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Gửi phản hồi?</string>
+    <string name="brink_feedback_shake_body">Gửi email cho nhóm Brink về việc bạn đang làm. Thiết bị, bản dựng ứng dụng và tệp chẩn đoán sẽ được thêm giúp bạn. Bạn có thể tắt tính năng lắc trong Cài đặt → Trợ giúp &amp; phản hồi.</string>
+    <string name="brink_feedback_send">Gửi phản hồi</string>
+    <string name="brink_feedback_email">Gửi phản hồi qua email</string>
+    <string name="brink_feedback_email_summary">Viết thư tới %1$s, kèm thiết bị, bản dựng và dữ liệu chẩn đoán của bạn</string>
+    <string name="brink_feedback_shake_setting">Lắc để gửi phản hồi</string>
+    <string name="brink_feedback_shake_setting_summary">Lắc điện thoại khi Brink đang mở để gửi email cho nhóm</string>
+    <string name="brink_feedback_no_mail_app">Không tìm thấy ứng dụng email. Hãy viết thư tới %1$s</string>
+</resources>

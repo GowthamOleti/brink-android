@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Maghanap ng mga palabas</string>
+    <string name="brink_search_ticker_rss">Magdagdag ng RSS link</string>
+    <string name="brink_search_ticker_youtube">Magdagdag ng YouTube link</string>
+    <string name="brink_search_ticker_spoken">Maghanap ng mga palabas, magdagdag ng RSS link o magdagdag ng YouTube link</string>
+    <string name="brink_link_finding_show">Hinahanap ang palabas…</string>
+    <string name="brink_link_finding_youtube">Hinahanap ang YouTube show…</string>
+    <string name="brink_link_add">Idagdag</string>
+    <string name="brink_link_open">Buksan</string>
+    <string name="brink_link_adding">Idinadagdag…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Hindi maidagdag ang link na ito</string>
+    <string name="brink_link_not_followable">Mukhang hindi ito link na masusundan ng Brink.</string>
+    <string name="brink_link_unreachable">Walang nababasa sa link na iyon. Tingnan ito at subukan ulit.</string>
+    <string name="brink_link_offline">Kumonekta ulit, pagkatapos ay subukan ulit ang link na ito.</string>
+    <string name="brink_link_save_failed">Hindi ma-save ng Brink ang pagsubaybay na ito. Subukan ulit.</string>
+    <string name="brink_feed_password_required">Kailangan ng password</string>
+    <string name="brink_feed_password_required_body">Protektado ng password ang feed na ito. Mag-sign in gamit ang username at password na ibinigay ng publisher.</string>
+    <string name="brink_feed_password_sign_in">Mag-sign in</string>
+    <string name="brink_feed_password_title">Mag-sign in sa feed na ito</string>
+    <string name="brink_feed_password_body">Nasa telepono lang na ito iniingatan ng Brink ang mga ito at ipinapadala lang sa %1$s.</string>
+    <string name="brink_feed_password_username">Username</string>
+    <string name="brink_feed_password_password">Password</string>
+    <string name="brink_feed_password_rejected">Hindi gumana ang username at password na iyon. Tingnan ang mga ito at subukan ulit.</string>
+    <string name="brink_feed_password_not_saved">Hindi ma-save ng Brink ang password. Subukan ulit.</string>
+    <string name="brink_youtube_load_failed">Hindi ma-load ang YouTube link na ito</string>
+    <string name="brink_youtube_add_failed">Hindi maidagdag ang YouTube show na ito</string>
+    <string name="brink_youtube_daily_limit_title">Pansamantalang hindi available ang pagdagdag ng YouTube</string>
+    <string name="brink_youtube_daily_limit">Pakisubukan ulit mamaya.</string>
+    <string name="brink_youtube_rate_limited">Masyadong maraming paghahanap sa YouTube sa maikling panahon. Maghintay ng ilang minuto at subukan ulit.</string>
+    <string name="brink_youtube_in_progress">Hinahanap pa ng Brink ang palabas na ito. Subukan ulit sa ilang sandali.</string>
+    <string name="brink_youtube_not_found">Tingnan ang link o mag-paste ng ibang link ng YouTube channel.</string>
+    <string name="brink_youtube_unavailable_now">Pansamantalang hindi available ang YouTube. Subukan ulit sa ilang sandali.</string>
+    <string name="brink_youtube_offline">Kumonekta ulit, pagkatapos ay subukan ulit ang YouTube link na ito.</string>
+    <string name="brink_youtube_up_next_unsupported">Nagpe-play ang mga YouTube video sa sarili nilang pahina, kaya hindi sila maidaragdag sa Susunod.</string>
+    <string name="brink_youtube_player_close">Isara ang video</string>
+    <string name="brink_youtube_player_error">Hindi mape-play sa Brink ang video na ito.</string>
+    <string name="brink_youtube_player_open_app">Buksan sa YouTube</string>
+    <string name="brink_search_top_result">Nangungunang resulta</string>
+    <string name="brink_search_showing_for">Ipinapakita ang mga resulta para sa “%1$s”</string>
+    <string name="brink_search_use_spelling">Gamitin ito</string>
+    <string name="brink_design_search_more_shows">Higit pang palabas</string>
+</resources>

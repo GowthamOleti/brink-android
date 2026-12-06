@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive සම්බන්ධයි</string>
+    <string name="brink_drive_disconnect_detail">සුරැකි අනුවාද Google Drive හි තවදුරටත් පවතිනු ඇත.</string>
+    <string name="brink_drive_manual_detail">ඔබට අවශ්‍ය විට පිටපතක් සුරකින්න, නැතහොත් ප්‍රතිෂ්ඨාපනය කිරීමට සුරැකි අනුවාදයක් තෝරන්න.</string>
+    <string name="brink_drive_not_connected">Drive විසන්ධි කර ඇත</string>
+    <string name="brink_drive_saved_versions">සුරැකි අනුවාද</string>
+    <string name="brink_drive_source_drive">Google Drive උපස්ථය</string>
+    <string name="brink_drive_source_manual">අතින් කළ උපස්ථය</string>
+    <string name="brink_drive_source_scheduled">කාලසටහන් උපස්ථය</string>
+    <string name="brink_drive_source_sync">පෙර Google පුස්තකාල සමමුහුර්තය</string>
+</resources>

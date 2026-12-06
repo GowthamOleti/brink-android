@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Dysk połączony</string>
+    <string name="brink_drive_disconnect_detail">Zapisane wersje pozostaną na Google Drive.</string>
+    <string name="brink_drive_manual_detail">Zapisz kopię, kiedy chcesz, albo wybierz zapisaną wersję do przywrócenia.</string>
+    <string name="brink_drive_not_connected">Dysk rozłączony</string>
+    <string name="brink_drive_saved_versions">Zapisane wersje</string>
+    <string name="brink_drive_source_drive">Kopia zapasowa na Google Drive</string>
+    <string name="brink_drive_source_manual">Kopia ręczna</string>
+    <string name="brink_drive_source_scheduled">Kopia zaplanowana</string>
+    <string name="brink_drive_source_sync">Poprzednia synchronizacja biblioteki Google</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">اس بِلڈ منز چھُ گوگل لائبریری سنک دستیاب نہ۔</string>
+    <string name="brink_car_sync_description">پننہٕ فون پٮ۪ٹھ ہیُتھ گوگل اکاؤنٹ ورتاو تہٕ پننہٕ پوڈکاسٹ، پلے لسٹ تہٕ سُنُن پیش رفت سنک کٔرو۔</string>
+    <string name="brink_car_opml_link">OPML فائل ہُنٛد HTTPS لنک</string>
+</resources>

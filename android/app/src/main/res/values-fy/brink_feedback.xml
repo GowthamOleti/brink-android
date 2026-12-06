@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Feedback mailje</string>
+    <string name="brink_feedback_email_summary">Skriuw nei %1$s, mei jo apparaat, build en diagnoaze derby</string>
+    <string name="brink_feedback_no_mail_app">Gjin e-mailapp fûn. Skriuw nei %1$s</string>
+    <string name="brink_feedback_send">Feedback stjoere</string>
+    <string name="brink_feedback_shake_body">Mail it Brink-team oer wat jo oan it dwaan wiene. Jo apparaat, app-build en in diagnoazebestân wurde foar jo tafoege. Jo kinne skodzje útsette yn Ynstellings → Help en feedback.</string>
+    <string name="brink_feedback_shake_setting">Skodzje om feedback te stjoeren</string>
+    <string name="brink_feedback_shake_setting_summary">Skodzje jo telefoan wylst Brink iepen is om it team te mailjen</string>
+    <string name="brink_feedback_shake_title">Feedback stjoere?</string>
+</resources>

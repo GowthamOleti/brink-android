@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ମତାମତ ପଠାଇବେ?</string>
+    <string name="brink_feedback_shake_body">ଆପଣ କ\'ଣ କରୁଥିଲେ ସେ ବିଷୟରେ Brink ଦଳକୁ ଇମେଲ୍ କରନ୍ତୁ। ଆପଣଙ୍କ ଡିଭାଇସ୍, ଆପ୍ ବିଲ୍ଡ୍ ଓ ଏକ ଡାଏଗ୍ନୋଷ୍ଟିକ୍ସ ଫାଇଲ୍ ଆପଣଙ୍କ ପାଇଁ ଯୋଡ଼ାଯାଏ। ଆପଣ ସେଟିଂସମୂହ → ସହାୟତା ଓ ମତାମତରେ ଶେକ୍ ବନ୍ଦ କରିପାରିବେ।</string>
+    <string name="brink_feedback_send">ମତାମତ ପଠାନ୍ତୁ</string>
+    <string name="brink_feedback_email">ମତାମତ ଇମେଲ୍ କରନ୍ତୁ</string>
+    <string name="brink_feedback_email_summary">ଆପଣଙ୍କ ଡିଭାଇସ୍, ବିଲ୍ଡ୍ ଓ ଡାଏଗ୍ନୋଷ୍ଟିକ୍ସ ଯୋଡ଼ି %1$s କୁ ଲେଖନ୍ତୁ</string>
+    <string name="brink_feedback_shake_setting">ମତାମତ ପଠାଇବାକୁ ଶେକ୍ କରନ୍ତୁ</string>
+    <string name="brink_feedback_shake_setting_summary">ଦଳକୁ ଇମେଲ୍ କରିବାକୁ Brink ଖୋଲା ଥିବା ବେଳେ ଆପଣଙ୍କ ଫୋନ୍ ଶେକ୍ କରନ୍ତୁ</string>
+    <string name="brink_feedback_no_mail_app">କୌଣସି ଇମେଲ୍ ଆପ୍ ମିଳିଲା ନାହିଁ। %1$s କୁ ଲେଖନ୍ତୁ</string>
+</resources>

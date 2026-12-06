@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google kitaphana sinhronizasiýasy bu gurnamada elýeterli däl.</string>
+    <string name="brink_car_sync_description">Podkastlaryňyzy, pleýlistleriňizi we diňlemek ösüşiňizi sinhronlaşdyrmak üçin telefonyňyzdaky Google hasabyndan peýdalanyň.</string>
+    <string name="brink_car_opml_link">OPML faýlyna HTTPS baglanyşygy</string>
+</resources>

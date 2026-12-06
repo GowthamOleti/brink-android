@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Lưu bản sao bất cứ lúc nào bạn muốn, hoặc chọn một phiên bản đã lưu để khôi phục.</string>
+    <string name="brink_drive_connected">Đã kết nối Drive</string>
+    <string name="brink_drive_not_connected">Đã ngắt kết nối Drive</string>
+    <string name="brink_drive_saved_versions">Phiên bản đã lưu</string>
+    <string name="brink_drive_source_drive">Bản sao lưu Google Drive</string>
+    <string name="brink_drive_source_manual">Sao lưu thủ công</string>
+    <string name="brink_drive_source_scheduled">Sao lưu theo lịch</string>
+    <string name="brink_drive_source_sync">Lần đồng bộ thư viện Google trước</string>
+    <string name="brink_drive_disconnect_detail">Các phiên bản đã lưu sẽ vẫn nằm trong Google Drive.</string>
+</resources>

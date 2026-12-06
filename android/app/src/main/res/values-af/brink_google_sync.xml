@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Stoor \'n kopie wanneer jy wil, of kies \'n gestoorde weergawe om te herstel.</string>
+    <string name="brink_drive_connected">Drive gekoppel</string>
+    <string name="brink_drive_not_connected">Drive ontkoppel</string>
+    <string name="brink_drive_saved_versions">Gestoorde weergawes</string>
+    <string name="brink_drive_source_drive">Google Drive-rugsteun</string>
+    <string name="brink_drive_source_manual">Handmatige rugsteun</string>
+    <string name="brink_drive_source_scheduled">Geskeduleerde rugsteun</string>
+    <string name="brink_drive_source_sync">Vorige Google-biblioteeksinkronisering</string>
+    <string name="brink_drive_disconnect_detail">Gestoorde weergawes bly in Google Drive.</string>
+</resources>

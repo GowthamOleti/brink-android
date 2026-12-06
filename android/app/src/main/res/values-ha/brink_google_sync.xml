@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">An haɗa Drive</string>
+    <string name="brink_drive_disconnect_detail">Nau\'ikan da aka adana za su ci gaba da kasancewa a Google Drive.</string>
+    <string name="brink_drive_manual_detail">Ajiye kwafi duk lokacin da ka zaɓa, ko ka zaɓi nau\'in da aka adana don maidowa.</string>
+    <string name="brink_drive_not_connected">Ba a haɗa Drive ba</string>
+    <string name="brink_drive_saved_versions">Nau\'ikan da aka adana</string>
+    <string name="brink_drive_source_drive">Ajiyar Google Drive</string>
+    <string name="brink_drive_source_manual">Ajiya ta hannu</string>
+    <string name="brink_drive_source_scheduled">Ajiya da aka tsara</string>
+    <string name="brink_drive_source_sync">Daidaitawar laburaren Google na baya</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Kategoriyi temizle</string>
+    <string name="brink_discover_featured">Öne çıkanlar</string>
+    <string name="brink_discover_most_popular">%1$s bölgesinde en popülerler</string>
+    <string name="brink_discover_select_region">İçerik bölgesini seç</string>
+    <string name="brink_discover_show_all">Tümünü göster</string>
+    <string name="brink_discover_trending">Yükselenler</string>
+</resources>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Seónna a d\'éist tú leo</string>
+    <string name="brink_stats_daily_average">Meán laethúil</string>
+    <string name="brink_stats_top_shows">Na seónna is mó</string>
+    <string name="brink_stats_top_shows_kept">Thar an mbliain seo agus an bhliain seo caite</string>
+    <string name="brink_stats_activity">Gníomhaíocht éisteachta</string>
+    <string name="brink_stats_current_streak">Sraith reatha</string>
+    <string name="brink_stats_best_streak">An tsraith is fearr</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d lá</item>
+        <item quantity="two">%d lá</item>
+        <item quantity="few">%d lá</item>
+        <item quantity="many">%d lá</item>
+        <item quantity="other">%d lá</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Éisteacht laethúil in %1$d</string>
+    <string name="brink_stats_heatmap_less">Níos lú</string>
+    <string name="brink_stats_heatmap_more">Níos mó</string>
+    <string name="brink_stats_rhythm">Rithim éisteachta</string>
+    <string name="brink_stats_rhythm_months">Míonna</string>
+    <string name="brink_stats_rhythm_weekdays">Laethanta na seachtaine</string>
+    <string name="brink_stats_by_month">Éisteacht de réir míosa</string>
+    <string name="brink_stats_busiest_month">An mhí is gnóthaí: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">An 12 mhí seo caite</string>
+    <string name="brink_stats_rhythm_top_month">An mhí is gnóthaí</string>
+    <string name="brink_stats_rhythm_top_day">An lá is gnóthaí</string>
+    <string name="brink_stats_by_weekday">Éisteacht de réir lae den seachtain</string>
+    <string name="brink_stats_top_weekday">An éisteacht is mó ar %1$s</string>
+    <string name="brink_stats_genres">An rud a éisteann tú leis</string>
+    <string name="brink_stats_genres_description">Éisteacht de réir seánra</string>
+    <string name="brink_stats_genre_other">Eile</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Patrún éisteachta</string>
+    <string name="brink_stats_pattern_familiar">Guth eolach</string>
+    <string name="brink_stats_pattern_familiar_detail">Chuaigh %1$d%% de d\'éisteacht chuig %2$s.</string>
+    <string name="brink_stats_pattern_wide">Rothlú leathan</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Bhog tú idir %d seó gan ceann amháin a roghnú mar ceann is fearr leat.</item>
+        <item quantity="two">Bhog tú idir %d sheó gan ceann amháin a roghnú mar ceann is fearr leat.</item>
+        <item quantity="few">Bhog tú idir %d seó gan ceann amháin a roghnú mar ceann is fearr leat.</item>
+        <item quantity="many">Bhog tú idir %d seó gan ceann amháin a roghnú mar ceann is fearr leat.</item>
+        <item quantity="other">Bhog tú idir %d seó gan ceann amháin a roghnú mar ceann is fearr leat.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Nós seasta</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Ag do dhícheall, d\'éist tú %d lá as a chéile.</item>
+        <item quantity="two">D\'éist tú %d lá as a chéile ag do dhícheall.</item>
+        <item quantity="few">D\'éist tú %d lá as a chéile ag do dhícheall.</item>
+        <item quantity="many">D\'éist tú %d lá as a chéile ag do dhícheall.</item>
+        <item quantity="other">D\'éist tú %d lá as a chéile ag do dhícheall.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Rithim deireadh seachtaine</string>
+    <string name="brink_stats_pattern_weekend_detail">Tharla %1$d%% de d\'éisteacht ar an Satharn nó ar an Domhnach.</string>
+    <string name="brink_stats_pattern_week">Ar fud na seachtaine</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">D\'éist tú ar %d lá den tseachtain.</item>
+        <item quantity="two">D\'éist tú ar %d lá den tseachtain.</item>
+        <item quantity="few">D\'éist tú ar %d lá éagsúla den tseachtain.</item>
+        <item quantity="many">D\'éist tú ar %d lá éagsúla den tseachtain.</item>
+        <item quantity="other">D\'éist tú ar %d lá éagsúla den tseachtain.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fócas ar %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">Bhí %1$d%% de d\'éisteacht %2$s.</string>
+    <string name="brink_stats_pattern_long">Séasúr fadfhoirme</string>
+    <string name="brink_stats_pattern_long_detail">%1$s éisteachta, agus ag fás.</string>
+    <string name="brink_stats_pattern_shape">Ag tógáil cruth fós</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s go dtí seo, thar %1$d seó.</item>
+        <item quantity="two">%2$s go dtí seo, thar %1$d sheó.</item>
+        <item quantity="few">%2$s go dtí seo, thar %1$d seó.</item>
+        <item quantity="many">%2$s go dtí seo, thar %1$d seó.</item>
+        <item quantity="other">%2$s go dtí seo, thar %1$d seó.</item>
+    </plurals>
+</resources>

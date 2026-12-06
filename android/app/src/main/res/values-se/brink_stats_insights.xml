@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Guldaluvvon podkásttat</string>
+    <string name="brink_stats_daily_average">Beaivválaš gaskamearri</string>
+    <string name="brink_stats_top_shows">Dábálepmosat podkásttat</string>
+    <string name="brink_stats_top_shows_kept">Dán jagi ja ovddit jagi badjel</string>
+    <string name="brink_stats_activity">Guldalanaktiivvalašvuohta</string>
+    <string name="brink_stats_current_streak">Dálá ráidu</string>
+    <string name="brink_stats_best_streak">Buoremus ráidu</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d beaivi</item>
+        <item quantity="two">%d guokte beaivvi</item>
+        <item quantity="other">%d beaivvi</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Beaivválaš guldalit %1$d</string>
+    <string name="brink_stats_heatmap_less">Unnit</string>
+    <string name="brink_stats_heatmap_more">Eambbo</string>
+    <string name="brink_stats_rhythm">Guldalanrytmma</string>
+    <string name="brink_stats_rhythm_months">Mánut</string>
+    <string name="brink_stats_rhythm_weekdays">Vahkkobeaivvit</string>
+    <string name="brink_stats_by_month">Guldalit mánu mielde</string>
+    <string name="brink_stats_busiest_month">Eanemus bargománnu: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Maŋimuš 12 mánu</string>
+    <string name="brink_stats_rhythm_top_month">Eanemus bargománnu</string>
+    <string name="brink_stats_rhythm_top_day">Eanemus bargobeaivi</string>
+    <string name="brink_stats_by_weekday">Guldalit vahkkobeaivvi mielde</string>
+    <string name="brink_stats_top_weekday">Eanemus guldaluvvon %1$s</string>
+    <string name="brink_stats_genres">Maid don guldalat</string>
+    <string name="brink_stats_genres_description">Guldalit šládja mielde</string>
+    <string name="brink_stats_genre_other">Eará</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Guldalanbihttá</string>
+    <string name="brink_stats_pattern_familiar">Dovdbas jietna</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% du guldalusas manai %2$s.</string>
+    <string name="brink_stats_pattern_wide">Govdes rotášuvdna</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Don johtet %d podkástta gaskkas almmá válljekeahttá ráhkkaneami.</item>
+        <item quantity="two">Don johtet %d podkástta gaskkas almmá válljekeahttá ráhkkaneami.</item>
+        <item quantity="other">Don johtet %d podkástta gaskkas almmá válljekeahttá ráhkkaneami.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Bissovaš rutiidna</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Buoremus áiggis guldalat %d beaivvi ovttastahttin.</item>
+        <item quantity="two">Buoremus áiggis guldalat %d beaivvi ovttastahttin.</item>
+        <item quantity="other">Buoremus áiggis guldalat %d beaivvi ovttastahttin.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Vahkkoloahpa rytmma</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% du guldalusas lei lávvardaga dahje sotnabeaivvi.</string>
+    <string name="brink_stats_pattern_week">Olles vahkku</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Don guldalat %d beaivvi vahkus.</item>
+        <item quantity="two">Don guldalat %d beaivvi vahkus.</item>
+        <item quantity="other">Don guldalat %d iešguđet beaivvi vahkus.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s-fokus</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% du guldalusas lei %2$s.</string>
+    <string name="brink_stats_pattern_long">Guhkesvuođa áigodat</string>
+    <string name="brink_stats_pattern_long_detail">%1$s guldaleami, ja joatkašuvvá.</string>
+    <string name="brink_stats_pattern_shape">Ain hábmejuvvomin</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s dán rádjái, %1$d podkástta badjel.</item>
+        <item quantity="two">%2$s dán rádjái, %1$d podkástta badjel.</item>
+        <item quantity="other">%2$s dán rádjái, %1$d podkástta badjel.</item>
+    </plurals>
+</resources>

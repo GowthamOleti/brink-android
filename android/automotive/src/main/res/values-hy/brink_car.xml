@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google-ի գրադարանի համաժամեցումն այս տարբերակում հասանելի չէ։</string>
+    <string name="brink_car_sync_description">Օգտագործեք նույն Google հաշիվը, ինչ հեռախոսում, որպեսզի համաժամեցնեք ձեր փոդքասթները, երգացանկերը և լսելու ընթացքը։</string>
+    <string name="brink_car_opml_link">HTTPS հղում դեպի OPML ֆայլ</string>
+</resources>

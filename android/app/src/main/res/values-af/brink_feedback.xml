@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Stuur terugvoer?</string>
+    <string name="brink_feedback_shake_body">E-pos die Brink-span oor wat jy gedoen het. Jou toestel, appweergawe en \'n diagnostieklêer word vir jou bygevoeg. Jy kan skud in Instellings → Hulp en terugvoer afskakel.</string>
+    <string name="brink_feedback_send">Stuur terugvoer</string>
+    <string name="brink_feedback_email">E-pos terugvoer</string>
+    <string name="brink_feedback_email_summary">Skryf aan %1$s met jou toestel, weergawe en diagnostiek bygevoeg</string>
+    <string name="brink_feedback_shake_setting">Skud om terugvoer te stuur</string>
+    <string name="brink_feedback_shake_setting_summary">Skud jou foon terwyl Brink oop is om die span te e-pos</string>
+    <string name="brink_feedback_no_mail_app">Geen e-pos-app gevind nie. Skryf aan %1$s</string>
+</resources>

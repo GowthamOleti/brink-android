@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Attività tal-ismigħ</string>
+    <string name="brink_stats_best_streak">L-aqwa serje</string>
+    <string name="brink_stats_busiest_month">L-aktar xahar impenjat: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Ismigħ skont ix-xahar</string>
+    <string name="brink_stats_by_weekday">Ismigħ skont il-jum tal-ġimgħa</string>
+    <string name="brink_stats_current_streak">Is-serje attwali</string>
+    <string name="brink_stats_daily_average">Medja ta\' kuljum</string>
+    <string name="brink_stats_genre_other">Oħrajn</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Dak li tisma\'</string>
+    <string name="brink_stats_genres_description">Ismigħ skont il-ġeneru</string>
+    <string name="brink_stats_heatmap_description">Ismigħ ta\' kuljum fi %1$d</string>
+    <string name="brink_stats_heatmap_less">Inqas</string>
+    <string name="brink_stats_heatmap_more">Aktar</string>
+    <string name="brink_stats_last_12_months">L-aħħar 12-il xahar</string>
+    <string name="brink_stats_pattern">Mudell tal-ismigħ</string>
+    <string name="brink_stats_pattern_familiar">Leħen familjari</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% mill-ismigħ tiegħek mar lil %2$s.</string>
+    <string name="brink_stats_pattern_genre">Fokus fuq %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% mill-ismigħ tiegħek kien %2$s.</string>
+    <string name="brink_stats_pattern_long">Staġun ta\' formati twal</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ta\' ismigħ, u għadu għaddej.</string>
+    <string name="brink_stats_pattern_shape">Għadu qed jieħu forma</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s s\'issa, f\'wirja %1$d.</item>
+        <item quantity="two">%2$s s\'issa, f\'%1$d wirjiet.</item>
+        <item quantity="few">%2$s s\'issa, f\'%1$d wirjiet.</item>
+        <item quantity="many">%2$s s\'issa, f\'%1$d wirja.</item>
+        <item quantity="other">%2$s s\'issa, f\'%1$d wirja.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Drawwa kostanti</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">L-aħjar li għamilt, smajt għal jum %d wara l-ieħor.</item>
+        <item quantity="two">L-aħjar li għamilt, smajt għal %d jumejn wara xulxin.</item>
+        <item quantity="few">L-aħjar li għamilt, smajt għal %d jiem wara xulxin.</item>
+        <item quantity="many">L-aħjar li għamilt, smajt għal %d jum wara xulxin.</item>
+        <item quantity="other">L-aħjar li għamilt, smajt għal %d jum wara xulxin.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Matul il-ġimgħa</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Smajt f\'jum %d tal-ġimgħa.</item>
+        <item quantity="two">Smajt f\'%d jumejn differenti tal-ġimgħa.</item>
+        <item quantity="few">Smajt f\'%d jiem differenti tal-ġimgħa.</item>
+        <item quantity="many">Smajt f\'%d jum differenti tal-ġimgħa.</item>
+        <item quantity="other">Smajt f\'%d jum differenti tal-ġimgħa.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ritmu tal-weekend</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% mill-ismigħ tiegħek ġara nhar is-Sibt jew il-Ħadd.</string>
+    <string name="brink_stats_pattern_wide">Rotazzjoni wiesgħa</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Għaddejt bejn wirja %d mingħajr ma stabbilixxejt fuq favorita.</item>
+        <item quantity="two">Għaddejt bejn %d wirjiet mingħajr ma stabbilixxejt fuq favorita.</item>
+        <item quantity="few">Għaddejt bejn %d wirjiet mingħajr ma stabbilixxejt fuq favorita.</item>
+        <item quantity="many">Għaddejt bejn %d wirja mingħajr ma stabbilixxejt fuq favorita.</item>
+        <item quantity="other">Għaddejt bejn %d wirja mingħajr ma stabbilixxejt fuq favorita.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ritmu tal-ismigħ</string>
+    <string name="brink_stats_rhythm_months">Xhur</string>
+    <string name="brink_stats_rhythm_top_day">L-aktar jum impenjat</string>
+    <string name="brink_stats_rhythm_top_month">L-aktar xahar impenjat</string>
+    <string name="brink_stats_rhythm_weekdays">Jiem tal-ġimgħa</string>
+    <string name="brink_stats_shows_listened">Wirjiet misjugħa</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">jum %d</item>
+        <item quantity="two">%d jumejn</item>
+        <item quantity="few">%d jiem</item>
+        <item quantity="many">%d jum</item>
+        <item quantity="other">%d jum</item>
+    </plurals>
+    <string name="brink_stats_top_shows">L-aqwa wirjiet</string>
+    <string name="brink_stats_top_shows_kept">Matul din is-sena u dik li għaddiet</string>
+    <string name="brink_stats_top_weekday">L-aktar ismigħ nhar %1$s</string>
+</resources>

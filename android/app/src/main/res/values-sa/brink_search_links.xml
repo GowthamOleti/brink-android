@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">अधिकानि कार्यक्रमाणि</string>
+    <string name="brink_feed_password_body">Brink एतानि अस्मिन् दूरभाषे एव रक्षति, %1$s प्रति एव च प्रेषयति।</string>
+    <string name="brink_feed_password_not_saved">Brink गुप्तशब्दं रक्षितुं न अशक्नोत्। पुनः प्रयतन्ताम्।</string>
+    <string name="brink_feed_password_password">गुप्तशब्दः</string>
+    <string name="brink_feed_password_rejected">स उपयोक्तृनाम गुप्तशब्दश्च न अकार्ष्टाम्। तौ परीक्ष्य पुनः प्रयतन्ताम्।</string>
+    <string name="brink_feed_password_required">गुप्तशब्दः आवश्यकः</string>
+    <string name="brink_feed_password_required_body">अयं फीड् गुप्तशब्देन रक्षितः अस्ति। प्रकाशकेन दत्तेन उपयोक्तृनाम्ना गुप्तशब्देन च प्रविशन्तु।</string>
+    <string name="brink_feed_password_sign_in">प्रविशन्तु</string>
+    <string name="brink_feed_password_title">अस्मिन् फीड् मध्ये प्रविशन्तु</string>
+    <string name="brink_feed_password_username">उपयोक्तृनाम</string>
+    <string name="brink_link_add">योजयतु</string>
+    <string name="brink_link_add_failed">इमं सम्बन्धं योजयितुं न शक्तम्</string>
+    <string name="brink_link_adding">योजयति…</string>
+    <string name="brink_link_finding_show">कार्यक्रमम् अन्विष्यति…</string>
+    <string name="brink_link_finding_youtube">YouTube कार्यक्रमम् अन्विष्यति…</string>
+    <string name="brink_link_not_followable">एषः Brink अनुसर्तुं शक्यः सम्बन्धः न दृश्यते।</string>
+    <string name="brink_link_offline">पुनः संयोज्य, इमं सम्बन्धं पुनः प्रयतन्ताम्।</string>
+    <string name="brink_link_open">उद्घाटयतु</string>
+    <string name="brink_link_save_failed">Brink इदम् अनुसरणं रक्षितुं न अशक्नोत्। पुनः प्रयतन्ताम्।</string>
+    <string name="brink_link_unreachable">तस्मिन् सम्बन्धे पठनीयं किमपि नास्ति। तं परीक्ष्य पुनः प्रयतन्ताम्।</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” इत्यस्य परिणामाः दर्श्यन्ते</string>
+    <string name="brink_search_ticker_rss">RSS सम्बन्धं योजयतु</string>
+    <string name="brink_search_ticker_shows">कार्यक्रमाणि अन्विष्यन्तु</string>
+    <string name="brink_search_ticker_spoken">कार्यक्रमाणि अन्विष्यन्तु, RSS सम्बन्धं वा YouTube सम्बन्धं वा योजयन्तु</string>
+    <string name="brink_search_ticker_youtube">YouTube सम्बन्धं योजयतु</string>
+    <string name="brink_search_top_result">उत्तमं परिणामम्</string>
+    <string name="brink_search_use_spelling">इदम् उपयुञ्जताम्</string>
+    <string name="brink_youtube_add_failed">इदं YouTube कार्यक्रमं योजयितुं न शक्तम्</string>
+    <string name="brink_youtube_daily_limit">कृपया पश्चात् पुनः प्रयतन्ताम्।</string>
+    <string name="brink_youtube_daily_limit_title">YouTube योजनानि तात्कालिकरूपेण अनुपलब्धानि</string>
+    <string name="brink_youtube_in_progress">Brink अद्यापि इमं कार्यक्रमम् अन्विष्यति। क्षणेन पुनः प्रयतन्ताम्।</string>
+    <string name="brink_youtube_load_failed">इमं YouTube सम्बन्धं लोडितुं न शक्तम्</string>
+    <string name="brink_youtube_not_found">सम्बन्धं परीक्षन्ताम्, अथवा अन्यं YouTube चैनल्-सम्बन्धं स्थापयन्तु।</string>
+    <string name="brink_youtube_offline">पुनः संयोज्य, इमं YouTube सम्बन्धं पुनः प्रयतन्ताम्।</string>
+    <string name="brink_youtube_player_close">वीडियो पिधत्त</string>
+    <string name="brink_youtube_player_error">इदं वीडियो Brink मध्ये वादयितुं न शक्यते।</string>
+    <string name="brink_youtube_player_open_app">YouTube मध्ये उद्घाटयतु</string>
+    <string name="brink_youtube_rate_limited">अल्पकाले YouTube अन्वेषणानि अतिबहूनि। कतिचन निमेषान् प्रतीक्ष्य पुनः प्रयतन्ताम्।</string>
+    <string name="brink_youtube_unavailable_now">YouTube तात्कालिकरूपेण अनुपलब्धम्। क्षणेन पुनः प्रयतन्ताम्।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube वीडियो स्वपृष्ठे एव वाद्यन्ते, अतः ते आगामिसूचौ योजयितुं न शक्यन्ते।</string>
+</resources>

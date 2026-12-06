@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive cunnessu</string>
+    <string name="brink_drive_disconnect_detail">E versioni arregistrate stanu in Google Drive.</string>
+    <string name="brink_drive_manual_detail">Arregistra una copia quandu vo vulete, o sceglie una versione arregistrata da risturà.</string>
+    <string name="brink_drive_not_connected">Drive discunnessu</string>
+    <string name="brink_drive_saved_versions">Versioni arregistrate</string>
+    <string name="brink_drive_source_drive">Salvezza Google Drive</string>
+    <string name="brink_drive_source_manual">Salvezza manuale</string>
+    <string name="brink_drive_source_scheduled">Salvezza prugrammata</string>
+    <string name="brink_drive_source_sync">Sincrunizazione precedente di a biblioteca Google</string>
+</resources>

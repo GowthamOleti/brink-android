@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Kategory wiskje</string>
+    <string name="brink_discover_featured">Útljochte</string>
+    <string name="brink_discover_most_popular">Populêrst yn %1$s</string>
+    <string name="brink_discover_select_region">Ynhâldsregio kieze</string>
+    <string name="brink_discover_show_all">Alles sjen litte</string>
+    <string name="brink_discover_trending">Trending</string>
+</resources>

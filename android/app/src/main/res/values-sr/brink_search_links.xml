@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Тражи подкасте</string>
+    <string name="brink_search_ticker_rss">Додај RSS везу</string>
+    <string name="brink_search_ticker_youtube">Додај YouTube везу</string>
+    <string name="brink_search_ticker_spoken">Тражите подкасте, додајте RSS везу или YouTube везу</string>
+    <string name="brink_link_finding_show">Тражи се подкаст…</string>
+    <string name="brink_link_finding_youtube">Тражи се YouTube подкаст…</string>
+    <string name="brink_link_add">Додај</string>
+    <string name="brink_link_open">Отвори</string>
+    <string name="brink_link_adding">Додаје се…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Ова веза није могла да се дода</string>
+    <string name="brink_link_not_followable">То не изгледа као веза коју Brink може да прати.</string>
+    <string name="brink_link_unreachable">На тој вези нема ничега читљивог. Проверите је и покушајте поново.</string>
+    <string name="brink_link_offline">Повежите се поново, па покушајте ову везу опет.</string>
+    <string name="brink_link_save_failed">Brink није могао да сачува ово праћење. Покушајте поново.</string>
+    <string name="brink_feed_password_required">Потребна је лозинка</string>
+    <string name="brink_feed_password_required_body">Овај фид је заштићен лозинком. Пријавите се корисничким именом и лозинком које вам је дао издавач.</string>
+    <string name="brink_feed_password_sign_in">Пријави се</string>
+    <string name="brink_feed_password_title">Пријавите се на овај фид</string>
+    <string name="brink_feed_password_body">Brink их чува само на овом телефону и шаље их само на %1$s.</string>
+    <string name="brink_feed_password_username">Корисничко име</string>
+    <string name="brink_feed_password_password">Лозинка</string>
+    <string name="brink_feed_password_rejected">То корисничко име и лозинка нису радили. Проверите их и покушајте поново.</string>
+    <string name="brink_feed_password_not_saved">Brink није могао да сачува лозинку. Покушајте поново.</string>
+    <string name="brink_youtube_load_failed">Ова YouTube веза није могла да се учита</string>
+    <string name="brink_youtube_add_failed">Овај YouTube подкаст није могао да се дода</string>
+    <string name="brink_youtube_daily_limit_title">Додавање са YouTube-а је привремено недоступно</string>
+    <string name="brink_youtube_daily_limit">Покушајте поново касније.</string>
+    <string name="brink_youtube_rate_limited">Превише YouTube претрага за кратко време. Сачекајте неколико минута и покушајте поново.</string>
+    <string name="brink_youtube_in_progress">Brink још тражи овај подкаст. Покушајте поново за тренутак.</string>
+    <string name="brink_youtube_not_found">Проверите везу или налепите другу везу до YouTube канала.</string>
+    <string name="brink_youtube_unavailable_now">YouTube је привремено недоступан. Покушајте поново за тренутак.</string>
+    <string name="brink_youtube_offline">Повежите се поново, па покушајте ову YouTube везу опет.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube видео снимци се пуштају на својој страници, па не могу у ред.</string>
+    <string name="brink_youtube_player_close">Затвори видео</string>
+    <string name="brink_youtube_player_error">Овај видео не може да се пусти у апликацији Brink.</string>
+    <string name="brink_youtube_player_open_app">Отвори у YouTube-у</string>
+    <string name="brink_search_top_result">Најбољи резултат</string>
+    <string name="brink_search_showing_for">Резултати за „%1$s“</string>
+    <string name="brink_search_use_spelling">Користи ово</string>
+    <string name="brink_design_search_more_shows">Још подкаста</string>
+</resources>

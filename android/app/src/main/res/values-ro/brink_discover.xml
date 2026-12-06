@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Șterge categoria</string>
+    <string name="brink_discover_featured">Recomandate</string>
+    <string name="brink_discover_most_popular">Cele mai populare în %1$s</string>
+    <string name="brink_discover_select_region">Selectați regiunea conținutului</string>
+    <string name="brink_discover_show_all">Arată tot</string>
+    <string name="brink_discover_trending">În tendințe</string>
+</resources>

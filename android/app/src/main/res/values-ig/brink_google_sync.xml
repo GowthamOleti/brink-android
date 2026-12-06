@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Chekwaa ndenye oge ọ bụla ịchọrọ, ma ọ bụ họrọ ụdị echekwara iji weghachite.</string>
+    <string name="brink_drive_connected">Drive jikọtara</string>
+    <string name="brink_drive_not_connected">Drive ejikọtaghị</string>
+    <string name="brink_drive_saved_versions">Ụdị echekwara</string>
+    <string name="brink_drive_source_drive">Ndabere Google Drive</string>
+    <string name="brink_drive_source_manual">Ndabere aka</string>
+    <string name="brink_drive_source_scheduled">Ndabere akaaka oge</string>
+    <string name="brink_drive_source_sync">Njikọ ọbá akwụkwọ Google gara aga</string>
+    <string name="brink_drive_disconnect_detail">Ụdị echekwara ga-anọgide na Google Drive.</string>
+</resources>

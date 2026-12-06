@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Podkastlarni qidirish</string>
+    <string name="brink_search_ticker_rss">RSS havola qo‘shish</string>
+    <string name="brink_search_ticker_youtube">YouTube havola qo‘shish</string>
+    <string name="brink_search_ticker_spoken">Podkastlarni qidiring, RSS havola yoki YouTube havola qo‘shing</string>
+    <string name="brink_link_finding_show">Podkast qidirilmoqda…</string>
+    <string name="brink_link_finding_youtube">YouTube podkasti qidirilmoqda…</string>
+    <string name="brink_link_add">Qo‘shish</string>
+    <string name="brink_link_open">Ochish</string>
+    <string name="brink_link_adding">Qo‘shilmoqda…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Bu havolani qo‘shib bo‘lmadi</string>
+    <string name="brink_link_not_followable">Bu Brink kuzata oladigan havolaga o‘xshamaydi.</string>
+    <string name="brink_link_unreachable">Bu havolada o‘qiladigan narsa yo‘q. Uni tekshirib, qayta urinib ko‘ring.</string>
+    <string name="brink_link_offline">Qayta ulaning, so‘ng bu havolani yana sinab ko‘ring.</string>
+    <string name="brink_link_save_failed">Brink bu kuzatuvni saqlay olmadi. Qayta urinib ko‘ring.</string>
+    <string name="brink_feed_password_required">Parol kerak</string>
+    <string name="brink_feed_password_required_body">Bu lenta parol bilan himoyalangan. Nashriyot bergan foydalanuvchi nomi va parol bilan kiring.</string>
+    <string name="brink_feed_password_sign_in">Kirish</string>
+    <string name="brink_feed_password_title">Bu lentaga kiring</string>
+    <string name="brink_feed_password_body">Brink bularni faqat shu telefonda saqlaydi va faqat %1$s ga yuboradi.</string>
+    <string name="brink_feed_password_username">Foydalanuvchi nomi</string>
+    <string name="brink_feed_password_password">Parol</string>
+    <string name="brink_feed_password_rejected">Bu foydalanuvchi nomi va parol ishlamadi. Ularni tekshirib, qayta urinib ko‘ring.</string>
+    <string name="brink_feed_password_not_saved">Brink parolni saqlay olmadi. Qayta urinib ko‘ring.</string>
+    <string name="brink_youtube_load_failed">Bu YouTube havolasini yuklab bo‘lmadi</string>
+    <string name="brink_youtube_add_failed">Bu YouTube podkastini qo‘shib bo‘lmadi</string>
+    <string name="brink_youtube_daily_limit_title">YouTube qo‘shish vaqtincha mavjud emas</string>
+    <string name="brink_youtube_daily_limit">Keyinroq qayta urinib ko‘ring.</string>
+    <string name="brink_youtube_rate_limited">Qisqa vaqtda juda ko‘p YouTube so‘rovlari bo‘ldi. Bir necha daqiqa kutib, qayta urinib ko‘ring.</string>
+    <string name="brink_youtube_in_progress">Brink hali ham bu podkastni qidirmoqda. Birozdan so‘ng qayta urinib ko‘ring.</string>
+    <string name="brink_youtube_not_found">Havolani tekshiring yoki boshqa YouTube kanal havolasini joylashtiring.</string>
+    <string name="brink_youtube_unavailable_now">YouTube vaqtincha mavjud emas. Birozdan so‘ng qayta urinib ko‘ring.</string>
+    <string name="brink_youtube_offline">Qayta ulaning, so‘ng bu YouTube havolasini yana sinab ko‘ring.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube videolari o‘z sahifasida ijro etiladi, shuning uchun Keyingi navbatga qo‘shib bo‘lmaydi.</string>
+    <string name="brink_youtube_player_close">Videoni yopish</string>
+    <string name="brink_youtube_player_error">Bu video Brink’da ijro etilmaydi.</string>
+    <string name="brink_youtube_player_open_app">YouTube’da ochish</string>
+    <string name="brink_search_top_result">Eng yaxshi natija</string>
+    <string name="brink_search_showing_for">“%1$s” bo‘yicha natijalar ko‘rsatilmoqda</string>
+    <string name="brink_search_use_spelling">Shuni ishlatish</string>
+    <string name="brink_design_search_more_shows">Boshqa podkastlar</string>
+</resources>

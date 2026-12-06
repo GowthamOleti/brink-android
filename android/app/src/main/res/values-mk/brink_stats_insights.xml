@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Слушани емисии</string>
+    <string name="brink_stats_daily_average">Дневен просек</string>
+    <string name="brink_stats_top_shows">Најдобри емисии</string>
+    <string name="brink_stats_top_shows_kept">Низ оваа и минатата година</string>
+    <string name="brink_stats_activity">Активност на слушање</string>
+    <string name="brink_stats_current_streak">Тековна серија</string>
+    <string name="brink_stats_best_streak">Најдобра серија</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ден</item>
+        <item quantity="other">%d дена</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Дневно слушање во %1$d</string>
+    <string name="brink_stats_heatmap_less">Помалку</string>
+    <string name="brink_stats_heatmap_more">Повеќе</string>
+    <string name="brink_stats_rhythm">Ритам на слушање</string>
+    <string name="brink_stats_rhythm_months">Месеци</string>
+    <string name="brink_stats_rhythm_weekdays">Денови од неделата</string>
+    <string name="brink_stats_by_month">Слушање по месец</string>
+    <string name="brink_stats_busiest_month">Најзафатен месец: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Последните 12 месеци</string>
+    <string name="brink_stats_rhythm_top_month">Најзафатен месец</string>
+    <string name="brink_stats_rhythm_top_day">Најзафатен ден</string>
+    <string name="brink_stats_by_weekday">Слушање по ден од неделата</string>
+    <string name="brink_stats_top_weekday">Најмногу слушање во %1$s</string>
+    <string name="brink_stats_genres">Што слушате</string>
+    <string name="brink_stats_genres_description">Слушање по жанр</string>
+    <string name="brink_stats_genre_other">Друго</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Модел на слушање</string>
+    <string name="brink_stats_pattern_familiar">Познат глас</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% од вашето слушање отиде на %2$s.</string>
+    <string name="brink_stats_pattern_wide">Широка ротација</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Се движевте низ %d емисија без да се задржите на омилена.</item>
+        <item quantity="other">Се движевте низ %d емисии без да се задржите на омилена.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Постојана навика</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Во најдобар период слушавте %d ден по ред.</item>
+        <item quantity="other">Во најдобар период слушавте %d дена по ред.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ритам на викендот</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% од вашето слушање падна на сабота или недела.</string>
+    <string name="brink_stats_pattern_week">Низ целата недела</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Слушавте во %d ден од неделата.</item>
+        <item quantity="other">Слушавте во %d различни дена од неделата.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Фокус на %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% од вашето слушање беше %2$s.</string>
+    <string name="brink_stats_pattern_long">Сезона на долги формати</string>
+    <string name="brink_stats_pattern_long_detail">%1$s слушање, и продолжува.</string>
+    <string name="brink_stats_pattern_shape">Сè уште се обликува</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s досега, низ %1$d емисија.</item>
+        <item quantity="other">%2$s досега, низ %1$d емисии.</item>
+    </plurals>
+</resources>

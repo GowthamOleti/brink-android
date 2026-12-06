@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Salve une copie cuant che tu vuelis, o sielç une version salvade di ripristinâ.</string>
+    <string name="brink_drive_connected">Drive tacât</string>
+    <string name="brink_drive_not_connected">Drive no tacât</string>
+    <string name="brink_drive_saved_versions">Versions salvadis</string>
+    <string name="brink_drive_source_drive">Backup di Google Drive</string>
+    <string name="brink_drive_source_manual">Backup manuâl</string>
+    <string name="brink_drive_source_scheduled">Backup programât</string>
+    <string name="brink_drive_source_sync">Sincronizazion precedente de biblioteche di Google</string>
+    <string name="brink_drive_disconnect_detail">Lis versions salvadis a restaran in Google Drive.</string>
+</resources>

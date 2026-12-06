@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Otsi saateid</string>
+    <string name="brink_search_ticker_rss">Lisa RSS-link</string>
+    <string name="brink_search_ticker_youtube">Lisa YouTube\'i link</string>
+    <string name="brink_search_ticker_spoken">Otsi saateid, lisa RSS-link või lisa YouTube\'i link</string>
+    <string name="brink_link_finding_show">Saate otsimine…</string>
+    <string name="brink_link_finding_youtube">YouTube\'i saate otsimine…</string>
+    <string name="brink_link_add">Lisa</string>
+    <string name="brink_link_open">Ava</string>
+    <string name="brink_link_adding">Lisamine…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Seda linki ei õnnestunud lisada</string>
+    <string name="brink_link_not_followable">See ei näi olevat link, mida Brink saab jälgida.</string>
+    <string name="brink_link_unreachable">Sellel lingil ei ole midagi loetavat. Kontrolli seda ja proovi uuesti.</string>
+    <string name="brink_link_offline">Ühenda uuesti ja proovi seejärel seda linki uuesti.</string>
+    <string name="brink_link_save_failed">Brink ei saanud seda jälgimist salvestada. Proovi uuesti.</string>
+    <string name="brink_feed_password_required">Vajalik on parool</string>
+    <string name="brink_feed_password_required_body">See voog on parooliga kaitstud. Logi sisse kasutajanime ja parooliga, mille väljaandja sulle andis.</string>
+    <string name="brink_feed_password_sign_in">Logi sisse</string>
+    <string name="brink_feed_password_title">Logi sellesse vooga sisse</string>
+    <string name="brink_feed_password_body">Brink hoiab neid ainult sellel telefonil ja saadab neid ainult aadressile %1$s.</string>
+    <string name="brink_feed_password_username">Kasutajanimi</string>
+    <string name="brink_feed_password_password">Parool</string>
+    <string name="brink_feed_password_rejected">See kasutajanimi ja parool ei töötanud. Kontrolli neid ja proovi uuesti.</string>
+    <string name="brink_feed_password_not_saved">Brink ei saanud parooli salvestada. Proovi uuesti.</string>
+    <string name="brink_youtube_load_failed">Seda YouTube\'i linki ei õnnestunud laadida</string>
+    <string name="brink_youtube_add_failed">Seda YouTube\'i saadet ei õnnestunud lisada</string>
+    <string name="brink_youtube_daily_limit_title">YouTube\'i lisamised ei ole ajutiselt saadaval</string>
+    <string name="brink_youtube_daily_limit">Proovi hiljem uuesti.</string>
+    <string name="brink_youtube_rate_limited">Liiga palju YouTube\'i päringuid lühikese aja jooksul. Oota paar minutit ja proovi uuesti.</string>
+    <string name="brink_youtube_in_progress">Brink otsib seda saadet endiselt. Proovi hetke pärast uuesti.</string>
+    <string name="brink_youtube_not_found">Kontrolli linki või kleebi mõni muu YouTube\'i kanali link.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ei ole ajutiselt saadaval. Proovi hetke pärast uuesti.</string>
+    <string name="brink_youtube_offline">Ühenda uuesti ja proovi seejärel seda YouTube\'i linki uuesti.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube\'i videod esitatakse nende endi lehel, seega ei saa need Järgmisena hulka kuuluda.</string>
+    <string name="brink_youtube_player_close">Sulge video</string>
+    <string name="brink_youtube_player_error">Seda videot ei saa Brinkis esitada.</string>
+    <string name="brink_youtube_player_open_app">Ava YouTube\'is</string>
+    <string name="brink_search_top_result">Parim tulemus</string>
+    <string name="brink_search_showing_for">Kuvatakse tulemused päringule „%1$s“</string>
+    <string name="brink_search_use_spelling">Kasuta seda</string>
+    <string name="brink_design_search_more_shows">Veel saateid</string>
+</resources>

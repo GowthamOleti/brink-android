@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">呢個版本用唔到 Google 資料庫同步。</string>
+    <string name="brink_car_sync_description">用返部電話嗰個 Google 帳戶,就可以同步你嘅播客、播放清單同收聽進度。</string>
+    <string name="brink_car_opml_link">OPML 檔案嘅 HTTPS 連結</string>
+</resources>

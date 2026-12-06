@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Diňlenen podkastlar</string>
+    <string name="brink_stats_daily_average">Gündelik ortaça</string>
+    <string name="brink_stats_top_shows">Iň köp diňlenen podkastlar</string>
+    <string name="brink_stats_top_shows_kept">Şu ýyl we geçen ýyl boýunça</string>
+    <string name="brink_stats_activity">Diňleme işjeňligi</string>
+    <string name="brink_stats_current_streak">Häzirki yzygiderlilik</string>
+    <string name="brink_stats_best_streak">Iň gowy yzygiderlilik</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d ýylda gündelik diňleme</string>
+    <string name="brink_stats_heatmap_less">Az</string>
+    <string name="brink_stats_heatmap_more">Köp</string>
+    <string name="brink_stats_rhythm">Diňleme ritmi</string>
+    <string name="brink_stats_rhythm_months">Aýlar</string>
+    <string name="brink_stats_rhythm_weekdays">Hepde günleri</string>
+    <string name="brink_stats_by_month">Aýlar boýunça diňleme</string>
+    <string name="brink_stats_busiest_month">Iň işjeň aý: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Soňky 12 aý</string>
+    <string name="brink_stats_rhythm_top_month">Iň işjeň aý</string>
+    <string name="brink_stats_rhythm_top_day">Iň işjeň gün</string>
+    <string name="brink_stats_by_weekday">Hepde günleri boýunça diňleme</string>
+    <string name="brink_stats_top_weekday">%1$s güni iň köp diňlendi</string>
+    <string name="brink_stats_genres">Näme diňleýärsiň</string>
+    <string name="brink_stats_genres_description">Žanr boýunça diňleme</string>
+    <string name="brink_stats_genre_other">Beýlekiler</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Diňleme nusgasy</string>
+    <string name="brink_stats_pattern_familiar">Tanyş ses</string>
+    <string name="brink_stats_pattern_familiar_detail">Diňlemäniň %1$d%% bölegi %2$s podkastyna gitdi.</string>
+    <string name="brink_stats_pattern_wide">Giň aýlanyş</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Halanýanyňy saýlamazdan %d podkast arasynda geçdiň.</item>
+        <item quantity="other">Halanýanyňy saýlamazdan %d podkast arasynda geçdiň.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Durnukly endik</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Iň gowy halyňda yzly-yzyna %d gün diňlediň.</item>
+        <item quantity="other">Iň gowy halyňda yzly-yzyna %d gün diňlediň.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Dynç güni ritmi</string>
+    <string name="brink_stats_pattern_weekend_detail">Diňlemäniň %1$d%% bölegi şenbe ýa-da ýekşenbe güni boldy.</string>
+    <string name="brink_stats_pattern_week">Hepde boýy</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Hepdäniň %d güni diňledi.</item>
+        <item quantity="other">Hepdäniň %d dürli güni diňlediň.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s ünsi</string>
+    <string name="brink_stats_pattern_genre_detail">Diňlemäniň %1$d%% bölegi %2$s boldy.</string>
+    <string name="brink_stats_pattern_long">Uzak möhletli möwsüm</string>
+    <string name="brink_stats_pattern_long_detail">%1$s diňlendi, we dowam edýär.</string>
+    <string name="brink_stats_pattern_shape">Entek şekillenýär</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d podkast boýunça häzirlikçe %2$s.</item>
+        <item quantity="other">%1$d podkast boýunça häzirlikçe %2$s.</item>
+    </plurals>
+</resources>

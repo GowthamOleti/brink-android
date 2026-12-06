@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">د Google کتابتون همغږي په دې جوړښت کې شتون نلري.</string>
+    <string name="brink_car_sync_description">خپل پوډکاسټونه، پلی‌لیستونه او د اورېدلو پرمختګ همغږي کولو لپاره هماغه Google حساب وکاروئ چې په خپل تلیفون کې یې کاروئ.</string>
+    <string name="brink_car_opml_link">د OPML فایل ته HTTPS لینک</string>
+</resources>

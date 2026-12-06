@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">د اورېدلو فعالیت</string>
+    <string name="brink_stats_best_streak">غوره پرله پسې لړۍ</string>
+    <string name="brink_stats_busiest_month">تر ټولو بوخت میاشت: %1$s، %2$s</string>
+    <string name="brink_stats_by_month">د میاشتې له مخې اورېدل</string>
+    <string name="brink_stats_by_weekday">د اونۍ د ورځې له مخې اورېدل</string>
+    <string name="brink_stats_current_streak">اوسنۍ پرله پسې لړۍ</string>
+    <string name="brink_stats_daily_average">ورځنی منځنی</string>
+    <string name="brink_stats_genre_other">نور</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">تاسو څه اورئ</string>
+    <string name="brink_stats_genres_description">د ژانر له مخې اورېدل</string>
+    <string name="brink_stats_heatmap_description">په %1$d کې ورځنی اورېدل</string>
+    <string name="brink_stats_heatmap_less">لږ</string>
+    <string name="brink_stats_heatmap_more">ډېر</string>
+    <string name="brink_stats_last_12_months">تېرې ۱۲ میاشتې</string>
+    <string name="brink_stats_pattern">د اورېدلو بڼه</string>
+    <string name="brink_stats_pattern_familiar">یو آشنا غږ</string>
+    <string name="brink_stats_pattern_familiar_detail">ستاسو د اورېدلو %1$d%% %2$s ته لاړ.</string>
+    <string name="brink_stats_pattern_genre">د %1$s تمرکز</string>
+    <string name="brink_stats_pattern_genre_detail">ستاسو د اورېدلو %1$d%% %2$s و.</string>
+    <string name="brink_stats_pattern_long">یو اوږد فصل</string>
+    <string name="brink_stats_pattern_long_detail">%1$s اورېدل، او دوام لري.</string>
+    <string name="brink_stats_pattern_shape">لا هم بڼه نیسي</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">تر اوسه %2$s، په %1$d پوډکاسټ کې.</item>
+        <item quantity="other">تر اوسه %2$s، په %1$d پوډکاسټونو کې.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">یوه ثابته عادت</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">په غوره حالت کې، تاسو %d ورځ پرله پسې واورېدل.</item>
+        <item quantity="other">په غوره حالت کې، تاسو %d ورځې پرله پسې واورېدل.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">د اونۍ په اوږدو کې</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">تاسو د اونۍ په %d ورځ واورېدل.</item>
+        <item quantity="other">تاسو د اونۍ په %d بېلو ورځو واورېدل.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">د اونۍ پای ریتم</string>
+    <string name="brink_stats_pattern_weekend_detail">ستاسو د اورېدلو %1$d%% په شنبه یا یکشنبه و.</string>
+    <string name="brink_stats_pattern_wide">پراخه ګرځښت</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">تاسو د %d پوډکاسټ ترمنځ ګرځېدلئ پرته له دې چې یو خوښ کړئ.</item>
+        <item quantity="other">تاسو د %d پوډکاسټونو ترمنځ ګرځېدلئ پرته له دې چې یو خوښ کړئ.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">د اورېدلو ریتم</string>
+    <string name="brink_stats_rhythm_months">میاشتې</string>
+    <string name="brink_stats_rhythm_top_day">تر ټولو بوخته ورځ</string>
+    <string name="brink_stats_rhythm_top_month">تر ټولو بوخته میاشت</string>
+    <string name="brink_stats_rhythm_weekdays">د اونۍ ورځې</string>
+    <string name="brink_stats_shows_listened">اورېدل شوي پوډکاسټونه</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ورځ</item>
+        <item quantity="other">%d ورځې</item>
+    </plurals>
+    <string name="brink_stats_top_shows">غوره پوډکاسټونه</string>
+    <string name="brink_stats_top_shows_kept">په دې او تېر کال کې</string>
+    <string name="brink_stats_top_weekday">%1$s ډېر اورېدل شوی</string>
+</resources>

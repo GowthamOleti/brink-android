@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">फ़ीडबैक ईमेल करें</string>
+    <string name="brink_feedback_email_summary">अपने डिवाइस, बिल्ड और डायग्नोस्टिक्स की जानकारी के साथ %1$s को लिखें</string>
+    <string name="brink_feedback_no_mail_app">कोई ईमेल ऐप नहीं मिला। %1$s को लिखें</string>
+    <string name="brink_feedback_send">फ़ीडबैक भेजें</string>
+    <string name="brink_feedback_shake_body">Brink टीम को ईमेल करें कि आप क्या कर रहे थे। आपका डिवाइस, ऐप बिल्ड और एक डायग्नोस्टिक्स फ़ाइल अपने-आप जुड़ जाएँगे। आप सेटिंग्स → सहायता और फ़ीडबैक में शेक करना बंद कर सकते हैं।</string>
+    <string name="brink_feedback_shake_setting">फ़ीडबैक भेजने के लिए शेक करें</string>
+    <string name="brink_feedback_shake_setting_summary">Brink खुला होने पर फ़ोन को हिलाकर टीम को ईमेल करें</string>
+    <string name="brink_feedback_shake_title">फ़ीडबैक भेजें?</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">მოსმენილი შოუები</string>
+    <string name="brink_stats_daily_average">დღიური საშუალო</string>
+    <string name="brink_stats_top_shows">ტოპ შოუები</string>
+    <string name="brink_stats_top_shows_kept">ამ და გასული წლის მიხედვით</string>
+    <string name="brink_stats_activity">მოსმენის აქტივობა</string>
+    <string name="brink_stats_current_streak">მიმდინარე სერია</string>
+    <string name="brink_stats_best_streak">საუკეთესო სერია</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d დღე</item>
+        <item quantity="other">%d დღე</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">დღიური მოსმენა %1$d წელს</string>
+    <string name="brink_stats_heatmap_less">ნაკლები</string>
+    <string name="brink_stats_heatmap_more">მეტი</string>
+    <string name="brink_stats_rhythm">მოსმენის რიტმი</string>
+    <string name="brink_stats_rhythm_months">თვეები</string>
+    <string name="brink_stats_rhythm_weekdays">კვირის დღეები</string>
+    <string name="brink_stats_by_month">მოსმენა თვეების მიხედვით</string>
+    <string name="brink_stats_busiest_month">ყველაზე დატვირთული თვე: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">ბოლო 12 თვე</string>
+    <string name="brink_stats_rhythm_top_month">ყველაზე დატვირთული თვე</string>
+    <string name="brink_stats_rhythm_top_day">ყველაზე დატვირთული დღე</string>
+    <string name="brink_stats_by_weekday">მოსმენა კვირის დღეების მიხედვით</string>
+    <string name="brink_stats_top_weekday">ყველაზე მეტი მოსმენა: %1$s</string>
+    <string name="brink_stats_genres">რას უსმენ</string>
+    <string name="brink_stats_genres_description">მოსმენა ჟანრების მიხედვით</string>
+    <string name="brink_stats_genre_other">სხვა</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">მოსმენის მოდელი</string>
+    <string name="brink_stats_pattern_familiar">ნაცნობი ხმა</string>
+    <string name="brink_stats_pattern_familiar_detail">შენი მოსმენის %1$d%% მოხვდა შოუზე %2$s.</string>
+    <string name="brink_stats_pattern_wide">ფართო ჩანაცვლება</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">შენ გადადიოდი %d შოუს შორის და რჩეულს არ ირჩევდი.</item>
+        <item quantity="other">შენ გადადიოდი %d შოუს შორის და რჩეულს არ ირჩევდი.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">სტაბილური ჩვევა</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">საუკეთესო შემთხვევაში, ზედიზედ %d დღე უსმენდი.</item>
+        <item quantity="other">საუკეთესო შემთხვევაში, ზედიზედ %d დღე უსმენდი.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">შაბათ-კვირის რიტმი</string>
+    <string name="brink_stats_pattern_weekend_detail">შენი მოსმენის %1$d%% შაბათ-კვირას მოხვდა.</string>
+    <string name="brink_stats_pattern_week">მთელი კვირის განმავლობაში</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">შენ კვირის %d დღეს უსმენდი.</item>
+        <item quantity="other">შენ კვირის %d სხვადასხვა დღეს უსმენდი.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s-ზე ფოკუსი</string>
+    <string name="brink_stats_pattern_genre_detail">შენი მოსმენის %1$d%% იყო %2$s.</string>
+    <string name="brink_stats_pattern_long">გრძელი ფორმატის სეზონი</string>
+    <string name="brink_stats_pattern_long_detail">%1$s მოსმენა და გრძელდება.</string>
+    <string name="brink_stats_pattern_shape">ჯერ ჩამოყალიბების პროცესშია</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">ამ დროისთვის %2$s, %1$d შოუზე.</item>
+        <item quantity="other">ამ დროისთვის %2$s, %1$d შოუზე.</item>
+    </plurals>
+</resources>

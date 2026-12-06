@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Ďalšie relácie</string>
+    <string name="brink_feed_password_body">Brink ich uchováva iba v tomto telefóne a odosiela ich len na %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink nemohol uložiť heslo. Skús to znova.</string>
+    <string name="brink_feed_password_password">Heslo</string>
+    <string name="brink_feed_password_rejected">Toto používateľské meno a heslo nefungujú. Skontroluj ich a skús to znova.</string>
+    <string name="brink_feed_password_required">Vyžaduje sa heslo</string>
+    <string name="brink_feed_password_required_body">Tento kanál je chránený heslom. Prihlás sa používateľským menom a heslom, ktoré ti dal vydavateľ.</string>
+    <string name="brink_feed_password_sign_in">Prihlásiť sa</string>
+    <string name="brink_feed_password_title">Prihlásiť sa do tohto kanála</string>
+    <string name="brink_feed_password_username">Používateľské meno</string>
+    <string name="brink_link_add">Pridať</string>
+    <string name="brink_link_add_failed">Tento odkaz sa nepodarilo pridať</string>
+    <string name="brink_link_adding">Pridávanie…</string>
+    <string name="brink_link_finding_show">Hľadanie relácie…</string>
+    <string name="brink_link_finding_youtube">Hľadanie relácie z YouTube…</string>
+    <string name="brink_link_not_followable">Toto nevyzerá ako odkaz, ktorý Brink vie odoberať.</string>
+    <string name="brink_link_offline">Pripoj sa a skús tento odkaz znova.</string>
+    <string name="brink_link_open">Otvoriť</string>
+    <string name="brink_link_save_failed">Brink nemohol uložiť tento odber. Skús to znova.</string>
+    <string name="brink_link_unreachable">Na tomto odkaze nie je nič čitateľné. Skontroluj ho a skús to znova.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Výsledky pre „%1$s“</string>
+    <string name="brink_search_ticker_rss">Pridať odkaz RSS</string>
+    <string name="brink_search_ticker_shows">Hľadať relácie</string>
+    <string name="brink_search_ticker_spoken">Hľadaj relácie, pridaj odkaz RSS alebo odkaz YouTube</string>
+    <string name="brink_search_ticker_youtube">Pridať odkaz YouTube</string>
+    <string name="brink_search_top_result">Najlepší výsledok</string>
+    <string name="brink_search_use_spelling">Použiť</string>
+    <string name="brink_youtube_add_failed">Túto reláciu z YouTube sa nepodarilo pridať</string>
+    <string name="brink_youtube_daily_limit">Skús to, prosím, neskôr.</string>
+    <string name="brink_youtube_daily_limit_title">Pridávanie z YouTube je dočasne nedostupné</string>
+    <string name="brink_youtube_in_progress">Brink túto reláciu stále vyhľadáva. Skús to o chvíľu.</string>
+    <string name="brink_youtube_load_failed">Tento odkaz YouTube sa nepodarilo načítať</string>
+    <string name="brink_youtube_not_found">Skontroluj odkaz alebo vlož iný odkaz na kanál YouTube.</string>
+    <string name="brink_youtube_offline">Pripoj sa a skús tento odkaz YouTube znova.</string>
+    <string name="brink_youtube_player_close">Zavrieť video</string>
+    <string name="brink_youtube_player_error">Toto video sa nedá prehrať v Brinku.</string>
+    <string name="brink_youtube_player_open_app">Otvoriť v YouTube</string>
+    <string name="brink_youtube_rate_limited">Príliš veľa vyhľadávaní na YouTube za krátky čas. Počkaj pár minút a skús to znova.</string>
+    <string name="brink_youtube_unavailable_now">YouTube je dočasne nedostupný. Skús to o chvíľu.</string>
+    <string name="brink_youtube_up_next_unsupported">Videá z YouTube sa prehrávajú na vlastnej stránke, takže sa nemôžu pridať do Nasledujúcich.</string>
+</resources>

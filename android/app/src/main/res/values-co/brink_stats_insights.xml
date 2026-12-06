@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Attività d’ascolta</string>
+    <string name="brink_stats_best_streak">Megliu serie</string>
+    <string name="brink_stats_busiest_month">Mese u più attivu : %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Ascolta per mese</string>
+    <string name="brink_stats_by_weekday">Ascolta per ghjornu di a simana</string>
+    <string name="brink_stats_current_streak">Serie in corsu</string>
+    <string name="brink_stats_daily_average">Media quutidiana</string>
+    <string name="brink_stats_genre_other">Altru</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Ciò chì ascolti</string>
+    <string name="brink_stats_genres_description">Ascolta per genaru</string>
+    <string name="brink_stats_heatmap_description">Ascolta quutidiana in %1$d</string>
+    <string name="brink_stats_heatmap_less">Menu</string>
+    <string name="brink_stats_heatmap_more">Più</string>
+    <string name="brink_stats_last_12_months">L’ultimi 12 mesi</string>
+    <string name="brink_stats_pattern">Mudellu d’ascolta</string>
+    <string name="brink_stats_pattern_familiar">Una voce familiare</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% di a to ascolta hè andata à %2$s.</string>
+    <string name="brink_stats_pattern_genre">Un’attenzione per %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% di a to ascolta era %2$s.</string>
+    <string name="brink_stats_pattern_long">Una stagione longa</string>
+    <string name="brink_stats_pattern_long_detail">%1$s d’ascolta, è cuntinueghja.</string>
+    <string name="brink_stats_pattern_shape">Ancu pigliendu forma</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s finu à avà, nantu à %1$d mostre.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Un’abitudine regulare</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">À u to megliu, ai ascoltu %d ghjorni di seguitu.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Per tutta a simana</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Ai ascoltu %d ghjorni sfarenti di a simana.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Un ritimu di fine di simana</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% di a to ascolta hè cascata un sabbatu o una dumenica.</string>
+    <string name="brink_stats_pattern_wide">Una rotazione larga</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Sè passatu per %d mostre senza sceglie un favuritu.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ritimu d’ascolta</string>
+    <string name="brink_stats_rhythm_months">Mesi</string>
+    <string name="brink_stats_rhythm_top_day">Ghjornu u più attivu</string>
+    <string name="brink_stats_rhythm_top_month">Mese u più attivu</string>
+    <string name="brink_stats_rhythm_weekdays">Ghjorni di simana</string>
+    <string name="brink_stats_shows_listened">Mostre ascoltate</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d ghjorni</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Mostre più ascoltate</string>
+    <string name="brink_stats_top_shows_kept">Quist’annu è l’annu passatu</string>
+    <string name="brink_stats_top_weekday">Più ascolta : %1$s</string>
+</resources>

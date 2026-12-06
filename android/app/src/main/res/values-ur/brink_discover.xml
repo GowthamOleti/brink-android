@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">زمرہ صاف کریں</string>
+    <string name="brink_discover_featured">نمایاں</string>
+    <string name="brink_discover_most_popular">%1$s میں سب سے زیادہ مقبول</string>
+    <string name="brink_discover_select_region">مواد کا علاقہ منتخب کریں</string>
+    <string name="brink_discover_show_all">سب دکھائیں</string>
+    <string name="brink_discover_trending">ٹرینڈنگ</string>
+</resources>

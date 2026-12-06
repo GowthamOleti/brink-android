@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Fi esi ranṣẹ nipasẹ imeeli</string>
+    <string name="brink_feedback_email_summary">Kọ si %1$s pẹlu ẹrọ rẹ, ẹya app ati awọn iwadii ti a fi kun</string>
+    <string name="brink_feedback_no_mail_app">Ko si app imeeli ti a ri. Kọ si %1$s</string>
+    <string name="brink_feedback_send">Fi esi ranṣẹ</string>
+    <string name="brink_feedback_shake_body">Fi imeeli ranṣẹ si ẹgbẹ Brink nipa ohun ti o n ṣe. A fi ẹrọ rẹ, ẹya app ati faili iwadii kun fun ọ. O le pa gbigbọn ni Eto → Iranlọwọ ati esi.</string>
+    <string name="brink_feedback_shake_setting">Gbọn lati fi esi ranṣẹ</string>
+    <string name="brink_feedback_shake_setting_summary">Gbọn foonu rẹ nigba ti Brink ṣi silẹ lati fi imeeli ranṣẹ si ẹgbẹ</string>
+    <string name="brink_feedback_shake_title">Fi esi ranṣẹ?</string>
+</resources>

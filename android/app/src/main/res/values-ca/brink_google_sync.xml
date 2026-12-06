@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Sessió iniciada amb Apple</string>
     <string name="brink_link_checking_apple">S’està comprovant la sessió amb Apple…</string>
     <string name="brink_link_verify_apple">Comprova la sessió amb Apple</string>
+    <string name="brink_drive_connected">Drive connectat</string>
+    <string name="brink_drive_disconnect_detail">Les versions desades es quedaran a Google Drive.</string>
+    <string name="brink_drive_manual_detail">Desa una còpia quan vulguis, o tria una versió desada per restaurar.</string>
+    <string name="brink_drive_not_connected">Drive desconnectat</string>
+    <string name="brink_drive_saved_versions">Versions desades</string>
+    <string name="brink_drive_source_drive">Còpia de seguretat de Google Drive</string>
+    <string name="brink_drive_source_manual">Còpia de seguretat manual</string>
+    <string name="brink_drive_source_scheduled">Còpia de seguretat programada</string>
+    <string name="brink_drive_source_sync">Sincronització anterior de la biblioteca de Google</string>
 </resources>

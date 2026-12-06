@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Zrušit kategorii</string>
+    <string name="brink_discover_featured">Doporučené</string>
+    <string name="brink_discover_most_popular">Nejoblíbenější v oblasti %1$s</string>
+    <string name="brink_discover_select_region">Vybrat oblast obsahu</string>
+    <string name="brink_discover_show_all">Zobrazit vše</string>
+    <string name="brink_discover_trending">Trendy</string>
+</resources>

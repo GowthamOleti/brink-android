@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">এই বিল্ডত Google লাইব্ৰেৰী ছিংক উপলব্ধ নহয়।</string>
+    <string name="brink_car_sync_description">আপোনাৰ পডকাষ্ট, প্লেলিষ্ট আৰু শুনাৰ অগ্ৰগতি ছিংক কৰিবলৈ আপোনাৰ ফোনত থকা একে Google একাউণ্ট ব্যৱহাৰ কৰক।</string>
+    <string name="brink_car_opml_link">OPML ফাইলৰ HTTPS লিংক</string>
+</resources>

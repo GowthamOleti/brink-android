@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google-biblioteeksyngronisaasje is yn dizze build net beskikber.</string>
+    <string name="brink_car_sync_description">Brûk itselde Google-account as op jo tillefoan om jo podcasts, ofspyllisten en harkfuortgong te syngronisearjen.</string>
+    <string name="brink_car_opml_link">HTTPS-keppeling nei in OPML-bestân</string>
+</resources>

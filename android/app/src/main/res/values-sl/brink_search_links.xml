@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Išči oddaje</string>
+    <string name="brink_search_ticker_rss">Dodaj povezavo RSS</string>
+    <string name="brink_search_ticker_youtube">Dodaj povezavo YouTube</string>
+    <string name="brink_search_ticker_spoken">Poiščite oddaje, dodajte povezavo RSS ali povezavo YouTube</string>
+    <string name="brink_link_finding_show">Iskanje oddaje …</string>
+    <string name="brink_link_finding_youtube">Iskanje oddaje YouTube …</string>
+    <string name="brink_link_add">Dodaj</string>
+    <string name="brink_link_open">Odpri</string>
+    <string name="brink_link_adding">Dodajanje …</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Te povezave ni bilo mogoče dodati</string>
+    <string name="brink_link_not_followable">To ne izgleda kot povezava, ki ji lahko Brink sledi.</string>
+    <string name="brink_link_unreachable">Na tej povezavi ni nič berljivega. Preverite jo in poskusite znova.</string>
+    <string name="brink_link_offline">Znova vzpostavite povezavo in poskusite to povezavo še enkrat.</string>
+    <string name="brink_link_save_failed">Brink ni mogel shraniti tega spremljanja. Poskusite znova.</string>
+    <string name="brink_feed_password_required">Potrebno je geslo</string>
+    <string name="brink_feed_password_required_body">Ta vir je zaščiten z geslom. Prijavite se z uporabniškim imenom in geslom, ki ju je dal založnik.</string>
+    <string name="brink_feed_password_sign_in">Prijava</string>
+    <string name="brink_feed_password_title">Prijavite se v ta vir</string>
+    <string name="brink_feed_password_body">Brink ju hrani samo v tem telefonu in ju pošlje samo na %1$s.</string>
+    <string name="brink_feed_password_username">Uporabniško ime</string>
+    <string name="brink_feed_password_password">Geslo</string>
+    <string name="brink_feed_password_rejected">To uporabniško ime in geslo nista delovala. Preverite ju in poskusite znova.</string>
+    <string name="brink_feed_password_not_saved">Brink ni mogel shraniti gesla. Poskusite znova.</string>
+    <string name="brink_youtube_load_failed">Te povezave YouTube ni bilo mogoče naložiti</string>
+    <string name="brink_youtube_add_failed">Te oddaje YouTube ni bilo mogoče dodati</string>
+    <string name="brink_youtube_daily_limit_title">Dodajanje iz YouTuba je začasno nedostopno</string>
+    <string name="brink_youtube_daily_limit">Poskusite znova pozneje.</string>
+    <string name="brink_youtube_rate_limited">Preveč iskanj po YouTubu v kratkem času. Počakajte nekaj minut in poskusite znova.</string>
+    <string name="brink_youtube_in_progress">Brink to oddajo še vedno išče. Poskusite znova čez trenutek.</string>
+    <string name="brink_youtube_not_found">Preverite povezavo ali prilepite drugo povezavo do kanala YouTube.</string>
+    <string name="brink_youtube_unavailable_now">YouTube je začasno nedostopen. Poskusite znova čez trenutek.</string>
+    <string name="brink_youtube_offline">Znova vzpostavite povezavo in poskusite to povezavo YouTube še enkrat.</string>
+    <string name="brink_youtube_up_next_unsupported">Videoposnetki YouTube se predvajajo na svoji strani, zato se ne morejo pridružiti Sledi.</string>
+    <string name="brink_youtube_player_close">Zapri videoposnetek</string>
+    <string name="brink_youtube_player_error">Tega videoposnetka ni mogoče predvajati v aplikaciji Brink.</string>
+    <string name="brink_youtube_player_open_app">Odpri v YouTubu</string>
+    <string name="brink_search_top_result">Najboljši zadetek</string>
+    <string name="brink_search_showing_for">Rezultati za »%1$s«</string>
+    <string name="brink_search_use_spelling">Uporabi to</string>
+    <string name="brink_design_search_more_shows">Več oddaj</string>
+</resources>

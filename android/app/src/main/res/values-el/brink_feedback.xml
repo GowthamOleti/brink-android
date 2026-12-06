@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Να στείλεις σχόλια;</string>
+    <string name="brink_feedback_shake_body">Στείλε email στην ομάδα του Brink για το τι έκανες. Η συσκευή σου, η έκδοση της εφαρμογής και ένα αρχείο διαγνωστικών προστίθενται αυτόματα. Μπορείς να απενεργοποιήσεις το κούνημα από τις Ρυθμίσεις → Βοήθεια και σχόλια.</string>
+    <string name="brink_feedback_send">Αποστολή σχολίων</string>
+    <string name="brink_feedback_email">Σχόλια με email</string>
+    <string name="brink_feedback_email_summary">Γράψε στο %1$s με προσθήκη συσκευής, έκδοσης και διαγνωστικών</string>
+    <string name="brink_feedback_shake_setting">Κούνημα για αποστολή σχολίων</string>
+    <string name="brink_feedback_shake_setting_summary">Κούνησε το τηλέφωνό σου ενώ το Brink είναι ανοιχτό για να στείλεις email στην ομάδα</string>
+    <string name="brink_feedback_no_mail_app">Δεν βρέθηκε εφαρμογή email. Γράψε στο %1$s</string>
+</resources>

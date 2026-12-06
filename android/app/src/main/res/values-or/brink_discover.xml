@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">ବିଶେଷ</string>
+    <string name="brink_discover_trending">ଟ୍ରେଣ୍ଡିଂ</string>
+    <string name="brink_discover_most_popular">%1$s ରେ ସବୁଠାରୁ ଲୋକପ୍ରିୟ</string>
+    <string name="brink_discover_select_region">ବିଷୟବସ୍ତୁ ଅଞ୍ଚଳ ବାଛନ୍ତୁ</string>
+    <string name="brink_discover_clear_category">ବର୍ଗ ହଟାନ୍ତୁ</string>
+    <string name="brink_discover_show_all">ସବୁ ଦେଖାନ୍ତୁ</string>
+</resources>

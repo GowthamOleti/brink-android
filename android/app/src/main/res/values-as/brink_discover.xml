@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">শ্ৰেণী মচি পেলাওক</string>
+    <string name="brink_discover_featured">বৈশিষ্ট্যযুক্ত</string>
+    <string name="brink_discover_most_popular">%1$sত আটাইতকৈ জনপ্ৰিয়</string>
+    <string name="brink_discover_select_region">সমলৰ অঞ্চল বাছনি কৰক</string>
+    <string name="brink_discover_show_all">সকলো দেখুৱাওক</string>
+    <string name="brink_discover_trending">ট্ৰেণ্ডিং</string>
+</resources>

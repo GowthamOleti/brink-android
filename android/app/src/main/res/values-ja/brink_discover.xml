@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">カテゴリをクリア</string>
+    <string name="brink_discover_featured">注目</string>
+    <string name="brink_discover_most_popular">%1$sで人気</string>
+    <string name="brink_discover_select_region">コンテンツの地域を選択</string>
+    <string name="brink_discover_show_all">すべて表示</string>
+    <string name="brink_discover_trending">トレンド</string>
+</resources>

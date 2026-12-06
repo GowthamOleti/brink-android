@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Отправить отзыв по почте</string>
+    <string name="brink_feedback_email_summary">Напишите на %1$s: данные об устройстве, сборке и диагностика добавятся автоматически</string>
+    <string name="brink_feedback_no_mail_app">Почтовое приложение не найдено. Напишите на %1$s</string>
+    <string name="brink_feedback_send">Отправить отзыв</string>
+    <string name="brink_feedback_shake_body">Напишите команде Brink о том, что вы делали. Данные об устройстве, сборке приложения и файл диагностики добавятся автоматически. Встряхивание можно отключить в разделе «Настройки» → «Справка и отзывы».</string>
+    <string name="brink_feedback_shake_setting">Встряхнуть, чтобы отправить отзыв</string>
+    <string name="brink_feedback_shake_setting_summary">Встряхните телефон при открытом Brink, чтобы написать команде</string>
+    <string name="brink_feedback_shake_title">Отправить отзыв?</string>
+</resources>

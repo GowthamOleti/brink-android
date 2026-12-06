@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">ಈರ್ ಬೇಕಾದಾಗ ಒಂಜಿ ಪ್ರತಿನ್ ಉಳಿಸಲೆ, ಅತ್ತಂದೆ ಮರು ಸ್ತಾಪನೆ ಮಲ್ಪೆರೆ ಉಳಿಸಾಯಿನ ಒಂಜಿ ಆವೃತ್ತಿನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_drive_connected">ಡ್ರೈವ್ ಸಂಪರ್ಕ ಆಂಡ್</string>
+    <string name="brink_drive_not_connected">ಡ್ರೈವ್ ಸಂಪರ್ಕ ಕಟ್ ಆಂಡ್</string>
+    <string name="brink_drive_saved_versions">ಉಳಿಸಾಯಿನ ಆವೃತ್ತಿಲು</string>
+    <string name="brink_drive_source_drive">Google Drive ಬ್ಯಾಕ್ ಅಪ್</string>
+    <string name="brink_drive_source_manual">ಕೈಯಾರೆ ಮಲ್ತಿನ ಬ್ಯಾಕ್ ಅಪ್</string>
+    <string name="brink_drive_source_scheduled">ನಿಗದಿತ ಬ್ಯಾಕ್ ಅಪ್</string>
+    <string name="brink_drive_source_sync">ದುಂಬುದ Google ಲೈಬ್ರೆರಿ ಸಿಂಕ್</string>
+    <string name="brink_drive_disconnect_detail">ಉಳಿಸಾಯಿನ ಆವೃತ್ತಿಲು Google Drive ಡ್ ಉಪ್ಪುಂಡು.</string>
+</resources>

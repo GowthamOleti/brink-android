@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Gcina ikhophi noma nini, noma khetha inguqulo egciniwe ukuyibuyisela.</string>
+    <string name="brink_drive_connected">I-Drive ixhunyiwe</string>
+    <string name="brink_drive_not_connected">I-Drive ayixhunyiwe</string>
+    <string name="brink_drive_saved_versions">Izinguqulo ezigciniwe</string>
+    <string name="brink_drive_source_drive">Isipele se-Google Drive</string>
+    <string name="brink_drive_source_manual">Isipele esenziwa ngesandla</string>
+    <string name="brink_drive_source_scheduled">Isipele esihlelelwe isikhathi</string>
+    <string name="brink_drive_source_sync">Ukuvumelanisa komtapowolwazi we-Google wangaphambilini</string>
+    <string name="brink_drive_disconnect_detail">Izinguqulo ezigciniwe zizohlala ku-Google Drive.</string>
+</resources>

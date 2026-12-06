@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Pangitaa ang mga pasundayag</string>
+    <string name="brink_search_ticker_rss">Pagdugang og RSS link</string>
+    <string name="brink_search_ticker_youtube">Pagdugang og YouTube link</string>
+    <string name="brink_search_ticker_spoken">Pangitaa ang mga pasundayag, pagdugang og RSS link o pagdugang og YouTube link</string>
+    <string name="brink_link_finding_show">Gipangita ang pasundayag…</string>
+    <string name="brink_link_finding_youtube">Gipangita ang YouTube nga pasundayag…</string>
+    <string name="brink_link_add">Idugang</string>
+    <string name="brink_link_open">Ablihi</string>
+    <string name="brink_link_adding">Gidugang…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Wala maidugang kini nga link</string>
+    <string name="brink_link_not_followable">Murag dili kini link nga masunod sa Brink.</string>
+    <string name="brink_link_unreachable">Walay mabasa niana nga link. Susiha kini ug sulayi pag-usab.</string>
+    <string name="brink_link_offline">Pagkonektar pag-usab, dayon sulayi pag-usab kini nga link.</string>
+    <string name="brink_link_save_failed">Wala ma-save sa Brink kining pagsunod. Sulayi pag-usab.</string>
+    <string name="brink_feed_password_required">Gikinahanglan ang password</string>
+    <string name="brink_feed_password_required_body">Gipanalipdan og password kini nga feed. Mag-sign in gamit ang username ug password nga gihatag sa publisher.</string>
+    <string name="brink_feed_password_sign_in">Mag-sign in</string>
+    <string name="brink_feed_password_title">Mag-sign in niini nga feed</string>
+    <string name="brink_feed_password_body">Gitipigan sa Brink kini niining telepono lang ug gipadala lang kini sa %1$s.</string>
+    <string name="brink_feed_password_username">Username</string>
+    <string name="brink_feed_password_password">Password</string>
+    <string name="brink_feed_password_rejected">Wala molihok kanang username ug password. Susiha kini ug sulayi pag-usab.</string>
+    <string name="brink_feed_password_not_saved">Wala ma-save sa Brink ang password. Sulayi pag-usab.</string>
+    <string name="brink_youtube_load_failed">Wala ma-load kini nga YouTube link</string>
+    <string name="brink_youtube_add_failed">Wala maidugang kini nga YouTube show</string>
+    <string name="brink_youtube_daily_limit_title">Temporaryo nga dili magamit ang pagdugang sa YouTube</string>
+    <string name="brink_youtube_daily_limit">Palihog sulayi unya pag-usab.</string>
+    <string name="brink_youtube_rate_limited">Daghan kaayo og pangitaa sa YouTube sa mubo nga panahon. Paghulat og pipila ka minuto ug sulayi pag-usab.</string>
+    <string name="brink_youtube_in_progress">Gipangita pa sa Brink kini nga pasundayag. Sulayi pag-usab sa pipila ka higayon.</string>
+    <string name="brink_youtube_not_found">Susiha ang link o pag-paste og lain nga link sa YouTube channel.</string>
+    <string name="brink_youtube_unavailable_now">Temporaryo nga dili magamit ang YouTube. Sulayi pag-usab sa pipila ka higayon.</string>
+    <string name="brink_youtube_offline">Pagkonektar pag-usab, dayon sulayi pag-usab kini nga YouTube link.</string>
+    <string name="brink_youtube_up_next_unsupported">Nag-play ang mga YouTube video sa ilang kaugalingong panid, busa dili sila makasulod sa Sunod.</string>
+    <string name="brink_youtube_player_close">Sirad-i ang video</string>
+    <string name="brink_youtube_player_error">Dili ma-play sa Brink kini nga video.</string>
+    <string name="brink_youtube_player_open_app">Ablihi sa YouTube</string>
+    <string name="brink_search_top_result">Nanguna nga resulta</string>
+    <string name="brink_search_showing_for">Gipakita ang mga resulta alang sa “%1$s”</string>
+    <string name="brink_search_use_spelling">Gamita kini</string>
+    <string name="brink_design_search_more_shows">Dugang nga mga pasundayag</string>
+</resources>

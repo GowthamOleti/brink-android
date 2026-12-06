@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">پادکست‌های بیشتر</string>
+    <string name="brink_feed_password_body">Brink این موارد را فقط روی همین گوشی نگه می‌دارد و فقط برای %1$s می‌فرستد.</string>
+    <string name="brink_feed_password_not_saved">Brink نتوانست گذرواژه را ذخیره کند. دوباره امتحان کنید.</string>
+    <string name="brink_feed_password_password">گذرواژه</string>
+    <string name="brink_feed_password_rejected">نام کاربری و گذرواژه درست نبود. آن‌ها را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="brink_feed_password_required">گذرواژه لازم است</string>
+    <string name="brink_feed_password_required_body">این فید با گذرواژه محافظت می‌شود. با نام کاربری و گذرواژه‌ای که ناشر به شما داده وارد شوید.</string>
+    <string name="brink_feed_password_sign_in">ورود</string>
+    <string name="brink_feed_password_title">ورود به این فید</string>
+    <string name="brink_feed_password_username">نام کاربری</string>
+    <string name="brink_link_add">افزودن</string>
+    <string name="brink_link_add_failed">افزودن این پیوند ممکن نشد</string>
+    <string name="brink_link_adding">در حال افزودن…</string>
+    <string name="brink_link_finding_show">در حال یافتن پادکست…</string>
+    <string name="brink_link_finding_youtube">در حال یافتن پادکست YouTube…</string>
+    <string name="brink_link_not_followable">این پیوند چیزی نیست که Brink بتواند دنبال کند.</string>
+    <string name="brink_link_offline">دوباره وصل شوید و این پیوند را دوباره امتحان کنید.</string>
+    <string name="brink_link_open">باز کردن</string>
+    <string name="brink_link_save_failed">Brink نتوانست این دنبال‌کردن را ذخیره کند. دوباره امتحان کنید.</string>
+    <string name="brink_link_unreachable">در آن پیوند چیز خواندنی‌ای نبود. آن را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">نتایج برای «%1$s»</string>
+    <string name="brink_search_ticker_rss">افزودن پیوند RSS</string>
+    <string name="brink_search_ticker_shows">جستجوی پادکست‌ها</string>
+    <string name="brink_search_ticker_spoken">جستجوی پادکست‌ها، افزودن پیوند RSS یا افزودن پیوند YouTube</string>
+    <string name="brink_search_ticker_youtube">افزودن پیوند YouTube</string>
+    <string name="brink_search_top_result">بهترین نتیجه</string>
+    <string name="brink_search_use_spelling">این را بزن</string>
+    <string name="brink_youtube_add_failed">افزودن این پادکست YouTube ممکن نشد</string>
+    <string name="brink_youtube_daily_limit">لطفاً بعداً دوباره امتحان کنید.</string>
+    <string name="brink_youtube_daily_limit_title">افزودن از YouTube موقتاً در دسترس نیست</string>
+    <string name="brink_youtube_in_progress">Brink هنوز در حال جستجوی این پادکست است. کمی بعد دوباره امتحان کنید.</string>
+    <string name="brink_youtube_load_failed">بارگذاری این پیوند YouTube ممکن نشد</string>
+    <string name="brink_youtube_not_found">پیوند را بررسی کنید یا پیوند کانال YouTube دیگری جای‌گذاری کنید.</string>
+    <string name="brink_youtube_offline">دوباره وصل شوید و این پیوند YouTube را دوباره امتحان کنید.</string>
+    <string name="brink_youtube_player_close">بستن ویدیو</string>
+    <string name="brink_youtube_player_error">این ویدیو در Brink پخش نمی‌شود.</string>
+    <string name="brink_youtube_player_open_app">باز کردن در YouTube</string>
+    <string name="brink_youtube_rate_limited">جستجوهای YouTube در مدت کوتاه بیش از حد زیاد بود. چند دقیقه صبر کنید و دوباره امتحان کنید.</string>
+    <string name="brink_youtube_unavailable_now">YouTube موقتاً در دسترس نیست. کمی بعد دوباره امتحان کنید.</string>
+    <string name="brink_youtube_up_next_unsupported">ویدیوهای YouTube در صفحه خودشان پخش می‌شوند، پس نمی‌توانند به صف پخش بپیوندند.</string>
+</resources>

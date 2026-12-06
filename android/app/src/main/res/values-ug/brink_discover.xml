@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">تەۋسىيە قىلىنغان</string>
+    <string name="brink_discover_trending">قىزىق</string>
+    <string name="brink_discover_most_popular">%1$s دىكى ئەڭ ئاممىباب</string>
+    <string name="brink_discover_select_region">مەزمۇن رايونىنى تاللاڭ</string>
+    <string name="brink_discover_clear_category">تۈرنى تازىلاش</string>
+    <string name="brink_discover_show_all">ھەممىنى كۆرسىتىش</string>
+</resources>

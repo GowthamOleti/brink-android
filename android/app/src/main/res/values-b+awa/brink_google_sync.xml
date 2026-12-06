@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">जब चाहौ तब एक प्रति सहेजौ, या पुनर्स्थापित करै बरे सहेजा भा संस्करन चुना।</string>
+    <string name="brink_drive_connected">Drive जुड़ा अहै</string>
+    <string name="brink_drive_not_connected">Drive कै जुड़ाव टूटा अहै</string>
+    <string name="brink_drive_saved_versions">सहेजे भे संस्करन</string>
+    <string name="brink_drive_source_drive">Google Drive बैक अप</string>
+    <string name="brink_drive_source_manual">हाथ से बैक अप</string>
+    <string name="brink_drive_source_scheduled">तय समय कै बैक अप</string>
+    <string name="brink_drive_source_sync">पहिले कै Google पुस्तकालय सिंक</string>
+    <string name="brink_drive_disconnect_detail">सहेजे भे संस्करन Google Drive मा बने रहिहैं।</string>
+</resources>

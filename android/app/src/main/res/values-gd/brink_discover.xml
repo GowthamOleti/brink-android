@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Sònraichte</string>
+    <string name="brink_discover_trending">A’ treandadh</string>
+    <string name="brink_discover_most_popular">As mòr-chòrdte ann an %1$s</string>
+    <string name="brink_discover_select_region">Tagh roinn na susbaint</string>
+    <string name="brink_discover_clear_category">Falamhaich an roinn-seòrsa</string>
+    <string name="brink_discover_show_all">Seall na h-uile</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Escafar la categoria</string>
+    <string name="brink_discover_featured">A la una</string>
+    <string name="brink_discover_most_popular">Los mai populars en %1$s</string>
+    <string name="brink_discover_select_region">Seleccionar la region del contengut</string>
+    <string name="brink_discover_show_all">Mostrar tot</string>
+    <string name="brink_discover_trending">Tendéncias</string>
+</resources>

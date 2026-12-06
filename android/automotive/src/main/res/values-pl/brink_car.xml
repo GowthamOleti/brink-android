@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Synchronizacja biblioteki Google jest niedostępna w tej wersji.</string>
+    <string name="brink_car_sync_description">Użyj tego samego konta Google co na telefonie, aby synchronizować podcasty, playlisty i postępy w słuchaniu.</string>
+    <string name="brink_car_opml_link">Link HTTPS do pliku OPML</string>
+</resources>

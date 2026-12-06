@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Szukej pokazōw</string>
+    <string name="brink_search_ticker_rss">Dodej link RSS</string>
+    <string name="brink_search_ticker_youtube">Dodej link YouTube</string>
+    <string name="brink_search_ticker_spoken">Szukej pokazōw, dodej link RSS abo dodej link YouTube</string>
+    <string name="brink_link_finding_show">Szukanie pokazu…</string>
+    <string name="brink_link_finding_youtube">Szukanie pokazu YouTube…</string>
+    <string name="brink_link_add">Dodej</string>
+    <string name="brink_link_open">Ôtwōrz</string>
+    <string name="brink_link_adding">Dodowanie…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Niy szło dodać tego linku</string>
+    <string name="brink_link_not_followable">To niy wyglōndo na link, kery Brink może ôbserwować.</string>
+    <string name="brink_link_unreachable">Pod tym linkym niy ma nic do ôdczytanio. Sprawdź go i sprōbuj zasie.</string>
+    <string name="brink_link_offline">Połōncz sie zasie, a pōmiyj sprōbuj tyn link zasie.</string>
+    <string name="brink_link_save_failed">Brink niy mōg zapisać tego ôbserwowanio. Sprōbuj zasie.</string>
+    <string name="brink_feed_password_required">Wymagane hasło</string>
+    <string name="brink_feed_password_required_body">Tyn kanał je chrōniōny hasłym. Zaloguj sie nazwōm użytkownika i hasłym, kere dostoł ôd wydawcy.</string>
+    <string name="brink_feed_password_sign_in">Zaloguj sie</string>
+    <string name="brink_feed_password_title">Zaloguj sie do tego kanału</string>
+    <string name="brink_feed_password_body">Brink trzimie je yno na tym telefōnie i wysyła je yno do %1$s.</string>
+    <string name="brink_feed_password_username">Nazwa użytkownika</string>
+    <string name="brink_feed_password_password">Hasło</string>
+    <string name="brink_feed_password_rejected">Ta nazwa użytkownika i hasło niy zadziałały. Sprawdź je i sprōbuj zasie.</string>
+    <string name="brink_feed_password_not_saved">Brink niy mōg zapisać hasła. Sprōbuj zasie.</string>
+    <string name="brink_youtube_load_failed">Niy szło załadować tego linku YouTube</string>
+    <string name="brink_youtube_add_failed">Niy szło dodać tego pokazu YouTube</string>
+    <string name="brink_youtube_daily_limit_title">Dodowanie z YouTube je tymczasowo niydostympne</string>
+    <string name="brink_youtube_daily_limit">Sprōbuj zasie niyskorzij.</string>
+    <string name="brink_youtube_rate_limited">Za dużo wyszukań YouTube w krōtkim czasie. Poczkej parã minut i sprōbuj zasie.</string>
+    <string name="brink_youtube_in_progress">Brink jeszcze szuko tego pokazu. Sprōbuj zasie za chwilã.</string>
+    <string name="brink_youtube_not_found">Sprawdź link abo wklej inkszy link kanału YouTube.</string>
+    <string name="brink_youtube_unavailable_now">YouTube je tymczasowo niydostympny. Sprōbuj zasie za chwilã.</string>
+    <string name="brink_youtube_offline">Połōncz sie zasie, a pōmiyj sprōbuj tyn link YouTube zasie.</string>
+    <string name="brink_youtube_up_next_unsupported">Filmy YouTube ôdtwarzajōm sie na swojij strōnie, tela niy mogōm downać do Dalij.</string>
+    <string name="brink_youtube_player_close">Zamknij film</string>
+    <string name="brink_youtube_player_error">Tyn film niy może sie ôdtworzić w Brink.</string>
+    <string name="brink_youtube_player_open_app">Ôtwōrz w YouTube</string>
+    <string name="brink_search_top_result">Nojlepszy wynik</string>
+    <string name="brink_search_showing_for">Wyniki dlŏ „%1$s”</string>
+    <string name="brink_search_use_spelling">Użyj tego</string>
+    <string name="brink_design_search_more_shows">Wiyncyj pokazōw</string>
+</resources>

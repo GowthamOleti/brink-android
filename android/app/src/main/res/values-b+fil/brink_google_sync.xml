@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Mag-save ng kopya kahit kailan mo gusto, o pumili ng naka-save na bersyon para ibalik.</string>
+    <string name="brink_drive_connected">Nakakonekta ang Drive</string>
+    <string name="brink_drive_not_connected">Hindi nakakonekta ang Drive</string>
+    <string name="brink_drive_saved_versions">Mga naka-save na bersyon</string>
+    <string name="brink_drive_source_drive">Backup sa Google Drive</string>
+    <string name="brink_drive_source_manual">Manual na backup</string>
+    <string name="brink_drive_source_scheduled">Naka-iskedyul na backup</string>
+    <string name="brink_drive_source_sync">Dating Google library sync</string>
+    <string name="brink_drive_disconnect_detail">Mananatili sa Google Drive ang mga naka-save na bersyon.</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Emisie save ašundan</string>
+    <string name="brink_stats_daily_average">Maj but ko ekh džes</string>
+    <string name="brink_stats_top_shows">Maj šukar emisie</string>
+    <string name="brink_stats_top_shows_kept">Ando kava berš thaj o palutno</string>
+    <string name="brink_stats_activity">Aktiviteti e ašunipnasqo</string>
+    <string name="brink_stats_current_streak">Akanutno ćiriklo</string>
+    <string name="brink_stats_best_streak">Maj šukar ćiriklo</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d dive</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Ašunipen ko ekh džes ando %1$d</string>
+    <string name="brink_stats_heatmap_less">Maj tikno</string>
+    <string name="brink_stats_heatmap_more">Maj but</string>
+    <string name="brink_stats_rhythm">Ritmo e ašunipnasqo</string>
+    <string name="brink_stats_rhythm_months">Čhona</string>
+    <string name="brink_stats_rhythm_weekdays">Dive e kurkoske</string>
+    <string name="brink_stats_by_month">Ašunipen pe čhon</string>
+    <string name="brink_stats_busiest_month">O maj zaręto čhon: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">E palutne 12 čhona</string>
+    <string name="brink_stats_rhythm_top_month">O maj zaręto čhon</string>
+    <string name="brink_stats_rhythm_top_day">O maj zaręto džes</string>
+    <string name="brink_stats_by_weekday">Ašunipen pe džes e kurkoske</string>
+    <string name="brink_stats_top_weekday">Maj but ašunipen ko %1$s</string>
+    <string name="brink_stats_genres">So ašunes</string>
+    <string name="brink_stats_genres_description">Ašunipen pe žanri</string>
+    <string name="brink_stats_genre_other">Aver</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Ašunipnasqo model</string>
+    <string name="brink_stats_pattern_familiar">Ekh pindžardo glaso</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% andar ćiro ašunipen gelo ko %2$s.</string>
+    <string name="brink_stats_pattern_wide">Ekh bari rotacia</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Ʒanas maškar %d emisie bi te ačhes pe ekh kamlo.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Ekh sigurno običajo</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Ando maj šukar vaxt, ašundan %d dive ekhe pale ekhe.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ekh e kurkoskoro ritmo</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% andar ćiro ašunipen pelo ko Šabato vaj ko Kurko.</string>
+    <string name="brink_stats_pattern_week">Ande sa e kurko</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Ašundan pe %d aver dive e kurkoske.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fokusi pe %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% andar ćiro ašunipen sas %2$s.</string>
+    <string name="brink_stats_pattern_long">Ekh lungo sezono</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ašunipen, thaj ʒal angle.</string>
+    <string name="brink_stats_pattern_shape">Ʒikaj ćerel pes</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s dži akana, pe %1$d emisia.</item>
+    </plurals>
+</resources>

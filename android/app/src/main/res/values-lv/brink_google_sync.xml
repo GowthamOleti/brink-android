@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive pievienots</string>
+    <string name="brink_drive_disconnect_detail">Saglabātās versijas paliks Google Drive.</string>
+    <string name="brink_drive_manual_detail">Saglabā kopiju, kad vēlies, vai izvēlies saglabātu versiju, ko atjaunot.</string>
+    <string name="brink_drive_not_connected">Drive atvienots</string>
+    <string name="brink_drive_saved_versions">Saglabātās versijas</string>
+    <string name="brink_drive_source_drive">Google Drive dublējums</string>
+    <string name="brink_drive_source_manual">Manuāls dublējums</string>
+    <string name="brink_drive_source_scheduled">Ieplānots dublējums</string>
+    <string name="brink_drive_source_sync">Iepriekšējā Google bibliotēkas sinhronizācija</string>
+</resources>

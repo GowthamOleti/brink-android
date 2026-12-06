@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Poslati povratne informacije?</string>
+    <string name="brink_feedback_shake_body">Pošalji e-poštu Brink timu o tome što si radio. Tvoj uređaj, verzija aplikacije i datoteka dijagnostike dodaju se automatski. Protresanje možeš isključiti u Postavke → Pomoć i povratne informacije.</string>
+    <string name="brink_feedback_send">Pošalji povratne informacije</string>
+    <string name="brink_feedback_email">Povratne informacije e-poštom</string>
+    <string name="brink_feedback_email_summary">Piši na %1$s uz dodani uređaj, verziju i dijagnostiku</string>
+    <string name="brink_feedback_shake_setting">Protresi za povratne informacije</string>
+    <string name="brink_feedback_shake_setting_summary">Protresi telefon dok je Brink otvoren kako bi pisao timu</string>
+    <string name="brink_feedback_no_mail_app">Nije pronađena aplikacija za e-poštu. Piši na %1$s</string>
+</resources>

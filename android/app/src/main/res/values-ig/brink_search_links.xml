@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Chọọ ihe ngosi</string>
+    <string name="brink_search_ticker_rss">Tinye njikọ RSS</string>
+    <string name="brink_search_ticker_youtube">Tinye njikọ YouTube</string>
+    <string name="brink_search_ticker_spoken">Chọọ ihe ngosi, tinye njikọ RSS ma ọ bụ tinye njikọ YouTube</string>
+    <string name="brink_link_finding_show">Na-achọta ihe ngosi…</string>
+    <string name="brink_link_finding_youtube">Na-achọta ihe ngosi YouTube…</string>
+    <string name="brink_link_add">Tinye</string>
+    <string name="brink_link_open">Meghee</string>
+    <string name="brink_link_adding">Na-etinye…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Enweghị ike itinye njikọ a</string>
+    <string name="brink_link_not_followable">Nke a adịghị ka njikọ Brink nwere ike iso.</string>
+    <string name="brink_link_unreachable">Enweghị ihe a na-agụ na njikọ ahụ. Lelee ya wee nwaa ọzọ.</string>
+    <string name="brink_link_offline">Jikọọ ọzọ, wee nwaa njikọ a ọzọ.</string>
+    <string name="brink_link_save_failed">Brink enweghị ike ichekwa nsoro a. Nwaa ọzọ.</string>
+    <string name="brink_feed_password_required">Achọrọ okwuntughe</string>
+    <string name="brink_feed_password_required_body">Ọdụ a nwere okwuntughe. Banye site na aha onye ọrụ na okwuntughe onye na-ebipụta nyere gị.</string>
+    <string name="brink_feed_password_sign_in">Banye</string>
+    <string name="brink_feed_password_title">Banye na ọdụ a</string>
+    <string name="brink_feed_password_body">Brink na-edebe ndị a n\'ekwentị a naanị ma na-ezipụ ha naanị na %1$s.</string>
+    <string name="brink_feed_password_username">Aha onye ọrụ</string>
+    <string name="brink_feed_password_password">Okwuntughe</string>
+    <string name="brink_feed_password_rejected">Aha onye ọrụ na okwuntughe ahụ arụghị ọrụ. Lelee ha wee nwaa ọzọ.</string>
+    <string name="brink_feed_password_not_saved">Brink enweghị ike ichekwa okwuntughe. Nwaa ọzọ.</string>
+    <string name="brink_youtube_load_failed">Enweghị ike ibugo njikọ YouTube a</string>
+    <string name="brink_youtube_add_failed">Enweghị ike itinye ihe ngosi YouTube a</string>
+    <string name="brink_youtube_daily_limit_title">Ntinye YouTube adịghị nwa oge</string>
+    <string name="brink_youtube_daily_limit">Biko nwaa ọzọ ma emechaa.</string>
+    <string name="brink_youtube_rate_limited">Ọtụtụ ọchụchọ YouTube n\'oge dị mkpụmkpụ. Chere nkeji ole na ole wee nwaa ọzọ.</string>
+    <string name="brink_youtube_in_progress">Brink ka na-achọ ihe ngosi a. Nwaa ọzọ n\'oge na-adịghị anya.</string>
+    <string name="brink_youtube_not_found">Lelee njikọ ahụ ma ọ bụ tinye njikọ ọwa YouTube ọzọ.</string>
+    <string name="brink_youtube_unavailable_now">YouTube adịghị nwa oge. Nwaa ọzọ n\'oge na-adịghị anya.</string>
+    <string name="brink_youtube_offline">Jikọọ ọzọ, wee nwaa njikọ YouTube a ọzọ.</string>
+    <string name="brink_youtube_up_next_unsupported">Vidiyo YouTube na-akpọ n\'ibe nke ha, n\'ihi ya ha enweghị ike isonye na Na-esote.</string>
+    <string name="brink_youtube_player_close">Mechie vidiyo</string>
+    <string name="brink_youtube_player_error">Vidiyo a enweghị ike ikpọ na Brink.</string>
+    <string name="brink_youtube_player_open_app">Meghee na YouTube</string>
+    <string name="brink_search_top_result">Nsonaazụ kacha elu</string>
+    <string name="brink_search_showing_for">Na-egosi nsonaazụ maka “%1$s”</string>
+    <string name="brink_search_use_spelling">Jiri nke a</string>
+    <string name="brink_design_search_more_shows">Ihe ngosi ndị ọzọ</string>
+</resources>

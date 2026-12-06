@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google ביבליאָטעק סינק איז נישט פֿאַראַן אין דעם בילד.</string>
+    <string name="brink_car_sync_description">ניצט דעם זעלבן Google חשבון ווי אויף אײַער טעלעפֿאָן כּדי צו סינקען אײַערע פּאָדקאַסטן, פּלײַליסטן און צוהערן־פּראָגרעס.</string>
+    <string name="brink_car_opml_link">HTTPS לינק צו אַן OPML טעקע</string>
+</resources>

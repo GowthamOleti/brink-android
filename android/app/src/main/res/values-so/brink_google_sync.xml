@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Kaydi nuqul markasta aad doonto, ama dooro nuqul la kaydiyay si aad u soo celiso.</string>
+    <string name="brink_drive_connected">Drive waa ku xiran yahay</string>
+    <string name="brink_drive_not_connected">Drive waa go\'ay</string>
+    <string name="brink_drive_saved_versions">Nuqulada la kaydiyay</string>
+    <string name="brink_drive_source_drive">Kaydka Google Drive</string>
+    <string name="brink_drive_source_manual">Kaydka gacanta</string>
+    <string name="brink_drive_source_scheduled">Kaydka la jadwaleeyay</string>
+    <string name="brink_drive_source_sync">Isku xidhka hore ee maktabadda Google</string>
+    <string name="brink_drive_disconnect_detail">Nuqulada la kaydiyay waxay ku sii jiri doonaan Google Drive.</string>
+</resources>

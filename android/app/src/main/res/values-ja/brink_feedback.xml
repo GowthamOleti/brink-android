@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">メールでフィードバック</string>
+    <string name="brink_feedback_email_summary">デバイス、ビルド、診断情報を添えて%1$s宛にメールを作成します</string>
+    <string name="brink_feedback_no_mail_app">メールアプリが見つかりません。%1$s宛にメールをお送りください</string>
+    <string name="brink_feedback_send">フィードバックを送信</string>
+    <string name="brink_feedback_shake_body">操作中の状況をBrinkチームにメールで知らせます。デバイス、アプリのビルド、診断ファイルは自動的に添付されます。シェイクは「設定」→「ヘルプとフィードバック」でオフにできます。</string>
+    <string name="brink_feedback_shake_setting">シェイクしてフィードバックを送信</string>
+    <string name="brink_feedback_shake_setting_summary">Brinkを開いているときにスマートフォンを振ると、チームにメールできます</string>
+    <string name="brink_feedback_shake_title">フィードバックを送信しますか？</string>
+</resources>

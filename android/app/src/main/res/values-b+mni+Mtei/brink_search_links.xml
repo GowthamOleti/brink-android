@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ꯁꯣꯁꯤꯡ ꯊꯤꯕꯤꯌꯨ</string>
+    <string name="brink_search_ticker_rss">RSS ꯂꯤꯡꯀ ꯌꯥꯑꯣꯔꯣ</string>
+    <string name="brink_search_ticker_youtube">YouTube ꯂꯤꯡꯀ ꯌꯥꯑꯣꯔꯣ</string>
+    <string name="brink_search_ticker_spoken">ꯁꯣꯁꯤꯡ ꯊꯤꯕꯤꯌꯨ, RSS ꯂꯤꯡꯀ ꯑꯃꯥ ꯅꯇ꯭ꯔꯒꯥ YouTube ꯂꯤꯡꯀ ꯑꯃꯥ ꯌꯥꯑꯣꯔꯣ</string>
+    <string name="brink_link_finding_show">ꯁꯣ ꯐꯪꯈꯤꯕꯥ…</string>
+    <string name="brink_link_finding_youtube">YouTube ꯁꯣ ꯐꯪꯈꯤꯕꯥ…</string>
+    <string name="brink_link_add">ꯌꯥꯑꯣꯔꯣ</string>
+    <string name="brink_link_open">ꯐꯣꯡꯗꯣꯀꯔꯣ</string>
+    <string name="brink_link_adding">ꯌꯥꯑꯣꯔꯤ…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ꯂꯤꯡꯀ ꯑꯁꯤ ꯌꯥꯑꯣꯕꯥ ꯉꯃꯗ꯭ꯔꯦ</string>
+    <string name="brink_link_not_followable">ꯃꯁꯤ Brink ꯅꯥ ꯐꯣꯂꯣ ꯇꯧꯕꯥ ꯉꯃꯕꯥ ꯂꯤꯡꯀ ꯑꯃꯥ ꯑꯣꯏꯗ꯭ꯔꯦ꯫</string>
+    <string name="brink_link_unreachable">ꯂꯤꯡꯀ ꯑꯗꯨꯗꯥ ꯄꯥꯡꯕꯥ ꯑꯃꯇ꯭ꯇꯥ ꯂꯩꯗ꯭ꯔꯦ꯫ ꯃꯁꯤ ꯐꯪꯅꯥ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_link_offline">ꯑꯃꯨꯛꯇꯥ ꯀꯅꯦꯛꯇ ꯇꯧꯅꯥ, ꯂꯤꯡꯀ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_link_save_failed">Brink ꯅꯥ ꯐꯣꯂꯣ ꯑꯁꯤ ꯁꯦꯚ ꯇꯧꯕꯥ ꯉꯃꯗ꯭ꯔꯦ꯫ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_feed_password_required">ꯄꯥꯁꯑꯣꯌꯔ꯭ꯗ ꯐꯪꯕꯗꯥ</string>
+    <string name="brink_feed_password_required_body">ꯐꯤꯗ ꯑꯁꯤ ꯄꯥꯁꯑꯣꯌꯔ꯭ꯗꯅꯥ ꯔꯀ꯭ꯁꯥ ꯇꯧꯔꯤ꯫ ꯄꯥꯕ꯭ꯂꯤꯁꯔꯅꯥ ꯅꯍꯥꯛꯀꯤ ꯄꯤꯔꯕꯥ ꯌꯨꯖꯔꯅꯦꯃ ꯑꯃꯁꯨꯡ ꯄꯥꯁꯑꯣꯌꯔ꯭ꯗꯒꯥ ꯁꯥꯏꯅ ꯏꯅ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_feed_password_sign_in">ꯁꯥꯏꯅ ꯏꯅ</string>
+    <string name="brink_feed_password_title">ꯐꯤꯗ ꯑꯁꯤꯗꯥ ꯁꯥꯏꯅ ꯏꯅ ꯇꯧꯔꯣ</string>
+    <string name="brink_feed_password_body">Brink ꯅꯥ ꯃꯁꯤ ꯐꯣꯅ ꯑꯁꯤꯗꯥ ꯑꯃꯗꯒꯤ ꯊꯃ꯭ꯂꯤ ꯑꯃꯁꯨꯡ %1$s ꯗꯥ ꯑꯃꯗꯒꯤ ꯐꯥꯑꯣꯍꯅ꯭ꯂꯤ꯫</string>
+    <string name="brink_feed_password_username">ꯌꯨꯖꯔꯅꯦꯃ</string>
+    <string name="brink_feed_password_password">ꯄꯥꯁꯑꯣꯌꯔ꯭ꯗ</string>
+    <string name="brink_feed_password_rejected">ꯌꯨꯖꯔꯅꯦꯃ ꯑꯃꯁꯨꯡ ꯄꯥꯁꯑꯣꯌꯔ꯭ꯗ ꯑꯗꯨ ꯆꯠꯈ꯭ꯔꯦ꯫ ꯃꯁꯤ ꯐꯪꯅꯥ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_feed_password_not_saved">Brink ꯅꯥ ꯄꯥꯁꯑꯣꯌꯔ꯭ꯗ ꯁꯦꯚ ꯇꯧꯕꯥ ꯉꯃꯗ꯭ꯔꯦ꯫ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_youtube_load_failed">YouTube ꯂꯤꯡꯀ ꯑꯁꯤ ꯂꯣꯗ ꯇꯧꯕꯥ ꯉꯃꯗ꯭ꯔꯦ</string>
+    <string name="brink_youtube_add_failed">YouTube ꯁꯣ ꯑꯁꯤ ꯌꯥꯑꯣꯕꯥ ꯉꯃꯗ꯭ꯔꯦ</string>
+    <string name="brink_youtube_daily_limit_title">YouTube ꯌꯥꯑꯣꯕꯥ ꯃꯇꯃ ꯑꯃꯒꯥ ꯂꯩꯗ꯭ꯔꯦ</string>
+    <string name="brink_youtube_daily_limit">ꯃꯇꯨꯡꯗꯥ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_youtube_rate_limited">ꯃꯇꯃ ꯈꯨꯠꯇꯗꯥ YouTube ꯂꯨꯀꯑꯄ ꯌꯥꯝꯅꯥ ꯇꯧꯔꯦ꯫ ꯃꯤꯅꯤꯇ ꯑꯃꯥ ꯉꯥꯛꯂꯣ, ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_youtube_in_progress">Brink ꯅꯥ ꯍꯧꯖꯤꯀꯇꯥ ꯁꯣ ꯑꯁꯤ ꯊꯤꯕꯤ꯫ ꯃꯇꯨꯡꯗꯥ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_youtube_not_found">ꯂꯤꯡꯀ ꯐꯪꯅꯥ, ꯅꯇ꯭ꯔꯒꯥ YouTube ꯆ꯭ꯌꯥꯅꯦꯂ ꯂꯤꯡꯀ ꯑꯃꯥ ꯄꯦꯁ꯭ꯇ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_youtube_unavailable_now">YouTube ꯃꯇꯃ ꯑꯃꯒꯥ ꯂꯩꯗ꯭ꯔꯦ꯫ ꯑꯍꯥꯅꯕꯗꯥ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_youtube_offline">ꯑꯃꯨꯛꯇꯥ ꯀꯅꯦꯛꯇ ꯇꯧꯅꯥ, YouTube ꯂꯤꯡꯀ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯇꯧꯔꯣ꯫</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ꯚꯤꯗꯤꯑꯣ ꯑꯁꯤ ꯃꯁꯤꯒꯤ ꯄꯦꯖꯗꯥ ꯄ꯭ꯂꯦ ꯑꯣꯏ, ꯃꯔꯃꯗꯥ Up Nextꯗꯥ ꯌꯥꯑꯣꯕꯥ ꯌꯥꯗꯦ꯫</string>
+    <string name="brink_youtube_player_close">ꯚꯤꯗꯤꯑꯣ ꯀꯀꯂꯣ</string>
+    <string name="brink_youtube_player_error">ꯚꯤꯗꯤꯑꯣ ꯑꯁꯤ Brink ꯗꯥ ꯄ꯭ꯂꯦ ꯑꯣꯏꯗꯦ꯫</string>
+    <string name="brink_youtube_player_open_app">YouTube ꯗꯥ ꯐꯣꯡꯗꯣꯀꯔꯣ</string>
+    <string name="brink_search_top_result">ꯇꯄ ꯔꯤꯖꯥꯜꯇ</string>
+    <string name="brink_search_showing_for">“%1$s” ꯒꯤ ꯔꯤꯖꯥꯜꯇ ꯎꯔꯤ</string>
+    <string name="brink_search_use_spelling">ꯃꯁꯤ ꯁꯔꯨꯛꯂꯣ</string>
+    <string name="brink_design_search_more_shows">ꯁꯣ ꯑꯍꯥꯅꯕꯥ</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">བསམ་འཆར་སྐུར་རམ།</string>
+    <string name="brink_feedback_shake_body">ཁྱེད་ཀྱིས་བྱེད་བཞིན་པའི་དོན་དག་ Brink ཚོགས་ཆུང་ལ་གློག་འཕྲིན་གཏོང་། ཁྱེད་ཀྱི་ཐབས་འཕྲུལ། མཉེན་ཆས་ཐོན་རིམ། ཞིབ་བཤེར་ཡིག་ཆ་རྣམས་རང་འགུལ་གྱིས་སྣོན་པ་ཡིན། སྒྲིག་སྟངས་ → རོགས་པ་དང་བསམ་འཆར་ནང་འགུལ་སྐྱོད་ཁ་བརྒྱབ་ཆོག</string>
+    <string name="brink_feedback_send">བསམ་འཆར་སྐུར།</string>
+    <string name="brink_feedback_email">གློག་འཕྲིན་གྱིས་བསམ་འཆར་སྐུར།</string>
+    <string name="brink_feedback_email_summary">ཁྱེད་ཀྱི་ཐབས་འཕྲུལ་དང་ཐོན་རིམ། ཞིབ་བཤེར་བཅས་ %1$s ལ་འབྲི།</string>
+    <string name="brink_feedback_shake_setting">འགུལ་ནས་བསམ་འཆར་སྐུར།</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ཕྱེ་བའི་སྐབས་ཁ་པར་འགུལ་ནས་ཚོགས་ཆུང་ལ་གློག་འཕྲིན་གཏོང་།</string>
+    <string name="brink_feedback_no_mail_app">གློག་འཕྲིན་མཉེན་ཆས་རྙེད་མ་སོང་། %1$s ལ་འབྲི།</string>
+</resources>

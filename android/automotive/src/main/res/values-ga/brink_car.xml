@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Níl sioncronú leabharlainne Google ar fáil sa tógáil seo.</string>
+    <string name="brink_car_sync_description">Úsáid an cuntas Google céanna agus atá ar do ghuthán chun do phodchraoltaí, do sheinmliostaí agus do dhul chun cinn éisteachta a shioncronú.</string>
+    <string name="brink_car_opml_link">Nasc HTTPS chuig comhad OPML</string>
+</resources>

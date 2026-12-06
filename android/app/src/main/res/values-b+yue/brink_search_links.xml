@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">更多節目</string>
+    <string name="brink_feed_password_body">Brink 只會將呢啲資料存喺呢部手機，同埋只會傳送畀 %1$s。</string>
+    <string name="brink_feed_password_not_saved">Brink 儲存唔到密碼。請再試一次。</string>
+    <string name="brink_feed_password_password">密碼</string>
+    <string name="brink_feed_password_rejected">用戶名稱或者密碼唔啱。請檢查後再試一次。</string>
+    <string name="brink_feed_password_required">需要密碼</string>
+    <string name="brink_feed_password_required_body">呢個訂閱源有密碼保護。請用發佈者畀你嘅用戶名稱同密碼登入。</string>
+    <string name="brink_feed_password_sign_in">登入</string>
+    <string name="brink_feed_password_title">登入呢個訂閱源</string>
+    <string name="brink_feed_password_username">用戶名稱</string>
+    <string name="brink_link_add">加入</string>
+    <string name="brink_link_add_failed">加入唔到呢個連結</string>
+    <string name="brink_link_adding">加入緊…</string>
+    <string name="brink_link_finding_show">搵緊節目…</string>
+    <string name="brink_link_finding_youtube">搵緊 YouTube 節目…</string>
+    <string name="brink_link_not_followable">呢個似乎唔係 Brink 可以追蹤嘅連結。</string>
+    <string name="brink_link_offline">請重新連線，然後再試呢個連結。</string>
+    <string name="brink_link_open">開啟</string>
+    <string name="brink_link_save_failed">Brink 儲存唔到呢個追蹤。請再試一次。</string>
+    <string name="brink_link_unreachable">嗰個連結入面冇可以讀取嘅內容。請檢查後再試一次。</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">「%1$s」嘅搜尋結果</string>
+    <string name="brink_search_ticker_rss">加入 RSS 連結</string>
+    <string name="brink_search_ticker_shows">搜尋節目</string>
+    <string name="brink_search_ticker_spoken">搜尋節目、加入 RSS 連結或者加入 YouTube 連結</string>
+    <string name="brink_search_ticker_youtube">加入 YouTube 連結</string>
+    <string name="brink_search_top_result">最佳結果</string>
+    <string name="brink_search_use_spelling">用呢個</string>
+    <string name="brink_youtube_add_failed">加入唔到呢個 YouTube 節目</string>
+    <string name="brink_youtube_daily_limit">請稍後再試。</string>
+    <string name="brink_youtube_daily_limit_title">暫時加入唔到 YouTube 內容</string>
+    <string name="brink_youtube_in_progress">Brink 仲喺度搵呢個節目。請稍後再試。</string>
+    <string name="brink_youtube_load_failed">載入唔到呢個 YouTube 連結</string>
+    <string name="brink_youtube_not_found">請檢查連結，或者貼上另一個 YouTube 頻道連結。</string>
+    <string name="brink_youtube_offline">請重新連線，然後再試呢個 YouTube 連結。</string>
+    <string name="brink_youtube_player_close">關閉影片</string>
+    <string name="brink_youtube_player_error">呢段影片喺 Brink 播放唔到。</string>
+    <string name="brink_youtube_player_open_app">喺 YouTube 開啟</string>
+    <string name="brink_youtube_rate_limited">短時間內 YouTube 查詢太多。請等幾分鐘再試。</string>
+    <string name="brink_youtube_unavailable_now">YouTube 暫時用唔到。請稍後再試。</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube 影片喺佢自己嘅頁面播放，所以加入唔到待播清單。</string>
+</resources>

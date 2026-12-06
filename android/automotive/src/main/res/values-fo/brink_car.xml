@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google bókasavnssamstilling er ikki tøk í hesi útgávuni.</string>
+    <string name="brink_car_sync_description">Brúka sama Google-kontu sum í telefonini fyri at samstilla podcast, spælilistar og lurtingarframgongd tína.</string>
+    <string name="brink_car_opml_link">HTTPS-leinkja til OPML-fílu</string>
+</resources>

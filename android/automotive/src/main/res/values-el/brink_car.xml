@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Ο συγχρονισμός βιβλιοθήκης με την Google δεν είναι διαθέσιμος σε αυτήν την έκδοση.</string>
+    <string name="brink_car_sync_description">Χρησιμοποιήστε τον ίδιο λογαριασμό Google με αυτόν του τηλεφώνου σας για να συγχρονίσετε τα podcast, τις λίστες αναπαραγωγής και την πρόοδο ακρόασής σας.</string>
+    <string name="brink_car_opml_link">Σύνδεσμος HTTPS προς αρχείο OPML</string>
+</resources>

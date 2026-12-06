@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Слушани подкасти</string>
+    <string name="brink_stats_daily_average">Дневни просек</string>
+    <string name="brink_stats_top_shows">Најбољи подкасти</string>
+    <string name="brink_stats_top_shows_kept">Ове и прошле године</string>
+    <string name="brink_stats_activity">Активност слушања</string>
+    <string name="brink_stats_current_streak">Тренутни низ</string>
+    <string name="brink_stats_best_streak">Најбољи низ</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d дан</item>
+        <item quantity="few">%d дана</item>
+        <item quantity="other">%d дана</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Дневно слушање у %1$d.</string>
+    <string name="brink_stats_heatmap_less">Мање</string>
+    <string name="brink_stats_heatmap_more">Више</string>
+    <string name="brink_stats_rhythm">Ритам слушања</string>
+    <string name="brink_stats_rhythm_months">Месеци</string>
+    <string name="brink_stats_rhythm_weekdays">Дани у недељи</string>
+    <string name="brink_stats_by_month">Слушање по месецима</string>
+    <string name="brink_stats_busiest_month">Најактивнији месец: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Последњих 12 месеци</string>
+    <string name="brink_stats_rhythm_top_month">Најактивнији месец</string>
+    <string name="brink_stats_rhythm_top_day">Најактивнији дан</string>
+    <string name="brink_stats_by_weekday">Слушање по данима у недељи</string>
+    <string name="brink_stats_top_weekday">Највише слушања: %1$s</string>
+    <string name="brink_stats_genres">Шта слушате</string>
+    <string name="brink_stats_genres_description">Слушање по жанру</string>
+    <string name="brink_stats_genre_other">Остало</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Образац слушања</string>
+    <string name="brink_stats_pattern_familiar">Познат глас</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% вашег слушања отишло је на %2$s.</string>
+    <string name="brink_stats_pattern_wide">Широка ротација</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Слушали сте %d подкаст, без одређеног омиљеног.</item>
+        <item quantity="few">Прелазили сте међу %d подкаста без омиљеног.</item>
+        <item quantity="other">Прелазили сте међу %d подкаста без омиљеног.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Стабилна навика</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">У најбољем периоду слушали сте %d дан заредом.</item>
+        <item quantity="few">У најбољем периоду слушали сте %d дана заредом.</item>
+        <item quantity="other">У најбољем периоду слушали сте %d дана заредом.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Викенд ритам</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% вашег слушања пало је на суботу или недељу.</string>
+    <string name="brink_stats_pattern_week">Током недеље</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Слушали сте %d дан у недељи.</item>
+        <item quantity="few">Слушали сте %d различита дана у недељи.</item>
+        <item quantity="other">Слушали сте %d различитих дана у недељи.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Фокус на: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% вашег слушања било је: %2$s.</string>
+    <string name="brink_stats_pattern_long">Сезона дугих формата</string>
+    <string name="brink_stats_pattern_long_detail">%1$s слушања, и даље траје.</string>
+    <string name="brink_stats_pattern_shape">Још се обликује</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Досад %2$s, из %1$d подкаста.</item>
+        <item quantity="few">Досад %2$s, из %1$d подкаста.</item>
+        <item quantity="other">Досад %2$s, из %1$d подкаста.</item>
+    </plurals>
+</resources>

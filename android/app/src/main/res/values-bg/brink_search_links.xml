@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Търси предавания</string>
+    <string name="brink_search_ticker_rss">Добави RSS връзка</string>
+    <string name="brink_search_ticker_youtube">Добави връзка към YouTube</string>
+    <string name="brink_search_ticker_spoken">Търси предавания, добави RSS връзка или връзка към YouTube</string>
+    <string name="brink_link_finding_show">Търсене на предаване…</string>
+    <string name="brink_link_finding_youtube">Търсене на предаване от YouTube…</string>
+    <string name="brink_link_add">Добави</string>
+    <string name="brink_link_open">Отвори</string>
+    <string name="brink_link_adding">Добавяне…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Тази връзка не можа да се добави</string>
+    <string name="brink_link_not_followable">Това не прилича на връзка, която Brink може да следва.</string>
+    <string name="brink_link_unreachable">На тази връзка няма нищо четимо. Провери я и опитай пак.</string>
+    <string name="brink_link_offline">Свържи се отново и опитай тази връзка пак.</string>
+    <string name="brink_link_save_failed">Brink не успя да запази това следване. Опитай отново.</string>
+    <string name="brink_feed_password_required">Нужна е парола</string>
+    <string name="brink_feed_password_required_body">Този фийд е защитен с парола. Влез с потребителското име и паролата, които ти е дал издателят.</string>
+    <string name="brink_feed_password_sign_in">Влез</string>
+    <string name="brink_feed_password_title">Влез в този фийд</string>
+    <string name="brink_feed_password_body">Brink ги пази само на този телефон и ги изпраща само до %1$s.</string>
+    <string name="brink_feed_password_username">Потребителско име</string>
+    <string name="brink_feed_password_password">Парола</string>
+    <string name="brink_feed_password_rejected">Това потребителско име и парола не проработиха. Провери ги и опитай пак.</string>
+    <string name="brink_feed_password_not_saved">Brink не успя да запази паролата. Опитай отново.</string>
+    <string name="brink_youtube_load_failed">Тази връзка към YouTube не можа да се зареди</string>
+    <string name="brink_youtube_add_failed">Това предаване от YouTube не можа да се добави</string>
+    <string name="brink_youtube_daily_limit_title">Добавянията от YouTube временно не са налични</string>
+    <string name="brink_youtube_daily_limit">Опитай отново по-късно.</string>
+    <string name="brink_youtube_rate_limited">Твърде много търсения в YouTube за кратко време. Изчакай няколко минути и опитай пак.</string>
+    <string name="brink_youtube_in_progress">Brink все още търси това предаване. Опитай пак след малко.</string>
+    <string name="brink_youtube_not_found">Провери връзката или постави друга връзка към канал в YouTube.</string>
+    <string name="brink_youtube_unavailable_now">YouTube временно не е наличен. Опитай пак след малко.</string>
+    <string name="brink_youtube_offline">Свържи се отново и опитай тази връзка към YouTube пак.</string>
+    <string name="brink_youtube_up_next_unsupported">Видеоклиповете от YouTube се пускат на собствената си страница, затова не могат да влязат в Следващи.</string>
+    <string name="brink_youtube_player_close">Затвори видеото</string>
+    <string name="brink_youtube_player_error">Това видео не може да се пусне в Brink.</string>
+    <string name="brink_youtube_player_open_app">Отвори в YouTube</string>
+    <string name="brink_search_top_result">Най-добър резултат</string>
+    <string name="brink_search_showing_for">Показване на резултати за „%1$s“</string>
+    <string name="brink_search_use_spelling">Използвай това</string>
+    <string name="brink_design_search_more_shows">Още предавания</string>
+</resources>

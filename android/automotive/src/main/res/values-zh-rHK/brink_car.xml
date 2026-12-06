@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">此版本無法使用 Google 媒體庫同步功能。</string>
+    <string name="brink_car_sync_description">使用與手機相同的 Google 帳戶，同步你的播客、播放清單和收聽進度。</string>
+    <string name="brink_car_opml_link">OPML 檔案的 HTTPS 連結</string>
+</resources>

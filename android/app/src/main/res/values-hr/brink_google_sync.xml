@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Spremi kopiju kad god želiš ili odaberi spremljenu verziju za vraćanje.</string>
+    <string name="brink_drive_connected">Drive je povezan</string>
+    <string name="brink_drive_not_connected">Drive je odspojen</string>
+    <string name="brink_drive_saved_versions">Spremljene verzije</string>
+    <string name="brink_drive_source_drive">Sigurnosna kopija na Google Driveu</string>
+    <string name="brink_drive_source_manual">Ručna sigurnosna kopija</string>
+    <string name="brink_drive_source_scheduled">Zakazana sigurnosna kopija</string>
+    <string name="brink_drive_source_sync">Prethodna sinkronizacija medijateke s Googleom</string>
+    <string name="brink_drive_disconnect_detail">Spremljene verzije ostaju na Google Driveu.</string>
+</resources>

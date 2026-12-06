@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Máis podcasts</string>
+    <string name="brink_feed_password_body">Brink gárdaos só neste teléfono e envíaos unicamente a %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink non puido gardar o contrasinal. Téntao de novo.</string>
+    <string name="brink_feed_password_password">Contrasinal</string>
+    <string name="brink_feed_password_rejected">Ese nome de usuario e ese contrasinal non funcionaron. Revisaos e téntao de novo.</string>
+    <string name="brink_feed_password_required">Fai falta un contrasinal</string>
+    <string name="brink_feed_password_required_body">Este feed está protexido con contrasinal. Inicia sesión co nome de usuario e o contrasinal que che deu o editor.</string>
+    <string name="brink_feed_password_sign_in">Iniciar sesión</string>
+    <string name="brink_feed_password_title">Inicia sesión neste feed</string>
+    <string name="brink_feed_password_username">Nome de usuario</string>
+    <string name="brink_link_add">Engadir</string>
+    <string name="brink_link_add_failed">Non se puido engadir esta ligazón</string>
+    <string name="brink_link_adding">Engadindo…</string>
+    <string name="brink_link_finding_show">Buscando o podcast…</string>
+    <string name="brink_link_finding_youtube">Buscando o podcast de YouTube…</string>
+    <string name="brink_link_not_followable">Esa non parece unha ligazón que Brink poida seguir.</string>
+    <string name="brink_link_offline">Volve conectarte e proba esta ligazón de novo.</string>
+    <string name="brink_link_open">Abrir</string>
+    <string name="brink_link_save_failed">Brink non puido gardar este seguimento. Téntao de novo.</string>
+    <string name="brink_link_unreachable">Non hai nada lexible nesa ligazón. Revísaa e téntao de novo.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Mostrando resultados para «%1$s»</string>
+    <string name="brink_search_ticker_rss">Engadir ligazón RSS</string>
+    <string name="brink_search_ticker_shows">Buscar podcasts</string>
+    <string name="brink_search_ticker_spoken">Busca podcasts, engade unha ligazón RSS ou unha ligazón de YouTube</string>
+    <string name="brink_search_ticker_youtube">Engadir ligazón de YouTube</string>
+    <string name="brink_search_top_result">Mellor resultado</string>
+    <string name="brink_search_use_spelling">Usar este</string>
+    <string name="brink_youtube_add_failed">Non se puido engadir este podcast de YouTube</string>
+    <string name="brink_youtube_daily_limit">Téntao de novo máis tarde.</string>
+    <string name="brink_youtube_daily_limit_title">As altas de YouTube non están dispoñibles temporalmente</string>
+    <string name="brink_youtube_in_progress">Brink aínda está a buscar este podcast. Téntao de novo nun momento.</string>
+    <string name="brink_youtube_load_failed">Non se puido cargar esta ligazón de YouTube</string>
+    <string name="brink_youtube_not_found">Comproba a ligazón ou pega a ligazón doutra canle de YouTube.</string>
+    <string name="brink_youtube_offline">Volve conectarte e proba esta ligazón de YouTube de novo.</string>
+    <string name="brink_youtube_player_close">Pechar vídeo</string>
+    <string name="brink_youtube_player_error">Este vídeo non se pode reproducir en Brink.</string>
+    <string name="brink_youtube_player_open_app">Abrir en YouTube</string>
+    <string name="brink_youtube_rate_limited">Demasiadas consultas a YouTube en pouco tempo. Agarda uns minutos e téntao de novo.</string>
+    <string name="brink_youtube_unavailable_now">YouTube non está dispoñible temporalmente. Téntao de novo nun momento.</string>
+    <string name="brink_youtube_up_next_unsupported">Os vídeos de YouTube reprodúcense na súa propia páxina, así que non poden unirse a A continuación.</string>
+</resources>

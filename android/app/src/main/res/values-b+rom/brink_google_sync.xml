@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Garav ekh kopia kana kameś, vaj alosar garado verzia te anes pale.</string>
+    <string name="brink_drive_connected">O Drive ćhido</string>
+    <string name="brink_drive_not_connected">O Drive na si ćhido</string>
+    <string name="brink_drive_saved_versions">Garade verzie</string>
+    <string name="brink_drive_source_drive">Backup ando Google Drive</string>
+    <string name="brink_drive_source_manual">Manuali backup</string>
+    <string name="brink_drive_source_scheduled">Planirimo backup</string>
+    <string name="brink_drive_source_sync">Purano sync e Google bibliotèkako</string>
+    <string name="brink_drive_disconnect_detail">E garade verzie ačhon ando Google Drive.</string>
+</resources>

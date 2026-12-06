@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Feedback thawn?</string>
+    <string name="brink_feedback_shake_body">I thil tih mek chungchang Brink team hnenah email rawh. I device, app build leh diagnostics file te hi i tan belh a ni. Settings → Help &amp; feedback-ah tawlh hi tihtawp theih a ni.</string>
+    <string name="brink_feedback_send">Feedback thawn</string>
+    <string name="brink_feedback_email">Feedback email</string>
+    <string name="brink_feedback_email_summary">Device, build leh diagnostics nen %1$s hnenah ziak rawh</string>
+    <string name="brink_feedback_shake_setting">Feedback thawn nan tawlh rawh</string>
+    <string name="brink_feedback_shake_setting_summary">Brink hawng laiin i phone tawlh la team hnenah email rawh</string>
+    <string name="brink_feedback_no_mail_app">Email app hmuh a ni lo. %1$s hnenah ziak rawh</string>
+</resources>

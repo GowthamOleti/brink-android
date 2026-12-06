@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ส่งความคิดเห็นทางอีเมล</string>
+    <string name="brink_feedback_email_summary">เขียนถึง %1$s พร้อมแนบข้อมูลอุปกรณ์ บิลด์ และการวินิจฉัย</string>
+    <string name="brink_feedback_no_mail_app">ไม่พบแอปอีเมล เขียนถึง %1$s</string>
+    <string name="brink_feedback_send">ส่งความคิดเห็น</string>
+    <string name="brink_feedback_shake_body">ส่งอีเมลถึงทีม Brink เกี่ยวกับสิ่งที่คุณกำลังทำอยู่ เราจะแนบข้อมูลอุปกรณ์ บิลด์ของแอป และไฟล์การวินิจฉัยให้ คุณปิดการเขย่าได้ที่การตั้งค่า → ความช่วยเหลือและความคิดเห็น</string>
+    <string name="brink_feedback_shake_setting">เขย่าเพื่อส่งความคิดเห็น</string>
+    <string name="brink_feedback_shake_setting_summary">เขย่าโทรศัพท์ขณะเปิด Brink เพื่อส่งอีเมลถึงทีม</string>
+    <string name="brink_feedback_shake_title">ส่งความคิดเห็นไหม</string>
+</resources>

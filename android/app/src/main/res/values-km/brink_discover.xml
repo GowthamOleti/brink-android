@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">ពិសេស</string>
+    <string name="brink_discover_trending">កំពុងពេញនិយម</string>
+    <string name="brink_discover_most_popular">ពេញនិយមបំផុតនៅ %1$s</string>
+    <string name="brink_discover_select_region">ជ្រើសរើសតំបន់មាតិកា</string>
+    <string name="brink_discover_clear_category">សម្អាតប្រភេទ</string>
+    <string name="brink_discover_show_all">បង្ហាញទាំងអស់</string>
+</resources>

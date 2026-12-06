@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Neħħi l-kategorija</string>
+    <string name="brink_discover_featured">Magħżul</string>
+    <string name="brink_discover_most_popular">L-aktar popolari fi %1$s</string>
+    <string name="brink_discover_select_region">Agħżel ir-reġjun tal-kontenut</string>
+    <string name="brink_discover_show_all">Uri kollox</string>
+    <string name="brink_discover_trending">Trending</string>
+</resources>

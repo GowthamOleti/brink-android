@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Logget på med Apple</string>
     <string name="brink_link_checking_apple">Kontrollerer påloggingen med Apple…</string>
     <string name="brink_link_verify_apple">Kontroller påloggingen med Apple</string>
+    <string name="brink_drive_connected">Drive er koblet til</string>
+    <string name="brink_drive_disconnect_detail">Lagrede versjoner blir værende i Google Drive.</string>
+    <string name="brink_drive_manual_detail">Lagre en kopi når du vil, eller velg en lagret versjon å gjenopprette.</string>
+    <string name="brink_drive_not_connected">Drive er frakoblet</string>
+    <string name="brink_drive_saved_versions">Lagrede versjoner</string>
+    <string name="brink_drive_source_drive">Sikkerhetskopi i Google Drive</string>
+    <string name="brink_drive_source_manual">Manuell sikkerhetskopi</string>
+    <string name="brink_drive_source_scheduled">Planlagt sikkerhetskopi</string>
+    <string name="brink_drive_source_sync">Forrige Google-biblioteksynkronisering</string>
 </resources>

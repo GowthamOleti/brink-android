@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">សមកាលកម្មបណ្ណាល័យ Google មិនមានក្នុងកំណែនេះទេ។</string>
+    <string name="brink_car_sync_description">ប្រើគណនី Google ដូចគ្នានឹងនៅលើទូរសព្ទរបស់អ្នក ដើម្បីធ្វើសមកាលកម្មផតខាស បញ្ជីចាក់ និងវឌ្ឍនភាពនៃការស្តាប់របស់អ្នក។</string>
+    <string name="brink_car_opml_link">តំណ HTTPS ទៅឯកសារ OPML</string>
+</resources>

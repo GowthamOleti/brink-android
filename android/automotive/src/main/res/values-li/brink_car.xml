@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google-bibliotheeksynchronisatie is neet beschikbaar in dees build.</string>
+    <string name="brink_car_sync_description">Gebroek same Google-account as op diene telefoon om diene podcasts, speelliste en luusterveurtgang te synchronisere.</string>
+    <string name="brink_car_opml_link">HTTPS-link nao \'n OPML-bestandj</string>
+</resources>

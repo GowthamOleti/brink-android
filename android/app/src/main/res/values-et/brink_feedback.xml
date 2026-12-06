@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Kas saata tagasisidet?</string>
+    <string name="brink_feedback_shake_body">Kirjuta Brinki meeskonnale, mida sa tegid. Sinu seade, rakenduse järk ja diagnostikafail lisatakse automaatselt. Raputamise saad välja lülitada menüüs Seaded → Abi ja tagasiside.</string>
+    <string name="brink_feedback_send">Saada tagasisidet</string>
+    <string name="brink_feedback_email">Saada tagasiside e-postiga</string>
+    <string name="brink_feedback_email_summary">Kirjuta aadressile %1$s koos lisatud seadme, järgu ja diagnostikaga</string>
+    <string name="brink_feedback_shake_setting">Raputa tagasiside saatmiseks</string>
+    <string name="brink_feedback_shake_setting_summary">Raputa telefoni, kui Brink on avatud, et meeskonnale e-kiri saata</string>
+    <string name="brink_feedback_no_mail_app">E-posti rakendust ei leitud. Kirjuta aadressile %1$s</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Подкасттарды издөө</string>
+    <string name="brink_search_ticker_rss">RSS шилтемесин кошуу</string>
+    <string name="brink_search_ticker_youtube">YouTube шилтемесин кошуу</string>
+    <string name="brink_search_ticker_spoken">Подкасттарды издеңиз, RSS шилтемесин же YouTube шилтемесин кошуңуз</string>
+    <string name="brink_link_finding_show">Подкаст изделүүдө…</string>
+    <string name="brink_link_finding_youtube">YouTube подкасты изделүүдө…</string>
+    <string name="brink_link_add">Кошуу</string>
+    <string name="brink_link_open">Ачуу</string>
+    <string name="brink_link_adding">Кошулууда…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Бул шилтемени кошуу мүмкүн болгон жок</string>
+    <string name="brink_link_not_followable">Бул Brink көз сала турган шилтемеге окшобойт.</string>
+    <string name="brink_link_unreachable">Ал шилтемеде окула турган эч нерсе жок. Текшерип, кайра аракет кылыңыз.</string>
+    <string name="brink_link_offline">Кайра туташып, бул шилтемени дагы бир жолу аракет кылыңыз.</string>
+    <string name="brink_link_save_failed">Brink бул көз салууну сактай алган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_feed_password_required">Сырсөз талап кылынат</string>
+    <string name="brink_feed_password_required_body">Бул лента сырсөз менен корголгон. Басып чыгаруучу берген колдонуучу аты жана сырсөз менен кириңиз.</string>
+    <string name="brink_feed_password_sign_in">Кирүү</string>
+    <string name="brink_feed_password_title">Бул лентага кирүү</string>
+    <string name="brink_feed_password_body">Brink булардын баарын бул телефондо гана сактайт жана %1$s дарегине гана жиберет.</string>
+    <string name="brink_feed_password_username">Колдонуучу аты</string>
+    <string name="brink_feed_password_password">Сырсөз</string>
+    <string name="brink_feed_password_rejected">Ал колдонуучу аты жана сырсөз иштеген жок. Текшерип, кайра аракет кылыңыз.</string>
+    <string name="brink_feed_password_not_saved">Brink сырсөздү сактай алган жок. Кайра аракет кылыңыз.</string>
+    <string name="brink_youtube_load_failed">Бул YouTube шилтемеси жүктөлгөн жок</string>
+    <string name="brink_youtube_add_failed">Бул YouTube подкастын кошуу мүмкүн болгон жок</string>
+    <string name="brink_youtube_daily_limit_title">YouTube кошуулары убактылуу жеткиликсиз</string>
+    <string name="brink_youtube_daily_limit">Кийинчерээк кайра аракет кылыңыз.</string>
+    <string name="brink_youtube_rate_limited">Кыска убакытта YouTube\'да өтө көп издөө болду. Бир нече мүнөт күтүп, кайра аракет кылыңыз.</string>
+    <string name="brink_youtube_in_progress">Brink бул подкастты дагы эле издеп жатат. Бир аздан кийин кайра аракет кылыңыз.</string>
+    <string name="brink_youtube_not_found">Шилтемени текшериңиз же башка YouTube каналынын шилтемесин чаптаңыз.</string>
+    <string name="brink_youtube_unavailable_now">YouTube убактылуу жеткиликсиз. Бир аздан кийин кайра аракет кылыңыз.</string>
+    <string name="brink_youtube_offline">Кайра туташып, бул YouTube шилтемесин дагы бир жолу аракет кылыңыз.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube видеолору өз баракчасында ойнойт, ошондуктан Кийинкиге кошула албайт.</string>
+    <string name="brink_youtube_player_close">Видеону жабуу</string>
+    <string name="brink_youtube_player_error">Бул видеону Brink\'те ойнотуу мүмкүн эмес.</string>
+    <string name="brink_youtube_player_open_app">YouTube\'да ачуу</string>
+    <string name="brink_search_top_result">Эң мыкты жыйынтык</string>
+    <string name="brink_search_showing_for">«%1$s» боюнча жыйынтыктар көрсөтүлүүдө</string>
+    <string name="brink_search_use_spelling">Муну колдонуу</string>
+    <string name="brink_design_search_more_shows">Дагы подкасттар</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google номын сангийн синк энэ бүтээцэд боломжгүй байна.</string>
+    <string name="brink_car_sync_description">Подкаст, тоглуулах жагсаалт болон сонсолтын явцаа синк хийхийн тулд утсандаа ашигладаг Google бүртгэлээ ашиглана уу.</string>
+    <string name="brink_car_opml_link">OPML файлын HTTPS холбоос</string>
+</resources>

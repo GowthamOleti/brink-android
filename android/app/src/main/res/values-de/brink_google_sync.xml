@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Mit Apple angemeldet</string>
     <string name="brink_link_checking_apple">Apple-Anmeldung wird geprüft…</string>
     <string name="brink_link_verify_apple">Apple-Anmeldung prüfen</string>
+    <string name="brink_drive_connected">Drive verbunden</string>
+    <string name="brink_drive_disconnect_detail">Gespeicherte Versionen bleiben in Google Drive erhalten.</string>
+    <string name="brink_drive_manual_detail">Speichern Sie jederzeit eine Kopie oder wählen Sie eine gespeicherte Version zum Wiederherstellen aus.</string>
+    <string name="brink_drive_not_connected">Drive getrennt</string>
+    <string name="brink_drive_saved_versions">Gespeicherte Versionen</string>
+    <string name="brink_drive_source_drive">Google-Drive-Sicherung</string>
+    <string name="brink_drive_source_manual">Manuelle Sicherung</string>
+    <string name="brink_drive_source_scheduled">Geplante Sicherung</string>
+    <string name="brink_drive_source_sync">Frühere Google-Bibliothekssynchronisierung</string>
 </resources>

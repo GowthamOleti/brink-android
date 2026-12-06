@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive csatlakoztatva</string>
+    <string name="brink_drive_disconnect_detail">A mentett verziók megmaradnak a Google Drive-on.</string>
+    <string name="brink_drive_manual_detail">Bármikor készíthetsz másolatot, vagy választhatsz egy mentett verziót a visszaállításhoz.</string>
+    <string name="brink_drive_not_connected">Drive leválasztva</string>
+    <string name="brink_drive_saved_versions">Mentett verziók</string>
+    <string name="brink_drive_source_drive">Google Drive-mentés</string>
+    <string name="brink_drive_source_manual">Kézi mentés</string>
+    <string name="brink_drive_source_scheduled">Ütemezett mentés</string>
+    <string name="brink_drive_source_sync">Korábbi Google-könyvtárszinkron</string>
+</resources>

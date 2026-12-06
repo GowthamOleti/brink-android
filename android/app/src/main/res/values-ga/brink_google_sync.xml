@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Sábháil cóip aon uair a roghnaíonn tú, nó roghnaigh leagan sábháilte le hathchóiriú.</string>
+    <string name="brink_drive_connected">Drive ceangailte</string>
+    <string name="brink_drive_not_connected">Drive dícheangailte</string>
+    <string name="brink_drive_saved_versions">Leaganacha sábháilte</string>
+    <string name="brink_drive_source_drive">Cúltaca Google Drive</string>
+    <string name="brink_drive_source_manual">Cúltaca de láimh</string>
+    <string name="brink_drive_source_scheduled">Cúltaca sceidealaithe</string>
+    <string name="brink_drive_source_sync">Sioncronú leabharlainne Google roimhe seo</string>
+    <string name="brink_drive_disconnect_detail">Fanfaidh na leaganacha sábháilte in Google Drive.</string>
+</resources>

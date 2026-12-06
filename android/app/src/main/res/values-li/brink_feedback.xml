@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Feedback mèle</string>
+    <string name="brink_feedback_email_summary">Sjrief nao %1$s, mit uur apparaat, build en diagnose derbie</string>
+    <string name="brink_feedback_no_mail_app">Gein e-mailapp gevónje. Sjrief nao %1$s</string>
+    <string name="brink_feedback_send">Feedback sjtuure</string>
+    <string name="brink_feedback_shake_body">Mail \'t Brink-team euver wat ze aan \'t doon woort. Uur apparaat, appbuild en \'n diagnosebestand waere vör uch toegevoeg. Ze kinne sjödde oetzètte in Instellinge → Help en feedback.</string>
+    <string name="brink_feedback_shake_setting">Sjödde um feedback te sjtuure</string>
+    <string name="brink_feedback_shake_setting_summary">Sjöd uur telefoon terwiel Brink open is um \'t team te mèle</string>
+    <string name="brink_feedback_shake_title">Feedback sjtuure?</string>
+</resources>

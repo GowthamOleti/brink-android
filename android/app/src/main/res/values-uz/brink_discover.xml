@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Tavsiya etilgan</string>
+    <string name="brink_discover_trending">Trenddagi</string>
+    <string name="brink_discover_most_popular">%1$s’da eng mashhur</string>
+    <string name="brink_discover_select_region">Kontent hududini tanlang</string>
+    <string name="brink_discover_clear_category">Turkumni tozalash</string>
+    <string name="brink_discover_show_all">Hammasini ko‘rsatish</string>
+</resources>

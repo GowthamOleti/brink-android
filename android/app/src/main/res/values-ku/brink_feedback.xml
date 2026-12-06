@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Bersiv bişîne?</string>
+    <string name="brink_feedback_shake_body">Bi tîma Brink re li ser tiştê ku te dikir bi e-peyamê têkilî daynî. Cîhaz, buildê appê û pelekî teşhîsê ji bo te têne zêdekirin. Tu dikarî dilerizandinê di Mîheng → Alîkarî û bersiv de vemirînî.</string>
+    <string name="brink_feedback_send">Bersivê bişîne</string>
+    <string name="brink_feedback_email">Bersivê bi e-peyamê bişîne</string>
+    <string name="brink_feedback_email_summary">Ji %1$s re binivîse, cîhaz, build û teşhîs têne zêdekirin</string>
+    <string name="brink_feedback_shake_setting">Ji bo şandina bersivê bilerizîne</string>
+    <string name="brink_feedback_shake_setting_summary">Dema Brink vekirî ye têlefona xwe bilerizîne da ku e-peyamê ji tîmê re bişînî</string>
+    <string name="brink_feedback_no_mail_app">Appa e-peyamê nehat dîtin. Ji %1$s re binivîse</string>
+</resources>

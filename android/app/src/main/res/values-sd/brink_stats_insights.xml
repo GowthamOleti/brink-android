@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">ٻڌل شو</string>
+    <string name="brink_stats_daily_average">روزاني سراسري</string>
+    <string name="brink_stats_top_shows">مٿيان شو</string>
+    <string name="brink_stats_top_shows_kept">هن سال ۽ گذريل سال ۾</string>
+    <string name="brink_stats_activity">ٻڌڻ جي سرگرمي</string>
+    <string name="brink_stats_current_streak">موجوده لڪير</string>
+    <string name="brink_stats_best_streak">بهترين لڪير</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ڏينهن</item>
+        <item quantity="other">%d ڏينهن</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d ۾ روزاني ٻڌڻ</string>
+    <string name="brink_stats_heatmap_less">گهٽ</string>
+    <string name="brink_stats_heatmap_more">وڌيڪ</string>
+    <string name="brink_stats_rhythm">ٻڌڻ جو انداز</string>
+    <string name="brink_stats_rhythm_months">مهينا</string>
+    <string name="brink_stats_rhythm_weekdays">هفتي جا ڏينهن</string>
+    <string name="brink_stats_by_month">مهيني موجب ٻڌڻ</string>
+    <string name="brink_stats_busiest_month">سڀ کان مصروف مهينو: %1$s، %2$s</string>
+    <string name="brink_stats_last_12_months">گذريل 12 مهينا</string>
+    <string name="brink_stats_rhythm_top_month">سڀ کان مصروف مهينو</string>
+    <string name="brink_stats_rhythm_top_day">سڀ کان مصروف ڏينهن</string>
+    <string name="brink_stats_by_weekday">هفتي جي ڏينهن موجب ٻڌڻ</string>
+    <string name="brink_stats_top_weekday">%1$s تي سڀ کان وڌيڪ ٻڌو</string>
+    <string name="brink_stats_genres">توهان ڇا ٻڌو ٿا</string>
+    <string name="brink_stats_genres_description">صنف موجب ٻڌڻ</string>
+    <string name="brink_stats_genre_other">ٻيو</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">ٻڌڻ جو نمونو</string>
+    <string name="brink_stats_pattern_familiar">هڪ واقف آواز</string>
+    <string name="brink_stats_pattern_familiar_detail">توهان جي ٻڌڻ جو %1$d%% حصو %2$s کي ويو.</string>
+    <string name="brink_stats_pattern_wide">وسيع گردش</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">توهان ڪو پسنديده چونڊڻ کان سواءِ %d شو ۾ گهمندا رهيا.</item>
+        <item quantity="other">توهان ڪو پسنديده چونڊڻ کان سواءِ %d شو ۾ گهمندا رهيا.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">هڪ مستقل عادت</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">پنهنجي بهترين وقت ۾ توهان لڳاتار %d ڏينهن ٻڌو.</item>
+        <item quantity="other">پنهنجي بهترين وقت ۾ توهان لڳاتار %d ڏينهن ٻڌو.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">هفتي جي آخر جو انداز</string>
+    <string name="brink_stats_pattern_weekend_detail">توهان جي ٻڌڻ جو %1$d%% حصو ڇنڇر يا آچر تي ٿيو.</string>
+    <string name="brink_stats_pattern_week">سڄي هفتي ۾</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">توهان هفتي جي %d ڏينهن ٻڌو.</item>
+        <item quantity="other">توهان هفتي جي %d مختلف ڏينهن ٻڌو.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">هڪ %1$s فوڪس</string>
+    <string name="brink_stats_pattern_genre_detail">توهان جي ٻڌڻ جو %1$d%% حصو %2$s هو.</string>
+    <string name="brink_stats_pattern_long">ڊگهي فارم جو سيزن</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ٻڌڻ، ۽ جاري آهي.</string>
+    <string name="brink_stats_pattern_shape">اڃا شڪل وٺي رهيو آهي</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">هينئر تائين %2$s، %1$d شو ۾.</item>
+        <item quantity="other">هينئر تائين %2$s، %1$d شو ۾.</item>
+    </plurals>
+</resources>

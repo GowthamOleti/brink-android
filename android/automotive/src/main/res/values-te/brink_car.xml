@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ఈ బిల్డ్‌లో Google లైబ్రరీ సమకాలీకరణ అందుబాటులో లేదు.</string>
+    <string name="brink_car_sync_description">మీ పాడ్‌కాస్ట్‌లు, ప్లేలిస్ట్‌లు మరియు వినే పురోగతిని సమకాలీకరించడానికి మీ ఫోన్‌లోని Google ఖాతానే ఉపయోగించండి.</string>
+    <string name="brink_car_opml_link">OPML ఫైల్‌కు HTTPS లింక్</string>
+</resources>

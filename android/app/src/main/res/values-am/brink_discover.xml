@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">ተለይተው የቀረቡ</string>
+    <string name="brink_discover_trending">በመታየት ላይ ያሉ</string>
+    <string name="brink_discover_most_popular">በ%1$s ውስጥ በጣም ተወዳጅ</string>
+    <string name="brink_discover_select_region">የይዘት ክልል ይምረጡ</string>
+    <string name="brink_discover_clear_category">ምድብን አጽዳ</string>
+    <string name="brink_discover_show_all">ሁሉንም አሳይ</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Санал хүсэлт илгээх үү?</string>
+    <string name="brink_feedback_shake_body">Юу хийж байсан талаараа Brink-ийн багт имэйлээр бичнэ үү. Таны төхөөрөмж, аппын бүтээц болон оношилгооны файл автоматаар нэмэгдэнэ. Сэгсрэхийг Тохиргоо → Тусламж ба санал хүсэлт хэсгээс унтрааж болно.</string>
+    <string name="brink_feedback_send">Санал хүсэлт илгээх</string>
+    <string name="brink_feedback_email">Санал хүсэлтийг имэйлээр илгээх</string>
+    <string name="brink_feedback_email_summary">Төхөөрөмж, бүтээц, оношилгоог нэмэн %1$s руу бичнэ үү</string>
+    <string name="brink_feedback_shake_setting">Сэгсэрч санал хүсэлт илгээх</string>
+    <string name="brink_feedback_shake_setting_summary">Brink нээлттэй үед утсаа сэгсэрч багт имэйл бичнэ үү</string>
+    <string name="brink_feedback_no_mail_app">Имэйл апп олдсонгүй. %1$s руу бичнэ үү</string>
+</resources>

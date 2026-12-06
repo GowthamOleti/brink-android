@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Lähetä palaute sähköpostilla</string>
+    <string name="brink_feedback_email_summary">Kirjoita osoitteeseen %1$s; laitteesi, versiosi ja diagnostiikka liitetään mukaan</string>
+    <string name="brink_feedback_no_mail_app">Sähköpostisovellusta ei löytynyt. Kirjoita osoitteeseen %1$s</string>
+    <string name="brink_feedback_send">Lähetä palaute</string>
+    <string name="brink_feedback_shake_body">Lähetä Brink-tiimille sähköpostia siitä, mitä olit tekemässä. Laitteesi, sovellusversio ja diagnostiikkatiedosto liitetään puolestasi. Voit poistaa ravistuksen käytöstä kohdassa Asetukset → Ohje ja palaute.</string>
+    <string name="brink_feedback_shake_setting">Ravista lähettääksesi palautetta</string>
+    <string name="brink_feedback_shake_setting_summary">Ravista puhelinta Brinkin ollessa auki lähettääksesi tiimille sähköpostia</string>
+    <string name="brink_feedback_shake_title">Lähetetäänkö palaute?</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">„Google“ bibliotekos sinchronizavimas šioje versijoje negalimas.</string>
+    <string name="brink_car_sync_description">Naudok tą pačią „Google“ paskyrą kaip telefone, kad sinchronizuotum tinklalaides, grojaraščius ir klausymo eigą.</string>
+    <string name="brink_car_opml_link">HTTPS nuoroda į OPML failą</string>
+</resources>

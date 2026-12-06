@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">شو لبھو</string>
+    <string name="brink_search_ticker_rss">RSS لنک شامل کرو</string>
+    <string name="brink_search_ticker_youtube">YouTube لنک شامل کرو</string>
+    <string name="brink_search_ticker_spoken">شو لبھو، RSS لنک شامل کرو یا YouTube لنک شامل کرو</string>
+    <string name="brink_link_finding_show">شو لبھیا جا رہیا اے…</string>
+    <string name="brink_link_finding_youtube">YouTube شو لبھیا جا رہیا اے…</string>
+    <string name="brink_link_add">شامل کرو</string>
+    <string name="brink_link_open">کھولو</string>
+    <string name="brink_link_adding">شامل کیتا جا رہیا اے…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ایہہ لنک شامل نئیں ہو سکیا</string>
+    <string name="brink_link_not_followable">ایہہ اجیہا لنک نئیں لگدا جنہوں Brink فالو کر سکے۔</string>
+    <string name="brink_link_unreachable">اس لنک اتے پڑھن جوگا کجھ نئیں۔ اینوں ویکھو تے دوبارہ کوشش کرو۔</string>
+    <string name="brink_link_offline">دوبارہ جڑو، فیر ایہہ لنک مڑ آزماؤ۔</string>
+    <string name="brink_link_save_failed">Brink ایہہ فالو محفوظ نئیں کر سکیا۔ دوبارہ کوشش کرو۔</string>
+    <string name="brink_feed_password_required">پاس ورڈ ضروری اے</string>
+    <string name="brink_feed_password_required_body">ایہہ فیڈ پاس ورڈ نال محفوظ اے۔ پبلشر ولوں دتے یوزر نیم تے پاس ورڈ نال سائن اِن کرو۔</string>
+    <string name="brink_feed_password_sign_in">سائن اِن کرو</string>
+    <string name="brink_feed_password_title">اس فیڈ وچ سائن اِن کرو</string>
+    <string name="brink_feed_password_body">Brink ایہہ صرف اس فون وچ رکھدا اے تے صرف %1$s نوں بھیجدا اے۔</string>
+    <string name="brink_feed_password_username">یوزر نیم</string>
+    <string name="brink_feed_password_password">پاس ورڈ</string>
+    <string name="brink_feed_password_rejected">اوہ یوزر نیم تے پاس ورڈ کم نئیں کیتے۔ اینہاں نوں ویکھو تے دوبارہ کوشش کرو۔</string>
+    <string name="brink_feed_password_not_saved">Brink پاس ورڈ محفوظ نئیں کر سکیا۔ دوبارہ کوشش کرو۔</string>
+    <string name="brink_youtube_load_failed">ایہہ YouTube لنک لوڈ نئیں ہو سکیا</string>
+    <string name="brink_youtube_add_failed">ایہہ YouTube شو شامل نئیں ہو سکیا</string>
+    <string name="brink_youtube_daily_limit_title">YouTube شامل کرنا عارضی طور تے دستیاب نئیں</string>
+    <string name="brink_youtube_daily_limit">مہربانی کر کے بعد وچ دوبارہ کوشش کرو۔</string>
+    <string name="brink_youtube_rate_limited">تھوڑے ویلے وچ YouTube دیاں بہت زیادہ لبھتاں ہوئیاں۔ کجھ منٹ اڈیک کرو تے دوبارہ کوشش کرو۔</string>
+    <string name="brink_youtube_in_progress">Brink ہݨے وی ایہہ شو لبھ رہیا اے۔ تھوڑی دیر بعد دوبارہ کوشش کرو۔</string>
+    <string name="brink_youtube_not_found">لنک ویکھو یا کوئی ہور YouTube چینل لنک پیسٹ کرو۔</string>
+    <string name="brink_youtube_unavailable_now">YouTube عارضی طور تے دستیاب نئیں۔ تھوڑی دیر بعد دوبارہ کوشش کرو۔</string>
+    <string name="brink_youtube_offline">دوبارہ جڑو، فیر ایہہ YouTube لنک مڑ آزماؤ۔</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ویڈیو آپݨے صفحے تے چلدیاں نیں، ایس لئی اگلا وچ شامل نئیں ہو سکدیاں۔</string>
+    <string name="brink_youtube_player_close">ویڈیو بند کرو</string>
+    <string name="brink_youtube_player_error">ایہہ ویڈیو Brink وچ نئیں چل سکدی۔</string>
+    <string name="brink_youtube_player_open_app">YouTube وچ کھولو</string>
+    <string name="brink_search_top_result">سبھ توں اتلا نتیجہ</string>
+    <string name="brink_search_showing_for">“%1$s” لئی نتیجے وکھائے جا رہے نیں</string>
+    <string name="brink_search_use_spelling">ایہہ ورتو</string>
+    <string name="brink_design_search_more_shows">ہور شو</string>
+</resources>

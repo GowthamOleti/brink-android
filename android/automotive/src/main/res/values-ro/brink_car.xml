@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Sincronizarea bibliotecii Google nu este disponibilă în această versiune.</string>
+    <string name="brink_car_sync_description">Folosiți același cont Google ca pe telefon pentru a sincroniza podcasturile, listele de redare și progresul ascultării.</string>
+    <string name="brink_car_opml_link">Link HTTPS către un fișier OPML</string>
+</resources>

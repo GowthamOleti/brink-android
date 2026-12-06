@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google kutubxonasini sinxronlash bu versiyada mavjud emas.</string>
+    <string name="brink_car_sync_description">Podkastlar, pleylistlar va tinglash jarayonini sinxronlash uchun telefoningizdagi Google hisobidan foydalaning.</string>
+    <string name="brink_car_opml_link">OPML faylga HTTPS havola</string>
+</resources>

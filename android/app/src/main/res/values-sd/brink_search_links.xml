@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">شو ڳوليو</string>
+    <string name="brink_search_ticker_rss">RSS لنڪ شامل ڪريو</string>
+    <string name="brink_search_ticker_youtube">YouTube لنڪ شامل ڪريو</string>
+    <string name="brink_search_ticker_spoken">شو ڳوليو، RSS لنڪ شامل ڪريو يا YouTube لنڪ شامل ڪريو</string>
+    <string name="brink_link_finding_show">شو ڳوليو پيو وڃي…</string>
+    <string name="brink_link_finding_youtube">YouTube شو ڳوليو پيو وڃي…</string>
+    <string name="brink_link_add">شامل ڪريو</string>
+    <string name="brink_link_open">کوليو</string>
+    <string name="brink_link_adding">شامل ٿي رهيو آهي…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">هي لنڪ شامل نه ٿي سگهيو</string>
+    <string name="brink_link_not_followable">هي اهڙو لنڪ نه ٿو لڳي جنهن کي Brink فالو ڪري سگهي.</string>
+    <string name="brink_link_unreachable">ان لنڪ تي ڪجهه به پڙهڻ جوڳو ناهي. ان کي چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_link_offline">ٻيهر ڳنڍيو، پوءِ هي لنڪ ٻيهر آزمايو.</string>
+    <string name="brink_link_save_failed">Brink هي فالو محفوظ نه ڪري سگهيو. ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_feed_password_required">پاسورڊ گهربل آهي</string>
+    <string name="brink_feed_password_required_body">هي فيڊ پاسورڊ سان محفوظ آهي. پبلشر جي ڏنل يوزرنيم ۽ پاسورڊ سان سائن اِن ڪريو.</string>
+    <string name="brink_feed_password_sign_in">سائن اِن ڪريو</string>
+    <string name="brink_feed_password_title">هن فيڊ ۾ سائن اِن ڪريو</string>
+    <string name="brink_feed_password_body">Brink هنن کي صرف هن فون تي رکي ٿو ۽ صرف %1$s ڏانهن موڪلي ٿو.</string>
+    <string name="brink_feed_password_username">يوزرنيم</string>
+    <string name="brink_feed_password_password">پاسورڊ</string>
+    <string name="brink_feed_password_rejected">اهو يوزرنيم ۽ پاسورڊ ڪم نه ڪيو. انهن کي چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_feed_password_not_saved">Brink پاسورڊ محفوظ نه ڪري سگهيو. ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_youtube_load_failed">هي YouTube لنڪ لوڊ نه ٿي سگهيو</string>
+    <string name="brink_youtube_add_failed">هي YouTube شو شامل نه ٿي سگهيو</string>
+    <string name="brink_youtube_daily_limit_title">YouTube شامل ڪرڻ عارضي طور دستياب ناهي</string>
+    <string name="brink_youtube_daily_limit">مهرباني ڪري بعد ۾ ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_youtube_rate_limited">ٿوري وقت ۾ YouTube جون تمام گهڻيون ڳولائون ٿيون. ڪجهه منٽ انتظار ڪريو ۽ ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_youtube_in_progress">Brink اڃا هي شو ڳولي رهيو آهي. ٿوري دير ۾ ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_youtube_not_found">لنڪ چيڪ ڪريو يا ڪو ٻيو YouTube چينل لنڪ پيسٽ ڪريو.</string>
+    <string name="brink_youtube_unavailable_now">YouTube عارضي طور دستياب ناهي. ٿوري دير ۾ ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_youtube_offline">ٻيهر ڳنڍيو، پوءِ هي YouTube لنڪ ٻيهر آزمايو.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube وڊيوز پنهنجي صفحي تي هلن ٿيون، تنهنڪري ايندڙ قطار ۾ شامل نٿيون ٿي سگهن.</string>
+    <string name="brink_youtube_player_close">وڊيو بند ڪريو</string>
+    <string name="brink_youtube_player_error">هي وڊيو Brink ۾ هلي نٿي سگهي.</string>
+    <string name="brink_youtube_player_open_app">YouTube ۾ کوليو</string>
+    <string name="brink_search_top_result">مٿيون نتيجو</string>
+    <string name="brink_search_showing_for">“%1$s” لاءِ نتيجا ڏيکاريا پيا وڃن</string>
+    <string name="brink_search_use_spelling">هي استعمال ڪريو</string>
+    <string name="brink_design_search_more_shows">وڌيڪ شو</string>
+</resources>

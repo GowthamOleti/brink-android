@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">शो खोजियो</string>
+    <string name="brink_search_ticker_rss">RSS लिंक शामिल कयो</string>
+    <string name="brink_search_ticker_youtube">YouTube लिंक शामिल कयो</string>
+    <string name="brink_search_ticker_spoken">शो खोजियो, RSS लिंक शामिल कयो या YouTube लिंक शामिल कयो</string>
+    <string name="brink_link_finding_show">शो खोजिजी रहियो आहे…</string>
+    <string name="brink_link_finding_youtube">YouTube शो खोजिजी रहियो आहे…</string>
+    <string name="brink_link_add">शामिल कयो</string>
+    <string name="brink_link_open">खोलियो</string>
+    <string name="brink_link_adding">शामिल थी रहियो आहे…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">हीउ लिंक शामिल न थी सघियो</string>
+    <string name="brink_link_not_followable">हीउ उहो लिंक कोन थो लगे जंहिं खे Brink फॉलो करे सघे.</string>
+    <string name="brink_link_unreachable">उन लिंक ते कुझु बि पढ़ण जोगो कोन्हे. हुनखे चेक कयो ऐं फिरि कोशिश कयो.</string>
+    <string name="brink_link_offline">फिरि जोड़ियो, पोइ हीउ लिंक फिरि अजमायो.</string>
+    <string name="brink_link_save_failed">Brink हीउ फॉलो सहेजी न सघियो. फिरि कोशिश कयो.</string>
+    <string name="brink_feed_password_required">पासवर्ड घुरिजे</string>
+    <string name="brink_feed_password_required_body">हीअ फ़ीड पासवर्ड सां महफूज़ आहे. पब्लिशर जे ॾिनल यूज़रनेम ऐं पासवर्ड सां साइन इन कयो.</string>
+    <string name="brink_feed_password_sign_in">साइन इन कयो</string>
+    <string name="brink_feed_password_title">हिन फ़ीड में साइन इन कयो</string>
+    <string name="brink_feed_password_body">Brink हुननि खे सिर्फ़ हिन फोन ते रखे थो ऐं सिर्फ़ %1$s खे मोकले थो.</string>
+    <string name="brink_feed_password_username">यूज़रनेम</string>
+    <string name="brink_feed_password_password">पासवर्ड</string>
+    <string name="brink_feed_password_rejected">उहो यूज़रनेम ऐं पासवर्ड कम न कयो. हुननि खे चेक कयो ऐं फिरि कोशिश कयो.</string>
+    <string name="brink_feed_password_not_saved">Brink पासवर्ड सहेजी न सघियो. फिरि कोशिश कयो.</string>
+    <string name="brink_youtube_load_failed">हीउ YouTube लिंक लोड न थी सघियो</string>
+    <string name="brink_youtube_add_failed">हीउ YouTube शो शामिल न थी सघियो</string>
+    <string name="brink_youtube_daily_limit_title">YouTube शामिल करण वक़्ती तौर उपलब्ध कोन्हे</string>
+    <string name="brink_youtube_daily_limit">मेहरबानी करे पोइ फिरि कोशिश कयो.</string>
+    <string name="brink_youtube_rate_limited">थोरे वक़्त में YouTube जूं घणियूं खोजूं थियूं. कुझ मिनट इंतज़ार कयो ऐं फिरि कोशिश कयो.</string>
+    <string name="brink_youtube_in_progress">Brink अञा हीउ शो खोजे रहियो आहे. थोरी देर में फिरि कोशिश कयो.</string>
+    <string name="brink_youtube_not_found">लिंक चेक कयो या को बियो YouTube चैनल लिंक पेस्ट कयो.</string>
+    <string name="brink_youtube_unavailable_now">YouTube वक़्ती तौर उपलब्ध कोन्हे. थोरी देर में फिरि कोशिश कयो.</string>
+    <string name="brink_youtube_offline">फिरि जोड़ियो, पोइ हीउ YouTube लिंक फिरि अजमायो.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube वीडियो पंहिंजे सफ़े ते हलनि था, इन करे ईंदड़ कतार में शामिल न थी सघनि.</string>
+    <string name="brink_youtube_player_close">वीडियो बंद कयो</string>
+    <string name="brink_youtube_player_error">हीअ वीडियो Brink में हली न सघे.</string>
+    <string name="brink_youtube_player_open_app">YouTube में खोलियो</string>
+    <string name="brink_search_top_result">मथियों नतीजो</string>
+    <string name="brink_search_showing_for">“%1$s” लाइ नतीजा ॾेखारिजी रहिया आहिन</string>
+    <string name="brink_search_use_spelling">हीउ इस्तेमाल कयो</string>
+    <string name="brink_design_search_more_shows">वधीक शो</string>
+</resources>

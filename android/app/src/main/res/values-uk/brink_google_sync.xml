@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive підключено</string>
+    <string name="brink_drive_disconnect_detail">Збережені версії залишаться в Google Drive.</string>
+    <string name="brink_drive_manual_detail">Зберігайте копію, коли забажаєте, або виберіть збережену версію для відновлення.</string>
+    <string name="brink_drive_not_connected">Drive відключено</string>
+    <string name="brink_drive_saved_versions">Збережені версії</string>
+    <string name="brink_drive_source_drive">Резервна копія в Google Drive</string>
+    <string name="brink_drive_source_manual">Резервна копія вручну</string>
+    <string name="brink_drive_source_scheduled">Резервна копія за розкладом</string>
+    <string name="brink_drive_source_sync">Попередня синхронізація медіатеки з Google</string>
+</resources>

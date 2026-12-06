@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Invia feedback via email</string>
+    <string name="brink_feedback_email_summary">Scrivi a %1$s con dispositivo, build e diagnostica già aggiunti</string>
+    <string name="brink_feedback_no_mail_app">Nessuna app email trovata. Scrivi a %1$s</string>
+    <string name="brink_feedback_send">Invia feedback</string>
+    <string name="brink_feedback_shake_body">Scrivi al team di Brink via email su cosa stavi facendo. Dispositivo, build dell\'app e un file di diagnostica vengono aggiunti per te. Puoi disattivare l\'agitazione in Impostazioni → Assistenza e feedback.</string>
+    <string name="brink_feedback_shake_setting">Agita per inviare feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Agita il telefono mentre Brink è aperto per scrivere al team via email</string>
+    <string name="brink_feedback_shake_title">Inviare un feedback?</string>
+</resources>

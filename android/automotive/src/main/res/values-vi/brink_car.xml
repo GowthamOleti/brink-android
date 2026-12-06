@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Đồng bộ hóa thư viện Google không khả dụng trong bản dựng này.</string>
+    <string name="brink_car_sync_description">Dùng cùng tài khoản Google như trên điện thoại để đồng bộ podcast, danh sách phát và tiến trình nghe của bạn.</string>
+    <string name="brink_car_opml_link">Liên kết HTTPS đến tệp OPML</string>
+</resources>

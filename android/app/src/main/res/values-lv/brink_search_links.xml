@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Vairāk raidījumu</string>
+    <string name="brink_feed_password_body">Brink šos datus glabā tikai šajā tālrunī un sūta tikai uz %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink neizdevās saglabāt paroli. Mēģini vēlreiz.</string>
+    <string name="brink_feed_password_password">Parole</string>
+    <string name="brink_feed_password_rejected">Šis lietotājvārds un parole nederēja. Pārbaudi tos un mēģini vēlreiz.</string>
+    <string name="brink_feed_password_required">Nepieciešama parole</string>
+    <string name="brink_feed_password_required_body">Šī plūsma ir aizsargāta ar paroli. Pieslēdzies ar lietotājvārdu un paroli, ko tev iedevis izdevējs.</string>
+    <string name="brink_feed_password_sign_in">Pieslēgties</string>
+    <string name="brink_feed_password_title">Pieslēgties šai plūsmai</string>
+    <string name="brink_feed_password_username">Lietotājvārds</string>
+    <string name="brink_link_add">Pievienot</string>
+    <string name="brink_link_add_failed">Neizdevās pievienot šo saiti</string>
+    <string name="brink_link_adding">Pievieno…</string>
+    <string name="brink_link_finding_show">Meklē raidījumu…</string>
+    <string name="brink_link_finding_youtube">Meklē YouTube raidījumu…</string>
+    <string name="brink_link_not_followable">Tas neizskatās pēc saites, kurai Brink var sekot.</string>
+    <string name="brink_link_offline">Izveido savienojumu vēlreiz un mēģini šo saiti atkārtoti.</string>
+    <string name="brink_link_open">Atvērt</string>
+    <string name="brink_link_save_failed">Brink neizdevās saglabāt šo sekošanu. Mēģini vēlreiz.</string>
+    <string name="brink_link_unreachable">Šajā saitē nav nolasāma satura. Pārbaudi to un mēģini vēlreiz.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Rezultāti vaicājumam “%1$s”</string>
+    <string name="brink_search_ticker_rss">Pievienot RSS saiti</string>
+    <string name="brink_search_ticker_shows">Meklēt raidījumus</string>
+    <string name="brink_search_ticker_spoken">Meklē raidījumus, pievieno RSS saiti vai YouTube saiti</string>
+    <string name="brink_search_ticker_youtube">Pievienot YouTube saiti</string>
+    <string name="brink_search_top_result">Labākais rezultāts</string>
+    <string name="brink_search_use_spelling">Izmantot šo</string>
+    <string name="brink_youtube_add_failed">Neizdevās pievienot šo YouTube raidījumu</string>
+    <string name="brink_youtube_daily_limit">Lūdzu, mēģini vēlreiz vēlāk.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube pievienošana īslaicīgi nav pieejama</string>
+    <string name="brink_youtube_in_progress">Brink vēl meklē šo raidījumu. Pēc brīža mēģini vēlreiz.</string>
+    <string name="brink_youtube_load_failed">Neizdevās ielādēt šo YouTube saiti</string>
+    <string name="brink_youtube_not_found">Pārbaudi saiti vai ielīmē citu YouTube kanāla saiti.</string>
+    <string name="brink_youtube_offline">Izveido savienojumu vēlreiz un mēģini šo YouTube saiti atkārtoti.</string>
+    <string name="brink_youtube_player_close">Aizvērt video</string>
+    <string name="brink_youtube_player_error">Šo video Brink nevar atskaņot.</string>
+    <string name="brink_youtube_player_open_app">Atvērt YouTube</string>
+    <string name="brink_youtube_rate_limited">Pārāk daudz YouTube meklēšanu īsā laikā. Pagaidi dažas minūtes un mēģini vēlreiz.</string>
+    <string name="brink_youtube_unavailable_now">YouTube īslaicīgi nav pieejams. Pēc brīža mēģini vēlreiz.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube video tiek atskaņoti savā lapā, tāpēc tos nevar pievienot sadaļai Nākamie.</string>
+</resources>

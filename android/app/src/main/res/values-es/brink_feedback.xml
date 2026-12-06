@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Enviar comentarios por correo</string>
+    <string name="brink_feedback_email_summary">Escribe a %1$s con los datos de tu dispositivo, la versión y los diagnósticos añadidos</string>
+    <string name="brink_feedback_no_mail_app">No se encontró ninguna app de correo. Escribe a %1$s</string>
+    <string name="brink_feedback_send">Enviar comentarios</string>
+    <string name="brink_feedback_shake_body">Escribe al equipo de Brink por correo sobre lo que estabas haciendo. Se añaden los datos de tu dispositivo, la versión de la app y un archivo de diagnóstico. Puedes desactivar la sacudida en Ajustes → Ayuda y comentarios.</string>
+    <string name="brink_feedback_shake_setting">Sacudir para enviar comentarios</string>
+    <string name="brink_feedback_shake_setting_summary">Sacude el teléfono con Brink abierto para escribir al equipo por correo</string>
+    <string name="brink_feedback_shake_title">¿Enviar comentarios?</string>
+</resources>

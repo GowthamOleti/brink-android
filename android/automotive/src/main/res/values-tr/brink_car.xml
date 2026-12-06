@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google kitaplık senkronizasyonu bu sürümde kullanılamıyor.</string>
+    <string name="brink_car_sync_description">Podcast\'lerinizi, çalma listelerinizi ve dinleme ilerlemenizi senkronize etmek için telefonunuzdakiyle aynı Google hesabını kullanın.</string>
+    <string name="brink_car_opml_link">OPML dosyasına HTTPS bağlantısı</string>
+</resources>

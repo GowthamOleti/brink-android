@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Ba la pynshai</string>
+    <string name="brink_discover_trending">Ba pyni lyngba</string>
+    <string name="brink_discover_most_popular">Ba kham tip ha %1$s</string>
+    <string name="brink_discover_select_region">Wad ïa ka jaka jong ka jingpyni</string>
+    <string name="brink_discover_clear_category">Pynkhuid ïa ka category</string>
+    <string name="brink_discover_show_all">Pyni baroh</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Sesha imibukiso</string>
+    <string name="brink_search_ticker_rss">Engeza isixhumanisi se-RSS</string>
+    <string name="brink_search_ticker_youtube">Engeza isixhumanisi se-YouTube</string>
+    <string name="brink_search_ticker_spoken">Sesha imibukiso, engeza isixhumanisi se-RSS noma engeza isixhumanisi se-YouTube</string>
+    <string name="brink_link_finding_show">Kutholakala umbukiso…</string>
+    <string name="brink_link_finding_youtube">Kutholakala umbukiso we-YouTube…</string>
+    <string name="brink_link_add">Engeza</string>
+    <string name="brink_link_open">Vula</string>
+    <string name="brink_link_adding">Kuyengezwa…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Lesi sixhumanisi asikwazanga ukwengezwa</string>
+    <string name="brink_link_not_followable">Lokhu akubukeki njengesixhumanisi i-Brink engasilandela.</string>
+    <string name="brink_link_unreachable">Akukho okufundekayo kuleso sixhumanisi. Sihlole bese uzama futhi.</string>
+    <string name="brink_link_offline">Xhuma kabusha, bese uzama lesi sixhumanisi futhi.</string>
+    <string name="brink_link_save_failed">I-Brink ayikwazanga ukugcina lokhu kulandela. Zama futhi.</string>
+    <string name="brink_feed_password_required">Iphasiwedi iyadingeka</string>
+    <string name="brink_feed_password_required_body">Le fidi ivikelwe ngephasiwedi. Ngena ngegama lomsebenzisi nephasiwedi oyiphiwe umshicileli.</string>
+    <string name="brink_feed_password_sign_in">Ngena</string>
+    <string name="brink_feed_password_title">Ngena kule fidi</string>
+    <string name="brink_feed_password_body">I-Brink ibigcina lokhu kule foni kuphela futhi ibathumela ku-%1$s kuphela.</string>
+    <string name="brink_feed_password_username">Igama lomsebenzisi</string>
+    <string name="brink_feed_password_password">Iphasiwedi</string>
+    <string name="brink_feed_password_rejected">Leli gama lomsebenzisi nephasiwedi akusebenzanga. Zihlole bese uzama futhi.</string>
+    <string name="brink_feed_password_not_saved">I-Brink ayikwazanga ukugcina iphasiwedi. Zama futhi.</string>
+    <string name="brink_youtube_load_failed">Lesi sixhumanisi se-YouTube asikwazanga ukulayishwa</string>
+    <string name="brink_youtube_add_failed">Lo mbukiso we-YouTube awukwazanga ukwengezwa</string>
+    <string name="brink_youtube_daily_limit_title">Ukwengezwa kwe-YouTube akutholakali okwesikhashana</string>
+    <string name="brink_youtube_daily_limit">Sicela uzame futhi kamuva.</string>
+    <string name="brink_youtube_rate_limited">Ukusesha okuningi kakhulu kwe-YouTube esikhathini esifushane. Linda imizuzu embalwa bese uzama futhi.</string>
+    <string name="brink_youtube_in_progress">I-Brink isasesha lo mbukiso. Zama futhi ngemuva kwesikhashana.</string>
+    <string name="brink_youtube_not_found">Hlola isixhumanisi noma namathisela esinye isixhumanisi seshaneli ye-YouTube.</string>
+    <string name="brink_youtube_unavailable_now">I-YouTube ayitholakali okwesikhashana. Zama futhi ngemuva kwesikhashana.</string>
+    <string name="brink_youtube_offline">Xhuma kabusha, bese uzama lesi sixhumanisi se-YouTube futhi.</string>
+    <string name="brink_youtube_up_next_unsupported">Amavidiyo e-YouTube adlala ekhasini lawo, ngakho awakwazi ukujoyina Okulandelayo.</string>
+    <string name="brink_youtube_player_close">Vala ividiyo</string>
+    <string name="brink_youtube_player_error">Leli vidiyo alikwazi ukudlala ku-Brink.</string>
+    <string name="brink_youtube_player_open_app">Vula ku-YouTube</string>
+    <string name="brink_search_top_result">Umphumela ophezulu</string>
+    <string name="brink_search_showing_for">Kuboniswa imiphumela ye-“%1$s”</string>
+    <string name="brink_search_use_spelling">Sebenzisa lokhu</string>
+    <string name="brink_design_search_more_shows">Imibukiso eminingi</string>
+</resources>

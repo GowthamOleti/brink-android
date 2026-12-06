@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Vurke kopiija goas beare dárbbahat dahje válljes vurkejuvvon veršuvnna máhcahit.</string>
+    <string name="brink_drive_connected">Drive lea čadnon</string>
+    <string name="brink_drive_not_connected">Drive ii leat čadnon</string>
+    <string name="brink_drive_saved_versions">Vurkejuvvon veršuvnnat</string>
+    <string name="brink_drive_source_drive">Google Drive-várrekopiija</string>
+    <string name="brink_drive_source_manual">Mánuálalaš várrekopiija</string>
+    <string name="brink_drive_source_scheduled">Plánejuvvon várrekopiija</string>
+    <string name="brink_drive_source_sync">Ovddit Google-girjerádjosynkronisering</string>
+    <string name="brink_drive_disconnect_detail">Vurkejuvvon veršuvnnat bissot Google Drivvas.</string>
+</resources>

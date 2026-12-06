@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Klask abadennoù</string>
+    <string name="brink_search_ticker_rss">Ouzhpennañ ul liamm RSS</string>
+    <string name="brink_search_ticker_youtube">Ouzhpennañ ul liamm YouTube</string>
+    <string name="brink_search_ticker_spoken">Klask abadennoù, ouzhpennañ ul liamm RSS pe ul liamm YouTube</string>
+    <string name="brink_link_finding_show">O klask an abadenn…</string>
+    <string name="brink_link_finding_youtube">O klask an abadenn YouTube…</string>
+    <string name="brink_link_add">Ouzhpennañ</string>
+    <string name="brink_link_open">Digeriñ</string>
+    <string name="brink_link_adding">O ouzhpennañ…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">N\'eo ket bet posubl ouzhpennañ al liamm-mañ</string>
+    <string name="brink_link_not_followable">Ne seblant ket bezañ ul liamm a c\'hall Brink heuliañ.</string>
+    <string name="brink_link_unreachable">Netra lennus d\'al liamm-se. Gwiriekait anezhañ ha klaskit en-dro.</string>
+    <string name="brink_link_offline">Kevreit en-dro, ha klaskit al liamm-mañ en-dro.</string>
+    <string name="brink_link_save_failed">N\'eo ket bet gouest Brink da enrollañ ar c\'houmanant-mañ. Klaskit en-dro.</string>
+    <string name="brink_feed_password_required">Ger-tremen red</string>
+    <string name="brink_feed_password_required_body">Gwarezet eo al lanv-mañ gant ur ger-tremen. Kevreit gant an anv implijer hag ar ger-tremen roet gant an embanner.</string>
+    <string name="brink_feed_password_sign_in">Kevreañ</string>
+    <string name="brink_feed_password_title">Kevreañ d\'al lanv-mañ</string>
+    <string name="brink_feed_password_body">Brink a vir anezho war ar pellgomzer-mañ hepken ha n\'o c\'hasa nemet da %1$s.</string>
+    <string name="brink_feed_password_username">Anv implijer</string>
+    <string name="brink_feed_password_password">Ger-tremen</string>
+    <string name="brink_feed_password_rejected">Ne oa ket mat an anv implijer hag ar ger-tremen. Gwiriekait anezho ha klaskit en-dro.</string>
+    <string name="brink_feed_password_not_saved">N\'eo ket bet gouest Brink da enrollañ ar ger-tremen. Klaskit en-dro.</string>
+    <string name="brink_youtube_load_failed">N\'eo ket bet posubl kargañ al liamm YouTube-mañ</string>
+    <string name="brink_youtube_add_failed">N\'eo ket bet posubl ouzhpennañ an abadenn YouTube-mañ</string>
+    <string name="brink_youtube_daily_limit_title">Ouzhpennadennoù YouTube dihegerz evit ar mare</string>
+    <string name="brink_youtube_daily_limit">Klaskit en-dro diwezhatoc\'h.</string>
+    <string name="brink_youtube_rate_limited">Re a glasklakadennoù YouTube en un amzer verr. Gortozit un nebeud munutennoù ha klaskit en-dro.</string>
+    <string name="brink_youtube_in_progress">Brink a glask c\'hoazh an abadenn-mañ. Klaskit en-dro a-benn un tammig.</string>
+    <string name="brink_youtube_not_found">Gwiriekait al liamm pe pegit ul liamm kanol YouTube all.</string>
+    <string name="brink_youtube_unavailable_now">YouTube n\'eo ket hegerz evit ar mare. Klaskit en-dro a-benn un tammig.</string>
+    <string name="brink_youtube_offline">Kevreit en-dro, ha klaskit al liamm YouTube-mañ en-dro.</string>
+    <string name="brink_youtube_up_next_unsupported">Ar videoioù YouTube a vez lennet war o fajenn pe, n\'hallont ket mont e War-lerc\'h.</string>
+    <string name="brink_youtube_player_close">Serriñ ar video</string>
+    <string name="brink_youtube_player_error">N\'haller ket lenn ar video-mañ e Brink.</string>
+    <string name="brink_youtube_player_open_app">Digeriñ e YouTube</string>
+    <string name="brink_search_top_result">Disoc\'h gwellañ</string>
+    <string name="brink_search_showing_for">Disoc\'hoù evit “%1$s”</string>
+    <string name="brink_search_use_spelling">Implijout hemañ</string>
+    <string name="brink_design_search_more_shows">Muioc\'h a abadennoù</string>
+</resources>

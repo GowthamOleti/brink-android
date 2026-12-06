@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">കേട്ട ഷോകൾ</string>
+    <string name="brink_stats_daily_average">പ്രതിദിന ശരാശരി</string>
+    <string name="brink_stats_top_shows">മികച്ച ഷോകൾ</string>
+    <string name="brink_stats_top_shows_kept">ഈ വർഷവും കഴിഞ്ഞ വർഷവും ചേർത്ത്</string>
+    <string name="brink_stats_activity">കേൾവി പ്രവർത്തനം</string>
+    <string name="brink_stats_current_streak">നിലവിലെ തുടർച്ച</string>
+    <string name="brink_stats_best_streak">മികച്ച തുടർച്ച</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ദിവസം</item>
+        <item quantity="other">%d ദിവസങ്ങൾ</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d-ലെ പ്രതിദിന കേൾവി</string>
+    <string name="brink_stats_heatmap_less">കുറവ്</string>
+    <string name="brink_stats_heatmap_more">കൂടുതൽ</string>
+    <string name="brink_stats_rhythm">കേൾവിയുടെ താളം</string>
+    <string name="brink_stats_rhythm_months">മാസങ്ങൾ</string>
+    <string name="brink_stats_rhythm_weekdays">ആഴ്ചയിലെ ദിവസങ്ങൾ</string>
+    <string name="brink_stats_by_month">മാസം തിരിച്ചുള്ള കേൾവി</string>
+    <string name="brink_stats_busiest_month">ഏറ്റവും തിരക്കേറിയ മാസം: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">കഴിഞ്ഞ 12 മാസം</string>
+    <string name="brink_stats_rhythm_top_month">ഏറ്റവും തിരക്കേറിയ മാസം</string>
+    <string name="brink_stats_rhythm_top_day">ഏറ്റവും തിരക്കേറിയ ദിവസം</string>
+    <string name="brink_stats_by_weekday">ആഴ്ചയിലെ ദിവസം തിരിച്ചുള്ള കേൾവി</string>
+    <string name="brink_stats_top_weekday">%1$s ആണ് ഏറ്റവും കൂടുതൽ കേട്ടത്</string>
+    <string name="brink_stats_genres">നിങ്ങൾ എന്താണ് കേൾക്കുന്നത്</string>
+    <string name="brink_stats_genres_description">വിഭാഗം തിരിച്ചുള്ള കേൾവി</string>
+    <string name="brink_stats_genre_other">മറ്റുള്ളവ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">കേൾവി രീതി</string>
+    <string name="brink_stats_pattern_familiar">പരിചിതമായ ശബ്ദം</string>
+    <string name="brink_stats_pattern_familiar_detail">നിങ്ങളുടെ കേൾവിയുടെ %1$d%% %2$s-ലേക്ക് പോയി.</string>
+    <string name="brink_stats_pattern_wide">വിശാലമായ മാറിമാറി കേൾക്കൽ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">ഒരു പ്രിയപ്പെട്ടത് ഉറപ്പിക്കാതെ നിങ്ങൾ %d ഷോയ്ക്കിടയിൽ മാറി.</item>
+        <item quantity="other">ഒരു പ്രിയപ്പെട്ടത് ഉറപ്പിക്കാതെ നിങ്ങൾ %d ഷോകൾക്കിടയിൽ മാറി.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">സ്ഥിരമായ ശീലം</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">ഏറ്റവും മികച്ച സമയത്ത്, നിങ്ങൾ തുടർച്ചയായി %d ദിവസം കേട്ടു.</item>
+        <item quantity="other">ഏറ്റവും മികച്ച സമയത്ത്, നിങ്ങൾ തുടർച്ചയായി %d ദിവസങ്ങൾ കേട്ടു.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">വാരാന്ത്യ താളം</string>
+    <string name="brink_stats_pattern_weekend_detail">നിങ്ങളുടെ കേൾവിയുടെ %1$d%% ശനിയാഴ്ചയോ ഞായറാഴ്ചയോ ആയിരുന്നു.</string>
+    <string name="brink_stats_pattern_week">ആഴ്ച മുഴുവൻ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">ആഴ്ചയിലെ %d ദിവസം നിങ്ങൾ കേട്ടു.</item>
+        <item quantity="other">ആഴ്ചയിലെ %d വ്യത്യസ്ത ദിവസങ്ങളിൽ നിങ്ങൾ കേട്ടു.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s കേന്ദ്രീകൃതം</string>
+    <string name="brink_stats_pattern_genre_detail">നിങ്ങളുടെ കേൾവിയുടെ %1$d%% %2$s ആയിരുന്നു.</string>
+    <string name="brink_stats_pattern_long">ദൈർഘ്യമേറിയ ഒരു സീസൺ</string>
+    <string name="brink_stats_pattern_long_detail">%1$s കേൾവി, ഇപ്പോഴും തുടരുന്നു.</string>
+    <string name="brink_stats_pattern_shape">ഇപ്പോഴും രൂപപ്പെടുകയാണ്</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d ഷോയിൽ ഇതുവരെ %2$s.</item>
+        <item quantity="other">%1$d ഷോകളിലായി ഇതുവരെ %2$s.</item>
+    </plurals>
+</resources>

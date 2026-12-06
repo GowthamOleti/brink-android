@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">ᱥᱩᱱᱩᱢ ᱟᱠᱟᱱ ᱥᱳ ᱠᱚ</string>
+    <string name="brink_stats_daily_average">ᱥᱤᱱᱫᱨᱟ ᱛᱮᱞᱟ ᱵᱷᱟᱜ</string>
+    <string name="brink_stats_top_shows">ᱪᱮᱛᱟᱱ ᱥᱳ ᱠᱚ</string>
+    <string name="brink_stats_top_shows_kept">ᱱᱚᱶᱟ ᱥᱮᱨᱢᱟ ᱟᱨ ᱢᱟᱲᱟᱝ ᱥᱮᱨᱢᱟ ᱨᱮ</string>
+    <string name="brink_stats_activity">ᱥᱩᱱᱩᱢ ᱠᱟᱹᱢᱤ</string>
+    <string name="brink_stats_current_streak">ᱱᱤᱛᱚᱜ ᱞᱟᱛᱟᱨ ᱥᱤᱱᱫᱨᱟ</string>
+    <string name="brink_stats_best_streak">ᱟᱹᱰᱤ ᱵᱷᱟᱞᱮ ᱞᱟᱛᱟᱨ ᱥᱤᱱᱫᱨᱟ</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ᱥᱤᱱᱫᱨᱟ</item>
+        <item quantity="two">%d ᱥᱤᱱᱫᱨᱟ</item>
+        <item quantity="other">%d ᱥᱤᱱᱫᱨᱟ</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d ᱨᱮ ᱥᱤᱱᱫᱨᱟ ᱛᱮᱞᱟ ᱥᱩᱱᱩᱢ</string>
+    <string name="brink_stats_heatmap_less">ᱠᱚᱢ</string>
+    <string name="brink_stats_heatmap_more">ᱵᱟᱹᱲᱛᱤ</string>
+    <string name="brink_stats_rhythm">ᱥᱩᱱᱩᱢ ᱡᱷᱚᱠ</string>
+    <string name="brink_stats_rhythm_months">ᱪᱟᱱᱫᱚ ᱠᱚ</string>
+    <string name="brink_stats_rhythm_weekdays">ᱦᱟᱯᱛᱟ ᱥᱤᱱᱫᱨᱟ ᱠᱚ</string>
+    <string name="brink_stats_by_month">ᱪᱟᱱᱫᱚ ᱞᱮᱠᱟᱛᱮ ᱥᱩᱱᱩᱢ</string>
+    <string name="brink_stats_busiest_month">ᱟᱹᱰᱤ ᱵᱤᱡᱤ ᱪᱟᱱᱫᱚ: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">ᱨᱟᱪᱷᱟᱣ 12 ᱪᱟᱱᱫᱚ</string>
+    <string name="brink_stats_rhythm_top_month">ᱟᱹᱰᱤ ᱵᱤᱡᱤ ᱪᱟᱱᱫᱚ</string>
+    <string name="brink_stats_rhythm_top_day">ᱟᱹᱰᱤ ᱵᱤᱡᱤ ᱥᱤᱱᱫᱨᱟ</string>
+    <string name="brink_stats_by_weekday">ᱦᱟᱯᱛᱟ ᱥᱤᱱᱫᱨᱟ ᱞᱮᱠᱟᱛᱮ ᱥᱩᱱᱩᱢ</string>
+    <string name="brink_stats_top_weekday">%1$s ᱨᱮ ᱟᱹᱰᱤ ᱵᱟᱹᱲᱛᱤ ᱥᱩᱱᱩᱢ</string>
+    <string name="brink_stats_genres">ᱟᱢ ᱪᱮᱫ ᱥᱩᱱᱩᱢ ᱮᱫᱟ</string>
+    <string name="brink_stats_genres_description">ᱡᱟᱹᱛᱤ ᱞᱮᱠᱟᱛᱮ ᱥᱩᱱᱩᱢ</string>
+    <string name="brink_stats_genre_other">ᱮᱴᱟᱜ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">ᱥᱩᱱᱩᱢ ᱠᱷᱟᱱᱪᱟ</string>
+    <string name="brink_stats_pattern_familiar">ᱪᱤᱱᱦᱟᱹ ᱟᱠᱟᱱ ᱥᱟᱰᱮ</string>
+    <string name="brink_stats_pattern_familiar_detail">ᱟᱢᱟᱜ ᱥᱩᱱᱩᱢ ᱨᱮᱭᱟᱜ %1$d%% ᱫᱚ %2$s ᱥᱮᱱ ᱪᱟᱞᱟᱜ ᱮᱱᱟ᱾</string>
+    <string name="brink_stats_pattern_wide">ᱨᱟᱹᱥᱠᱟᱹ ᱦᱚᱨᱟ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">ᱟᱢ %d ᱥᱳ ᱛᱮᱞᱟ ᱨᱮ ᱦᱚᱨᱟ ᱮᱫᱟ, ᱢᱤᱫ ᱠᱩᱥᱤ ᱵᱟᱝ ᱵᱟᱪᱷᱟᱣ ᱮᱱᱟ᱾</item>
+        <item quantity="two">ᱟᱢ %d ᱥᱳ ᱛᱮᱞᱟ ᱨᱮ ᱦᱚᱨᱟ ᱮᱫᱟ, ᱢᱤᱫ ᱠᱩᱥᱤ ᱵᱟᱝ ᱵᱟᱪᱷᱟᱣ ᱮᱱᱟ᱾</item>
+        <item quantity="other">ᱟᱢ %d ᱥᱳ ᱛᱮᱞᱟ ᱨᱮ ᱦᱚᱨᱟ ᱮᱫᱟ, ᱢᱤᱫ ᱠᱩᱥᱤ ᱵᱟᱝ ᱵᱟᱪᱷᱟᱣ ᱮᱱᱟ᱾</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ᱛᱟᱦᱮᱱ ᱵᱟᱱᱟᱣ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">ᱟᱹᱰᱤ ᱵᱷᱟᱞᱮ ᱚᱠᱛᱚ ᱨᱮ ᱟᱢ ᱞᱟᱛᱟᱨ %d ᱥᱤᱱᱫᱨᱟ ᱥᱩᱱᱩᱢ ᱮᱱᱟ᱾</item>
+        <item quantity="two">ᱟᱹᱰᱤ ᱵᱷᱟᱞᱮ ᱚᱠᱛᱚ ᱨᱮ ᱟᱢ ᱞᱟᱛᱟᱨ %d ᱥᱤᱱᱫᱨᱟ ᱥᱩᱱᱩᱢ ᱮᱱᱟ᱾</item>
+        <item quantity="other">ᱟᱹᱰᱤ ᱵᱷᱟᱞᱮ ᱚᱠᱛᱚ ᱨᱮ ᱟᱢ ᱞᱟᱛᱟᱨ %d ᱥᱤᱱᱫᱨᱟ ᱥᱩᱱᱩᱢ ᱮᱱᱟ᱾</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ᱦᱟᱯᱛᱟ ᱢᱩᱪᱟᱹᱫ ᱡᱷᱚᱠ</string>
+    <string name="brink_stats_pattern_weekend_detail">ᱟᱢᱟᱜ ᱥᱩᱱᱩᱢ ᱨᱮᱭᱟᱜ %1$d%% ᱥᱟᱱᱤᱪᱟᱨ ᱵᱟᱝᱠᱷᱟᱱ ᱨᱚᱵᱤᱵᱟᱨ ᱨᱮ ᱦᱩᱭ ᱮᱱᱟ᱾</string>
+    <string name="brink_stats_pattern_week">ᱦᱟᱯᱛᱟ ᱥᱟᱱᱟᱢ ᱨᱮ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">ᱟᱢ ᱦᱟᱯᱛᱟ ᱨᱮᱭᱟᱜ %d ᱮᱴᱟᱜ ᱮᱴᱟᱜ ᱥᱤᱱᱫᱨᱟ ᱥᱩᱱᱩᱢ ᱮᱱᱟ᱾</item>
+        <item quantity="two">ᱟᱢ ᱦᱟᱯᱛᱟ ᱨᱮᱭᱟᱜ %d ᱮᱴᱟᱜ ᱮᱴᱟᱜ ᱥᱤᱱᱫᱨᱟ ᱥᱩᱱᱩᱢ ᱮᱱᱟ᱾</item>
+        <item quantity="other">ᱟᱢ ᱦᱟᱯᱛᱟ ᱨᱮᱭᱟᱜ %d ᱮᱴᱟᱜ ᱮᱴᱟᱜ ᱥᱤᱱᱫᱨᱟ ᱥᱩᱱᱩᱢ ᱮᱱᱟ᱾</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s ᱨᱮ ᱵᱷᱟᱱᱥ</string>
+    <string name="brink_stats_pattern_genre_detail">ᱟᱢᱟᱜ ᱥᱩᱱᱩᱢ ᱨᱮᱭᱟᱜ %1$d%% ᱫᱚ %2$s ᱠᱟᱱᱟ᱾</string>
+    <string name="brink_stats_pattern_long">ᱥᱮᱨᱮᱥ ᱚᱠᱛᱚ ᱞᱟᱱᱟ</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ᱥᱩᱱᱩᱢ, ᱟᱨ ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ᱾</string>
+    <string name="brink_stats_pattern_shape">ᱱᱤᱛᱚᱜ ᱵᱷᱮᱜᱟᱨ ᱵᱟᱱᱟᱣ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d ᱥᱳ ᱨᱮ ᱱᱤᱛᱚᱜ ᱦᱟᱛᱟᱣ, %2$s᱾</item>
+        <item quantity="two">%1$d ᱥᱳ ᱨᱮ ᱱᱤᱛᱚᱜ ᱦᱟᱛᱟᱣ, %2$s᱾</item>
+        <item quantity="other">%1$d ᱥᱳ ᱨᱮ ᱱᱤᱛᱚᱜ ᱦᱟᱛᱟᱣ, %2$s᱾</item>
+    </plurals>
+</resources>

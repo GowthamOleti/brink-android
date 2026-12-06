@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">מער פּאָדקאַסטן</string>
+    <string name="brink_feed_password_body">Brink היט דאָס נאָר אויף דעם טעלעפֿאָן און שיקט עס נאָר צו %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink האָט נישט געקענט היטן דעם פּאַראָל. פּרוּווט נאָך אַ מאָל.</string>
+    <string name="brink_feed_password_password">פּאַראָל</string>
+    <string name="brink_feed_password_rejected">דער באַניצער־נאָמען און דער פּאַראָל האָבן נישט געארבעט. קוקט זיי איבער און פּרוּווט נאָך אַ מאָל.</string>
+    <string name="brink_feed_password_required">פּאַראָל נויטיק</string>
+    <string name="brink_feed_password_required_body">דער פֿיד איז געשיצט מיט אַ פּאַראָל. מעלדט זיך אָן מיטן באַניצער־נאָמען און פּאַראָל וואָס דער פֿאַרעפֿנטלעכער האָט אײַך געגעבן.</string>
+    <string name="brink_feed_password_sign_in">אָנמעלדן</string>
+    <string name="brink_feed_password_title">אָנמעלדן צו דעם פֿיד</string>
+    <string name="brink_feed_password_username">באַניצער־נאָמען</string>
+    <string name="brink_link_add">צולייגן</string>
+    <string name="brink_link_add_failed">האָט נישט געקענט צולייגן דעם לינק</string>
+    <string name="brink_link_adding">לייגט צו…</string>
+    <string name="brink_link_finding_show">זוכט דעם פּאָדקאַסט…</string>
+    <string name="brink_link_finding_youtube">זוכט דעם YouTube־פּאָדקאַסט…</string>
+    <string name="brink_link_not_followable">דאָס זעט נישט אויס ווי אַ לינק וואָס Brink קען נאָכפֿאָלגן.</string>
+    <string name="brink_link_offline">פֿאַרבינדט זיך נאָך אַ מאָל און פּרוּווט דעם לינק ווידער.</string>
+    <string name="brink_link_open">עפֿענען</string>
+    <string name="brink_link_save_failed">Brink האָט נישט געקענט היטן דעם נאָכפֿאָלג. פּרוּווט נאָך אַ מאָל.</string>
+    <string name="brink_link_unreachable">גאָרנישט לייענבאַרס ביי דעם לינק. קוקט עס איבער און פּרוּווט נאָך אַ מאָל.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">ווײַזט רעזולטאַטן פֿאַר „%1$s“</string>
+    <string name="brink_search_ticker_rss">צולייגן RSS־לינק</string>
+    <string name="brink_search_ticker_shows">זוכן פּאָדקאַסטן</string>
+    <string name="brink_search_ticker_spoken">זוכן פּאָדקאַסטן, צולייגן אַ RSS־לינק אָדער צולייגן אַ YouTube־לינק</string>
+    <string name="brink_search_ticker_youtube">צולייגן YouTube־לינק</string>
+    <string name="brink_search_top_result">בעסטער רעזולטאַט</string>
+    <string name="brink_search_use_spelling">ניצט דאָס</string>
+    <string name="brink_youtube_add_failed">האָט נישט געקענט צולייגן דעם YouTube־פּאָדקאַסט</string>
+    <string name="brink_youtube_daily_limit">פּרוּווט שפּעטער נאָך אַ מאָל.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube־צולייגונגען זענען צײַטווײַליק נישט פֿאַראַן</string>
+    <string name="brink_youtube_in_progress">Brink זוכט נאָך אַלץ דעם פּאָדקאַסט. פּרוּווט באַלד נאָך אַ מאָל.</string>
+    <string name="brink_youtube_load_failed">האָט נישט געקענט לאָדן דעם YouTube־לינק</string>
+    <string name="brink_youtube_not_found">קוקט איבער דעם לינק אָדער פּאַסטעט אַן אַנדערן YouTube־קאַנאַל־לינק.</string>
+    <string name="brink_youtube_offline">פֿאַרבינדט זיך ווידער, דערנאָך פּרוּווט דעם YouTube־לינק נאָך אַ מאָל.</string>
+    <string name="brink_youtube_player_close">פֿאַרמאַכן דעם ווידעאָ</string>
+    <string name="brink_youtube_player_error">דער ווידעאָ קען נישט שפּילן אין Brink.</string>
+    <string name="brink_youtube_player_open_app">עפֿענען אין YouTube</string>
+    <string name="brink_youtube_rate_limited">צו פֿיל YouTube־זוכענישן אין אַ קורצער צײַט. וואַרטעט עטלעכע מינוט און פּרוּווט נאָך אַ מאָל.</string>
+    <string name="brink_youtube_unavailable_now">YouTube איז צײַטווײַליק נישט פֿאַראַן. פּרוּווט באַלד נאָך אַ מאָל.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube־ווידעאָס שפּילן אויף זייער אייגענער זײַט, דעריבער קענען זיי נישט זײַן אין הער־ריי.</string>
+</resources>

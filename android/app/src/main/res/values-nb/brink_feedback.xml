@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Send tilbakemelding på e-post</string>
+    <string name="brink_feedback_email_summary">Skriv til %1$s, med enhet, versjon og diagnostikk lagt ved</string>
+    <string name="brink_feedback_no_mail_app">Fant ingen e-postapp. Skriv til %1$s</string>
+    <string name="brink_feedback_send">Send tilbakemelding</string>
+    <string name="brink_feedback_shake_body">Send e-post til Brink-teamet om hva du holdt på med. Enheten din, appversjonen og en diagnostikkfil legges ved for deg. Du kan slå av risting i Innstillinger → Hjelp og tilbakemelding.</string>
+    <string name="brink_feedback_shake_setting">Rist for å sende tilbakemelding</string>
+    <string name="brink_feedback_shake_setting_summary">Rist telefonen mens Brink er åpen for å sende e-post til teamet</string>
+    <string name="brink_feedback_shake_title">Sende tilbakemelding?</string>
+</resources>

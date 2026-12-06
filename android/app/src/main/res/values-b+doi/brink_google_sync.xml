@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">जदूं मर्जी होऐ कॉपी सहेजो, जां बहाल करने आस्तै सहेजे दा वर्ज़न चुनो।</string>
+    <string name="brink_drive_connected">ड्राइव जुड़े दी ऐ</string>
+    <string name="brink_drive_not_connected">ड्राइव जुड़े दी नेईं</string>
+    <string name="brink_drive_saved_versions">सहेजे दे वर्ज़न</string>
+    <string name="brink_drive_source_drive">Google Drive बैकअप</string>
+    <string name="brink_drive_source_manual">हत्थें कीता बैकअप</string>
+    <string name="brink_drive_source_scheduled">तैह कीता बैकअप</string>
+    <string name="brink_drive_source_sync">पैह्ले दी Google लाइब्रेरी सिंक</string>
+    <string name="brink_drive_disconnect_detail">सहेजे दे वर्ज़न Google Drive च रौहंगे।</string>
+</resources>

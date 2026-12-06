@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">इन बिल्ड मां Google लाइब्रेरी सिंक उपलब्ध कोनहे।</string>
+    <string name="brink_car_sync_description">पंहिंजे फोन ते हलंदड Google खाते जो ई इस्तेमाल कर्यो ताहिं पंहिंजा पॉडकास्ट, प्लेलिस्ट ऐं सुणण जी प्रगति सिंक कर्यो।</string>
+    <string name="brink_car_opml_link">OPML फ़ाइल जो HTTPS लिंक</string>
+</resources>

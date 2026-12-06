@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Выполнен вход через Apple</string>
     <string name="brink_link_checking_apple">Проверка входа через Apple…</string>
     <string name="brink_link_verify_apple">Проверить вход через Apple</string>
+    <string name="brink_drive_connected">Drive подключён</string>
+    <string name="brink_drive_disconnect_detail">Сохранённые версии останутся в Google Drive.</string>
+    <string name="brink_drive_manual_detail">Сохраняйте копию, когда захотите, или выберите сохранённую версию для восстановления.</string>
+    <string name="brink_drive_not_connected">Drive отключён</string>
+    <string name="brink_drive_saved_versions">Сохранённые версии</string>
+    <string name="brink_drive_source_drive">Резервная копия в Google Drive</string>
+    <string name="brink_drive_source_manual">Резервная копия вручную</string>
+    <string name="brink_drive_source_scheduled">Резервная копия по расписанию</string>
+    <string name="brink_drive_source_sync">Предыдущая синхронизация медиатеки с Google</string>
 </resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Aktivitas mendengarkan</string>
+    <string name="brink_stats_best_streak">Rentetan terbaik</string>
+    <string name="brink_stats_busiest_month">Bulan tersibuk: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Mendengarkan per bulan</string>
+    <string name="brink_stats_by_weekday">Mendengarkan per hari</string>
+    <string name="brink_stats_current_streak">Rentetan saat ini</string>
+    <string name="brink_stats_daily_average">Rata-rata harian</string>
+    <string name="brink_stats_genre_other">Lainnya</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Yang Anda dengarkan</string>
+    <string name="brink_stats_genres_description">Mendengarkan menurut genre</string>
+    <string name="brink_stats_heatmap_description">Mendengarkan harian pada %1$d</string>
+    <string name="brink_stats_heatmap_less">Lebih sedikit</string>
+    <string name="brink_stats_heatmap_more">Lebih banyak</string>
+    <string name="brink_stats_last_12_months">12 bulan terakhir</string>
+    <string name="brink_stats_pattern">Pola mendengarkan</string>
+    <string name="brink_stats_pattern_familiar">Suara yang akrab</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% waktu mendengarkan Anda untuk %2$s.</string>
+    <string name="brink_stats_pattern_genre">Fokus pada %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% waktu mendengarkan Anda adalah %2$s.</string>
+    <string name="brink_stats_pattern_long">Musim yang panjang</string>
+    <string name="brink_stats_pattern_long_detail">%1$s mendengarkan, dan terus bertambah.</string>
+    <string name="brink_stats_pattern_shape">Masih terbentuk</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s sejauh ini, dari %1$d acara.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Kebiasaan yang stabil</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Pada masa terbaik, Anda mendengarkan %d hari berturut-turut.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Sepanjang pekan</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Anda mendengarkan pada %d hari berbeda dalam sepekan.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Irama akhir pekan</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% waktu mendengarkan Anda jatuh pada hari Sabtu atau Minggu.</string>
+    <string name="brink_stats_pattern_wide">Rotasi yang luas</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Anda berpindah-pindah di antara %d acara tanpa menetapkan favorit.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Irama mendengarkan</string>
+    <string name="brink_stats_rhythm_months">Bulan</string>
+    <string name="brink_stats_rhythm_top_day">Hari tersibuk</string>
+    <string name="brink_stats_rhythm_top_month">Bulan tersibuk</string>
+    <string name="brink_stats_rhythm_weekdays">Hari kerja</string>
+    <string name="brink_stats_shows_listened">Acara yang didengarkan</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Acara teratas</string>
+    <string name="brink_stats_top_shows_kept">Sepanjang tahun ini dan tahun lalu</string>
+    <string name="brink_stats_top_weekday">Paling banyak mendengarkan pada %1$s</string>
+</resources>

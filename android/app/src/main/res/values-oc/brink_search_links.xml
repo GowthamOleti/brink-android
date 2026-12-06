@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Mai d’emissions</string>
+    <string name="brink_feed_password_body">Brink los gardarà solament sus aqueste telefòn e los enviarà pas qu’a %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink a pas pogut enregistrar lo senhal. Tòrna ensajar.</string>
+    <string name="brink_feed_password_password">Senhal</string>
+    <string name="brink_feed_password_rejected">Aqueste nom d’utilizaire e aqueste senhal an pas foncionat. Verifica-los e tòrna ensajar.</string>
+    <string name="brink_feed_password_required">Senhal requerit</string>
+    <string name="brink_feed_password_required_body">Aqueste flux es protegit per un senhal. Connècta-te amb lo nom d’utilizaire e lo senhal balhats per l’editor.</string>
+    <string name="brink_feed_password_sign_in">Se connectar</string>
+    <string name="brink_feed_password_title">Te connectar a aqueste flux</string>
+    <string name="brink_feed_password_username">Nom d’utilizaire</string>
+    <string name="brink_link_add">Apondre</string>
+    <string name="brink_link_add_failed">Impossible d’apondre aqueste ligam</string>
+    <string name="brink_link_adding">Apondon en cors…</string>
+    <string name="brink_link_finding_show">Recèrca de l’emission…</string>
+    <string name="brink_link_finding_youtube">Recèrca de l’emission YouTube…</string>
+    <string name="brink_link_not_followable">Aquò sembla pas un ligam que Brink pòt seguir.</string>
+    <string name="brink_link_offline">Tòrna te connectar, puèi ensaja tornar aqueste ligam.</string>
+    <string name="brink_link_open">Dobrir</string>
+    <string name="brink_link_save_failed">Brink a pas pogut enregistrar aqueste seguiment. Tòrna ensajar.</string>
+    <string name="brink_link_unreachable">Res de legible a aqueste ligam. Verifica-lo e tòrna ensajar.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Resultats per « %1$s »</string>
+    <string name="brink_search_ticker_rss">Apondre un ligam RSS</string>
+    <string name="brink_search_ticker_shows">Cercar d’emissions</string>
+    <string name="brink_search_ticker_spoken">Cercar d’emissions, apondre un ligam RSS o un ligam YouTube</string>
+    <string name="brink_search_ticker_youtube">Apondre un ligam YouTube</string>
+    <string name="brink_search_top_result">Melhor resultat</string>
+    <string name="brink_search_use_spelling">Utilizar aquò</string>
+    <string name="brink_youtube_add_failed">Impossible d’apondre aquesta emission YouTube</string>
+    <string name="brink_youtube_daily_limit">Tòrna ensajar mai tard.</string>
+    <string name="brink_youtube_daily_limit_title">Los apondons YouTube son temporàriament indisponibles</string>
+    <string name="brink_youtube_in_progress">Brink cèrca encara aquesta emission. Tòrna ensajar d’aquí un moment.</string>
+    <string name="brink_youtube_load_failed">Impossible de cargar aqueste ligam YouTube</string>
+    <string name="brink_youtube_not_found">Verifica lo ligam o pasta un autre ligam de cadena YouTube.</string>
+    <string name="brink_youtube_offline">Tòrna te connectar, puèi ensaja tornar aqueste ligam YouTube.</string>
+    <string name="brink_youtube_player_close">Tampar la vidèo</string>
+    <string name="brink_youtube_player_error">Aquesta vidèo pòt pas èsser legida dins Brink.</string>
+    <string name="brink_youtube_player_open_app">Dobrir dins YouTube</string>
+    <string name="brink_youtube_rate_limited">Tròp de recèrcas YouTube en pauc de temps. Espèra qualques minutas e tòrna ensajar.</string>
+    <string name="brink_youtube_unavailable_now">YouTube es temporàriament indisponible. Tòrna ensajar d’aquí un moment.</string>
+    <string name="brink_youtube_up_next_unsupported">Las vidèos YouTube se legisson sus lor pròpria pagina, doncas pòdon pas rejónher Seguent.</string>
+</resources>

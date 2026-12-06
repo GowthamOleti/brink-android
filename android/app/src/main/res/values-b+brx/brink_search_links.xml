@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">शो नागिर</string>
+    <string name="brink_search_ticker_rss">RSS लिंक बायखौ</string>
+    <string name="brink_search_ticker_youtube">YouTube लिंक बायखौ</string>
+    <string name="brink_search_ticker_spoken">शो नागिर, RSS लिंक बायखौ एबा YouTube लिंक बायखौ</string>
+    <string name="brink_link_finding_show">शो नागिरगासिनो दं…</string>
+    <string name="brink_link_finding_youtube">YouTube शो नागिरगासिनो दं…</string>
+    <string name="brink_link_add">बायखौ</string>
+    <string name="brink_link_open">खेव</string>
+    <string name="brink_link_adding">बायगासिनो दं…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">बे लिंक बायनो हायाखै</string>
+    <string name="brink_link_not_followable">बे Brink आ फलो खालामनो हानाय लिंक थारै नुनाखै।</string>
+    <string name="brink_link_unreachable">बे लिंकआव फरायनो हानाय फिसे गैया। बेखौ नायग्रोम अननानै फिन नाजा।</string>
+    <string name="brink_link_offline">फिन सुजुन, अननानै बे लिंक फिन नाजा।</string>
+    <string name="brink_link_save_failed">Brink आ बे फलोखौ सेभ खालामनो हायाखै। फिन नाजा।</string>
+    <string name="brink_feed_password_required">पासवार्ड नागिरो</string>
+    <string name="brink_feed_password_required_body">बे फिड पासवार्डजों गोख्रै दं। पाब्लिसार होनाय यूजारनेम आरो पासवार्डजों साइन इन खालाम।</string>
+    <string name="brink_feed_password_sign_in">साइन इन खालाम</string>
+    <string name="brink_feed_password_title">बे फिडआव साइन इन खालाम</string>
+    <string name="brink_feed_password_body">Brink आ बेफोरखौ बे फोनआव जक थाङो आरो %1$s खौ जक हो।</string>
+    <string name="brink_feed_password_username">यूजारनेम</string>
+    <string name="brink_feed_password_password">पासवार्ड</string>
+    <string name="brink_feed_password_rejected">बे यूजारनेम आरो पासवार्ड गावखै। बेफोरखौ नायग्रोम अननानै फिन नाजा।</string>
+    <string name="brink_feed_password_not_saved">Brink आ पासवार्डखौ सेभ खालामनो हायाखै। फिन नाजा।</string>
+    <string name="brink_youtube_load_failed">बे YouTube लिंक ल\'ड खालामनो हायाखै</string>
+    <string name="brink_youtube_add_failed">बे YouTube शो बायनो हायाखै</string>
+    <string name="brink_youtube_daily_limit_title">YouTube बायनाय दिनै थानायनि थाखाय गैया</string>
+    <string name="brink_youtube_daily_limit">उननि फिन नाजा।</string>
+    <string name="brink_youtube_rate_limited">जाबाय समाव YouTube नागिरनाय गोजाम जादों। मिनिट फिसे थाब अननानै फिन नाजा।</string>
+    <string name="brink_youtube_in_progress">Brink आ दिनै बे शो नागिरगासिनो दं। जाबाय समानि उननि फिन नाजा।</string>
+    <string name="brink_youtube_not_found">लिंक नायग्रोम एबा गोसो YouTube चेनेल लिंक पेस्ट खालाम।</string>
+    <string name="brink_youtube_unavailable_now">YouTube दिनै थानायनि थाखाय गैया। जाबाय समानि उननि फिन नाजा।</string>
+    <string name="brink_youtube_offline">फिन सुजुन, अननानै बे YouTube लिंक फिन नाजा।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube भिडिओफोर थांखि पेजआव दामो, बेनि थाखाय उननिआव बायनो हायाखै।</string>
+    <string name="brink_youtube_player_close">भिडिओ बन्द खालाम</string>
+    <string name="brink_youtube_player_error">बे भिडिओ Brinkआव दामनो हायाखै।</string>
+    <string name="brink_youtube_player_open_app">YouTubeआव खेव</string>
+    <string name="brink_search_top_result">गासैबो गोजाम बांसिन</string>
+    <string name="brink_search_showing_for">“%1$s” नि थाखाय बांसिनफोर नुथायगासिनो दं</string>
+    <string name="brink_search_use_spelling">बे बाहाय</string>
+    <string name="brink_design_search_more_shows">आरो शोफोर</string>
+</resources>

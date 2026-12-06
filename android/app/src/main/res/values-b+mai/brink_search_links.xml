@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">शो खोजू</string>
+    <string name="brink_search_ticker_rss">RSS लिंक जोड़ू</string>
+    <string name="brink_search_ticker_youtube">YouTube लिंक जोड़ू</string>
+    <string name="brink_search_ticker_spoken">शो खोजू, RSS लिंक जोड़ू वा YouTube लिंक जोड़ू</string>
+    <string name="brink_link_finding_show">शो खोजल जा रहल अछि…</string>
+    <string name="brink_link_finding_youtube">YouTube शो खोजल जा रहल अछि…</string>
+    <string name="brink_link_add">जोड़ू</string>
+    <string name="brink_link_open">खोलू</string>
+    <string name="brink_link_adding">जोड़ल जा रहल अछि…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ई लिंक जोड़ल नहि जा सकल</string>
+    <string name="brink_link_not_followable">ई एहन लिंक नहि लगैत अछि जकरा Brink फॉलो क\' सकय।</string>
+    <string name="brink_link_unreachable">ओहि लिंक पर पढ़बा योग्य किछु नहि अछि। एकरा जाँचू आ फेर प्रयास करू।</string>
+    <string name="brink_link_offline">फेर जुड़ू, तखन ई लिंक फेर आजमाउ।</string>
+    <string name="brink_link_save_failed">Brink ई फॉलो सहेजि नहि सकल। फेर प्रयास करू।</string>
+    <string name="brink_feed_password_required">पासवर्ड चाही</string>
+    <string name="brink_feed_password_required_body">ई फीड पासवर्डसँ सुरक्षित अछि। प्रकाशकक देल यूजरनेम आ पासवर्डसँ साइन इन करू।</string>
+    <string name="brink_feed_password_sign_in">साइन इन करू</string>
+    <string name="brink_feed_password_title">एहि फीड मे साइन इन करू</string>
+    <string name="brink_feed_password_body">Brink ई सभ मात्र एहि फोन पर रखैत अछि आ मात्र %1$s केँ पठबैत अछि।</string>
+    <string name="brink_feed_password_username">यूजरनेम</string>
+    <string name="brink_feed_password_password">पासवर्ड</string>
+    <string name="brink_feed_password_rejected">ओ यूजरनेम आ पासवर्ड काज नहि केलक। हुनका जाँचू आ फेर प्रयास करू।</string>
+    <string name="brink_feed_password_not_saved">Brink पासवर्ड सहेजि नहि सकल। फेर प्रयास करू।</string>
+    <string name="brink_youtube_load_failed">ई YouTube लिंक लोड नहि भ\' सकल</string>
+    <string name="brink_youtube_add_failed">ई YouTube शो जोड़ल नहि जा सकल</string>
+    <string name="brink_youtube_daily_limit_title">YouTube जोड़ब एखन किछु समयक लेल उपलब्ध नहि अछि</string>
+    <string name="brink_youtube_daily_limit">कृपया बाद मे फेर प्रयास करू।</string>
+    <string name="brink_youtube_rate_limited">कम समय मे YouTube केर बहुत खोज भेल। किछु मिनट रुकू आ फेर प्रयास करू।</string>
+    <string name="brink_youtube_in_progress">Brink एखन ई शो खोजि रहल अछि। किछु काल मे फेर प्रयास करू।</string>
+    <string name="brink_youtube_not_found">लिंक जाँचू वा कोनो दोसर YouTube चैनलक लिंक साटू।</string>
+    <string name="brink_youtube_unavailable_now">YouTube एखन किछु समयक लेल उपलब्ध नहि अछि। किछु काल मे फेर प्रयास करू।</string>
+    <string name="brink_youtube_offline">फेर जुड़ू, तखन ई YouTube लिंक फेर आजमाउ।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube वीडियो अपन पृष्ठ पर चलैत अछि, एहि लेल ओ अप नेक्स्ट मे नहि जुड़ि सकैत अछि।</string>
+    <string name="brink_youtube_player_close">वीडियो बंद करू</string>
+    <string name="brink_youtube_player_error">ई वीडियो Brink मे नहि चलि सकैत अछि।</string>
+    <string name="brink_youtube_player_open_app">YouTube मे खोलू</string>
+    <string name="brink_search_top_result">शीर्ष परिणाम</string>
+    <string name="brink_search_showing_for">“%1$s” लेल परिणाम देखाओल जा रहल अछि</string>
+    <string name="brink_search_use_spelling">एकरा उपयोग करू</string>
+    <string name="brink_design_search_more_shows">आओर शो</string>
+</resources>

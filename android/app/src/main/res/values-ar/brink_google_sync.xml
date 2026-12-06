@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">تم تسجيل الدخول باستخدام Apple</string>
     <string name="brink_link_checking_apple">جارٍ التحقق من تسجيل الدخول باستخدام Apple…</string>
     <string name="brink_link_verify_apple">التحقق من تسجيل الدخول باستخدام Apple</string>
+    <string name="brink_drive_manual_detail">احفظ نسخة متى شئت، أو اختر نسخة محفوظة لاستعادتها.</string>
+    <string name="brink_drive_connected">تم ربط Drive</string>
+    <string name="brink_drive_not_connected">تم فصل Drive</string>
+    <string name="brink_drive_saved_versions">النسخ المحفوظة</string>
+    <string name="brink_drive_source_drive">نسخة Google Drive الاحتياطية</string>
+    <string name="brink_drive_source_manual">نسخ احتياطي يدوي</string>
+    <string name="brink_drive_source_scheduled">نسخ احتياطي مجدول</string>
+    <string name="brink_drive_source_sync">مزامنة مكتبة Google السابقة</string>
+    <string name="brink_drive_disconnect_detail">ستبقى النسخ المحفوظة في Google Drive.</string>
 </resources>

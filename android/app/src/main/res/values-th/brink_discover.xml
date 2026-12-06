@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">ล้างหมวดหมู่</string>
+    <string name="brink_discover_featured">แนะนำ</string>
+    <string name="brink_discover_most_popular">ยอดนิยมใน %1$s</string>
+    <string name="brink_discover_select_region">เลือกภูมิภาคของเนื้อหา</string>
+    <string name="brink_discover_show_all">แสดงทั้งหมด</string>
+    <string name="brink_discover_trending">มาแรง</string>
+</resources>

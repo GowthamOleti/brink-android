@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">He build-ah hian Google library sync hi a awm lo.</string>
+    <string name="brink_car_sync_description">I phone-a Google account hman ang tho hmangin i podcast, playlist leh i ngaihthlak progress te sync rawh.</string>
+    <string name="brink_car_opml_link">OPML file HTTPS link</string>
+</resources>

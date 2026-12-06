@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Chan eil sioncronachadh leabharlann Google ri fhaighinn sa thogail seo.</string>
+    <string name="brink_car_sync_description">Cleachd an aon chunntas Google ris am fòn agad gus na podcastan, na clàran-ciùil agus d’adhartas èisteachd a shioncronachadh.</string>
+    <string name="brink_car_opml_link">Ceangal HTTPS gu faidhle OPML</string>
+</resources>

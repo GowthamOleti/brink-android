@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Raadi bandhigyo</string>
+    <string name="brink_search_ticker_rss">Ku dar xidhiidh RSS</string>
+    <string name="brink_search_ticker_youtube">Ku dar xidhiidh YouTube</string>
+    <string name="brink_search_ticker_spoken">Raadi bandhigyo, ku dar xidhiidh RSS ama xidhiidh YouTube</string>
+    <string name="brink_link_finding_show">Bandhigga la helayaa…</string>
+    <string name="brink_link_finding_youtube">Bandhigga YouTube la helayaa…</string>
+    <string name="brink_link_add">Ku dar</string>
+    <string name="brink_link_open">Fur</string>
+    <string name="brink_link_adding">Lagu darayaa…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Xidhiidhkan lama darin karin</string>
+    <string name="brink_link_not_followable">Taasi ma ahan xidhiidh uu Brink raaci karo.</string>
+    <string name="brink_link_unreachable">Xidhiidhkaas wax la akhriyi karo kuma jiro. Hubi oo mar kale isku day.</string>
+    <string name="brink_link_offline">Dib ugu xidh, kadibna mar kale isku day xidhiidhkan.</string>
+    <string name="brink_link_save_failed">Brink ma kaydin karin raacidda. Mar kale isku day.</string>
+    <string name="brink_feed_password_required">Furaha sirta ayaa loo baahan yahay</string>
+    <string name="brink_feed_password_required_body">Isha waxaa ilaaliya furaha sirta. La gal magaca isticmaalaha iyo furaha sirta ee daabacuhu ku siiyay.</string>
+    <string name="brink_feed_password_sign_in">Gal</string>
+    <string name="brink_feed_password_title">La gal isha</string>
+    <string name="brink_feed_password_body">Brink waxay ku hayaan taleefankan oo keliya, waxayna u diraan %1$s keliya.</string>
+    <string name="brink_feed_password_username">Magaca isticmaalaha</string>
+    <string name="brink_feed_password_password">Furaha sirta</string>
+    <string name="brink_feed_password_rejected">Magacaas isticmaale iyo furaha sirta ma shaqeynin. Hubi oo mar kale isku day.</string>
+    <string name="brink_feed_password_not_saved">Brink ma kaydin karin furaha sirta. Mar kale isku day.</string>
+    <string name="brink_youtube_load_failed">Xidhiidhkan YouTube lama soo rari karin</string>
+    <string name="brink_youtube_add_failed">Bandhigan YouTube lama darin karin</string>
+    <string name="brink_youtube_daily_limit_title">Ku darista YouTube waa si ku meel gaar ah loo heli waayay</string>
+    <string name="brink_youtube_daily_limit">Fadlan mar dambe isku day.</string>
+    <string name="brink_youtube_rate_limited">Raadin YouTube oo aad u badan waqti gaaban gudahood. Sug daqiiqado yar oo mar kale isku day.</string>
+    <string name="brink_youtube_in_progress">Brink weli wuu raadinayaa bandhigan. Mar dhow isku day.</string>
+    <string name="brink_youtube_not_found">Hubi xidhiidhka ama ku dhaji xidhiidh kanaal YouTube oo kale.</string>
+    <string name="brink_youtube_unavailable_now">YouTube waa si ku meel gaar ah loo heli waayay. Mar dhow isku day.</string>
+    <string name="brink_youtube_offline">Dib ugu xidh, kadibna mar kale isku day xidhiidhkan YouTube.</string>
+    <string name="brink_youtube_up_next_unsupported">Fiidiyowyada YouTube waxay ka ciyaaraan boggooda, sidaa darteed ma ku biiri karaan Safka Dhageysiga.</string>
+    <string name="brink_youtube_player_close">Xidh fiidiyowga</string>
+    <string name="brink_youtube_player_error">Fiidiyowgan Brink kuma ciyaari karo.</string>
+    <string name="brink_youtube_player_open_app">Ku fur YouTube</string>
+    <string name="brink_search_top_result">Natiijada ugu sarreysa</string>
+    <string name="brink_search_showing_for">Natiijooyinka ay tahay “%1$s” ayaa la muujinayaa</string>
+    <string name="brink_search_use_spelling">Isticmaal tan</string>
+    <string name="brink_design_search_more_shows">Bandhigyo dheeraad ah</string>
+</resources>

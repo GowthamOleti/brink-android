@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Disk pripojený</string>
+    <string name="brink_drive_disconnect_detail">Uložené verzie zostanú na Google Drive.</string>
+    <string name="brink_drive_manual_detail">Ulož kópiu, kedy chceš, alebo vyber uloženú verziu na obnovenie.</string>
+    <string name="brink_drive_not_connected">Disk odpojený</string>
+    <string name="brink_drive_saved_versions">Uložené verzie</string>
+    <string name="brink_drive_source_drive">Záloha na Google Drive</string>
+    <string name="brink_drive_source_manual">Ručná záloha</string>
+    <string name="brink_drive_source_scheduled">Plánovaná záloha</string>
+    <string name="brink_drive_source_sync">Predchádzajúca synchronizácia knižnice Google</string>
+</resources>

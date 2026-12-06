@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Samstilling Google-safns er ekki í boði í þessari útgáfu.</string>
+    <string name="brink_car_sync_description">Notaðu sama Google-reikning og í símanum þínum til að samstilla podcast, spilunarlista og hlustunarframvindu.</string>
+    <string name="brink_car_opml_link">HTTPS-tengill á OPML-skrá</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">نور پوډکاسټونه</string>
+    <string name="brink_feed_password_body">Brink دا یوازې په همدې موبایل کې ساتي او یوازې %1$s ته یې لېږي.</string>
+    <string name="brink_feed_password_not_saved">Brink پټنوم خوندي نه کړ. بیا هڅه وکړئ.</string>
+    <string name="brink_feed_password_password">پټنوم</string>
+    <string name="brink_feed_password_rejected">هغه کارن نوم او پټنوم کار ونه کړ. وې گورئ او بیا هڅه وکړئ.</string>
+    <string name="brink_feed_password_required">پټنوم ضروري دی</string>
+    <string name="brink_feed_password_required_body">دا فیډ په پټنوم ساتل شوی. د ناشر لخوا درکړل شوي کارن نوم او پټنوم سره ننوځئ.</string>
+    <string name="brink_feed_password_sign_in">ننوتل</string>
+    <string name="brink_feed_password_title">دې فیډ ته ننوځئ</string>
+    <string name="brink_feed_password_username">کارن نوم</string>
+    <string name="brink_link_add">زیاتول</string>
+    <string name="brink_link_add_failed">دا لینک ونه زیات شو</string>
+    <string name="brink_link_adding">زیاتیږي…</string>
+    <string name="brink_link_finding_show">پوډکاسټ لټول کېږي…</string>
+    <string name="brink_link_finding_youtube">د YouTube پوډکاسټ لټول کېږي…</string>
+    <string name="brink_link_not_followable">دا هغه لینک نه ښکاري چې Brink یې تعقیب کړي.</string>
+    <string name="brink_link_offline">بیا وصل شئ، بیا دا لینک وازمویئ.</string>
+    <string name="brink_link_open">پرانیستل</string>
+    <string name="brink_link_save_failed">Brink دا تعقیب خوندي نه کړ. بیا هڅه وکړئ.</string>
+    <string name="brink_link_unreachable">په دې لینک کې څه ولوستل نه شول. وې گورئ او بیا هڅه وکړئ.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">د “%1$s” پایلې</string>
+    <string name="brink_search_ticker_rss">د RSS لینک زیات کړئ</string>
+    <string name="brink_search_ticker_shows">پوډکاسټونه ولټوئ</string>
+    <string name="brink_search_ticker_spoken">پوډکاسټونه ولټوئ، د RSS لینک یا د YouTube لینک زیات کړئ</string>
+    <string name="brink_search_ticker_youtube">د YouTube لینک زیات کړئ</string>
+    <string name="brink_search_top_result">غوره پایله</string>
+    <string name="brink_search_use_spelling">دا وکاروئ</string>
+    <string name="brink_youtube_add_failed">دا د YouTube پوډکاسټ ونه زیات شو</string>
+    <string name="brink_youtube_daily_limit">مهرباني وکړئ وروسته بیا هڅه وکړئ.</string>
+    <string name="brink_youtube_daily_limit_title">د YouTube زیاتونه په موقتي ډول شتون نلري</string>
+    <string name="brink_youtube_in_progress">Brink لا هم دا پوډکاسټ لټوي. لږ وروسته بیا هڅه وکړئ.</string>
+    <string name="brink_youtube_load_failed">دا د YouTube لینک ونه بار شو</string>
+    <string name="brink_youtube_not_found">لینک وګورئ یا د YouTube بل چینل لینک پیسټ کړئ.</string>
+    <string name="brink_youtube_offline">بیا وصل شئ، بیا دا د YouTube لینک وازمویئ.</string>
+    <string name="brink_youtube_player_close">ویډیو بنده کړئ</string>
+    <string name="brink_youtube_player_error">دا ویډیو په Brink کې نه غږېږي.</string>
+    <string name="brink_youtube_player_open_app">په YouTube کې پرانیزئ</string>
+    <string name="brink_youtube_rate_limited">په لنډ وخت کې د YouTube ډېر لټونونه شول. څو دقیقې انتظار وکړئ او بیا هڅه وکړئ.</string>
+    <string name="brink_youtube_unavailable_now">YouTube په موقتي ډول شتون نلري. لږ وروسته بیا هڅه وکړئ.</string>
+    <string name="brink_youtube_up_next_unsupported">د YouTube ویډیوګانې په خپله پاڼه کې غږېږي، نو نشي کولای راتلونکي سره یوځای شي.</string>
+</resources>

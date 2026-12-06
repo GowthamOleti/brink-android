@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Издвојено</string>
+    <string name="brink_discover_trending">У тренду</string>
+    <string name="brink_discover_most_popular">Најпопуларније у региону %1$s</string>
+    <string name="brink_discover_select_region">Изаберите регион садржаја</string>
+    <string name="brink_discover_clear_category">Обришите категорију</string>
+    <string name="brink_discover_show_all">Прикажи све</string>
+</resources>

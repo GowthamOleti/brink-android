@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">वर्गं निष्कासयतु</string>
+    <string name="brink_discover_featured">विशेषाः</string>
+    <string name="brink_discover_most_popular">%1$s मध्ये सर्वाधिकप्रसिद्धम्</string>
+    <string name="brink_discover_select_region">सामग्रीक्षेत्रं चिनोतु</string>
+    <string name="brink_discover_show_all">सर्वं दर्शयतु</string>
+    <string name="brink_discover_trending">प्रचलितम्</string>
+</resources>

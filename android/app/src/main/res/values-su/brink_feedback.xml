@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Kirim eupan balik?</string>
+    <string name="brink_feedback_shake_body">Surélékan tim Brink ngeunaan naon nu keur anjeun lakukeun. Parangkat, build aplikasi jeung koropak diagnostik ditambahkeun pikeun anjeun. Anjeun bisa mareuman gogorowokan dina Setélan → Pitulung &amp; eupan balik.</string>
+    <string name="brink_feedback_send">Kirim eupan balik</string>
+    <string name="brink_feedback_email">Surélékan eupan balik</string>
+    <string name="brink_feedback_email_summary">Kirim ka %1$s kalawan parangkat, build jeung diagnostik anjeun ditambahkeun</string>
+    <string name="brink_feedback_shake_setting">Gogorowok pikeun ngirim eupan balik</string>
+    <string name="brink_feedback_shake_setting_summary">Gogorowok telepon anjeun nalika Brink kabuka pikeun nyurélékan tim</string>
+    <string name="brink_feedback_no_mail_app">Aplikasi surélék teu kapanggih. Kirim ka %1$s</string>
+</resources>

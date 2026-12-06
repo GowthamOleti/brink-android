@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Dinləmə fəaliyyəti</string>
+    <string name="brink_stats_best_streak">Ən yaxşı seriya</string>
+    <string name="brink_stats_busiest_month">Ən məşğul ay: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Aylar üzrə dinləmə</string>
+    <string name="brink_stats_by_weekday">Həftənin günləri üzrə dinləmə</string>
+    <string name="brink_stats_current_streak">Cari seriya</string>
+    <string name="brink_stats_daily_average">Gündəlik orta</string>
+    <string name="brink_stats_genre_other">Digər</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Nə dinləyirsiniz</string>
+    <string name="brink_stats_genres_description">Janr üzrə dinləmə</string>
+    <string name="brink_stats_heatmap_description">%1$d ilində gündəlik dinləmə</string>
+    <string name="brink_stats_heatmap_less">Az</string>
+    <string name="brink_stats_heatmap_more">Çox</string>
+    <string name="brink_stats_last_12_months">Son 12 ay</string>
+    <string name="brink_stats_pattern">Dinləmə nümunəsi</string>
+    <string name="brink_stats_pattern_familiar">Tanış bir səs</string>
+    <string name="brink_stats_pattern_familiar_detail">Dinləməyinizin %1$d%%-i %2$s şousuna getdi.</string>
+    <string name="brink_stats_pattern_genre">%1$s diqqəti</string>
+    <string name="brink_stats_pattern_genre_detail">Dinləməyinizin %1$d%%-i %2$s idi.</string>
+    <string name="brink_stats_pattern_long">Uzunmüddətli bir mövsüm</string>
+    <string name="brink_stats_pattern_long_detail">%1$s dinləmə və davam edir.</string>
+    <string name="brink_stats_pattern_shape">Hələ formalaşır</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d şou üzrə indiyədək %2$s.</item>
+        <item quantity="other">%1$d şou üzrə indiyədək %2$s.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Sabit vərdiş</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Ən yaxşı dövrünüzdə ardıcıl %d gün dinlədiniz.</item>
+        <item quantity="other">Ən yaxşı dövrünüzdə ardıcıl %d gün dinlədiniz.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Həftə boyu</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Həftənin %d günü dinlədiniz.</item>
+        <item quantity="other">Həftənin %d fərqli günü dinlədiniz.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Həftəsonu ritmi</string>
+    <string name="brink_stats_pattern_weekend_detail">Dinləməyinizin %1$d%%-i şənbə və ya bazar gününə düşdü.</string>
+    <string name="brink_stats_pattern_wide">Geniş rotasiya</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Sevimli seçmədən %d şou arasında keçid etdiniz.</item>
+        <item quantity="other">Sevimli seçmədən %d şou arasında keçid etdiniz.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Dinləmə ritmi</string>
+    <string name="brink_stats_rhythm_months">Aylar</string>
+    <string name="brink_stats_rhythm_top_day">Ən məşğul gün</string>
+    <string name="brink_stats_rhythm_top_month">Ən məşğul ay</string>
+    <string name="brink_stats_rhythm_weekdays">İş günləri</string>
+    <string name="brink_stats_shows_listened">Dinlənilən şoular</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Ən çox dinlənən şoular</string>
+    <string name="brink_stats_top_shows_kept">Bu il və keçən il üzrə</string>
+    <string name="brink_stats_top_weekday">Ən çox dinləmə: %1$s</string>
+</resources>

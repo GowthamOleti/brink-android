@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">न्यनागु शो</string>
+    <string name="brink_stats_daily_average">न्हिय्या औसत</string>
+    <string name="brink_stats_top_shows">न्ह्यावंगु शो</string>
+    <string name="brink_stats_top_shows_kept">थ्व दँ व न्हापाया दँय्</string>
+    <string name="brink_stats_activity">न्यनेगु गतिविधि</string>
+    <string name="brink_stats_current_streak">आःया लगातार न्हि</string>
+    <string name="brink_stats_best_streak">दक्वयां बांलाःगु लगातार न्हि</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d न्हि</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d य् न्हिय्या न्यनेगु</string>
+    <string name="brink_stats_heatmap_less">म्हो</string>
+    <string name="brink_stats_heatmap_more">यक्व</string>
+    <string name="brink_stats_rhythm">न्यनेगु लय</string>
+    <string name="brink_stats_rhythm_months">ला</string>
+    <string name="brink_stats_rhythm_weekdays">हप्ताया न्हि</string>
+    <string name="brink_stats_by_month">लाकथं न्यनेगु</string>
+    <string name="brink_stats_busiest_month">दक्वयां व्यस्त ला: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">क्वःछिगु १२ ला</string>
+    <string name="brink_stats_rhythm_top_month">दक्वयां व्यस्त ला</string>
+    <string name="brink_stats_rhythm_top_day">दक्वयां व्यस्त न्हि</string>
+    <string name="brink_stats_by_weekday">हप्ताया न्हिकथं न्यनेगु</string>
+    <string name="brink_stats_top_weekday">%1$s य् दक्वयां यक्व न्यनेगु</string>
+    <string name="brink_stats_genres">छिं छु न्यनी</string>
+    <string name="brink_stats_genres_description">विधाकथं न्यनेगु</string>
+    <string name="brink_stats_genre_other">मेगु</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">न्यनेगु ढाँचा</string>
+    <string name="brink_stats_pattern_familiar">सीमाःगु सः</string>
+    <string name="brink_stats_pattern_familiar_detail">छिगु न्यनेगुया %1$d%% %2$s यात वन।</string>
+    <string name="brink_stats_pattern_wide">तःधं घुमाइ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">छिं %d शो दथुइ घुमाच्वन, यःम्ह छम्ह ल्ययामखुत।</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">स्थिर बानी</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">छिं दक्वयां बांलाःबलय् लगातार %d न्हि न्यनेगु यानागु खः।</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">सप्ताहान्तया लय</string>
+    <string name="brink_stats_pattern_weekend_detail">छिगु न्यनेगुया %1$d%% शनिबार अथवा आइतबार जुल।</string>
+    <string name="brink_stats_pattern_week">हप्ता दुने</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">छिं हप्ताया %d फरक न्हि न्यनागु खः।</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s य् ध्यान</string>
+    <string name="brink_stats_pattern_genre_detail">छिगु न्यनेगुया %1$d%% %2$s खः।</string>
+    <string name="brink_stats_pattern_long">ताःहाक्कः ऋतु</string>
+    <string name="brink_stats_pattern_long_detail">%1$s न्यनागु, अले न्ह्यानाच्वन।</string>
+    <string name="brink_stats_pattern_shape">आः आकार काःगु</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%1$d शोय् आःतक %2$s।</item>
+    </plurals>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">ཉན་པའི་ལས་རིམ།</string>
+    <string name="brink_stats_daily_average">ཉིན་རེའི་ཆ་སྙོམས།</string>
+    <string name="brink_stats_top_shows">ལས་རིམ་གཙོ་བོ།</string>
+    <string name="brink_stats_top_shows_kept">ད་ལོ་དང་ཁ་ལོ་བསྡོམས།</string>
+    <string name="brink_stats_activity">ཉན་པའི་འགུལ་སྐྱོད།</string>
+    <string name="brink_stats_current_streak">མིག་སྔའི་རྒྱུན་ཆད་མེད་པ།</string>
+    <string name="brink_stats_best_streak">རྒྱུན་ཆད་མེད་པ་ཁྱད་འཕགས།</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">ཉིན་མོ་ %d</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d ལོའི་ཉིན་རེའི་ཉན་པ།</string>
+    <string name="brink_stats_heatmap_less">ཉུང་།</string>
+    <string name="brink_stats_heatmap_more">མང་།</string>
+    <string name="brink_stats_rhythm">ཉན་པའི་བསྐྱོད་གཟུགས།</string>
+    <string name="brink_stats_rhythm_months">ཟླ་བ།</string>
+    <string name="brink_stats_rhythm_weekdays">གཟའ་འཁོར།</string>
+    <string name="brink_stats_by_month">ཟླ་བ་ལྟར་ཉན་པ།</string>
+    <string name="brink_stats_busiest_month">ཟླ་བ་ཚ་ཤོས། %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">ཟླ་བ་ ༡༢ ཡི་ནང་།</string>
+    <string name="brink_stats_rhythm_top_month">ཟླ་བ་ཚ་ཤོས།</string>
+    <string name="brink_stats_rhythm_top_day">ཉིན་མོ་ཚ་ཤོས།</string>
+    <string name="brink_stats_by_weekday">གཟའ་ལྟར་ཉན་པ།</string>
+    <string name="brink_stats_top_weekday">%1$s ལ་མང་ཤོས་ཉན།</string>
+    <string name="brink_stats_genres">ཁྱེད་ཀྱིས་གང་ཉན།</string>
+    <string name="brink_stats_genres_description">རིགས་ལྟར་ཉན་པ།</string>
+    <string name="brink_stats_genre_other">གཞན།</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">ཉན་པའི་དཔེ།</string>
+    <string name="brink_stats_pattern_familiar">འདྲིས་པའི་སྐད་སྒྲ།</string>
+    <string name="brink_stats_pattern_familiar_detail">ཁྱེད་ཀྱི་ཉན་པའི་ %1$d%% %2$s ལ་སོང་།</string>
+    <string name="brink_stats_pattern_wide">ཁྱབ་ཆེའི་བརྗེ་སྒྱུར།</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">ཁྱེད་ཀྱིས་དགའ་པོ་གཅིག་མ་བཀོད་པར་ལས་རིམ་ %d ཀྱི་བར་དུ་བརྗེ་སྒྱུར་བྱས།</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">བརྟན་པོའི་གོམས་གཤིས།</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">ཁྱེད་ཀྱི་ཁྱད་འཕགས་ཚེ་ཉིན་མོ་ %d རྒྱུན་ཆད་མེད་པར་ཉན་པ་རེད།</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">གཟའ་མཇུག་གི་བསྐྱོད་གཟུགས།</string>
+    <string name="brink_stats_pattern_weekend_detail">ཁྱེད་ཀྱི་ཉན་པའི་ %1$d%% གཟའ་སྤེན་པ་ཡང་ན་གཟའ་ཉི་མར་བབས།</string>
+    <string name="brink_stats_pattern_week">གཟའ་འཁོར་ཧྲིལ་པོ།</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">ཁྱེད་ཀྱིས་གཟའ་འཁོར་གྱི་ཉིན་མོ་མི་འདྲ་བ་ %d ལ་ཉན་པ་རེད།</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s ལ་དམིགས།</string>
+    <string name="brink_stats_pattern_genre_detail">ཁྱེད་ཀྱི་ཉན་པའི་ %1$d%% %2$s རེད།</string>
+    <string name="brink_stats_pattern_long">རིང་ཚད་རྒྱང་རིང་གི་དུས་ཚིགས།</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ཉན་ཟིན་ཅིང་མུ་མཐུད་འཕེལ་བཞིན་ཡོད།</string>
+    <string name="brink_stats_pattern_shape">ད་དུང་རྣམ་པ་འཛུགས་བཞིན་ཡོད།</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">ད་བར་ལས་རིམ་ %1$d ནང་ %2$s།</item>
+    </plurals>
+</resources>

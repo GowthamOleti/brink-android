@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Sioeau wedi\'u gwrando</string>
+    <string name="brink_stats_daily_average">Cyfartaledd dyddiol</string>
+    <string name="brink_stats_top_shows">Y sioeau gorau</string>
+    <string name="brink_stats_top_shows_kept">Dros eleni a\'r llynedd</string>
+    <string name="brink_stats_activity">Gweithgarwch gwrando</string>
+    <string name="brink_stats_current_streak">Rhediad presennol</string>
+    <string name="brink_stats_best_streak">Rhediad gorau</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="zero">%d diwrnod</item>
+        <item quantity="one">%d diwrnod</item>
+        <item quantity="two">%d ddiwrnod</item>
+        <item quantity="few">%d diwrnod</item>
+        <item quantity="many">%d diwrnod</item>
+        <item quantity="other">%d diwrnod</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Gwrando dyddiol yn %1$d</string>
+    <string name="brink_stats_heatmap_less">Llai</string>
+    <string name="brink_stats_heatmap_more">Mwy</string>
+    <string name="brink_stats_rhythm">Rhythm gwrando</string>
+    <string name="brink_stats_rhythm_months">Misoedd</string>
+    <string name="brink_stats_rhythm_weekdays">Diwrnodau\'r wythnos</string>
+    <string name="brink_stats_by_month">Gwrando fesul mis</string>
+    <string name="brink_stats_busiest_month">Mis prysuraf: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 mis diwethaf</string>
+    <string name="brink_stats_rhythm_top_month">Mis prysuraf</string>
+    <string name="brink_stats_rhythm_top_day">Diwrnod prysuraf</string>
+    <string name="brink_stats_by_weekday">Gwrando fesul diwrnod o\'r wythnos</string>
+    <string name="brink_stats_top_weekday">Y mwyaf o wrando ar %1$s</string>
+    <string name="brink_stats_genres">Yr hyn rydych chi\'n gwrando arno</string>
+    <string name="brink_stats_genres_description">Gwrando fesul genre</string>
+    <string name="brink_stats_genre_other">Arall</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Patrwm gwrando</string>
+    <string name="brink_stats_pattern_familiar">Llais cyfarwydd</string>
+    <string name="brink_stats_pattern_familiar_detail">Aeth %1$d%% o\'ch gwrando i %2$s.</string>
+    <string name="brink_stats_pattern_wide">Cylchdro eang</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="zero">Symudoch rhwng %d sioe heb setlo ar ffefryn.</item>
+        <item quantity="one">Symudoch rhwng %d sioe heb setlo ar ffefryn.</item>
+        <item quantity="two">Symudoch rhwng %d sioe heb setlo ar ffefryn.</item>
+        <item quantity="few">Symudoch rhwng %d sioe heb setlo ar ffefryn.</item>
+        <item quantity="many">Symudoch rhwng %d sioe heb setlo ar ffefryn.</item>
+        <item quantity="other">Symudoch rhwng %d sioe heb setlo ar ffefryn.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Arfer cyson</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="zero">Ar eich gorau, gwrandawoch am %d diwrnod yn olynol.</item>
+        <item quantity="one">Ar eich gorau, gwrandawoch am %d diwrnod yn olynol.</item>
+        <item quantity="two">Ar eich gorau, gwrandawoch am %d diwrnod yn olynol.</item>
+        <item quantity="few">Ar eich gorau, gwrandawoch am %d diwrnod yn olynol.</item>
+        <item quantity="many">Ar eich gorau, gwrandawoch am %d diwrnod yn olynol.</item>
+        <item quantity="other">Ar eich gorau, gwrandawoch am %d diwrnod yn olynol.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Rhythm penwythnos</string>
+    <string name="brink_stats_pattern_weekend_detail">Digwyddodd %1$d%% o\'ch gwrando ar ddydd Sadwrn neu ddydd Sul.</string>
+    <string name="brink_stats_pattern_week">Ar draws yr wythnos</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="zero">Gwrandawoch ar %d diwrnod gwahanol o\'r wythnos.</item>
+        <item quantity="one">Gwrandawoch ar %d diwrnod gwahanol o\'r wythnos.</item>
+        <item quantity="two">Gwrandawoch ar %d diwrnod gwahanol o\'r wythnos.</item>
+        <item quantity="few">Gwrandawoch ar %d diwrnod gwahanol o\'r wythnos.</item>
+        <item quantity="many">Gwrandawoch ar %d diwrnod gwahanol o\'r wythnos.</item>
+        <item quantity="other">Gwrandawoch ar %d diwrnod gwahanol o\'r wythnos.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Ffocws ar %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">Roedd %1$d%% o\'ch gwrando yn %2$s.</string>
+    <string name="brink_stats_pattern_long">Tymor hirffurf</string>
+    <string name="brink_stats_pattern_long_detail">%1$s o wrando, ac yn cynyddu.</string>
+    <string name="brink_stats_pattern_shape">Yn dal i ffurfio</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="zero">%2$s hyd yma, ar draws %1$d sioe.</item>
+        <item quantity="one">%2$s hyd yma, ar draws %1$d sioe.</item>
+        <item quantity="two">%2$s hyd yma, ar draws %1$d sioe.</item>
+        <item quantity="few">%2$s hyd yma, ar draws %1$d sioe.</item>
+        <item quantity="many">%2$s hyd yma, ar draws %1$d sioe.</item>
+        <item quantity="other">%2$s hyd yma, ar draws %1$d sioe.</item>
+    </plurals>
+</resources>

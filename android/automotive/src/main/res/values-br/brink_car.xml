@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">N’eo ket hegerz goubredañ al levraoueg Google er stumm-mañ.</string>
+    <string name="brink_car_sync_description">Implijit ar memes kont Google hag war ho pellgomzer evit goubredañ ho podkastoù, ho rolloù-c’hoari hag araokadenn ho selaouiñ.</string>
+    <string name="brink_car_opml_link">Liamm HTTPS d’ur restr OPML</string>
+</resources>

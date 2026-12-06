@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Bičhales feedback?</string>
+    <string name="brink_feedback_shake_body">Bičhal email e Brinkosqe ekipake sar so keres. Ćiro aparato, o app build thaj ekh diagnostika file ćhuven pes tuke. Šaj ćhuves o ćirdipen pe tele ando Paramètrură → Ažutipen thaj feedback.</string>
+    <string name="brink_feedback_send">Bičhal feedback</string>
+    <string name="brink_feedback_email">Email feedback</string>
+    <string name="brink_feedback_email_summary">Pisin ko %1$s e aparato, build thaj diagnostika ćhuvde</string>
+    <string name="brink_feedback_shake_setting">Ćirdipen te bičhales feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Ćird ćiro telefoni kana o Brink si putardo te bičhales email e ekipake</string>
+    <string name="brink_feedback_no_mail_app">Nane email app. Pisin ko %1$s</string>
+</resources>

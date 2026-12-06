@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">هن بلڊ ۾ گوگل لائبريري هم وقت سازي موجود ناهي.</string>
+    <string name="brink_car_sync_description">پنهنجن پوڊڪاسٽ، پلي لسٽن ۽ ٻڌڻ جي پيش رفت کي هم وقت ڪرڻ لاءِ پنهنجي فون وارو ئي گوگل اڪائونٽ استعمال ڪريو.</string>
+    <string name="brink_car_opml_link">OPML فائل جو HTTPS لنڪ</string>
+</resources>

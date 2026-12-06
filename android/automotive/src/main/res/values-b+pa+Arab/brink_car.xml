@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">اس بلڈ وچ گوگل لائبریری مطابقت پذیری دستیاب نئیں اے۔</string>
+    <string name="brink_car_sync_description">اپنے پوڈ کاسٹ، پلے لسٹاں تے سنن دی پیش رفت نو مطابقت پذیر کرن لئی اپنے فون والا گوگل کھاتہ ورتو۔</string>
+    <string name="brink_car_opml_link">OPML فائل دا HTTPS لنک</string>
+</resources>

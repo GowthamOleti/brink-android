@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Lisää ohjelmia</string>
+    <string name="brink_feed_password_body">Brink säilyttää nämä vain tässä puhelimessa ja lähettää ne vain osoitteeseen %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink ei voinut tallentaa salasanaa. Yritä uudelleen.</string>
+    <string name="brink_feed_password_password">Salasana</string>
+    <string name="brink_feed_password_rejected">Käyttäjätunnus ja salasana eivät kelvanneet. Tarkista ne ja yritä uudelleen.</string>
+    <string name="brink_feed_password_required">Salasana vaaditaan</string>
+    <string name="brink_feed_password_required_body">Tämä syöte on salasanalla suojattu. Kirjaudu sisään julkaisijan antamalla käyttäjätunnuksella ja salasanalla.</string>
+    <string name="brink_feed_password_sign_in">Kirjaudu sisään</string>
+    <string name="brink_feed_password_title">Kirjaudu tähän syötteeseen</string>
+    <string name="brink_feed_password_username">Käyttäjätunnus</string>
+    <string name="brink_link_add">Lisää</string>
+    <string name="brink_link_add_failed">Linkkiä ei voitu lisätä</string>
+    <string name="brink_link_adding">Lisätään…</string>
+    <string name="brink_link_finding_show">Etsitään ohjelmaa…</string>
+    <string name="brink_link_finding_youtube">Etsitään YouTube-ohjelmaa…</string>
+    <string name="brink_link_not_followable">Tämä ei näytä linkiltä, jota Brink voi seurata.</string>
+    <string name="brink_link_offline">Yhdistä uudelleen ja yritä linkkiä sitten uudelleen.</string>
+    <string name="brink_link_open">Avaa</string>
+    <string name="brink_link_save_failed">Brink ei voinut tallentaa tätä seurantaa. Yritä uudelleen.</string>
+    <string name="brink_link_unreachable">Linkistä ei löydy luettavaa sisältöä. Tarkista se ja yritä uudelleen.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Tulokset haulle ”%1$s”</string>
+    <string name="brink_search_ticker_rss">Lisää RSS-linkki</string>
+    <string name="brink_search_ticker_shows">Hae ohjelmia</string>
+    <string name="brink_search_ticker_spoken">Hae ohjelmia, lisää RSS-linkki tai lisää YouTube-linkki</string>
+    <string name="brink_search_ticker_youtube">Lisää YouTube-linkki</string>
+    <string name="brink_search_top_result">Paras tulos</string>
+    <string name="brink_search_use_spelling">Käytä tätä</string>
+    <string name="brink_youtube_add_failed">Tätä YouTube-ohjelmaa ei voitu lisätä</string>
+    <string name="brink_youtube_daily_limit">Yritä myöhemmin uudelleen.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-lisäykset eivät ole tilapäisesti käytettävissä</string>
+    <string name="brink_youtube_in_progress">Brink etsii vielä tätä ohjelmaa. Yritä hetken kuluttua uudelleen.</string>
+    <string name="brink_youtube_load_failed">Tätä YouTube-linkkiä ei voitu ladata</string>
+    <string name="brink_youtube_not_found">Tarkista linkki tai liitä toinen YouTube-kanavan linkki.</string>
+    <string name="brink_youtube_offline">Yhdistä uudelleen ja yritä YouTube-linkkiä sitten uudelleen.</string>
+    <string name="brink_youtube_player_close">Sulje video</string>
+    <string name="brink_youtube_player_error">Tätä videota ei voi toistaa Brinkissä.</string>
+    <string name="brink_youtube_player_open_app">Avaa YouTubessa</string>
+    <string name="brink_youtube_rate_limited">Liian monta YouTube-hakua lyhyessä ajassa. Odota muutama minuutti ja yritä uudelleen.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ei ole tilapäisesti käytettävissä. Yritä hetken kuluttua uudelleen.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-videot toistetaan omalla sivullaan, joten niitä ei voi lisätä Seuraavaksi-jonoon.</string>
+</resources>

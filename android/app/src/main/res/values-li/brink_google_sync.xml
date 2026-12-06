@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive gekoppeld</string>
+    <string name="brink_drive_disconnect_detail">Opgeslage versies blieve in Google Drive staon.</string>
+    <string name="brink_drive_manual_detail">Slaag wen ze wille \'n kopie op, of kies \'n opgeslage versie um te hersjtille.</string>
+    <string name="brink_drive_not_connected">Drive losgekoppeld</string>
+    <string name="brink_drive_saved_versions">Opgeslage versies</string>
+    <string name="brink_drive_source_drive">Google Drive-back-up</string>
+    <string name="brink_drive_source_manual">Hanjmaotige back-up</string>
+    <string name="brink_drive_source_scheduled">Gepland back-up</string>
+    <string name="brink_drive_source_sync">Vörige Google-biebliotéékssynchronisatie</string>
+</resources>

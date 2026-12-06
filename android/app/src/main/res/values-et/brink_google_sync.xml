@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Salvesta koopia millal tahes või vali taastamiseks salvestatud versioon.</string>
+    <string name="brink_drive_connected">Drive on ühendatud</string>
+    <string name="brink_drive_not_connected">Drive on lahti ühendatud</string>
+    <string name="brink_drive_saved_versions">Salvestatud versioonid</string>
+    <string name="brink_drive_source_drive">Google Drive\'i varukoopia</string>
+    <string name="brink_drive_source_manual">Käsitsi tehtud varukoopia</string>
+    <string name="brink_drive_source_scheduled">Ajastatud varukoopia</string>
+    <string name="brink_drive_source_sync">Varasem Google\'i teegi sünkroonimine</string>
+    <string name="brink_drive_disconnect_detail">Salvestatud versioonid jäävad Google Drive\'i.</string>
+</resources>

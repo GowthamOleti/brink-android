@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ইমেইলেৰে মতামত পঠিয়াওক</string>
+    <string name="brink_feedback_email_summary">আপোনাৰ ডিভাইচ, বিল্ড আৰু ডায়গনষ্টিক যোগ কৰি %1$sলৈ লিখক</string>
+    <string name="brink_feedback_no_mail_app">কোনো ইমেইল এপ পোৱা নগ’ল। %1$sলৈ লিখক</string>
+    <string name="brink_feedback_send">মতামত পঠিয়াওক</string>
+    <string name="brink_feedback_shake_body">আপুনি কি কৰি আছিল সেই বিষয়ে Brink দলটোক ইমেইল কৰক। আপোনাৰ ডিভাইচ, এপ বিল্ড আৰু এটা ডায়গনষ্টিক ফাইল নিজেই যোগ হৈ যায়। ছেটিংছ → সহায় আৰু মতামতত জোকাৰণি বন্ধ কৰিব পাৰে।</string>
+    <string name="brink_feedback_shake_setting">মতামত পঠিয়াবলৈ জোকাৰক</string>
+    <string name="brink_feedback_shake_setting_summary">Brink খোলা থাকোঁতে ফোনটো জোকাৰি দলটোলৈ ইমেইল কৰক</string>
+    <string name="brink_feedback_shake_title">মতামত পঠিয়াবনে?</string>
+</resources>

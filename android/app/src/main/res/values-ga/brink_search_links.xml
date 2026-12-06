@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Cuardaigh seónna</string>
+    <string name="brink_search_ticker_rss">Cuir nasc RSS leis</string>
+    <string name="brink_search_ticker_youtube">Cuir nasc YouTube leis</string>
+    <string name="brink_search_ticker_spoken">Cuardaigh seónna, cuir nasc RSS leis nó cuir nasc YouTube leis</string>
+    <string name="brink_link_finding_show">Seó á aimsiú…</string>
+    <string name="brink_link_finding_youtube">Seó YouTube á aimsiú…</string>
+    <string name="brink_link_add">Cuir leis</string>
+    <string name="brink_link_open">Oscail</string>
+    <string name="brink_link_adding">Á chur leis…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Níorbh fhéidir an nasc seo a chur leis</string>
+    <string name="brink_link_not_followable">Ní cosúil gur nasc é sin ar féidir le Brink a leanúint.</string>
+    <string name="brink_link_unreachable">Níl aon rud inléite ag an nasc sin. Seiceáil é agus bain triail eile as.</string>
+    <string name="brink_link_offline">Athcheangail, ansin bain triail eile as an nasc seo.</string>
+    <string name="brink_link_save_failed">Níorbh fhéidir le Brink an leanúint seo a shábháil. Bain triail eile as.</string>
+    <string name="brink_feed_password_required">Pasfhocal de dhíth</string>
+    <string name="brink_feed_password_required_body">Tá an fotha seo cosanta le pasfhocal. Logáil isteach leis an ainm úsáideora agus an pasfhocal a thug an foilsitheoir duit.</string>
+    <string name="brink_feed_password_sign_in">Logáil isteach</string>
+    <string name="brink_feed_password_title">Logáil isteach sa fhotha seo</string>
+    <string name="brink_feed_password_body">Coinníonn Brink iad seo ar an nguthán seo amháin agus ní sheolann sé iad ach chuig %1$s.</string>
+    <string name="brink_feed_password_username">Ainm úsáideora</string>
+    <string name="brink_feed_password_password">Pasfhocal</string>
+    <string name="brink_feed_password_rejected">Níor oibrigh an t-ainm úsáideora agus an pasfhocal sin. Seiceáil iad agus bain triail eile as.</string>
+    <string name="brink_feed_password_not_saved">Níorbh fhéidir le Brink an pasfhocal a shábháil. Bain triail eile as.</string>
+    <string name="brink_youtube_load_failed">Níorbh fhéidir an nasc YouTube seo a luchtú</string>
+    <string name="brink_youtube_add_failed">Níorbh fhéidir an seó YouTube seo a chur leis</string>
+    <string name="brink_youtube_daily_limit_title">Níl cur le YouTube ar fáil go sealadach</string>
+    <string name="brink_youtube_daily_limit">Bain triail eile as níos déanaí.</string>
+    <string name="brink_youtube_rate_limited">An iomarca cuardach YouTube in achar gearr. Fan cúpla nóiméad agus bain triail eile as.</string>
+    <string name="brink_youtube_in_progress">Tá Brink fós ag cuardach an tseó seo. Bain triail eile as i gceann nóiméid.</string>
+    <string name="brink_youtube_not_found">Seiceáil an nasc nó greamaigh nasc cainéil YouTube eile.</string>
+    <string name="brink_youtube_unavailable_now">Níl YouTube ar fáil go sealadach. Bain triail eile as i gceann nóiméid.</string>
+    <string name="brink_youtube_offline">Athcheangail, ansin bain triail eile as an nasc YouTube seo.</string>
+    <string name="brink_youtube_up_next_unsupported">Seinntear físeáin YouTube ar a leathanach féin, mar sin ní féidir iad a chur le Seo chugainn.</string>
+    <string name="brink_youtube_player_close">Dún an físeán</string>
+    <string name="brink_youtube_player_error">Ní féidir an físeán seo a sheinm i Brink.</string>
+    <string name="brink_youtube_player_open_app">Oscail in YouTube</string>
+    <string name="brink_search_top_result">Barrthoradh</string>
+    <string name="brink_search_showing_for">Torthaí á dtaispeáint do “%1$s”</string>
+    <string name="brink_search_use_spelling">Úsáid é seo</string>
+    <string name="brink_design_search_more_shows">Tuilleadh seónna</string>
+</resources>

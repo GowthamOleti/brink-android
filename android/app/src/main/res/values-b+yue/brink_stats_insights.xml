@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">收聽活動</string>
+    <string name="brink_stats_best_streak">最長連續紀錄</string>
+    <string name="brink_stats_busiest_month">最活躍嘅月份：%1$s，%2$s</string>
+    <string name="brink_stats_by_month">按月份收聽</string>
+    <string name="brink_stats_by_weekday">按星期收聽</string>
+    <string name="brink_stats_current_streak">目前連續日數</string>
+    <string name="brink_stats_daily_average">每日平均</string>
+    <string name="brink_stats_genre_other">其他</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">你聽啲乜</string>
+    <string name="brink_stats_genres_description">按類型收聽</string>
+    <string name="brink_stats_heatmap_description">%1$d 年每日收聽</string>
+    <string name="brink_stats_heatmap_less">少</string>
+    <string name="brink_stats_heatmap_more">多</string>
+    <string name="brink_stats_last_12_months">過去 12 個月</string>
+    <string name="brink_stats_pattern">收聽模式</string>
+    <string name="brink_stats_pattern_familiar">熟悉嘅聲音</string>
+    <string name="brink_stats_pattern_familiar_detail">你有 %1$d%% 嘅收聽時間畀咗 %2$s。</string>
+    <string name="brink_stats_pattern_genre">專注喺%1$s</string>
+    <string name="brink_stats_pattern_genre_detail">你有 %1$d%% 嘅收聽內容係%2$s。</string>
+    <string name="brink_stats_pattern_long">長篇收聽季</string>
+    <string name="brink_stats_pattern_long_detail">已經收聽咗 %1$s，仲繼續緊。</string>
+    <string name="brink_stats_pattern_shape">漸漸成形</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">暫時已經收聽咗 %2$s，涉及 %1$d 個節目。</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">穩定嘅習慣</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">你最好嘅紀錄係連續收聽 %d 日。</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">成個星期</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">你喺一個星期入面有 %d 日有收聽。</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">週末節奏</string>
+    <string name="brink_stats_pattern_weekend_detail">你有 %1$d%% 嘅收聽係喺星期六或者星期日。</string>
+    <string name="brink_stats_pattern_wide">廣泛輪流收聽</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">你喺 %d 個節目之間轉嚟轉去，冇固定嘅最愛。</item>
+    </plurals>
+    <string name="brink_stats_rhythm">收聽節奏</string>
+    <string name="brink_stats_rhythm_months">月份</string>
+    <string name="brink_stats_rhythm_top_day">最活躍嘅一日</string>
+    <string name="brink_stats_rhythm_top_month">最活躍嘅月份</string>
+    <string name="brink_stats_rhythm_weekdays">平日</string>
+    <string name="brink_stats_shows_listened">收聽過嘅節目</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d 日</item>
+    </plurals>
+    <string name="brink_stats_top_shows">熱門節目</string>
+    <string name="brink_stats_top_shows_kept">今年同舊年</string>
+    <string name="brink_stats_top_weekday">%1$s 聽得最多</string>
+</resources>

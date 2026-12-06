@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Seol aiseolas?</string>
+    <string name="brink_feedback_shake_body">Seol ríomhphost chuig foireann Brink faoin rud a bhí ar siúl agat. Cuirtear do ghléas, tógáil na haipe agus comhad diagnóisice leis duit. Is féidir leat croitheadh a chur as i Socruithe → Cabhair agus aiseolas.</string>
+    <string name="brink_feedback_send">Seol aiseolas</string>
+    <string name="brink_feedback_email">Seol aiseolas le ríomhphost</string>
+    <string name="brink_feedback_email_summary">Scríobh chuig %1$s agus do ghléas, tógáil agus diagnóisic curtha leis</string>
+    <string name="brink_feedback_shake_setting">Croith chun aiseolas a sheoladh</string>
+    <string name="brink_feedback_shake_setting_summary">Croith do ghuthán agus Brink oscailte chun ríomhphost a sheoladh chuig an bhfoireann</string>
+    <string name="brink_feedback_no_mail_app">Níor aimsíodh aip ríomhphoist. Scríobh chuig %1$s</string>
+</resources>

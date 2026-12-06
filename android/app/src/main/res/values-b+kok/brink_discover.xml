@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">खास</string>
+    <string name="brink_discover_trending">आतां लोकप्रिय</string>
+    <string name="brink_discover_most_popular">%1$s ंत सगळ्यांत लोकप्रिय</string>
+    <string name="brink_discover_select_region">मजकुराचो वाठार वेंचात</string>
+    <string name="brink_discover_clear_category">वर्ग काडून उडयात</string>
+    <string name="brink_discover_show_all">सगळें दाखय</string>
+</resources>

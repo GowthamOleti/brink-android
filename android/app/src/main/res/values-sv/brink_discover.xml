@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Rensa kategori</string>
+    <string name="brink_discover_featured">Utvalda</string>
+    <string name="brink_discover_most_popular">Mest populära i %1$s</string>
+    <string name="brink_discover_select_region">Välj innehållsregion</string>
+    <string name="brink_discover_show_all">Visa alla</string>
+    <string name="brink_discover_trending">Trendar nu</string>
+</resources>

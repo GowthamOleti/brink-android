@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Traži podcaste</string>
+    <string name="brink_search_ticker_rss">Dodaj RSS vezu</string>
+    <string name="brink_search_ticker_youtube">Dodaj YouTube vezu</string>
+    <string name="brink_search_ticker_spoken">Traži podcaste, dodaj RSS vezu ili YouTube vezu</string>
+    <string name="brink_link_finding_show">Traži se podcast…</string>
+    <string name="brink_link_finding_youtube">Traži se YouTube podcast…</string>
+    <string name="brink_link_add">Dodaj</string>
+    <string name="brink_link_open">Otvori</string>
+    <string name="brink_link_adding">Dodaje se…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Ova veza nije se mogla dodati</string>
+    <string name="brink_link_not_followable">To ne izgleda kao veza koju Brink može pratiti.</string>
+    <string name="brink_link_unreachable">Na toj vezi nema ničega čitljivog. Provjeri je i pokušaj ponovno.</string>
+    <string name="brink_link_offline">Ponovno se spoji pa opet pokušaj ovu vezu.</string>
+    <string name="brink_link_save_failed">Brink nije mogao spremiti ovo praćenje. Pokušaj ponovno.</string>
+    <string name="brink_feed_password_required">Potrebna je lozinka</string>
+    <string name="brink_feed_password_required_body">Ovaj feed zaštićen je lozinkom. Prijavi se korisničkim imenom i lozinkom koje ti je dao izdavač.</string>
+    <string name="brink_feed_password_sign_in">Prijavi se</string>
+    <string name="brink_feed_password_title">Prijavi se na ovaj feed</string>
+    <string name="brink_feed_password_body">Brink ih čuva samo na ovom telefonu i šalje ih samo na %1$s.</string>
+    <string name="brink_feed_password_username">Korisničko ime</string>
+    <string name="brink_feed_password_password">Lozinka</string>
+    <string name="brink_feed_password_rejected">To korisničko ime i lozinka nisu radili. Provjeri ih i pokušaj ponovno.</string>
+    <string name="brink_feed_password_not_saved">Brink nije mogao spremiti lozinku. Pokušaj ponovno.</string>
+    <string name="brink_youtube_load_failed">Ova YouTube veza nije se mogla učitati</string>
+    <string name="brink_youtube_add_failed">Ovaj YouTube podcast nije se mogao dodati</string>
+    <string name="brink_youtube_daily_limit_title">Dodavanje s YouTubea privremeno je nedostupno</string>
+    <string name="brink_youtube_daily_limit">Pokušaj ponovno kasnije.</string>
+    <string name="brink_youtube_rate_limited">Previše YouTube pretraga u kratkom vremenu. Pričekaj nekoliko minuta i pokušaj ponovno.</string>
+    <string name="brink_youtube_in_progress">Brink još traži ovaj podcast. Pokušaj ponovno za trenutak.</string>
+    <string name="brink_youtube_not_found">Provjeri vezu ili zalijepi drugu vezu na YouTube kanal.</string>
+    <string name="brink_youtube_unavailable_now">YouTube je privremeno nedostupan. Pokušaj ponovno za trenutak.</string>
+    <string name="brink_youtube_offline">Ponovno se spoji pa opet pokušaj ovu YouTube vezu.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube videi reproduciraju se na vlastitoj stranici pa ne mogu u Sljedeće na redu.</string>
+    <string name="brink_youtube_player_close">Zatvori video</string>
+    <string name="brink_youtube_player_error">Ovaj video ne može se reproducirati u aplikaciji Brink.</string>
+    <string name="brink_youtube_player_open_app">Otvori u YouTubeu</string>
+    <string name="brink_search_top_result">Najbolji rezultat</string>
+    <string name="brink_search_showing_for">Rezultati za „%1$s“</string>
+    <string name="brink_search_use_spelling">Koristi ovo</string>
+    <string name="brink_design_search_more_shows">Još podcasta</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">য়ুমবা শোশিং</string>
+    <string name="brink_stats_daily_average">নুমিত খুদিংগী এভারেজ</string>
+    <string name="brink_stats_top_shows">টপ শোশিং</string>
+    <string name="brink_stats_top_shows_kept">চহি অসি অমসুং মখাদা চহিগী মনুংদা</string>
+    <string name="brink_stats_activity">য়ুমবা এক্তিভিতি</string>
+    <string name="brink_stats_current_streak">হৌজিকগী স্তিরীক</string>
+    <string name="brink_stats_best_streak">হেন্না ফজবা স্তিরীক</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">নুমিত %d</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d দা নুমিত খুদিং য়ুমবা</string>
+    <string name="brink_stats_heatmap_less">হেনা অনৌবা</string>
+    <string name="brink_stats_heatmap_more">হেনা য়াম্না</string>
+    <string name="brink_stats_rhythm">য়ুমবা রিদম</string>
+    <string name="brink_stats_rhythm_months">লাশিং</string>
+    <string name="brink_stats_rhythm_weekdays">নুমিত অরেংশিং</string>
+    <string name="brink_stats_by_month">লাগী য়ুমবা</string>
+    <string name="brink_stats_busiest_month">হেন্না মসক্লবা লা: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">মখাদা লা 12</string>
+    <string name="brink_stats_rhythm_top_month">হেন্না মসক্লবা লা</string>
+    <string name="brink_stats_rhythm_top_day">হেন্না মসক্লবা নুমিত</string>
+    <string name="brink_stats_by_weekday">নুমিত অরেংগী য়ুমবা</string>
+    <string name="brink_stats_top_weekday">%1$s দা হেন্না য়ুম্লি</string>
+    <string name="brink_stats_genres">নহাক্না য়ুমবা</string>
+    <string name="brink_stats_genres_description">জনরগী য়ুমবা</string>
+    <string name="brink_stats_genre_other">অনুপ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">য়ুমবা পেতরন</string>
+    <string name="brink_stats_pattern_familiar">মনা ইরবা খোঙ</string>
+    <string name="brink_stats_pattern_familiar_detail">নহাক্কী য়ুমবাগী %1$d%% %2$s দা চৎখ্রে।</string>
+    <string name="brink_stats_pattern_wide">ঙাংবা রোতেসন</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">নহাক্না শোশিং %d মনুংদা হল্লে, পাম্লবা অমা ফীদ্রে।</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">স্তেডি হেবিত</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">নহাক্কী হেন্না ফজবা মতমদা নহাক্না নুমিত %d মমিন্না য়ুম্লে।</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">উইকএন্দ রিদম</string>
+    <string name="brink_stats_pattern_weekend_detail">নহাক্কী য়ুমবাগী %1$d%% নুমিত সন্নমহী নত্রগা নোংমাইজিংদা ওইরে।</string>
+    <string name="brink_stats_pattern_week">সপ্তাহ পুম্নমক</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">নহাক্না সপ্তাহগী নুমিত অরেং %d দা য়ুম্লে।</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s ফোকাস</string>
+    <string name="brink_stats_pattern_genre_detail">নহাক্কী য়ুমবাগী %1$d%% %2$s ওইরি।</string>
+    <string name="brink_stats_pattern_long">অরীবা সীজন</string>
+    <string name="brink_stats_pattern_long_detail">%1$s য়ুমবা, অমসুং চৎলি।</string>
+    <string name="brink_stats_pattern_shape">হৌজিকতা শেপ ফংনা</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">শো %1$d মনুংদা হৌজিক %2$s।</item>
+    </plurals>
+</resources>

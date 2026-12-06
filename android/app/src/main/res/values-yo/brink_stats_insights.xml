@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Iṣẹ gbigbọ</string>
+    <string name="brink_stats_best_streak">Ṣiṣan to dara julọ</string>
+    <string name="brink_stats_busiest_month">Oṣu ti o ṣiṣẹ julọ: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Gbigbọ lọna oṣu</string>
+    <string name="brink_stats_by_weekday">Gbigbọ lọna ọjọ ọsẹ</string>
+    <string name="brink_stats_current_streak">Ṣiṣan lọwọlọwọ</string>
+    <string name="brink_stats_daily_average">Apapọ ojoojumọ</string>
+    <string name="brink_stats_genre_other">Omiiran</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Ohun ti o n gbọ</string>
+    <string name="brink_stats_genres_description">Gbigbọ lọna ẹya</string>
+    <string name="brink_stats_heatmap_description">Gbigbọ ojoojumọ ni %1$d</string>
+    <string name="brink_stats_heatmap_less">Kere</string>
+    <string name="brink_stats_heatmap_more">Pupọ</string>
+    <string name="brink_stats_last_12_months">Oṣu 12 sẹhin</string>
+    <string name="brink_stats_pattern">Ilana gbigbọ</string>
+    <string name="brink_stats_pattern_familiar">Ohùn ti o mọ</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% ti gbigbọ rẹ lọ si %2$s.</string>
+    <string name="brink_stats_pattern_genre">Idojukọ %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% ti gbigbọ rẹ jẹ %2$s.</string>
+    <string name="brink_stats_pattern_long">Akoko akoonu gigun</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ti gbigbọ, o si n tẹsiwaju.</string>
+    <string name="brink_stats_pattern_shape">Ṣi n gba apẹrẹ</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s titi di bayii, kọja ètò %1$d.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Aṣa ti o duro ṣinṣin</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Ni akoko ti o dara julọ, o gbọ fun ọjọ %d ni itẹlera.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Kọja ọsẹ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">O gbọ ni ọjọ %d ninu ọsẹ.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ilu ipari ọsẹ</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% ti gbigbọ rẹ ṣubu si ọjọ Satidee tabi Aiku.</string>
+    <string name="brink_stats_pattern_wide">Yiyi gbooro</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">O yi laarin ètò %d laisi yiyan eyi ti o fẹran julọ.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ilu gbigbọ</string>
+    <string name="brink_stats_rhythm_months">Awọn oṣu</string>
+    <string name="brink_stats_rhythm_top_day">Ọjọ ti o ṣiṣẹ julọ</string>
+    <string name="brink_stats_rhythm_top_month">Oṣu ti o ṣiṣẹ julọ</string>
+    <string name="brink_stats_rhythm_weekdays">Awọn ọjọ iṣẹ</string>
+    <string name="brink_stats_shows_listened">Awọn ètò ti a gbọ</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">Ọjọ %d</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Awọn ètò to ga julọ</string>
+    <string name="brink_stats_top_shows_kept">Kọja ọdun yii ati ti o kọja</string>
+    <string name="brink_stats_top_weekday">Gbigbọ pupọ julọ ni %1$s</string>
+</resources>

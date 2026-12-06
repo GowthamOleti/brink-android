@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Luusteractiviteit</string>
+    <string name="brink_stats_best_streak">Beste reeks</string>
+    <string name="brink_stats_busiest_month">Drökste maond: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Luustere per maond</string>
+    <string name="brink_stats_by_weekday">Luustere per weekdaag</string>
+    <string name="brink_stats_current_streak">Huidige reeks</string>
+    <string name="brink_stats_daily_average">Daggemiddelde</string>
+    <string name="brink_stats_genre_other">Euverig</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Wo ze nao luustere</string>
+    <string name="brink_stats_genres_description">Luustere per genre</string>
+    <string name="brink_stats_heatmap_description">Daagelijks luustere in %1$d</string>
+    <string name="brink_stats_heatmap_less">Minder</string>
+    <string name="brink_stats_heatmap_more">Mie</string>
+    <string name="brink_stats_last_12_months">Lètste 12 maonde</string>
+    <string name="brink_stats_pattern">Luusterpatroon</string>
+    <string name="brink_stats_pattern_familiar">\'N vertrouwde sjtem</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% van uur luustertied ging nao %2$s.</string>
+    <string name="brink_stats_pattern_genre">\'N focus op %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% van uur luustertied waor %2$s.</string>
+    <string name="brink_stats_pattern_long">\'N seizoen mit lange luustersessies</string>
+    <string name="brink_stats_pattern_long_detail">%1$s luustertied, en \'t waerd mie.</string>
+    <string name="brink_stats_pattern_shape">Nag in wording</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">Toet noe toe %2$s, verspreid euver %1$d shows.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">\'N vaste gewoonte</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Op uur best luusterde ze %d daag achter ein.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Door de hele waek</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Ze luusterde op %d verscheie daag van de waek.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">\'N weekendritme</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% van uur luustertied vel op \'n zaoterdaag of zóndaag.</string>
+    <string name="brink_stats_pattern_wide">\'N brede rotatie</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Ze wisselde tösse %d shows zónger \'n favoriet te kieze.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Luusterritme</string>
+    <string name="brink_stats_rhythm_months">Maonde</string>
+    <string name="brink_stats_rhythm_top_day">Drökste daag</string>
+    <string name="brink_stats_rhythm_top_month">Drökste maond</string>
+    <string name="brink_stats_rhythm_weekdays">Weekdaag</string>
+    <string name="brink_stats_shows_listened">Beluusterde shows</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d daag</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Topshows</string>
+    <string name="brink_stats_top_shows_kept">Dit jaor en vörig jaor</string>
+    <string name="brink_stats_top_weekday">Mees geluusterd op %1$s</string>
+</resources>

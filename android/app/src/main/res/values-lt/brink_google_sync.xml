@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">„Drive“ prijungta</string>
+    <string name="brink_drive_disconnect_detail">Išsaugotos versijos liks „Google Drive“.</string>
+    <string name="brink_drive_manual_detail">Išsaugok kopiją, kada nori, arba pasirink išsaugotą versiją, kurią atkurti.</string>
+    <string name="brink_drive_not_connected">„Drive“ atjungta</string>
+    <string name="brink_drive_saved_versions">Išsaugotos versijos</string>
+    <string name="brink_drive_source_drive">„Google Drive“ atsarginė kopija</string>
+    <string name="brink_drive_source_manual">Rankinė atsarginė kopija</string>
+    <string name="brink_drive_source_scheduled">Suplanuota atsarginė kopija</string>
+    <string name="brink_drive_source_sync">Ankstesnė „Google“ bibliotekos sinchronizacija</string>
+</resources>

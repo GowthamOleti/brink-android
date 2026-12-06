@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ស្វែងរកកម្មវិធី</string>
+    <string name="brink_search_ticker_rss">បន្ថែមតំណ RSS</string>
+    <string name="brink_search_ticker_youtube">បន្ថែមតំណ YouTube</string>
+    <string name="brink_search_ticker_spoken">ស្វែងរកកម្មវិធី បន្ថែមតំណ RSS ឬបន្ថែមតំណ YouTube</string>
+    <string name="brink_link_finding_show">កំពុងរកកម្មវិធី…</string>
+    <string name="brink_link_finding_youtube">កំពុងរកកម្មវិធី YouTube…</string>
+    <string name="brink_link_add">បន្ថែម</string>
+    <string name="brink_link_open">បើក</string>
+    <string name="brink_link_adding">កំពុងបន្ថែម…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">មិនអាចបន្ថែមតំណនេះបានទេ</string>
+    <string name="brink_link_not_followable">នេះមិនមែនជាតំណដែល Brink អាចតាមដានបានទេ។</string>
+    <string name="brink_link_unreachable">គ្មានអ្វីដែលអាចអានបាននៅតំណនោះទេ។ សូមពិនិត្យវា រួចព្យាយាមម្ដងទៀត។</string>
+    <string name="brink_link_offline">សូមភ្ជាប់ឡើងវិញ រួចព្យាយាមតំណនេះម្ដងទៀត។</string>
+    <string name="brink_link_save_failed">Brink មិនអាចរក្សាទុកការតាមដាននេះបានទេ។ សូមព្យាយាមម្ដងទៀត។</string>
+    <string name="brink_feed_password_required">ត្រូវការពាក្យសម្ងាត់</string>
+    <string name="brink_feed_password_required_body">ហ្វីដនេះត្រូវបានការពារដោយពាក្យសម្ងាត់។ សូមចូលដោយប្រើឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ដែលអ្នកបោះពុម្ពផ្សាយបានផ្ដល់ឲ្យអ្នក។</string>
+    <string name="brink_feed_password_sign_in">ចូល</string>
+    <string name="brink_feed_password_title">ចូលទៅក្នុងហ្វីដនេះ</string>
+    <string name="brink_feed_password_body">Brink រក្សាទុកទាំងនេះតែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ ហើយផ្ញើទៅ %1$s តែប៉ុណ្ណោះ។</string>
+    <string name="brink_feed_password_username">ឈ្មោះអ្នកប្រើ</string>
+    <string name="brink_feed_password_password">ពាក្យសម្ងាត់</string>
+    <string name="brink_feed_password_rejected">ឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់នោះមិនត្រឹមត្រូវទេ។ សូមពិនិត្យ រួចព្យាយាមម្ដងទៀត។</string>
+    <string name="brink_feed_password_not_saved">Brink មិនអាចរក្សាទុកពាក្យសម្ងាត់បានទេ។ សូមព្យាយាមម្ដងទៀត។</string>
+    <string name="brink_youtube_load_failed">មិនអាចផ្ទុកតំណ YouTube នេះបានទេ</string>
+    <string name="brink_youtube_add_failed">មិនអាចបន្ថែមកម្មវិធី YouTube នេះបានទេ</string>
+    <string name="brink_youtube_daily_limit_title">ការបន្ថែម YouTube មិនអាចប្រើបានជាបណ្ដោះអាសន្ន</string>
+    <string name="brink_youtube_daily_limit">សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។</string>
+    <string name="brink_youtube_rate_limited">ការស្វែងរក YouTube ច្រើនពេកក្នុងរយៈពេលខ្លី។ សូមរង់ចាំពីរបីនាទី រួចព្យាយាមម្ដងទៀត។</string>
+    <string name="brink_youtube_in_progress">Brink កំពុងរកកម្មវិធីនេះនៅឡើយ។ សូមព្យាយាមម្ដងទៀតក្នុងបន្តិចទៀត។</string>
+    <string name="brink_youtube_not_found">សូមពិនិត្យតំណ ឬបិទភ្ជាប់តំណឆានែល YouTube ផ្សេង។</string>
+    <string name="brink_youtube_unavailable_now">YouTube មិនអាចប្រើបានជាបណ្ដោះអាសន្ន។ សូមព្យាយាមម្ដងទៀតក្នុងបន្តិចទៀត។</string>
+    <string name="brink_youtube_offline">សូមភ្ជាប់ឡើងវិញ រួចព្យាយាមតំណ YouTube នេះម្ដងទៀត។</string>
+    <string name="brink_youtube_up_next_unsupported">វីដេអូ YouTube ចាក់នៅលើទំព័ររបស់ខ្លួន ដូច្នេះមិនអាចចូលរួមក្នុងបន្ទាប់បានទេ។</string>
+    <string name="brink_youtube_player_close">បិទវីដេអូ</string>
+    <string name="brink_youtube_player_error">វីដេអូនេះមិនអាចចាក់ក្នុង Brink បានទេ។</string>
+    <string name="brink_youtube_player_open_app">បើកក្នុង YouTube</string>
+    <string name="brink_search_top_result">លទ្ធផលកំពូល</string>
+    <string name="brink_search_showing_for">កំពុងបង្ហាញលទ្ធផលសម្រាប់ “%1$s”</string>
+    <string name="brink_search_use_spelling">ប្រើនេះ</string>
+    <string name="brink_design_search_more_shows">កម្មវិធីបន្ថែម</string>
+</resources>

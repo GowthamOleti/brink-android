@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ઇમેઇલ દ્વારા પ્રતિસાદ મોકલો</string>
+    <string name="brink_feedback_email_summary">તમારા ડિવાઇસ, બિલ્ડ અને ડાયગ્નોસ્ટિક્સ ઉમેરીને %1$s ને લખો</string>
+    <string name="brink_feedback_no_mail_app">કોઈ ઇમેઇલ એપ મળી નથી. %1$s ને લખો</string>
+    <string name="brink_feedback_send">પ્રતિસાદ મોકલો</string>
+    <string name="brink_feedback_shake_body">તમે શું કરી રહ્યા હતા તે વિશે Brink ટીમને ઇમેઇલ કરો. તમારું ડિવાઇસ, એપ બિલ્ડ અને ડાયગ્નોસ્ટિક્સ ફાઇલ આપમેળે ઉમેરાય છે. તમે સેટિંગ્સ → મદદ અને પ્રતિસાદમાં હલાવવાનું બંધ કરી શકો છો.</string>
+    <string name="brink_feedback_shake_setting">પ્રતિસાદ મોકલવા માટે હલાવો</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ખુલ્લું હોય ત્યારે ફોન હલાવીને ટીમને ઇમેઇલ કરો</string>
+    <string name="brink_feedback_shake_title">પ્રતિસાદ મોકલવો છે?</string>
+</resources>

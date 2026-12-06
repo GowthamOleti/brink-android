@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Нусха ҳар вақте ки хоҳед захира кунед ё версияи захирашударо барои барқарор кардан интихоб намоед.</string>
+    <string name="brink_drive_connected">Drive пайваст аст</string>
+    <string name="brink_drive_not_connected">Drive ҷудо карда шудааст</string>
+    <string name="brink_drive_saved_versions">Версияҳои захирашуда</string>
+    <string name="brink_drive_source_drive">Нусхаи эҳтиётии Google Drive</string>
+    <string name="brink_drive_source_manual">Нусхаи эҳтиётии дастӣ</string>
+    <string name="brink_drive_source_scheduled">Нусхаи эҳтиётии банақшагирифташуда</string>
+    <string name="brink_drive_source_sync">Ҳамоҳангсозии пешини китобхонаи Google</string>
+    <string name="brink_drive_disconnect_detail">Версияҳои захирашуда дар Google Drive боқӣ мемонанд.</string>
+</resources>

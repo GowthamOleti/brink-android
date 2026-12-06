@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Leita að hlaðvörpum</string>
+    <string name="brink_search_ticker_rss">Bæta við RSS-tengli</string>
+    <string name="brink_search_ticker_youtube">Bæta við YouTube-tengli</string>
+    <string name="brink_search_ticker_spoken">Leita að hlaðvörpum, bæta við RSS-tengli eða bæta við YouTube-tengli</string>
+    <string name="brink_link_finding_show">Finn hlaðvarp…</string>
+    <string name="brink_link_finding_youtube">Finn YouTube-hlaðvarp…</string>
+    <string name="brink_link_add">Bæta við</string>
+    <string name="brink_link_open">Opna</string>
+    <string name="brink_link_adding">Bæti við…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Ekki tókst að bæta þessum tengli við</string>
+    <string name="brink_link_not_followable">Þetta lítur ekki út eins og tengill sem Brink getur fylgt.</string>
+    <string name="brink_link_unreachable">Ekkert læsilegt á þessum tengli. Athugaðu hann og reyndu aftur.</string>
+    <string name="brink_link_offline">Tengstu aftur og reyndu svo þennan tengil aftur.</string>
+    <string name="brink_link_save_failed">Brink gat ekki vistað þessa fylgd. Reyndu aftur.</string>
+    <string name="brink_feed_password_required">Lykilorð krafist</string>
+    <string name="brink_feed_password_required_body">Þessi straumur er varinn með lykilorði. Skráðu þig inn með notandanafninu og lykilorðinu sem útgefandinn gaf þér.</string>
+    <string name="brink_feed_password_sign_in">Skrá inn</string>
+    <string name="brink_feed_password_title">Skráðu þig inn á þennan straum</string>
+    <string name="brink_feed_password_body">Brink geymir þetta aðeins í þessum síma og sendir það aðeins til %1$s.</string>
+    <string name="brink_feed_password_username">Notandanafn</string>
+    <string name="brink_feed_password_password">Lykilorð</string>
+    <string name="brink_feed_password_rejected">Þetta notandanafn og lykilorð virkuðu ekki. Athugaðu þau og reyndu aftur.</string>
+    <string name="brink_feed_password_not_saved">Brink gat ekki vistað lykilorðið. Reyndu aftur.</string>
+    <string name="brink_youtube_load_failed">Ekki tókst að hlaða þessum YouTube-tengli</string>
+    <string name="brink_youtube_add_failed">Ekki tókst að bæta þessu YouTube-hlaðvarpi við</string>
+    <string name="brink_youtube_daily_limit_title">Ekki er hægt að bæta við YouTube í bili</string>
+    <string name="brink_youtube_daily_limit">Reyndu aftur síðar.</string>
+    <string name="brink_youtube_rate_limited">Of margar YouTube-uppflettingar á stuttum tíma. Bíddu í nokkrar mínútur og reyndu aftur.</string>
+    <string name="brink_youtube_in_progress">Brink er enn að leita að þessu hlaðvarpi. Reyndu aftur eftir augnablik.</string>
+    <string name="brink_youtube_not_found">Athugaðu tengilinn eða límdu inn annan YouTube-rásartengil.</string>
+    <string name="brink_youtube_unavailable_now">YouTube er tímabundið ekki tiltækt. Reyndu aftur eftir augnablik.</string>
+    <string name="brink_youtube_offline">Tengstu aftur og reyndu svo þennan YouTube-tengil aftur.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-myndbönd spilast á sinni eigin síðu og geta því ekki farið í Biðröð.</string>
+    <string name="brink_youtube_player_close">Loka myndbandi</string>
+    <string name="brink_youtube_player_error">Þetta myndband er ekki hægt að spila í Brink.</string>
+    <string name="brink_youtube_player_open_app">Opna í YouTube</string>
+    <string name="brink_search_top_result">Efsta niðurstaða</string>
+    <string name="brink_search_showing_for">Sýni niðurstöður fyrir „%1$s“</string>
+    <string name="brink_search_use_spelling">Nota þetta</string>
+    <string name="brink_design_search_more_shows">Fleiri hlaðvörp</string>
+</resources>

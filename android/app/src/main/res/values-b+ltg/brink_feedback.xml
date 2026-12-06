@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Nūsyuteit atsauksmi?</string>
+    <string name="brink_feedback_shake_body">Rakstej Brink komandai pa e-pastu par tū, kū dareji. Tova īrīce, aplikacejis būve i diagnostikys fails tiks pīvīnuoti automatiski. Kratēšonu vari izslēgt Īstatejumi → Paleidzeiba i atsauksmis.</string>
+    <string name="brink_feedback_send">Nūsyuteit atsauksmi</string>
+    <string name="brink_feedback_email">Atsauksme pa e-pastu</string>
+    <string name="brink_feedback_email_summary">Rakstej uz %1$s ar pīvīnuotu īrīci, būvi i diagnostiku</string>
+    <string name="brink_feedback_shake_setting">Kratīt, lai nūsyuteitu atsauksmi</string>
+    <string name="brink_feedback_shake_setting_summary">Kratej tolruni, kod Brink ir atvārts, lai rakstētu komandai pa e-pastu</string>
+    <string name="brink_feedback_no_mail_app">E-pasta aplikaceja nav atrosta. Rakstej uz %1$s</string>
+</resources>

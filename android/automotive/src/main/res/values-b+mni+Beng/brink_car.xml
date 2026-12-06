@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">এই বিল্ডদা Google লাইব্রেরি সিঙ্ক উপলব্ধ নত্তে।</string>
+    <string name="brink_car_sync_description">ঙাক্কী পডকাস্ট, প্লেলিস্ট অমসুং শিনবা অগনবা সিঙ্ক তৌবা ঙাক্কী ফোনদা থৌরিবা Google একাউন্ট অসিনা য়ুম্না থৌবা।</string>
+    <string name="brink_car_opml_link">OPML ফাইলগী HTTPS লিংক</string>
+</resources>

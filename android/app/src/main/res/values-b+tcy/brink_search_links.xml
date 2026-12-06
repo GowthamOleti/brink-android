@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ಶೋಲೆನ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_search_ticker_rss">RSS ಲಿಂಕ್ ನ್ ಸೇರಿಸಲೆ</string>
+    <string name="brink_search_ticker_youtube">YouTube ಲಿಂಕ್ ನ್ ಸೇರಿಸಲೆ</string>
+    <string name="brink_search_ticker_spoken">ಶೋಲೆನ್ ನಾಡ್ಲೆ, RSS ಲಿಂಕ್ ನ್ ಸೇರಿಸಲೆ ಅತ್ತಂದೆ YouTube ಲಿಂಕ್ ನ್ ಸೇರಿಸಲೆ</string>
+    <string name="brink_link_finding_show">ಶೋನ್ ನಾಡೊಂದುಂಡು…</string>
+    <string name="brink_link_finding_youtube">YouTube ಶೋನ್ ನಾಡೊಂದುಂಡು…</string>
+    <string name="brink_link_add">ಸೇರಿಸಲೆ</string>
+    <string name="brink_link_open">ತೆರೆಲೆ</string>
+    <string name="brink_link_adding">ಸೇರಿಸೊಂದುಂಡು…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ಈ ಲಿಂಕ್ ನ್ ಸೇರಿಸೆರೆ ಆಯಿಜಿ</string>
+    <string name="brink_link_not_followable">ಇಂದು Brink ಅನುಸರಿಸೊಲಿ ಪಣ್ಪುನ ಲಿಂಕ್ ನ ಲೆಕ್ಕ ತೋಜುಜಿ.</string>
+    <string name="brink_link_unreachable">ಆ ಲಿಂಕ್ ಡ್ ಓದೆರೆ ಆಪುನ ಒವ್ವೇ ಇಜ್ಜಿ. ಅವೆನ್ ತೂಲೆ ಬೊಕ್ಕ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_link_offline">ಪಿರ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಈ ಲಿಂಕ್ ನ್ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_link_save_failed">Brink ಗ್ ಈ ಅನುಸರಣೆನ್ ಉಳಿಸೆರೆ ಆಯಿಜಿ. ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_feed_password_required">ಪಾಸ್ ವರ್ಡ್ ಬೋಡು</string>
+    <string name="brink_feed_password_required_body">ಈ ಫೀಡ್ ಪಾಸ್ ವರ್ಡ್ ಡ್ ರಕ್ಷಣೆ ಆತ್ಂಡ್. ಪ್ರಕಾಶಕೆರ್ ಈರೆಗ್ ಕೊರಿನ ಬಳಕೆದಾರ ಪುದರ್ ಬೊಕ್ಕ ಪಾಸ್ ವರ್ಡ್ ದೊಟ್ಟುಗು ಸೈನ್ ಇನ್ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_feed_password_sign_in">ಸೈನ್ ಇನ್</string>
+    <string name="brink_feed_password_title">ಈ ಫೀಡ್ ಗ್ ಸೈನ್ ಇನ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_feed_password_body">Brink ಇಂಚಿನವುಲೆನ್ ಈ ಫೋನ್ ಡ್ ಮಾತ್ರ ದೀಪುಂಡು ಬೊಕ್ಕ %1$s ಗ್ ಮಾತ್ರ ಕಡಪುಂಡು.</string>
+    <string name="brink_feed_password_username">ಬಳಕೆದಾರ ಪುದರ್</string>
+    <string name="brink_feed_password_password">ಪಾಸ್ ವರ್ಡ್</string>
+    <string name="brink_feed_password_rejected">ಆ ಬಳಕೆದಾರ ಪುದರ್ ಬೊಕ್ಕ ಪಾಸ್ ವರ್ಡ್ ಕೆಲಸ ಮಲ್ತ್ ಜ್ಜಿ. ಅವೆನ್ ತೂಲೆ ಬೊಕ್ಕ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_feed_password_not_saved">Brink ಗ್ ಪಾಸ್ ವರ್ಡ್ ನ್ ಉಳಿಸೆರೆ ಆಯಿಜಿ. ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_youtube_load_failed">ಈ YouTube ಲಿಂಕ್ ನ್ ಲೋಡ್ ಮಲ್ಪೆರೆ ಆಯಿಜಿ</string>
+    <string name="brink_youtube_add_failed">ಈ YouTube ಶೋನ್ ಸೇರಿಸೆರೆ ಆಯಿಜಿ</string>
+    <string name="brink_youtube_daily_limit_title">YouTube ಸೇರ್ಪಡೆಲು ತಾತ್ಕಾಲಿಕವಾದ್ ಲಭ್ಯ ಇಜ್ಜಿ</string>
+    <string name="brink_youtube_daily_limit">ದಯಮಲ್ತ್ ಬೊಕ್ಕ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_youtube_rate_limited">ಸ್ವಲ್ಪ ಹೊತ್ತುಡು ಮಸ್ತ್ YouTube ಹುಡುಕಾಟೊಲು ಆತ್ಂಡ್. ಕೆಲವು ನಿಮಿಷ ಕಾಪುಲೆ ಬೊಕ್ಕ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_youtube_in_progress">Brink ಇತ್ತೆಲಾ ಈ ಶೋನ್ ನಾಡೊಂದುಂಡು. ಸ್ವಲ್ಪ ಹೊತ್ತು ಬೊಕ್ಕ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_youtube_not_found">ಲಿಂಕ್ ನ್ ತೂಲೆ ಅತ್ತಂದೆ ಬೇತೆ YouTube ಚಾನೆಲ್ ಲಿಂಕ್ ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ತಾತ್ಕಾಲಿಕವಾದ್ ಲಭ್ಯ ಇಜ್ಜಿ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಬೊಕ್ಕ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_youtube_offline">ಪಿರ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಈ YouTube ಲಿಂಕ್ ನ್ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ವೀಡಿಯೊಲು ಅಯಿಕ್ಲೆನ ಸ್ವಂತ ಪುಟೊಡು ಪ್ಲೇ ಆಪುಂಡು, ಅತ್ತಂಜಿ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಗ್ ಸೇರ್ಪೆರೆ ಆಪುಜಿ.</string>
+    <string name="brink_youtube_player_close">ವೀಡಿಯೊನ್ ಮುಚ್ಚಲೆ</string>
+    <string name="brink_youtube_player_error">ಈ ವೀಡಿಯೊ Brink ಡ್ ಪ್ಲೇ ಆಪುಜಿ.</string>
+    <string name="brink_youtube_player_open_app">YouTube ಡ್ ತೆರೆಲೆ</string>
+    <string name="brink_search_top_result">ಟಾಪ್ ಫಲಿತಾಂಶ</string>
+    <string name="brink_search_showing_for">“%1$s” ದ ಫಲಿತಾಂಶೊಲೆನ್ ತೋಜಾವೊಂದುಂಡು</string>
+    <string name="brink_search_use_spelling">ಇಂದೆನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_design_search_more_shows">ಜಾಸ್ತಿ ಶೋಲು</string>
+</resources>

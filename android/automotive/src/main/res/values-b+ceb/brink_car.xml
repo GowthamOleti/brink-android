@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Dili magamit ang Google library sync niini nga build.</string>
+    <string name="brink_car_sync_description">Gamita ang parehas nga Google account sa imong telepono aron i-sync ang imong mga podcast, playlist, ug pag-uswag sa pagpaminaw.</string>
+    <string name="brink_car_opml_link">HTTPS link sa usa ka OPML file</string>
+</resources>

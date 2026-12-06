@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Taisbeanaidhean air an d’ èist thu</string>
+    <string name="brink_stats_daily_average">Cuibheasach làitheil</string>
+    <string name="brink_stats_top_shows">Na taisbeanaidhean as fheàrr</string>
+    <string name="brink_stats_top_shows_kept">Thar na bliadhna seo agus an-uiridh</string>
+    <string name="brink_stats_activity">Gnìomhachd èisteachd</string>
+    <string name="brink_stats_current_streak">An sreath làithreach</string>
+    <string name="brink_stats_best_streak">An sreath as fheàrr</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d latha</item>
+        <item quantity="two">%d latha</item>
+        <item quantity="few">%d làithean</item>
+        <item quantity="other">%d latha</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Èisteachd làitheil ann an %1$d</string>
+    <string name="brink_stats_heatmap_less">Nas lugha</string>
+    <string name="brink_stats_heatmap_more">Barrachd</string>
+    <string name="brink_stats_rhythm">Ruitheam èisteachd</string>
+    <string name="brink_stats_rhythm_months">Mìosan</string>
+    <string name="brink_stats_rhythm_weekdays">Làithean na seachdain</string>
+    <string name="brink_stats_by_month">Èisteachd a-rèir mìosa</string>
+    <string name="brink_stats_busiest_month">A’ mhìos as trainge: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Na 12 mìosan mu dheireadh</string>
+    <string name="brink_stats_rhythm_top_month">A’ mhìos as trainge</string>
+    <string name="brink_stats_rhythm_top_day">An latha as trainge</string>
+    <string name="brink_stats_by_weekday">Èisteachd a-rèir latha na seachdain</string>
+    <string name="brink_stats_top_weekday">Mòran èisteachd air %1$s</string>
+    <string name="brink_stats_genres">Na bhios tu ag èisteachd ris</string>
+    <string name="brink_stats_genres_description">Èisteachd a-rèir seòrsa</string>
+    <string name="brink_stats_genre_other">Eile</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Pàtran èisteachd</string>
+    <string name="brink_stats_pattern_familiar">Guth eòlach</string>
+    <string name="brink_stats_pattern_familiar_detail">Chaidh %1$d%% de d’ èisteachd gu %2$s.</string>
+    <string name="brink_stats_pattern_wide">Cuairt leathann</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Ghluais thu eadar %d thaisbeanadh gun a bhith a’ socrachadh air fear as fheàrr leat.</item>
+        <item quantity="two">Ghluais thu eadar %d thaisbeanadh gun a bhith a’ socrachadh air fear as fheàrr leat.</item>
+        <item quantity="few">Ghluais thu eadar %d taisbeanaidhean gun a bhith a’ socrachadh air fear as fheàrr leat.</item>
+        <item quantity="other">Ghluais thu eadar %d taisbeanadh gun a bhith a’ socrachadh air fear as fheàrr leat.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Cleachdadh seasmhach</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Aig an fheabhas, dh’èist thu %d latha ann an sreath.</item>
+        <item quantity="two">Aig an fheabhas, dh’èist thu %d latha ann an sreath.</item>
+        <item quantity="few">Aig an fheabhas, dh’èist thu %d làithean ann an sreath.</item>
+        <item quantity="other">Aig an fheabhas, dh’èist thu %d latha ann an sreath.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ruitheam deireadh-seachdain</string>
+    <string name="brink_stats_pattern_weekend_detail">Thuit %1$d%% de d’ èisteachd air Disathairne no Didòmhnaich.</string>
+    <string name="brink_stats_pattern_week">Air feadh na seachdain</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Dh’èist thu air %d latha den t-seachdain.</item>
+        <item quantity="two">Dh’èist thu air %d latha den t-seachdain.</item>
+        <item quantity="few">Dh’èist thu air %d làithean eadar-dhealaichte den t-seachdain.</item>
+        <item quantity="other">Dh’èist thu air %d latha eadar-dhealaichte den t-seachdain.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fòcas air %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">Bha %1$d%% de d’ èisteachd na %2$s.</string>
+    <string name="brink_stats_pattern_long">Ràithe fhada</string>
+    <string name="brink_stats_pattern_long_detail">%1$s de dh’èisteachd, agus a’ dol.</string>
+    <string name="brink_stats_pattern_shape">Fhathast a’ gabhail cruth</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s gu ruige seo, thar %1$d thaisbeanadh.</item>
+        <item quantity="two">%2$s gu ruige seo, thar %1$d thaisbeanadh.</item>
+        <item quantity="few">%2$s gu ruige seo, thar %1$d taisbeanaidhean.</item>
+        <item quantity="other">%2$s gu ruige seo, thar %1$d taisbeanadh.</item>
+    </plurals>
+</resources>

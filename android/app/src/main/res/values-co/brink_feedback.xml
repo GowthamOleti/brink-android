@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Mandà un avisu per email</string>
+    <string name="brink_feedback_email_summary">Scrive à %1$s cù u to apparechju, a versione è i diagnostichi aghjunti</string>
+    <string name="brink_feedback_no_mail_app">Nisuna app di posta truvata. Scrivi à %1$s</string>
+    <string name="brink_feedback_send">Mandà un avisu</string>
+    <string name="brink_feedback_shake_body">Scrivi à a squadra Brink nantu à ciò chì facie. U to apparechju, a versione di l’app è un fugliale di diagnostichi sò aghjunti per tè. Pudete disattivà u scuzzulamentu in Parametri → Aiutu è cummenti.</string>
+    <string name="brink_feedback_shake_setting">Scuzzula per mandà un avisu</string>
+    <string name="brink_feedback_shake_setting_summary">Scuzzula u to telefonu mentre Brink hè apertu per scrive à a squadra</string>
+    <string name="brink_feedback_shake_title">Mandà un avisu ?</string>
+</resources>

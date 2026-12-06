@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Ihe ngosi egeere ntị</string>
+    <string name="brink_stats_daily_average">Nkezi kwa ụbọchị</string>
+    <string name="brink_stats_top_shows">Ihe ngosi kacha elu</string>
+    <string name="brink_stats_top_shows_kept">N\'afọ a na afọ gara aga</string>
+    <string name="brink_stats_activity">Ọrụ ige ntị</string>
+    <string name="brink_stats_current_streak">Usoro dị ugbu a</string>
+    <string name="brink_stats_best_streak">Usoro kacha mma</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">ụbọchị %d</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Ige ntị kwa ụbọchị na %1$d</string>
+    <string name="brink_stats_heatmap_less">Obere</string>
+    <string name="brink_stats_heatmap_more">Ọtụtụ</string>
+    <string name="brink_stats_rhythm">Ụda ige ntị</string>
+    <string name="brink_stats_rhythm_months">Ọnwa</string>
+    <string name="brink_stats_rhythm_weekdays">Ụbọchị izu</string>
+    <string name="brink_stats_by_month">Ige ntị kwa ọnwa</string>
+    <string name="brink_stats_busiest_month">Ọnwa kacha eju: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Ọnwa 12 gara aga</string>
+    <string name="brink_stats_rhythm_top_month">Ọnwa kacha eju</string>
+    <string name="brink_stats_rhythm_top_day">Ụbọchị kacha eju</string>
+    <string name="brink_stats_by_weekday">Ige ntị kwa ụbọchị izu</string>
+    <string name="brink_stats_top_weekday">Ige ntị kachasị na %1$s</string>
+    <string name="brink_stats_genres">Ihe ị na-ege ntị</string>
+    <string name="brink_stats_genres_description">Ige ntị site na ụdị</string>
+    <string name="brink_stats_genre_other">Ndị ọzọ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Usoro ige ntị</string>
+    <string name="brink_stats_pattern_familiar">Olu ị maara</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% nke ige ntị gị gara na %2$s.</string>
+    <string name="brink_stats_pattern_wide">Ntụgharị sara mbara</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">I gbagoro n\'etiti ihe ngosi %d na-ahọpụtaghị nke kacha masị gị.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Omenaala kwụsiri ike</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">N\'oge kacha mma gị, ị gere ntị ụbọchị %d n\'usoro.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ụda ngwụsị izu</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% nke ige ntị gị dara na Satọdee ma ọ bụ Sọnde.</string>
+    <string name="brink_stats_pattern_week">N\'ime izu niile</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">I gere ntị n\'ụbọchị %d dị iche iche nke izu.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Lekwasị anya na %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% nke ige ntị gị bụ %2$s.</string>
+    <string name="brink_stats_pattern_long">Oge ogologo</string>
+    <string name="brink_stats_pattern_long_detail">%1$s nke ige ntị, ma ọ na-aga n\'ihu.</string>
+    <string name="brink_stats_pattern_shape">Ka na-etolite</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s ruo ugbu a, n\'ime ihe ngosi %1$d.</item>
+    </plurals>
+</resources>

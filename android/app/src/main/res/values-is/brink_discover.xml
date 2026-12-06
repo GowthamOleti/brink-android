@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Úrval</string>
+    <string name="brink_discover_trending">Vinsælt núna</string>
+    <string name="brink_discover_most_popular">Vinsælast í %1$s</string>
+    <string name="brink_discover_select_region">Veldu efnissvæði</string>
+    <string name="brink_discover_clear_category">Hreinsa flokk</string>
+    <string name="brink_discover_show_all">Sýna allt</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">සවන්දීමේ ක්‍රියාකාරකම</string>
+    <string name="brink_stats_best_streak">හොඳම අඛණ්ඩ දින</string>
+    <string name="brink_stats_busiest_month">කාර්යබහුලම මාසය: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">මාසය අනුව සවන්දීම</string>
+    <string name="brink_stats_by_weekday">සතියේ දිනය අනුව සවන්දීම</string>
+    <string name="brink_stats_current_streak">වත්මන් අඛණ්ඩ දින</string>
+    <string name="brink_stats_daily_average">දෛනික සාමාන්‍යය</string>
+    <string name="brink_stats_genre_other">වෙනත්</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">ඔබ සවන් දෙන්නේ කුමක්ද</string>
+    <string name="brink_stats_genres_description">ප්‍රභේදය අනුව සවන්දීම</string>
+    <string name="brink_stats_heatmap_description">%1$d හි දෛනික සවන්දීම</string>
+    <string name="brink_stats_heatmap_less">අඩු</string>
+    <string name="brink_stats_heatmap_more">වැඩි</string>
+    <string name="brink_stats_last_12_months">පසුගිය මාස 12</string>
+    <string name="brink_stats_pattern">සවන්දීමේ රටාව</string>
+    <string name="brink_stats_pattern_familiar">හුරුපුරුදු හඬක්</string>
+    <string name="brink_stats_pattern_familiar_detail">ඔබේ සවන්දීමෙන් %1$d%% ක් %2$s වෙත ගියේය.</string>
+    <string name="brink_stats_pattern_genre">%1$s කේන්ද්‍රයක්</string>
+    <string name="brink_stats_pattern_genre_detail">ඔබේ සවන්දීමෙන් %1$d%% ක් %2$s විය.</string>
+    <string name="brink_stats_pattern_long">දිගු කාලීන වාරයක්</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ක සවන්දීමක්, තවත් ඉදිරියට.</string>
+    <string name="brink_stats_pattern_shape">තවම හැඩ ගැසෙමින්</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">සංදර්ශනයක් %1$d ක් පුරා මෙතෙක් %2$s.</item>
+        <item quantity="other">සංදර්ශන %1$d ක් පුරා මෙතෙක් %2$s.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ස්ථාවර පුරුද්දක්</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">ඔබේ හොඳම අවස්ථාවේ දිනක් %d ක් නොකඩවා සවන් දුන්නා.</item>
+        <item quantity="other">ඔබේ හොඳම අවස්ථාවේ දින %d ක් නොකඩවා සවන් දුන්නා.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">සතිය පුරා</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">සතියේ දිනක් %d ක ඔබ සවන් දුන්නා.</item>
+        <item quantity="other">සතියේ විවිධ දින %d ක ඔබ සවන් දුන්නා.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">සති අන්ත රිද්මයක්</string>
+    <string name="brink_stats_pattern_weekend_detail">ඔබේ සවන්දීමෙන් %1$d%% ක් සෙනසුරාදා හෝ ඉරිදා දිනවල විය.</string>
+    <string name="brink_stats_pattern_wide">පුළුල් මාරුවක්</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">කැමතිම එකක් නොතෝරා සංදර්ශනයක් %d ක් අතර ඔබ මාරු වුණා.</item>
+        <item quantity="other">කැමතිම එකක් නොතෝරා සංදර්ශන %d ක් අතර ඔබ මාරු වුණා.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">සවන්දීමේ රිද්මය</string>
+    <string name="brink_stats_rhythm_months">මාස</string>
+    <string name="brink_stats_rhythm_top_day">කාර්යබහුලම දිනය</string>
+    <string name="brink_stats_rhythm_top_month">කාර්යබහුලම මාසය</string>
+    <string name="brink_stats_rhythm_weekdays">සතියේ දින</string>
+    <string name="brink_stats_shows_listened">සවන් දුන් සංදර්ශන</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">දින %d</item>
+        <item quantity="other">දින %d</item>
+    </plurals>
+    <string name="brink_stats_top_shows">ඉහළම සංදර්ශන</string>
+    <string name="brink_stats_top_shows_kept">මෙම වසර සහ පසුගිය වසර පුරා</string>
+    <string name="brink_stats_top_weekday">%1$s දින වැඩිම සවන්දීම</string>
+</resources>

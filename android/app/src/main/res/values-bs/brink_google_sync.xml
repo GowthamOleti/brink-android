@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Sačuvajte kopiju kad god želite ili odaberite sačuvanu verziju za vraćanje.</string>
+    <string name="brink_drive_connected">Drive je povezan</string>
+    <string name="brink_drive_not_connected">Drive je prekinut</string>
+    <string name="brink_drive_saved_versions">Sačuvane verzije</string>
+    <string name="brink_drive_source_drive">Rezervna kopija na Google Driveu</string>
+    <string name="brink_drive_source_manual">Ručna rezervna kopija</string>
+    <string name="brink_drive_source_scheduled">Zakazana rezervna kopija</string>
+    <string name="brink_drive_source_sync">Prethodna sinhronizacija biblioteke s Googleom</string>
+    <string name="brink_drive_disconnect_detail">Sačuvane verzije ostaju na Google Driveu.</string>
+</resources>

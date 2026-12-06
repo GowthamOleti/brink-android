@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Imuṣiṣẹpọ ile-ikawe Google kò sí ní kíkọ́ yìí.</string>
+    <string name="brink_car_sync_description">Lo àkọọ́lẹ̀ Google kan náà bí lórí fóònù rẹ láti ṣe imuṣiṣẹpọ àwọn adarọ-ese rẹ, àwọn akojọ orin àti ìtẹ̀síwájú gbígbọ́.</string>
+    <string name="brink_car_opml_link">Ọna asopọ HTTPS sí faili OPML</string>
+</resources>

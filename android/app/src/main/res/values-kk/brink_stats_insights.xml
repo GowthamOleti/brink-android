@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Тыңдау белсенділігі</string>
+    <string name="brink_stats_best_streak">Үздік серия</string>
+    <string name="brink_stats_busiest_month">Ең белсенді ай: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Айлар бойынша тыңдау</string>
+    <string name="brink_stats_by_weekday">Апта күндері бойынша тыңдау</string>
+    <string name="brink_stats_current_streak">Ағымдағы серия</string>
+    <string name="brink_stats_daily_average">Күндік орташа</string>
+    <string name="brink_stats_genre_other">Басқа</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Не тыңдайсыз</string>
+    <string name="brink_stats_genres_description">Жанр бойынша тыңдау</string>
+    <string name="brink_stats_heatmap_description">%1$d жылғы күн сайынғы тыңдау</string>
+    <string name="brink_stats_heatmap_less">Аз</string>
+    <string name="brink_stats_heatmap_more">Көп</string>
+    <string name="brink_stats_last_12_months">Соңғы 12 ай</string>
+    <string name="brink_stats_pattern">Тыңдау үлгісі</string>
+    <string name="brink_stats_pattern_familiar">Таныс дауыс</string>
+    <string name="brink_stats_pattern_familiar_detail">Тыңдағаныңыздың %1$d%% бөлігі %2$s шоуына кетті.</string>
+    <string name="brink_stats_pattern_genre">%1$s басымдығы</string>
+    <string name="brink_stats_pattern_genre_detail">Тыңдағаныңыздың %1$d%% бөлігі %2$s болды.</string>
+    <string name="brink_stats_pattern_long">Ұзақ маусым</string>
+    <string name="brink_stats_pattern_long_detail">%1$s тыңдау, әлі жалғасып жатыр.</string>
+    <string name="brink_stats_pattern_shape">Әлі қалыптасуда</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d шоу бойынша осы уақытқа дейін %2$s.</item>
+        <item quantity="other">%1$d шоу бойынша осы уақытқа дейін %2$s.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Тұрақты әдет</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Ең жақсы кезеңіңізде қатарынан %d күн тыңдадыңыз.</item>
+        <item quantity="other">Ең жақсы кезеңіңізде қатарынан %d күн тыңдадыңыз.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Апта бойы</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Аптаның %d күні тыңдадыңыз.</item>
+        <item quantity="other">Аптаның %d түрлі күні тыңдадыңыз.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Демалыс күндерінің ырғағы</string>
+    <string name="brink_stats_pattern_weekend_detail">Тыңдағаныңыздың %1$d%% бөлігі сенбі немесе жексенбіге сәйкес келді.</string>
+    <string name="brink_stats_pattern_wide">Кең ауқымды ротация</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Сүйікті шоуды таңдамай, %d шоу арасында ауыстыңыз.</item>
+        <item quantity="other">Сүйікті шоуды таңдамай, %d шоу арасында ауыстыңыз.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Тыңдау ырғағы</string>
+    <string name="brink_stats_rhythm_months">Айлар</string>
+    <string name="brink_stats_rhythm_top_day">Ең белсенді күн</string>
+    <string name="brink_stats_rhythm_top_month">Ең белсенді ай</string>
+    <string name="brink_stats_rhythm_weekdays">Жұмыс күндері</string>
+    <string name="brink_stats_shows_listened">Тыңдалған шоулар</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d күн</item>
+        <item quantity="other">%d күн</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Үздік шоулар</string>
+    <string name="brink_stats_top_shows_kept">Осы жыл мен өткен жыл бойынша</string>
+    <string name="brink_stats_top_weekday">Ең көп тыңдау: %1$s</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive connectat</string>
+    <string name="brink_drive_disconnect_detail">Las versions enregistradas demoraràn dins Google Drive.</string>
+    <string name="brink_drive_manual_detail">Enregistra una còpia quora vòles, o causís una version enregistrada de restaurar.</string>
+    <string name="brink_drive_not_connected">Drive desconnectat</string>
+    <string name="brink_drive_saved_versions">Versions enregistradas</string>
+    <string name="brink_drive_source_drive">Sauvagarda Google Drive</string>
+    <string name="brink_drive_source_manual">Sauvagarda manuala</string>
+    <string name="brink_drive_source_scheduled">Sauvagarda programada</string>
+    <string name="brink_drive_source_sync">Sincronizacion precedenta de la bibliotèca Google</string>
+</resources>

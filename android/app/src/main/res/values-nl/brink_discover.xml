@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Categorie wissen</string>
+    <string name="brink_discover_featured">Uitgelicht</string>
+    <string name="brink_discover_most_popular">Het populairst in %1$s</string>
+    <string name="brink_discover_select_region">Inhoudsregio selecteren</string>
+    <string name="brink_discover_show_all">Alles tonen</string>
+    <string name="brink_discover_trending">Trending</string>
+</resources>

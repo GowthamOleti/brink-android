@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Chương trình đã nghe</string>
+    <string name="brink_stats_daily_average">Trung bình mỗi ngày</string>
+    <string name="brink_stats_top_shows">Chương trình hàng đầu</string>
+    <string name="brink_stats_top_shows_kept">Trong năm nay và năm ngoái</string>
+    <string name="brink_stats_activity">Hoạt động nghe</string>
+    <string name="brink_stats_current_streak">Chuỗi hiện tại</string>
+    <string name="brink_stats_best_streak">Chuỗi dài nhất</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ngày</item>
+        <item quantity="other">%d ngày</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Lượng nghe hằng ngày năm %1$d</string>
+    <string name="brink_stats_heatmap_less">Ít hơn</string>
+    <string name="brink_stats_heatmap_more">Nhiều hơn</string>
+    <string name="brink_stats_rhythm">Nhịp nghe</string>
+    <string name="brink_stats_rhythm_months">Tháng</string>
+    <string name="brink_stats_rhythm_weekdays">Ngày trong tuần</string>
+    <string name="brink_stats_by_month">Nghe theo tháng</string>
+    <string name="brink_stats_busiest_month">Tháng nghe nhiều nhất: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 tháng qua</string>
+    <string name="brink_stats_rhythm_top_month">Tháng nghe nhiều nhất</string>
+    <string name="brink_stats_rhythm_top_day">Ngày nghe nhiều nhất</string>
+    <string name="brink_stats_by_weekday">Nghe theo ngày trong tuần</string>
+    <string name="brink_stats_top_weekday">Nghe nhiều nhất vào %1$s</string>
+    <string name="brink_stats_genres">Bạn nghe gì</string>
+    <string name="brink_stats_genres_description">Nghe theo thể loại</string>
+    <string name="brink_stats_genre_other">Khác</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Kiểu nghe</string>
+    <string name="brink_stats_pattern_familiar">Một giọng nói quen thuộc</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% thời gian nghe của bạn dành cho %2$s.</string>
+    <string name="brink_stats_pattern_wide">Nghe luân phiên đa dạng</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Bạn đã nghe luân phiên %d chương trình mà không gắn bó với chương trình yêu thích nào.</item>
+        <item quantity="other">Bạn đã nghe luân phiên %d chương trình mà không gắn bó với chương trình yêu thích nào.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Một thói quen đều đặn</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Khi tốt nhất, bạn đã nghe %d ngày liên tiếp.</item>
+        <item quantity="other">Khi tốt nhất, bạn đã nghe %d ngày liên tiếp.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Nhịp cuối tuần</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% thời gian nghe của bạn rơi vào thứ Bảy hoặc Chủ nhật.</string>
+    <string name="brink_stats_pattern_week">Suốt cả tuần</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Bạn đã nghe vào %d ngày trong tuần.</item>
+        <item quantity="other">Bạn đã nghe vào %d ngày khác nhau trong tuần.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Tập trung vào %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% thời gian nghe của bạn là %2$s.</string>
+    <string name="brink_stats_pattern_long">Một mùa nghe dài</string>
+    <string name="brink_stats_pattern_long_detail">%1$s nghe, và vẫn đang tiếp tục.</string>
+    <string name="brink_stats_pattern_shape">Vẫn đang hình thành</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Đến nay là %2$s, qua %1$d chương trình.</item>
+        <item quantity="other">Đến nay là %2$s, qua %1$d chương trình.</item>
+    </plurals>
+</resources>

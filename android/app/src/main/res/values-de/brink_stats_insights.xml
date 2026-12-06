@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Höraktivität</string>
+    <string name="brink_stats_best_streak">Beste Serie</string>
+    <string name="brink_stats_busiest_month">Aktivster Monat: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Hören nach Monat</string>
+    <string name="brink_stats_by_weekday">Hören nach Wochentag</string>
+    <string name="brink_stats_current_streak">Aktuelle Serie</string>
+    <string name="brink_stats_daily_average">Tagesdurchschnitt</string>
+    <string name="brink_stats_genre_other">Sonstiges</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Was Sie hören</string>
+    <string name="brink_stats_genres_description">Hören nach Genre</string>
+    <string name="brink_stats_heatmap_description">Tägliches Hören in %1$d</string>
+    <string name="brink_stats_heatmap_less">Weniger</string>
+    <string name="brink_stats_heatmap_more">Mehr</string>
+    <string name="brink_stats_last_12_months">Letzte 12 Monate</string>
+    <string name="brink_stats_pattern">Hörmuster</string>
+    <string name="brink_stats_pattern_familiar">Eine vertraute Stimme</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% Ihrer Hörzeit entfielen auf %2$s.</string>
+    <string name="brink_stats_pattern_genre">Ein Fokus auf %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% Ihrer Hörzeit entfielen auf %2$s.</string>
+    <string name="brink_stats_pattern_long">Eine Staffel in Überlänge</string>
+    <string name="brink_stats_pattern_long_detail">%1$s Hörzeit – und es werden mehr.</string>
+    <string name="brink_stats_pattern_shape">Noch im Entstehen</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Bisher %2$s bei %1$d Podcast.</item>
+        <item quantity="other">Bisher %2$s bei %1$d Podcasts.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Eine feste Gewohnheit</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Am besten haben Sie %d Tag in Folge gehört.</item>
+        <item quantity="other">Am besten haben Sie %d Tage in Folge gehört.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Quer durch die Woche</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Sie haben an %d Tag der Woche gehört.</item>
+        <item quantity="other">Sie haben an %d verschiedenen Tagen der Woche gehört.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ein Wochenend-Rhythmus</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% Ihrer Hörzeit fielen auf einen Samstag oder Sonntag.</string>
+    <string name="brink_stats_pattern_wide">Eine breite Rotation</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Sie haben zwischen %d Podcast gewechselt, ohne sich auf einen Favoriten festzulegen.</item>
+        <item quantity="other">Sie haben zwischen %d Podcasts gewechselt, ohne sich auf einen Favoriten festzulegen.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Hörrhythmus</string>
+    <string name="brink_stats_rhythm_months">Monate</string>
+    <string name="brink_stats_rhythm_top_day">Aktivster Tag</string>
+    <string name="brink_stats_rhythm_top_month">Aktivster Monat</string>
+    <string name="brink_stats_rhythm_weekdays">Wochentage</string>
+    <string name="brink_stats_shows_listened">Gehörte Podcasts</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Top-Podcasts</string>
+    <string name="brink_stats_top_shows_kept">In diesem und im letzten Jahr</string>
+    <string name="brink_stats_top_weekday">Am meisten gehört: %1$s</string>
+</resources>

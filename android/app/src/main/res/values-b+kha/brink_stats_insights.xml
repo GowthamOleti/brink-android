@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Ki show ba la sngap</string>
+    <string name="brink_stats_daily_average">Ka average jong ka sngi</string>
+    <string name="brink_stats_top_shows">Ki show ba kham bha</string>
+    <string name="brink_stats_top_shows_kept">Ha kane ka snem bad ka snem ba la leit</string>
+    <string name="brink_stats_activity">Ka jingsngap</string>
+    <string name="brink_stats_current_streak">Ka streak mynta</string>
+    <string name="brink_stats_best_streak">Ka streak ba kham bha</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d ki sngi</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Ka jingsngap ha ka sngi ha %1$d</string>
+    <string name="brink_stats_heatmap_less">Kham iaid</string>
+    <string name="brink_stats_heatmap_more">Kham bun</string>
+    <string name="brink_stats_rhythm">Ka rhythm jong ka jingsngap</string>
+    <string name="brink_stats_rhythm_months">Ki bnai</string>
+    <string name="brink_stats_rhythm_weekdays">Ki sngi jong ka hynriew</string>
+    <string name="brink_stats_by_month">Ka jingsngap ha ka bnai</string>
+    <string name="brink_stats_busiest_month">Ka bnai ba kham don kam: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Ki 12 bnai ba la leit</string>
+    <string name="brink_stats_rhythm_top_month">Ka bnai ba kham don kam</string>
+    <string name="brink_stats_rhythm_top_day">Ka sngi ba kham don kam</string>
+    <string name="brink_stats_by_weekday">Ka jingsngap ha ka sngi jong ka hynriew</string>
+    <string name="brink_stats_top_weekday">Kham bun ka jingsngap ha %1$s</string>
+    <string name="brink_stats_genres">Ba phi sngap</string>
+    <string name="brink_stats_genres_description">Ka jingsngap ha ka genre</string>
+    <string name="brink_stats_genre_other">Kiwei</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Ka pattern jong ka jingsngap</string>
+    <string name="brink_stats_pattern_familiar">Ka rta ba phi tip</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% jong ka jingsngap jong phi la leit sha %2$s.</string>
+    <string name="brink_stats_pattern_wide">Ka rotation ba kham</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Phi la ia leit ha %d ki show bad phim jied ia u ba phi kwah.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Ka habit ba khuid</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Ha ka por ba kham bha jong phi, phi la sngap %d ki sngi ba ia ryngkat.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ka rhythm jong ka weekend</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% jong ka jingsngap jong phi la dei ha ka Nohprah ne ka Rymphang.</string>
+    <string name="brink_stats_pattern_week">Ha ka hynriew</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Phi la sngap ha %d ki sngi jong ka hynriew.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Ka focus ha %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% jong ka jingsngap jong phi la dei %2$s.</string>
+    <string name="brink_stats_pattern_long">Ka season ba jylliew</string>
+    <string name="brink_stats_pattern_long_detail">%1$s jong ka jingsngap, bad ka la ia leit.</string>
+    <string name="brink_stats_pattern_shape">Ka la sdang ban long</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s ha kane ka por, ha %1$d ki show.</item>
+    </plurals>
+</resources>

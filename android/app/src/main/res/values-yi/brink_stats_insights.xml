@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">צוהער־אַקטיוויטעט</string>
+    <string name="brink_stats_best_streak">בעסטע סעריע</string>
+    <string name="brink_stats_busiest_month">די באַשעפֿטיקטסטע חודש: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">צוהערן לויט חודש</string>
+    <string name="brink_stats_by_weekday">צוהערן לויט וואָכן־טאָג</string>
+    <string name="brink_stats_current_streak">איצטיקע סעריע</string>
+    <string name="brink_stats_daily_average">טעגלעכער דורכשניט</string>
+    <string name="brink_stats_genre_other">אַנדערע</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">וואָס איר הערט</string>
+    <string name="brink_stats_genres_description">צוהערן לויט זשאַנער</string>
+    <string name="brink_stats_heatmap_description">טעגלעכער צוהער אין %1$d</string>
+    <string name="brink_stats_heatmap_less">װײניקער</string>
+    <string name="brink_stats_heatmap_more">מער</string>
+    <string name="brink_stats_last_12_months">לעצטע 12 חדשים</string>
+    <string name="brink_stats_pattern">צוהער־מוסטער</string>
+    <string name="brink_stats_pattern_familiar">אַ באַקאַנטע שטימע</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% פֿון אײַער צוהערן איז געגאַנגען צו %2$s.</string>
+    <string name="brink_stats_pattern_genre">אַ פֿאָקוס אויף %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% פֿון אײַער צוהערן איז געווען %2$s.</string>
+    <string name="brink_stats_pattern_long">אַ לאַנג־פֿאָרמיקע סעזאָן</string>
+    <string name="brink_stats_pattern_long_detail">%1$s צוהערן, און עס גייט ווײַטער.</string>
+    <string name="brink_stats_pattern_shape">נאָך אין פּראָצעס</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s ביז איצט, דורך %1$d פּאָדקאַסט.</item>
+        <item quantity="other">%2$s ביז איצט, דורך %1$d פּאָדקאַסטן.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">אַ שטענדיקע געוווינהייט</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">אין אײַער בעסטער צײַט האָט איר געהערט %d טאָג אין אַ רודער.</item>
+        <item quantity="other">אין אײַער בעסטער צײַט האָט איר געהערט %d טעג אין אַ רודער.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">איבער דער וואָך</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">איר האָט געהערט אויף %d טאָג פֿון דער וואָך.</item>
+        <item quantity="other">איר האָט געהערט אויף %d פֿאַרשידענע טעג פֿון דער וואָך.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">אַ שבת־ריטם</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% פֿון אײַער צוהערן איז געווען אויף שבת אָדער זונטיק.</string>
+    <string name="brink_stats_pattern_wide">אַ ברײטע ראָטאַציע</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">איר האָט זיך באַוועגט צווישן %d פּאָדקאַסט אָן אויסצוקלײַבן אַ באַליבטן.</item>
+        <item quantity="other">איר האָט זיך באַוועגט צווישן %d פּאָדקאַסטן אָן אויסצוקלײַבן אַ באַליבטן.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">צוהער־ריטם</string>
+    <string name="brink_stats_rhythm_months">חדשים</string>
+    <string name="brink_stats_rhythm_top_day">באַשעפֿטיקטסטער טאָג</string>
+    <string name="brink_stats_rhythm_top_month">באַשעפֿטיקטסטער חודש</string>
+    <string name="brink_stats_rhythm_weekdays">וואָכן־טעג</string>
+    <string name="brink_stats_shows_listened">געהערטע פּאָדקאַסטן</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d טאָג</item>
+        <item quantity="other">%d טעג</item>
+    </plurals>
+    <string name="brink_stats_top_shows">שפּיץ־פּאָדקאַסטן</string>
+    <string name="brink_stats_top_shows_kept">איבער דעם יאָר און פֿאַריאָר</string>
+    <string name="brink_stats_top_weekday">מערסטער צוהער אויף %1$s</string>
+</resources>

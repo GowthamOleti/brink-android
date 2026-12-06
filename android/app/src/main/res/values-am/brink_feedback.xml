@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ግብረ መልስ ይላኩ?</string>
+    <string name="brink_feedback_shake_body">ስለምታደርጉት ነገር ለBrink ቡድን ኢሜይል ይላኩ። መሣሪያዎ፣ የመተግበሪያ ግንባታ እና የምርመራ ፋይል ለእርስዎ ይታከላሉ። መንቀጥቀጥን በቅንብሮች → እገዛ እና ግብረ መልስ ውስጥ ማጥፋት ይችላሉ።</string>
+    <string name="brink_feedback_send">ግብረ መልስ ላክ</string>
+    <string name="brink_feedback_email">ግብረ መልስ በኢሜይል ላክ</string>
+    <string name="brink_feedback_email_summary">መሣሪያዎ፣ ግንባታዎ እና ምርመራዎች ተጨምረው ወደ %1$s ይጻፉ</string>
+    <string name="brink_feedback_shake_setting">ግብረ መልስ ለመላክ ያናውጡ</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ክፍት ሳለ ለቡድኑ ኢሜይል ለመላክ ስልክዎን ያናውጡ</string>
+    <string name="brink_feedback_no_mail_app">ምንም የኢሜይል መተግበሪያ አልተገኘም። ወደ %1$s ይጻፉ</string>
+</resources>

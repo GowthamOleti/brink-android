@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">البحث عن بودكاست</string>
+    <string name="brink_search_ticker_rss">إضافة رابط RSS</string>
+    <string name="brink_search_ticker_youtube">إضافة رابط YouTube</string>
+    <string name="brink_search_ticker_spoken">ابحث عن بودكاست، أو أضف رابط RSS أو رابط YouTube</string>
+    <string name="brink_link_finding_show">جارٍ البحث عن البودكاست…</string>
+    <string name="brink_link_finding_youtube">جارٍ البحث عن بودكاست YouTube…</string>
+    <string name="brink_link_add">إضافة</string>
+    <string name="brink_link_open">فتح</string>
+    <string name="brink_link_adding">جارٍ الإضافة…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">تعذّرت إضافة هذا الرابط</string>
+    <string name="brink_link_not_followable">لا يبدو هذا رابطًا يمكن لـ Brink متابعته.</string>
+    <string name="brink_link_unreachable">لا يوجد محتوى قابل للقراءة في هذا الرابط. تحقق منه وحاول مرة أخرى.</string>
+    <string name="brink_link_offline">أعد الاتصال ثم جرّب هذا الرابط مرة أخرى.</string>
+    <string name="brink_link_save_failed">تعذّر على Brink حفظ هذه المتابعة. حاول مرة أخرى.</string>
+    <string name="brink_feed_password_required">كلمة المرور مطلوبة</string>
+    <string name="brink_feed_password_required_body">هذه الخلاصة محمية بكلمة مرور. سجّل الدخول باسم المستخدم وكلمة المرور اللذين قدّمهما لك الناشر.</string>
+    <string name="brink_feed_password_sign_in">تسجيل الدخول</string>
+    <string name="brink_feed_password_title">تسجيل الدخول إلى هذه الخلاصة</string>
+    <string name="brink_feed_password_body">يحتفظ Brink بهذه البيانات على هذا الهاتف فقط ويرسلها إلى %1$s فقط.</string>
+    <string name="brink_feed_password_username">اسم المستخدم</string>
+    <string name="brink_feed_password_password">كلمة المرور</string>
+    <string name="brink_feed_password_rejected">لم تنجح كلمة المرور واسم المستخدم هذان. تحقق منهما وحاول مرة أخرى.</string>
+    <string name="brink_feed_password_not_saved">تعذّر على Brink حفظ كلمة المرور. حاول مرة أخرى.</string>
+    <string name="brink_youtube_load_failed">تعذّر تحميل رابط YouTube هذا</string>
+    <string name="brink_youtube_add_failed">تعذّرت إضافة بودكاست YouTube هذا</string>
+    <string name="brink_youtube_daily_limit_title">إضافات YouTube غير متاحة مؤقتًا</string>
+    <string name="brink_youtube_daily_limit">يُرجى المحاولة لاحقًا.</string>
+    <string name="brink_youtube_rate_limited">عدد كبير جدًا من عمليات البحث في YouTube خلال وقت قصير. انتظر بضع دقائق وحاول مرة أخرى.</string>
+    <string name="brink_youtube_in_progress">لا يزال Brink يبحث عن هذا البودكاست. حاول مرة أخرى بعد قليل.</string>
+    <string name="brink_youtube_not_found">تحقق من الرابط أو الصق رابط قناة YouTube مختلفة.</string>
+    <string name="brink_youtube_unavailable_now">YouTube غير متاح مؤقتًا. حاول مرة أخرى بعد قليل.</string>
+    <string name="brink_youtube_offline">أعد الاتصال ثم جرّب رابط YouTube هذا مرة أخرى.</string>
+    <string name="brink_youtube_up_next_unsupported">تُشغَّل مقاطع YouTube في صفحتها الخاصة، لذا لا يمكن إضافتها إلى التالي.</string>
+    <string name="brink_youtube_player_close">إغلاق الفيديو</string>
+    <string name="brink_youtube_player_error">لا يمكن تشغيل هذا الفيديو في Brink.</string>
+    <string name="brink_youtube_player_open_app">فتح في YouTube</string>
+    <string name="brink_search_top_result">أفضل نتيجة</string>
+    <string name="brink_search_showing_for">عرض النتائج لـ «%1$s»</string>
+    <string name="brink_search_use_spelling">استخدم هذا</string>
+    <string name="brink_design_search_more_shows">المزيد من البودكاست</string>
+</resources>

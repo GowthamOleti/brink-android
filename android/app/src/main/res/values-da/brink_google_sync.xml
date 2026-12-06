@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Gem en kopi, når du vil, eller vælg en gemt version, der skal gendannes.</string>
+    <string name="brink_drive_connected">Drive er forbundet</string>
+    <string name="brink_drive_not_connected">Drive er frakoblet</string>
+    <string name="brink_drive_saved_versions">Gemte versioner</string>
+    <string name="brink_drive_source_drive">Google Drive-backup</string>
+    <string name="brink_drive_source_manual">Manuel backup</string>
+    <string name="brink_drive_source_scheduled">Planlagt backup</string>
+    <string name="brink_drive_source_sync">Tidligere Google-biblioteksynkronisering</string>
+    <string name="brink_drive_disconnect_detail">Gemte versioner bliver liggende i Google Drive.</string>
+</resources>

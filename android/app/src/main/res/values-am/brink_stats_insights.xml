@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">የተደመጡ ትዕይንቶች</string>
+    <string name="brink_stats_daily_average">ዕለታዊ አማካይ</string>
+    <string name="brink_stats_top_shows">ከፍተኛ ትዕይንቶች</string>
+    <string name="brink_stats_top_shows_kept">በዚህ ዓመት እና ባለፈው</string>
+    <string name="brink_stats_activity">የማዳመጥ እንቅስቃሴ</string>
+    <string name="brink_stats_current_streak">የአሁኑ ተከታታይነት</string>
+    <string name="brink_stats_best_streak">ምርጥ ተከታታይነት</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ቀን</item>
+        <item quantity="other">%d ቀናት</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">በ%1$d ዕለታዊ ማዳመጥ</string>
+    <string name="brink_stats_heatmap_less">ያነሰ</string>
+    <string name="brink_stats_heatmap_more">የበለጠ</string>
+    <string name="brink_stats_rhythm">የማዳመጥ ሪትም</string>
+    <string name="brink_stats_rhythm_months">ወራት</string>
+    <string name="brink_stats_rhythm_weekdays">የሳምንቱ ቀናት</string>
+    <string name="brink_stats_by_month">በወር ማዳመጥ</string>
+    <string name="brink_stats_busiest_month">በጣም የተጠመደ ወር፦ %1$s፣ %2$s</string>
+    <string name="brink_stats_last_12_months">ያለፉት 12 ወራት</string>
+    <string name="brink_stats_rhythm_top_month">በጣም የተጠመደ ወር</string>
+    <string name="brink_stats_rhythm_top_day">በጣም የተጠመደ ቀን</string>
+    <string name="brink_stats_by_weekday">በሳምንቱ ቀን ማዳመጥ</string>
+    <string name="brink_stats_top_weekday">በ%1$s ብዙ ማዳመጥ</string>
+    <string name="brink_stats_genres">የሚያዳምጡት</string>
+    <string name="brink_stats_genres_description">በዘውግ ማዳመጥ</string>
+    <string name="brink_stats_genre_other">ሌላ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">የማዳመጥ ዘይቤ</string>
+    <string name="brink_stats_pattern_familiar">የለመደ ድምፅ</string>
+    <string name="brink_stats_pattern_familiar_detail">ከማዳመጥዎ %1$d%% ወደ %2$s ሄዷል።</string>
+    <string name="brink_stats_pattern_wide">ሰፊ ዙሪያ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">ተወዳጅ ሳይመርጡ በ%d ትዕይንት መካከል ተዘዋወሩ።</item>
+        <item quantity="other">ተወዳጅ ሳይመርጡ በ%d ትዕይንቶች መካከል ተዘዋወሩ።</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">የተረጋጋ ልማድ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">በምርጥ ጊዜዎ፣ ተከታታይ %d ቀን አዳምጠዋል።</item>
+        <item quantity="other">በምርጥ ጊዜዎ፣ ተከታታይ %d ቀናት አዳምጠዋል።</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">የቅዳሜና እሁድ ሪትም</string>
+    <string name="brink_stats_pattern_weekend_detail">ከማዳመጥዎ %1$d%% ቅዳሜ ወይም እሁድ ላይ ነበር።</string>
+    <string name="brink_stats_pattern_week">በሳምንቱ ውስጥ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">በሳምንቱ %d ቀን አዳምጠዋል።</item>
+        <item quantity="other">በሳምንቱ %d የተለያዩ ቀናት አዳምጠዋል።</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">የ%1$s ትኩረት</string>
+    <string name="brink_stats_pattern_genre_detail">ከማዳመጥዎ %1$d%% %2$s ነበር።</string>
+    <string name="brink_stats_pattern_long">ረጅም ወቅት</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ማዳመጥ፣ እና ይቀጥላል።</string>
+    <string name="brink_stats_pattern_shape">አሁንም እየቀረጸ ነው</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">እስካሁን %2$s፣ በ%1$d ትዕይንት ውስጥ።</item>
+        <item quantity="other">እስካሁን %2$s፣ በ%1$d ትዕይንቶች ውስጥ።</item>
+    </plurals>
+</resources>

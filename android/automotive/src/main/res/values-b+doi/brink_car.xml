@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">इस बिल्ड च गूगल लाइब्रेरी सिंक उपलब्ध नेईं ऐ।</string>
+    <string name="brink_car_sync_description">अपने पॉडकास्ट, प्लेलिस्ट ते सुनने दी प्रगति गी सिंक करने आस्तै अपने फोन उप्पर जेह्ड़ा गूगल खाता ऐ, उसी इस्तेमाल करो।</string>
+    <string name="brink_car_opml_link">OPML फाइल दा HTTPS लिंक</string>
+</resources>

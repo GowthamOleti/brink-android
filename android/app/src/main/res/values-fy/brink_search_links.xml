@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Mear shows</string>
+    <string name="brink_feed_password_body">Brink bewarret dizze allinnich op dizze telefoan en stjoert se allinnich nei %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink koe it wachtwurd net bewarje. Besykje it opnij.</string>
+    <string name="brink_feed_password_password">Wachtwurd</string>
+    <string name="brink_feed_password_rejected">Dy brûkersnamme en dat wachtwurd wurken net. Kontrolearje se en besykje it opnij.</string>
+    <string name="brink_feed_password_required">Wachtwurd fereaske</string>
+    <string name="brink_feed_password_required_body">Dizze feed is mei in wachtwurd beskerme. Meld jo oan mei de brûkersnamme en it wachtwurd dy\'t jo fan de útjouwer krigen hawwe.</string>
+    <string name="brink_feed_password_sign_in">Oanmelde</string>
+    <string name="brink_feed_password_title">Oanmelde by dizze feed</string>
+    <string name="brink_feed_password_username">Brûkersnamme</string>
+    <string name="brink_link_add">Tafoegje</string>
+    <string name="brink_link_add_failed">Dizze keppeling koe net tafoege wurde</string>
+    <string name="brink_link_adding">Tafoegje…</string>
+    <string name="brink_link_finding_show">Show sykje…</string>
+    <string name="brink_link_finding_youtube">YouTube-show sykje…</string>
+    <string name="brink_link_not_followable">Dat liket net op in keppeling dy\'t Brink folgje kin.</string>
+    <string name="brink_link_offline">Meitsje wer ferbining en besykje dizze keppeling opnij.</string>
+    <string name="brink_link_open">Iepenje</string>
+    <string name="brink_link_save_failed">Brink koe dit folgjen net bewarje. Besykje it opnij.</string>
+    <string name="brink_link_unreachable">Op dy keppeling stiet neat lêsbers. Kontrolearje dy en besykje it opnij.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Resultaten foar “%1$s”</string>
+    <string name="brink_search_ticker_rss">RSS-keppeling tafoegje</string>
+    <string name="brink_search_ticker_shows">Sykje nei shows</string>
+    <string name="brink_search_ticker_spoken">Sykje nei shows, foegje in RSS-keppeling of in YouTube-keppeling ta</string>
+    <string name="brink_search_ticker_youtube">YouTube-keppeling tafoegje</string>
+    <string name="brink_search_top_result">Bêste resultaat</string>
+    <string name="brink_search_use_spelling">Dit brûke</string>
+    <string name="brink_youtube_add_failed">Dizze YouTube-show koe net tafoege wurde</string>
+    <string name="brink_youtube_daily_limit">Besykje it letter opnij.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-shows tafoegje is tydlik net beskikber</string>
+    <string name="brink_youtube_in_progress">Brink is noch dwaande dizze show op te sykjen. Besykje it oer in momint opnij.</string>
+    <string name="brink_youtube_load_failed">Dizze YouTube-keppeling koe net laden wurde</string>
+    <string name="brink_youtube_not_found">Kontrolearje de keppeling of plak de keppeling fan in oar YouTube-kanaal.</string>
+    <string name="brink_youtube_offline">Meitsje wer ferbining en besykje dizze YouTube-keppeling opnij.</string>
+    <string name="brink_youtube_player_close">Fideo slute</string>
+    <string name="brink_youtube_player_error">Dizze fideo kin net ofspile wurde yn Brink.</string>
+    <string name="brink_youtube_player_open_app">Iepenje yn YouTube</string>
+    <string name="brink_youtube_rate_limited">Te folle YouTube-opfragen yn in koarte tiid. Wachtsje in pear minuten en besykje it opnij.</string>
+    <string name="brink_youtube_unavailable_now">YouTube is tydlik net beskikber. Besykje it oer in momint opnij.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-fideo\'s wurde op harren eigen side ofspile, dus se kinne net yn de wachtrige.</string>
+</resources>

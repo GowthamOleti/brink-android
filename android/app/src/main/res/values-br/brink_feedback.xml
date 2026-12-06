@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Kas un evezhiadenn?</string>
+    <string name="brink_feedback_shake_body">Skrivit da skipailh Brink diwar-benn ar pezh a rae. Ho trevnad, stumm an arload hag ur restr diagnostikoù a vo ouzhpennet evidoc\'h. Ar c\'hrenañ a c\'hallit e lazhañ e Arventennoù → Skoazell hag evezhiadennoù.</string>
+    <string name="brink_feedback_send">Kas un evezhiadenn</string>
+    <string name="brink_feedback_email">Evezhiadenn dre bostel</string>
+    <string name="brink_feedback_email_summary">Skrivit da %1$s gant ho trevnad, ho stumm ha diagnostikoù ouzhpennet</string>
+    <string name="brink_feedback_shake_setting">Krenañ evit kas un evezhiadenn</string>
+    <string name="brink_feedback_shake_setting_summary">Krenit ho pellgomzer p\'eo digor Brink evit skrivañ d\'ar skipailh</string>
+    <string name="brink_feedback_no_mail_app">Arload postel ebet kavet. Skrivit da %1$s</string>
+</resources>

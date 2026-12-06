@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">अस्मिन् बिल्ड्-मध्ये Google पुस्तकालय-समकालीकरणं न उपलभ्यते।</string>
+    <string name="brink_car_sync_description">भवतः पॉडकास्ट्, प्लेलिस्ट्, श्रवणप्रगतिं च समकालीकर्तुं दूरवाण्यां यत् Google खातं तदेव उपयुञ्जन्तु।</string>
+    <string name="brink_car_opml_link">OPML सञ्चिकायाः HTTPS लिङ्कः</string>
+</resources>

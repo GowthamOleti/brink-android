@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ಪ್ರತಿಕ್ರಿಯೆ ಕಡಪೊಡಾ?</string>
+    <string name="brink_feedback_shake_body">ಈರ್ ದಾದ ಮಲ್ಪೊಂದಿತ್ತೆರ್ ಪಂದ್ Brink ತಂಡೊಗು ಇಮೇಲ್ ಮಲ್ಪುಲೆ. ನಿಕ್ಲೆನ ಸಾಧನ, ಆಪ್ ಬಿಲ್ಡ್ ಬೊಕ್ಕ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್ ಫೈಲ್ ನಿಕ್ಲೆಗ್ ಸೇರ್ಪಡೆ ಆಪುಂಡು. ಸೆಟ್ಟಿಂಗ್ ಲು → ಸಹಾಯ &amp; ಪ್ರತಿಕ್ರಿಯೆಡ್ ಶೇಕ್ ನ್ ಆಫ್ ಮಲ್ಪೆರೆ ಆಪುಂಡು.</string>
+    <string name="brink_feedback_send">ಪ್ರತಿಕ್ರಿಯೆ ಕಡಪುಲೆ</string>
+    <string name="brink_feedback_email">ಪ್ರತಿಕ್ರಿಯೆನ್ ಇಮೇಲ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_feedback_email_summary">ನಿಕ್ಲೆನ ಸಾಧನ, ಬಿಲ್ಡ್ ಬೊಕ್ಕ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್ ಸೇರ್ಪಡೆ ಮಲ್ತ್ %1$s ಗ್ ಬರೆಲೆ</string>
+    <string name="brink_feedback_shake_setting">ಪ್ರತಿಕ್ರಿಯೆ ಕಡಪೆರೆ ಶೇಕ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_feedback_shake_setting_summary">ತಂಡೊಗು ಇಮೇಲ್ ಮಲ್ಪೆರೆ Brink ತೆರೆತ್ತಿಪ್ಪುನಗ ನಿಕ್ಲೆನ ಫೋನ್ ನ್ ಶೇಕ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_feedback_no_mail_app">ಇಮೇಲ್ ಆಪ್ ತಿಕ್ಕಿಜಿ. %1$s ಗ್ ಬರೆಲೆ</string>
+</resources>

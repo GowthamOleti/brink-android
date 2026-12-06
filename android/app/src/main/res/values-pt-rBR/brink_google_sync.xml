@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Sessão iniciada com a Apple</string>
     <string name="brink_link_checking_apple">Verificando o login com a Apple…</string>
     <string name="brink_link_verify_apple">Verificar o login com a Apple</string>
+    <string name="brink_drive_connected">Drive conectado</string>
+    <string name="brink_drive_disconnect_detail">As versões salvas continuarão no Google Drive.</string>
+    <string name="brink_drive_manual_detail">Salve uma cópia quando quiser ou escolha uma versão salva para restaurar.</string>
+    <string name="brink_drive_not_connected">Drive desconectado</string>
+    <string name="brink_drive_saved_versions">Versões salvas</string>
+    <string name="brink_drive_source_drive">Backup no Google Drive</string>
+    <string name="brink_drive_source_manual">Backup manual</string>
+    <string name="brink_drive_source_scheduled">Backup programado</string>
+    <string name="brink_drive_source_sync">Sincronização anterior da biblioteca com o Google</string>
 </resources>

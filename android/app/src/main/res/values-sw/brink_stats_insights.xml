@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Shughuli ya usikilizaji</string>
+    <string name="brink_stats_best_streak">Mfululizo bora</string>
+    <string name="brink_stats_busiest_month">Mwezi wenye shughuli nyingi zaidi: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Usikilizaji kwa mwezi</string>
+    <string name="brink_stats_by_weekday">Usikilizaji kwa siku ya wiki</string>
+    <string name="brink_stats_current_streak">Mfululizo wa sasa</string>
+    <string name="brink_stats_daily_average">Wastani wa kila siku</string>
+    <string name="brink_stats_genre_other">Nyingine</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Unachosikiliza</string>
+    <string name="brink_stats_genres_description">Usikilizaji kwa aina</string>
+    <string name="brink_stats_heatmap_description">Usikilizaji wa kila siku katika %1$d</string>
+    <string name="brink_stats_heatmap_less">Kidogo</string>
+    <string name="brink_stats_heatmap_more">Zaidi</string>
+    <string name="brink_stats_last_12_months">Miezi 12 iliyopita</string>
+    <string name="brink_stats_pattern">Mtindo wa usikilizaji</string>
+    <string name="brink_stats_pattern_familiar">Sauti uliyoizoea</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% ya usikilizaji wako ilienda kwa %2$s.</string>
+    <string name="brink_stats_pattern_genre">Mwelekeo wa %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% ya usikilizaji wako ilikuwa %2$s.</string>
+    <string name="brink_stats_pattern_long">Msimu wa maudhui marefu</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ya usikilizaji, na bado inaendelea.</string>
+    <string name="brink_stats_pattern_shape">Bado inajitengeneza</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s hadi sasa, katika onyesho %1$d.</item>
+        <item quantity="other">%2$s hadi sasa, katika maonyesho %1$d.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Mazoea thabiti</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Ulipofanya vizuri zaidi, ulisikiliza siku %d mfululizo.</item>
+        <item quantity="other">Ulipofanya vizuri zaidi, ulisikiliza siku %d mfululizo.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Katika wiki nzima</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Ulisikiliza siku %d ya wiki.</item>
+        <item quantity="other">Ulisikiliza siku %d tofauti za wiki.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Mdundo wa wikendi</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% ya usikilizaji wako ilikuwa Jumamosi au Jumapili.</string>
+    <string name="brink_stats_pattern_wide">Mzunguko mpana</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Ulihama kati ya onyesho %d bila kuchagua unalopenda zaidi.</item>
+        <item quantity="other">Ulihama kati ya maonyesho %d bila kuchagua unalopenda zaidi.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Mdundo wa usikilizaji</string>
+    <string name="brink_stats_rhythm_months">Miezi</string>
+    <string name="brink_stats_rhythm_top_day">Siku yenye shughuli nyingi zaidi</string>
+    <string name="brink_stats_rhythm_top_month">Mwezi wenye shughuli nyingi zaidi</string>
+    <string name="brink_stats_rhythm_weekdays">Siku za kazi</string>
+    <string name="brink_stats_shows_listened">Maonyesho yaliyosikilizwa</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">Siku %d</item>
+        <item quantity="other">Siku %d</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Maonyesho bora</string>
+    <string name="brink_stats_top_shows_kept">Katika mwaka huu na uliopita</string>
+    <string name="brink_stats_top_weekday">Usikilizaji mwingi zaidi siku ya %1$s</string>
+</resources>

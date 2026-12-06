@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Die Mediathek-Synchronisierung mit Google ist in diesem Build nicht verfügbar.</string>
+    <string name="brink_car_sync_description">Verwenden Sie dasselbe Google-Konto wie auf Ihrem Smartphone, um Ihre Podcasts, Playlists und Ihren Hörfortschritt zu synchronisieren.</string>
+    <string name="brink_car_opml_link">HTTPS-Link zu einer OPML-Datei</string>
+</resources>

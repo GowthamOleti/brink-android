@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Daidaita laburaren Google ba ya samuwa a wannan sigar.</string>
+    <string name="brink_car_sync_description">Yi amfani da asusun Google iri ɗaya da na wayarka don daidaita kwasfan fayilolinka, lissafin waƙa da ci gaban sauraronka.</string>
+    <string name="brink_car_opml_link">Hanyar HTTPS zuwa fayil ɗin OPML</string>
+</resources>

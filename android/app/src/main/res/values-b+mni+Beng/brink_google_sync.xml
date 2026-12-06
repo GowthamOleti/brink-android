@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">নহাক্কী মরমদা অমা ফংবদা কপি অমা সেভ তৌরো, নত্রগা লৌনুবনা সেভ তৌরবা ভার্সন অমা ফীয়ু।</string>
+    <string name="brink_drive_connected">ড্রাইভ কনেক্ত তৌরে</string>
+    <string name="brink_drive_not_connected">ড্রাইভ ডিসকনেক্ত তৌরে</string>
+    <string name="brink_drive_saved_versions">সেভ তৌরবা ভার্সনশিং</string>
+    <string name="brink_drive_source_drive">Google Drive বেকঅপ</string>
+    <string name="brink_drive_source_manual">মেনুয়েল বেকঅপ</string>
+    <string name="brink_drive_source_scheduled">শিডিউল তৌরবা বেকঅপ</string>
+    <string name="brink_drive_source_sync">মতুংগী Google লাইব্রেরী সিঙ্ক</string>
+    <string name="brink_drive_disconnect_detail">সেভ তৌরবা ভার্সনশিং Google Drive দা লৈনি।</string>
+</resources>

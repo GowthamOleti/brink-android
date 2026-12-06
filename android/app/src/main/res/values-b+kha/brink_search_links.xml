@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Wad ia ki show</string>
+    <string name="brink_search_ticker_rss">Pynlong ia ka RSS link</string>
+    <string name="brink_search_ticker_youtube">Pynlong ia ka YouTube link</string>
+    <string name="brink_search_ticker_spoken">Wad ia ki show, pynlong ia ka RSS link ne ka YouTube link</string>
+    <string name="brink_link_finding_show">Wad ia u show…</string>
+    <string name="brink_link_finding_youtube">Wad ia u YouTube show…</string>
+    <string name="brink_link_add">Pynlong</string>
+    <string name="brink_link_open">Ied</string>
+    <string name="brink_link_adding">Pynlong…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Kam lah ban pynlong ia kane ka link</string>
+    <string name="brink_link_not_followable">Kata kam long ka link ba Brink ka lah ban bud.</string>
+    <string name="brink_link_unreachable">Kam don ba lah ban pule ha kata ka link. Pynsngewthuh bad pyrta biang.</string>
+    <string name="brink_link_offline">Kylli biang, bad pyrta biang ia kane ka link.</string>
+    <string name="brink_link_save_failed">Brink kam lah ban buh ia kane ka follow. Pyrta biang.</string>
+    <string name="brink_feed_password_required">Ka password ka dei ban don</string>
+    <string name="brink_feed_password_required_body">Kane ka feed ka don ka password. Jied bad ka username bad ka password ba ka publisher ka la ai.</string>
+    <string name="brink_feed_password_sign_in">Jied</string>
+    <string name="brink_feed_password_title">Jied ha kane ka feed</string>
+    <string name="brink_feed_password_body">Brink ka buh ia kine tang ha kane ka phone bad ka ai tang sha %1$s.</string>
+    <string name="brink_feed_password_username">Username</string>
+    <string name="brink_feed_password_password">Password</string>
+    <string name="brink_feed_password_rejected">Kata ka username bad password kam leh kam. Pynsngewthuh bad pyrta biang.</string>
+    <string name="brink_feed_password_not_saved">Brink kam lah ban buh ia ka password. Pyrta biang.</string>
+    <string name="brink_youtube_load_failed">Kam lah ban load ia kane ka YouTube link</string>
+    <string name="brink_youtube_add_failed">Kam lah ban pynlong ia kane ka YouTube show</string>
+    <string name="brink_youtube_daily_limit_title">Ka pynlong ia YouTube kam don mynta</string>
+    <string name="brink_youtube_daily_limit">Pyrta biang hadien.</string>
+    <string name="brink_youtube_rate_limited">Bun jong ki jinglehnoh ha YouTube ha ka por khyndew. Sa shim kawei ne ar ki minit bad pyrta biang.</string>
+    <string name="brink_youtube_in_progress">Brink ka wad shuh ia kane ka show. Pyrta biang hadien.</string>
+    <string name="brink_youtube_not_found">Pynsngewthuh ia ka link ne ai ia kawei pat ka link jong ka YouTube channel.</string>
+    <string name="brink_youtube_unavailable_now">YouTube kam don mynta. Pyrta biang hadien.</string>
+    <string name="brink_youtube_offline">Kylli biang, bad pyrta biang ia kane ka YouTube link.</string>
+    <string name="brink_youtube_up_next_unsupported">Ki video YouTube ki play ha ka page jong ki, ngi ki dei ban pyniapnoh ia Hadien.</string>
+    <string name="brink_youtube_player_close">Khreh ia ka video</string>
+    <string name="brink_youtube_player_error">Kane ka video kam lah ban play ha Brink.</string>
+    <string name="brink_youtube_player_open_app">Ied ha YouTube</string>
+    <string name="brink_search_top_result">Ka jingshem ba kham</string>
+    <string name="brink_search_showing_for">Pyni ia ki jingshem jong “%1$s”</string>
+    <string name="brink_search_use_spelling">Pyndonkam ia kane</string>
+    <string name="brink_design_search_more_shows">Ki show ba kham</string>
+</resources>

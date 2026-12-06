@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Hallgatási aktivitás</string>
+    <string name="brink_stats_best_streak">Leghosszabb sorozat</string>
+    <string name="brink_stats_busiest_month">Legaktívabb hónap: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Hallgatás havonta</string>
+    <string name="brink_stats_by_weekday">Hallgatás hét napjai szerint</string>
+    <string name="brink_stats_current_streak">Jelenlegi sorozat</string>
+    <string name="brink_stats_daily_average">Napi átlag</string>
+    <string name="brink_stats_genre_other">Egyéb</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Amit hallgatsz</string>
+    <string name="brink_stats_genres_description">Hallgatás műfaj szerint</string>
+    <string name="brink_stats_heatmap_description">Napi hallgatás itt: %1$d</string>
+    <string name="brink_stats_heatmap_less">Kevesebb</string>
+    <string name="brink_stats_heatmap_more">Több</string>
+    <string name="brink_stats_last_12_months">Elmúlt 12 hónap</string>
+    <string name="brink_stats_pattern">Hallgatási minta</string>
+    <string name="brink_stats_pattern_familiar">Ismerős hang</string>
+    <string name="brink_stats_pattern_familiar_detail">A hallgatásod %1$d%%-a ide jutott: %2$s.</string>
+    <string name="brink_stats_pattern_genre">%1$s fókusz</string>
+    <string name="brink_stats_pattern_genre_detail">A hallgatásod %1$d%%-a ez volt: %2$s.</string>
+    <string name="brink_stats_pattern_long">Hosszú műsorok évada</string>
+    <string name="brink_stats_pattern_long_detail">%1$s hallgatás, és még nincs vége.</string>
+    <string name="brink_stats_pattern_shape">Még formálódik</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Eddig %2$s, %1$d műsorból.</item>
+        <item quantity="other">Eddig %2$s, %1$d műsorból.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Állandó szokás</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">A legjobb időszakodban %d napot hallgattál egymás után.</item>
+        <item quantity="other">A legjobb időszakodban %d napot hallgattál egymás után.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Az egész héten át</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">A hét %d napján hallgattál.</item>
+        <item quantity="other">A hét %d különböző napján hallgattál.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Hétvégi ritmus</string>
+    <string name="brink_stats_pattern_weekend_detail">A hallgatásod %1$d%%-a szombatra vagy vasárnapra esett.</string>
+    <string name="brink_stats_pattern_wide">Széles körű választás</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">%d műsor között váltogattál, anélkül hogy kedvencet választottál volna.</item>
+        <item quantity="other">%d műsor között váltogattál, anélkül hogy kedvencet választottál volna.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Hallgatási ritmus</string>
+    <string name="brink_stats_rhythm_months">Hónapok</string>
+    <string name="brink_stats_rhythm_top_day">Legaktívabb nap</string>
+    <string name="brink_stats_rhythm_top_month">Legaktívabb hónap</string>
+    <string name="brink_stats_rhythm_weekdays">Hétköznapok</string>
+    <string name="brink_stats_shows_listened">Meghallgatott műsorok</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d nap</item>
+        <item quantity="other">%d nap</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Legjobb műsorok</string>
+    <string name="brink_stats_top_shows_kept">Ebben az évben és az előzőben</string>
+    <string name="brink_stats_top_weekday">Legtöbb hallgatás: %1$s</string>
+</resources>

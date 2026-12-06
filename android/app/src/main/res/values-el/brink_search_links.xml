@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Αναζήτηση εκπομπών</string>
+    <string name="brink_search_ticker_rss">Προσθήκη συνδέσμου RSS</string>
+    <string name="brink_search_ticker_youtube">Προσθήκη συνδέσμου YouTube</string>
+    <string name="brink_search_ticker_spoken">Αναζήτησε εκπομπές, πρόσθεσε σύνδεσμο RSS ή πρόσθεσε σύνδεσμο YouTube</string>
+    <string name="brink_link_finding_show">Αναζήτηση εκπομπής…</string>
+    <string name="brink_link_finding_youtube">Αναζήτηση εκπομπής YouTube…</string>
+    <string name="brink_link_add">Προσθήκη</string>
+    <string name="brink_link_open">Άνοιγμα</string>
+    <string name="brink_link_adding">Προσθήκη…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Δεν ήταν δυνατή η προσθήκη αυτού του συνδέσμου</string>
+    <string name="brink_link_not_followable">Αυτό δεν μοιάζει με σύνδεσμο που μπορεί να ακολουθήσει το Brink.</string>
+    <string name="brink_link_unreachable">Δεν υπάρχει τίποτα αναγνώσιμο σε αυτόν τον σύνδεσμο. Έλεγξέ τον και δοκίμασε ξανά.</string>
+    <string name="brink_link_offline">Συνδέσου ξανά και δοκίμασε ξανά αυτόν τον σύνδεσμο.</string>
+    <string name="brink_link_save_failed">Το Brink δεν μπόρεσε να αποθηκεύσει αυτήν την ακολούθηση. Δοκίμασε ξανά.</string>
+    <string name="brink_feed_password_required">Απαιτείται κωδικός πρόσβασης</string>
+    <string name="brink_feed_password_required_body">Αυτό το feed προστατεύεται με κωδικό πρόσβασης. Συνδέσου με το όνομα χρήστη και τον κωδικό που σου έδωσε ο εκδότης.</string>
+    <string name="brink_feed_password_sign_in">Σύνδεση</string>
+    <string name="brink_feed_password_title">Σύνδεση σε αυτό το feed</string>
+    <string name="brink_feed_password_body">Το Brink τα κρατά μόνο σε αυτό το τηλέφωνο και τα στέλνει μόνο στο %1$s.</string>
+    <string name="brink_feed_password_username">Όνομα χρήστη</string>
+    <string name="brink_feed_password_password">Κωδικός πρόσβασης</string>
+    <string name="brink_feed_password_rejected">Αυτό το όνομα χρήστη και ο κωδικός δεν λειτούργησαν. Έλεγξέ τα και δοκίμασε ξανά.</string>
+    <string name="brink_feed_password_not_saved">Το Brink δεν μπόρεσε να αποθηκεύσει τον κωδικό πρόσβασης. Δοκίμασε ξανά.</string>
+    <string name="brink_youtube_load_failed">Δεν ήταν δυνατή η φόρτωση αυτού του συνδέσμου YouTube</string>
+    <string name="brink_youtube_add_failed">Δεν ήταν δυνατή η προσθήκη αυτής της εκπομπής YouTube</string>
+    <string name="brink_youtube_daily_limit_title">Οι προσθήκες από YouTube δεν είναι προσωρινά διαθέσιμες</string>
+    <string name="brink_youtube_daily_limit">Δοκίμασε ξανά αργότερα.</string>
+    <string name="brink_youtube_rate_limited">Πάρα πολλές αναζητήσεις YouTube σε σύντομο χρόνο. Περίμενε μερικά λεπτά και δοκίμασε ξανά.</string>
+    <string name="brink_youtube_in_progress">Το Brink ψάχνει ακόμη αυτήν την εκπομπή. Δοκίμασε ξανά σε λίγο.</string>
+    <string name="brink_youtube_not_found">Έλεγξε τον σύνδεσμο ή επικόλλησε έναν άλλο σύνδεσμο καναλιού YouTube.</string>
+    <string name="brink_youtube_unavailable_now">Το YouTube δεν είναι προσωρινά διαθέσιμο. Δοκίμασε ξανά σε λίγο.</string>
+    <string name="brink_youtube_offline">Συνδέσου ξανά και δοκίμασε ξανά αυτόν τον σύνδεσμο YouTube.</string>
+    <string name="brink_youtube_up_next_unsupported">Τα βίντεο YouTube παίζουν στη δική τους σελίδα, γι\' αυτό δεν μπορούν να μπουν στο Επόμενο.</string>
+    <string name="brink_youtube_player_close">Κλείσιμο βίντεο</string>
+    <string name="brink_youtube_player_error">Αυτό το βίντεο δεν μπορεί να παιχτεί στο Brink.</string>
+    <string name="brink_youtube_player_open_app">Άνοιγμα στο YouTube</string>
+    <string name="brink_search_top_result">Κορυφαίο αποτέλεσμα</string>
+    <string name="brink_search_showing_for">Αποτελέσματα για «%1$s»</string>
+    <string name="brink_search_use_spelling">Χρήση αυτού</string>
+    <string name="brink_design_search_more_shows">Περισσότερες εκπομπές</string>
+</resources>

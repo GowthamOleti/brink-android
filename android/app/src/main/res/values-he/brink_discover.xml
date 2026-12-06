@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">ניקוי הקטגוריה</string>
+    <string name="brink_discover_featured">מומלצים</string>
+    <string name="brink_discover_most_popular">הפופולריים ביותר ב%1$s</string>
+    <string name="brink_discover_select_region">בחירת אזור תוכן</string>
+    <string name="brink_discover_show_all">הצגת הכול</string>
+    <string name="brink_discover_trending">פופולרי עכשיו</string>
+</resources>

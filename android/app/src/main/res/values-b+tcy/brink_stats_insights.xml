@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">ಕೇಣಾಯಿನ ಶೋಲು</string>
+    <string name="brink_stats_daily_average">ದಿನೊದ ಸರಾಸರಿ</string>
+    <string name="brink_stats_top_shows">ಟಾಪ್ ಶೋಲು</string>
+    <string name="brink_stats_top_shows_kept">ಈ ವರ್ಷ ಬೊಕ್ಕ ಕಳೆದ ವರ್ಷ ಸೇರಾದ್</string>
+    <string name="brink_stats_activity">ಕೇನ್ಪಿನ ಚಟುವಟಿಕೆ</string>
+    <string name="brink_stats_current_streak">ಇತ್ತೆದ ಸ್ಟ್ರೀಕ್</string>
+    <string name="brink_stats_best_streak">ಉತ್ತಮ ಸ್ಟ್ರೀಕ್</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d ದಿನ</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d ಡ್ ದಿನೊದ ಕೇನ್ಪಿನ</string>
+    <string name="brink_stats_heatmap_less">ಕಮ್ಮಿ</string>
+    <string name="brink_stats_heatmap_more">ಜಾಸ್ತಿ</string>
+    <string name="brink_stats_rhythm">ಕೇನ್ಪಿನ ಲಯ</string>
+    <string name="brink_stats_rhythm_months">ತಿಂಗೊಳು</string>
+    <string name="brink_stats_rhythm_weekdays">ವಾರೊದ ದಿನೊಲು</string>
+    <string name="brink_stats_by_month">ತಿಂಗೊಳು ಪ್ರಕಾರ ಕೇನ್ಪಿನ</string>
+    <string name="brink_stats_busiest_month">ಜಾಸ್ತಿ ಬ್ಯುಸಿ ತಿಂಗೊಳು: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">ಕಳೆದ 12 ತಿಂಗೊಳು</string>
+    <string name="brink_stats_rhythm_top_month">ಜಾಸ್ತಿ ಬ್ಯುಸಿ ತಿಂಗೊಳು</string>
+    <string name="brink_stats_rhythm_top_day">ಜಾಸ್ತಿ ಬ್ಯುಸಿ ದಿನ</string>
+    <string name="brink_stats_by_weekday">ವಾರೊದ ದಿನ ಪ್ರಕಾರ ಕೇನ್ಪಿನ</string>
+    <string name="brink_stats_top_weekday">%1$s ಡ್ ಜಾಸ್ತಿ ಕೇಂಡೆರ್</string>
+    <string name="brink_stats_genres">ಈರ್ ದಾದ ಕೇನುವರ್</string>
+    <string name="brink_stats_genres_description">ವರ್ಗ ಪ್ರಕಾರ ಕೇನ್ಪಿನ</string>
+    <string name="brink_stats_genre_other">ಬೇತೆ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">ಕೇನ್ಪಿನ ಮಾದರಿ</string>
+    <string name="brink_stats_pattern_familiar">ಪರಿಚಿತ ಸ್ವರ</string>
+    <string name="brink_stats_pattern_familiar_detail">ನಿಕ್ಲೆನ ಕೇನ್ಪಿನ %1$d%% %2$s ಗ್ ಪೋಂಡು.</string>
+    <string name="brink_stats_pattern_wide">ವಿಶಾಲ ಆವರ್ತನ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">ಈರ್ ಒಂಜಿ ನೆಚ್ಚಿನವು ಆಯ್ಕೆ ಮಲ್ಪಂದೆ %d ಶೋಲೆ ನಡುಟು ಬದಲ್ ಆತೆರ್.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ಸ್ಥಿರ ಅಭ್ಯಾಸ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">ನಿಕ್ಲೆನ ಉತ್ತಮ ಸಮಯೊಡು, ಈರ್ ಸತತ %d ದಿನ ಕೇಂಡೆರ್.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ವಾರಾಂತ್ಯದ ಲಯ</string>
+    <string name="brink_stats_pattern_weekend_detail">ನಿಕ್ಲೆನ ಕೇನ್ಪಿನ %1$d%% ಶನಿವಾರ ಅತ್ತಂದೆ ಆದಿತ್ಯವಾರ ಉತ್ತಿಂಡ್.</string>
+    <string name="brink_stats_pattern_week">ವಾರ ಪೂರಾ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">ಈರ್ ವಾರೊದ %d ವಿಭಿನ್ನ ದಿನೊಲೆಡ್ ಕೇಂಡೆರ್.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s ಮೇಲೆ ಗಮನ</string>
+    <string name="brink_stats_pattern_genre_detail">ನಿಕ್ಲೆನ ಕೇನ್ಪಿನ %1$d%% %2$s ಆತ್ಂಡ್.</string>
+    <string name="brink_stats_pattern_long">ದೀರ್ಘ ಸ್ವರೂಪದ ಋತು</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ಕೇನ್ಪಿನ, ಇತ್ತೆಲಾ ಮುಂದುವರಿಯೊಂದುಂಡು.</string>
+    <string name="brink_stats_pattern_shape">ಇತ್ತೆಲಾ ರೂಪ ಆವೊಂದುಂಡು</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%1$d ಶೋಲೆಡ್ ಇಂದೆ ಮುಟ್ಟ %2$s.</item>
+    </plurals>
+</resources>

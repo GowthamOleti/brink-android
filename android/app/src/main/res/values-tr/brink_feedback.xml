@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Geri bildirimi e-postayla gönder</string>
+    <string name="brink_feedback_email_summary">Cihazın, sürümün ve tanılama bilgileri eklenerek %1$s adresine yaz</string>
+    <string name="brink_feedback_no_mail_app">E-posta uygulaması bulunamadı. %1$s adresine yaz</string>
+    <string name="brink_feedback_send">Geri bildirim gönder</string>
+    <string name="brink_feedback_shake_body">Ne yaptığını Brink ekibine e-postayla anlat. Cihazın, uygulama sürümün ve bir tanılama dosyası senin için eklenir. Sallamayı Ayarlar → Yardım ve geri bildirim bölümünden kapatabilirsin.</string>
+    <string name="brink_feedback_shake_setting">Geri bildirim için salla</string>
+    <string name="brink_feedback_shake_setting_summary">Brink açıkken telefonu sallayarak ekibe e-posta gönder</string>
+    <string name="brink_feedback_shake_title">Geri bildirim gönderilsin mi?</string>
+</resources>

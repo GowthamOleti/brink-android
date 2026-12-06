@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive nyambung</string>
+    <string name="brink_drive_disconnect_detail">Versi sing disimpen bakal tetep ana ing Google Drive.</string>
+    <string name="brink_drive_manual_detail">Simpen salinan kapan wae sampeyan kersa, utawa pilih versi sing disimpen kanggo dipulihake.</string>
+    <string name="brink_drive_not_connected">Drive pedhot</string>
+    <string name="brink_drive_saved_versions">Versi sing disimpen</string>
+    <string name="brink_drive_source_drive">Serep Google Drive</string>
+    <string name="brink_drive_source_manual">Serep manual</string>
+    <string name="brink_drive_source_scheduled">Serep sing dijadwalake</string>
+    <string name="brink_drive_source_sync">Sinkronisasi pustaka Google sadurunge</string>
+</resources>

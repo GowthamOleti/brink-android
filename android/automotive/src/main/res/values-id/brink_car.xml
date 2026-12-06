@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Sinkronisasi perpustakaan Google tidak tersedia di build ini.</string>
+    <string name="brink_car_sync_description">Gunakan akun Google yang sama dengan di ponsel Anda untuk menyinkronkan podcast, daftar putar, dan progres mendengarkan.</string>
+    <string name="brink_car_opml_link">Tautan HTTPS ke file OPML</string>
+</resources>

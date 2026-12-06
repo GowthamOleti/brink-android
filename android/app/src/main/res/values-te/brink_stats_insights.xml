@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">వినే కార్యకలాపం</string>
+    <string name="brink_stats_best_streak">అత్యుత్తమ వరుస</string>
+    <string name="brink_stats_busiest_month">అత్యంత బిజీ నెల: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">నెలవారీగా వినడం</string>
+    <string name="brink_stats_by_weekday">వారంలో రోజులవారీగా వినడం</string>
+    <string name="brink_stats_current_streak">ప్రస్తుత వరుస</string>
+    <string name="brink_stats_daily_average">రోజువారీ సగటు</string>
+    <string name="brink_stats_genre_other">ఇతరాలు</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">మీరు వినేవి</string>
+    <string name="brink_stats_genres_description">జానర్ వారీగా వినడం</string>
+    <string name="brink_stats_heatmap_description">%1$dలో రోజువారీ వినడం</string>
+    <string name="brink_stats_heatmap_less">తక్కువ</string>
+    <string name="brink_stats_heatmap_more">ఎక్కువ</string>
+    <string name="brink_stats_last_12_months">గత 12 నెలలు</string>
+    <string name="brink_stats_pattern">వినే తీరు</string>
+    <string name="brink_stats_pattern_familiar">పరిచయమైన స్వరం</string>
+    <string name="brink_stats_pattern_familiar_detail">మీ వినడంలో %1$d%% %2$sకి వెళ్లింది.</string>
+    <string name="brink_stats_pattern_genre">%1$s పై దృష్టి</string>
+    <string name="brink_stats_pattern_genre_detail">మీ వినడంలో %1$d%% %2$s.</string>
+    <string name="brink_stats_pattern_long">సుదీర్ఘ సీజన్</string>
+    <string name="brink_stats_pattern_long_detail">%1$s వినడం, ఇంకా కొనసాగుతోంది.</string>
+    <string name="brink_stats_pattern_shape">ఇంకా రూపుదిద్దుకుంటోంది</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">ఇప్పటివరకు %2$s, %1$d షోలో.</item>
+        <item quantity="other">ఇప్పటివరకు %2$s, %1$d షోలలో.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">స్థిరమైన అలవాటు</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">మీ అత్యుత్తమంగా, వరుసగా %d రోజు విన్నారు.</item>
+        <item quantity="other">మీ అత్యుత్తమంగా, వరుసగా %d రోజులు విన్నారు.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">వారమంతా</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">వారంలో %d రోజు విన్నారు.</item>
+        <item quantity="other">వారంలో %d వేర్వేరు రోజులు విన్నారు.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">వారాంతపు లయ</string>
+    <string name="brink_stats_pattern_weekend_detail">మీ వినడంలో %1$d%% శనివారం లేదా ఆదివారం జరిగింది.</string>
+    <string name="brink_stats_pattern_wide">విస్తృత మార్పిడి</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">ఒక ఇష్టమైనదానిపై స్థిరపడకుండా %d షో మధ్య మారారు.</item>
+        <item quantity="other">ఒక ఇష్టమైనదానిపై స్థిరపడకుండా %d షోల మధ్య మారారు.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">వినే లయ</string>
+    <string name="brink_stats_rhythm_months">నెలలు</string>
+    <string name="brink_stats_rhythm_top_day">అత్యంత బిజీ రోజు</string>
+    <string name="brink_stats_rhythm_top_month">అత్యంత బిజీ నెల</string>
+    <string name="brink_stats_rhythm_weekdays">వారంలో రోజులు</string>
+    <string name="brink_stats_shows_listened">విన్న షోలు</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d రోజు</item>
+        <item quantity="other">%d రోజులు</item>
+    </plurals>
+    <string name="brink_stats_top_shows">టాప్ షోలు</string>
+    <string name="brink_stats_top_shows_kept">ఈ సంవత్సరం, గత సంవత్సరం కలిపి</string>
+    <string name="brink_stats_top_weekday">%1$s న ఎక్కువగా విన్నారు</string>
+</resources>

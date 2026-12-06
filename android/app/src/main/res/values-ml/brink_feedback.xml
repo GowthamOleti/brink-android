@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ഫീഡ്‌ബാക്ക് അയയ്ക്കണോ?</string>
+    <string name="brink_feedback_shake_body">നിങ്ങൾ എന്താണ് ചെയ്തുകൊണ്ടിരുന്നത് എന്നതിനെക്കുറിച്ച് Brink ടീമിന് ഇമെയിൽ ചെയ്യുക. നിങ്ങളുടെ ഉപകരണം, ആപ്പ് ബിൽഡ്, ഒരു ഡയഗ്നോസ്റ്റിക്സ് ഫയൽ എന്നിവ നിങ്ങൾക്കായി ചേർക്കും. ക്രമീകരണങ്ങൾ → സഹായവും ഫീഡ്‌ബാക്കും എന്നതിൽ ഷേക്കിംഗ് ഓഫാക്കാം.</string>
+    <string name="brink_feedback_send">ഫീഡ്‌ബാക്ക് അയയ്ക്കുക</string>
+    <string name="brink_feedback_email">ഫീഡ്‌ബാക്ക് ഇമെയിൽ ചെയ്യുക</string>
+    <string name="brink_feedback_email_summary">നിങ്ങളുടെ ഉപകരണം, ബിൽഡ്, ഡയഗ്നോസ്റ്റിക്സ് എന്നിവ ചേർത്ത് %1$s-ന് എഴുതുക</string>
+    <string name="brink_feedback_shake_setting">ഫീഡ്‌ബാക്ക് അയയ്ക്കാൻ കുലുക്കുക</string>
+    <string name="brink_feedback_shake_setting_summary">ടീമിന് ഇമെയിൽ ചെയ്യാൻ Brink തുറന്നിരിക്കുമ്പോൾ ഫോൺ കുലുക്കുക</string>
+    <string name="brink_feedback_no_mail_app">ഇമെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല. %1$s-ന് എഴുതുക</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Napaminaw nga mga pasundayag</string>
+    <string name="brink_stats_daily_average">Adlaw-adlaw nga aberids</string>
+    <string name="brink_stats_top_shows">Nanguna nga mga pasundayag</string>
+    <string name="brink_stats_top_shows_kept">Niini nga tuig ug sa miaging tuig</string>
+    <string name="brink_stats_activity">Kalihokan sa pagpaminaw</string>
+    <string name="brink_stats_current_streak">Karon nga streak</string>
+    <string name="brink_stats_best_streak">Pinakamaayong streak</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ka adlaw</item>
+        <item quantity="other">%d ka adlaw</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Adlaw-adlaw nga pagpaminaw sa %1$d</string>
+    <string name="brink_stats_heatmap_less">Mas diyutay</string>
+    <string name="brink_stats_heatmap_more">Mas daghan</string>
+    <string name="brink_stats_rhythm">Ritmo sa pagpaminaw</string>
+    <string name="brink_stats_rhythm_months">Mga bulan</string>
+    <string name="brink_stats_rhythm_weekdays">Mga adlaw sa semana</string>
+    <string name="brink_stats_by_month">Pagpaminaw kada bulan</string>
+    <string name="brink_stats_busiest_month">Pinakabusy nga bulan: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Miaging 12 ka bulan</string>
+    <string name="brink_stats_rhythm_top_month">Pinakabusy nga bulan</string>
+    <string name="brink_stats_rhythm_top_day">Pinakabusy nga adlaw</string>
+    <string name="brink_stats_by_weekday">Pagpaminaw kada adlaw sa semana</string>
+    <string name="brink_stats_top_weekday">Pinakadaghang pagpaminaw kada %1$s</string>
+    <string name="brink_stats_genres">Unsay imong gipaminaw</string>
+    <string name="brink_stats_genres_description">Pagpaminaw sumala sa genre</string>
+    <string name="brink_stats_genre_other">Uban pa</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Sumbanan sa pagpaminaw</string>
+    <string name="brink_stats_pattern_familiar">Pamilyar nga tingog</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% sa imong pagpaminaw ang miadto sa %2$s.</string>
+    <string name="brink_stats_pattern_wide">Lapad nga rotasyon</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Nibalhin-balhin ka sa %d ka pasundayag nga walay gipilian nga paborito.</item>
+        <item quantity="other">Nibalhin-balhin ka sa %d ka pasundayag nga walay gipilian nga paborito.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Lig-on nga batasan</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Sa imong pinakamaayo, nagpaminaw ka og %d ka adlaw nga sunod-sunod.</item>
+        <item quantity="other">Sa imong pinakamaayo, nagpaminaw ka og %d ka adlaw nga sunod-sunod.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ritmo sa katapusan sa semana</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% sa imong pagpaminaw nahitabo sa Sabado o Domingo.</string>
+    <string name="brink_stats_pattern_week">Sa tibuok semana</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Nagpaminaw ka sa %d ka adlaw sa semana.</item>
+        <item quantity="other">Nagpaminaw ka sa %d ka lahi nga adlaw sa semana.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Pokus sa %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% sa imong pagpaminaw kay %2$s.</string>
+    <string name="brink_stats_pattern_long">Taas nga season</string>
+    <string name="brink_stats_pattern_long_detail">%1$s nga pagpaminaw, ug nagpadayon pa.</string>
+    <string name="brink_stats_pattern_shape">Naghulma pa</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s hangtod karon, sa %1$d ka pasundayag.</item>
+        <item quantity="other">%2$s hangtod karon, sa %1$d ka pasundayag.</item>
+    </plurals>
+</resources>

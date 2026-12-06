@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive keppele</string>
+    <string name="brink_drive_disconnect_detail">Bewarre ferzjes bliuwe yn Google Drive stean.</string>
+    <string name="brink_drive_manual_detail">Bewarje wannear\'t jo wolle in kopy, of kies in bewarre ferzje om werom te setten.</string>
+    <string name="brink_drive_not_connected">Drive ûntkeppele</string>
+    <string name="brink_drive_saved_versions">Bewarre ferzjes</string>
+    <string name="brink_drive_source_drive">Google Drive-back-up</string>
+    <string name="brink_drive_source_manual">Hânmjittige back-up</string>
+    <string name="brink_drive_source_scheduled">Plande back-up</string>
+    <string name="brink_drive_source_sync">Foarige Google-biblioteeksynkronisaasje</string>
+</resources>

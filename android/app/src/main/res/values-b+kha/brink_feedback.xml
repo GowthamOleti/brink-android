@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Ai ia ka feedback?</string>
+    <string name="brink_feedback_shake_body">Thoh email sha ka team jong Brink ban ai ia ka ba phi leh. Ka device, ka app build bad ka diagnostics file ki la pynlong ha phi. Phi lah ban pynkhreh ia ka jingleh ha Settings → Help &amp; feedback.</string>
+    <string name="brink_feedback_send">Ai ia ka feedback</string>
+    <string name="brink_feedback_email">Email ia ka feedback</string>
+    <string name="brink_feedback_email_summary">Thoh sha %1$s bad ka device, ka build bad ki diagnostics ba la pynlong</string>
+    <string name="brink_feedback_shake_setting">Leh ia ka phone ban ai ia ka feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Leh ia ka phone jong phi ha ka por ba Brink ka ied ban thoh email sha ka team</string>
+    <string name="brink_feedback_no_mail_app">Kam don email app. Thoh sha %1$s</string>
+</resources>

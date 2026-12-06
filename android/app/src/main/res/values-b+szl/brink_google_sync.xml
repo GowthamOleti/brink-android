@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Zapisz kopijã, kej chcesz, abo wybier zapisano wersyjõ do prziwrōcynio.</string>
+    <string name="brink_drive_connected">Drive połōnczōny</string>
+    <string name="brink_drive_not_connected">Drive ôdłōnczōny</string>
+    <string name="brink_drive_saved_versions">Zapisane wersyje</string>
+    <string name="brink_drive_source_drive">Kopijo zapasowo w Google Drive</string>
+    <string name="brink_drive_source_manual">Rynczno kopijo zapasowo</string>
+    <string name="brink_drive_source_scheduled">Planowano kopijo zapasowo</string>
+    <string name="brink_drive_source_sync">Poprzedni synchrōnizacyjo bibliotyki Google</string>
+    <string name="brink_drive_disconnect_detail">Zapisane wersyje ôstanōm w Google Drive.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">همگام‌سازی کتابخانه Google در این نسخه در دسترس نیست.</string>
+    <string name="brink_car_sync_description">برای همگام‌سازی پادکست‌ها، فهرست‌های پخش و پیشرفت شنیدن خود، از همان حساب Google که در تلفن‌تان استفاده می‌کنید استفاده کنید.</string>
+    <string name="brink_car_opml_link">پیوند HTTPS به یک فایل OPML</string>
+</resources>

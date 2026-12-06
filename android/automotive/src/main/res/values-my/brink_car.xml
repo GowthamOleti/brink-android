@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ဤဗားရှင်းတွင် Google စာကြည့်တိုက် စင့်ခ်လုပ်ခြင်း မရနိုင်ပါ။</string>
+    <string name="brink_car_sync_description">သင့်ပေါ့ဒ်ကာစ်များ၊ ပလေးလစ်စ်များနှင့် နားထောင်မှုတိုးတက်မှုကို စင့်ခ်လုပ်ရန် ဖုန်းတွင်သုံးသည့် Google အကောင့်တူကို သုံးပါ။</string>
+    <string name="brink_car_opml_link">OPML ဖိုင်သို့ HTTPS လင့်ခ်</string>
+</resources>

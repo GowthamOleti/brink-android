@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google кітапханасын синхрондау осы құрастырмада қолжетімсіз.</string>
+    <string name="brink_car_sync_description">Подкасттарды, ойнату тізімдерін және тыңдау барысын синхрондау үшін телефондағы Google аккаунтын пайдаланыңыз.</string>
+    <string name="brink_car_opml_link">OPML файлына HTTPS сілтемесі</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Fler podcaster</string>
+    <string name="brink_feed_password_body">Brink behåller dessa endast på den här telefonen och skickar dem bara till %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink kunde inte spara lösenordet. Försök igen.</string>
+    <string name="brink_feed_password_password">Lösenord</string>
+    <string name="brink_feed_password_rejected">Användarnamnet och lösenordet fungerade inte. Kontrollera dem och försök igen.</string>
+    <string name="brink_feed_password_required">Lösenord krävs</string>
+    <string name="brink_feed_password_required_body">Det här flödet är lösenordsskyddat. Logga in med det användarnamn och lösenord som utgivaren har gett dig.</string>
+    <string name="brink_feed_password_sign_in">Logga in</string>
+    <string name="brink_feed_password_title">Logga in på det här flödet</string>
+    <string name="brink_feed_password_username">Användarnamn</string>
+    <string name="brink_link_add">Lägg till</string>
+    <string name="brink_link_add_failed">Det gick inte att lägga till länken</string>
+    <string name="brink_link_adding">Lägger till …</string>
+    <string name="brink_link_finding_show">Söker efter podcasten …</string>
+    <string name="brink_link_finding_youtube">Söker efter YouTube-kanalen …</string>
+    <string name="brink_link_not_followable">Det där ser inte ut som en länk som Brink kan följa.</string>
+    <string name="brink_link_offline">Anslut igen och försök sedan med länken en gång till.</string>
+    <string name="brink_link_open">Öppna</string>
+    <string name="brink_link_save_failed">Brink kunde inte spara det här följandet. Försök igen.</string>
+    <string name="brink_link_unreachable">Det finns inget läsbart på den länken. Kontrollera den och försök igen.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Visar resultat för ”%1$s”</string>
+    <string name="brink_search_ticker_rss">Lägg till RSS-länk</string>
+    <string name="brink_search_ticker_shows">Sök efter podcaster</string>
+    <string name="brink_search_ticker_spoken">Sök efter podcaster, lägg till en RSS-länk eller en YouTube-länk</string>
+    <string name="brink_search_ticker_youtube">Lägg till YouTube-länk</string>
+    <string name="brink_search_top_result">Bästa träff</string>
+    <string name="brink_search_use_spelling">Använd den här</string>
+    <string name="brink_youtube_add_failed">Det gick inte att lägga till YouTube-kanalen</string>
+    <string name="brink_youtube_daily_limit">Försök igen senare.</string>
+    <string name="brink_youtube_daily_limit_title">Det går inte att lägga till från YouTube just nu</string>
+    <string name="brink_youtube_in_progress">Brink söker fortfarande efter den här podcasten. Försök igen om en stund.</string>
+    <string name="brink_youtube_load_failed">Det gick inte att läsa in YouTube-länken</string>
+    <string name="brink_youtube_not_found">Kontrollera länken eller klistra in en annan länk till en YouTube-kanal.</string>
+    <string name="brink_youtube_offline">Anslut igen och försök sedan med YouTube-länken en gång till.</string>
+    <string name="brink_youtube_player_close">Stäng video</string>
+    <string name="brink_youtube_player_error">Den här videon kan inte spelas upp i Brink.</string>
+    <string name="brink_youtube_player_open_app">Öppna i YouTube</string>
+    <string name="brink_youtube_rate_limited">För många YouTube-sökningar på kort tid. Vänta några minuter och försök igen.</string>
+    <string name="brink_youtube_unavailable_now">YouTube är tillfälligt otillgängligt. Försök igen om en stund.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-videor spelas upp på sin egen sida, så de kan inte läggas i Nästa.</string>
+</resources>

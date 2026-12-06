@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Penyegerakan pustaka Google tidak tersedia dalam binaan ini.</string>
+    <string name="brink_car_sync_description">Gunakan akaun Google yang sama seperti pada telefon anda untuk menyegerakkan podcast, senarai main dan kemajuan mendengar anda.</string>
+    <string name="brink_car_opml_link">Pautan HTTPS ke fail OPML</string>
+</resources>

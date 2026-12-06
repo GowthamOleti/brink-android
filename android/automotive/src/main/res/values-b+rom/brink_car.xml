@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">O Google bibliotekaqo sinkronizàcia nane ando kava build.</string>
+    <string name="brink_car_sync_description">Xasnisar o isto Google akaunto sar ando telefono, te sinkronizirines tire podcasturi, playlisturi thaj so ašunesas.</string>
+    <string name="brink_car_opml_link">HTTPS link ko OPML file</string>
+</resources>

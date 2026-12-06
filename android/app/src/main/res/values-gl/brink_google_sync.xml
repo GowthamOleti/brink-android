@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive conectado</string>
+    <string name="brink_drive_disconnect_detail">As versións gardadas quedarán en Google Drive.</string>
+    <string name="brink_drive_manual_detail">Garda unha copia cando queiras ou escolle unha versión gardada para restaurala.</string>
+    <string name="brink_drive_not_connected">Drive desconectado</string>
+    <string name="brink_drive_saved_versions">Versións gardadas</string>
+    <string name="brink_drive_source_drive">Copia de seguridade en Google Drive</string>
+    <string name="brink_drive_source_manual">Copia de seguridade manual</string>
+    <string name="brink_drive_source_scheduled">Copia de seguridade programada</string>
+    <string name="brink_drive_source_sync">Sincronización anterior da biblioteca con Google</string>
+</resources>

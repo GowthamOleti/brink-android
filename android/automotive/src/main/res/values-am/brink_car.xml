@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">በዚህ ግንባታ የGoogle ቤተ መጻሕፍት ማመሳሰል አይገኝም።</string>
+    <string name="brink_car_sync_description">ፖድካስቶችዎን፣ አጫዋች ዝርዝሮችዎን እና የማዳመጥ ሂደትዎን ለማመሳሰል በስልክዎ ላይ የሚጠቀሙበትን Google መለያ ይጠቀሙ።</string>
+    <string name="brink_car_opml_link">ወደ OPML ፋይል የሚወስድ HTTPS አገናኝ</string>
+</resources>

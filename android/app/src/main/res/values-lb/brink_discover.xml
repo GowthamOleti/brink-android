@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Ervirgehuewen</string>
+    <string name="brink_discover_trending">Trending</string>
+    <string name="brink_discover_most_popular">Am beléiftsten a(n) %1$s</string>
+    <string name="brink_discover_select_region">Inhaltsregioun wielen</string>
+    <string name="brink_discover_clear_category">Kategorie zrécksetzen</string>
+    <string name="brink_discover_show_all">Alles weisen</string>
+</resources>

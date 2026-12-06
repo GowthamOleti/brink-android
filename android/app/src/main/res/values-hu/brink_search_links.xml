@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">További műsorok</string>
+    <string name="brink_feed_password_body">A Brink ezeket csak ezen a telefonon tárolja, és csak ide küldi: %1$s.</string>
+    <string name="brink_feed_password_not_saved">A Brink nem tudta menteni a jelszót. Próbáld újra.</string>
+    <string name="brink_feed_password_password">Jelszó</string>
+    <string name="brink_feed_password_rejected">Ez a felhasználónév és jelszó nem működött. Ellenőrizd őket, és próbáld újra.</string>
+    <string name="brink_feed_password_required">Jelszó szükséges</string>
+    <string name="brink_feed_password_required_body">Ez a hírcsatorna jelszóval védett. Jelentkezz be a kiadótól kapott felhasználónévvel és jelszóval.</string>
+    <string name="brink_feed_password_sign_in">Bejelentkezés</string>
+    <string name="brink_feed_password_title">Bejelentkezés ebbe a hírcsatornába</string>
+    <string name="brink_feed_password_username">Felhasználónév</string>
+    <string name="brink_link_add">Hozzáadás</string>
+    <string name="brink_link_add_failed">Nem sikerült hozzáadni ezt a hivatkozást</string>
+    <string name="brink_link_adding">Hozzáadás…</string>
+    <string name="brink_link_finding_show">Műsor keresése…</string>
+    <string name="brink_link_finding_youtube">YouTube-műsor keresése…</string>
+    <string name="brink_link_not_followable">Ez nem úgy néz ki, mint egy hivatkozás, amelyet a Brink követni tud.</string>
+    <string name="brink_link_offline">Csatlakozz újra, majd próbáld újra ezt a hivatkozást.</string>
+    <string name="brink_link_open">Megnyitás</string>
+    <string name="brink_link_save_failed">A Brink nem tudta menteni ezt a követést. Próbáld újra.</string>
+    <string name="brink_link_unreachable">Ezen a hivatkozáson nincs olvasható tartalom. Ellenőrizd, és próbáld újra.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Találatok erre: „%1$s”</string>
+    <string name="brink_search_ticker_rss">RSS-hivatkozás hozzáadása</string>
+    <string name="brink_search_ticker_shows">Műsorok keresése</string>
+    <string name="brink_search_ticker_spoken">Műsorok keresése, RSS-hivatkozás vagy YouTube-hivatkozás hozzáadása</string>
+    <string name="brink_search_ticker_youtube">YouTube-hivatkozás hozzáadása</string>
+    <string name="brink_search_top_result">Legjobb találat</string>
+    <string name="brink_search_use_spelling">Ezt használom</string>
+    <string name="brink_youtube_add_failed">Nem sikerült hozzáadni ezt a YouTube-műsort</string>
+    <string name="brink_youtube_daily_limit">Próbáld újra később.</string>
+    <string name="brink_youtube_daily_limit_title">A YouTube-hozzáadás átmenetileg nem érhető el</string>
+    <string name="brink_youtube_in_progress">A Brink még keresi ezt a műsort. Próbáld újra egy pillanat múlva.</string>
+    <string name="brink_youtube_load_failed">Nem sikerült betölteni ezt a YouTube-hivatkozást</string>
+    <string name="brink_youtube_not_found">Ellenőrizd a hivatkozást, vagy illessz be egy másik YouTube-csatornahivatkozást.</string>
+    <string name="brink_youtube_offline">Csatlakozz újra, majd próbáld újra ezt a YouTube-hivatkozást.</string>
+    <string name="brink_youtube_player_close">Videó bezárása</string>
+    <string name="brink_youtube_player_error">Ez a videó nem játszható le a Brinkben.</string>
+    <string name="brink_youtube_player_open_app">Megnyitás a YouTube-on</string>
+    <string name="brink_youtube_rate_limited">Túl sok YouTube-keresés rövid idő alatt. Várj néhány percet, és próbáld újra.</string>
+    <string name="brink_youtube_unavailable_now">A YouTube átmenetileg nem érhető el. Próbáld újra egy pillanat múlva.</string>
+    <string name="brink_youtube_up_next_unsupported">A YouTube-videók a saját oldalukon játszódnak le, ezért nem kerülhetnek a Következők közé.</string>
+</resources>

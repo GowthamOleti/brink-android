@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Синхронізація бібліотеки Google недоступна в цій збірці.</string>
+    <string name="brink_car_sync_description">Використовуйте той самий обліковий запис Google, що й на телефоні, щоб синхронізувати подкасти, плейлисти та прогрес прослуховування.</string>
+    <string name="brink_car_opml_link">HTTPS-посилання на файл OPML</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Тавсияшуда</string>
+    <string name="brink_discover_trending">Трендҳо</string>
+    <string name="brink_discover_most_popular">Маъруфтарин дар %1$s</string>
+    <string name="brink_discover_select_region">Минтақаи мундариҷаро интихоб кунед</string>
+    <string name="brink_discover_clear_category">Тоза кардани категория</string>
+    <string name="brink_discover_show_all">Ҳамаро нишон додан</string>
+</resources>

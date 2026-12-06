@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Visszajelzés e-mailben</string>
+    <string name="brink_feedback_email_summary">Írj ide: %1$s, az eszközöd, a build és a diagnosztika hozzáadásával</string>
+    <string name="brink_feedback_no_mail_app">Nem található e-mail-alkalmazás. Írj ide: %1$s</string>
+    <string name="brink_feedback_send">Visszajelzés küldése</string>
+    <string name="brink_feedback_shake_body">Írj e-mailt a Brink csapatának arról, mit csináltál. Az eszközöd, az alkalmazás buildje és egy diagnosztikai fájl automatikusan csatolódik. A rázást kikapcsolhatod a Beállítások → Súgó és visszajelzés menüben.</string>
+    <string name="brink_feedback_shake_setting">Rázás a visszajelzéshez</string>
+    <string name="brink_feedback_shake_setting_summary">Rázd meg a telefont, miközben a Brink nyitva van, és írhatsz a csapatnak</string>
+    <string name="brink_feedback_shake_title">Visszajelzést küldesz?</string>
+</resources>

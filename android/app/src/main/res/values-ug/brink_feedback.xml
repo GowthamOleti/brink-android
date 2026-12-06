@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">قايتا ئىنكاس ئەۋەتەمسىز؟</string>
+    <string name="brink_feedback_shake_body">Brink ئەترىتىگە نېمە قىلىۋاتقانلىقىڭىز توغرىسىدا ئېلېكترونلۇق خەت يېزىڭ. ئۈسكۈنىڭىز، ئەپ قۇرۇلمىسى ۋە دىئاگنوستىكا ھۆججىتى سىز ئۈچۈن قوشۇلىدۇ. سىلكىشنى تەڭشەك ← ياردەم ۋە ئىنكاس تا ئۆچۈرەلەيسىز.</string>
+    <string name="brink_feedback_send">ئىنكاس ئەۋەتىش</string>
+    <string name="brink_feedback_email">ئىنكاسنى ئېلېكترونلۇق خەت بىلەن ئەۋەتىش</string>
+    <string name="brink_feedback_email_summary">ئۈسكۈنە، قۇرۇلما ۋە دىئاگنوستىكا قوشۇلۇپ %1$s غا يېزىڭ</string>
+    <string name="brink_feedback_shake_setting">سىلكىپ ئىنكاس ئەۋەتىش</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ئوچۇق ۋاقىتتا تېلېفوننى سىلكىسىڭىز، ئەترەتكە ئېلېكترونلۇق خەت يېزىلىدۇ</string>
+    <string name="brink_feedback_no_mail_app">ئېلېكترونلۇق خەت ئەپى تېپىلمىدى. %1$s غا يېزىڭ</string>
+</resources>

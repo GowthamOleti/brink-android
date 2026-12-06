@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">ड्राइव कनेक्ट है</string>
+    <string name="brink_drive_disconnect_detail">सेव किए गए वर्शन Google Drive में बने रहेंगे।</string>
+    <string name="brink_drive_manual_detail">जब चाहें एक कॉपी सेव करें, या पुनर्स्थापित करने के लिए कोई सेव किया गया वर्शन चुनें।</string>
+    <string name="brink_drive_not_connected">ड्राइव कनेक्ट नहीं है</string>
+    <string name="brink_drive_saved_versions">सेव किए गए वर्शन</string>
+    <string name="brink_drive_source_drive">Google Drive बैकअप</string>
+    <string name="brink_drive_source_manual">मैन्युअल बैकअप</string>
+    <string name="brink_drive_source_scheduled">शेड्यूल किया गया बैकअप</string>
+    <string name="brink_drive_source_sync">पिछला Google लाइब्रेरी सिंक</string>
+</resources>

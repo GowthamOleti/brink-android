@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Aktivita počúvania</string>
+    <string name="brink_stats_best_streak">Najdlhšia séria</string>
+    <string name="brink_stats_busiest_month">Najvyťaženejší mesiac: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Počúvanie podľa mesiacov</string>
+    <string name="brink_stats_by_weekday">Počúvanie podľa dní v týždni</string>
+    <string name="brink_stats_current_streak">Aktuálna séria</string>
+    <string name="brink_stats_daily_average">Denný priemer</string>
+    <string name="brink_stats_genre_other">Ostatné</string>
+    <string name="brink_stats_genre_percent">%1$d %%</string>
+    <string name="brink_stats_genres">Čo počúvaš</string>
+    <string name="brink_stats_genres_description">Počúvanie podľa žánrov</string>
+    <string name="brink_stats_heatmap_description">Denné počúvanie v roku %1$d</string>
+    <string name="brink_stats_heatmap_less">Menej</string>
+    <string name="brink_stats_heatmap_more">Viac</string>
+    <string name="brink_stats_last_12_months">Posledných 12 mesiacov</string>
+    <string name="brink_stats_pattern">Vzorec počúvania</string>
+    <string name="brink_stats_pattern_familiar">Známy hlas</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d %% tvojho počúvania patrilo relácii %2$s.</string>
+    <string name="brink_stats_pattern_genre">Zameranie: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d %% tvojho počúvania tvoril žáner %2$s.</string>
+    <string name="brink_stats_pattern_long">Sezóna dlhých formátov</string>
+    <string name="brink_stats_pattern_long_detail">%1$s počúvania a stále pribúda.</string>
+    <string name="brink_stats_pattern_shape">Ešte sa formuje</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Zatiaľ %2$s v %1$d relácii.</item>
+        <item quantity="few">Zatiaľ %2$s v %1$d reláciách.</item>
+        <item quantity="many">Zatiaľ %2$s v %1$d relácii.</item>
+        <item quantity="other">Zatiaľ %2$s v %1$d reláciách.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Pravidelný zvyk</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Tvoja najdlhšia séria: %d deň v kuse.</item>
+        <item quantity="few">Tvoja najdlhšia séria: %d dni v kuse.</item>
+        <item quantity="many">Tvoja najdlhšia séria: %d dňa v kuse.</item>
+        <item quantity="other">Tvoja najdlhšia séria: %d dní v kuse.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Cez celý týždeň</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Počúvanie pripadlo na %d deň v týždni.</item>
+        <item quantity="few">Počúvanie pripadlo na %d rôzne dni v týždni.</item>
+        <item quantity="many">Počúvanie pripadlo na %d rôzneho dňa v týždni.</item>
+        <item quantity="other">Počúvanie pripadlo na %d rôznych dní v týždni.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Víkendový rytmus</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d %% tvojho počúvania pripadlo na sobotu alebo nedeľu.</string>
+    <string name="brink_stats_pattern_wide">Široký výber</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Počúvanie sa striedalo medzi %d reláciou, bez jasného favorita.</item>
+        <item quantity="few">Počúvanie sa striedalo medzi %d reláciami, bez jasného favorita.</item>
+        <item quantity="many">Počúvanie sa striedalo medzi %d reláciami, bez jasného favorita.</item>
+        <item quantity="other">Počúvanie sa striedalo medzi %d reláciami, bez jasného favorita.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Rytmus počúvania</string>
+    <string name="brink_stats_rhythm_months">Mesiace</string>
+    <string name="brink_stats_rhythm_top_day">Najvyťaženejší deň</string>
+    <string name="brink_stats_rhythm_top_month">Najvyťaženejší mesiac</string>
+    <string name="brink_stats_rhythm_weekdays">Dni v týždni</string>
+    <string name="brink_stats_shows_listened">Počúvané relácie</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d deň</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dňa</item>
+        <item quantity="other">%d dní</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Najpočúvanejšie relácie</string>
+    <string name="brink_stats_top_shows_kept">Za tento a minulý rok</string>
+    <string name="brink_stats_top_weekday">Najviac počúvania: %1$s</string>
+</resources>

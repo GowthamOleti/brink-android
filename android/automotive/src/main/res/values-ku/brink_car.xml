@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Hevdengkirina pirtûkxaneya Google di vê guhertoyê de peyda nabe.</string>
+    <string name="brink_car_sync_description">Heman hesabê Google yê li ser têlefona xwe bi kar bînin da ku podcast, lîsteyên lîstikê û pêşketina guhdarîkirinê hevdeng bikin.</string>
+    <string name="brink_car_opml_link">Girêdana HTTPS ya pelê OPML</string>
+</resources>

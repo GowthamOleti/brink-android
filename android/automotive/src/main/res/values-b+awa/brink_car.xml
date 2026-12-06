@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">इ बिल्ड मा Google लाइब्रेरी सिंक उपलब्ध नाहीं आय।</string>
+    <string name="brink_car_sync_description">अपन पॉडकास्ट, प्लेलिस्ट अउर सुनै कै प्रगति सिंक करै खातिर फोन वाला ओही Google खाता के इस्तेमाल करा।</string>
+    <string name="brink_car_opml_link">OPML फाइल के HTTPS लिंक</string>
+</resources>

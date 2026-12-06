@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">ڈرائیو منسلک ہے</string>
+    <string name="brink_drive_disconnect_detail">محفوظ کردہ ورژن Google Drive میں رہیں گے۔</string>
+    <string name="brink_drive_manual_detail">جب چاہیں ایک کاپی محفوظ کریں، یا بحال کرنے کے لیے کوئی محفوظ ورژن چنیں۔</string>
+    <string name="brink_drive_not_connected">ڈرائیو منقطع ہے</string>
+    <string name="brink_drive_saved_versions">محفوظ کردہ ورژن</string>
+    <string name="brink_drive_source_drive">Google Drive بیک اپ</string>
+    <string name="brink_drive_source_manual">دستی بیک اپ</string>
+    <string name="brink_drive_source_scheduled">شیڈول شدہ بیک اپ</string>
+    <string name="brink_drive_source_sync">Google لائبریری کی پچھلی سنک</string>
+</resources>

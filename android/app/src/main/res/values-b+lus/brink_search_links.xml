@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Show zawng</string>
+    <string name="brink_search_ticker_rss">RSS link belh</string>
+    <string name="brink_search_ticker_youtube">YouTube link belh</string>
+    <string name="brink_search_ticker_spoken">Show zawng, RSS link belh emaw YouTube link belh</string>
+    <string name="brink_link_finding_show">Show zawng mek…</string>
+    <string name="brink_link_finding_youtube">YouTube show zawng mek…</string>
+    <string name="brink_link_add">Belh</string>
+    <string name="brink_link_open">Hawng</string>
+    <string name="brink_link_adding">Belh mek…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">He link hi belh theih a ni lo</string>
+    <string name="brink_link_not_followable">Chu chu Brink-in a zui theih link ang a ni lo.</string>
+    <string name="brink_link_unreachable">Chu link-ah chhiar theih a awm lo. En la nawn leh rawh.</string>
+    <string name="brink_link_offline">Nawn leh inzawm la, he link nawn leh rawh.</string>
+    <string name="brink_link_save_failed">Brink chuan he follow hi a vawng thei lo. Nawn leh rawh.</string>
+    <string name="brink_feed_password_required">Password ngai</string>
+    <string name="brink_feed_password_required_body">He feed hi password-in a venhim. Publisher-in a pek username leh password nen sign in rawh.</string>
+    <string name="brink_feed_password_sign_in">Sign in</string>
+    <string name="brink_feed_password_title">He feed-ah sign in rawh</string>
+    <string name="brink_feed_password_body">Brink chuan hengte hi he phone-ah chauh a vawng a, %1$s hnenah chauh a thawn.</string>
+    <string name="brink_feed_password_username">Username</string>
+    <string name="brink_feed_password_password">Password</string>
+    <string name="brink_feed_password_rejected">Chu username leh password chu a hman theih loh. En la nawn leh rawh.</string>
+    <string name="brink_feed_password_not_saved">Brink chuan password a vawng thei lo. Nawn leh rawh.</string>
+    <string name="brink_youtube_load_failed">He YouTube link hi load theih a ni lo</string>
+    <string name="brink_youtube_add_failed">He YouTube show hi belh theih a ni lo</string>
+    <string name="brink_youtube_daily_limit_title">YouTube belh hi tunah hman theih a ni lo</string>
+    <string name="brink_youtube_daily_limit">Tichuan nawn leh rawh a hnuah.</string>
+    <string name="brink_youtube_rate_limited">Hun tawi-ah YouTube zawng a tam lutuk. Minute vitvet nghak la nawn leh rawh.</string>
+    <string name="brink_youtube_in_progress">Brink chuan he show hi a la zawng mek. A tlem hnuah nawn leh rawh.</string>
+    <string name="brink_youtube_not_found">Link en la emaw YouTube channel link dang paste rawh.</string>
+    <string name="brink_youtube_unavailable_now">YouTube hi tunah hman theih a ni lo. A tlem hnuah nawn leh rawh.</string>
+    <string name="brink_youtube_offline">Nawn leh inzawm la, he YouTube link nawn leh rawh.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube video te hi an page ngeiah an play avangin Up Next-ah an tel thei lo.</string>
+    <string name="brink_youtube_player_close">Video khar</string>
+    <string name="brink_youtube_player_error">He video hi Brink-ah play theih a ni lo.</string>
+    <string name="brink_youtube_player_open_app">YouTube-ah hawng</string>
+    <string name="brink_search_top_result">Result tha ber</string>
+    <string name="brink_search_showing_for">“%1$s” result lantir mek</string>
+    <string name="brink_search_use_spelling">Hei hmang</string>
+    <string name="brink_design_search_more_shows">Show dang</string>
+</resources>

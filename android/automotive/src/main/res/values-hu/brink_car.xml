@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">A Google-könyvtárszinkron nem érhető el ebben a buildben.</string>
+    <string name="brink_car_sync_description">Használja ugyanazt a Google-fiókot, mint a telefonján, hogy szinkronizálja a podcastokat, lejátszási listákat és a hallgatási előrehaladást.</string>
+    <string name="brink_car_opml_link">HTTPS-hivatkozás egy OPML-fájlra</string>
+</resources>

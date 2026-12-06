@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google bibliotēkas sinhronizācija šajā būvējumā nav pieejama.</string>
+    <string name="brink_car_sync_description">Izmantojiet to pašu Google kontu, kas ir jūsu tālrunī, lai sinhronizētu aplādes, atskaņošanas sarakstus un klausīšanās progresu.</string>
+    <string name="brink_car_opml_link">HTTPS saite uz OPML failu</string>
+</resources>

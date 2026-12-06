@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Προτεινόμενα</string>
+    <string name="brink_discover_trending">Τάσεις</string>
+    <string name="brink_discover_most_popular">Δημοφιλέστερα σε: %1$s</string>
+    <string name="brink_discover_select_region">Επιλογή περιοχής περιεχομένου</string>
+    <string name="brink_discover_clear_category">Εκκαθάριση κατηγορίας</string>
+    <string name="brink_discover_show_all">Εμφάνιση όλων</string>
+</resources>

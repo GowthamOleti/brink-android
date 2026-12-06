@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">البودكاست المُستمَع إليه</string>
+    <string name="brink_stats_daily_average">المتوسط اليومي</string>
+    <string name="brink_stats_top_shows">أكثر البودكاست استماعًا</string>
+    <string name="brink_stats_top_shows_kept">خلال هذا العام والعام الماضي</string>
+    <string name="brink_stats_activity">نشاط الاستماع</string>
+    <string name="brink_stats_current_streak">السلسلة الحالية</string>
+    <string name="brink_stats_best_streak">أفضل سلسلة</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">الاستماع اليومي في %1$d</string>
+    <string name="brink_stats_heatmap_less">أقل</string>
+    <string name="brink_stats_heatmap_more">أكثر</string>
+    <string name="brink_stats_rhythm">إيقاع الاستماع</string>
+    <string name="brink_stats_rhythm_months">الأشهر</string>
+    <string name="brink_stats_rhythm_weekdays">أيام الأسبوع</string>
+    <string name="brink_stats_by_month">الاستماع حسب الشهر</string>
+    <string name="brink_stats_busiest_month">أكثر الأشهر نشاطًا: %1$s، %2$s</string>
+    <string name="brink_stats_last_12_months">آخر 12 شهرًا</string>
+    <string name="brink_stats_rhythm_top_month">أكثر الأشهر نشاطًا</string>
+    <string name="brink_stats_rhythm_top_day">أكثر الأيام نشاطًا</string>
+    <string name="brink_stats_by_weekday">الاستماع حسب يوم الأسبوع</string>
+    <string name="brink_stats_top_weekday">أكثر استماع في يوم %1$s</string>
+    <string name="brink_stats_genres">ما الذي تستمع إليه</string>
+    <string name="brink_stats_genres_description">الاستماع حسب النوع</string>
+    <string name="brink_stats_genre_other">أخرى</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">نمط الاستماع</string>
+    <string name="brink_stats_pattern_familiar">صوت مألوف</string>
+    <string name="brink_stats_pattern_familiar_detail">ذهب %1$d%% من استماعك إلى %2$s.</string>
+    <string name="brink_stats_pattern_wide">تنقّل واسع</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="zero">تنقلت بين %d بودكاست دون أن تستقر على مفضّل.</item>
+        <item quantity="one">تنقلت بين بودكاست واحد دون أن تستقر على مفضّل.</item>
+        <item quantity="two">تنقلت بين بودكاستين دون أن تستقر على مفضّل.</item>
+        <item quantity="few">تنقلت بين %d بودكاست دون أن تستقر على مفضّل.</item>
+        <item quantity="many">تنقلت بين %d بودكاستًا دون أن تستقر على مفضّل.</item>
+        <item quantity="other">تنقلت بين %d بودكاست دون أن تستقر على مفضّل.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">عادة ثابتة</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="zero">في أفضل حالاتك، استمعت %d يوم متتاليًا.</item>
+        <item quantity="one">في أفضل حالاتك، استمعت يومًا واحدًا متتاليًا.</item>
+        <item quantity="two">في أفضل حالاتك، استمعت يومين متتاليين.</item>
+        <item quantity="few">في أفضل حالاتك، استمعت %d أيام متتالية.</item>
+        <item quantity="many">في أفضل حالاتك، استمعت %d يومًا متتاليًا.</item>
+        <item quantity="other">في أفضل حالاتك، استمعت %d يوم متتاليًا.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">إيقاع عطلة نهاية الأسبوع</string>
+    <string name="brink_stats_pattern_weekend_detail">وقع %1$d%% من استماعك يوم السبت أو الأحد.</string>
+    <string name="brink_stats_pattern_week">على مدار الأسبوع</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="zero">استمعت في %d يوم من الأسبوع.</item>
+        <item quantity="one">استمعت في يوم واحد من الأسبوع.</item>
+        <item quantity="two">استمعت في يومين من الأسبوع.</item>
+        <item quantity="few">استمعت في %d أيام مختلفة من الأسبوع.</item>
+        <item quantity="many">استمعت في %d يومًا مختلفًا من الأسبوع.</item>
+        <item quantity="other">استمعت في %d يوم مختلف من الأسبوع.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">تركيز على %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">كان %1$d%% من استماعك %2$s.</string>
+    <string name="brink_stats_pattern_long">موسم طويل</string>
+    <string name="brink_stats_pattern_long_detail">%1$s من الاستماع، وما زال مستمرًا.</string>
+    <string name="brink_stats_pattern_shape">لا يزال يتشكّل</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="zero">%2$s حتى الآن، عبر %1$d بودكاست.</item>
+        <item quantity="one">%2$s حتى الآن، عبر بودكاست واحد.</item>
+        <item quantity="two">%2$s حتى الآن، عبر بودكاستين.</item>
+        <item quantity="few">%2$s حتى الآن، عبر %1$d بودكاست.</item>
+        <item quantity="many">%2$s حتى الآن، عبر %1$d بودكاستًا.</item>
+        <item quantity="other">%2$s حتى الآن، عبر %1$d بودكاست.</item>
+    </plurals>
+</resources>

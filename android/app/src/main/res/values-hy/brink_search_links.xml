@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Որոնել հաղորդումներ</string>
+    <string name="brink_search_ticker_rss">Ավելացնել RSS հղում</string>
+    <string name="brink_search_ticker_youtube">Ավելացնել YouTube հղում</string>
+    <string name="brink_search_ticker_spoken">Որոնիր հաղորդումներ, ավելացրու RSS հղում կամ YouTube հղում</string>
+    <string name="brink_link_finding_show">Հաղորդումը որոնվում է…</string>
+    <string name="brink_link_finding_youtube">YouTube հաղորդումը որոնվում է…</string>
+    <string name="brink_link_add">Ավելացնել</string>
+    <string name="brink_link_open">Բացել</string>
+    <string name="brink_link_adding">Ավելացվում է…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Այս հղումը չհաջողվեց ավելացնել</string>
+    <string name="brink_link_not_followable">Սա նման չէ հղման, որին Brink-ը կարող է հետևել։</string>
+    <string name="brink_link_unreachable">Այդ հղման տակ ոչինչ կարդալի չկա։ Ստուգիր այն և նորից փորձիր։</string>
+    <string name="brink_link_offline">Նորից միացիր, ապա նորից փորձիր այս հղումը։</string>
+    <string name="brink_link_save_failed">Brink-ը չկարողացավ պահել այս հետևումը։ Նորից փորձիր։</string>
+    <string name="brink_feed_password_required">Գաղտնաբառ է պահանջվում</string>
+    <string name="brink_feed_password_required_body">Այս հոսքը պաշտպանված է գաղտնաբառով։ Մուտք գործիր այն օգտանվամբ և գաղտնաբառով, որ տվել է հրատարակիչը։</string>
+    <string name="brink_feed_password_sign_in">Մուտք գործել</string>
+    <string name="brink_feed_password_title">Մուտք գործել այս հոսքին</string>
+    <string name="brink_feed_password_body">Brink-ը դրանք պահում է միայն այս հեռախոսում և ուղարկում է միայն %1$s-ին։</string>
+    <string name="brink_feed_password_username">Օգտանուն</string>
+    <string name="brink_feed_password_password">Գաղտնաբառ</string>
+    <string name="brink_feed_password_rejected">Այդ օգտանունը և գաղտնաբառը չաշխատեցին։ Ստուգիր դրանք և նորից փորձիր։</string>
+    <string name="brink_feed_password_not_saved">Brink-ը չկարողացավ պահել գաղտնաբառը։ Նորից փորձիր։</string>
+    <string name="brink_youtube_load_failed">Այս YouTube հղումը չհաջողվեց բեռնել</string>
+    <string name="brink_youtube_add_failed">Այս YouTube հաղորդումը չհաջողվեց ավելացնել</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-ի ավելացումները ժամանակավորապես հասանելի չեն</string>
+    <string name="brink_youtube_daily_limit">Փորձիր ավելի ուշ։</string>
+    <string name="brink_youtube_rate_limited">YouTube-ում չափազանց շատ որոնումներ կարճ ժամանակում։ Սպասիր մի քանի րոպե և նորից փորձիր։</string>
+    <string name="brink_youtube_in_progress">Brink-ը դեռ փնտրում է այս հաղորդումը։ Մի պահից նորից փորձիր։</string>
+    <string name="brink_youtube_not_found">Ստուգիր հղումը կամ տեղադրիր YouTube-ի մեկ այլ ալիքի հղում։</string>
+    <string name="brink_youtube_unavailable_now">YouTube-ը ժամանակավորապես հասանելի չէ։ Մի պահից նորից փորձիր։</string>
+    <string name="brink_youtube_offline">Նորից միացիր, ապա նորից փորձիր այս YouTube հղումը։</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-ի տեսանյութերը նվագարկվում են իրենց էջում, ուստի չեն կարող միանալ «Հաջորդին»։</string>
+    <string name="brink_youtube_player_close">Փակել տեսանյութը</string>
+    <string name="brink_youtube_player_error">Այս տեսանյութը չի կարող նվագարկվել Brink-ում։</string>
+    <string name="brink_youtube_player_open_app">Բացել YouTube-ում</string>
+    <string name="brink_search_top_result">Լավագույն արդյունքը</string>
+    <string name="brink_search_showing_for">Ցուցադրվում են արդյունքներ՝ «%1$s»</string>
+    <string name="brink_search_use_spelling">Օգտագործել սա</string>
+    <string name="brink_design_search_more_shows">Ավելի շատ հաղորդումներ</string>
+</resources>

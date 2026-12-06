@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Hindi available ang Google library sync sa build na ito.</string>
+    <string name="brink_car_sync_description">Gamitin ang parehong Google account na ginagamit mo sa iyong telepono para i-sync ang iyong mga podcast, playlist, at progreso sa pakikinig.</string>
+    <string name="brink_car_opml_link">HTTPS link sa isang OPML file</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Ուղարկե՞լ կարծիք</string>
+    <string name="brink_feedback_shake_body">Էլ. նամակով պատմիր Brink-ի թիմին, թե ինչ էիր անում։ Քո սարքը, հավելվածի տարբերակը և ախտորոշման ֆայլը ավելացվում են ավտոմատ։ Թափահարումն անջատել կարող ես Կարգավորումներ → Օգնություն և հետադարձ կապ։</string>
+    <string name="brink_feedback_send">Ուղարկել կարծիք</string>
+    <string name="brink_feedback_email">Կարծիք էլ. փոստով</string>
+    <string name="brink_feedback_email_summary">Գրիր %1$s-ին՝ սարքի, տարբերակի և ախտորոշման ավելացմամբ</string>
+    <string name="brink_feedback_shake_setting">Թափահարել՝ կարծիք ուղարկելու համար</string>
+    <string name="brink_feedback_shake_setting_summary">Brink-ը բաց ժամանակ թափահարիր հեռախոսդ՝ թիմին էլ. նամակ գրելու համար</string>
+    <string name="brink_feedback_no_mail_app">Էլ. փոստի հավելված չգտնվեց։ Գրիր %1$s-ին</string>
+</resources>

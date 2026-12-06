@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ফিদ্বেক ফাওহনবা?</string>
+    <string name="brink_feedback_shake_body">নহাক্না তৌরিবদা Brink তীমদা ইমেইল তৌরো। নহাক্কী ডিভাইস, এপ বিল্ত অমসুং ডায়াগনস্তিক্স ফাইল অমা নহাক্কী মরমদা য়াওহনি। সেতিংশিং → হেল্প অমসুং ফিদ্বেকদা শেক অফ তৌবা ঙমগনি।</string>
+    <string name="brink_feedback_send">ফিদ্বেক ফাওহনো</string>
+    <string name="brink_feedback_email">ফিদ্বেক ইমেইল তৌরো</string>
+    <string name="brink_feedback_email_summary">নহাক্কী ডিভাইস, বিল্ত অমসুং ডায়াগনস্তিক্সগা %1$s দা ইরো</string>
+    <string name="brink_feedback_shake_setting">ফিদ্বেক ফাওহনবা শেক তৌরো</string>
+    <string name="brink_feedback_shake_setting_summary">তীমদা ইমেইল তৌবা Brink ফোংদোকলবদা নহাক্কী ফোন শেক তৌরো</string>
+    <string name="brink_feedback_no_mail_app">ইমেইল এপ ফংদ্রে। %1$s দা ইরো</string>
+</resources>

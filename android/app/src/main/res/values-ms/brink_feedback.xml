@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">E-mel maklum balas</string>
+    <string name="brink_feedback_email_summary">Tulis kepada %1$s dengan peranti, binaan dan diagnostik anda disertakan</string>
+    <string name="brink_feedback_no_mail_app">Tiada apl e-mel ditemui. Tulis kepada %1$s</string>
+    <string name="brink_feedback_send">Hantar maklum balas</string>
+    <string name="brink_feedback_shake_body">E-mel pasukan Brink tentang apa yang sedang anda lakukan. Peranti, binaan apl dan fail diagnostik anda ditambah secara automatik. Anda boleh mematikan goncangan dalam Tetapan → Bantuan &amp; maklum balas.</string>
+    <string name="brink_feedback_shake_setting">Goncang untuk hantar maklum balas</string>
+    <string name="brink_feedback_shake_setting_summary">Goncang telefon anda semasa Brink dibuka untuk e-mel kepada pasukan</string>
+    <string name="brink_feedback_shake_title">Hantar maklum balas?</string>
+</resources>

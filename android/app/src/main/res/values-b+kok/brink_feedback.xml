@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">अभिप्राय धाडचो?</string>
+    <string name="brink_feedback_shake_body">तुमी कितें करतालें तें Brink चमूक ईमेलान कळयात. तुमचें साधन, अ‍ॅप बिल्ड आनी निदान फायल तुमकां आपसूक जोडटले. सेटिंग्ज → मदत आनी अभिप्राय हांगा तुमी हालोवप बंद करूं येता.</string>
+    <string name="brink_feedback_send">अभिप्राय धाडात</string>
+    <string name="brink_feedback_email">ईमेलान अभिप्राय धाडात</string>
+    <string name="brink_feedback_email_summary">तुमचें साधन, बिल्ड आनी निदान जोडून %1$s ल्या कडेन बरयात</string>
+    <string name="brink_feedback_shake_setting">अभिप्राय धाडपाक हालोवचें</string>
+    <string name="brink_feedback_shake_setting_summary">Brink उगडें आसतना फोन हालोवन चमूक ईमेल धाडात</string>
+    <string name="brink_feedback_no_mail_app">ईमेल अ‍ॅप मेळूंक ना. %1$s ल्या कडेन बरयात</string>
+</resources>

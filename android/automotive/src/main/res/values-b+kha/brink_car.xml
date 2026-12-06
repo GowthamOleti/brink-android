@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Ka sync ka Library ha Google ym don ha ka build kane.</string>
+    <string name="brink_car_sync_description">Pyndonkam ia ka account Google kaba long kumjuh bad ha ka phone jong phi ban sync ia ki Podcast, ki thup jingrwai bad ka jingiaid shaphrang jong ka jingkular.</string>
+    <string name="brink_car_opml_link">Ka link HTTPS ha ka file OPML</string>
+</resources>

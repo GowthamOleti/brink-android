@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">შეინახე ასლი, როცა გინდა, ან აირჩიე შენახული ვერსია აღსადგენად.</string>
+    <string name="brink_drive_connected">Drive დაკავშირებულია</string>
+    <string name="brink_drive_not_connected">Drive გათიშულია</string>
+    <string name="brink_drive_saved_versions">შენახული ვერსიები</string>
+    <string name="brink_drive_source_drive">Google Drive-ის სარეზერვო ასლი</string>
+    <string name="brink_drive_source_manual">ხელით შექმნილი სარეზერვო ასლი</string>
+    <string name="brink_drive_source_scheduled">დაგეგმილი სარეზერვო ასლი</string>
+    <string name="brink_drive_source_sync">Google-ის ბიბლიოთეკის წინა სინქრონიზაცია</string>
+    <string name="brink_drive_disconnect_detail">შენახული ვერსიები Google Drive-ში დარჩება.</string>
+</resources>

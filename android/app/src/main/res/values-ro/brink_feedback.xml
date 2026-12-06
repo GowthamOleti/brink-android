@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Trimite feedback prin e-mail</string>
+    <string name="brink_feedback_email_summary">Scrieți la %1$s, cu dispozitivul, versiunea și diagnosticele adăugate</string>
+    <string name="brink_feedback_no_mail_app">Nu s-a găsit nicio aplicație de e-mail. Scrieți la %1$s</string>
+    <string name="brink_feedback_send">Trimite feedback</string>
+    <string name="brink_feedback_shake_body">Trimiteți echipei Brink un e-mail despre ce făceați. Dispozitivul, versiunea aplicației și un fișier de diagnosticare sunt adăugate automat. Puteți dezactiva scuturarea din Configurări → Ajutor și feedback.</string>
+    <string name="brink_feedback_shake_setting">Scutură pentru a trimite feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Scuturați telefonul cât timp Brink este deschis pentru a scrie echipei prin e-mail</string>
+    <string name="brink_feedback_shake_title">Trimiteți feedback?</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Фикру мулоҳиза фиристем?</string>
+    <string name="brink_feedback_shake_body">Ба дастаи Brink тавассути почтаи электронӣ нависед, ки чӣ кор мекардед. Дастгоҳ, нусхаи барнома ва файли ташхис худкор илова мешавад. Ларзонданро метавонед дар Танзимот → Кумак ва фикру мулоҳиза хомӯш кунед.</string>
+    <string name="brink_feedback_send">Фиристодани фикру мулоҳиза</string>
+    <string name="brink_feedback_email">Фикру мулоҳиза тавассути почта</string>
+    <string name="brink_feedback_email_summary">Ба %1$s бо иловаи дастгоҳ, нусха ва ташхис нависед</string>
+    <string name="brink_feedback_shake_setting">Ларзонда фикру мулоҳиза фиристодан</string>
+    <string name="brink_feedback_shake_setting_summary">Ҳангоми кушода будани Brink телефонро ларзонед, то ба даста почта фиристед</string>
+    <string name="brink_feedback_no_mail_app">Барномаи почтаи электронӣ ёфт нашуд. Ба %1$s нависед</string>
+</resources>

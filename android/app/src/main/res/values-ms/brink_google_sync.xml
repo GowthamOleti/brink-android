@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive disambungkan</string>
+    <string name="brink_drive_disconnect_detail">Versi tersimpan akan kekal dalam Google Drive.</string>
+    <string name="brink_drive_manual_detail">Simpan salinan pada bila-bila masa anda mahu, atau pilih versi tersimpan untuk dipulihkan.</string>
+    <string name="brink_drive_not_connected">Drive diputuskan</string>
+    <string name="brink_drive_saved_versions">Versi tersimpan</string>
+    <string name="brink_drive_source_drive">Sandaran Google Drive</string>
+    <string name="brink_drive_source_manual">Sandaran manual</string>
+    <string name="brink_drive_source_scheduled">Sandaran berjadual</string>
+    <string name="brink_drive_source_sync">Penyegerakan pustaka Google sebelum ini</string>
+</resources>

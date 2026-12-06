@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Լսված հաղորդումներ</string>
+    <string name="brink_stats_daily_average">Օրական միջինը</string>
+    <string name="brink_stats_top_shows">Լավագույն հաղորդումներ</string>
+    <string name="brink_stats_top_shows_kept">Այս և անցած տարվա ընթացքում</string>
+    <string name="brink_stats_activity">Լսման ակտիվություն</string>
+    <string name="brink_stats_current_streak">Ընթացիկ շարք</string>
+    <string name="brink_stats_best_streak">Լավագույն շարք</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d օր</item>
+        <item quantity="other">%d օր</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Օրական լսումները %1$d թվականին</string>
+    <string name="brink_stats_heatmap_less">Պակաս</string>
+    <string name="brink_stats_heatmap_more">Ավելի</string>
+    <string name="brink_stats_rhythm">Լսման ռիթմ</string>
+    <string name="brink_stats_rhythm_months">Ամիսներ</string>
+    <string name="brink_stats_rhythm_weekdays">Շաբաթվա օրեր</string>
+    <string name="brink_stats_by_month">Լսումներն ըստ ամիսների</string>
+    <string name="brink_stats_busiest_month">Ամենածանրաբեռնված ամիսը՝ %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Վերջին 12 ամիսը</string>
+    <string name="brink_stats_rhythm_top_month">Ամենածանրաբեռնված ամիսը</string>
+    <string name="brink_stats_rhythm_top_day">Ամենածանրաբեռնված օրը</string>
+    <string name="brink_stats_by_weekday">Լսումներն ըստ շաբաթվա օրերի</string>
+    <string name="brink_stats_top_weekday">Ամենաշատ լսումները՝ %1$s</string>
+    <string name="brink_stats_genres">Ինչ ես լսում</string>
+    <string name="brink_stats_genres_description">Լսումներն ըստ ժանրի</string>
+    <string name="brink_stats_genre_other">Այլ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Լսման օրինաչափություն</string>
+    <string name="brink_stats_pattern_familiar">Ծանոթ ձայն</string>
+    <string name="brink_stats_pattern_familiar_detail">Քո լսումների %1$d%%-ը գնաց %2$s հաղորդմանը։</string>
+    <string name="brink_stats_pattern_wide">Լայն ընտրանի</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Դու անցար %d հաղորդման միջև՝ առանց ընտրյալ ունենալու։</item>
+        <item quantity="other">Դու անցար %d հաղորդման միջև՝ առանց ընտրյալ ունենալու։</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Կայուն սովորույթ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Լավագույն դեպքում լսեցիր անընդմեջ %d օր։</item>
+        <item quantity="other">Լավագույն դեպքում լսեցիր անընդմեջ %d օր։</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Հանգստյան օրերի ռիթմ</string>
+    <string name="brink_stats_pattern_weekend_detail">Քո լսումների %1$d%%-ը ընկավ շաբաթ կամ կիրակի։</string>
+    <string name="brink_stats_pattern_week">Ամբողջ շաբաթվա ընթացքում</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Շաբաթվա %d օր լսեցիր։</item>
+        <item quantity="other">Շաբաթվա %d տարբեր օր լսեցիր։</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s-ի վրա կենտրոնացում</string>
+    <string name="brink_stats_pattern_genre_detail">Քո լսումների %1$d%%-ը %2$s էր։</string>
+    <string name="brink_stats_pattern_long">Երկար ձևաչափի սեզոն</string>
+    <string name="brink_stats_pattern_long_detail">%1$s լսում, և դեռ շարունակվում է։</string>
+    <string name="brink_stats_pattern_shape">Դեռ ձևավորվում է</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Մինչ այժմ %2$s՝ %1$d հաղորդման վրա։</item>
+        <item quantity="other">Մինչ այժմ %2$s՝ %1$d հաղորդման վրա։</item>
+    </plurals>
+</resources>

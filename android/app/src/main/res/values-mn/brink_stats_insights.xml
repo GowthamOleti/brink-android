@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Сонссон шоунууд</string>
+    <string name="brink_stats_daily_average">Өдрийн дундаж</string>
+    <string name="brink_stats_top_shows">Шилдэг шоунууд</string>
+    <string name="brink_stats_top_shows_kept">Энэ болон өнгөрсөн жилийн хугацаанд</string>
+    <string name="brink_stats_activity">Сонсолтын идэвх</string>
+    <string name="brink_stats_current_streak">Одоогийн цуврал</string>
+    <string name="brink_stats_best_streak">Шилдэг цуврал</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d өдөр</item>
+        <item quantity="other">%d өдөр</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d оны өдөр тутмын сонсолт</string>
+    <string name="brink_stats_heatmap_less">Бага</string>
+    <string name="brink_stats_heatmap_more">Их</string>
+    <string name="brink_stats_rhythm">Сонсолтын хэмнэл</string>
+    <string name="brink_stats_rhythm_months">Саруудаар</string>
+    <string name="brink_stats_rhythm_weekdays">Гарагууд</string>
+    <string name="brink_stats_by_month">Саруудаар сонсолт</string>
+    <string name="brink_stats_busiest_month">Хамгийн завгүй сар: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Сүүлийн 12 сар</string>
+    <string name="brink_stats_rhythm_top_month">Хамгийн завгүй сар</string>
+    <string name="brink_stats_rhythm_top_day">Хамгийн завгүй өдөр</string>
+    <string name="brink_stats_by_weekday">Гарагаар сонсолт</string>
+    <string name="brink_stats_top_weekday">%1$s-д хамгийн их сонссон</string>
+    <string name="brink_stats_genres">Таны сонсдог зүйл</string>
+    <string name="brink_stats_genres_description">Төрлөөр сонсолт</string>
+    <string name="brink_stats_genre_other">Бусад</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Сонсолтын хэв маяг</string>
+    <string name="brink_stats_pattern_familiar">Танил хоолой</string>
+    <string name="brink_stats_pattern_familiar_detail">Таны сонсолтын %1$d%% нь %2$s-д зарцуулагдсан.</string>
+    <string name="brink_stats_pattern_wide">Өргөн сонголт</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Та дуртай шоугүйгээр %d шоуны хооронд шилжин сонссон.</item>
+        <item quantity="other">Та дуртай шоугүйгээр %d шоуны хооронд шилжин сонссон.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Тогтвортой дадал</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Хамгийн сайндаа та дараалан %d өдөр сонссон.</item>
+        <item quantity="other">Хамгийн сайндаа та дараалан %d өдөр сонссон.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Амралтын өдрийн хэмнэл</string>
+    <string name="brink_stats_pattern_weekend_detail">Таны сонсолтын %1$d%% нь Бямба эсвэл Ням гарагт ноогдсон.</string>
+    <string name="brink_stats_pattern_week">Долоо хоногийн туршид</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Та долоо хоногийн %d өдөр сонссон.</item>
+        <item quantity="other">Та долоо хоногийн %d өөр өөр өдөр сонссон.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s-д төвлөрсөн</string>
+    <string name="brink_stats_pattern_genre_detail">Таны сонсолтын %1$d%% нь %2$s байсан.</string>
+    <string name="brink_stats_pattern_long">Урт хэлбэрийн улирал</string>
+    <string name="brink_stats_pattern_long_detail">%1$s сонссон, үргэлжилсээр байна.</string>
+    <string name="brink_stats_pattern_shape">Хэлбэршиж байна</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Одоогоор %1$d шоугоор %2$s.</item>
+        <item quantity="other">Одоогоор %1$d шоугоор %2$s.</item>
+    </plurals>
+</resources>

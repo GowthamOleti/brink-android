@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google bibliotekys sinhronizaceja itymā versijā nav pītīkama.</string>
+    <string name="brink_car_sync_description">Izmontojit tū pati Google kontu kai sovā tālrūnī, kab sinhronizātu sovus podkāstus, atskaņuošonys sarokstus i klauseišonys progresu.</string>
+    <string name="brink_car_opml_link">HTTPS saite iz OPML failu</string>
+</resources>

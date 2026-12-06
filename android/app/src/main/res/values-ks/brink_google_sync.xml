@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">یمہ وقتہٕ ژھوپ کاپی سیو کرو، یا بحالی خاطرہٕ سیو کرنہٕ آمُت ورژن ژارو۔</string>
+    <string name="brink_drive_connected">ڈرائیو چھُ جڑنہٕ آمُت</string>
+    <string name="brink_drive_not_connected">ڈرائیو چھُ نہٕ جڑنہٕ آمُت</string>
+    <string name="brink_drive_saved_versions">سیو کرنہٕ آمُت ورژن</string>
+    <string name="brink_drive_source_drive">Google Drive بیک اپ</string>
+    <string name="brink_drive_source_manual">ہتھہٕ بیک اپ</string>
+    <string name="brink_drive_source_scheduled">مقرر کرنہٕ آمُت بیک اپ</string>
+    <string name="brink_drive_source_sync">پتمہٕ Google لائبریری سنک</string>
+    <string name="brink_drive_disconnect_detail">سیو کرنہٕ آمُت ورژن رٔہن Google Drive منز۔</string>
+</resources>

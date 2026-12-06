@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">आयकिल्ले शो</string>
+    <string name="brink_stats_daily_average">दिसाची सरासरी</string>
+    <string name="brink_stats_top_shows">अव्वल शो</string>
+    <string name="brink_stats_top_shows_kept">हें वर्स आनी गेल्लें वर्स मेळून</string>
+    <string name="brink_stats_activity">आयकपाची हालचाल</string>
+    <string name="brink_stats_current_streak">सद्याची सलगताय</string>
+    <string name="brink_stats_best_streak">सगळ्यांत बरी सलगताय</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d दीस</item>
+        <item quantity="other">%d दीस</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d वर्सांतलें दिसाचें आयकप</string>
+    <string name="brink_stats_heatmap_less">उणें</string>
+    <string name="brink_stats_heatmap_more">चड</string>
+    <string name="brink_stats_rhythm">आयकपाची लय</string>
+    <string name="brink_stats_rhythm_months">म्हयने</string>
+    <string name="brink_stats_rhythm_weekdays">आठवड्याचे दीस</string>
+    <string name="brink_stats_by_month">म्हयन्या प्रमाण आयकप</string>
+    <string name="brink_stats_busiest_month">सगळ्यांत व्यस्त म्हयनो: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">गेले 12 म्हयने</string>
+    <string name="brink_stats_rhythm_top_month">सगळ्यांत व्यस्त म्हयनो</string>
+    <string name="brink_stats_rhythm_top_day">सगळ्यांत व्यस्त दीस</string>
+    <string name="brink_stats_by_weekday">आठवड्याच्या दिसा प्रमाण आयकप</string>
+    <string name="brink_stats_top_weekday">%1$s दिसा सगळ्यांत चड आयकलें</string>
+    <string name="brink_stats_genres">तुमी कितें आयकतात</string>
+    <string name="brink_stats_genres_description">प्रकारा प्रमाण आयकप</string>
+    <string name="brink_stats_genre_other">हेर</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">आयकपाची तरेचो</string>
+    <string name="brink_stats_pattern_familiar">वळखीचो आवाज</string>
+    <string name="brink_stats_pattern_familiar_detail">तुमच्या आयकपाचे %1$d%% %2$s खातीर गेले.</string>
+    <string name="brink_stats_pattern_wide">विविध फेरी</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">तुमी एक आवडीचो ठरयनासतना %d शो मदीं फिरले.</item>
+        <item quantity="other">तुमी एक आवडीचो ठरयनासतना %d शो मदीं फिरले.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">थीर सवय</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">सगळ्यांत बरे वेळार तुमी सलग %d दीस आयकलें.</item>
+        <item quantity="other">सगळ्यांत बरे वेळार तुमी सलग %d दीस आयकलें.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">शनिवार-आयतारांची लय</string>
+    <string name="brink_stats_pattern_weekend_detail">तुमच्या आयकपाचे %1$d%% शनिवारा वा आयतारा पडले.</string>
+    <string name="brink_stats_pattern_week">आठवडोभर</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">आठवड्यांतल्या %d दिसा तुमी आयकलें.</item>
+        <item quantity="other">आठवड्यांतल्या %d वेगळ्या दिसा तुमी आयकलें.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s वयर भर</string>
+    <string name="brink_stats_pattern_genre_detail">तुमच्या आयकपाचे %1$d%% %2$s आशिल्ले.</string>
+    <string name="brink_stats_pattern_long">लांब हंगाम</string>
+    <string name="brink_stats_pattern_long_detail">%1$s आयकलें, आनी चालूच आसा.</string>
+    <string name="brink_stats_pattern_shape">अजून आकार घेता</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">आतांमेरेन %2$s, %1$d शो मदीं.</item>
+        <item quantity="other">आतांमेरेन %2$s, %1$d शो मदीं.</item>
+    </plurals>
+</resources>

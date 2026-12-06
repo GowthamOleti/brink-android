@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ການຊິ້ງຂໍ້ມູນຫ້ອງສະໝຸດ Google ບໍ່ມີໃນເວີຊັນນີ້.</string>
+    <string name="brink_car_sync_description">ໃຊ້ບັນຊີ Google ດຽວກັນກັບໃນໂທລະສັບຂອງທ່ານ ເພື່ອຊິ້ງຂໍ້ມູນພອດແຄສ, ລາຍການຫຼິ້ນ ແລະ ຄວາມຄືບໜ້າການຟັງ.</string>
+    <string name="brink_car_opml_link">ລິ້ງ HTTPS ໄປຫາໄຟລ໌ OPML</string>
+</resources>

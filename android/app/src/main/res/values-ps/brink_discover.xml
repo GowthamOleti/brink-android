@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">کټګورۍ پاکول</string>
+    <string name="brink_discover_featured">ځانګړي</string>
+    <string name="brink_discover_most_popular">په %1$s کې ډېر مشهور</string>
+    <string name="brink_discover_select_region">د منځپانګې سیمه وټاکئ</string>
+    <string name="brink_discover_show_all">ټول وښيه</string>
+    <string name="brink_discover_trending">مشهور</string>
+</resources>

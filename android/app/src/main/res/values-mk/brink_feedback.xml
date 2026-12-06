@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Да испратите повратна информација?</string>
+    <string name="brink_feedback_shake_body">Испратете е-пошта до тимот на Brink за тоа што сте правеле. Вашиот уред, верзијата на апликацијата и датотека со дијагностика се додаваат автоматски. Можете да го исклучите тресењето во Поставки → Помош и повратни информации.</string>
+    <string name="brink_feedback_send">Испрати повратна информација</string>
+    <string name="brink_feedback_email">Повратна информација по е-пошта</string>
+    <string name="brink_feedback_email_summary">Пишете до %1$s со додаден уред, верзија и дијагностика</string>
+    <string name="brink_feedback_shake_setting">Затресете за повратна информација</string>
+    <string name="brink_feedback_shake_setting_summary">Затресете го телефонот додека Brink е отворен за да му пишете на тимот</string>
+    <string name="brink_feedback_no_mail_app">Не е пронајдена апликација за е-пошта. Пишете до %1$s</string>
+</resources>

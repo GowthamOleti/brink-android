@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Fikr-mulohaza yuborasizmi?</string>
+    <string name="brink_feedback_shake_body">Brink jamoasiga nima qilayotganingiz haqida e-pochta yozing. Qurilmangiz, ilova tuzilmasi va diagnostika fayli siz uchun qo‘shiladi. Silkitishni Sozlamalar → Yordam va fikr-mulohaza bo‘limida o‘chirishingiz mumkin.</string>
+    <string name="brink_feedback_send">Fikr-mulohaza yuborish</string>
+    <string name="brink_feedback_email">Fikr-mulohazani e-pochta orqali yuborish</string>
+    <string name="brink_feedback_email_summary">Qurilma, tuzilma va diagnostika qo‘shilgan holda %1$s manziliga yozing</string>
+    <string name="brink_feedback_shake_setting">Fikr yuborish uchun silkiting</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ochiq paytda telefonni silkitsangiz, jamoaga e-pochta yoziladi</string>
+    <string name="brink_feedback_no_mail_app">E-pochta ilovasi topilmadi. %1$s manziliga yozing</string>
+</resources>

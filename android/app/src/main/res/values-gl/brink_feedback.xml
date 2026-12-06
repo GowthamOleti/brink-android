@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Enviar comentarios por correo</string>
+    <string name="brink_feedback_email_summary">Escribe a %1$s cos datos do teu dispositivo, a versión e os diagnósticos engadidos</string>
+    <string name="brink_feedback_no_mail_app">Non se atopou ningunha app de correo. Escribe a %1$s</string>
+    <string name="brink_feedback_send">Enviar comentarios</string>
+    <string name="brink_feedback_shake_body">Escribe ao equipo de Brink por correo sobre o que estabas a facer. Engádense os datos do teu dispositivo, a versión da app e un ficheiro de diagnóstico. Podes desactivar o axitado en Configuración → Axuda e comentarios.</string>
+    <string name="brink_feedback_shake_setting">Axitar para enviar comentarios</string>
+    <string name="brink_feedback_shake_setting_summary">Axita o teléfono co Brink aberto para escribir ao equipo por correo</string>
+    <string name="brink_feedback_shake_title">Queres enviar comentarios?</string>
+</resources>

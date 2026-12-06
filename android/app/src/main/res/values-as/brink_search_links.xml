@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">অধিক শ্ব’</string>
+    <string name="brink_feed_password_body">Brink-এ এইবোৰ কেৱল এই ফোনতে ৰাখে আৰু কেৱল %1$sলৈ পঠায়।</string>
+    <string name="brink_feed_password_not_saved">Brink-এ পাছৱৰ্ডটো ছেভ কৰিব পৰা নাছিল। আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_feed_password_password">পাছৱৰ্ড</string>
+    <string name="brink_feed_password_rejected">সেই ইউজাৰনেম আৰু পাছৱৰ্ড কাম কৰা নাই। সেইবোৰ পৰীক্ষা কৰি আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_feed_password_required">পাছৱৰ্ড প্ৰয়োজন</string>
+    <string name="brink_feed_password_required_body">এই ফীডটো পাছৱৰ্ডেৰে সুৰক্ষিত। প্ৰকাশকে আপোনাক দিয়া ইউজাৰনেম আৰু পাছৱৰ্ডেৰে ছাইন ইন কৰক।</string>
+    <string name="brink_feed_password_sign_in">ছাইন ইন কৰক</string>
+    <string name="brink_feed_password_title">এই ফীডত ছাইন ইন কৰক</string>
+    <string name="brink_feed_password_username">ইউজাৰনেম</string>
+    <string name="brink_link_add">যোগ কৰক</string>
+    <string name="brink_link_add_failed">এই লিংকটো যোগ কৰিব পৰা নগ’ল</string>
+    <string name="brink_link_adding">যোগ কৰি আছে…</string>
+    <string name="brink_link_finding_show">শ্ব’ বিচাৰি আছে…</string>
+    <string name="brink_link_finding_youtube">YouTube শ্ব’ বিচাৰি আছে…</string>
+    <string name="brink_link_not_followable">এইটো Brink-এ অনুসৰণ কৰিব পৰা লিংক যেন নালাগে।</string>
+    <string name="brink_link_offline">আকৌ সংযোগ কৰক, তাৰ পাছত লিংকটো আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_link_open">খোলক</string>
+    <string name="brink_link_save_failed">Brink-এ এই অনুসৰণ ছেভ কৰিব পৰা নাছিল। আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_link_unreachable">সেই লিংকত পঢ়িব পৰা একো নাই। লিংকটো পৰীক্ষা কৰি আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s”ৰ ফলাফল দেখুওৱা হৈছে</string>
+    <string name="brink_search_ticker_rss">RSS লিংক যোগ কৰক</string>
+    <string name="brink_search_ticker_shows">শ্ব’ সন্ধান কৰক</string>
+    <string name="brink_search_ticker_spoken">শ্ব’ সন্ধান কৰক, RSS লিংক যোগ কৰক বা YouTube লিংক যোগ কৰক</string>
+    <string name="brink_search_ticker_youtube">YouTube লিংক যোগ কৰক</string>
+    <string name="brink_search_top_result">শীৰ্ষ ফলাফল</string>
+    <string name="brink_search_use_spelling">ইয়াক ব্যৱহাৰ কৰক</string>
+    <string name="brink_youtube_add_failed">এই YouTube শ্ব’ যোগ কৰিব পৰা নগ’ল</string>
+    <string name="brink_youtube_daily_limit">অনুগ্ৰহ কৰি পিছত আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_youtube_daily_limit_title">YouTube যোগ কৰা সাময়িকভাৱে উপলব্ধ নহয়</string>
+    <string name="brink_youtube_in_progress">Brink-এ এতিয়াও এই শ্ব’ বিচাৰি আছে। অলপ পিছত আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_youtube_load_failed">এই YouTube লিংক লোড কৰিব পৰা নগ’ল</string>
+    <string name="brink_youtube_not_found">লিংকটো পৰীক্ষা কৰক অথবা আন এটা YouTube চেনেল লিংক পেষ্ট কৰক।</string>
+    <string name="brink_youtube_offline">আকৌ সংযোগ কৰক, তাৰ পাছত এই YouTube লিংক আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_youtube_player_close">ভিডিঅ’ বন্ধ কৰক</string>
+    <string name="brink_youtube_player_error">এই ভিডিঅ’ Brink-ত বজাব নোৱাৰি।</string>
+    <string name="brink_youtube_player_open_app">YouTube-ত খোলক</string>
+    <string name="brink_youtube_rate_limited">অলপ সময়ৰ ভিতৰত YouTube-ত অত্যধিক লুকআপ হৈছে। কেইমিনিটমান অপেক্ষা কৰি আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_youtube_unavailable_now">YouTube সাময়িকভাৱে উপলব্ধ নহয়। অলপ পিছত আকৌ চেষ্টা কৰক।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ভিডিঅ’ নিজৰ পৃষ্ঠাত বাজে, গতিকে সেইবোৰ আগন্তুক তালিকাত যোগ হ’ব নোৱাৰে।</string>
+</resources>

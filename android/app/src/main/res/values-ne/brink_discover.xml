@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">वर्ग हटाउनुहोस्</string>
+    <string name="brink_discover_featured">विशेष</string>
+    <string name="brink_discover_most_popular">%1$s मा सबैभन्दा लोकप्रिय</string>
+    <string name="brink_discover_select_region">सामग्री क्षेत्र छान्नुहोस्</string>
+    <string name="brink_discover_show_all">सबै देखाउनुहोस्</string>
+    <string name="brink_discover_trending">ट्रेन्डिङ</string>
+</resources>

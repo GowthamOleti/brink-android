@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Daugiau laidų</string>
+    <string name="brink_feed_password_body">„Brink“ tai laiko tik šiame telefone ir siunčia tik į %1$s.</string>
+    <string name="brink_feed_password_not_saved">„Brink“ nepavyko išsaugoti slaptažodžio. Bandyk dar kartą.</string>
+    <string name="brink_feed_password_password">Slaptažodis</string>
+    <string name="brink_feed_password_rejected">Šis naudotojo vardas ir slaptažodis netiko. Patikrink juos ir bandyk dar kartą.</string>
+    <string name="brink_feed_password_required">Reikalingas slaptažodis</string>
+    <string name="brink_feed_password_required_body">Šis srautas apsaugotas slaptažodžiu. Prisijunk naudodamas leidėjo suteiktą naudotojo vardą ir slaptažodį.</string>
+    <string name="brink_feed_password_sign_in">Prisijunk</string>
+    <string name="brink_feed_password_title">Prisijunk prie šio srauto</string>
+    <string name="brink_feed_password_username">Naudotojo vardas</string>
+    <string name="brink_link_add">Pridėti</string>
+    <string name="brink_link_add_failed">Nepavyko pridėti šios nuorodos</string>
+    <string name="brink_link_adding">Pridedama…</string>
+    <string name="brink_link_finding_show">Ieškoma laidos…</string>
+    <string name="brink_link_finding_youtube">Ieškoma „YouTube“ laidos…</string>
+    <string name="brink_link_not_followable">Tai nepanašu į nuorodą, kurią „Brink“ gali sekti.</string>
+    <string name="brink_link_offline">Prisijunk iš naujo ir bandyk šią nuorodą dar kartą.</string>
+    <string name="brink_link_open">Atverti</string>
+    <string name="brink_link_save_failed">„Brink“ nepavyko išsaugoti šio sekimo. Bandyk dar kartą.</string>
+    <string name="brink_link_unreachable">Šioje nuorodoje nėra nieko, ką būtų galima perskaityti. Patikrink ją ir bandyk dar kartą.</string>
+    <string name="brink_link_youtube_badge">„YouTube“</string>
+    <string name="brink_search_showing_for">Rodomi rezultatai pagal „%1$s“</string>
+    <string name="brink_search_ticker_rss">Pridėti RSS nuorodą</string>
+    <string name="brink_search_ticker_shows">Ieškoti laidų</string>
+    <string name="brink_search_ticker_spoken">Ieškok laidų, pridėk RSS nuorodą arba „YouTube“ nuorodą</string>
+    <string name="brink_search_ticker_youtube">Pridėti „YouTube“ nuorodą</string>
+    <string name="brink_search_top_result">Geriausias rezultatas</string>
+    <string name="brink_search_use_spelling">Naudoti šį</string>
+    <string name="brink_youtube_add_failed">Nepavyko pridėti šios „YouTube“ laidos</string>
+    <string name="brink_youtube_daily_limit">Bandyk dar kartą vėliau.</string>
+    <string name="brink_youtube_daily_limit_title">„YouTube“ laidų pridėjimas laikinai negalimas</string>
+    <string name="brink_youtube_in_progress">„Brink“ vis dar ieško šios laidos. Po akimirkos bandyk dar kartą.</string>
+    <string name="brink_youtube_load_failed">Nepavyko įkelti šios „YouTube“ nuorodos</string>
+    <string name="brink_youtube_not_found">Patikrink nuorodą arba įklijuok kitą „YouTube“ kanalo nuorodą.</string>
+    <string name="brink_youtube_offline">Prisijunk iš naujo ir bandyk šią „YouTube“ nuorodą dar kartą.</string>
+    <string name="brink_youtube_player_close">Uždaryti vaizdo įrašą</string>
+    <string name="brink_youtube_player_error">Šio vaizdo įrašo „Brink“ negali paleisti.</string>
+    <string name="brink_youtube_player_open_app">Atverti „YouTube“</string>
+    <string name="brink_youtube_rate_limited">Per daug „YouTube“ paieškų per trumpą laiką. Palauk keletą minučių ir bandyk dar kartą.</string>
+    <string name="brink_youtube_unavailable_now">„YouTube“ laikinai nepasiekiama. Po akimirkos bandyk dar kartą.</string>
+    <string name="brink_youtube_up_next_unsupported">„YouTube“ vaizdo įrašai leidžiami savo puslapyje, todėl jų negalima įtraukti į skiltį Toliau.</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">နားထောင်ထားသော ရှိုးများ</string>
+    <string name="brink_stats_daily_average">နေ့စဉ်ပျမ်းမျှ</string>
+    <string name="brink_stats_top_shows">ထိပ်တန်းရှိုးများ</string>
+    <string name="brink_stats_top_shows_kept">ဤနှစ်နှင့် ယမန်နှစ်တစ်လျှောက်</string>
+    <string name="brink_stats_activity">နားထောင်မှု လှုပ်ရှားမှု</string>
+    <string name="brink_stats_current_streak">လက်ရှိ ဆက်တိုက်</string>
+    <string name="brink_stats_best_streak">အကောင်းဆုံး ဆက်တိုက်</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d ရက်</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d တွင် နေ့စဉ်နားထောင်မှု</string>
+    <string name="brink_stats_heatmap_less">နည်း</string>
+    <string name="brink_stats_heatmap_more">များ</string>
+    <string name="brink_stats_rhythm">နားထောင်မှု စည်းချက်</string>
+    <string name="brink_stats_rhythm_months">လများ</string>
+    <string name="brink_stats_rhythm_weekdays">ရက်သတ္တပတ်နေ့များ</string>
+    <string name="brink_stats_by_month">လအလိုက် နားထောင်မှု</string>
+    <string name="brink_stats_busiest_month">အလုပ်အများဆုံးလ: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">လွန်ခဲ့သော ၁၂ လ</string>
+    <string name="brink_stats_rhythm_top_month">အလုပ်အများဆုံးလ</string>
+    <string name="brink_stats_rhythm_top_day">အလုပ်အများဆုံးနေ့</string>
+    <string name="brink_stats_by_weekday">ရက်သတ္တပတ်နေ့အလိုက် နားထောင်မှု</string>
+    <string name="brink_stats_top_weekday">%1$s တွင် အများဆုံးနားထောင်သည်</string>
+    <string name="brink_stats_genres">သင်နားထောင်သည်များ</string>
+    <string name="brink_stats_genres_description">အမျိုးအစားအလိုက် နားထောင်မှု</string>
+    <string name="brink_stats_genre_other">အခြား</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">နားထောင်မှု ပုံစံ</string>
+    <string name="brink_stats_pattern_familiar">ရင်းနှီးသော အသံ</string>
+    <string name="brink_stats_pattern_familiar_detail">သင့်နားထောင်မှု၏ %1$d%% ကို %2$s အတွက် သုံးခဲ့သည်။</string>
+    <string name="brink_stats_pattern_wide">ကျယ်ပြန့်သော လှည့်ပတ်မှု</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">အကြိုက်ဆုံးတစ်ခုမရွေးဘဲ ရှိုး %d ခုကြား ပြောင်းနားထောင်ခဲ့သည်။</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">တည်ငြိမ်သော အကျင့်</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">အကောင်းဆုံးအချိန်တွင် %d ရက်ဆက်တိုက် နားထောင်ခဲ့သည်။</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">စနေ၊ တနင်္ဂနွေ စည်းချက်</string>
+    <string name="brink_stats_pattern_weekend_detail">သင့်နားထောင်မှု၏ %1$d%% သည် စနေ သို့မဟုတ် တနင်္ဂနွေတွင် ကျရောက်သည်။</string>
+    <string name="brink_stats_pattern_week">တစ်ပတ်လုံး</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">ရက်သတ္တပတ်၏ မတူညီသော ရက် %d ရက်တွင် နားထောင်ခဲ့သည်။</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s အာရုံစိုက်မှု</string>
+    <string name="brink_stats_pattern_genre_detail">သင့်နားထောင်မှု၏ %1$d%% သည် %2$s ဖြစ်သည်။</string>
+    <string name="brink_stats_pattern_long">ရှည်လျားသော ရာသီ</string>
+    <string name="brink_stats_pattern_long_detail">%1$s နားထောင်ပြီး ဆက်လက်တိုးပွားနေသည်။</string>
+    <string name="brink_stats_pattern_shape">ပုံသဏ္ဍာန်ဖော်နေဆဲ</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">ယခုထိ %2$s၊ ရှိုး %1$d ခုတွင်။</item>
+    </plurals>
+</resources>

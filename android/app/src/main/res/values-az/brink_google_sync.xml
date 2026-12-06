@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive qoşulub</string>
+    <string name="brink_drive_disconnect_detail">Saxlanılmış versiyalar Google Drive-da qalacaq.</string>
+    <string name="brink_drive_manual_detail">İstədiyiniz vaxt surət saxlayın və ya bərpa etmək üçün saxlanılmış versiyanı seçin.</string>
+    <string name="brink_drive_not_connected">Drive qoşulmayıb</string>
+    <string name="brink_drive_saved_versions">Saxlanılmış versiyalar</string>
+    <string name="brink_drive_source_drive">Google Drive yedəyi</string>
+    <string name="brink_drive_source_manual">Əl ilə yedək</string>
+    <string name="brink_drive_source_scheduled">Planlaşdırılmış yedək</string>
+    <string name="brink_drive_source_sync">Əvvəlki Google kitabxana sinxronizasiyası</string>
+</resources>

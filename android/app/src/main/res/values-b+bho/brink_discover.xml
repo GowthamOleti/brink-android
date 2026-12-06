@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">खास</string>
+    <string name="brink_discover_trending">चलन में</string>
+    <string name="brink_discover_most_popular">%1$s में सबसे लोकप्रिय</string>
+    <string name="brink_discover_select_region">सामग्री के क्षेत्र चुनीं</string>
+    <string name="brink_discover_clear_category">श्रेणी हटाईं</string>
+    <string name="brink_discover_show_all">सब देखाईं</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">ଶୁଣିଥିବା ଶୋ</string>
+    <string name="brink_stats_daily_average">ଦୈନିକ ହାରାହାରି</string>
+    <string name="brink_stats_top_shows">ଶୀର୍ଷ ଶୋ</string>
+    <string name="brink_stats_top_shows_kept">ଏହି ବର୍ଷ ଓ ଗତ ବର୍ଷ ମିଶାଇ</string>
+    <string name="brink_stats_activity">ଶୁଣିବା କାର୍ଯ୍ୟକଳାପ</string>
+    <string name="brink_stats_current_streak">ବର୍ତ୍ତମାନର ଧାରା</string>
+    <string name="brink_stats_best_streak">ସର୍ବୋତ୍ତମ ଧାରା</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ଦିନ</item>
+        <item quantity="other">%d ଦିନ</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d ରେ ଦୈନିକ ଶୁଣିବା</string>
+    <string name="brink_stats_heatmap_less">କମ୍</string>
+    <string name="brink_stats_heatmap_more">ଅଧିକ</string>
+    <string name="brink_stats_rhythm">ଶୁଣିବା ଛନ୍ଦ</string>
+    <string name="brink_stats_rhythm_months">ମାସ</string>
+    <string name="brink_stats_rhythm_weekdays">ସପ୍ତାହର ଦିନ</string>
+    <string name="brink_stats_by_month">ମାସ ଅନୁସାରେ ଶୁଣିବା</string>
+    <string name="brink_stats_busiest_month">ସବୁଠାରୁ ବ୍ୟସ୍ତ ମାସ: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">ଗତ 12 ମାସ</string>
+    <string name="brink_stats_rhythm_top_month">ସବୁଠାରୁ ବ୍ୟସ୍ତ ମାସ</string>
+    <string name="brink_stats_rhythm_top_day">ସବୁଠାରୁ ବ୍ୟସ୍ତ ଦିନ</string>
+    <string name="brink_stats_by_weekday">ସପ୍ତାହର ଦିନ ଅନୁସାରେ ଶୁଣିବା</string>
+    <string name="brink_stats_top_weekday">%1$s ରେ ସବୁଠାରୁ ଅଧିକ ଶୁଣିବା</string>
+    <string name="brink_stats_genres">ଆପଣ ଯାହା ଶୁଣନ୍ତି</string>
+    <string name="brink_stats_genres_description">ଧରଣ ଅନୁସାରେ ଶୁଣିବା</string>
+    <string name="brink_stats_genre_other">ଅନ୍ୟାନ୍ୟ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">ଶୁଣିବା ପ୍ୟାଟର୍ନ</string>
+    <string name="brink_stats_pattern_familiar">ଏକ ପରିଚିତ ସ୍ୱର</string>
+    <string name="brink_stats_pattern_familiar_detail">ଆପଣଙ୍କ ଶୁଣିବାର %1$d%% %2$s କୁ ଗଲା।</string>
+    <string name="brink_stats_pattern_wide">ଏକ ବ୍ୟାପକ ଘୂର୍ଣ୍ଣନ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">ଆପଣ କୌଣସି ପସନ୍ଦ ସ୍ଥିର ନକରି %d ଶୋ ମଧ୍ୟରେ ଘୁରିଲେ।</item>
+        <item quantity="other">ଆପଣ କୌଣସି ପସନ୍ଦ ସ୍ଥିର ନକରି %d ଶୋ ମଧ୍ୟରେ ଘୁରିଲେ।</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ଏକ ସ୍ଥିର ଅଭ୍ୟାସ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">ସର୍ବୋତ୍ତମ ସମୟରେ, ଆପଣ ଲଗାତାର %d ଦିନ ଶୁଣିଥିଲେ।</item>
+        <item quantity="other">ସର୍ବୋତ୍ତମ ସମୟରେ, ଆପଣ ଲଗାତାର %d ଦିନ ଶୁଣିଥିଲେ।</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ଏକ ସପ୍ତାହାନ୍ତ ଛନ୍ଦ</string>
+    <string name="brink_stats_pattern_weekend_detail">ଆପଣଙ୍କ ଶୁଣିବାର %1$d%% ଶନିବାର କିମ୍ବା ରବିବାରରେ ପଡ଼ିଥିଲା।</string>
+    <string name="brink_stats_pattern_week">ସପ୍ତାହ ସାରା</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">ଆପଣ ସପ୍ତାହର %d ଦିନ ଶୁଣିଲେ।</item>
+        <item quantity="other">ଆପଣ ସପ୍ତାହର %d ଭିନ୍ନ ଦିନ ଶୁଣିଲେ।</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">ଏକ %1$s ଧ୍ୟାନ</string>
+    <string name="brink_stats_pattern_genre_detail">ଆପଣଙ୍କ ଶୁଣିବାର %1$d%% %2$s ଥିଲା।</string>
+    <string name="brink_stats_pattern_long">ଏକ ଦୀର୍ଘ ଋତୁ</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ଶୁଣିବା, ଏବଂ ଜାରି ଅଛି।</string>
+    <string name="brink_stats_pattern_shape">ଏବେ ବି ଆକାର ନେଉଛି</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d ଶୋ ମଧ୍ୟରେ ଏପର୍ଯ୍ୟନ୍ତ %2$s।</item>
+        <item quantity="other">%1$d ଶୋ ମଧ୍ୟରେ ଏପର୍ଯ୍ୟନ୍ତ %2$s।</item>
+    </plurals>
+</resources>

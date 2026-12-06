@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ផ្ញើមតិកែលម្អ?</string>
+    <string name="brink_feedback_shake_body">ផ្ញើអ៊ីមែលទៅក្រុម Brink អំពីអ្វីដែលអ្នកកំពុងធ្វើ។ ឧបករណ៍ កំណែកម្មវិធី និងឯកសារវិនិច្ឆ័យនឹងត្រូវបានបន្ថែមឲ្យអ្នក។ អ្នកអាចបិទការអង្រួនក្នុងការកំណត់ → ជំនួយ និងមតិកែលម្អ។</string>
+    <string name="brink_feedback_send">ផ្ញើមតិកែលម្អ</string>
+    <string name="brink_feedback_email">ផ្ញើមតិកែលម្អតាមអ៊ីមែល</string>
+    <string name="brink_feedback_email_summary">សរសេរទៅ %1$s ដោយមានឧបករណ៍ កំណែ និងការវិនិច្ឆ័យរបស់អ្នកបន្ថែមឲ្យ</string>
+    <string name="brink_feedback_shake_setting">អង្រួនដើម្បីផ្ញើមតិកែលម្អ</string>
+    <string name="brink_feedback_shake_setting_summary">អង្រួនទូរសព្ទរបស់អ្នកពេល Brink បើក ដើម្បីផ្ញើអ៊ីមែលទៅក្រុម</string>
+    <string name="brink_feedback_no_mail_app">រកមិនឃើញកម្មវិធីអ៊ីមែលទេ។ សូមសរសេរទៅ %1$s</string>
+</resources>

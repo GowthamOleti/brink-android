@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Daha çox şou</string>
+    <string name="brink_feed_password_body">Brink bunları yalnız bu telefonda saxlayır və yalnız %1$s ünvanına göndərir.</string>
+    <string name="brink_feed_password_not_saved">Brink parolu saxlaya bilmədi. Yenidən cəhd edin.</string>
+    <string name="brink_feed_password_password">Parol</string>
+    <string name="brink_feed_password_rejected">İstifadəçi adı və parol işləmədi. Onları yoxlayıb yenidən cəhd edin.</string>
+    <string name="brink_feed_password_required">Parol tələb olunur</string>
+    <string name="brink_feed_password_required_body">Bu lent parolla qorunur. Yayımçının verdiyi istifadəçi adı və parolla daxil olun.</string>
+    <string name="brink_feed_password_sign_in">Daxil ol</string>
+    <string name="brink_feed_password_title">Bu lentə daxil olun</string>
+    <string name="brink_feed_password_username">İstifadəçi adı</string>
+    <string name="brink_link_add">Əlavə et</string>
+    <string name="brink_link_add_failed">Bu keçidi əlavə etmək alınmadı</string>
+    <string name="brink_link_adding">Əlavə olunur…</string>
+    <string name="brink_link_finding_show">Şou axtarılır…</string>
+    <string name="brink_link_finding_youtube">YouTube şousu axtarılır…</string>
+    <string name="brink_link_not_followable">Bu, Brink-in izləyə biləcəyi keçidə oxşamır.</string>
+    <string name="brink_link_offline">Yenidən qoşulun, sonra bu keçidi yenidən sınayın.</string>
+    <string name="brink_link_open">Aç</string>
+    <string name="brink_link_save_failed">Brink bu izləməni saxlaya bilmədi. Yenidən cəhd edin.</string>
+    <string name="brink_link_unreachable">Bu keçiddə oxunaqlı heç nə yoxdur. Onu yoxlayıb yenidən cəhd edin.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” üçün nəticələr göstərilir</string>
+    <string name="brink_search_ticker_rss">RSS keçidi əlavə et</string>
+    <string name="brink_search_ticker_shows">Şou axtar</string>
+    <string name="brink_search_ticker_spoken">Şou axtarın, RSS keçidi və ya YouTube keçidi əlavə edin</string>
+    <string name="brink_search_ticker_youtube">YouTube keçidi əlavə et</string>
+    <string name="brink_search_top_result">Ən yaxşı nəticə</string>
+    <string name="brink_search_use_spelling">Bunu istifadə et</string>
+    <string name="brink_youtube_add_failed">Bu YouTube şousunu əlavə etmək alınmadı</string>
+    <string name="brink_youtube_daily_limit">Sonra yenidən cəhd edin.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube əlavələri müvəqqəti əlçatmazdır</string>
+    <string name="brink_youtube_in_progress">Brink bu şounu hələ də axtarır. Bir az sonra yenidən cəhd edin.</string>
+    <string name="brink_youtube_load_failed">Bu YouTube keçidi yüklənmədi</string>
+    <string name="brink_youtube_not_found">Keçidi yoxlayın və ya başqa YouTube kanal keçidi yapışdırın.</string>
+    <string name="brink_youtube_offline">Yenidən qoşulun, sonra bu YouTube keçidini yenidən sınayın.</string>
+    <string name="brink_youtube_player_close">Videonu bağla</string>
+    <string name="brink_youtube_player_error">Bu video Brink-də oxuna bilmir.</string>
+    <string name="brink_youtube_player_open_app">YouTube-da aç</string>
+    <string name="brink_youtube_rate_limited">Qısa müddətdə çox YouTube axtarışı edildi. Bir neçə dəqiqə gözləyib yenidən cəhd edin.</string>
+    <string name="brink_youtube_unavailable_now">YouTube müvəqqəti əlçatmazdır. Bir az sonra yenidən cəhd edin.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube videoları öz səhifəsində oxunur, ona görə Sonrakı bölməsinə əlavə oluna bilməz.</string>
+</resources>

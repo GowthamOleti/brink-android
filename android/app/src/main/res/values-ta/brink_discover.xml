@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">வகையை அழி</string>
+    <string name="brink_discover_featured">சிறப்பு</string>
+    <string name="brink_discover_most_popular">%1$s இல் மிகவும் பிரபலமானவை</string>
+    <string name="brink_discover_select_region">உள்ளடக்கப் பகுதியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_discover_show_all">அனைத்தையும் காட்டு</string>
+    <string name="brink_discover_trending">டிரெண்டிங்</string>
+</resources>

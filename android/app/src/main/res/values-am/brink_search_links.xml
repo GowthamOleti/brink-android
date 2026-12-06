@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ትዕይንቶችን ፈልግ</string>
+    <string name="brink_search_ticker_rss">የRSS አገናኝ ያክሉ</string>
+    <string name="brink_search_ticker_youtube">የYouTube አገናኝ ያክሉ</string>
+    <string name="brink_search_ticker_spoken">ትዕይንቶችን ይፈልጉ፣ የRSS አገናኝ ያክሉ ወይም የYouTube አገናኝ ያክሉ</string>
+    <string name="brink_link_finding_show">ትዕይንት በመፈለግ ላይ…</string>
+    <string name="brink_link_finding_youtube">የYouTube ትዕይንት በመፈለግ ላይ…</string>
+    <string name="brink_link_add">አክል</string>
+    <string name="brink_link_open">ክፈት</string>
+    <string name="brink_link_adding">በማከል ላይ…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ይህን አገናኝ ማከል አልተቻለም</string>
+    <string name="brink_link_not_followable">ያ Brink ሊከተለው የሚችል አገናኝ አይመስልም።</string>
+    <string name="brink_link_unreachable">በዚያ አገናኝ ላይ የሚነበብ ምንም ነገር የለም። ይፈትሹት እና እንደገና ይሞክሩ።</string>
+    <string name="brink_link_offline">እንደገና ይገናኙ፣ ከዚያ ይህን አገናኝ እንደገና ይሞክሩ።</string>
+    <string name="brink_link_save_failed">Brink ይህን መከተል ማስቀመጥ አልቻለም። እንደገና ይሞክሩ።</string>
+    <string name="brink_feed_password_required">የይለፍ ቃል ያስፈልጋል</string>
+    <string name="brink_feed_password_required_body">ይህ ምግብ በይለፍ ቃል የተጠበቀ ነው። አሳታሚው በሰጠዎት የተጠቃሚ ስም እና የይለፍ ቃል ይግቡ።</string>
+    <string name="brink_feed_password_sign_in">ግባ</string>
+    <string name="brink_feed_password_title">ወደዚህ ምግብ ይግቡ</string>
+    <string name="brink_feed_password_body">Brink እነዚህን በዚህ ስልክ ላይ ብቻ ያቆያል እና ወደ %1$s ብቻ ይልካቸዋል።</string>
+    <string name="brink_feed_password_username">የተጠቃሚ ስም</string>
+    <string name="brink_feed_password_password">የይለፍ ቃል</string>
+    <string name="brink_feed_password_rejected">ያ የተጠቃሚ ስም እና የይለፍ ቃል አልሠራም። ይፈትሹዋቸው እና እንደገና ይሞክሩ።</string>
+    <string name="brink_feed_password_not_saved">Brink የይለፍ ቃሉን ማስቀመጥ አልቻለም። እንደገና ይሞክሩ።</string>
+    <string name="brink_youtube_load_failed">ይህን የYouTube አገናኝ መጫን አልተቻለም</string>
+    <string name="brink_youtube_add_failed">ይህን የYouTube ትዕይንት ማከል አልተቻለም</string>
+    <string name="brink_youtube_daily_limit_title">የYouTube መጨመሮች ለጊዜው አይገኙም</string>
+    <string name="brink_youtube_daily_limit">እባክዎ በኋላ እንደገና ይሞክሩ።</string>
+    <string name="brink_youtube_rate_limited">በአጭር ጊዜ ውስጥ በጣም ብዙ የYouTube ፍለጋዎች። ጥቂት ደቂቃዎች ይጠብቁ እና እንደገና ይሞክሩ።</string>
+    <string name="brink_youtube_in_progress">Brink አሁንም ይህን ትዕይንት እየፈለገ ነው። ትንሽ ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="brink_youtube_not_found">አገናኙን ይፈትሹ ወይም የተለየ የYouTube ቻናል አገናኝ ይለጥፉ።</string>
+    <string name="brink_youtube_unavailable_now">YouTube ለጊዜው አይገኝም። ትንሽ ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="brink_youtube_offline">እንደገና ይገናኙ፣ ከዚያ ይህን የYouTube አገናኝ እንደገና ይሞክሩ።</string>
+    <string name="brink_youtube_up_next_unsupported">የYouTube ቪዲዮዎች በራሳቸው ገጽ ላይ ይጫወታሉ፣ ስለዚህ ቀጣይን መቀላቀል አይችሉም።</string>
+    <string name="brink_youtube_player_close">ቪዲዮን ዝጋ</string>
+    <string name="brink_youtube_player_error">ይህ ቪዲዮ በBrink ውስጥ ሊጫወት አይችልም።</string>
+    <string name="brink_youtube_player_open_app">በYouTube ውስጥ ክፈት</string>
+    <string name="brink_search_top_result">ከፍተኛ ውጤት</string>
+    <string name="brink_search_showing_for">ለ“%1$s” ውጤቶችን በማሳየት ላይ</string>
+    <string name="brink_search_use_spelling">ይህን ተጠቀም</string>
+    <string name="brink_design_search_more_shows">ተጨማሪ ትዕይንቶች</string>
+</resources>

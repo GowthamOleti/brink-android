@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">ᱨᱮᱸᱜᱮᱛ</string>
+    <string name="brink_discover_trending">ᱴᱨᱮᱱᱰᱤᱝ</string>
+    <string name="brink_discover_most_popular">%1$s ᱨᱮ ᱟᱹᱰᱤ ᱯᱷᱮᱨᱮᱛ</string>
+    <string name="brink_discover_select_region">ᱠᱚᱱᱴᱮᱱᱴ ᱡᱚᱜᱟᱛ ᱵᱟᱪᱷᱟᱣ ᱢᱮ</string>
+    <string name="brink_discover_clear_category">ᱯᱷᱮᱱᱴ ᱚᱪᱚᱜ ᱢᱮ</string>
+    <string name="brink_discover_show_all">ᱡᱚᱛᱚ ᱩᱫᱩᱜ ᱢᱮ</string>
+</resources>

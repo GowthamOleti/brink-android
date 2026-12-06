@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">نظر په بریښنالیک واستوئ</string>
+    <string name="brink_feedback_email_summary">%1$s ته ولیکئ، ستاسو وسیله، جوړښت او تشخیصي معلومات به ورسره زیات شي</string>
+    <string name="brink_feedback_no_mail_app">د بریښنالیک اپ ونه موندل شو. %1$s ته ولیکئ</string>
+    <string name="brink_feedback_send">نظر واستوئ</string>
+    <string name="brink_feedback_shake_body">د Brink ډلې ته بریښنالیک واستوئ چې تاسو څه کول. ستاسو وسیله، د اپ جوړښت او یوه تشخیصي فایل به ستاسو لپاره زیات شي. تاسو کولی شئ ترتیبات ← مرسته او نظر کې ټکان بند کړئ.</string>
+    <string name="brink_feedback_shake_setting">د نظر لپاره وخوځوئ</string>
+    <string name="brink_feedback_shake_setting_summary">کله چې Brink پرانیستی وي، موبایل وخوځوئ ترڅو ډلې ته بریښنالیک واستوئ</string>
+    <string name="brink_feedback_shake_title">نظر واستوئ؟</string>
+</resources>

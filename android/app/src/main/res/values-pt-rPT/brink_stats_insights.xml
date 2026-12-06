@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Atividade de escuta</string>
+    <string name="brink_stats_best_streak">Melhor sequência</string>
+    <string name="brink_stats_busiest_month">Mês mais movimentado: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Escuta por mês</string>
+    <string name="brink_stats_by_weekday">Escuta por dia da semana</string>
+    <string name="brink_stats_current_streak">Sequência atual</string>
+    <string name="brink_stats_daily_average">Média diária</string>
+    <string name="brink_stats_genre_other">Outros</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">O que ouve</string>
+    <string name="brink_stats_genres_description">Escuta por género</string>
+    <string name="brink_stats_heatmap_description">Escuta diária em %1$d</string>
+    <string name="brink_stats_heatmap_less">Menos</string>
+    <string name="brink_stats_heatmap_more">Mais</string>
+    <string name="brink_stats_last_12_months">Últimos 12 meses</string>
+    <string name="brink_stats_pattern">Padrão de escuta</string>
+    <string name="brink_stats_pattern_familiar">Uma voz familiar</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% da sua escuta foi de %2$s.</string>
+    <string name="brink_stats_pattern_genre">Foco em %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% da sua escuta foi de %2$s.</string>
+    <string name="brink_stats_pattern_long">Uma temporada de conteúdo longo</string>
+    <string name="brink_stats_pattern_long_detail">%1$s de escuta, e contando.</string>
+    <string name="brink_stats_pattern_shape">Ainda a ganhar forma</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s até agora, em %1$d programa.</item>
+        <item quantity="many">%2$s até agora, em %1$d programas.</item>
+        <item quantity="other">%2$s até agora, em %1$d programas.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Um hábito constante</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">No seu melhor, ouviu durante %d dia seguido.</item>
+        <item quantity="many">No seu melhor, ouviu durante %d dias seguidos.</item>
+        <item quantity="other">No seu melhor, ouviu durante %d dias seguidos.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Ao longo da semana</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Ouviu em %d dia da semana.</item>
+        <item quantity="many">Ouviu em %d dias diferentes da semana.</item>
+        <item quantity="other">Ouviu em %d dias diferentes da semana.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Um ritmo de fim de semana</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% da sua escuta aconteceu num sábado ou domingo.</string>
+    <string name="brink_stats_pattern_wide">Uma rotação ampla</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Passou por %d programa sem escolher um favorito.</item>
+        <item quantity="many">Passou por %d programas sem escolher um favorito.</item>
+        <item quantity="other">Passou por %d programas sem escolher um favorito.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ritmo de escuta</string>
+    <string name="brink_stats_rhythm_months">Meses</string>
+    <string name="brink_stats_rhythm_top_day">Dia mais movimentado</string>
+    <string name="brink_stats_rhythm_top_month">Mês mais movimentado</string>
+    <string name="brink_stats_rhythm_weekdays">Dias úteis</string>
+    <string name="brink_stats_shows_listened">Programas ouvidos</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dias</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Principais programas</string>
+    <string name="brink_stats_top_shows_kept">Neste ano e no anterior</string>
+    <string name="brink_stats_top_weekday">Mais escuta em %1$s</string>
+</resources>

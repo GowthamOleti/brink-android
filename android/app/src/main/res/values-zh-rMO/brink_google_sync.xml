@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive 已連線</string>
+    <string name="brink_drive_disconnect_detail">已儲存的版本會保留在 Google Drive 中。</string>
+    <string name="brink_drive_manual_detail">隨時手動儲存副本，或選擇已儲存的版本來恢復。</string>
+    <string name="brink_drive_not_connected">Drive 未連線</string>
+    <string name="brink_drive_saved_versions">已儲存的版本</string>
+    <string name="brink_drive_source_drive">Google Drive 備份</string>
+    <string name="brink_drive_source_manual">手動備份</string>
+    <string name="brink_drive_source_scheduled">排程備份</string>
+    <string name="brink_drive_source_sync">先前的 Google 媒體庫同步</string>
+</resources>

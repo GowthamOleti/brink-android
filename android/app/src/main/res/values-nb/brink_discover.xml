@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Fjern kategori</string>
+    <string name="brink_discover_featured">Utvalgt</string>
+    <string name="brink_discover_most_popular">Mest populære i %1$s</string>
+    <string name="brink_discover_select_region">Velg innholdsregion</string>
+    <string name="brink_discover_show_all">Vis alle</string>
+    <string name="brink_discover_trending">Trender nå</string>
+</resources>

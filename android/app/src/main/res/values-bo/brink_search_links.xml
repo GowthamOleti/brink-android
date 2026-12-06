@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ལས་རིམ་འཚོལ།</string>
+    <string name="brink_search_ticker_rss">RSS འབྲེལ་ཐག་སྣོན།</string>
+    <string name="brink_search_ticker_youtube">YouTube འབྲེལ་ཐག་སྣོན།</string>
+    <string name="brink_search_ticker_spoken">ལས་རིམ་འཚོལ། RSS འབྲེལ་ཐག་སྣོན། ཡང་ན་ YouTube འབྲེལ་ཐག་སྣོན།</string>
+    <string name="brink_link_finding_show">ལས་རིམ་འཚོལ་བཞིན་ཡོད…</string>
+    <string name="brink_link_finding_youtube">YouTube ལས་རིམ་འཚོལ་བཞིན་ཡོད…</string>
+    <string name="brink_link_add">སྣོན།</string>
+    <string name="brink_link_open">ཕྱེ།</string>
+    <string name="brink_link_adding">སྣོན་བཞིན་ཡོད…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">འབྲེལ་ཐག་འདི་སྣོན་མ་ཐུབ།</string>
+    <string name="brink_link_not_followable">འདི་ Brink གིས་རྗེས་སུ་འབྲང་ཆོག་པའི་འབྲེལ་ཐག་ལྟ་བུ་མིན།</string>
+    <string name="brink_link_unreachable">འབྲེལ་ཐག་དེར་ཀློག་ཆོག་པ་གང་ཡང་མེད། ཞིབ་བཤེར་བྱས་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_link_offline">ཡང་བསྐྱར་མཐུད་ནས་འབྲེལ་ཐག་འདི་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_link_save_failed">Brink གིས་རྗེས་འབྲང་འདི་ཉར་ཚགས་བྱེད་མ་ཐུབ། ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_feed_password_required">གསང་ཚིག་དགོས།</string>
+    <string name="brink_feed_password_required_body">འབྱུང་ཁུངས་འདི་གསང་ཚིག་གིས་སྲུང་སྐྱོབ་བྱས་ཡོད། པར་སྐྲུན་པས་སྤྲད་པའི་སྤྱོད་མིང་དང་གསང་ཚིག་གིས་ནང་འཛུལ་བྱོས།</string>
+    <string name="brink_feed_password_sign_in">ནང་འཛུལ།</string>
+    <string name="brink_feed_password_title">འབྱུང་ཁུངས་འདིར་ནང་འཛུལ།</string>
+    <string name="brink_feed_password_body">Brink གིས་འདི་དག་ཁ་པར་འདིར་ཁོ་ན་ཉར་ཚགས་བྱས་ནས་ %1$s ལ་ཁོ་ན་སྐུར།</string>
+    <string name="brink_feed_password_username">སྤྱོད་མིང་།</string>
+    <string name="brink_feed_password_password">གསང་ཚིག</string>
+    <string name="brink_feed_password_rejected">སྤྱོད་མིང་དང་གསང་ཚིག་དེ་མཐུན་མ་སོང་། ཞིབ་བཤེར་བྱས་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_feed_password_not_saved">Brink གིས་གསང་ཚིག་ཉར་ཚགས་བྱེད་མ་ཐུབ། ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_youtube_load_failed">YouTube འབྲེལ་ཐག་འདི་ཁུར་མ་ཐུབ།</string>
+    <string name="brink_youtube_add_failed">YouTube ལས་རིམ་འདི་སྣོན་མ་ཐུབ།</string>
+    <string name="brink_youtube_daily_limit_title">YouTube སྣོན་པ་གནས་སྐབས་སུ་བེད་སྤྱོད་བྱེད་མི་ཐུབ།</string>
+    <string name="brink_youtube_daily_limit">ཕྱིས་སུ་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_youtube_rate_limited">དུས་ཐུང་ཞིག་ནང་ YouTube འཚོལ་ཞིབ་མང་དྲགས་འདུག སྐར་མ་འགའ་སྒུག་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_youtube_in_progress">Brink གིས་ལས་རིམ་འདི་ད་དུང་འཚོལ་བཞིན་ཡོད། ཅུང་ཙམ་རྗེས་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_youtube_not_found">འབྲེལ་ཐག་ཞིབ་བཤེར་བྱོས། ཡང་ན་ YouTube ཁྲོད་ལམ་གྱི་འབྲེལ་ཐག་གཞན་ཞིག་སྦྱར།</string>
+    <string name="brink_youtube_unavailable_now">YouTube གནས་སྐབས་སུ་བེད་སྤྱོད་བྱེད་མི་ཐུབ། ཅུང་ཙམ་རྗེས་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_youtube_offline">ཡང་བསྐྱར་མཐུད་ནས་ YouTube འབྲེལ་ཐག་འདི་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས།</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube བརྙན་ཟློས་རང་ཉིད་ཀྱི་ཤོག་ངོས་སུ་གཏོང་བས་རྗེས་མའི་ནང་ཞུགས་མི་ཐུབ།</string>
+    <string name="brink_youtube_player_close">བརྙན་ཟློས་ཁ་རྒྱག</string>
+    <string name="brink_youtube_player_error">བརྙན་ཟློས་འདི་ Brink ནང་གཏོང་མི་ཐུབ།</string>
+    <string name="brink_youtube_player_open_app">YouTube ནང་ཕྱེ།</string>
+    <string name="brink_search_top_result">གྲུབ་འབྲས་གཙོ་བོ།</string>
+    <string name="brink_search_showing_for">“%1$s” ཡི་གྲུབ་འབྲས་སྟོན་བཞིན་ཡོད།</string>
+    <string name="brink_search_use_spelling">འདི་བེད་སྤྱོད།</string>
+    <string name="brink_design_search_more_shows">ལས་རིམ་ཁ་སྣོན།</string>
+</resources>

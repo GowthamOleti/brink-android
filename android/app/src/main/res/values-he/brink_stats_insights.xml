@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">פעילות האזנה</string>
+    <string name="brink_stats_best_streak">הרצף הטוב ביותר</string>
+    <string name="brink_stats_busiest_month">החודש העמוס ביותר: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">האזנה לפי חודש</string>
+    <string name="brink_stats_by_weekday">האזנה לפי יום בשבוע</string>
+    <string name="brink_stats_current_streak">הרצף הנוכחי</string>
+    <string name="brink_stats_daily_average">ממוצע יומי</string>
+    <string name="brink_stats_genre_other">אחר</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">מה אתם שומעים</string>
+    <string name="brink_stats_genres_description">האזנה לפי ז׳אנר</string>
+    <string name="brink_stats_heatmap_description">האזנה יומית ב-%1$d</string>
+    <string name="brink_stats_heatmap_less">פחות</string>
+    <string name="brink_stats_heatmap_more">יותר</string>
+    <string name="brink_stats_last_12_months">12 החודשים האחרונים</string>
+    <string name="brink_stats_pattern">דפוס האזנה</string>
+    <string name="brink_stats_pattern_familiar">קול מוכר</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% מההאזנה שלכם הוקדשו ל%2$s.</string>
+    <string name="brink_stats_pattern_genre">התמקדות ב%1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% מההאזנה שלכם היו %2$s.</string>
+    <string name="brink_stats_pattern_long">עונה של תכנים ארוכים</string>
+    <string name="brink_stats_pattern_long_detail">%1$s של האזנה, וממשיכים.</string>
+    <string name="brink_stats_pattern_shape">עדיין מתעצב</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s עד כה, בתוכנית אחת.</item>
+        <item quantity="two">%2$s עד כה, ב-%1$d תוכניות.</item>
+        <item quantity="other">%2$s עד כה, ב-%1$d תוכניות.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">הרגל יציב</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">במיטבכם, האזנתם יום אחד ברציפות.</item>
+        <item quantity="two">במיטבכם, האזנתם יומיים ברציפות.</item>
+        <item quantity="other">במיטבכם, האזנתם %d ימים ברציפות.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">לאורך השבוע</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">האזנתם ביום אחד בשבוע.</item>
+        <item quantity="two">האזנתם בשני ימים שונים בשבוע.</item>
+        <item quantity="other">האזנתם ב-%d ימים שונים בשבוע.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">קצב של סוף שבוע</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% מההאזנה שלכם התרחשו בשבת או בראשון.</string>
+    <string name="brink_stats_pattern_wide">מגוון רחב</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">עברתם בין תוכנית אחת בלי להתמקד באהובה.</item>
+        <item quantity="two">עברתם בין שתי תוכניות בלי להתמקד באהובה.</item>
+        <item quantity="other">עברתם בין %d תוכניות בלי להתמקד באהובה.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">קצב ההאזנה</string>
+    <string name="brink_stats_rhythm_months">חודשים</string>
+    <string name="brink_stats_rhythm_top_day">היום העמוס ביותר</string>
+    <string name="brink_stats_rhythm_top_month">החודש העמוס ביותר</string>
+    <string name="brink_stats_rhythm_weekdays">ימי חול</string>
+    <string name="brink_stats_shows_listened">תוכניות ששמעתם</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">יום אחד</item>
+        <item quantity="two">יומיים</item>
+        <item quantity="other">%d ימים</item>
+    </plurals>
+    <string name="brink_stats_top_shows">התוכניות המובילות</string>
+    <string name="brink_stats_top_shows_kept">השנה ובשנה שעברה</string>
+    <string name="brink_stats_top_weekday">רוב ההאזנה ב%1$s</string>
+</resources>

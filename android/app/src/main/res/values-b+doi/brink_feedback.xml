@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">राय भेजनी ऐ?</string>
+    <string name="brink_feedback_shake_body">तुस केह् करा करदे हे, इस बारे Brink टीम गी ई-मेल करो। तुंदा डिवाइस, ऐप बिल्ड ते निदान फाइल तुंदे आस्तै आपै जोड़ी जंदी ऐ। तुस सेटिंग्स ← मदद ते राय च हिलाना बंद करी सकदे ओ।</string>
+    <string name="brink_feedback_send">राय भेजो</string>
+    <string name="brink_feedback_email">राय ई-मेल करो</string>
+    <string name="brink_feedback_email_summary">तुंदे डिवाइस, बिल्ड ते निदान कन्नै %1$s गी लिखो</string>
+    <string name="brink_feedback_shake_setting">राय भेजने आस्तै हिलाओ</string>
+    <string name="brink_feedback_shake_setting_summary">Brink खुल्ला होने दौरान अपने फोन गी हिलाइयै टीम गी ई-मेल करो</string>
+    <string name="brink_feedback_no_mail_app">कोई ई-मेल ऐप नेईं मिली। %1$s गी लिखो</string>
+</resources>

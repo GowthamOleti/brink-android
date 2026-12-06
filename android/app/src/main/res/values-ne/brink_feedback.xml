@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">प्रतिक्रिया इमेल गर्नुहोस्</string>
+    <string name="brink_feedback_email_summary">आफ्नो डिभाइस, बिल्ड र डायग्नोस्टिक्ससहित %1$s लाई लेख्नुहोस्</string>
+    <string name="brink_feedback_no_mail_app">कुनै इमेल एप फेला परेन। %1$s लाई लेख्नुहोस्</string>
+    <string name="brink_feedback_send">प्रतिक्रिया पठाउनुहोस्</string>
+    <string name="brink_feedback_shake_body">तपाईं के गर्दै हुनुहुन्थ्यो भनेर Brink टोलीलाई इमेल गर्नुहोस्। तपाईंको डिभाइस, एप बिल्ड र डायग्नोस्टिक्स फाइल आफैं थपिन्छन्। तपाईं सेटिङ → मद्दत र प्रतिक्रियामा गएर हल्लाउने सुविधा बन्द गर्न सक्नुहुन्छ।</string>
+    <string name="brink_feedback_shake_setting">प्रतिक्रिया पठाउन हल्लाउनुहोस्</string>
+    <string name="brink_feedback_shake_setting_summary">Brink खुला हुँदा फोन हल्लाएर टोलीलाई इमेल गर्नुहोस्</string>
+    <string name="brink_feedback_shake_title">प्रतिक्रिया पठाउने?</string>
+</resources>

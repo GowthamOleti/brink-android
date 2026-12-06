@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google liburutegiaren sinkronizazioa ez dago erabilgarri bertsio honetan.</string>
+    <string name="brink_car_sync_description">Erabili telefonoan duzun Google kontu bera podcastak, erreprodukzio-zerrendak eta entzuteko aurrerapena sinkronizatzeko.</string>
+    <string name="brink_car_opml_link">OPML fitxategi baterako HTTPS esteka</string>
+</resources>

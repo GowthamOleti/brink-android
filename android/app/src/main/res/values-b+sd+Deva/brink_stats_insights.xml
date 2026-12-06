@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">बुधल शो</string>
+    <string name="brink_stats_daily_average">रोज़ाना औसत</string>
+    <string name="brink_stats_top_shows">मथियूं शो</string>
+    <string name="brink_stats_top_shows_kept">हिन साल ऐं पोयें साल में</string>
+    <string name="brink_stats_activity">बुधण जी सरगर्मी</string>
+    <string name="brink_stats_current_streak">मौजूदा सिलसिलो</string>
+    <string name="brink_stats_best_streak">बेहतरीन सिलसिलो</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ॾींहुं</item>
+        <item quantity="other">%d ॾींहुं</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d में रोज़ाना बुधण</string>
+    <string name="brink_stats_heatmap_less">घटि</string>
+    <string name="brink_stats_heatmap_more">वधीक</string>
+    <string name="brink_stats_rhythm">बुधण जो अंदाज़</string>
+    <string name="brink_stats_rhythm_months">महीना</string>
+    <string name="brink_stats_rhythm_weekdays">हफ़्ते जा ॾींहुं</string>
+    <string name="brink_stats_by_month">महीने मुताबिक़ बुधण</string>
+    <string name="brink_stats_busiest_month">सभ खां मसरूफ़ महीनो: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">पोयिएं 12 महीना</string>
+    <string name="brink_stats_rhythm_top_month">सभ खां मसरूफ़ महीनो</string>
+    <string name="brink_stats_rhythm_top_day">सभ खां मसरूफ़ ॾींहुं</string>
+    <string name="brink_stats_by_weekday">हफ़्ते जे ॾींहुं मुताबिक़ बुधण</string>
+    <string name="brink_stats_top_weekday">%1$s ते सभ खां वधीक बुधो</string>
+    <string name="brink_stats_genres">तव्हां छा बुधो था</string>
+    <string name="brink_stats_genres_description">सिंफ़ मुताबिक़ बुधण</string>
+    <string name="brink_stats_genre_other">बियो</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">बुधण जो नमूनो</string>
+    <string name="brink_stats_pattern_familiar">हिकु जाणु आवाज़</string>
+    <string name="brink_stats_pattern_familiar_detail">तव्हांजे बुधण जो %1$d%% हिस्सो %2$s खे वयो.</string>
+    <string name="brink_stats_pattern_wide">वसीअ गर्दिश</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">तव्हां को पसंदीदा चूंडण खां सिवाइ %d शो में घुमंदा रहिया.</item>
+        <item quantity="other">तव्हां को पसंदीदा चूंडण खां सिवाइ %d शो में घुमंदा रहिया.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">हिकु मुस्तक़िल आदत</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">पंहिंजे बेहतरीन वक़्त में तव्हां लगातार %d ॾींहुं बुधो.</item>
+        <item quantity="other">पंहिंजे बेहतरीन वक़्त में तव्हां लगातार %d ॾींहुं बुधो.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">हफ़्ते जे आख़िर जो अंदाज़</string>
+    <string name="brink_stats_pattern_weekend_detail">तव्हांजे बुधण जो %1$d%% हिस्सो शनिचर या आचर ते थियो.</string>
+    <string name="brink_stats_pattern_week">सभ हफ़्ते में</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">तव्हां हफ़्ते जे %d ॾींहुं बुधो.</item>
+        <item quantity="other">तव्हां हफ़्ते जे %d मुख़्तलिफ़ ॾींहुनि बुधो.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">हिकु %1$s फ़ोकस</string>
+    <string name="brink_stats_pattern_genre_detail">तव्हांजे बुधण जो %1$d%% हिस्सो %2$s हो.</string>
+    <string name="brink_stats_pattern_long">ॾिघे फ़ॉर्म जो सीज़न</string>
+    <string name="brink_stats_pattern_long_detail">%1$s बुधण, ऐं जारी आहे.</string>
+    <string name="brink_stats_pattern_shape">अञा शकल वठी रहियो आहे</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">हाणे तांईं %2$s, %1$d शो में.</item>
+        <item quantity="other">हाणे तांईं %2$s, %1$d शो में.</item>
+    </plurals>
+</resources>

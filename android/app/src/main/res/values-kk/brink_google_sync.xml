@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive қосылған</string>
+    <string name="brink_drive_disconnect_detail">Сақталған нұсқалар Google Drive-та қалады.</string>
+    <string name="brink_drive_manual_detail">Қалаған кезде көшірме сақтаңыз немесе қалпына келтіру үшін сақталған нұсқаны таңдаңыз.</string>
+    <string name="brink_drive_not_connected">Drive ажыратылған</string>
+    <string name="brink_drive_saved_versions">Сақталған нұсқалар</string>
+    <string name="brink_drive_source_drive">Google Drive сақтық көшірмесі</string>
+    <string name="brink_drive_source_manual">Қолмен жасалған сақтық көшірме</string>
+    <string name="brink_drive_source_scheduled">Жоспарланған сақтық көшірме</string>
+    <string name="brink_drive_source_sync">Бұрынғы Google кітапхана синхрондауы</string>
+</resources>

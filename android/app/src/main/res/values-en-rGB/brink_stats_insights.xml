@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Shows listened</string>
+    <string name="brink_stats_daily_average">Daily average</string>
+    <string name="brink_stats_top_shows">Top shows</string>
+    <string name="brink_stats_top_shows_kept">Across this year and last</string>
+    <string name="brink_stats_activity">Listening activity</string>
+    <string name="brink_stats_current_streak">Current streak</string>
+    <string name="brink_stats_best_streak">Best streak</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Daily listening in %1$d</string>
+    <string name="brink_stats_heatmap_less">Less</string>
+    <string name="brink_stats_heatmap_more">More</string>
+    <string name="brink_stats_rhythm">Listening rhythm</string>
+    <string name="brink_stats_rhythm_months">Months</string>
+    <string name="brink_stats_rhythm_weekdays">Weekdays</string>
+    <string name="brink_stats_by_month">Listening by month</string>
+    <string name="brink_stats_busiest_month">Busiest month: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Last 12 months</string>
+    <string name="brink_stats_rhythm_top_month">Busiest month</string>
+    <string name="brink_stats_rhythm_top_day">Busiest day</string>
+    <string name="brink_stats_by_weekday">Listening by weekday</string>
+    <string name="brink_stats_top_weekday">Most listening on %1$s</string>
+    <string name="brink_stats_genres">What you listen to</string>
+    <string name="brink_stats_genres_description">Listening by genre</string>
+    <string name="brink_stats_genre_other">Other</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Listening pattern</string>
+    <string name="brink_stats_pattern_familiar">A familiar voice</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% of your listening went to %2$s.</string>
+    <string name="brink_stats_pattern_wide">A wide rotation</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">You moved between %d show without settling on a favourite.</item>
+        <item quantity="other">You moved between %d shows without settling on a favourite.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">A steady habit</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">At your best, you listened %d day in a row.</item>
+        <item quantity="other">At your best, you listened %d days in a row.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">A weekend rhythm</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% of your listening landed on a Saturday or Sunday.</string>
+    <string name="brink_stats_pattern_week">Across the week</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">You listened on %d day of the week.</item>
+        <item quantity="other">You listened on %d different days of the week.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">A %1$s focus</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% of your listening was %2$s.</string>
+    <string name="brink_stats_pattern_long">A long-form season</string>
+    <string name="brink_stats_pattern_long_detail">%1$s of listening, and counting.</string>
+    <string name="brink_stats_pattern_shape">Still taking shape</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s so far, across %1$d show.</item>
+        <item quantity="other">%2$s so far, across %1$d shows.</item>
+    </plurals>
+</resources>

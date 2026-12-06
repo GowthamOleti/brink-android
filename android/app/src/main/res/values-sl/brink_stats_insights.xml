@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Poslušane oddaje</string>
+    <string name="brink_stats_daily_average">Dnevno povprečje</string>
+    <string name="brink_stats_top_shows">Najboljše oddaje</string>
+    <string name="brink_stats_top_shows_kept">V tem in lanskem letu</string>
+    <string name="brink_stats_activity">Dejavnost poslušanja</string>
+    <string name="brink_stats_current_streak">Trenutni niz</string>
+    <string name="brink_stats_best_streak">Najboljši niz</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dan</item>
+        <item quantity="two">%d dneva</item>
+        <item quantity="few">%d dnevi</item>
+        <item quantity="other">%d dni</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dnevno poslušanje v letu %1$d</string>
+    <string name="brink_stats_heatmap_less">Manj</string>
+    <string name="brink_stats_heatmap_more">Več</string>
+    <string name="brink_stats_rhythm">Ritem poslušanja</string>
+    <string name="brink_stats_rhythm_months">Meseci</string>
+    <string name="brink_stats_rhythm_weekdays">Dnevi v tednu</string>
+    <string name="brink_stats_by_month">Poslušanje po mesecih</string>
+    <string name="brink_stats_busiest_month">Najbolj zaseden mesec: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Zadnjih 12 mesecev</string>
+    <string name="brink_stats_rhythm_top_month">Najbolj zaseden mesec</string>
+    <string name="brink_stats_rhythm_top_day">Najbolj zaseden dan</string>
+    <string name="brink_stats_by_weekday">Poslušanje po dnevih v tednu</string>
+    <string name="brink_stats_top_weekday">Največ poslušanja: %1$s</string>
+    <string name="brink_stats_genres">Kaj poslušate</string>
+    <string name="brink_stats_genres_description">Poslušanje po žanrih</string>
+    <string name="brink_stats_genre_other">Drugo</string>
+    <string name="brink_stats_genre_percent">%1$d %%</string>
+    <string name="brink_stats_pattern">Vzorec poslušanja</string>
+    <string name="brink_stats_pattern_familiar">Znan glas</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d %% vašega poslušanja je šlo za %2$s.</string>
+    <string name="brink_stats_pattern_wide">Širok izbor</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Preklapljali ste med %d oddajo, ne da bi izbrali ljubljenko.</item>
+        <item quantity="two">Preklapljali ste med %d oddajama, ne da bi izbrali ljubljenko.</item>
+        <item quantity="few">Preklapljali ste med %d oddajami, ne da bi izbrali ljubljenko.</item>
+        <item quantity="other">Preklapljali ste med %d oddajami, ne da bi izbrali ljubljenko.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Stalna navada</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">V najboljšem obdobju ste poslušali %d dan zapored.</item>
+        <item quantity="two">V najboljšem obdobju ste poslušali %d dneva zapored.</item>
+        <item quantity="few">V najboljšem obdobju ste poslušali %d dni zapored.</item>
+        <item quantity="other">V najboljšem obdobju ste poslušali %d dni zapored.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Vikend ritem</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d %% vašega poslušanja je bilo v soboto ali nedeljo.</string>
+    <string name="brink_stats_pattern_week">Čez cel teden</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Poslušali ste %d dan v tednu.</item>
+        <item quantity="two">Poslušali ste %d različna dneva v tednu.</item>
+        <item quantity="few">Poslušali ste %d različne dni v tednu.</item>
+        <item quantity="other">Poslušali ste %d različnih dni v tednu.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Poudarek na: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d %% vašega poslušanja je bilo: %2$s.</string>
+    <string name="brink_stats_pattern_long">Sezona dolgih formatov</string>
+    <string name="brink_stats_pattern_long_detail">%1$s poslušanja in še traja.</string>
+    <string name="brink_stats_pattern_shape">Še nastaja</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Doslej %2$s, v %1$d oddaji.</item>
+        <item quantity="two">Doslej %2$s, v %1$d oddajah.</item>
+        <item quantity="few">Doslej %2$s, v %1$d oddajah.</item>
+        <item quantity="other">Doslej %2$s, v %1$d oddajah.</item>
+    </plurals>
+</resources>

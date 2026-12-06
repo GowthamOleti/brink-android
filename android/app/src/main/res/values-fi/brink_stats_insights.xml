@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Kuunteluaktiivisuus</string>
+    <string name="brink_stats_best_streak">Pisin putki</string>
+    <string name="brink_stats_busiest_month">Vilkkain kuukausi: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Kuuntelu kuukausittain</string>
+    <string name="brink_stats_by_weekday">Kuuntelu viikonpäivittäin</string>
+    <string name="brink_stats_current_streak">Nykyinen putki</string>
+    <string name="brink_stats_daily_average">Päiväkeskiarvo</string>
+    <string name="brink_stats_genre_other">Muut</string>
+    <string name="brink_stats_genre_percent">%1$d %%</string>
+    <string name="brink_stats_genres">Mitä kuuntelet</string>
+    <string name="brink_stats_genres_description">Kuuntelu lajeittain</string>
+    <string name="brink_stats_heatmap_description">Päivittäinen kuuntelu vuonna %1$d</string>
+    <string name="brink_stats_heatmap_less">Vähemmän</string>
+    <string name="brink_stats_heatmap_more">Enemmän</string>
+    <string name="brink_stats_last_12_months">Viimeiset 12 kuukautta</string>
+    <string name="brink_stats_pattern">Kuuntelukuvio</string>
+    <string name="brink_stats_pattern_familiar">Tuttu ääni</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d %% kuuntelustasi meni ohjelmalle %2$s.</string>
+    <string name="brink_stats_pattern_genre">Painopiste: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d %% kuuntelustasi oli lajia %2$s.</string>
+    <string name="brink_stats_pattern_long">Pitkien jaksojen kausi</string>
+    <string name="brink_stats_pattern_long_detail">%1$s kuuntelua, ja se jatkuu.</string>
+    <string name="brink_stats_pattern_shape">Muotoutumassa</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s toistaiseksi, %1$d ohjelmasta.</item>
+        <item quantity="other">%2$s toistaiseksi, %1$d ohjelmasta.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Vakaa tapa</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Parhaimmillaan kuuntelit %d päivän putkeen.</item>
+        <item quantity="other">Parhaimmillaan kuuntelit %d päivää putkeen.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Läpi viikon</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Kuuntelit %d päivänä viikosta.</item>
+        <item quantity="other">Kuuntelit viikosta %d eri päivänä.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Viikonlopun rytmi</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d %% kuuntelustasi osui lauantaille tai sunnuntaille.</string>
+    <string name="brink_stats_pattern_wide">Laaja kierto</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Vaihtelit %d ohjelman välillä valitsematta suosikkia.</item>
+        <item quantity="other">Vaihtelit %d ohjelman välillä valitsematta suosikkia.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Kuuntelurytmi</string>
+    <string name="brink_stats_rhythm_months">Kuukaudet</string>
+    <string name="brink_stats_rhythm_top_day">Vilkkain päivä</string>
+    <string name="brink_stats_rhythm_top_month">Vilkkain kuukausi</string>
+    <string name="brink_stats_rhythm_weekdays">Viikonpäivät</string>
+    <string name="brink_stats_shows_listened">Kuunnellut ohjelmat</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d päivä</item>
+        <item quantity="other">%d päivää</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Suosituimmat ohjelmat</string>
+    <string name="brink_stats_top_shows_kept">Tältä ja viime vuodelta</string>
+    <string name="brink_stats_top_weekday">Eniten kuuntelua: %1$s</string>
+</resources>

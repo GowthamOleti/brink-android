@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Шоу хайх</string>
+    <string name="brink_search_ticker_rss">RSS холбоос нэмэх</string>
+    <string name="brink_search_ticker_youtube">YouTube холбоос нэмэх</string>
+    <string name="brink_search_ticker_spoken">Шоу хайх, RSS холбоос эсвэл YouTube холбоос нэмэх</string>
+    <string name="brink_link_finding_show">Шоуг хайж байна…</string>
+    <string name="brink_link_finding_youtube">YouTube шоуг хайж байна…</string>
+    <string name="brink_link_add">Нэмэх</string>
+    <string name="brink_link_open">Нээх</string>
+    <string name="brink_link_adding">Нэмж байна…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Энэ холбоосыг нэмж чадсангүй</string>
+    <string name="brink_link_not_followable">Энэ нь Brink-ийн дагаж чадах холбоос шиг харагдахгүй байна.</string>
+    <string name="brink_link_unreachable">Тэр холбоос дээр уншигдах зүйл алга. Шалгаад дахин оролдоно уу.</string>
+    <string name="brink_link_offline">Дахин холбогдоод энэ холбоосыг дахин оролдоно уу.</string>
+    <string name="brink_link_save_failed">Brink энэ дагалтыг хадгалж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="brink_feed_password_required">Нууц үг шаардлагатай</string>
+    <string name="brink_feed_password_required_body">Энэ фийд нууц үгээр хамгаалагдсан. Нийтлэгчийн өгсөн хэрэглэгчийн нэр, нууц үгээр нэвтэрнэ үү.</string>
+    <string name="brink_feed_password_sign_in">Нэвтрэх</string>
+    <string name="brink_feed_password_title">Энэ фийдэд нэвтрэх</string>
+    <string name="brink_feed_password_body">Brink эдгээрийг зөвхөн энэ утсанд хадгалж, зөвхөн %1$s руу илгээнэ.</string>
+    <string name="brink_feed_password_username">Хэрэглэгчийн нэр</string>
+    <string name="brink_feed_password_password">Нууц үг</string>
+    <string name="brink_feed_password_rejected">Тэр хэрэглэгчийн нэр, нууц үг тохирсонгүй. Шалгаад дахин оролдоно уу.</string>
+    <string name="brink_feed_password_not_saved">Brink нууц үгийг хадгалж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="brink_youtube_load_failed">Энэ YouTube холбоосыг ачаалж чадсангүй</string>
+    <string name="brink_youtube_add_failed">Энэ YouTube шоуг нэмж чадсангүй</string>
+    <string name="brink_youtube_daily_limit_title">YouTube нэмэх үйлдэл түр боломжгүй байна</string>
+    <string name="brink_youtube_daily_limit">Дараа дахин оролдоно уу.</string>
+    <string name="brink_youtube_rate_limited">Богино хугацаанд YouTube-д хэт олон хайлт хийлээ. Хэдэн минут хүлээгээд дахин оролдоно уу.</string>
+    <string name="brink_youtube_in_progress">Brink энэ шоуг хайсаар байна. Түр хүлээгээд дахин оролдоно уу.</string>
+    <string name="brink_youtube_not_found">Холбоосоо шалгах эсвэл өөр YouTube сувгийн холбоос буулгана уу.</string>
+    <string name="brink_youtube_unavailable_now">YouTube түр боломжгүй байна. Түр хүлээгээд дахин оролдоно уу.</string>
+    <string name="brink_youtube_offline">Дахин холбогдоод энэ YouTube холбоосыг дахин оролдоно уу.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube видео өөрийн хуудсан дээр тоглодог тул Дараагийнх-д нэмэх боломжгүй.</string>
+    <string name="brink_youtube_player_close">Видеог хаах</string>
+    <string name="brink_youtube_player_error">Энэ видеог Brink-д тоглуулах боломжгүй.</string>
+    <string name="brink_youtube_player_open_app">YouTube-д нээх</string>
+    <string name="brink_search_top_result">Шилдэг үр дүн</string>
+    <string name="brink_search_showing_for">“%1$s”-ийн үр дүнг харуулж байна</string>
+    <string name="brink_search_use_spelling">Үүнийг ашиглах</string>
+    <string name="brink_design_search_more_shows">Бусад шоу</string>
+</resources>

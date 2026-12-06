@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ह्या बिल्डांत Google लायब्ररी समक्रमण उपलब्ध ना.</string>
+    <string name="brink_car_sync_description">तुमचे पॉडकास्ट, प्लेलिस्ट आनी आयकपाची प्रगती समक्रमित करपाक तुमच्या फोनार आशिल्लेंच Google खातें वापरात.</string>
+    <string name="brink_car_opml_link">OPML फायलीची HTTPS लिंक</string>
+</resources>

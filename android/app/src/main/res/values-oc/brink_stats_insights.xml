@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Activitat d’escota</string>
+    <string name="brink_stats_best_streak">Melhora seria</string>
+    <string name="brink_stats_busiest_month">Mes mai actiu : %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Escota per mes</string>
+    <string name="brink_stats_by_weekday">Escota per jorn de la setmana</string>
+    <string name="brink_stats_current_streak">Seria en cors</string>
+    <string name="brink_stats_daily_average">Mejana quotidiana</string>
+    <string name="brink_stats_genre_other">Autres</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Çò que escotas</string>
+    <string name="brink_stats_genres_description">Escota per genre</string>
+    <string name="brink_stats_heatmap_description">Escota quotidiana en %1$d</string>
+    <string name="brink_stats_heatmap_less">Mens</string>
+    <string name="brink_stats_heatmap_more">Mai</string>
+    <string name="brink_stats_last_12_months">Los darrièrs 12 meses</string>
+    <string name="brink_stats_pattern">Modèl d’escota</string>
+    <string name="brink_stats_pattern_familiar">Una votz familiara</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% de ton escota es anada a %2$s.</string>
+    <string name="brink_stats_pattern_genre">Un çentrar sus %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% de ton escota èra %2$s.</string>
+    <string name="brink_stats_pattern_long">Una sason de longa durada</string>
+    <string name="brink_stats_pattern_long_detail">%1$s d’escota, e contunha.</string>
+    <string name="brink_stats_pattern_shape">Encara en formacion</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s fins ara, sus %1$d emissions.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Una abitud regulara</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">A ton melhor, as escotat %d jorns de seguida.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Pendent la setmana</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">As escotat %d jorns diferents de la setmana.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Un ritme de cap de setmana</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% de ton escota a tombat un dissabte o un dimenge.</string>
+    <string name="brink_stats_pattern_wide">Una rotacion larga</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Aguères passat per %d emissions sens causir de favorida.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ritme d’escota</string>
+    <string name="brink_stats_rhythm_months">Meses</string>
+    <string name="brink_stats_rhythm_top_day">Jorn mai actiu</string>
+    <string name="brink_stats_rhythm_top_month">Mes mai actiu</string>
+    <string name="brink_stats_rhythm_weekdays">Jorns de setmana</string>
+    <string name="brink_stats_shows_listened">Emissions escotadas</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d jorns</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Emissions mai escotadas</string>
+    <string name="brink_stats_top_shows_kept">Aqueste an e lo precedent</string>
+    <string name="brink_stats_top_weekday">Mai d’escota : %1$s</string>
+</resources>

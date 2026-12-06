@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">शो तपाशो</string>
+    <string name="brink_search_ticker_rss">RSS लिंक जोड़ो</string>
+    <string name="brink_search_ticker_youtube">YouTube लिंक जोड़ो</string>
+    <string name="brink_search_ticker_spoken">शो तपाशो, RSS लिंक जोड़ो जां YouTube लिंक जोड़ो</string>
+    <string name="brink_link_finding_show">शो तपाशेआ जा करदा ऐ…</string>
+    <string name="brink_link_finding_youtube">YouTube शो तपाशेआ जा करदा ऐ…</string>
+    <string name="brink_link_add">जोड़ो</string>
+    <string name="brink_link_open">खोलो</string>
+    <string name="brink_link_adding">जोड़ेआ जा करदा ऐ…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">एह् लिंक जोड़ेआ नेईं जाई सकेआ</string>
+    <string name="brink_link_not_followable">एह् इयै जेहा लिंक नेईं लग्गदा जिसी Brink फॉलो करी सकै।</string>
+    <string name="brink_link_unreachable">उस लिंक उप्पर किश बी पढ़ने जोगा नेईं ऐ। उसी चेक करो ते दुबारा कोशिश करो।</string>
+    <string name="brink_link_offline">दुबारा जुड़ो, फिरी एह् लिंक दुबारा आजमाओ।</string>
+    <string name="brink_link_save_failed">Brink एह् फॉलो सहेजी नेईं सकेआ। दुबारा कोशिश करो।</string>
+    <string name="brink_feed_password_required">पासवर्ड दी लोड़ ऐ</string>
+    <string name="brink_feed_password_required_body">एह् फीड पासवर्ड कन्नै सुरक्षित ऐ। पब्लिशर दे दित्ते दे यूज़रनेम ते पासवर्ड कन्नै साइन इन करो।</string>
+    <string name="brink_feed_password_sign_in">साइन इन करो</string>
+    <string name="brink_feed_password_title">इस फीड च साइन इन करो</string>
+    <string name="brink_feed_password_body">Brink इंहां गी सिर्फ इस फोन उप्पर रक्खदा ऐ ते सिर्फ %1$s गी भेजदा ऐ।</string>
+    <string name="brink_feed_password_username">यूज़रनेम</string>
+    <string name="brink_feed_password_password">पासवर्ड</string>
+    <string name="brink_feed_password_rejected">उस यूज़रनेम ते पासवर्ड कन्नै कम्म नेईं बनेआ। इंहां गी चेक करो ते दुबारा कोशिश करो।</string>
+    <string name="brink_feed_password_not_saved">Brink पासवर्ड सहेजी नेईं सकेआ। दुबारा कोशिश करो।</string>
+    <string name="brink_youtube_load_failed">एह् YouTube लिंक लोड नेईं होई सकेआ</string>
+    <string name="brink_youtube_add_failed">एह् YouTube शो जोड़ेआ नेईं जाई सकेआ</string>
+    <string name="brink_youtube_daily_limit_title">YouTube जोड़ना कुछ चिर आस्तै उपलब्ध नेईं ऐ</string>
+    <string name="brink_youtube_daily_limit">कृपा करी बाद च दुबारा कोशिश करो।</string>
+    <string name="brink_youtube_rate_limited">थोह्ड़े चिर च YouTube दियां बड़ियां मतियां तपाशां होईआं। कुछ मिंट बलाओ ते दुबारा कोशिश करो।</string>
+    <string name="brink_youtube_in_progress">Brink हून बी एह् शो तपाशा करदा ऐ। थोह्ड़ी देर बाद दुबारा कोशिश करो।</string>
+    <string name="brink_youtube_not_found">लिंक चेक करो जां कोई होर YouTube चैनल लिंक पेस्ट करो।</string>
+    <string name="brink_youtube_unavailable_now">YouTube कुछ चिर आस्तै उपलब्ध नेईं ऐ। थोह्ड़ी देर बाद दुबारा कोशिश करो।</string>
+    <string name="brink_youtube_offline">दुबारा जुड़ो, फिरी एह् YouTube लिंक दुबारा आजमाओ।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube वीडियो अपने सफे उप्पर चलदियां न, इस करी अप नेक्स्ट च नेईं जुड़ी सकदियां।</string>
+    <string name="brink_youtube_player_close">वीडियो बंद करो</string>
+    <string name="brink_youtube_player_error">एह् वीडियो Brink च नेईं चली सकदी।</string>
+    <string name="brink_youtube_player_open_app">YouTube च खोलो</string>
+    <string name="brink_search_top_result">सारें शा उप्परला नतीजा</string>
+    <string name="brink_search_showing_for">“%1$s” आस्तै नतीजे दस्से जा करदे न</string>
+    <string name="brink_search_use_spelling">एह् इस्तेमाल करो</string>
+    <string name="brink_design_search_more_shows">होर शो</string>
+</resources>

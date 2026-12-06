@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">إرسال ملاحظات؟</string>
+    <string name="brink_feedback_shake_body">راسل فريق Brink بالبريد الإلكتروني عمّا كنت تفعله. تُضاف إليه معلومات جهازك وإصدار التطبيق وملف تشخيص تلقائيًا. يمكنك إيقاف الهز من الإعدادات ← المساعدة والملاحظات.</string>
+    <string name="brink_feedback_send">إرسال ملاحظات</string>
+    <string name="brink_feedback_email">إرسال الملاحظات بالبريد الإلكتروني</string>
+    <string name="brink_feedback_email_summary">راسل %1$s مع إضافة جهازك والإصدار والتشخيصات</string>
+    <string name="brink_feedback_shake_setting">هزّ الهاتف لإرسال ملاحظات</string>
+    <string name="brink_feedback_shake_setting_summary">هزّ هاتفك أثناء فتح Brink لمراسلة الفريق بالبريد الإلكتروني</string>
+    <string name="brink_feedback_no_mail_app">لم يُعثر على تطبيق بريد إلكتروني. راسل %1$s</string>
+</resources>

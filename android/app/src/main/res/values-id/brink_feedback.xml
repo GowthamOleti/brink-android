@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Kirim masukan lewat email</string>
+    <string name="brink_feedback_email_summary">Tulis ke %1$s dengan perangkat, versi aplikasi, dan diagnostik Anda disertakan</string>
+    <string name="brink_feedback_no_mail_app">Aplikasi email tidak ditemukan. Tulis ke %1$s</string>
+    <string name="brink_feedback_send">Kirim masukan</string>
+    <string name="brink_feedback_shake_body">Kirim email ke tim Brink tentang apa yang sedang Anda lakukan. Perangkat, versi aplikasi, dan berkas diagnostik ditambahkan otomatis. Anda dapat mematikan fitur goyang di Pengaturan → Bantuan &amp; masukan.</string>
+    <string name="brink_feedback_shake_setting">Goyangkan untuk kirim masukan</string>
+    <string name="brink_feedback_shake_setting_summary">Goyangkan ponsel saat Brink terbuka untuk mengirim email ke tim</string>
+    <string name="brink_feedback_shake_title">Kirim masukan?</string>
+</resources>

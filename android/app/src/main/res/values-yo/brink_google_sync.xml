@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive ti sopọ</string>
+    <string name="brink_drive_disconnect_detail">Awọn ẹya ti a fi pamọ yoo wa ninu Google Drive.</string>
+    <string name="brink_drive_manual_detail">Fi ẹda pamọ nigbakugba ti o ba yan, tabi yan ẹya ti a fi pamọ lati mu pada.</string>
+    <string name="brink_drive_not_connected">Drive ko sopọ</string>
+    <string name="brink_drive_saved_versions">Awọn ẹya ti a fi pamọ</string>
+    <string name="brink_drive_source_drive">Afẹyinti Google Drive</string>
+    <string name="brink_drive_source_manual">Afẹyinti ọwọ</string>
+    <string name="brink_drive_source_scheduled">Afẹyinti ti a ṣeto</string>
+    <string name="brink_drive_source_sync">Imuṣiṣẹpọ ile-ikawe Google ti tẹlẹ</string>
+</resources>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Activitat d’escolta</string>
+    <string name="brink_stats_best_streak">Millor ratxa</string>
+    <string name="brink_stats_busiest_month">Mes amb més activitat: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Escolta per mesos</string>
+    <string name="brink_stats_by_weekday">Escolta per dia de la setmana</string>
+    <string name="brink_stats_current_streak">Ratxa actual</string>
+    <string name="brink_stats_daily_average">Mitjana diària</string>
+    <string name="brink_stats_genre_other">Altres</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">El que escoltes</string>
+    <string name="brink_stats_genres_description">Escolta per gènere</string>
+    <string name="brink_stats_heatmap_description">Escolta diària el %1$d</string>
+    <string name="brink_stats_heatmap_less">Menys</string>
+    <string name="brink_stats_heatmap_more">Més</string>
+    <string name="brink_stats_last_12_months">Últims 12 mesos</string>
+    <string name="brink_stats_pattern">Patró d’escolta</string>
+    <string name="brink_stats_pattern_familiar">Una veu familiar</string>
+    <string name="brink_stats_pattern_familiar_detail">El %1$d%% de la teva escolta ha anat a %2$s.</string>
+    <string name="brink_stats_pattern_genre">Un enfocament en %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">El %1$d%% de la teva escolta era de %2$s.</string>
+    <string name="brink_stats_pattern_long">Una temporada de llarga durada</string>
+    <string name="brink_stats_pattern_long_detail">%1$s d’escolta, i comptant.</string>
+    <string name="brink_stats_pattern_shape">Encara agafant forma</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s fins ara, en %1$d programa.</item>
+        <item quantity="many">%2$s fins ara, en %1$d programes.</item>
+        <item quantity="other">%2$s fins ara, en %1$d programes.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Un hàbit constant</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">En el teu millor moment, vas escoltar %d dia seguit.</item>
+        <item quantity="many">En el teu millor moment, vas escoltar %d dies seguits.</item>
+        <item quantity="other">En el teu millor moment, vas escoltar %d dies seguits.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Al llarg de la setmana</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Vas escoltar %d dia de la setmana.</item>
+        <item quantity="many">Vas escoltar %d dies diferents de la setmana.</item>
+        <item quantity="other">Vas escoltar %d dies diferents de la setmana.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Un ritme de cap de setmana</string>
+    <string name="brink_stats_pattern_weekend_detail">El %1$d%% de la teva escolta va caure en dissabte o diumenge.</string>
+    <string name="brink_stats_pattern_wide">Una rotació àmplia</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Vas passar per %d programa sense decidir-te per un favorit.</item>
+        <item quantity="many">Vas passar per %d programes sense decidir-te per un favorit.</item>
+        <item quantity="other">Vas passar per %d programes sense decidir-te per un favorit.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ritme d’escolta</string>
+    <string name="brink_stats_rhythm_months">Mesos</string>
+    <string name="brink_stats_rhythm_top_day">Dia amb més activitat</string>
+    <string name="brink_stats_rhythm_top_month">Mes amb més activitat</string>
+    <string name="brink_stats_rhythm_weekdays">Dies laborables</string>
+    <string name="brink_stats_shows_listened">Programes escoltats</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dies</item>
+        <item quantity="other">%d dies</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Programes més escoltats</string>
+    <string name="brink_stats_top_shows_kept">Aquest any i l’anterior</string>
+    <string name="brink_stats_top_weekday">Més escolta: %1$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Të veçuara</string>
+    <string name="brink_discover_trending">Në trend</string>
+    <string name="brink_discover_most_popular">Më të njohurat në %1$s</string>
+    <string name="brink_discover_select_region">Zgjidhni rajonin e përmbajtjes</string>
+    <string name="brink_discover_clear_category">Pastro kategorinë</string>
+    <string name="brink_discover_show_all">Shfaq të gjitha</string>
+</resources>

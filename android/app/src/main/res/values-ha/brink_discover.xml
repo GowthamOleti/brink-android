@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Share rukuni</string>
+    <string name="brink_discover_featured">Na musamman</string>
+    <string name="brink_discover_most_popular">Mafi shahara a %1$s</string>
+    <string name="brink_discover_select_region">Zaɓi yankin abun ciki</string>
+    <string name="brink_discover_show_all">Nuna duka</string>
+    <string name="brink_discover_trending">Masu tashe</string>
+</resources>

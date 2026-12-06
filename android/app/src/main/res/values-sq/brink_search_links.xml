@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Kërko shfaqje</string>
+    <string name="brink_search_ticker_rss">Shto lidhje RSS</string>
+    <string name="brink_search_ticker_youtube">Shto lidhje YouTube</string>
+    <string name="brink_search_ticker_spoken">Kërkoni shfaqje, shtoni një lidhje RSS ose shtoni një lidhje YouTube</string>
+    <string name="brink_link_finding_show">Po gjendet shfaqja…</string>
+    <string name="brink_link_finding_youtube">Po gjendet shfaqja e YouTube…</string>
+    <string name="brink_link_add">Shto</string>
+    <string name="brink_link_open">Hap</string>
+    <string name="brink_link_adding">Po shtohet…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Kjo lidhje nuk mundi të shtohej</string>
+    <string name="brink_link_not_followable">Kjo nuk duket si lidhje që Brink mund ta ndjekë.</string>
+    <string name="brink_link_unreachable">Nuk ka asgjë të lexueshme në atë lidhje. Kontrolloni dhe provoni përsëri.</string>
+    <string name="brink_link_offline">Lidhuni përsëri, pastaj provoni përsëri këtë lidhje.</string>
+    <string name="brink_link_save_failed">Brink nuk mundi ta ruante këtë ndjekje. Provoni përsëri.</string>
+    <string name="brink_feed_password_required">Kërkohet fjalëkalim</string>
+    <string name="brink_feed_password_required_body">Ky furnizim është i mbrojtur me fjalëkalim. Hyni me emrin e përdoruesit dhe fjalëkalimin që ju dha botuesi.</string>
+    <string name="brink_feed_password_sign_in">Hyni</string>
+    <string name="brink_feed_password_title">Hyni te ky furnizim</string>
+    <string name="brink_feed_password_body">Brink i mban këto vetëm në këtë telefon dhe i dërgon vetëm te %1$s.</string>
+    <string name="brink_feed_password_username">Emri i përdoruesit</string>
+    <string name="brink_feed_password_password">Fjalëkalimi</string>
+    <string name="brink_feed_password_rejected">Ai emër përdoruesi dhe fjalëkalim nuk funksionuan. Kontrolloni dhe provoni përsëri.</string>
+    <string name="brink_feed_password_not_saved">Brink nuk mundi ta ruante fjalëkalimin. Provoni përsëri.</string>
+    <string name="brink_youtube_load_failed">Kjo lidhje YouTube nuk mundi të ngarkohej</string>
+    <string name="brink_youtube_add_failed">Kjo shfaqje YouTube nuk mundi të shtohej</string>
+    <string name="brink_youtube_daily_limit_title">Shtimet nga YouTube përkohësisht nuk janë të disponueshme</string>
+    <string name="brink_youtube_daily_limit">Provoni përsëri më vonë.</string>
+    <string name="brink_youtube_rate_limited">Shumë kërkime në YouTube në kohë të shkurtër. Prisni disa minuta dhe provoni përsëri.</string>
+    <string name="brink_youtube_in_progress">Brink po e kërkon ende këtë shfaqje. Provoni përsëri pas pak.</string>
+    <string name="brink_youtube_not_found">Kontrolloni lidhjen ose ngjitni një lidhje tjetër kanali YouTube.</string>
+    <string name="brink_youtube_unavailable_now">YouTube përkohësisht nuk është i disponueshëm. Provoni përsëri pas pak.</string>
+    <string name="brink_youtube_offline">Lidhuni përsëri, pastaj provoni përsëri këtë lidhje YouTube.</string>
+    <string name="brink_youtube_up_next_unsupported">Videot e YouTube luhen në faqen e tyre, ndaj nuk mund të futen te Në vazhdim.</string>
+    <string name="brink_youtube_player_close">Mbyll videon</string>
+    <string name="brink_youtube_player_error">Kjo video nuk mund të luhet në Brink.</string>
+    <string name="brink_youtube_player_open_app">Hap në YouTube</string>
+    <string name="brink_search_top_result">Rezultati kryesor</string>
+    <string name="brink_search_showing_for">Rezultatet për “%1$s”</string>
+    <string name="brink_search_use_spelling">Përdore këtë</string>
+    <string name="brink_design_search_more_shows">Më shumë shfaqje</string>
+</resources>

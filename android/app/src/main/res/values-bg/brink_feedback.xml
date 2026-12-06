@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Да изпратиш ли обратна връзка?</string>
+    <string name="brink_feedback_shake_body">Изпрати имейл на екипа на Brink за това, което си правил. Устройството ти, версията на приложението и файл с диагностика се добавят автоматично. Можеш да изключиш разтърсването от Настройки → Помощ и обратна връзка.</string>
+    <string name="brink_feedback_send">Изпрати обратна връзка</string>
+    <string name="brink_feedback_email">Обратна връзка по имейл</string>
+    <string name="brink_feedback_email_summary">Пиши на %1$s с добавени устройство, версия и диагностика</string>
+    <string name="brink_feedback_shake_setting">Разтърси за обратна връзка</string>
+    <string name="brink_feedback_shake_setting_summary">Разтърси телефона си, докато Brink е отворен, за да пишеш на екипа</string>
+    <string name="brink_feedback_no_mail_app">Не е намерено приложение за имейл. Пиши на %1$s</string>
+</resources>

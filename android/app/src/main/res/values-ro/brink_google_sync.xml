@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive conectat</string>
+    <string name="brink_drive_disconnect_detail">Versiunile salvate vor rămâne în Google Drive.</string>
+    <string name="brink_drive_manual_detail">Salvați o copie oricând doriți sau alegeți o versiune salvată pentru restaurare.</string>
+    <string name="brink_drive_not_connected">Drive deconectat</string>
+    <string name="brink_drive_saved_versions">Versiuni salvate</string>
+    <string name="brink_drive_source_drive">Backup pe Google Drive</string>
+    <string name="brink_drive_source_manual">Backup manual</string>
+    <string name="brink_drive_source_scheduled">Backup programat</string>
+    <string name="brink_drive_source_sync">Sincronizarea anterioară a bibliotecii Google</string>
+</resources>

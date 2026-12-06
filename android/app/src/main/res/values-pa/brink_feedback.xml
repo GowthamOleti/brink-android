@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ਈਮੇਲ ਰਾਹੀਂ ਫੀਡਬੈਕ ਭੇਜੋ</string>
+    <string name="brink_feedback_email_summary">ਆਪਣੀ ਡਿਵਾਈਸ, ਬਿਲਡ ਅਤੇ ਡਾਇਗਨੌਸਟਿਕਸ ਜੋੜ ਕੇ %1$s ਨੂੰ ਲਿਖੋ</string>
+    <string name="brink_feedback_no_mail_app">ਕੋਈ ਈਮੇਲ ਐਪ ਨਹੀਂ ਮਿਲੀ। %1$s ਨੂੰ ਲਿਖੋ</string>
+    <string name="brink_feedback_send">ਫੀਡਬੈਕ ਭੇਜੋ</string>
+    <string name="brink_feedback_shake_body">ਤੁਸੀਂ ਕੀ ਕਰ ਰਹੇ ਸੀ, ਇਸ ਬਾਰੇ Brink ਟੀਮ ਨੂੰ ਈਮੇਲ ਕਰੋ। ਤੁਹਾਡੀ ਡਿਵਾਈਸ, ਐਪ ਬਿਲਡ ਅਤੇ ਡਾਇਗਨੌਸਟਿਕਸ ਫ਼ਾਈਲ ਤੁਹਾਡੇ ਲਈ ਆਪਣੇ-ਆਪ ਜੁੜ ਜਾਂਦੀ ਹੈ। ਤੁਸੀਂ ਸੈਟਿੰਗਾਂ → ਮਦਦ ਅਤੇ ਫੀਡਬੈਕ ਵਿੱਚ ਹਿਲਾਉਣਾ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="brink_feedback_shake_setting">ਫੀਡਬੈਕ ਭੇਜਣ ਲਈ ਹਿਲਾਓ</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ਖੁੱਲ੍ਹੀ ਹੋਣ \'ਤੇ ਫ਼ੋਨ ਹਿਲਾ ਕੇ ਟੀਮ ਨੂੰ ਈਮੇਲ ਕਰੋ</string>
+    <string name="brink_feedback_shake_title">ਫੀਡਬੈਕ ਭੇਜਣੀ ਹੈ?</string>
+</resources>

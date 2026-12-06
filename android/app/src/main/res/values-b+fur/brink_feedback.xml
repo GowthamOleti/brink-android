@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Mandâ un parê?</string>
+    <string name="brink_feedback_shake_body">Scrîf al grup di Brink su ce che tu stavis fasint. Il to dispositîf, la version de app e un file di diagnostiche a vegnin zontâts par te. Tu puedis disativâ il scorliment in Impostazions → Jutori e opinions.</string>
+    <string name="brink_feedback_send">Mande un parê</string>
+    <string name="brink_feedback_email">Parê par e-mail</string>
+    <string name="brink_feedback_email_summary">Scrîf a %1$s cul to dispositîf, version e diagnostiche zontâts</string>
+    <string name="brink_feedback_shake_setting">Scorle par mandâ un parê</string>
+    <string name="brink_feedback_shake_setting_summary">Scorle il telefon cuant che Brink al è viert par scrivi al grup</string>
+    <string name="brink_feedback_no_mail_app">Nissune app di e-mail cjatade. Scrîf a %1$s</string>
+</resources>

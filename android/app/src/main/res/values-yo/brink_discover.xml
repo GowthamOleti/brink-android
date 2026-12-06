@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Pa ẹka kuro</string>
+    <string name="brink_discover_featured">Ti a ṣe afihan</string>
+    <string name="brink_discover_most_popular">Olokiki julọ ni %1$s</string>
+    <string name="brink_discover_select_region">Yan agbegbe akoonu</string>
+    <string name="brink_discover_show_all">Fi gbogbo rẹ han</string>
+    <string name="brink_discover_trending">Ti n gbajumọ</string>
+</resources>

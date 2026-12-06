@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">ನಿಮಗೆ ಬೇಕಾದಾಗ ನಕಲನ್ನು ಉಳಿಸಿ, ಅಥವಾ ಮರುಸ್ಥಾಪಿಸಲು ಉಳಿಸಿದ ಆವೃತ್ತಿಯನ್ನು ಆರಿಸಿ.</string>
+    <string name="brink_drive_connected">ಡ್ರೈವ್ ಸಂಪರ್ಕಗೊಂಡಿದೆ</string>
+    <string name="brink_drive_not_connected">ಡ್ರೈವ್ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ</string>
+    <string name="brink_drive_saved_versions">ಉಳಿಸಿದ ಆವೃತ್ತಿಗಳು</string>
+    <string name="brink_drive_source_drive">Google Drive ಬ್ಯಾಕ್ ಅಪ್</string>
+    <string name="brink_drive_source_manual">ಹಸ್ತಚಾಲಿತ ಬ್ಯಾಕ್ ಅಪ್</string>
+    <string name="brink_drive_source_scheduled">ನಿಗದಿತ ಬ್ಯಾಕ್ ಅಪ್</string>
+    <string name="brink_drive_source_sync">ಹಿಂದಿನ Google ಲೈಬ್ರರಿ ಸಿಂಕ್</string>
+    <string name="brink_drive_disconnect_detail">ಉಳಿಸಿದ ಆವೃತ್ತಿಗಳು Google Drive ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
+</resources>

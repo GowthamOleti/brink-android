@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Sáddet máhcahaga?</string>
+    <string name="brink_feedback_shake_body">Sádde Brink-joavkui e-poastta das maid barggahit. Du reaidu, appa-vuolggahus ja diagnostihkkafiillas lasihuvvojit iešguđet. Sáhtát gidđat rihkkuma Ásahusain → Veahkki ja máhcahat.</string>
+    <string name="brink_feedback_send">Sádde máhcahat</string>
+    <string name="brink_feedback_email">Sádde máhcahat e-poastta bokte</string>
+    <string name="brink_feedback_email_summary">Čále %1$s dutnje lasihuvvon reaidduin, vuolggahusain ja diagnostihkkain</string>
+    <string name="brink_feedback_shake_setting">Rihkku sáddet máhcahaga</string>
+    <string name="brink_feedback_shake_setting_summary">Rihkku telefovnna dan botta go Brink lea rabas sáddet joavkui e-poastta</string>
+    <string name="brink_feedback_no_mail_app">E-poastaappa ii gávdnon. Čále %1$s</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Nūklauseitī podkasti</string>
+    <string name="brink_stats_daily_average">Dīnys vydaisais</string>
+    <string name="brink_stats_top_shows">Lobokī podkasti</string>
+    <string name="brink_stats_top_shows_kept">Itymā i pagojušajā godā</string>
+    <string name="brink_stats_activity">Klauseišonys aktivitate</string>
+    <string name="brink_stats_current_streak">Itōbreižejuo sērija</string>
+    <string name="brink_stats_best_streak">Lobokuo sērija</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d dīna</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dīnys klauseišona %1$d godā</string>
+    <string name="brink_stats_heatmap_less">Mozuok</string>
+    <string name="brink_stats_heatmap_more">Vairuok</string>
+    <string name="brink_stats_rhythm">Klauseišonys ritms</string>
+    <string name="brink_stats_rhythm_months">Mienši</string>
+    <string name="brink_stats_rhythm_weekdays">Nedēļys dīnys</string>
+    <string name="brink_stats_by_month">Klauseišona pa mienšim</string>
+    <string name="brink_stats_busiest_month">Aizjimtokais mienesis: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Pādejī 12 mienši</string>
+    <string name="brink_stats_rhythm_top_month">Aizjimtokais mienesis</string>
+    <string name="brink_stats_rhythm_top_day">Aizjimtokō dīna</string>
+    <string name="brink_stats_by_weekday">Klauseišona pa nedēļys dīnom</string>
+    <string name="brink_stats_top_weekday">Vysvairuok klauseišonys: %1$s</string>
+    <string name="brink_stats_genres">Kū tu klauseisīs</string>
+    <string name="brink_stats_genres_description">Klauseišona pa žanrim</string>
+    <string name="brink_stats_genre_other">Cyts</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Klauseišonys modelis</string>
+    <string name="brink_stats_pattern_familiar">Pazeistams bolss</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% tovys klauseišonys aizgōja uz %2$s.</string>
+    <string name="brink_stats_pattern_wide">Plaša rotacija</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Tu puorslēdzēs storp %d podkastim, nikod nanūsastōdams pi vīna lobuokō.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Stabils ieradums</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Lobokajā gadejumā tu klauseijēs %d dīnys pēc kōrtys.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Nedēļys golys ritms</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% tovys klauseišonys breida sestdīnā voi svātdīnā.</string>
+    <string name="brink_stats_pattern_week">Cauru nedēļu</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Tu klauseijēs %d dažādas nedēļys dīnys.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s fokuss</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% tovys klauseišonys bejā %2$s.</string>
+    <string name="brink_stats_pattern_long">Garōs formys sezona</string>
+    <string name="brink_stats_pattern_long_detail">%1$s klauseišonys, i tys vēļ turpynojās.</string>
+    <string name="brink_stats_pattern_shape">Vēļ veidojās</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">Pagaidom %2$s, %1$d podkastūs.</item>
+    </plurals>
+</resources>

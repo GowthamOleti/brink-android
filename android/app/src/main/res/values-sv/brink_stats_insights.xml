@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Lyssningsaktivitet</string>
+    <string name="brink_stats_best_streak">Längsta följd</string>
+    <string name="brink_stats_busiest_month">Mest lyssnat: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Lyssning per månad</string>
+    <string name="brink_stats_by_weekday">Lyssning per veckodag</string>
+    <string name="brink_stats_current_streak">Nuvarande följd</string>
+    <string name="brink_stats_daily_average">Dagligt snitt</string>
+    <string name="brink_stats_genre_other">Övrigt</string>
+    <string name="brink_stats_genre_percent">%1$d %%</string>
+    <string name="brink_stats_genres">Det du lyssnar på</string>
+    <string name="brink_stats_genres_description">Lyssning per genre</string>
+    <string name="brink_stats_heatmap_description">Daglig lyssning under %1$d</string>
+    <string name="brink_stats_heatmap_less">Mindre</string>
+    <string name="brink_stats_heatmap_more">Mer</string>
+    <string name="brink_stats_last_12_months">Senaste 12 månaderna</string>
+    <string name="brink_stats_pattern">Lyssningsmönster</string>
+    <string name="brink_stats_pattern_familiar">En välbekant röst</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d %% av din lyssning gick till %2$s.</string>
+    <string name="brink_stats_pattern_genre">Fokus på %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d %% av din lyssning var %2$s.</string>
+    <string name="brink_stats_pattern_long">En säsong av långa avsnitt</string>
+    <string name="brink_stats_pattern_long_detail">%1$s lyssning, och räknar fortfarande.</string>
+    <string name="brink_stats_pattern_shape">Tar form</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s hittills, fördelat på %1$d podcast.</item>
+        <item quantity="other">%2$s hittills, fördelat på %1$d podcaster.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">En stadig vana</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Som bäst lyssnade du %d dag i rad.</item>
+        <item quantity="other">Som bäst lyssnade du %d dagar i rad.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Hela veckan</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Du lyssnade %d dag i veckan.</item>
+        <item quantity="other">Du lyssnade på %d olika dagar i veckan.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">En helgrytm</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d %% av din lyssning skedde på en lördag eller söndag.</string>
+    <string name="brink_stats_pattern_wide">Brett urval</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Du hoppade mellan %d podcast utan att välja en favorit.</item>
+        <item quantity="other">Du hoppade mellan %d podcaster utan att välja en favorit.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Lyssningsrytm</string>
+    <string name="brink_stats_rhythm_months">Månader</string>
+    <string name="brink_stats_rhythm_top_day">Mest lyssnade dag</string>
+    <string name="brink_stats_rhythm_top_month">Mest lyssnade månad</string>
+    <string name="brink_stats_rhythm_weekdays">Veckodagar</string>
+    <string name="brink_stats_shows_listened">Lyssnade podcaster</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagar</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Mest lyssnade podcaster</string>
+    <string name="brink_stats_top_shows_kept">Under det här och förra året</string>
+    <string name="brink_stats_top_weekday">Mest lyssning på %1$s</string>
+</resources>

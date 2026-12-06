@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Więcej programów</string>
+    <string name="brink_feed_password_body">Brink przechowuje te dane tylko na tym telefonie i wysyła je wyłącznie do: %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink nie mógł zapisać hasła. Spróbuj ponownie.</string>
+    <string name="brink_feed_password_password">Hasło</string>
+    <string name="brink_feed_password_rejected">Nazwa użytkownika lub hasło są nieprawidłowe. Sprawdź je i spróbuj ponownie.</string>
+    <string name="brink_feed_password_required">Wymagane hasło</string>
+    <string name="brink_feed_password_required_body">Ten kanał jest chroniony hasłem. Zaloguj się nazwą użytkownika i hasłem otrzymanymi od wydawcy.</string>
+    <string name="brink_feed_password_sign_in">Zaloguj się</string>
+    <string name="brink_feed_password_title">Zaloguj się do tego kanału</string>
+    <string name="brink_feed_password_username">Nazwa użytkownika</string>
+    <string name="brink_link_add">Dodaj</string>
+    <string name="brink_link_add_failed">Nie udało się dodać tego linku</string>
+    <string name="brink_link_adding">Dodawanie…</string>
+    <string name="brink_link_finding_show">Szukanie programu…</string>
+    <string name="brink_link_finding_youtube">Szukanie programu z YouTube…</string>
+    <string name="brink_link_not_followable">To nie wygląda na link, który Brink może obserwować.</string>
+    <string name="brink_link_offline">Połącz się z siecią i spróbuj tego linku ponownie.</string>
+    <string name="brink_link_open">Otwórz</string>
+    <string name="brink_link_save_failed">Brink nie mógł zapisać tej obserwacji. Spróbuj ponownie.</string>
+    <string name="brink_link_unreachable">Pod tym linkiem nie ma nic do odczytania. Sprawdź go i spróbuj ponownie.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Wyniki dla „%1$s”</string>
+    <string name="brink_search_ticker_rss">Dodaj link RSS</string>
+    <string name="brink_search_ticker_shows">Szukaj programów</string>
+    <string name="brink_search_ticker_spoken">Szukaj programów, dodaj link RSS lub link YouTube</string>
+    <string name="brink_search_ticker_youtube">Dodaj link YouTube</string>
+    <string name="brink_search_top_result">Najlepszy wynik</string>
+    <string name="brink_search_use_spelling">Użyj tego</string>
+    <string name="brink_youtube_add_failed">Nie udało się dodać tego programu z YouTube</string>
+    <string name="brink_youtube_daily_limit">Spróbuj ponownie później.</string>
+    <string name="brink_youtube_daily_limit_title">Dodawanie z YouTube jest chwilowo niedostępne</string>
+    <string name="brink_youtube_in_progress">Brink wciąż szuka tego programu. Spróbuj za chwilę.</string>
+    <string name="brink_youtube_load_failed">Nie udało się wczytać tego linku YouTube</string>
+    <string name="brink_youtube_not_found">Sprawdź link lub wklej inny link do kanału YouTube.</string>
+    <string name="brink_youtube_offline">Połącz się z siecią i spróbuj tego linku YouTube ponownie.</string>
+    <string name="brink_youtube_player_close">Zamknij wideo</string>
+    <string name="brink_youtube_player_error">Tego wideo nie można odtworzyć w Brink.</string>
+    <string name="brink_youtube_player_open_app">Otwórz w YouTube</string>
+    <string name="brink_youtube_rate_limited">Zbyt wiele wyszukiwań YouTube w krótkim czasie. Poczekaj kilka minut i spróbuj ponownie.</string>
+    <string name="brink_youtube_unavailable_now">YouTube jest chwilowo niedostępny. Spróbuj za chwilę.</string>
+    <string name="brink_youtube_up_next_unsupported">Filmy YouTube odtwarzają się na własnej stronie, więc nie mogą trafić do Następne.</string>
+</resources>

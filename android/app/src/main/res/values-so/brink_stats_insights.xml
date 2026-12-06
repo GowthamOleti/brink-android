@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Bandhigyada la dhageystay</string>
+    <string name="brink_stats_daily_average">Celceliska maalinlaha ah</string>
+    <string name="brink_stats_top_shows">Bandhigyada ugu sarreeya</string>
+    <string name="brink_stats_top_shows_kept">Sannadkan iyo kii hore</string>
+    <string name="brink_stats_activity">Dhaqdhaqaaqa dhageysiga</string>
+    <string name="brink_stats_current_streak">Silsiladda hadda</string>
+    <string name="brink_stats_best_streak">Silsiladda ugu fiican</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d maalin</item>
+        <item quantity="other">%d maalmood</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dhageysiga maalinlaha ah ee %1$d</string>
+    <string name="brink_stats_heatmap_less">Wax yar</string>
+    <string name="brink_stats_heatmap_more">Wax badan</string>
+    <string name="brink_stats_rhythm">Hab-dhaqanka dhageysiga</string>
+    <string name="brink_stats_rhythm_months">Bilaha</string>
+    <string name="brink_stats_rhythm_weekdays">Maalmaha toddobaadka</string>
+    <string name="brink_stats_by_month">Dhageysiga bishiiba</string>
+    <string name="brink_stats_busiest_month">Bisha ugu mashquulka badan: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12-kii bilood ee la soo dhaafay</string>
+    <string name="brink_stats_rhythm_top_month">Bisha ugu mashquulka badan</string>
+    <string name="brink_stats_rhythm_top_day">Maalinta ugu mashquulka badan</string>
+    <string name="brink_stats_by_weekday">Dhageysiga maalinta toddobaadka</string>
+    <string name="brink_stats_top_weekday">Dhageysiga ugu badan %1$s</string>
+    <string name="brink_stats_genres">Waxa aad dhageysato</string>
+    <string name="brink_stats_genres_description">Dhageysiga nooc kasta</string>
+    <string name="brink_stats_genre_other">Kuwa kale</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Qaabka dhageysiga</string>
+    <string name="brink_stats_pattern_familiar">Cod aad la qabsatay</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% dhageysigaaga waxay u tagtay %2$s.</string>
+    <string name="brink_stats_pattern_wide">Wareeg ballaaran</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Waxaad u dhex dhaqaaqday %d bandhig adigoo aan dooran mid aad ugu jeceshahay.</item>
+        <item quantity="other">Waxaad u dhex dhaqaaqday %d bandhigyo adigoo aan dooran mid aad ugu jeceshahay.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Caado deggan</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Marka aad ugu fiicneyd, waxaad dhageysatay %d maalin oo isku xigta.</item>
+        <item quantity="other">Marka aad ugu fiicneyd, waxaad dhageysatay %d maalmood oo isku xigta.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Hab-dhaqan dhammaadka toddobaadka</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% dhageysigaaga waxay ku dhacday Sabti ama Axad.</string>
+    <string name="brink_stats_pattern_week">Toddobaadka oo dhan</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Waxaad dhageysatay %d maalin oo toddobaadka ka mid ah.</item>
+        <item quantity="other">Waxaad dhageysatay %d maalmood oo kala duwan oo toddobaadka ah.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Diirada %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% dhageysigaaga waxay ahayd %2$s.</string>
+    <string name="brink_stats_pattern_long">Xilli dheer</string>
+    <string name="brink_stats_pattern_long_detail">%1$s dhageysi ah, wuuna sii socdaa.</string>
+    <string name="brink_stats_pattern_shape">Weli qaab ayuu qaadanayaa</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s ilaa hadda, oo ku dhex yaal %1$d bandhig.</item>
+        <item quantity="other">%2$s ilaa hadda, oo ku dhex yaal %1$d bandhigyo.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Envia comentaris per correu</string>
+    <string name="brink_feedback_email_summary">Escriu a %1$s amb el teu dispositiu, la versió i els diagnòstics afegits</string>
+    <string name="brink_feedback_no_mail_app">No s’ha trobat cap aplicació de correu. Escriu a %1$s</string>
+    <string name="brink_feedback_send">Envia comentaris</string>
+    <string name="brink_feedback_shake_body">Escriu a l’equip de Brink sobre què feies. El teu dispositiu, la versió de l’aplicació i un fitxer de diagnòstic s’afegeixen automàticament. Pots desactivar el gest de sacsejar a Configuració → Ajuda i comentaris.</string>
+    <string name="brink_feedback_shake_setting">Sacseja per enviar comentaris</string>
+    <string name="brink_feedback_shake_setting_summary">Sacseja el telèfon mentre Brink és obert per escriure a l’equip</string>
+    <string name="brink_feedback_shake_title">Vols enviar comentaris?</string>
+</resources>

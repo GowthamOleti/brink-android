@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Aktivitas ngrungokake</string>
+    <string name="brink_stats_best_streak">Runtutan paling apik</string>
+    <string name="brink_stats_busiest_month">Sasi paling sibuk: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Ngrungokake saben sasi</string>
+    <string name="brink_stats_by_weekday">Ngrungokake saben dina</string>
+    <string name="brink_stats_current_streak">Runtutan saiki</string>
+    <string name="brink_stats_daily_average">Rata-rata saben dina</string>
+    <string name="brink_stats_genre_other">Liyane</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Sing sampeyan rungokake</string>
+    <string name="brink_stats_genres_description">Ngrungokake miturut genre</string>
+    <string name="brink_stats_heatmap_description">Ngrungokake saben dina ing %1$d</string>
+    <string name="brink_stats_heatmap_less">Luwih sithik</string>
+    <string name="brink_stats_heatmap_more">Luwih akeh</string>
+    <string name="brink_stats_last_12_months">12 sasi pungkasan</string>
+    <string name="brink_stats_pattern">Pola ngrungokake</string>
+    <string name="brink_stats_pattern_familiar">Swara sing wis akrab</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% ngrungokakmu kanggo %2$s.</string>
+    <string name="brink_stats_pattern_genre">Fokus %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% ngrungokakmu yaiku %2$s.</string>
+    <string name="brink_stats_pattern_long">Musim sing dawa</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ngrungokake, lan isih terus nambah.</string>
+    <string name="brink_stats_pattern_shape">Isih mbentuk</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s nganti saiki, saka %1$d acara.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Pakulinan sing mantep</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Nalika paling apik, sampeyan ngrungokake %d dina urut-urutan.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Sajrone sepekan</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Sampeyan ngrungokake ing %d dina beda sajrone sepekan.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Irama akhir pekan</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% ngrungokakmu tiba ing dina Setu utawa Minggu.</string>
+    <string name="brink_stats_pattern_wide">Rotasi sing jembar</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Sampeyan pindhah-pindhah ing antarane %d acara tanpa nemtokake favorit.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Irama ngrungokake</string>
+    <string name="brink_stats_rhythm_months">Sasi</string>
+    <string name="brink_stats_rhythm_top_day">Dina paling sibuk</string>
+    <string name="brink_stats_rhythm_top_month">Sasi paling sibuk</string>
+    <string name="brink_stats_rhythm_weekdays">Dina kerja</string>
+    <string name="brink_stats_shows_listened">Acara sing dirungokake</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d dina</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Acara paling dhuwur</string>
+    <string name="brink_stats_top_shows_kept">Sajrone taun iki lan taun kepungkur</string>
+    <string name="brink_stats_top_weekday">Paling akeh ngrungokake ing %1$s</string>
+</resources>

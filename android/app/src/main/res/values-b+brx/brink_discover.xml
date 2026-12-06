@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">नुजाथावनाय</string>
+    <string name="brink_discover_trending">ट्रेन्डिं</string>
+    <string name="brink_discover_most_popular">%1$s आव गासैबो मोजां मोननाय</string>
+    <string name="brink_discover_select_region">खोन्दोनि अन्थु सायख</string>
+    <string name="brink_discover_clear_category">अन्थु बोखार</string>
+    <string name="brink_discover_show_all">गासैबो नुथाय</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Uitgelig</string>
+    <string name="brink_discover_trending">Gewild</string>
+    <string name="brink_discover_most_popular">Gewildste in %1$s</string>
+    <string name="brink_discover_select_region">Kies inhoudstreek</string>
+    <string name="brink_discover_clear_category">Maak kategorie skoon</string>
+    <string name="brink_discover_show_all">Wys alles</string>
+</resources>

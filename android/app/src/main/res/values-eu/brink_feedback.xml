@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Iritzia bidali?</string>
+    <string name="brink_feedback_shake_body">Bidali mezu elektroniko bat Brink taldeari zer egiten ari zinen kontatzeko. Zure gailua, aplikazioaren konpilazioa eta diagnostiko-fitxategi bat automatikoki gehitzen dira. Astindura Ezarpenak → Laguntza eta iritzia atalean desaktiba dezakezu.</string>
+    <string name="brink_feedback_send">Bidali iritzia</string>
+    <string name="brink_feedback_email">Bidali iritzia posta elektronikoz</string>
+    <string name="brink_feedback_email_summary">Idatzi %1$s helbidera, zure gailua, konpilazioa eta diagnostikoak gehituta</string>
+    <string name="brink_feedback_shake_setting">Astindu iritzia bidaltzeko</string>
+    <string name="brink_feedback_shake_setting_summary">Astindu telefonoa Brink irekita dagoenean taldeari mezu elektronikoa bidaltzeko</string>
+    <string name="brink_feedback_no_mail_app">Ez da posta-aplikaziorik aurkitu. Idatzi %1$s helbidera</string>
+</resources>

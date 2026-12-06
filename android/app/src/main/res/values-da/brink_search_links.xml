@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Søg efter podcasts</string>
+    <string name="brink_search_ticker_rss">Tilføj RSS-link</string>
+    <string name="brink_search_ticker_youtube">Tilføj YouTube-link</string>
+    <string name="brink_search_ticker_spoken">Søg efter podcasts, tilføj et RSS-link, eller tilføj et YouTube-link</string>
+    <string name="brink_link_finding_show">Finder podcast…</string>
+    <string name="brink_link_finding_youtube">Finder YouTube-podcast…</string>
+    <string name="brink_link_add">Tilføj</string>
+    <string name="brink_link_open">Åbn</string>
+    <string name="brink_link_adding">Tilføjer…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Dette link kunne ikke tilføjes</string>
+    <string name="brink_link_not_followable">Det ligner ikke et link, Brink kan følge.</string>
+    <string name="brink_link_unreachable">Der er intet læsbart på det link. Tjek det, og prøv igen.</string>
+    <string name="brink_link_offline">Opret forbindelse igen, og prøv derefter dette link igen.</string>
+    <string name="brink_link_save_failed">Brink kunne ikke gemme denne følgning. Prøv igen.</string>
+    <string name="brink_feed_password_required">Adgangskode påkrævet</string>
+    <string name="brink_feed_password_required_body">Dette feed er beskyttet med adgangskode. Log ind med det brugernavn og den adgangskode, udgiveren har givet dig.</string>
+    <string name="brink_feed_password_sign_in">Log ind</string>
+    <string name="brink_feed_password_title">Log ind på dette feed</string>
+    <string name="brink_feed_password_body">Brink gemmer disse kun på denne telefon og sender dem kun til %1$s.</string>
+    <string name="brink_feed_password_username">Brugernavn</string>
+    <string name="brink_feed_password_password">Adgangskode</string>
+    <string name="brink_feed_password_rejected">Det brugernavn og den adgangskode virkede ikke. Tjek dem, og prøv igen.</string>
+    <string name="brink_feed_password_not_saved">Brink kunne ikke gemme adgangskoden. Prøv igen.</string>
+    <string name="brink_youtube_load_failed">Dette YouTube-link kunne ikke indlæses</string>
+    <string name="brink_youtube_add_failed">Denne YouTube-podcast kunne ikke tilføjes</string>
+    <string name="brink_youtube_daily_limit_title">Tilføjelse fra YouTube er midlertidigt utilgængelig</string>
+    <string name="brink_youtube_daily_limit">Prøv igen senere.</string>
+    <string name="brink_youtube_rate_limited">For mange YouTube-opslag på kort tid. Vent et par minutter, og prøv igen.</string>
+    <string name="brink_youtube_in_progress">Brink er stadig ved at slå denne podcast op. Prøv igen om et øjeblik.</string>
+    <string name="brink_youtube_not_found">Tjek linket, eller indsæt et andet YouTube-kanallink.</string>
+    <string name="brink_youtube_unavailable_now">YouTube er midlertidigt utilgængelig. Prøv igen om et øjeblik.</string>
+    <string name="brink_youtube_offline">Opret forbindelse igen, og prøv derefter dette YouTube-link igen.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-videoer afspilles på deres egen side, så de kan ikke komme i Kø.</string>
+    <string name="brink_youtube_player_close">Luk video</string>
+    <string name="brink_youtube_player_error">Denne video kan ikke afspilles i Brink.</string>
+    <string name="brink_youtube_player_open_app">Åbn i YouTube</string>
+    <string name="brink_search_top_result">Topresultat</string>
+    <string name="brink_search_showing_for">Viser resultater for “%1$s”</string>
+    <string name="brink_search_use_spelling">Brug denne</string>
+    <string name="brink_design_search_more_shows">Flere podcasts</string>
+</resources>

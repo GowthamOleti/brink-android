@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">नोंथाङा सोलोंनाय सुफुंआव कपि सेभ खालाम, मोनसे सेभ खालामनाय संस्करणखौ फिन गायस\'नो सायख।</string>
+    <string name="brink_drive_connected">Drive सुजुनाय दं</string>
+    <string name="brink_drive_not_connected">Drive सुजुनाय गैया</string>
+    <string name="brink_drive_saved_versions">सेभ खालामनाय संस्करणफोर</string>
+    <string name="brink_drive_source_drive">Google Drive बेक आप</string>
+    <string name="brink_drive_source_manual">गोदानजों बेक आप</string>
+    <string name="brink_drive_source_scheduled">थानाय सुफुंनि बेक आप</string>
+    <string name="brink_drive_source_sync">उदैनि Google बिजाब बुथुमसालि सिंक</string>
+    <string name="brink_drive_disconnect_detail">सेभ खालामनाय संस्करणफोर Google Drive आव बांसिन।</string>
+</resources>

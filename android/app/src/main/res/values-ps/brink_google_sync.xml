@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">ډرایو وصل دی</string>
+    <string name="brink_drive_disconnect_detail">خوندي شوې نسخې به په Google Drive کې پاتې شي.</string>
+    <string name="brink_drive_manual_detail">هر وخت چې وغواړئ یوه کاپي خوندي کړئ، یا د بیا رغونې لپاره یوه خوندي شوې نسخه وټاکئ.</string>
+    <string name="brink_drive_not_connected">ډرایو پرې دی</string>
+    <string name="brink_drive_saved_versions">خوندي شوې نسخې</string>
+    <string name="brink_drive_source_drive">د Google Drive بیک اپ</string>
+    <string name="brink_drive_source_manual">لاسي بیک اپ</string>
+    <string name="brink_drive_source_scheduled">مهالویش شوی بیک اپ</string>
+    <string name="brink_drive_source_sync">د Google کتابتون پخوانۍ همغږي</string>
+</resources>

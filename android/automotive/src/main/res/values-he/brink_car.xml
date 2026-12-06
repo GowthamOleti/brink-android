@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">סנכרון ספריית Google אינו זמין בגרסה זו.</string>
+    <string name="brink_car_sync_description">השתמשו באותו חשבון Google כמו בטלפון כדי לסנכרן את הפודקאסטים, רשימות ההשמעה והתקדמות ההאזנה.</string>
+    <string name="brink_car_opml_link">קישור HTTPS לקובץ OPML</string>
+</resources>

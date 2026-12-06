@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Roghnaithe</string>
+    <string name="brink_discover_trending">Ag treochtáil</string>
+    <string name="brink_discover_most_popular">Is mó éilimh i %1$s</string>
+    <string name="brink_discover_select_region">Roghnaigh réigiún an ábhair</string>
+    <string name="brink_discover_clear_category">Glan an chatagóir</string>
+    <string name="brink_discover_show_all">Taispeáin uile</string>
+</resources>

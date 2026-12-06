@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">शो माले</string>
+    <string name="brink_search_ticker_rss">RSS लिङ्क तयादिसं</string>
+    <string name="brink_search_ticker_youtube">YouTube लिङ्क तयादिसं</string>
+    <string name="brink_search_ticker_spoken">शो माले, RSS लिङ्क तयादिसं अथवा YouTube लिङ्क तयादिसं</string>
+    <string name="brink_link_finding_show">शो माला च्वना…</string>
+    <string name="brink_link_finding_youtube">YouTube शो माला च्वना…</string>
+    <string name="brink_link_add">तये</string>
+    <string name="brink_link_open">चाये</string>
+    <string name="brink_link_adding">तया च्वना…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">थ्व लिङ्क तये मफुत</string>
+    <string name="brink_link_not_followable">थ्व Brinkं फलो यायेफुगु लिङ्क थें मचाः।</string>
+    <string name="brink_link_unreachable">व लिङ्कय् ब्वनेफुगु छुं मदु। स्वयाः हानं कुतः यादिसं।</string>
+    <string name="brink_link_offline">हानं ज्वनादिसं, अले थ्व लिङ्क हानं कुतः यादिसं।</string>
+    <string name="brink_link_save_failed">Brinkं थ्व फलो सेभ यायेमफुत। हानं कुतः यादिसं।</string>
+    <string name="brink_feed_password_required">पासवर्ड माः</string>
+    <string name="brink_feed_password_required_body">थ्व फिड पासवर्डं सुरक्षित दु। प्रकाशकं बियादीगु युजरनेम व पासवर्डं साइन इन यादिसं।</string>
+    <string name="brink_feed_password_sign_in">साइन इन या</string>
+    <string name="brink_feed_password_title">थ्व फिडय् साइन इन या</string>
+    <string name="brink_feed_password_body">Brinkं थ्व फुक्क थ्व फोनय् जक तइ व %1$s यात जक छ्वइ।</string>
+    <string name="brink_feed_password_username">युजरनेम</string>
+    <string name="brink_feed_password_password">पासवर्ड</string>
+    <string name="brink_feed_password_rejected">व युजरनेम व पासवर्ड ज्या मजू। स्वयाः हानं कुतः यादिसं।</string>
+    <string name="brink_feed_password_not_saved">Brinkं पासवर्ड सेभ यायेमफुत। हानं कुतः यादिसं।</string>
+    <string name="brink_youtube_load_failed">थ्व YouTube लिङ्क लोड जुइ मफुत</string>
+    <string name="brink_youtube_add_failed">थ्व YouTube शो तये मफुत</string>
+    <string name="brink_youtube_daily_limit_title">YouTube तयेगु आः अल्पकालया निंतिं उपलब्ध मदु</string>
+    <string name="brink_youtube_daily_limit">लिपा हानं कुतः यादिसं।</string>
+    <string name="brink_youtube_rate_limited">म्हो ईकिइ YouTubeय् तसकं माले जुल। छुं मिनेट पियाच्वनाः हानं कुतः यादिसं।</string>
+    <string name="brink_youtube_in_progress">Brinkं आः थ्व शो माला च्वन। छुं ईलिपा हानं कुतः यादिसं।</string>
+    <string name="brink_youtube_not_found">लिङ्क स्वयादिसं अथवा YouTube च्यानलया मेगु लिङ्क पेस्ट यादिसं।</string>
+    <string name="brink_youtube_unavailable_now">YouTube आः अल्पकालया निंतिं उपलब्ध मदु। छुं ईलिपा हानं कुतः यादिसं।</string>
+    <string name="brink_youtube_offline">हानं ज्वनादिसं, अले थ्व YouTube लिङ्क हानं कुतः यादिसं।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube भिडियो थःगु हे पानाय् प्ले जुइ, उकिं Up Nextय् तये मफु।</string>
+    <string name="brink_youtube_player_close">भिडियो तिना</string>
+    <string name="brink_youtube_player_error">थ्व भिडियो Brinkय् प्ले जुइ मफु।</string>
+    <string name="brink_youtube_player_open_app">YouTubeय् चाये</string>
+    <string name="brink_search_top_result">न्ह्यावंगु परिणाम</string>
+    <string name="brink_search_showing_for">“%1$s” या परिणाम क्यनाच्वन</string>
+    <string name="brink_search_use_spelling">थ्व छ्यले</string>
+    <string name="brink_design_search_more_shows">मेगु शो</string>
+</resources>

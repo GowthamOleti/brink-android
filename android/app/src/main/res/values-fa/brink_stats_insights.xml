@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">فعالیت شنیدن</string>
+    <string name="brink_stats_best_streak">بهترین رکورد پیاپی</string>
+    <string name="brink_stats_busiest_month">شلوغ‌ترین ماه: %1$s، %2$s</string>
+    <string name="brink_stats_by_month">شنیدن به تفکیک ماه</string>
+    <string name="brink_stats_by_weekday">شنیدن به تفکیک روز هفته</string>
+    <string name="brink_stats_current_streak">روزهای پیاپی فعلی</string>
+    <string name="brink_stats_daily_average">میانگین روزانه</string>
+    <string name="brink_stats_genre_other">سایر</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">چه چیزی گوش می‌دهید</string>
+    <string name="brink_stats_genres_description">شنیدن به تفکیک ژانر</string>
+    <string name="brink_stats_heatmap_description">شنیدن روزانه در %1$d</string>
+    <string name="brink_stats_heatmap_less">کمتر</string>
+    <string name="brink_stats_heatmap_more">بیشتر</string>
+    <string name="brink_stats_last_12_months">۱۲ ماه گذشته</string>
+    <string name="brink_stats_pattern">الگوی شنیدن</string>
+    <string name="brink_stats_pattern_familiar">یک صدای آشنا</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% از شنیدن شما به %2$s اختصاص داشت.</string>
+    <string name="brink_stats_pattern_genre">تمرکز بر %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% از شنیدن شما %2$s بود.</string>
+    <string name="brink_stats_pattern_long">یک فصل طولانی</string>
+    <string name="brink_stats_pattern_long_detail">%1$s شنیدن، و ادامه دارد.</string>
+    <string name="brink_stats_pattern_shape">هنوز شکل می‌گیرد</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">تا اینجا %2$s، در %1$d پادکست.</item>
+        <item quantity="other">تا اینجا %2$s، در %1$d پادکست.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">عادتی پایدار</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">در بهترین حالت، %d روز پشت سر هم گوش دادید.</item>
+        <item quantity="other">در بهترین حالت، %d روز پشت سر هم گوش دادید.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">در طول هفته</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">در %d روز از هفته گوش دادید.</item>
+        <item quantity="other">در %d روز مختلف از هفته گوش دادید.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ریتم آخر هفته</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% از شنیدن شما در شنبه یا یکشنبه بود.</string>
+    <string name="brink_stats_pattern_wide">چرخش گسترده</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">بین %d پادکست جابه‌جا شدید و روی یکی به‌عنوان مورد علاقه ثابت نماندید.</item>
+        <item quantity="other">بین %d پادکست جابه‌جا شدید و روی یکی به‌عنوان مورد علاقه ثابت نماندید.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">ریتم شنیدن</string>
+    <string name="brink_stats_rhythm_months">ماه‌ها</string>
+    <string name="brink_stats_rhythm_top_day">شلوغ‌ترین روز</string>
+    <string name="brink_stats_rhythm_top_month">شلوغ‌ترین ماه</string>
+    <string name="brink_stats_rhythm_weekdays">روزهای هفته</string>
+    <string name="brink_stats_shows_listened">پادکست‌های شنیده‌شده</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d روز</item>
+        <item quantity="other">%d روز</item>
+    </plurals>
+    <string name="brink_stats_top_shows">برترین پادکست‌ها</string>
+    <string name="brink_stats_top_shows_kept">در امسال و سال گذشته</string>
+    <string name="brink_stats_top_weekday">بیشترین شنیدن در %1$s</string>
+</resources>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Slušani podcasti</string>
+    <string name="brink_stats_daily_average">Dnevni prosjek</string>
+    <string name="brink_stats_top_shows">Najbolji podcasti</string>
+    <string name="brink_stats_top_shows_kept">Ove i prošle godine</string>
+    <string name="brink_stats_activity">Aktivnost slušanja</string>
+    <string name="brink_stats_current_streak">Trenutni niz</string>
+    <string name="brink_stats_best_streak">Najbolji niz</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dan</item>
+        <item quantity="few">%d dana</item>
+        <item quantity="other">%d dana</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dnevno slušanje u %1$d.</string>
+    <string name="brink_stats_heatmap_less">Manje</string>
+    <string name="brink_stats_heatmap_more">Više</string>
+    <string name="brink_stats_rhythm">Ritam slušanja</string>
+    <string name="brink_stats_rhythm_months">Mjeseci</string>
+    <string name="brink_stats_rhythm_weekdays">Dani u sedmici</string>
+    <string name="brink_stats_by_month">Slušanje po mjesecima</string>
+    <string name="brink_stats_busiest_month">Najaktivniji mjesec: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Posljednjih 12 mjeseci</string>
+    <string name="brink_stats_rhythm_top_month">Najaktivniji mjesec</string>
+    <string name="brink_stats_rhythm_top_day">Najaktivniji dan</string>
+    <string name="brink_stats_by_weekday">Slušanje po danima u sedmici</string>
+    <string name="brink_stats_top_weekday">Najviše slušanja: %1$s</string>
+    <string name="brink_stats_genres">Šta slušate</string>
+    <string name="brink_stats_genres_description">Slušanje po žanru</string>
+    <string name="brink_stats_genre_other">Ostalo</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Obrazac slušanja</string>
+    <string name="brink_stats_pattern_familiar">Poznat glas</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% vašeg slušanja otišlo je na %2$s.</string>
+    <string name="brink_stats_pattern_wide">Široka rotacija</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Slušali ste %d podcast, bez određenog omiljenog.</item>
+        <item quantity="few">Prelazili ste među %d podcasta bez omiljenog.</item>
+        <item quantity="other">Prelazili ste među %d podcasta bez omiljenog.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Stabilna navika</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">U najboljem periodu slušali ste %d dan zaredom.</item>
+        <item quantity="few">U najboljem periodu slušali ste %d dana zaredom.</item>
+        <item quantity="other">U najboljem periodu slušali ste %d dana zaredom.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Vikend ritam</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% vašeg slušanja palo je na subotu ili nedjelju.</string>
+    <string name="brink_stats_pattern_week">Tokom sedmice</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Slušali ste %d dan u sedmici.</item>
+        <item quantity="few">Slušali ste %d različita dana u sedmici.</item>
+        <item quantity="other">Slušali ste %d različitih dana u sedmici.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fokus na: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% vašeg slušanja bilo je: %2$s.</string>
+    <string name="brink_stats_pattern_long">Sezona dugih formata</string>
+    <string name="brink_stats_pattern_long_detail">%1$s slušanja, i dalje traje.</string>
+    <string name="brink_stats_pattern_shape">Još se oblikuje</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Dosad %2$s, iz %1$d podcasta.</item>
+        <item quantity="few">Dosad %2$s, iz %1$d podcasta.</item>
+        <item quantity="other">Dosad %2$s, iz %1$d podcasta.</item>
+    </plurals>
+</resources>

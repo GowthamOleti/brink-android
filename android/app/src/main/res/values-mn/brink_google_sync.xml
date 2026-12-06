@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Хүссэн үедээ хуулбар хадгалах эсвэл сэргээх хадгалсан хувилбараа сонгоно уу.</string>
+    <string name="brink_drive_connected">Drive холбогдсон</string>
+    <string name="brink_drive_not_connected">Drive салсан</string>
+    <string name="brink_drive_saved_versions">Хадгалсан хувилбарууд</string>
+    <string name="brink_drive_source_drive">Google Drive-ийн нөөц</string>
+    <string name="brink_drive_source_manual">Гараар хийсэн нөөц</string>
+    <string name="brink_drive_source_scheduled">Товлосон нөөц</string>
+    <string name="brink_drive_source_sync">Google-ийн өмнөх номын сангийн синк</string>
+    <string name="brink_drive_disconnect_detail">Хадгалсан хувилбарууд Google Drive дээр хэвээр үлдэнэ.</string>
+</resources>

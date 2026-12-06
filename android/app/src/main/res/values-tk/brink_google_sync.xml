@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Islän wagtyňyz nusga sakla ýa-da dikeltmek üçin saklanan wersiýany saýla.</string>
+    <string name="brink_drive_connected">Drive birikdirildi</string>
+    <string name="brink_drive_not_connected">Drive aýryldy</string>
+    <string name="brink_drive_saved_versions">Saklanan wersiýalar</string>
+    <string name="brink_drive_source_drive">Google Drive uptiýaçlyk nusgasy</string>
+    <string name="brink_drive_source_manual">El bilen uptiýaçlyk nusga</string>
+    <string name="brink_drive_source_scheduled">Meýilleşdirilen uptiýaçlyk nusga</string>
+    <string name="brink_drive_source_sync">Öňki Google kitaphana sinhronizasiýasy</string>
+    <string name="brink_drive_disconnect_detail">Saklanan wersiýalar Google Drive-da galar.</string>
+</resources>

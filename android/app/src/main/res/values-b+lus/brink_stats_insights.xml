@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Show ngaithla tawh</string>
+    <string name="brink_stats_daily_average">Ni tin average</string>
+    <string name="brink_stats_top_shows">Show hming ber</string>
+    <string name="brink_stats_top_shows_kept">Kum hi leh kum liam tawh chhung</string>
+    <string name="brink_stats_activity">Ngaihthlak hmalakna</string>
+    <string name="brink_stats_current_streak">Streak tunlai</string>
+    <string name="brink_stats_best_streak">Streak tha ber</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">Ni %d</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d-a ni tin ngaihthlak</string>
+    <string name="brink_stats_heatmap_less">Tlem</string>
+    <string name="brink_stats_heatmap_more">Tam</string>
+    <string name="brink_stats_rhythm">Ngaihthlak rhythm</string>
+    <string name="brink_stats_rhythm_months">Thla</string>
+    <string name="brink_stats_rhythm_weekdays">Ni</string>
+    <string name="brink_stats_by_month">Thla tin ngaihthlak</string>
+    <string name="brink_stats_busiest_month">Thla buai ber: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Thla 12 liam tawh</string>
+    <string name="brink_stats_rhythm_top_month">Thla buai ber</string>
+    <string name="brink_stats_rhythm_top_day">Ni buai ber</string>
+    <string name="brink_stats_by_weekday">Ni tin ngaihthlak</string>
+    <string name="brink_stats_top_weekday">%1$s-ah ngaihthlak a tam ber</string>
+    <string name="brink_stats_genres">I ngaihthlak</string>
+    <string name="brink_stats_genres_description">Genre ngaihthlak</string>
+    <string name="brink_stats_genre_other">Dang</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Ngaihthlak pattern</string>
+    <string name="brink_stats_pattern_familiar">Aw hre tawh</string>
+    <string name="brink_stats_pattern_familiar_detail">I ngaihthlak %1$d%% hi %2$s-ah a kal.</string>
+    <string name="brink_stats_pattern_wide">Rotation zau</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Show duh ber hmuh loin show %d i tlan.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Dan nghet</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">I tha ber lai-ah ni %d zel i ngaihthla.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Weekend rhythm</string>
+    <string name="brink_stats_pattern_weekend_detail">I ngaihthlak %1$d%% hi Thawhlehni emaw Pathianni-ah a tla.</string>
+    <string name="brink_stats_pattern_week">Zirtawpni khat chhung</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Zirtawpni khat chhung ni %d i ngaihthla.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s focus</string>
+    <string name="brink_stats_pattern_genre_detail">I ngaihthlak %1$d%% hi %2$s a ni.</string>
+    <string name="brink_stats_pattern_long">Season sei</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ngaihthlak, a la chhunzawm mek.</string>
+    <string name="brink_stats_pattern_shape">La lan chhuak mek</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">Show %1$d-ah %2$s a thleng tawh.</item>
+    </plurals>
+</resources>

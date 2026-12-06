@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Bilatu saioak</string>
+    <string name="brink_search_ticker_rss">Gehitu RSS esteka</string>
+    <string name="brink_search_ticker_youtube">Gehitu YouTube esteka</string>
+    <string name="brink_search_ticker_spoken">Bilatu saioak, gehitu RSS esteka bat edo gehitu YouTube esteka bat</string>
+    <string name="brink_link_finding_show">Saioa bilatzen…</string>
+    <string name="brink_link_finding_youtube">YouTube saioa bilatzen…</string>
+    <string name="brink_link_add">Gehitu</string>
+    <string name="brink_link_open">Ireki</string>
+    <string name="brink_link_adding">Gehitzen…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Ezin izan da esteka hau gehitu</string>
+    <string name="brink_link_not_followable">Hori ez dirudi Brink-ek jarrai dezakeen esteka bat.</string>
+    <string name="brink_link_unreachable">Ez dago irakurtzeko ezer esteka horretan. Egiaztatu eta saiatu berriro.</string>
+    <string name="brink_link_offline">Konektatu berriro eta saiatu esteka hau berriro.</string>
+    <string name="brink_link_save_failed">Brink-ek ezin izan du jarraipen hau gorde. Saiatu berriro.</string>
+    <string name="brink_feed_password_required">Pasahitza beharrezkoa</string>
+    <string name="brink_feed_password_required_body">Jario hau pasahitzez babestuta dago. Hasi saioa argitaratzaileak eman dizun erabiltzaile-izen eta pasahitzarekin.</string>
+    <string name="brink_feed_password_sign_in">Hasi saioa</string>
+    <string name="brink_feed_password_title">Hasi saioa jario honetan</string>
+    <string name="brink_feed_password_body">Brink-ek telefono honetan soilik gordetzen ditu, eta %1$s(r)i soilik bidaltzen dizkio.</string>
+    <string name="brink_feed_password_username">Erabiltzaile-izena</string>
+    <string name="brink_feed_password_password">Pasahitza</string>
+    <string name="brink_feed_password_rejected">Erabiltzaile-izen eta pasahitz horiek ez dute funtzionatu. Egiaztatu eta saiatu berriro.</string>
+    <string name="brink_feed_password_not_saved">Brink-ek ezin izan du pasahitza gorde. Saiatu berriro.</string>
+    <string name="brink_youtube_load_failed">Ezin izan da YouTube esteka hau kargatu</string>
+    <string name="brink_youtube_add_failed">Ezin izan da YouTube saio hau gehitu</string>
+    <string name="brink_youtube_daily_limit_title">YouTube gehiketak ez daude erabilgarri aldi baterako</string>
+    <string name="brink_youtube_daily_limit">Saiatu berriro geroago.</string>
+    <string name="brink_youtube_rate_limited">YouTube bilaketa gehiegi denbora laburrean. Itxaron minutu batzuk eta saiatu berriro.</string>
+    <string name="brink_youtube_in_progress">Brink oraindik saio hau bilatzen ari da. Saiatu berriro une batean.</string>
+    <string name="brink_youtube_not_found">Egiaztatu esteka edo itsatsi YouTube kanal baten beste esteka bat.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ez dago erabilgarri aldi baterako. Saiatu berriro une batean.</string>
+    <string name="brink_youtube_offline">Konektatu berriro eta saiatu YouTube esteka hau berriro.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube bideoak beren orrian erreproduzitzen dira, beraz ezin dira Hurrengoa zerrendan sartu.</string>
+    <string name="brink_youtube_player_close">Itxi bideoa</string>
+    <string name="brink_youtube_player_error">Bideo hau ezin da Brink-en erreproduzitu.</string>
+    <string name="brink_youtube_player_open_app">Ireki YouTube-n</string>
+    <string name="brink_search_top_result">Emaitza nagusia</string>
+    <string name="brink_search_showing_for">“%1$s” bilaketaren emaitzak erakusten</string>
+    <string name="brink_search_use_spelling">Erabili hau</string>
+    <string name="brink_design_search_more_shows">Saio gehiago</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Сунушталган</string>
+    <string name="brink_discover_trending">Тренддер</string>
+    <string name="brink_discover_most_popular">%1$s ичинде эң популярдуу</string>
+    <string name="brink_discover_select_region">Контент аймагын тандаңыз</string>
+    <string name="brink_discover_clear_category">Категорияны тазалоо</string>
+    <string name="brink_discover_show_all">Баарын көрсөтүү</string>
+</resources>

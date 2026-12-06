@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">更多节目</string>
+    <string name="brink_feed_password_body">Brink 仅将这些信息保存在这部手机上，并且只会发送给 %1$s。</string>
+    <string name="brink_feed_password_not_saved">Brink 无法保存密码。请重试。</string>
+    <string name="brink_feed_password_password">密码</string>
+    <string name="brink_feed_password_rejected">用户名或密码不正确。请检查后重试。</string>
+    <string name="brink_feed_password_required">需要密码</string>
+    <string name="brink_feed_password_required_body">此订阅源受密码保护。请使用发布者提供的用户名和密码登录。</string>
+    <string name="brink_feed_password_sign_in">登录</string>
+    <string name="brink_feed_password_title">登录此订阅源</string>
+    <string name="brink_feed_password_username">用户名</string>
+    <string name="brink_link_add">添加</string>
+    <string name="brink_link_add_failed">无法添加此链接</string>
+    <string name="brink_link_adding">正在添加…</string>
+    <string name="brink_link_finding_show">正在查找节目…</string>
+    <string name="brink_link_finding_youtube">正在查找 YouTube 节目…</string>
+    <string name="brink_link_not_followable">这似乎不是 Brink 可以关注的链接。</string>
+    <string name="brink_link_offline">请重新联网，然后再试此链接。</string>
+    <string name="brink_link_open">打开</string>
+    <string name="brink_link_save_failed">Brink 无法保存此关注。请重试。</string>
+    <string name="brink_link_unreachable">该链接中没有可读取的内容。请检查后重试。</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s”的搜索结果</string>
+    <string name="brink_search_ticker_rss">添加 RSS 链接</string>
+    <string name="brink_search_ticker_shows">搜索节目</string>
+    <string name="brink_search_ticker_spoken">搜索节目、添加 RSS 链接或添加 YouTube 链接</string>
+    <string name="brink_search_ticker_youtube">添加 YouTube 链接</string>
+    <string name="brink_search_top_result">最佳结果</string>
+    <string name="brink_search_use_spelling">使用此项</string>
+    <string name="brink_youtube_add_failed">无法添加此 YouTube 节目</string>
+    <string name="brink_youtube_daily_limit">请稍后再试。</string>
+    <string name="brink_youtube_daily_limit_title">暂时无法添加 YouTube 内容</string>
+    <string name="brink_youtube_in_progress">Brink 仍在查找此节目。请稍后再试。</string>
+    <string name="brink_youtube_load_failed">无法加载此 YouTube 链接</string>
+    <string name="brink_youtube_not_found">请检查链接，或粘贴其他 YouTube 频道链接。</string>
+    <string name="brink_youtube_offline">请重新联网，然后再试此 YouTube 链接。</string>
+    <string name="brink_youtube_player_close">关闭视频</string>
+    <string name="brink_youtube_player_error">此视频无法在 Brink 中播放。</string>
+    <string name="brink_youtube_player_open_app">在 YouTube 中打开</string>
+    <string name="brink_youtube_rate_limited">短时间内 YouTube 查询过多。请等几分钟后再试。</string>
+    <string name="brink_youtube_unavailable_now">YouTube 暂时不可用。请稍后再试。</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube 视频在自己的页面播放，因此无法加入待播清单。</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Tinglangan podkastlar</string>
+    <string name="brink_stats_daily_average">Kunlik o‘rtacha</string>
+    <string name="brink_stats_top_shows">Eng ko‘p tinglangan podkastlar</string>
+    <string name="brink_stats_top_shows_kept">Shu yil va o‘tgan yil bo‘yicha</string>
+    <string name="brink_stats_activity">Tinglash faolligi</string>
+    <string name="brink_stats_current_streak">Joriy ketma-ketlik</string>
+    <string name="brink_stats_best_streak">Eng yaxshi ketma-ketlik</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d kun</item>
+        <item quantity="other">%d kun</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d yilda kunlik tinglash</string>
+    <string name="brink_stats_heatmap_less">Kamroq</string>
+    <string name="brink_stats_heatmap_more">Ko‘proq</string>
+    <string name="brink_stats_rhythm">Tinglash ritmi</string>
+    <string name="brink_stats_rhythm_months">Oylar</string>
+    <string name="brink_stats_rhythm_weekdays">Hafta kunlari</string>
+    <string name="brink_stats_by_month">Oylar bo‘yicha tinglash</string>
+    <string name="brink_stats_busiest_month">Eng band oy: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">So‘nggi 12 oy</string>
+    <string name="brink_stats_rhythm_top_month">Eng band oy</string>
+    <string name="brink_stats_rhythm_top_day">Eng band kun</string>
+    <string name="brink_stats_by_weekday">Hafta kunlari bo‘yicha tinglash</string>
+    <string name="brink_stats_top_weekday">Eng ko‘p tinglash: %1$s</string>
+    <string name="brink_stats_genres">Nimani tinglaysiz</string>
+    <string name="brink_stats_genres_description">Janr bo‘yicha tinglash</string>
+    <string name="brink_stats_genre_other">Boshqa</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Tinglash namunasi</string>
+    <string name="brink_stats_pattern_familiar">Tanish ovoz</string>
+    <string name="brink_stats_pattern_familiar_detail">Tinglashingizning %1$d%% qismi %2$s podkastiga ketdi.</string>
+    <string name="brink_stats_pattern_wide">Keng aylanma</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Sevimli tanlamasdan %d podkast orasida o‘tdingiz.</item>
+        <item quantity="other">Sevimli tanlamasdan %d podkast orasida o‘tdingiz.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Barqaror odat</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Eng yaxshi natijangizda ketma-ket %d kun tingladingiz.</item>
+        <item quantity="other">Eng yaxshi natijangizda ketma-ket %d kun tingladingiz.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Dam olish kunlari ritmi</string>
+    <string name="brink_stats_pattern_weekend_detail">Tinglashingizning %1$d%% qismi shanba yoki yakshanbaga to‘g‘ri keldi.</string>
+    <string name="brink_stats_pattern_week">Hafta davomida</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Haftaning %d kuni tingladingiz.</item>
+        <item quantity="other">Haftaning %d xil kunida tingladingiz.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s yo‘nalishi</string>
+    <string name="brink_stats_pattern_genre_detail">Tinglashingizning %1$d%% qismi %2$s bo‘ldi.</string>
+    <string name="brink_stats_pattern_long">Uzoq mavsum</string>
+    <string name="brink_stats_pattern_long_detail">%1$s tinglandi va davom etmoqda.</string>
+    <string name="brink_stats_pattern_shape">Hali shakllanmoqda</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d podkast bo‘yicha hozircha %2$s.</item>
+        <item quantity="other">%1$d podkast bo‘yicha hozircha %2$s.</item>
+    </plurals>
+</resources>

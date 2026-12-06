@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ارسال بازخورد با ایمیل</string>
+    <string name="brink_feedback_email_summary">به %1$s بنویسید؛ اطلاعات دستگاه، نسخه برنامه و عیب‌یابی خودکار اضافه می‌شود</string>
+    <string name="brink_feedback_no_mail_app">برنامه ایمیلی پیدا نشد. به %1$s بنویسید</string>
+    <string name="brink_feedback_send">ارسال بازخورد</string>
+    <string name="brink_feedback_shake_body">درباره کاری که انجام می‌دادید برای تیم Brink ایمیل بفرستید. اطلاعات دستگاه، نسخه برنامه و یک فایل عیب‌یابی خودکار اضافه می‌شود. می‌توانید تکان دادن را در تنظیمات ← راهنما و بازخورد خاموش کنید.</string>
+    <string name="brink_feedback_shake_setting">برای ارسال بازخورد تکان دهید</string>
+    <string name="brink_feedback_shake_setting_summary">وقتی Brink باز است گوشی را تکان دهید تا به تیم ایمیل بزنید</string>
+    <string name="brink_feedback_shake_title">بازخورد ارسال شود؟</string>
+</resources>

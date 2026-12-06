@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">შოუების ძიება</string>
+    <string name="brink_search_ticker_rss">RSS ბმულის დამატება</string>
+    <string name="brink_search_ticker_youtube">YouTube ბმულის დამატება</string>
+    <string name="brink_search_ticker_spoken">მოძებნე შოუები, დაამატე RSS ბმული ან YouTube ბმული</string>
+    <string name="brink_link_finding_show">შოუ ჩანს…</string>
+    <string name="brink_link_finding_youtube">YouTube შოუ ჩანს…</string>
+    <string name="brink_link_add">დამატება</string>
+    <string name="brink_link_open">გახსნა</string>
+    <string name="brink_link_adding">ემატება…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ამ ბმულის დამატება ვერ მოხერხდა</string>
+    <string name="brink_link_not_followable">ეს არ ჰგავს ბმულს, რომელსაც Brink გამოიწერს.</string>
+    <string name="brink_link_unreachable">ამ ბმულზე წასაკითხი არაფერია. შეამოწმე და სცადე ხელახლა.</string>
+    <string name="brink_link_offline">ხელახლა დაუკავშირდი და სცადე ეს ბმული ისევ.</string>
+    <string name="brink_link_save_failed">Brink-მა ეს გამოწერა ვერ შეინახა. სცადე ხელახლა.</string>
+    <string name="brink_feed_password_required">საჭიროა პაროლი</string>
+    <string name="brink_feed_password_required_body">ეს არხი პაროლით არის დაცული. შედი მომხმარებლის სახელით და პაროლით, რომელიც გამომცემელმა მოგცა.</string>
+    <string name="brink_feed_password_sign_in">შესვლა</string>
+    <string name="brink_feed_password_title">ამ არხში შესვლა</string>
+    <string name="brink_feed_password_body">Brink ამათ მხოლოდ ამ ტელეფონზე ინახავს და მხოლოდ %1$s-ს უგზავნის.</string>
+    <string name="brink_feed_password_username">მომხმარებლის სახელი</string>
+    <string name="brink_feed_password_password">პაროლი</string>
+    <string name="brink_feed_password_rejected">ეს მომხმარებლის სახელი და პაროლი არ მუშაობს. შეამოწმე და სცადე ხელახლა.</string>
+    <string name="brink_feed_password_not_saved">Brink-მა პაროლი ვერ შეინახა. სცადე ხელახლა.</string>
+    <string name="brink_youtube_load_failed">ეს YouTube ბმული ვერ ჩაიტვირთა</string>
+    <string name="brink_youtube_add_failed">ეს YouTube შოუ ვერ დაემატა</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-ის დამატება დროებით მიუწვდომელია</string>
+    <string name="brink_youtube_daily_limit">სცადე მოგვიანებით.</string>
+    <string name="brink_youtube_rate_limited">YouTube-ზე ძალიან ბევრი ძიება მოკლე დროში. რამდენიმე წუთი დაელოდე და სცადე ხელახლა.</string>
+    <string name="brink_youtube_in_progress">Brink ჯერ კიდევ ეძებს ამ შოუს. ცოტა ხანში სცადე ხელახლა.</string>
+    <string name="brink_youtube_not_found">შეამოწმე ბმული ან ჩასვი YouTube არხის სხვა ბმული.</string>
+    <string name="brink_youtube_unavailable_now">YouTube დროებით მიუწვდომელია. ცოტა ხანში სცადე ხელახლა.</string>
+    <string name="brink_youtube_offline">ხელახლა დაუკავშირდი და სცადე ეს YouTube ბმული ისევ.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ვიდეოები თავიანთ გვერდზე იკვრება, ამიტომ „შემდეგს“ ვერ დაემატება.</string>
+    <string name="brink_youtube_player_close">ვიდეოს დახურვა</string>
+    <string name="brink_youtube_player_error">ეს ვიდეო Brink-ში ვერ იკვრება.</string>
+    <string name="brink_youtube_player_open_app">გახსნა YouTube-ში</string>
+    <string name="brink_search_top_result">საუკეთესო შედეგი</string>
+    <string name="brink_search_showing_for">ნაჩვენებია შედეგები: „%1$s“</string>
+    <string name="brink_search_use_spelling">გამოიყენე ეს</string>
+    <string name="brink_design_search_more_shows">მეტი შოუ</string>
+</resources>

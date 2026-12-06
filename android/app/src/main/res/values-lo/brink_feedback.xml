@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ສົ່ງຄຳຕິຊົມທາງອີເມວ</string>
+    <string name="brink_feedback_email_summary">ຂຽນເຖິງ %1$s ພ້ອມແນບຂໍ້ມູນອຸປະກອນ, ບິວ ແລະ ການວິເຄາະບັນຫາ</string>
+    <string name="brink_feedback_no_mail_app">ບໍ່ພົບແອັບອີເມວ. ຂຽນເຖິງ %1$s</string>
+    <string name="brink_feedback_send">ສົ່ງຄຳຕິຊົມ</string>
+    <string name="brink_feedback_shake_body">ສົ່ງອີເມວຫາທີມ Brink ກ່ຽວກັບສິ່ງທີ່ທ່ານກຳລັງເຮັດຢູ່. ຂໍ້ມູນອຸປະກອນ, ບິວແອັບ ແລະ ໄຟລ໌ວິເຄາະບັນຫາຈະຖືກແນບໃຫ້ອັດຕະໂນມັດ. ທ່ານປິດການສັ່ນໄດ້ໃນການຕັ້ງຄ່າ → ຊ່ວຍເຫຼືອ ແລະ ຄຳຕິຊົມ.</string>
+    <string name="brink_feedback_shake_setting">ສັ່ນເພື່ອສົ່ງຄຳຕິຊົມ</string>
+    <string name="brink_feedback_shake_setting_summary">ສັ່ນໂທລະສັບຂະນະເປີດ Brink ເພື່ອສົ່ງອີເມວຫາທີມ</string>
+    <string name="brink_feedback_shake_title">ສົ່ງຄຳຕິຊົມບໍ?</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Shfaqje të dëgjuara</string>
+    <string name="brink_stats_daily_average">Mesatarja ditore</string>
+    <string name="brink_stats_top_shows">Shfaqjet kryesore</string>
+    <string name="brink_stats_top_shows_kept">Gjatë këtij viti dhe vitit të kaluar</string>
+    <string name="brink_stats_activity">Aktiviteti i dëgjimit</string>
+    <string name="brink_stats_current_streak">Vargu aktual</string>
+    <string name="brink_stats_best_streak">Vargu më i mirë</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ditë</item>
+        <item quantity="other">%d ditë</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dëgjimi ditor në %1$d</string>
+    <string name="brink_stats_heatmap_less">Më pak</string>
+    <string name="brink_stats_heatmap_more">Më shumë</string>
+    <string name="brink_stats_rhythm">Ritmi i dëgjimit</string>
+    <string name="brink_stats_rhythm_months">Muajt</string>
+    <string name="brink_stats_rhythm_weekdays">Ditët e javës</string>
+    <string name="brink_stats_by_month">Dëgjimi sipas muajit</string>
+    <string name="brink_stats_busiest_month">Muaji më i ngarkuar: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 muajt e fundit</string>
+    <string name="brink_stats_rhythm_top_month">Muaji më i ngarkuar</string>
+    <string name="brink_stats_rhythm_top_day">Dita më e ngarkuar</string>
+    <string name="brink_stats_by_weekday">Dëgjimi sipas ditës së javës</string>
+    <string name="brink_stats_top_weekday">Më shumë dëgjim të %1$s</string>
+    <string name="brink_stats_genres">Çfarë dëgjoni</string>
+    <string name="brink_stats_genres_description">Dëgjimi sipas zhanrit</string>
+    <string name="brink_stats_genre_other">Të tjera</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Modeli i dëgjimit</string>
+    <string name="brink_stats_pattern_familiar">Një zë i njohur</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% e dëgjimit tuaj shkoi te %2$s.</string>
+    <string name="brink_stats_pattern_wide">Një rotacion i gjerë</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Kaluat mes %d shfaqjeje pa u ndalur te një e preferuar.</item>
+        <item quantity="other">Kaluat mes %d shfaqjesh pa u ndalur te një e preferuar.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Një zakon i qëndrueshëm</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Në rastin tuaj më të mirë, dëgjuat %d ditë radhazi.</item>
+        <item quantity="other">Në rastin tuaj më të mirë, dëgjuat %d ditë radhazi.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Një ritëm fundjave</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% e dëgjimit tuaj ra të Shtunën ose të Dielën.</string>
+    <string name="brink_stats_pattern_week">Gjatë gjithë javës</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Dëgjuat në %d ditë të javës.</item>
+        <item quantity="other">Dëgjuat në %d ditë të ndryshme të javës.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fokus te %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% e dëgjimit tuaj ishte %2$s.</string>
+    <string name="brink_stats_pattern_long">Një sezon me formë të gjatë</string>
+    <string name="brink_stats_pattern_long_detail">%1$s dëgjim dhe vazhdon.</string>
+    <string name="brink_stats_pattern_shape">Ende po merr formë</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s deri tani, në %1$d shfaqje.</item>
+        <item quantity="other">%2$s deri tani, në %1$d shfaqje.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">In evidence</string>
+    <string name="brink_discover_trending">Di tendence</string>
+    <string name="brink_discover_most_popular">Plui popolârs in %1$s</string>
+    <string name="brink_discover_select_region">Sielç la regjon dai contignûts</string>
+    <string name="brink_discover_clear_category">Gjave la categorie</string>
+    <string name="brink_discover_show_all">Mostre dut</string>
+</resources>

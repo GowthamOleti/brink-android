@@ -49,7 +49,7 @@
     <string name="brink_apple_check_transfer_and_access">Ελέγξτε τη βιβλιοθήκη και το Brink+</string>
     <string name="brink_backup_google_drive">Google Drive</string>
     <string name="brink_backup_restore_section">Επαναφορά</string>
-    <string name="brink_backup_save_section">Υποβοηθώ</string>
+    <string name="brink_backup_save_section">Δημιουργία αντιγράφου ασφαλείας</string>
     <string name="brink_bedtime_auto_restart">Κάντε επανεκκίνηση όταν συνεχίσω</string>
     <string name="brink_bedtime_auto_restart_help">Κάντε επανεκκίνηση όταν συνεχίσετε την αναπαραγωγή εντός ενός λεπτού μετά τη λήξη της ώρας ύπνου.</string>
     <string name="brink_bedtime_change_timer">Αλλαγή χρονοδιακόπτη</string>

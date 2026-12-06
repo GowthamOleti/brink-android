@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">سننہٕ آمتہٕ شو</string>
+    <string name="brink_stats_daily_average">روزانہ اوسط</string>
+    <string name="brink_stats_top_shows">ٹاپ شو</string>
+    <string name="brink_stats_top_shows_kept">یمہ سالہ تہٕ برونہہ سالہ منز</string>
+    <string name="brink_stats_activity">سننہٕ ہند سرگرمی</string>
+    <string name="brink_stats_current_streak">موجودہ سلسلہ</string>
+    <string name="brink_stats_best_streak">بہترین سلسلہ</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d دۄہ</item>
+        <item quantity="other">%d دۄہ</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d منز روزانہ سننہٕ</string>
+    <string name="brink_stats_heatmap_less">کم</string>
+    <string name="brink_stats_heatmap_more">زیادہ</string>
+    <string name="brink_stats_rhythm">سننہٕ ہند انداز</string>
+    <string name="brink_stats_rhythm_months">مہینہ</string>
+    <string name="brink_stats_rhythm_weekdays">ہفتہٕ ہند دۄہ</string>
+    <string name="brink_stats_by_month">مہینہٕ مطابق سننہٕ</string>
+    <string name="brink_stats_busiest_month">سارنیٹھ مصروف مہینہ: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">پتمہٕ 12 مہینہ</string>
+    <string name="brink_stats_rhythm_top_month">سارنیٹھ مصروف مہینہ</string>
+    <string name="brink_stats_rhythm_top_day">سارنیٹھ مصروف دۄہ</string>
+    <string name="brink_stats_by_weekday">ہفتہٕ ہندس دۄہس مطابق سننہٕ</string>
+    <string name="brink_stats_top_weekday">%1$sپیٹھ سارنیٹھ زیادہ سونمت</string>
+    <string name="brink_stats_genres">توہہِ کیاہ چھو سون</string>
+    <string name="brink_stats_genres_description">صنف مطابق سننہٕ</string>
+    <string name="brink_stats_genre_other">بیاکھ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">سننہٕ ہند نمونہ</string>
+    <string name="brink_stats_pattern_familiar">اکھ جانہٕ پژھانتھ آواز</string>
+    <string name="brink_stats_pattern_familiar_detail">توہند سننہٕ ہند %1$d%% حصہ گیہ %2$sس۔</string>
+    <string name="brink_stats_pattern_wide">وسیع گردش</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">توہہِ ہیوو کانہہ پسندیدہ ژارنہٕ بغیر %d شوس منز گاشٕ پھیرتھ۔</item>
+        <item quantity="other">توہہِ ہیوو کانہہ پسندیدہ ژارنہٕ بغیر %d شوس منز گاشٕ پھیرتھ۔</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">اکھ مستقل عادت</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">پنُنس بہترین وقتہٕ سونوو توہہِ لگاتار %d دۄہ۔</item>
+        <item quantity="other">پنُنس بہترین وقتہٕ سونوو توہہِ لگاتار %d دۄہ۔</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ہفتہٕ ہندس اخرس ہند انداز</string>
+    <string name="brink_stats_pattern_weekend_detail">توہند سننہٕ ہند %1$d%% حصہ گیہ ہفتہٕ ہندس اخرس پیٹھ، یعنی شنبتھ یا آتھوار۔</string>
+    <string name="brink_stats_pattern_week">سارس ہفتس منز</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">توہہِ سونوو ہفتہٕ ہندس %d دۄہس۔</item>
+        <item quantity="other">توہہِ سونوو ہفتہٕ ہندس %d مختلف دۄہس۔</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">اکھ %1$s فوکس</string>
+    <string name="brink_stats_pattern_genre_detail">توہند سننہٕ ہند %1$d%% حصہ آسہ %2$s۔</string>
+    <string name="brink_stats_pattern_long">لمبہٕ فارمچ سیزن</string>
+    <string name="brink_stats_pattern_long_detail">%1$s سننہٕ، تہٕ چھُ جاری۔</string>
+    <string name="brink_stats_pattern_shape">ہُر تام چھُ شکل ہیوان</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">ہُر تام %2$s، %1$d شوس منز۔</item>
+        <item quantity="other">ہُر تام %2$s، %1$d شوس منز۔</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Mmekọrịta ọba akwụkwọ Google adịghị na ụdị ewubere a.</string>
+    <string name="brink_car_sync_description">Jiri otu akaụntụ Google ị na-eji na ekwentị gị mekọrịta podcast gị, ndepụta egwu na ọganihu ịge ntị gị.</string>
+    <string name="brink_car_opml_link">Njikọ HTTPS gaa faịlụ OPML</string>
+</resources>

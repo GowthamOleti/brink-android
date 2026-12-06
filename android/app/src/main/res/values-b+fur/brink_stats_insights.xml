@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Podcast scoltâts</string>
+    <string name="brink_stats_daily_average">Medie gjornaliere</string>
+    <string name="brink_stats_top_shows">Podcast plui scoltâts</string>
+    <string name="brink_stats_top_shows_kept">Tra chest an e chel passât</string>
+    <string name="brink_stats_activity">Ativitât di scolte</string>
+    <string name="brink_stats_current_streak">Sèrie atuâl</string>
+    <string name="brink_stats_best_streak">Miôr sèrie</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dì</item>
+        <item quantity="other">%d dîs</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Scolte gjornaliere in %1$d</string>
+    <string name="brink_stats_heatmap_less">Mancul</string>
+    <string name="brink_stats_heatmap_more">Di plui</string>
+    <string name="brink_stats_rhythm">Ritmo di scolte</string>
+    <string name="brink_stats_rhythm_months">Mês</string>
+    <string name="brink_stats_rhythm_weekdays">Dîs de setemane</string>
+    <string name="brink_stats_by_month">Scolte par mês</string>
+    <string name="brink_stats_busiest_month">Mês plui impegnât: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Ultins 12 mês</string>
+    <string name="brink_stats_rhythm_top_month">Mês plui impegnât</string>
+    <string name="brink_stats_rhythm_top_day">Dì plui impegnât</string>
+    <string name="brink_stats_by_weekday">Scolte par dì de setemane</string>
+    <string name="brink_stats_top_weekday">Plui scolte di %1$s</string>
+    <string name="brink_stats_genres">Ce che tu scoltis</string>
+    <string name="brink_stats_genres_description">Scolte par gjenar</string>
+    <string name="brink_stats_genre_other">Altri</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Model di scolte</string>
+    <string name="brink_stats_pattern_familiar">Une vôs cognossude</string>
+    <string name="brink_stats_pattern_familiar_detail">Il %1$d%% de tô scolte al è lât a %2$s.</string>
+    <string name="brink_stats_pattern_wide">Une rotazion largje</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Tu às passât tra %d podcast cence sielgi un preferît.</item>
+        <item quantity="other">Tu às passât tra %d podcast cence sielgi un preferît.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Une abitudin costante</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Tal to miôr moment, tu às scoltât %d dì di file.</item>
+        <item quantity="other">Tal to miôr moment, tu às scoltât %d dîs di file.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Un ritmo di fin di setemane</string>
+    <string name="brink_stats_pattern_weekend_detail">Il %1$d%% de tô scolte al è cjapât il sabide o la domenie.</string>
+    <string name="brink_stats_pattern_week">Dute la setemane</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Tu às scoltât %d dì de setemane.</item>
+        <item quantity="other">Tu às scoltât in %d dîs diferents de setemane.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Une atenzion par %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">Il %1$d%% de tô scolte al jere %2$s.</string>
+    <string name="brink_stats_pattern_long">Une stagjon di contignûts lungjs</string>
+    <string name="brink_stats_pattern_long_detail">%1$s di scolte, e si va indenant.</string>
+    <string name="brink_stats_pattern_shape">Ancjemò daûr a cjapâ forme</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s finumò, su %1$d podcast.</item>
+        <item quantity="other">%2$s finumò, su %1$d podcast.</item>
+    </plurals>
+</resources>

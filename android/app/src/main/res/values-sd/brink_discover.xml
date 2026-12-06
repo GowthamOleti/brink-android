@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">نمايان</string>
+    <string name="brink_discover_trending">ٽرينڊنگ</string>
+    <string name="brink_discover_most_popular">%1$s ۾ سڀ کان مشهور</string>
+    <string name="brink_discover_select_region">مواد جو علائقو چونڊيو</string>
+    <string name="brink_discover_clear_category">زمرو صاف ڪريو</string>
+    <string name="brink_discover_show_all">سڀ ڏيکاريو</string>
+</resources>

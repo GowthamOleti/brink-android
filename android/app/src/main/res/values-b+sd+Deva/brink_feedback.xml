@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">राइ मोकलियो?</string>
+    <string name="brink_feedback_shake_body">तव्हां छा थे करे रहिया हुआ, इन बाबत Brink टीम खे ई-मेल कयो. तव्हांजो डिवाइस, ऐप बिल्ड ऐं तशख़ीसी फ़ाइल तव्हां लाइ शामिल कया वेंदा. तव्हां सैटिन्ग ← मदद ऐं राइ में शेक करण बंद करे सघो था.</string>
+    <string name="brink_feedback_send">राइ मोकलियो</string>
+    <string name="brink_feedback_email">राइ ई-मेल कयो</string>
+    <string name="brink_feedback_email_summary">तव्हांजे डिवाइस, बिल्ड ऐं तशख़ीस सां %1$s ॾांहुं लिखो</string>
+    <string name="brink_feedback_shake_setting">राइ मोकलण लाइ शेक कयो</string>
+    <string name="brink_feedback_shake_setting_summary">Brink खुलियल हुजण दौरान पंहिंजे फोन खे शेक करे टीम खे ई-मेल कयो</string>
+    <string name="brink_feedback_no_mail_app">को ई-मेल ऐप कोन मिलियो. %1$s ॾांहुं लिखो</string>
+</resources>

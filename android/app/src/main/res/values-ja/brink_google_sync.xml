@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Apple でログイン済み</string>
     <string name="brink_link_checking_apple">Apple でのログインを確認しています…</string>
     <string name="brink_link_verify_apple">Apple でのログインを確認</string>
+    <string name="brink_drive_connected">Driveに接続済み</string>
+    <string name="brink_drive_disconnect_detail">保存したバージョンはGoogle Driveに残ります。</string>
+    <string name="brink_drive_manual_detail">好きなタイミングでコピーを保存したり、保存したバージョンを選んで復元したりできます。</string>
+    <string name="brink_drive_not_connected">Driveに未接続</string>
+    <string name="brink_drive_saved_versions">保存したバージョン</string>
+    <string name="brink_drive_source_drive">Google Driveバックアップ</string>
+    <string name="brink_drive_source_manual">手動バックアップ</string>
+    <string name="brink_drive_source_scheduled">スケジュールされたバックアップ</string>
+    <string name="brink_drive_source_sync">以前のGoogleライブラリ同期</string>
 </resources>

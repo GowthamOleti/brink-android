@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">བཟོ་བཅོས་འདིའི་ནང་ Google དཔེ་མཛོད་མཉམ་འབྱུང་བེད་སྤྱོད་མི་ཐུབ།</string>
+    <string name="brink_car_sync_description">ཁྱེད་ཀྱི་པོད་ཁཱསཊ། སྒྲ་སྒམ། ཉན་པའི་ཡར་ཐོན་མཉམ་འབྱུང་བྱེད་པར་ཁྱེད་ཀྱི་ཁ་པར་གྱི་ Google ཐོ་ཁོངས་གཅིག་པ་བེད་སྤྱོད་བྱོས།</string>
+    <string name="brink_car_opml_link">OPML ཡིག་ཆའི་ HTTPS སྦྲེལ་ཐག</string>
+</resources>

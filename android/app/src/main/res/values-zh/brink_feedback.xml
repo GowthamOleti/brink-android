@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">通过邮件反馈</string>
+    <string name="brink_feedback_email_summary">写邮件给 %1$s，并附上你的设备、版本和诊断信息</string>
+    <string name="brink_feedback_no_mail_app">未找到电子邮件应用。请写信给 %1$s</string>
+    <string name="brink_feedback_send">发送反馈</string>
+    <string name="brink_feedback_shake_body">通过邮件向 Brink 团队说明你当时在做什么。你的设备、应用版本和诊断文件会自动附上。你可以在“设置”→“帮助与反馈”中关闭摇一摇。</string>
+    <string name="brink_feedback_shake_setting">摇一摇发送反馈</string>
+    <string name="brink_feedback_shake_setting_summary">在 Brink 打开时摇动手机，即可给团队发邮件</string>
+    <string name="brink_feedback_shake_title">发送反馈？</string>
+</resources>

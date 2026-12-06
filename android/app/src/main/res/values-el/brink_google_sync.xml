@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Έχετε συνδεθεί με Apple</string>
     <string name="brink_link_checking_apple">Έλεγχος σύνδεσης με Apple…</string>
     <string name="brink_link_verify_apple">Έλεγχος σύνδεσης με Apple</string>
+    <string name="brink_drive_manual_detail">Αποθήκευσε ένα αντίγραφο όποτε θέλεις ή διάλεξε μια αποθηκευμένη έκδοση για επαναφορά.</string>
+    <string name="brink_drive_connected">Το Drive συνδέθηκε</string>
+    <string name="brink_drive_not_connected">Το Drive αποσυνδέθηκε</string>
+    <string name="brink_drive_saved_versions">Αποθηκευμένες εκδόσεις</string>
+    <string name="brink_drive_source_drive">Αντίγραφο ασφαλείας στο Google Drive</string>
+    <string name="brink_drive_source_manual">Χειροκίνητο αντίγραφο ασφαλείας</string>
+    <string name="brink_drive_source_scheduled">Προγραμματισμένο αντίγραφο ασφαλείας</string>
+    <string name="brink_drive_source_sync">Προηγούμενος συγχρονισμός βιβλιοθήκης Google</string>
+    <string name="brink_drive_disconnect_detail">Οι αποθηκευμένες εκδόσεις θα παραμείνουν στο Google Drive.</string>
 </resources>

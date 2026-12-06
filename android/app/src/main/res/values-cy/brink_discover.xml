@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Dan sylw</string>
+    <string name="brink_discover_trending">Poblogaidd nawr</string>
+    <string name="brink_discover_most_popular">Mwyaf poblogaidd yn %1$s</string>
+    <string name="brink_discover_select_region">Dewis rhanbarth cynnwys</string>
+    <string name="brink_discover_clear_category">Clirio\'r categori</string>
+    <string name="brink_discover_show_all">Dangos popeth</string>
+</resources>

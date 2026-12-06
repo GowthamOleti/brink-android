@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">درایو متصل است</string>
+    <string name="brink_drive_disconnect_detail">نسخه‌های ذخیره‌شده در Google Drive می‌مانند.</string>
+    <string name="brink_drive_manual_detail">هر وقت خواستید یک نسخه ذخیره کنید یا یک نسخه ذخیره‌شده را برای بازیابی انتخاب کنید.</string>
+    <string name="brink_drive_not_connected">درایو قطع است</string>
+    <string name="brink_drive_saved_versions">نسخه‌های ذخیره‌شده</string>
+    <string name="brink_drive_source_drive">پشتیبان Google Drive</string>
+    <string name="brink_drive_source_manual">پشتیبان دستی</string>
+    <string name="brink_drive_source_scheduled">پشتیبان زمان‌بندی‌شده</string>
+    <string name="brink_drive_source_sync">همگام‌سازی قبلی کتابخانه Google</string>
+</resources>

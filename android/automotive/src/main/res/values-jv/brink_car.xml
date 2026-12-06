@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Sinkronisasi perpustakaan Google ora kasedhiya ing build iki.</string>
+    <string name="brink_car_sync_description">Gunakna akun Google sing padha karo ing ponselmu kanggo nyelarasake podcast, daftar putar, lan kemajuan ngrungokake.</string>
+    <string name="brink_car_opml_link">Pranala HTTPS menyang berkas OPML</string>
+</resources>

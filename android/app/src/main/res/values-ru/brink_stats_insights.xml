@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Активность прослушивания</string>
+    <string name="brink_stats_best_streak">Лучшая серия</string>
+    <string name="brink_stats_busiest_month">Самый активный месяц: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Прослушивание по месяцам</string>
+    <string name="brink_stats_by_weekday">Прослушивание по дням недели</string>
+    <string name="brink_stats_current_streak">Текущая серия</string>
+    <string name="brink_stats_daily_average">В среднем за день</string>
+    <string name="brink_stats_genre_other">Другое</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Что вы слушаете</string>
+    <string name="brink_stats_genres_description">Прослушивание по жанрам</string>
+    <string name="brink_stats_heatmap_description">Прослушивание по дням, %1$d</string>
+    <string name="brink_stats_heatmap_less">Меньше</string>
+    <string name="brink_stats_heatmap_more">Больше</string>
+    <string name="brink_stats_last_12_months">Последние 12 месяцев</string>
+    <string name="brink_stats_pattern">Как вы слушаете</string>
+    <string name="brink_stats_pattern_familiar">Знакомый голос</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% вашего прослушивания пришлось на %2$s.</string>
+    <string name="brink_stats_pattern_genre">Упор на жанр: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% вашего прослушивания — %2$s.</string>
+    <string name="brink_stats_pattern_long">Сезон длинных форматов</string>
+    <string name="brink_stats_pattern_long_detail">%1$s прослушивания, и это ещё не всё.</string>
+    <string name="brink_stats_pattern_shape">Картина складывается</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Пока %2$s, %1$d подкаст.</item>
+        <item quantity="few">Пока %2$s, %1$d подкаста.</item>
+        <item quantity="many">Пока %2$s, %1$d подкастов.</item>
+        <item quantity="other">Пока %2$s, %1$d подкаста.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Стабильная привычка</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">В лучший период вы слушали %d день подряд.</item>
+        <item quantity="few">В лучший период вы слушали %d дня подряд.</item>
+        <item quantity="many">В лучший период вы слушали %d дней подряд.</item>
+        <item quantity="other">В лучший период вы слушали %d дня подряд.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">В течение недели</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Вы слушали в %d день недели.</item>
+        <item quantity="few">Вы слушали в %d разных дня недели.</item>
+        <item quantity="many">Вы слушали в %d разных дней недели.</item>
+        <item quantity="other">Вы слушали в %d разных дня недели.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ритм выходных</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% вашего прослушивания пришлось на субботу и воскресенье.</string>
+    <string name="brink_stats_pattern_wide">Широкая ротация</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Вы переключались между %d подкастом, не выбрав любимого.</item>
+        <item quantity="few">Вы переключались между %d подкастами, не выбрав любимого.</item>
+        <item quantity="many">Вы переключались между %d подкастами, не выбрав любимого.</item>
+        <item quantity="other">Вы переключались между %d подкастами, не выбрав любимого.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ритм прослушивания</string>
+    <string name="brink_stats_rhythm_months">Месяцы</string>
+    <string name="brink_stats_rhythm_top_day">Самый активный день</string>
+    <string name="brink_stats_rhythm_top_month">Самый активный месяц</string>
+    <string name="brink_stats_rhythm_weekdays">Дни недели</string>
+    <string name="brink_stats_shows_listened">Прослушано подкастов</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Лучшие подкасты</string>
+    <string name="brink_stats_top_shows_kept">За этот и прошлый год</string>
+    <string name="brink_stats_top_weekday">Больше всего прослушивания: %1$s</string>
+</resources>

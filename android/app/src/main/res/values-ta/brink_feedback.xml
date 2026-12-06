@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">கருத்தை மின்னஞ்சலில் அனுப்பு</string>
+    <string name="brink_feedback_email_summary">உங்கள் சாதனம், பதிப்பு, கண்டறிதல் தகவல்களுடன் %1$s க்கு எழுதவும்</string>
+    <string name="brink_feedback_no_mail_app">மின்னஞ்சல் ஆப்ஸ் எதுவும் இல்லை. %1$s க்கு எழுதவும்</string>
+    <string name="brink_feedback_send">கருத்தை அனுப்பு</string>
+    <string name="brink_feedback_shake_body">நீங்கள் என்ன செய்துகொண்டிருந்தீர்கள் என்பதை Brink குழுவுக்கு மின்னஞ்சலில் தெரிவிக்கவும். உங்கள் சாதனம், ஆப் பதிப்பு, கண்டறிதல் கோப்பு ஆகியவை தானாகச் சேர்க்கப்படும். அமைப்புகள் → உதவி &amp; கருத்து என்பதில் குலுக்குவதை முடக்கலாம்.</string>
+    <string name="brink_feedback_shake_setting">கருத்தை அனுப்ப குலுக்கவும்</string>
+    <string name="brink_feedback_shake_setting_summary">Brink திறந்திருக்கும்போது ஃபோனைக் குலுக்கி குழுவுக்கு மின்னஞ்சல் அனுப்பவும்</string>
+    <string name="brink_feedback_shake_title">கருத்தை அனுப்பவா?</string>
+</resources>

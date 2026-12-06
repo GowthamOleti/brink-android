@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">سنے گئے شو</string>
+    <string name="brink_stats_daily_average">روزانہ اوسط</string>
+    <string name="brink_stats_top_shows">سبھ توں اتلے شو</string>
+    <string name="brink_stats_top_shows_kept">اس سال تے پچھلے سال وچ</string>
+    <string name="brink_stats_activity">سنݨ دی سرگرمی</string>
+    <string name="brink_stats_current_streak">موجودہ لڑی</string>
+    <string name="brink_stats_best_streak">سبھ توں لمی لڑی</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d دن</item>
+        <item quantity="other">%d دن</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d وچ روزانہ سنݨا</string>
+    <string name="brink_stats_heatmap_less">گھٹ</string>
+    <string name="brink_stats_heatmap_more">ودھ</string>
+    <string name="brink_stats_rhythm">سنݨ دی لے</string>
+    <string name="brink_stats_rhythm_months">مہینے</string>
+    <string name="brink_stats_rhythm_weekdays">کم دے دن</string>
+    <string name="brink_stats_by_month">مہینے مطابق سنݨا</string>
+    <string name="brink_stats_busiest_month">سبھ توں رجھیویں والا مہینہ: %1$s، %2$s</string>
+    <string name="brink_stats_last_12_months">پچھلے 12 مہینے</string>
+    <string name="brink_stats_rhythm_top_month">سبھ توں رجھیویں والا مہینہ</string>
+    <string name="brink_stats_rhythm_top_day">سبھ توں رجھیویں والا دن</string>
+    <string name="brink_stats_by_weekday">ہفتے دے دن مطابق سنݨا</string>
+    <string name="brink_stats_top_weekday">%1$s نوں سبھ توں ودھ سنیا</string>
+    <string name="brink_stats_genres">تسیں کی سندے او</string>
+    <string name="brink_stats_genres_description">صنف مطابق سنݨا</string>
+    <string name="brink_stats_genre_other">ہور</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">سنݨ دا ڈھنگ</string>
+    <string name="brink_stats_pattern_familiar">جانی پچھانی آواز</string>
+    <string name="brink_stats_pattern_familiar_detail">تہاڈے سنݨ دا %1$d%% حصہ %2$s نوں گیا۔</string>
+    <string name="brink_stats_pattern_wide">وسیع پھیر بدل</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">تسیں کوئی پسندیدہ چنے بنا %d شو وچ گھمدے رہے۔</item>
+        <item quantity="other">تسیں کوئی پسندیدہ چنے بنا %d شو وچ گھمدے رہے۔</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">پکی عادت</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">اپݨے سبھ توں چنگے ویلے تسیں لگاتار %d دن سنیا۔</item>
+        <item quantity="other">اپݨے سبھ توں چنگے ویلے تسیں لگاتار %d دن سنیا۔</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ویک اینڈ دی لے</string>
+    <string name="brink_stats_pattern_weekend_detail">تہاڈے سنݨ دا %1$d%% حصہ ہفتے یا اتوار نوں پیا۔</string>
+    <string name="brink_stats_pattern_week">سارے ہفتے وچ</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">تسیں ہفتے دے %d دن سنیا۔</item>
+        <item quantity="other">تسیں ہفتے دے %d وکھو وکھ دن سنیا۔</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s اتے دھیان</string>
+    <string name="brink_stats_pattern_genre_detail">تہاڈے سنݨ دا %1$d%% حصہ %2$s سی۔</string>
+    <string name="brink_stats_pattern_long">لمی سیزن</string>
+    <string name="brink_stats_pattern_long_detail">%1$s سنیا، تے ہجے جاری اے۔</string>
+    <string name="brink_stats_pattern_shape">ہجے شکل پھڑ رہیا اے</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%1$d شو وچ ہݨ تیکر %2$s۔</item>
+        <item quantity="other">%1$d شو وچ ہݨ تیکر %2$s۔</item>
+    </plurals>
+</resources>

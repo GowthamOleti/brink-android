@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">រក្សាទុកច្បាប់ចម្លងនៅពេលណាដែលអ្នកចង់បាន ឬជ្រើសរើសកំណែដែលបានរក្សាទុកដើម្បីស្ដារ។</string>
+    <string name="brink_drive_connected">បានភ្ជាប់ Drive</string>
+    <string name="brink_drive_not_connected">បានផ្ដាច់ Drive</string>
+    <string name="brink_drive_saved_versions">កំណែដែលបានរក្សាទុក</string>
+    <string name="brink_drive_source_drive">ការបម្រុងទុក Google Drive</string>
+    <string name="brink_drive_source_manual">ការបម្រុងទុកដោយដៃ</string>
+    <string name="brink_drive_source_scheduled">ការបម្រុងទុកតាមកាលវិភាគ</string>
+    <string name="brink_drive_source_sync">ការ​ធ្វើសមកាលកម្មបណ្ណាល័យ Google មុន</string>
+    <string name="brink_drive_disconnect_detail">កំណែដែលបានរក្សាទុកនឹងនៅតែមានក្នុង Google Drive។</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Meklēt podkastus</string>
+    <string name="brink_search_ticker_rss">Pīvīnuot RSS saiti</string>
+    <string name="brink_search_ticker_youtube">Pīvīnuot YouTube saiti</string>
+    <string name="brink_search_ticker_spoken">Meklēt podkastus, pīvīnuot RSS saiti voi YouTube saiti</string>
+    <string name="brink_link_finding_show">Meklej podkastu…</string>
+    <string name="brink_link_finding_youtube">Meklej YouTube podkastu…</string>
+    <string name="brink_link_add">Pīvīnuot</string>
+    <string name="brink_link_open">Atvārt</string>
+    <string name="brink_link_adding">Pīvīnoj…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Itū saiti navarēja pīvīnuot</string>
+    <string name="brink_link_not_followable">Itys naizskota pēc saites, kurai Brink var sekuot.</string>
+    <string name="brink_link_unreachable">Pi itōs saites nav nivīna lasūmo. Pōrbaudi jū i pamēģynoj vēļreiz.</string>
+    <string name="brink_link_offline">Pōrsavīnoj, tad pamēģynoj itū saiti vēļreiz.</string>
+    <string name="brink_link_save_failed">Brink navarēja saglobuot itū sekuošonu. Pamēģynuot vēļreiz.</string>
+    <string name="brink_feed_password_required">Vajadzeiga parole</string>
+    <string name="brink_feed_password_required_body">Itei plyusma ir aizsorgōta ar paroli. Pīsaslēdz ar lītotōja vōrdu i paroli, kū devē izdevējs.</string>
+    <string name="brink_feed_password_sign_in">Pīsaslēgt</string>
+    <string name="brink_feed_password_title">Pīsaslēgt itai plyusmai</string>
+    <string name="brink_feed_password_body">Brink tōs globoj tik itymā tolrunī i syuta tik uz %1$s.</string>
+    <string name="brink_feed_password_username">Lītotōja vōrds</string>
+    <string name="brink_feed_password_password">Parole</string>
+    <string name="brink_feed_password_rejected">Itys lītotōja vōrds i parole nadarbōjās. Pōrbaudi tōs i pamēģynoj vēļreiz.</string>
+    <string name="brink_feed_password_not_saved">Brink navarēja saglobuot paroli. Pamēģynuot vēļreiz.</string>
+    <string name="brink_youtube_load_failed">Itū YouTube saiti navarēja īluodēt</string>
+    <string name="brink_youtube_add_failed">Itū YouTube podkastu navarēja pīvīnuot</string>
+    <string name="brink_youtube_daily_limit_title">YouTube pīvīnošona laicīgi nav pīejama</string>
+    <string name="brink_youtube_daily_limit">Pamēģynuot vēļōk.</string>
+    <string name="brink_youtube_rate_limited">Par daudz YouTube meklējumu īsā laikā. Pagaidi pors minūšu i pamēģynoj vēļreiz.</string>
+    <string name="brink_youtube_in_progress">Brink vēļ meklej itū podkastu. Pamēģynuot vēļreiz pēc breida.</string>
+    <string name="brink_youtube_not_found">Pōrbaudi saiti voi īlīmej cytu YouTube kanala saiti.</string>
+    <string name="brink_youtube_unavailable_now">YouTube laicīgi nav pīejams. Pamēģynuot vēļreiz pēc breida.</string>
+    <string name="brink_youtube_offline">Pōrsavīnoj, tad pamēģynoj itū YouTube saiti vēļreiz.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube video atskaņoj sovā lopā, tōdēļ tī navar pīsaleikt Nuokamī.</string>
+    <string name="brink_youtube_player_close">Aizvārt video</string>
+    <string name="brink_youtube_player_error">Itū video Brink navar atskaņuot.</string>
+    <string name="brink_youtube_player_open_app">Atvārt YouTube</string>
+    <string name="brink_search_top_result">Lobokais rezultats</string>
+    <string name="brink_search_showing_for">Rōda rezultatus: “%1$s”</string>
+    <string name="brink_search_use_spelling">Lītuot itū</string>
+    <string name="brink_design_search_more_shows">Vairuok podkastu</string>
+</resources>

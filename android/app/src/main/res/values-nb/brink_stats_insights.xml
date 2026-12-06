@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Lytteaktivitet</string>
+    <string name="brink_stats_best_streak">Lengste rekke</string>
+    <string name="brink_stats_busiest_month">Mest lyttet: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Lytting per måned</string>
+    <string name="brink_stats_by_weekday">Lytting per ukedag</string>
+    <string name="brink_stats_current_streak">Nåværende rekke</string>
+    <string name="brink_stats_daily_average">Daglig snitt</string>
+    <string name="brink_stats_genre_other">Annet</string>
+    <string name="brink_stats_genre_percent">%1$d %%</string>
+    <string name="brink_stats_genres">Det du hører på</string>
+    <string name="brink_stats_genres_description">Lytting per sjanger</string>
+    <string name="brink_stats_heatmap_description">Daglig lytting i %1$d</string>
+    <string name="brink_stats_heatmap_less">Mindre</string>
+    <string name="brink_stats_heatmap_more">Mer</string>
+    <string name="brink_stats_last_12_months">Siste 12 måneder</string>
+    <string name="brink_stats_pattern">Lyttemønster</string>
+    <string name="brink_stats_pattern_familiar">En kjent stemme</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d %% av lyttingen din gikk til %2$s.</string>
+    <string name="brink_stats_pattern_genre">Fokus på %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d %% av lyttingen din var %2$s.</string>
+    <string name="brink_stats_pattern_long">En sesong med lange episoder</string>
+    <string name="brink_stats_pattern_long_detail">%1$s lytting, og det fortsetter.</string>
+    <string name="brink_stats_pattern_shape">Tar form</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s så langt, fordelt på %1$d podkast.</item>
+        <item quantity="other">%2$s så langt, fordelt på %1$d podkaster.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">En jevn vane</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">På sitt beste lyttet du %d dag på rad.</item>
+        <item quantity="other">På sitt beste lyttet du %d dager på rad.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Hele uken</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Du lyttet %d dag i uken.</item>
+        <item quantity="other">Du lyttet på %d ulike dager i uken.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">En helgerytme</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d %% av lyttingen din skjedde på en lørdag eller søndag.</string>
+    <string name="brink_stats_pattern_wide">Bredt utvalg</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Du byttet mellom %d podkast uten å velge en favoritt.</item>
+        <item quantity="other">Du byttet mellom %d podkaster uten å velge en favoritt.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Lyttrytme</string>
+    <string name="brink_stats_rhythm_months">Måneder</string>
+    <string name="brink_stats_rhythm_top_day">Travleste dag</string>
+    <string name="brink_stats_rhythm_top_month">Travleste måned</string>
+    <string name="brink_stats_rhythm_weekdays">Ukedager</string>
+    <string name="brink_stats_shows_listened">Lyttede podkaster</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dager</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Mest lyttede podkaster</string>
+    <string name="brink_stats_top_shows_kept">Fra i år og i fjor</string>
+    <string name="brink_stats_top_weekday">Mest lytting på %1$s</string>
+</resources>

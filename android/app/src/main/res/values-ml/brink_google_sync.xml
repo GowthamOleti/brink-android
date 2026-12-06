@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">ഇഷ്ടമുള്ളപ്പോൾ ഒരു പകർപ്പ് സംരക്ഷിക്കുക, അല്ലെങ്കിൽ പുനഃസ്ഥാപിക്കാൻ സംരക്ഷിച്ച ഒരു പതിപ്പ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="brink_drive_connected">ഡ്രൈവ് കണക്റ്റ് ചെയ്തു</string>
+    <string name="brink_drive_not_connected">ഡ്രൈവ് വിച്ഛേദിച്ചു</string>
+    <string name="brink_drive_saved_versions">സംരക്ഷിച്ച പതിപ്പുകൾ</string>
+    <string name="brink_drive_source_drive">Google Drive ബാക്കപ്പ്</string>
+    <string name="brink_drive_source_manual">മാനുവൽ ബാക്കപ്പ്</string>
+    <string name="brink_drive_source_scheduled">ഷെഡ്യൂൾ ചെയ്ത ബാക്കപ്പ്</string>
+    <string name="brink_drive_source_sync">മുമ്പത്തെ Google ലൈബ്രറി സിങ്ക്</string>
+    <string name="brink_drive_disconnect_detail">സംരക്ഷിച്ച പതിപ്പുകൾ Google Drive-ൽ തന്നെ തുടരും.</string>
+</resources>

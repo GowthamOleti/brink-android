@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">དགོས་དུས་ཀྱི་འདྲ་བཟོ་ཞིག་ཉར་ཚགས་བྱེད་པའམ། ཉར་ཚགས་བྱས་པའི་ཐོན་རིམ་ཞིག་འདེམས་ནས་བསྐྱར་གསོ་བྱེད།</string>
+    <string name="brink_drive_connected">Drive མཐུད་ཡོད།</string>
+    <string name="brink_drive_not_connected">Drive བཅད་ཡོད།</string>
+    <string name="brink_drive_saved_versions">ཉར་ཚགས་བྱས་པའི་ཐོན་རིམ།</string>
+    <string name="brink_drive_source_drive">Google Drive རྒྱབ་སྐྱོར།</string>
+    <string name="brink_drive_source_manual">ལག་བཟོའི་རྒྱབ་སྐྱོར།</string>
+    <string name="brink_drive_source_scheduled">དུས་བཀོད་ཀྱི་རྒྱབ་སྐྱོར།</string>
+    <string name="brink_drive_source_sync">ཧེ་མའི་ Google དཔེ་མཛོད་མཉམ་སྒྲིག</string>
+    <string name="brink_drive_disconnect_detail">ཉར་ཚགས་བྱས་པའི་ཐོན་རིམ་རྣམས་ Google Drive ནང་ལུས་ཡོད།</string>
+</resources>

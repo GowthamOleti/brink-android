@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Magpadala ng feedback?</string>
+    <string name="brink_feedback_shake_body">Mag-email sa Brink team tungkol sa ginagawa mo. Idinadagdag para sa iyo ang iyong device, build ng app at diagnostics file. Maaari mong i-off ang pag-uga sa Mga setting → Tulong at feedback.</string>
+    <string name="brink_feedback_send">Magpadala ng feedback</string>
+    <string name="brink_feedback_email">I-email ang feedback</string>
+    <string name="brink_feedback_email_summary">Sumulat sa %1$s kasama ang iyong device, build at diagnostics</string>
+    <string name="brink_feedback_shake_setting">Iuga para magpadala ng feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Iugain ang iyong telepono habang bukas ang Brink para mag-email sa team</string>
+    <string name="brink_feedback_no_mail_app">Walang nahanap na email app. Sumulat sa %1$s</string>
+</resources>

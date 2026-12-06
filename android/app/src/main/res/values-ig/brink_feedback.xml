@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Zipụ nzaghachi?</string>
+    <string name="brink_feedback_shake_body">Zipụ email na otu Brink gbasara ihe ị na-eme. A na-etinye ngwaọrụ gị, ụdị ngwa na faịlụ nchọpụta maka gị. Ị nwere ike ịgbanyụ ịma jijiji na Ntọala → Enyemaka na nzaghachi.</string>
+    <string name="brink_feedback_send">Zipụ nzaghachi</string>
+    <string name="brink_feedback_email">Zipụ nzaghachi email</string>
+    <string name="brink_feedback_email_summary">Dee %1$s ya na ngwaọrụ gị, ụdị ewubere na nchọpụta etinyere</string>
+    <string name="brink_feedback_shake_setting">Maa jijiji iji zipụ nzaghachi</string>
+    <string name="brink_feedback_shake_setting_summary">Maa ekwentị gị jijiji mgbe Brink meghere iji zipụ otu email</string>
+    <string name="brink_feedback_no_mail_app">Ahụghị ngwa email. Dee %1$s</string>
+</resources>

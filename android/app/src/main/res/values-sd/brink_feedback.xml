@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">راءِ موڪليون؟</string>
+    <string name="brink_feedback_shake_body">توهان ڇا ڪري رهيا هئا ان بابت Brink ٽيم کي اي ميل ڪريو. توهان جو ڊوائيس، ايپ بلڊ ۽ تشخيصي فائل توهان لاءِ شامل ڪيا ويندا. توهان سيٽنگون ← مدد ۽ راءِ ۾ شيڪ ڪرڻ بند ڪري سگهو ٿا.</string>
+    <string name="brink_feedback_send">راءِ موڪليو</string>
+    <string name="brink_feedback_email">راءِ اي ميل ڪريو</string>
+    <string name="brink_feedback_email_summary">توهان جي ڊوائيس، بلڊ ۽ تشخيص سان %1$s ڏانهن لکو</string>
+    <string name="brink_feedback_shake_setting">راءِ موڪلڻ لاءِ شيڪ ڪريو</string>
+    <string name="brink_feedback_shake_setting_summary">Brink کليل هجڻ دوران پنهنجي فون کي شيڪ ڪري ٽيم کي اي ميل ڪريو</string>
+    <string name="brink_feedback_no_mail_app">ڪا اي ميل ايپ نه ملي. %1$s ڏانهن لکو</string>
+</resources>

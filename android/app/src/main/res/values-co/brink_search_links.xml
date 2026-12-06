@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Più mostre</string>
+    <string name="brink_feed_password_body">Brink i tene solu nantu à stu telefonu è i manda solu à %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink ùn hà pussutu arregistrà a parolla d’ordine. Pruvà di novu.</string>
+    <string name="brink_feed_password_password">Parolla d’ordine</string>
+    <string name="brink_feed_password_rejected">Stu nome d’utilizatore è sta parolla d’ordine ùn anu micca marchjatu. Verificheli è pruvà di novu.</string>
+    <string name="brink_feed_password_required">Parolla d’ordine necessaria</string>
+    <string name="brink_feed_password_required_body">Stu flussu hè prutettu da una parolla d’ordine. Cunnettiti cù u nome d’utilizatore è a parolla d’ordine datu da l’editore.</string>
+    <string name="brink_feed_password_sign_in">Cunnettesi</string>
+    <string name="brink_feed_password_title">Cunnettiti à stu flussu</string>
+    <string name="brink_feed_password_username">Nome d’utilizatore</string>
+    <string name="brink_link_add">Aghjunghje</string>
+    <string name="brink_link_add_failed">Impussibule di aghjunghje stu ligame</string>
+    <string name="brink_link_adding">Aghjunta in corsu…</string>
+    <string name="brink_link_finding_show">Ricerca di a mostra…</string>
+    <string name="brink_link_finding_youtube">Ricerca di a mostra YouTube…</string>
+    <string name="brink_link_not_followable">Ùn pare micca un ligame chì Brink pò seguità.</string>
+    <string name="brink_link_offline">Ricunnettiti, dopu pruvà torna stu ligame.</string>
+    <string name="brink_link_open">Apre</string>
+    <string name="brink_link_save_failed">Brink ùn hà pussutu arregistrà stu seguitu. Pruvà di novu.</string>
+    <string name="brink_link_unreachable">Nunda di leghjibule à stu ligame. Verificalu è pruvà di novu.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Risultati per “%1$s”</string>
+    <string name="brink_search_ticker_rss">Aghjunghje un ligame RSS</string>
+    <string name="brink_search_ticker_shows">Cercà mostre</string>
+    <string name="brink_search_ticker_spoken">Cercà mostre, aghjunghje un ligame RSS o un ligame YouTube</string>
+    <string name="brink_search_ticker_youtube">Aghjunghje un ligame YouTube</string>
+    <string name="brink_search_top_result">Megliu risultatu</string>
+    <string name="brink_search_use_spelling">Usà questu</string>
+    <string name="brink_youtube_add_failed">Impussibule d’aghjunghje sta mostra YouTube</string>
+    <string name="brink_youtube_daily_limit">Pruvà di novu più tardi.</string>
+    <string name="brink_youtube_daily_limit_title">L’aghjunte YouTube ùn sò micca dispunibule per avà</string>
+    <string name="brink_youtube_in_progress">Brink cerca sempre sta mostra. Pruvà di novu frà pocu.</string>
+    <string name="brink_youtube_load_failed">Impussibule di caricà stu ligame YouTube</string>
+    <string name="brink_youtube_not_found">Verifica u ligame o incolla un altru ligame di canale YouTube.</string>
+    <string name="brink_youtube_offline">Ricunnettiti, dopu pruvà torna stu ligame YouTube.</string>
+    <string name="brink_youtube_player_close">Chjode u video</string>
+    <string name="brink_youtube_player_error">Stu video ùn pò micca esse lettu in Brink.</string>
+    <string name="brink_youtube_player_open_app">Apre in YouTube</string>
+    <string name="brink_youtube_rate_limited">Troppe ricerche YouTube in pocu tempu. Aspetta uni pochi di minuti è pruvà di novu.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ùn hè micca dispunibule per avà. Pruvà di novu frà pocu.</string>
+    <string name="brink_youtube_up_next_unsupported">I video YouTube si leghjenu nantu à a so propria pagina, dunque ùn ponu micca unisce In fila.</string>
+</resources>

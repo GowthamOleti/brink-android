@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Mie shows</string>
+    <string name="brink_feed_password_body">Brink bewaart dees allein op dees telefoon en sjtuurt ze allein nao %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink kós \'t wachtwaord neet opslaon. Probeer \'t opnuuj.</string>
+    <string name="brink_feed_password_password">Wachtwaord</string>
+    <string name="brink_feed_password_rejected">Die gebroekersnaam en dat wachtwaord werkde neet. Controleer ze en probeer \'t opnuuj.</string>
+    <string name="brink_feed_password_required">Wachtwaord vereis</string>
+    <string name="brink_feed_password_required_body">Dees feed is mit \'n wachtwaord beveilig. Meld uch aan mit de gebroekersnaam en \'t wachtwaord die ze van de oetgever kriege höbbe.</string>
+    <string name="brink_feed_password_sign_in">Aanmelde</string>
+    <string name="brink_feed_password_title">Aanmelde bie dees feed</string>
+    <string name="brink_feed_password_username">Gebroekersnaam</string>
+    <string name="brink_link_add">Toevoege</string>
+    <string name="brink_link_add_failed">Dees link kós neet toegevoeg waere</string>
+    <string name="brink_link_adding">Toevoege…</string>
+    <string name="brink_link_finding_show">Sjow zeuke…</string>
+    <string name="brink_link_finding_youtube">YouTube-sjow zeuke…</string>
+    <string name="brink_link_not_followable">Dat liek neet op \'n link die Brink kan vollige.</string>
+    <string name="brink_link_offline">Maak opnuuj verbinding en probeer dees link nag ins.</string>
+    <string name="brink_link_open">Open</string>
+    <string name="brink_link_save_failed">Brink kós dit vollige neet opslaon. Probeer \'t opnuuj.</string>
+    <string name="brink_link_unreachable">Op die link sjteit niks laesbaars. Controleer \'m en probeer \'t opnuuj.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Resultate veur “%1$s”</string>
+    <string name="brink_search_ticker_rss">RSS-link toevoege</string>
+    <string name="brink_search_ticker_shows">Zeuke nao shows</string>
+    <string name="brink_search_ticker_spoken">Zeuk nao shows, voeg \'n RSS-link of \'n YouTube-link toe</string>
+    <string name="brink_search_ticker_youtube">YouTube-link toevoege</string>
+    <string name="brink_search_top_result">Beste resultaat</string>
+    <string name="brink_search_use_spelling">Dit gebroeke</string>
+    <string name="brink_youtube_add_failed">Dees YouTube-show kós neet toegevoeg waere</string>
+    <string name="brink_youtube_daily_limit">Probeer \'t later opnuuj.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-shows toevoege is tiedelik neet besjikbaar</string>
+    <string name="brink_youtube_in_progress">Brink is nag bezig dees show op te zeuke. Probeer \'t straks opnuuj.</string>
+    <string name="brink_youtube_load_failed">Dees YouTube-link kós neet gelaje waere</string>
+    <string name="brink_youtube_not_found">Controleer de link of plak de link van \'n ander YouTube-kanaal.</string>
+    <string name="brink_youtube_offline">Maak opnuuj verbinding en probeer dees YouTube-link nag ins.</string>
+    <string name="brink_youtube_player_close">Video sjloete</string>
+    <string name="brink_youtube_player_error">Dees video kan neet gesjpeeld waere in Brink.</string>
+    <string name="brink_youtube_player_open_app">Open in YouTube</string>
+    <string name="brink_youtube_rate_limited">Te väöl YouTube-opvraginge in korte tied. Wach \'n paar minute en probeer \'t opnuuj.</string>
+    <string name="brink_youtube_unavailable_now">YouTube is tiedelik neet besjikbaar. Probeer \'t straks opnuuj.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-video\'s waere op hun eige pagina gesjpeeld, dus ze kinne neet in Volgende.</string>
+</resources>

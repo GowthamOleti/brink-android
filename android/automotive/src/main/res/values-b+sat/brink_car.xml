@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ᱱᱚᱣᱟ ᱵᱤᱞᱰ ᱨᱮ Google ᱞᱟᱭᱵᱽᱨᱮᱨᱤ ᱥᱤᱝᱠ ᱵᱟᱝ ᱧᱟᱢᱚᱜ ᱠᱟᱱᱟ᱾</string>
+    <string name="brink_car_sync_description">ᱟᱢᱟᱜ ᱯᱚᱰᱠᱟᱥᱴ, ᱯᱞᱮᱞᱤᱥᱴ ᱟᱨ ᱥᱟᱱᱟᱢ ᱦᱚᱨᱟ ᱥᱤᱝᱠ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱨᱮᱭᱟᱜ ᱥᱟᱨᱟ Google ᱮᱠᱟᱣᱱᱴ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾</string>
+    <string name="brink_car_opml_link">OPML ᱯᱷᱟᱭᱞ ᱨᱮᱭᱟᱜ HTTPS ᱞᱤᱝᱠ</string>
+</resources>

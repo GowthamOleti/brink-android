@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">هاوکاتکردنی کتێبخانەی Google لەم وەشانەدا بەردەست نییە.</string>
+    <string name="brink_car_sync_description">هەمان هەژماری Google کە لە مۆبایلەکەتدا بەکاریدەهێنیت بەکاربهێنە بۆ هاوکاتکردنی پۆدکاستەکان، پلەی لیستەکان و پێشکەوتنی گوێگرتنت.</string>
+    <string name="brink_car_opml_link">بەستەری HTTPS بۆ پەڕگەیەکی OPML</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Luisteractiviteit</string>
+    <string name="brink_stats_best_streak">Beste reeks</string>
+    <string name="brink_stats_busiest_month">Drukste maand: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Luisteren per maand</string>
+    <string name="brink_stats_by_weekday">Luisteren per weekdag</string>
+    <string name="brink_stats_current_streak">Huidige reeks</string>
+    <string name="brink_stats_daily_average">Daggemiddelde</string>
+    <string name="brink_stats_genre_other">Overig</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Waar u naar luistert</string>
+    <string name="brink_stats_genres_description">Luisteren per genre</string>
+    <string name="brink_stats_heatmap_description">Dagelijks luisteren in %1$d</string>
+    <string name="brink_stats_heatmap_less">Minder</string>
+    <string name="brink_stats_heatmap_more">Meer</string>
+    <string name="brink_stats_last_12_months">Laatste 12 maanden</string>
+    <string name="brink_stats_pattern">Luisterpatroon</string>
+    <string name="brink_stats_pattern_familiar">Een vertrouwde stem</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% van uw luistertijd ging naar %2$s.</string>
+    <string name="brink_stats_pattern_genre">Een focus op %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% van uw luistertijd was %2$s.</string>
+    <string name="brink_stats_pattern_long">Een seizoen vol lange luisterbeurten</string>
+    <string name="brink_stats_pattern_long_detail">%1$s luistertijd, en het worden er meer.</string>
+    <string name="brink_stats_pattern_shape">Nog in wording</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Tot nu toe %2$s, verspreid over %1$d podcast.</item>
+        <item quantity="other">Tot nu toe %2$s, verspreid over %1$d podcasts.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Een vaste gewoonte</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Op uw best luisterde u %d dag achter elkaar.</item>
+        <item quantity="other">Op uw best luisterde u %d dagen achter elkaar.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Door de hele week</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">U luisterde op %d dag van de week.</item>
+        <item quantity="other">U luisterde op %d verschillende dagen van de week.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Een weekendritme</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% van uw luistertijd viel op een zaterdag of zondag.</string>
+    <string name="brink_stats_pattern_wide">Een brede rotatie</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">U wisselde tussen %d podcast zonder een favoriet te kiezen.</item>
+        <item quantity="other">U wisselde tussen %d podcasts zonder een favoriet te kiezen.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Luisterritme</string>
+    <string name="brink_stats_rhythm_months">Maanden</string>
+    <string name="brink_stats_rhythm_top_day">Drukste dag</string>
+    <string name="brink_stats_rhythm_top_month">Drukste maand</string>
+    <string name="brink_stats_rhythm_weekdays">Weekdagen</string>
+    <string name="brink_stats_shows_listened">Beluisterde podcasts</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagen</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Toppodcasts</string>
+    <string name="brink_stats_top_shows_kept">Dit jaar en vorig jaar</string>
+    <string name="brink_stats_top_weekday">Het meest geluisterd op %1$s</string>
+</resources>

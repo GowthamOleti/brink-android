@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Klausīšanās aktivitāte</string>
+    <string name="brink_stats_best_streak">Garākā sērija</string>
+    <string name="brink_stats_busiest_month">Aktīvākais mēnesis: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Klausīšanās pa mēnešiem</string>
+    <string name="brink_stats_by_weekday">Klausīšanās pa nedēļas dienām</string>
+    <string name="brink_stats_current_streak">Pašreizējā sērija</string>
+    <string name="brink_stats_daily_average">Dienas vidējais</string>
+    <string name="brink_stats_genre_other">Cits</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Ko tu klausies</string>
+    <string name="brink_stats_genres_description">Klausīšanās pēc žanra</string>
+    <string name="brink_stats_heatmap_description">Ikdienas klausīšanās %1$d. gadā</string>
+    <string name="brink_stats_heatmap_less">Mazāk</string>
+    <string name="brink_stats_heatmap_more">Vairāk</string>
+    <string name="brink_stats_last_12_months">Pēdējie 12 mēneši</string>
+    <string name="brink_stats_pattern">Klausīšanās paradumi</string>
+    <string name="brink_stats_pattern_familiar">Pazīstama balss</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% tavas klausīšanās tika veltīti: %2$s.</string>
+    <string name="brink_stats_pattern_genre">Uzmanība: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% tavas klausīšanās bija: %2$s.</string>
+    <string name="brink_stats_pattern_long">Garo raidījumu sezona</string>
+    <string name="brink_stats_pattern_long_detail">%1$s klausīšanās, un tas vēl nav beidzies.</string>
+    <string name="brink_stats_pattern_shape">Vēl veidojas</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="zero">Līdz šim %2$s, %1$d raidījumos.</item>
+        <item quantity="one">Līdz šim %2$s, %1$d raidījumā.</item>
+        <item quantity="other">Līdz šim %2$s, %1$d raidījumos.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Stabils ieradums</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="zero">Labākajā brīdī tu klausījies %d dienu pēc kārtas.</item>
+        <item quantity="one">Labākajā brīdī tu klausījies %d dienu pēc kārtas.</item>
+        <item quantity="other">Labākajā brīdī tu klausījies %d dienas pēc kārtas.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Visu nedēļu</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="zero">Tu klausījies %d dažādās nedēļas dienās.</item>
+        <item quantity="one">Tu klausījies %d nedēļas dienā.</item>
+        <item quantity="other">Tu klausījies %d dažādās nedēļas dienās.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Nedēļas nogales ritms</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% tavas klausīšanās pienāca uz sestdienu vai svētdienu.</string>
+    <string name="brink_stats_pattern_wide">Plaša izvēle</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="zero">Tu pārslēdzies starp %d raidījumiem, neizvēloties mīļāko.</item>
+        <item quantity="one">Tu pārslēdzies starp %d raidījumu, neizvēloties mīļāko.</item>
+        <item quantity="other">Tu pārslēdzies starp %d raidījumiem, neizvēloties mīļāko.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Klausīšanās ritms</string>
+    <string name="brink_stats_rhythm_months">Mēneši</string>
+    <string name="brink_stats_rhythm_top_day">Aktīvākā diena</string>
+    <string name="brink_stats_rhythm_top_month">Aktīvākais mēnesis</string>
+    <string name="brink_stats_rhythm_weekdays">Darbdienas</string>
+    <string name="brink_stats_shows_listened">Noklausītie raidījumi</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="zero">%d dienu</item>
+        <item quantity="one">%d diena</item>
+        <item quantity="other">%d dienas</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Populārākie raidījumi</string>
+    <string name="brink_stats_top_shows_kept">Šogad un pērn</string>
+    <string name="brink_stats_top_weekday">Visvairāk klausīts: %1$s</string>
+</resources>

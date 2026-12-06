@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">清除分類</string>
+    <string name="brink_discover_featured">精選</string>
+    <string name="brink_discover_most_popular">%1$s 最受歡迎</string>
+    <string name="brink_discover_select_region">揀內容地區</string>
+    <string name="brink_discover_show_all">顯示全部</string>
+    <string name="brink_discover_trending">熱門趨勢</string>
+</resources>

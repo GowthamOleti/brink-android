@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Enrollit un eilad p\'ho peus c\'hoant, pe dibabit ur stumm enrollet da assevel.</string>
+    <string name="brink_drive_connected">Google Drive kevreet</string>
+    <string name="brink_drive_not_connected">Google Drive digevreet</string>
+    <string name="brink_drive_saved_versions">Stummoù enrollet</string>
+    <string name="brink_drive_source_drive">Enrolladenn Google Drive</string>
+    <string name="brink_drive_source_manual">Enrolladenn dornel</string>
+    <string name="brink_drive_source_scheduled">Enrolladenn bellaet</string>
+    <string name="brink_drive_source_sync">Goubredañ al levraoueg Google kent</string>
+    <string name="brink_drive_disconnect_detail">Ar stummoù enrollet a chomo e Google Drive.</string>
+</resources>

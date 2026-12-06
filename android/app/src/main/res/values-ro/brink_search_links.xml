@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Mai multe emisiuni</string>
+    <string name="brink_feed_password_body">Brink le păstrează doar pe acest telefon și le trimite numai către %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink nu a putut salva parola. Încercați din nou.</string>
+    <string name="brink_feed_password_password">Parolă</string>
+    <string name="brink_feed_password_rejected">Numele de utilizator și parola nu au funcționat. Verificați-le și încercați din nou.</string>
+    <string name="brink_feed_password_required">Parolă necesară</string>
+    <string name="brink_feed_password_required_body">Acest feed este protejat cu parolă. Autentificați-vă cu numele de utilizator și parola primite de la editor.</string>
+    <string name="brink_feed_password_sign_in">Autentifică-te</string>
+    <string name="brink_feed_password_title">Autentificați-vă în acest feed</string>
+    <string name="brink_feed_password_username">Nume de utilizator</string>
+    <string name="brink_link_add">Adaugă</string>
+    <string name="brink_link_add_failed">Nu am putut adăuga acest link</string>
+    <string name="brink_link_adding">Se adaugă…</string>
+    <string name="brink_link_finding_show">Se caută emisiunea…</string>
+    <string name="brink_link_finding_youtube">Se caută emisiunea YouTube…</string>
+    <string name="brink_link_not_followable">Nu pare un link pe care Brink îl poate urmări.</string>
+    <string name="brink_link_offline">Reconectați-vă, apoi încercați din nou acest link.</string>
+    <string name="brink_link_open">Deschide</string>
+    <string name="brink_link_save_failed">Brink nu a putut salva această urmărire. Încercați din nou.</string>
+    <string name="brink_link_unreachable">Nu există nimic care să poată fi citit la acel link. Verificați-l și încercați din nou.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Rezultate pentru „%1$s”</string>
+    <string name="brink_search_ticker_rss">Adaugă link RSS</string>
+    <string name="brink_search_ticker_shows">Caută emisiuni</string>
+    <string name="brink_search_ticker_spoken">Caută emisiuni, adaugă un link RSS sau un link YouTube</string>
+    <string name="brink_search_ticker_youtube">Adaugă link YouTube</string>
+    <string name="brink_search_top_result">Cel mai bun rezultat</string>
+    <string name="brink_search_use_spelling">Folosește aceasta</string>
+    <string name="brink_youtube_add_failed">Nu am putut adăuga această emisiune YouTube</string>
+    <string name="brink_youtube_daily_limit">Încercați din nou mai târziu.</string>
+    <string name="brink_youtube_daily_limit_title">Adăugările din YouTube sunt temporar indisponibile</string>
+    <string name="brink_youtube_in_progress">Brink încă caută această emisiune. Încercați din nou peste un moment.</string>
+    <string name="brink_youtube_load_failed">Nu am putut încărca acest link YouTube</string>
+    <string name="brink_youtube_not_found">Verificați linkul sau lipiți linkul altui canal YouTube.</string>
+    <string name="brink_youtube_offline">Reconectați-vă, apoi încercați din nou acest link YouTube.</string>
+    <string name="brink_youtube_player_close">Închide videoclipul</string>
+    <string name="brink_youtube_player_error">Acest videoclip nu poate fi redat în Brink.</string>
+    <string name="brink_youtube_player_open_app">Deschide în YouTube</string>
+    <string name="brink_youtube_rate_limited">Prea multe căutări YouTube într-un timp scurt. Așteptați câteva minute și încercați din nou.</string>
+    <string name="brink_youtube_unavailable_now">YouTube este temporar indisponibil. Încercați din nou peste un moment.</string>
+    <string name="brink_youtube_up_next_unsupported">Videoclipurile YouTube se redau pe propria pagină, deci nu pot intra în Urmează.</string>
+</resources>

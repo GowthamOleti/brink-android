@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">དམིགས་བསལ།</string>
+    <string name="brink_discover_trending">ད་ལྟ་རྒྱུན་ཆགས།</string>
+    <string name="brink_discover_most_popular">%1$s ནང་མི་མང་པོས་དགའ་ཆེ་ཤོས།</string>
+    <string name="brink_discover_select_region">ནང་དོན་གྱི་ཁུལ་འདེམས།</string>
+    <string name="brink_discover_clear_category">སྡེ་ཚན་གཙང་སེལ།</string>
+    <string name="brink_discover_show_all">ཚང་མ་སྟོན།</string>
+</resources>

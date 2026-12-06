@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Enviar feedback por email</string>
+    <string name="brink_feedback_email_summary">Escreva para %1$s com os dados do seu dispositivo, da versão e dos diagnósticos adicionados</string>
+    <string name="brink_feedback_no_mail_app">Nenhum app de email encontrado. Escreva para %1$s</string>
+    <string name="brink_feedback_send">Enviar feedback</string>
+    <string name="brink_feedback_shake_body">Envie um email à equipa do Brink sobre o que estava a fazer. Os dados do seu dispositivo, a versão da app e um ficheiro de diagnóstico são adicionados por si. Pode desativar o gesto de agitar em Configurações → Ajuda e feedback.</string>
+    <string name="brink_feedback_shake_setting">Agitar para enviar feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Agite o telefone com o Brink aberto para enviar um email à equipa</string>
+    <string name="brink_feedback_shake_title">Enviar feedback?</string>
+</resources>

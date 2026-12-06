@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Aktar wirjiet</string>
+    <string name="brink_feed_password_body">Brink iżommhom biss fuq dan it-telefon u jibgħathom biss lil %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink ma setax isalva l-password. Erġa\' pprova.</string>
+    <string name="brink_feed_password_password">Password</string>
+    <string name="brink_feed_password_rejected">Dak l-isem tal-utent u l-password ma ħadmux. Iċċekkjahom u erġa\' pprova.</string>
+    <string name="brink_feed_password_required">Password meħtieġa</string>
+    <string name="brink_feed_password_required_body">Dan il-feed huwa protett b\'password. Idħol bl-isem tal-utent u l-password li tak il-pubblikatur.</string>
+    <string name="brink_feed_password_sign_in">Idħol</string>
+    <string name="brink_feed_password_title">Idħol f\'dan il-feed</string>
+    <string name="brink_feed_password_username">Isem tal-utent</string>
+    <string name="brink_link_add">Żid</string>
+    <string name="brink_link_add_failed">Ma stajniex inżidu din il-link</string>
+    <string name="brink_link_adding">Qed jiżdied…</string>
+    <string name="brink_link_finding_show">Qed insibu l-wirja…</string>
+    <string name="brink_link_finding_youtube">Qed insibu l-wirja ta\' YouTube…</string>
+    <string name="brink_link_not_followable">Din ma tidhirx bħal link li Brink jista\' jsegwi.</string>
+    <string name="brink_link_offline">Erġa\' ottjeni konnessjoni, imbagħad erġa\' pprova din il-link.</string>
+    <string name="brink_link_open">Iftaħ</string>
+    <string name="brink_link_save_failed">Brink ma setax isalva din is-segwiment. Erġa\' pprova.</string>
+    <string name="brink_link_unreachable">Xejn li jinqara f\'dik il-link. Iċċekkjaha u erġa\' pprova.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Qed turi r-riżultati għal “%1$s”</string>
+    <string name="brink_search_ticker_rss">Żid link RSS</string>
+    <string name="brink_search_ticker_shows">Fittex wirjiet</string>
+    <string name="brink_search_ticker_spoken">Fittex wirjiet, żid link RSS jew żid link ta\' YouTube</string>
+    <string name="brink_search_ticker_youtube">Żid link ta\' YouTube</string>
+    <string name="brink_search_top_result">L-aqwa riżultat</string>
+    <string name="brink_search_use_spelling">Uża din</string>
+    <string name="brink_youtube_add_failed">Ma stajniex inżidu din il-wirja ta\' YouTube</string>
+    <string name="brink_youtube_daily_limit">Erġa\' pprova aktar tard.</string>
+    <string name="brink_youtube_daily_limit_title">Iż-żidiet minn YouTube mhumiex disponibbli temporanjament</string>
+    <string name="brink_youtube_in_progress">Brink għadu qed ifittex din il-wirja. Erġa\' pprova f\'mument.</string>
+    <string name="brink_youtube_load_failed">Din il-link ta\' YouTube ma setgħetx titgħabba</string>
+    <string name="brink_youtube_not_found">Iċċekkja l-link jew waħħal link ta\' kanal ieħor ta\' YouTube.</string>
+    <string name="brink_youtube_offline">Erġa\' ottjeni konnessjoni, imbagħad erġa\' pprova din il-link ta\' YouTube.</string>
+    <string name="brink_youtube_player_close">Agħlaq il-vidjo</string>
+    <string name="brink_youtube_player_error">Dan il-vidjo ma jistax jindaqq f\'Brink.</string>
+    <string name="brink_youtube_player_open_app">Iftaħ f\'YouTube</string>
+    <string name="brink_youtube_rate_limited">Wisq tfittxijiet ta\' YouTube f\'ħin qasir. Stenna ftit minuti u erġa\' pprova.</string>
+    <string name="brink_youtube_unavailable_now">YouTube mhuwiex disponibbli temporanjament. Erġa\' pprova f\'mument.</string>
+    <string name="brink_youtube_up_next_unsupported">Il-vidjos ta\' YouTube jindaqqu fuq il-paġna tagħhom stess, u għalhekk ma jistgħux jingħaqdu ma\' Up Next.</string>
+</resources>

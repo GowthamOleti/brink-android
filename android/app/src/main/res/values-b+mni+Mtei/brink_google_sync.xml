@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">ꯅꯍꯥꯛꯀꯤ ꯃꯔꯃꯗꯥ ꯑꯃꯥ ꯐꯪꯕꯗꯥ ꯀꯄꯤ ꯑꯃꯥ ꯁꯦꯚ ꯇꯧꯔꯣ, ꯅꯇ꯭ꯔꯒꯥ ꯂꯧꯅꯨꯕꯅꯥ ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯚꯥꯔ꯭ꯁꯅ ꯑꯃꯥ ꯐꯤꯌꯨ꯫</string>
+    <string name="brink_drive_connected">ꯗ꯭ꯔꯥꯏꯚ ꯀꯅꯦꯛꯇ ꯇꯧꯔꯦ</string>
+    <string name="brink_drive_not_connected">ꯗ꯭ꯔꯥꯏꯚ ꯗꯤꯁꯀꯅꯦꯛꯇ ꯇꯧꯔꯦ</string>
+    <string name="brink_drive_saved_versions">ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯚꯥꯔ꯭ꯁꯅꯁꯤꯡ</string>
+    <string name="brink_drive_source_drive">Google Drive ꯕꯦꯀꯑꯄ</string>
+    <string name="brink_drive_source_manual">ꯃꯦꯅꯨꯌꯦꯂ ꯕꯦꯀꯑꯄ</string>
+    <string name="brink_drive_source_scheduled">ꯁꯤꯗꯤꯎꯂ ꯇꯧꯔꯕꯥ ꯕꯦꯀꯑꯄ</string>
+    <string name="brink_drive_source_sync">ꯃꯇꯨꯡꯒꯤ Google ꯂꯥꯏꯔꯤꯛ ꯊꯝꯐꯝ ꯁꯤꯡꯀ</string>
+    <string name="brink_drive_disconnect_detail">ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯚꯥꯔ꯭ꯁꯅꯁꯤꯡ Google Drive ꯗꯥ ꯂꯩꯅꯤ꯫</string>
+</resources>

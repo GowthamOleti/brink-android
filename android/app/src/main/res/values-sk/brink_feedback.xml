@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Poslať spätnú väzbu e-mailom</string>
+    <string name="brink_feedback_email_summary">Napíš na %1$s, pridáme údaje o zariadení, zostavení a diagnostiku</string>
+    <string name="brink_feedback_no_mail_app">Nenašla sa žiadna e-mailová aplikácia. Napíš na %1$s</string>
+    <string name="brink_feedback_send">Poslať spätnú väzbu</string>
+    <string name="brink_feedback_shake_body">Napíš tímu Brink, čo sa stalo. Údaje o zariadení, zostavení aplikácie a diagnostický súbor pridáme za teba. Trasenie môžeš vypnúť v Nastaveniach → Pomoc a spätná väzba.</string>
+    <string name="brink_feedback_shake_setting">Zatras na odoslanie spätnej väzby</string>
+    <string name="brink_feedback_shake_setting_summary">Zatras telefónom, keď je Brink otvorený, a napíš tímu e-mail</string>
+    <string name="brink_feedback_shake_title">Poslať spätnú väzbu?</string>
+</resources>

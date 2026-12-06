@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Hlaðvörp sem hlustað var á</string>
+    <string name="brink_stats_daily_average">Daglegt meðaltal</string>
+    <string name="brink_stats_top_shows">Vinsælustu hlaðvörp</string>
+    <string name="brink_stats_top_shows_kept">Yfir þetta ár og síðasta</string>
+    <string name="brink_stats_activity">Hlustunarvirkni</string>
+    <string name="brink_stats_current_streak">Núverandi runa</string>
+    <string name="brink_stats_best_streak">Lengsta runa</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dagur</item>
+        <item quantity="other">%d dagar</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dagleg hlustun árið %1$d</string>
+    <string name="brink_stats_heatmap_less">Minna</string>
+    <string name="brink_stats_heatmap_more">Meira</string>
+    <string name="brink_stats_rhythm">Hlustunartaktur</string>
+    <string name="brink_stats_rhythm_months">Mánuðir</string>
+    <string name="brink_stats_rhythm_weekdays">Vikudagar</string>
+    <string name="brink_stats_by_month">Hlustun eftir mánuðum</string>
+    <string name="brink_stats_busiest_month">Annasamasti mánuðurinn: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Síðustu 12 mánuðir</string>
+    <string name="brink_stats_rhythm_top_month">Annasamasti mánuðurinn</string>
+    <string name="brink_stats_rhythm_top_day">Annasamasti dagurinn</string>
+    <string name="brink_stats_by_weekday">Hlustun eftir vikudögum</string>
+    <string name="brink_stats_top_weekday">Mest hlustað á %1$s</string>
+    <string name="brink_stats_genres">Það sem þú hlustar á</string>
+    <string name="brink_stats_genres_description">Hlustun eftir efnisflokki</string>
+    <string name="brink_stats_genre_other">Annað</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Hlustunarmynstur</string>
+    <string name="brink_stats_pattern_familiar">Kunnugleg rödd</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% af hlustun þinni fór í %2$s.</string>
+    <string name="brink_stats_pattern_wide">Víð skipting</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Þú fórst á milli %d hlaðvarps án þess að festa þig við uppáhald.</item>
+        <item quantity="other">Þú fórst á milli %d hlaðvarpa án þess að festa þig við uppáhald.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Stöðug venja</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Þegar best lét hlustaðir þú %d dag í röð.</item>
+        <item quantity="other">Þegar best lét hlustaðir þú %d daga í röð.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Helgartaktur</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% af hlustun þinni var á laugardegi eða sunnudegi.</string>
+    <string name="brink_stats_pattern_week">Yfir vikuna</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Þú hlustaðir á %d degi vikunnar.</item>
+        <item quantity="other">Þú hlustaðir á %d mismunandi dögum vikunnar.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Áhersla á %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% af hlustun þinni var %2$s.</string>
+    <string name="brink_stats_pattern_long">Löng þáttaröð</string>
+    <string name="brink_stats_pattern_long_detail">%1$s af hlustun og enn að bætast við.</string>
+    <string name="brink_stats_pattern_shape">Enn að taka á sig mynd</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s hingað til, yfir %1$d hlaðvarp.</item>
+        <item quantity="other">%2$s hingað til, yfir %1$d hlaðvörp.</item>
+    </plurals>
+</resources>

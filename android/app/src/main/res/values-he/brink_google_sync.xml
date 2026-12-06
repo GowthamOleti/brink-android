@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive מחובר</string>
+    <string name="brink_drive_disconnect_detail">הגרסאות השמורות יישארו ב-Google Drive.</string>
+    <string name="brink_drive_manual_detail">שמרו עותק מתי שתרצו, או בחרו גרסה שמורה לשחזור.</string>
+    <string name="brink_drive_not_connected">Drive מנותק</string>
+    <string name="brink_drive_saved_versions">גרסאות שמורות</string>
+    <string name="brink_drive_source_drive">גיבוי ב-Google Drive</string>
+    <string name="brink_drive_source_manual">גיבוי ידני</string>
+    <string name="brink_drive_source_scheduled">גיבוי מתוזמן</string>
+    <string name="brink_drive_source_sync">סנכרון ספרייה קודם של Google</string>
+</resources>

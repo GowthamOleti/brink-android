@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Klausymo veikla</string>
+    <string name="brink_stats_best_streak">Ilgiausia serija</string>
+    <string name="brink_stats_busiest_month">Aktyviausias mėnuo: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Klausymas pagal mėnesius</string>
+    <string name="brink_stats_by_weekday">Klausymas pagal savaitės dienas</string>
+    <string name="brink_stats_current_streak">Dabartinė serija</string>
+    <string name="brink_stats_daily_average">Dienos vidurkis</string>
+    <string name="brink_stats_genre_other">Kita</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Ką klausai</string>
+    <string name="brink_stats_genres_description">Klausymas pagal žanrą</string>
+    <string name="brink_stats_heatmap_description">Klausymas kasdien %1$d m.</string>
+    <string name="brink_stats_heatmap_less">Mažiau</string>
+    <string name="brink_stats_heatmap_more">Daugiau</string>
+    <string name="brink_stats_last_12_months">Paskutiniai 12 mėnesių</string>
+    <string name="brink_stats_pattern">Klausymo modelis</string>
+    <string name="brink_stats_pattern_familiar">Pažįstamas balsas</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% tavo klausymo teko laidai %2$s.</string>
+    <string name="brink_stats_pattern_genre">Dėmesys: %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% tavo klausymo buvo %2$s.</string>
+    <string name="brink_stats_pattern_long">Ilgų laidų sezonas</string>
+    <string name="brink_stats_pattern_long_detail">%1$s klausymo, ir tai dar ne pabaiga.</string>
+    <string name="brink_stats_pattern_shape">Dar formuojasi</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Kol kas %2$s iš %1$d laidos.</item>
+        <item quantity="few">Kol kas %2$s iš %1$d laidų.</item>
+        <item quantity="many">Kol kas %2$s iš %1$d laidos.</item>
+        <item quantity="other">Kol kas %2$s iš %1$d laidų.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Pastovus įprotis</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Geriausiu metu klausei %d dieną iš eilės.</item>
+        <item quantity="few">Geriausiu metu klausei %d dienas iš eilės.</item>
+        <item quantity="many">Geriausiu metu klausei %d dienos iš eilės.</item>
+        <item quantity="other">Geriausiu metu klausei %d dienų iš eilės.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Visą savaitę</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Klausei %d savaitės dieną.</item>
+        <item quantity="few">Klausei %d skirtingas savaitės dienas.</item>
+        <item quantity="many">Klausei %d skirtingos savaitės dienos.</item>
+        <item quantity="other">Klausei %d skirtingų savaitės dienų.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Savaitgalio ritmas</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% tavo klausymo teko šeštadieniui ar sekmadieniui.</string>
+    <string name="brink_stats_pattern_wide">Plati įvairovė</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Perjungei %d laidą ir nesustojai prie mėgstamiausios.</item>
+        <item quantity="few">Perjungei %d laidas ir nesustojai prie mėgstamiausios.</item>
+        <item quantity="many">Perjungei %d laidos ir nesustojai prie mėgstamiausios.</item>
+        <item quantity="other">Perjungei %d laidų ir nesustojai prie mėgstamiausios.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Klausymo ritmas</string>
+    <string name="brink_stats_rhythm_months">Mėnesiai</string>
+    <string name="brink_stats_rhythm_top_day">Aktyviausia diena</string>
+    <string name="brink_stats_rhythm_top_month">Aktyviausias mėnuo</string>
+    <string name="brink_stats_rhythm_weekdays">Darbo dienos</string>
+    <string name="brink_stats_shows_listened">Išklausytos laidos</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d diena</item>
+        <item quantity="few">%d dienos</item>
+        <item quantity="many">%d dienos</item>
+        <item quantity="other">%d dienų</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Populiariausios laidos</string>
+    <string name="brink_stats_top_shows_kept">Šiais ir praėjusiais metais</string>
+    <string name="brink_stats_top_weekday">Daugiausia klausyta: %1$s</string>
+</resources>

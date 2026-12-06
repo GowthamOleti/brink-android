@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Flere podkaster</string>
+    <string name="brink_feed_password_body">Brink beholder disse bare på denne telefonen og sender dem kun til %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink kunne ikke lagre passordet. Prøv igjen.</string>
+    <string name="brink_feed_password_password">Passord</string>
+    <string name="brink_feed_password_rejected">Brukernavnet og passordet fungerte ikke. Sjekk dem og prøv igjen.</string>
+    <string name="brink_feed_password_required">Passord kreves</string>
+    <string name="brink_feed_password_required_body">Denne feeden er passordbeskyttet. Logg inn med brukernavnet og passordet du fikk av utgiveren.</string>
+    <string name="brink_feed_password_sign_in">Logg inn</string>
+    <string name="brink_feed_password_title">Logg inn på denne feeden</string>
+    <string name="brink_feed_password_username">Brukernavn</string>
+    <string name="brink_link_add">Legg til</string>
+    <string name="brink_link_add_failed">Kunne ikke legge til denne lenken</string>
+    <string name="brink_link_adding">Legger til …</string>
+    <string name="brink_link_finding_show">Finner podkasten …</string>
+    <string name="brink_link_finding_youtube">Finner YouTube-kanalen …</string>
+    <string name="brink_link_not_followable">Dette ser ikke ut som en lenke Brink kan følge.</string>
+    <string name="brink_link_offline">Koble til igjen, og prøv lenken på nytt.</string>
+    <string name="brink_link_open">Åpne</string>
+    <string name="brink_link_save_failed">Brink kunne ikke lagre denne følgingen. Prøv igjen.</string>
+    <string name="brink_link_unreachable">Ingenting lesbart på den lenken. Sjekk den og prøv igjen.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Viser resultater for «%1$s»</string>
+    <string name="brink_search_ticker_rss">Legg til RSS-lenke</string>
+    <string name="brink_search_ticker_shows">Søk etter podkaster</string>
+    <string name="brink_search_ticker_spoken">Søk etter podkaster, legg til en RSS-lenke eller en YouTube-lenke</string>
+    <string name="brink_search_ticker_youtube">Legg til YouTube-lenke</string>
+    <string name="brink_search_top_result">Beste treff</string>
+    <string name="brink_search_use_spelling">Bruk denne</string>
+    <string name="brink_youtube_add_failed">Kunne ikke legge til denne YouTube-kanalen</string>
+    <string name="brink_youtube_daily_limit">Prøv igjen senere.</string>
+    <string name="brink_youtube_daily_limit_title">Det er midlertidig ikke mulig å legge til fra YouTube</string>
+    <string name="brink_youtube_in_progress">Brink slår fortsatt opp denne podkasten. Prøv igjen om litt.</string>
+    <string name="brink_youtube_load_failed">Kunne ikke laste denne YouTube-lenken</string>
+    <string name="brink_youtube_not_found">Sjekk lenken eller lim inn en annen lenke til en YouTube-kanal.</string>
+    <string name="brink_youtube_offline">Koble til igjen, og prøv YouTube-lenken på nytt.</string>
+    <string name="brink_youtube_player_close">Lukk video</string>
+    <string name="brink_youtube_player_error">Denne videoen kan ikke spilles av i Brink.</string>
+    <string name="brink_youtube_player_open_app">Åpne i YouTube</string>
+    <string name="brink_youtube_rate_limited">For mange YouTube-oppslag på kort tid. Vent noen minutter og prøv igjen.</string>
+    <string name="brink_youtube_unavailable_now">YouTube er midlertidig utilgjengelig. Prøv igjen om litt.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-videoer spilles av på sin egen side, så de kan ikke legges i Neste.</string>
+</resources>

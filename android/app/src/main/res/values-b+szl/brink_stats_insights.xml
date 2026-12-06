@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Ôdsłuchane pokazy</string>
+    <string name="brink_stats_daily_average">Dziynno średnia</string>
+    <string name="brink_stats_top_shows">Nojlepsze pokazy</string>
+    <string name="brink_stats_top_shows_kept">W tym i zeszłym roku</string>
+    <string name="brink_stats_activity">Aktywność słuchaniŏ</string>
+    <string name="brink_stats_current_streak">Aktualno seria</string>
+    <string name="brink_stats_best_streak">Nojlepsza seria</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d dni</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Dziynne słuchanie w %1$d</string>
+    <string name="brink_stats_heatmap_less">Mynij</string>
+    <string name="brink_stats_heatmap_more">Wiyncyj</string>
+    <string name="brink_stats_rhythm">Rytm słuchaniŏ</string>
+    <string name="brink_stats_rhythm_months">Miesiōnce</string>
+    <string name="brink_stats_rhythm_weekdays">Dni tydnia</string>
+    <string name="brink_stats_by_month">Słuchanie wedle miesiōncōw</string>
+    <string name="brink_stats_busiest_month">Nojbarzij zajynty miesiōnc: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Ôstatnie 12 miesiyncy</string>
+    <string name="brink_stats_rhythm_top_month">Nojbarzij zajynty miesiōnc</string>
+    <string name="brink_stats_rhythm_top_day">Nojbarzij zajynty dziyń</string>
+    <string name="brink_stats_by_weekday">Słuchanie wedle dni tydnia</string>
+    <string name="brink_stats_top_weekday">Nojwiyncyj słuchaniŏ w %1$s</string>
+    <string name="brink_stats_genres">Czego słuchosz</string>
+    <string name="brink_stats_genres_description">Słuchanie wedle gatōnku</string>
+    <string name="brink_stats_genre_other">Inksze</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Wzōr słuchaniŏ</string>
+    <string name="brink_stats_pattern_familiar">Znajōmy głos</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% twojego słuchaniŏ poszło na %2$s.</string>
+    <string name="brink_stats_pattern_wide">Szeroko rotacyjo</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Przechodziłeś miyndzy %d pokazami, niy zatrzimujōnc sie na ulubionym.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Stały zwyczaj</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">W nojlepszym wypodku ôdsłuchołeś %d dni pod rzōd.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Weekendowy rytm</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% twojego słuchaniŏ wypadło w sobota abo niydziela.</string>
+    <string name="brink_stats_pattern_week">Przez cołki tydziyń</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Słuchołeś w %d ôdmiynnych dniach tydnia.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Skupiynie na %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% twojego słuchaniŏ to było %2$s.</string>
+    <string name="brink_stats_pattern_long">Dugi sezōn</string>
+    <string name="brink_stats_pattern_long_detail">%1$s słuchaniŏ i trwo dalij.</string>
+    <string name="brink_stats_pattern_shape">Jeszcze sie kształtuje</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s do tyj pory, w %1$d pokazach.</item>
+    </plurals>
+</resources>

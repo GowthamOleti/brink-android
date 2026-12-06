@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Abadennoù selaouet</string>
+    <string name="brink_stats_daily_average">Keitat bemdeziek</string>
+    <string name="brink_stats_top_shows">Abadennoù ar c\'hentañ</string>
+    <string name="brink_stats_top_shows_kept">Er bloaz-mañ ha warlene</string>
+    <string name="brink_stats_activity">Obererezh selaou</string>
+    <string name="brink_stats_current_streak">Heuliad red</string>
+    <string name="brink_stats_best_streak">Heuliad gwellañ</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d devezh</item>
+        <item quantity="two">%d devezh</item>
+        <item quantity="few">%d devezh</item>
+        <item quantity="many">%d devezh</item>
+        <item quantity="other">%d devezh</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Selaou bemdeziek e %1$d</string>
+    <string name="brink_stats_heatmap_less">Nebeutoc\'h</string>
+    <string name="brink_stats_heatmap_more">Muioc\'h</string>
+    <string name="brink_stats_rhythm">Ritm selaou</string>
+    <string name="brink_stats_rhythm_months">Mizioù</string>
+    <string name="brink_stats_rhythm_weekdays">Deizioù ar sizhun</string>
+    <string name="brink_stats_by_month">Selaou dre viz</string>
+    <string name="brink_stats_busiest_month">Miz karget-mat: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 miz ziwezhañ</string>
+    <string name="brink_stats_rhythm_top_month">Miz karget-mat</string>
+    <string name="brink_stats_rhythm_top_day">Devezh karget-mat</string>
+    <string name="brink_stats_by_weekday">Selaou dre zevezh ar sizhun</string>
+    <string name="brink_stats_top_weekday">Muiañ a selaou d\'ar/d\'an %1$s</string>
+    <string name="brink_stats_genres">Ar pezh a selaouit</string>
+    <string name="brink_stats_genres_description">Selaou dre rummad</string>
+    <string name="brink_stats_genre_other">Re all</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Patrom selaou</string>
+    <string name="brink_stats_pattern_familiar">Ur vouezh anavezet</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% eus ho selaou a zo aet da %2$s.</string>
+    <string name="brink_stats_pattern_wide">Ur c\'hemm ledan</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Cheñchet ho peus etre %d abadenn hep dibab a-ratozh ur re muiañ-karet.</item>
+        <item quantity="two">Cheñchet ho peus etre %d abadenn hep dibab a-ratozh ur re muiañ-karet.</item>
+        <item quantity="few">Cheñchet ho peus etre %d abadenn hep dibab a-ratozh ur re muiañ-karet.</item>
+        <item quantity="many">Cheñchet ho peus etre %d abadenn hep dibab a-ratozh ur re muiañ-karet.</item>
+        <item quantity="other">Cheñchet ho peus etre %d abadenn hep dibab a-ratozh ur re muiañ-karet.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Un doare stabil</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Ar gwellañ, ho peus selaouet %d devezh a-heul.</item>
+        <item quantity="two">Ar gwellañ, ho peus selaouet %d devezh a-heul.</item>
+        <item quantity="few">Ar gwellañ, ho peus selaouet %d devezh a-heul.</item>
+        <item quantity="many">Ar gwellañ, ho peus selaouet %d devezh a-heul.</item>
+        <item quantity="other">Ar gwellañ, ho peus selaouet %d devezh a-heul.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ritm dibenn-sizhun</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% eus ho selaou a zo bet d\'ar Sadorn pe d\'ar Sul.</string>
+    <string name="brink_stats_pattern_week">Dre ar sizhun a-bezh</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Selaouet ho peus %d devezh disheñvel eus ar sizhun.</item>
+        <item quantity="two">Selaouet ho peus %d devezh disheñvel eus ar sizhun.</item>
+        <item quantity="few">Selaouet ho peus %d devezh disheñvel eus ar sizhun.</item>
+        <item quantity="many">Selaouet ho peus %d devezh disheñvel eus ar sizhun.</item>
+        <item quantity="other">Selaouet ho peus %d devezh disheñvel eus ar sizhun.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fokus %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% eus ho selaou a oa %2$s.</string>
+    <string name="brink_stats_pattern_long">Un devezhiad hir</string>
+    <string name="brink_stats_pattern_long_detail">%1$s a selaou, hag e kendalc\'h.</string>
+    <string name="brink_stats_pattern_shape">O kemer stumm c\'hoazh</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s betek-henn, e %1$d abadenn.</item>
+        <item quantity="two">%2$s betek-henn, e %1$d abadenn.</item>
+        <item quantity="few">%2$s betek-henn, e %1$d abadenn.</item>
+        <item quantity="many">%2$s betek-henn, e %1$d abadenn.</item>
+        <item quantity="other">%2$s betek-henn, e %1$d abadenn.</item>
+    </plurals>
+</resources>

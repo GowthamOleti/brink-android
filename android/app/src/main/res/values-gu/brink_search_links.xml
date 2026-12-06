@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">વધુ શો</string>
+    <string name="brink_feed_password_body">Brink આ માહિતી ફક્ત આ ફોનમાં રાખે છે અને ફક્ત %1$s ને જ મોકલે છે.</string>
+    <string name="brink_feed_password_not_saved">Brink પાસવર્ડ સાચવી શક્યું નથી. ફરી પ્રયાસ કરો.</string>
+    <string name="brink_feed_password_password">પાસવર્ડ</string>
+    <string name="brink_feed_password_rejected">એ યુઝરનેમ અને પાસવર્ડ ચાલ્યા નહીં. તપાસીને ફરી પ્રયાસ કરો.</string>
+    <string name="brink_feed_password_required">પાસવર્ડ જરૂરી છે</string>
+    <string name="brink_feed_password_required_body">આ ફીડ પાસવર્ડથી સુરક્ષિત છે. પ્રકાશકે આપેલા યુઝરનેમ અને પાસવર્ડથી સાઇન ઇન કરો.</string>
+    <string name="brink_feed_password_sign_in">સાઇન ઇન કરો</string>
+    <string name="brink_feed_password_title">આ ફીડમાં સાઇન ઇન કરો</string>
+    <string name="brink_feed_password_username">યુઝરનેમ</string>
+    <string name="brink_link_add">ઉમેરો</string>
+    <string name="brink_link_add_failed">આ લિંક ઉમેરી શકાઈ નથી</string>
+    <string name="brink_link_adding">ઉમેરી રહ્યા છીએ…</string>
+    <string name="brink_link_finding_show">શો શોધી રહ્યા છીએ…</string>
+    <string name="brink_link_finding_youtube">YouTube શો શોધી રહ્યા છીએ…</string>
+    <string name="brink_link_not_followable">આ Brink અનુસરી શકે એવી લિંક લાગતી નથી.</string>
+    <string name="brink_link_offline">ફરી કનેક્ટ કરો, પછી આ લિંક ફરી અજમાવો.</string>
+    <string name="brink_link_open">ખોલો</string>
+    <string name="brink_link_save_failed">Brink આ ફોલો સાચવી શક્યું નથી. ફરી પ્રયાસ કરો.</string>
+    <string name="brink_link_unreachable">આ લિંક પર વાંચી શકાય એવું કંઈ નથી. તપાસીને ફરી પ્રયાસ કરો.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” માટેનાં પરિણામો બતાવી રહ્યા છીએ</string>
+    <string name="brink_search_ticker_rss">RSS લિંક ઉમેરો</string>
+    <string name="brink_search_ticker_shows">શો શોધો</string>
+    <string name="brink_search_ticker_spoken">શો શોધો, RSS લિંક ઉમેરો અથવા YouTube લિંક ઉમેરો</string>
+    <string name="brink_search_ticker_youtube">YouTube લિંક ઉમેરો</string>
+    <string name="brink_search_top_result">ટોચનું પરિણામ</string>
+    <string name="brink_search_use_spelling">આનો ઉપયોગ કરો</string>
+    <string name="brink_youtube_add_failed">આ YouTube શો ઉમેરી શકાયો નથી</string>
+    <string name="brink_youtube_daily_limit">કૃપા કરીને પછી ફરી પ્રયાસ કરો.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube ઉમેરવું હાલ પૂરતું ઉપલબ્ધ નથી</string>
+    <string name="brink_youtube_in_progress">Brink હજી આ શો શોધી રહ્યું છે. થોડીવારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="brink_youtube_load_failed">આ YouTube લિંક લોડ થઈ શકી નથી</string>
+    <string name="brink_youtube_not_found">લિંક તપાસો અથવા બીજી YouTube ચેનલ લિંક પેસ્ટ કરો.</string>
+    <string name="brink_youtube_offline">ફરી કનેક્ટ કરો, પછી આ YouTube લિંક ફરી અજમાવો.</string>
+    <string name="brink_youtube_player_close">વિડિઓ બંધ કરો</string>
+    <string name="brink_youtube_player_error">આ વિડિઓ Brink માં ચાલી શકતો નથી.</string>
+    <string name="brink_youtube_player_open_app">YouTube માં ખોલો</string>
+    <string name="brink_youtube_rate_limited">ટૂંકા સમયમાં YouTube પર ખૂબ વધુ શોધ થઈ. થોડી મિનિટ રાહ જુઓ અને ફરી પ્રયાસ કરો.</string>
+    <string name="brink_youtube_unavailable_now">YouTube હાલ પૂરતું અનુપલબ્ધ છે. થોડીવારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube વિડિઓ તેમના પોતાના પેજ પર ચાલે છે, તેથી તે અપ નેક્સ્ટમાં જોડાઈ શકતા નથી.</string>
+</resources>

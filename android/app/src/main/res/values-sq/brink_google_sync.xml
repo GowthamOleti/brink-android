@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Ruani një kopje sa herë që dëshironi ose zgjidhni një version të ruajtur për ta rivendosur.</string>
+    <string name="brink_drive_connected">Drive u lidh</string>
+    <string name="brink_drive_not_connected">Drive u shkëput</string>
+    <string name="brink_drive_saved_versions">Versionet e ruajtura</string>
+    <string name="brink_drive_source_drive">Kopje rezervë në Google Drive</string>
+    <string name="brink_drive_source_manual">Kopje rezervë manuale</string>
+    <string name="brink_drive_source_scheduled">Kopje rezervë e planifikuar</string>
+    <string name="brink_drive_source_sync">Sinkronizimi i mëparshëm i bibliotekës së Google</string>
+    <string name="brink_drive_disconnect_detail">Versionet e ruajtura do të mbeten në Google Drive.</string>
+</resources>

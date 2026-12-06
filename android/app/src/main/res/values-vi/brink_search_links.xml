@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Tìm chương trình</string>
+    <string name="brink_search_ticker_rss">Thêm liên kết RSS</string>
+    <string name="brink_search_ticker_youtube">Thêm liên kết YouTube</string>
+    <string name="brink_search_ticker_spoken">Tìm chương trình, thêm liên kết RSS hoặc thêm liên kết YouTube</string>
+    <string name="brink_link_finding_show">Đang tìm chương trình…</string>
+    <string name="brink_link_finding_youtube">Đang tìm chương trình YouTube…</string>
+    <string name="brink_link_add">Thêm</string>
+    <string name="brink_link_open">Mở</string>
+    <string name="brink_link_adding">Đang thêm…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Không thể thêm liên kết này</string>
+    <string name="brink_link_not_followable">Đây có vẻ không phải liên kết mà Brink có thể theo dõi.</string>
+    <string name="brink_link_unreachable">Không đọc được gì ở liên kết đó. Hãy kiểm tra rồi thử lại.</string>
+    <string name="brink_link_offline">Hãy kết nối lại, rồi thử liên kết này lần nữa.</string>
+    <string name="brink_link_save_failed">Brink không thể lưu lượt theo dõi này. Hãy thử lại.</string>
+    <string name="brink_feed_password_required">Cần mật khẩu</string>
+    <string name="brink_feed_password_required_body">Nguồn cấp này được bảo vệ bằng mật khẩu. Hãy đăng nhập bằng tên người dùng và mật khẩu mà nhà phát hành đã cung cấp.</string>
+    <string name="brink_feed_password_sign_in">Đăng nhập</string>
+    <string name="brink_feed_password_title">Đăng nhập vào nguồn cấp này</string>
+    <string name="brink_feed_password_body">Brink chỉ giữ các thông tin này trên điện thoại và chỉ gửi đến %1$s.</string>
+    <string name="brink_feed_password_username">Tên người dùng</string>
+    <string name="brink_feed_password_password">Mật khẩu</string>
+    <string name="brink_feed_password_rejected">Tên người dùng hoặc mật khẩu không đúng. Hãy kiểm tra và thử lại.</string>
+    <string name="brink_feed_password_not_saved">Brink không thể lưu mật khẩu. Hãy thử lại.</string>
+    <string name="brink_youtube_load_failed">Không thể tải liên kết YouTube này</string>
+    <string name="brink_youtube_add_failed">Không thể thêm chương trình YouTube này</string>
+    <string name="brink_youtube_daily_limit_title">Tạm thời không thể thêm từ YouTube</string>
+    <string name="brink_youtube_daily_limit">Vui lòng thử lại sau.</string>
+    <string name="brink_youtube_rate_limited">Tra cứu YouTube quá nhiều trong thời gian ngắn. Hãy đợi vài phút rồi thử lại.</string>
+    <string name="brink_youtube_in_progress">Brink vẫn đang tìm chương trình này. Hãy thử lại sau giây lát.</string>
+    <string name="brink_youtube_not_found">Hãy kiểm tra liên kết hoặc dán liên kết kênh YouTube khác.</string>
+    <string name="brink_youtube_unavailable_now">YouTube tạm thời không khả dụng. Hãy thử lại sau giây lát.</string>
+    <string name="brink_youtube_offline">Hãy kết nối lại, rồi thử liên kết YouTube này lần nữa.</string>
+    <string name="brink_youtube_up_next_unsupported">Video YouTube phát trên trang riêng nên không thể thêm vào Tiếp theo.</string>
+    <string name="brink_youtube_player_close">Đóng video</string>
+    <string name="brink_youtube_player_error">Video này không thể phát trong Brink.</string>
+    <string name="brink_youtube_player_open_app">Mở trong YouTube</string>
+    <string name="brink_search_top_result">Kết quả hàng đầu</string>
+    <string name="brink_search_showing_for">Kết quả cho “%1$s”</string>
+    <string name="brink_search_use_spelling">Dùng cách viết này</string>
+    <string name="brink_design_search_more_shows">Thêm chương trình</string>
+</resources>

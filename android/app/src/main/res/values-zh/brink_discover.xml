@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">清除分类</string>
+    <string name="brink_discover_featured">精选</string>
+    <string name="brink_discover_most_popular">%1$s 最受欢迎</string>
+    <string name="brink_discover_select_region">选择内容地区</string>
+    <string name="brink_discover_show_all">显示全部</string>
+    <string name="brink_discover_trending">热门趋势</string>
+</resources>

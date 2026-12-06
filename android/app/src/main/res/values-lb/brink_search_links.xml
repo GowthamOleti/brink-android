@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">No Podcasten sichen</string>
+    <string name="brink_search_ticker_rss">RSS-Link derbäisetzen</string>
+    <string name="brink_search_ticker_youtube">YouTube-Link derbäisetzen</string>
+    <string name="brink_search_ticker_spoken">No Podcasten sichen, e RSS-Link derbäisetzen oder e YouTube-Link derbäisetzen</string>
+    <string name="brink_link_finding_show">Podcast gëtt gesicht…</string>
+    <string name="brink_link_finding_youtube">YouTube-Podcast gëtt gesicht…</string>
+    <string name="brink_link_add">Derbäisetzen</string>
+    <string name="brink_link_open">Opmaachen</string>
+    <string name="brink_link_adding">Gëtt derbäigesat…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Dëse Link konnt net derbäigesat ginn</string>
+    <string name="brink_link_not_followable">Dat gesäit net no engem Link aus, deem Brink ka follegen.</string>
+    <string name="brink_link_unreachable">Op deem Link ass näischt Liesbares. Kontrolléier en a probéier et nach eng Kéier.</string>
+    <string name="brink_link_offline">Verbann dech nei a probéier dëse Link dann nach eng Kéier.</string>
+    <string name="brink_link_save_failed">Brink konnt dës Follegen net späicheren. Probéier et nach eng Kéier.</string>
+    <string name="brink_feed_password_required">Passwuert erfuerderlech</string>
+    <string name="brink_feed_password_required_body">Dëse Feed ass mat engem Passwuert geschützt. Mell dech mam Benotzernumm a Passwuert un, déi s du vum Editeur kritt hues.</string>
+    <string name="brink_feed_password_sign_in">Umellen</string>
+    <string name="brink_feed_password_title">Beim Feed umellen</string>
+    <string name="brink_feed_password_body">Brink späichert dës just op dësem Handy a schéckt se just un %1$s.</string>
+    <string name="brink_feed_password_username">Benotzernumm</string>
+    <string name="brink_feed_password_password">Passwuert</string>
+    <string name="brink_feed_password_rejected">Dee Benotzernumm a Passwuert hu net fonktionéiert. Kontrolléier se a probéier et nach eng Kéier.</string>
+    <string name="brink_feed_password_not_saved">Brink konnt d\'Passwuert net späicheren. Probéier et nach eng Kéier.</string>
+    <string name="brink_youtube_load_failed">Dëse YouTube-Link konnt net gelueden ginn</string>
+    <string name="brink_youtube_add_failed">Dëse YouTube-Podcast konnt net derbäigesat ginn</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-Derbäisetzunge sinn temporär net verfügbar</string>
+    <string name="brink_youtube_daily_limit">Probéier et méi spéit nach eng Kéier.</string>
+    <string name="brink_youtube_rate_limited">Ze vill YouTube-Sichen a kuerzer Zäit. Waart e puer Minutten a probéier et nach eng Kéier.</string>
+    <string name="brink_youtube_in_progress">Brink sicht nach ëmmer no dësem Podcast. Probéier et an engem Moment nach eng Kéier.</string>
+    <string name="brink_youtube_not_found">Kontrolléier de Link oder pechtt en aneren YouTube-Kanallink an.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ass temporär net verfügbar. Probéier et an engem Moment nach eng Kéier.</string>
+    <string name="brink_youtube_offline">Verbann dech nei a probéier dëse YouTube-Link dann nach eng Kéier.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-Videoe spillen op hirer eegener Säit, dofir kënne si net an Up Next kommen.</string>
+    <string name="brink_youtube_player_close">Video zoumaachen</string>
+    <string name="brink_youtube_player_error">Dëse Video kann net a Brink ofgespillt ginn.</string>
+    <string name="brink_youtube_player_open_app">A YouTube opmaachen</string>
+    <string name="brink_search_top_result">Bescht Resultat</string>
+    <string name="brink_search_showing_for">Resultater fir „%1$s“ ginn ugewisen</string>
+    <string name="brink_search_use_spelling">Dëst benotzen</string>
+    <string name="brink_design_search_more_shows">Méi Podcasten</string>
+</resources>

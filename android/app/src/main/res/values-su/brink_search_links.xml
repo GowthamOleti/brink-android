@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Pilarian acara</string>
+    <string name="brink_search_ticker_rss">Tambahkeun tumbu RSS</string>
+    <string name="brink_search_ticker_youtube">Tambahkeun tumbu YouTube</string>
+    <string name="brink_search_ticker_spoken">Pilarian acara, tambahkeun tumbu RSS atawa tambahkeun tumbu YouTube</string>
+    <string name="brink_link_finding_show">Néangan acara…</string>
+    <string name="brink_link_finding_youtube">Néangan acara YouTube…</string>
+    <string name="brink_link_add">Tambahkeun</string>
+    <string name="brink_link_open">Buka</string>
+    <string name="brink_link_adding">Nambahkeun…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Tumbu ieu teu bisa ditambahkeun</string>
+    <string name="brink_link_not_followable">Éta lain tumbu nu bisa diturutan ku Brink.</string>
+    <string name="brink_link_unreachable">Taya nu bisa dibaca dina tumbu éta. Pariksa terus cobaan deui.</string>
+    <string name="brink_link_offline">Sambungkeun deui, terus cobaan tumbu ieu deui.</string>
+    <string name="brink_link_save_failed">Brink teu bisa nyimpen turutan ieu. Cobaan deui.</string>
+    <string name="brink_feed_password_required">Kecap sandi diperlukeun</string>
+    <string name="brink_feed_password_required_body">Feed ieu dijagaan ku kecap sandi. Asup nganggo ngaran pamaké jeung kecap sandi nu dipasihkeun ku pamedal.</string>
+    <string name="brink_feed_password_sign_in">Asup</string>
+    <string name="brink_feed_password_title">Asup kana feed ieu</string>
+    <string name="brink_feed_password_body">Brink nyimpen ieu dina telepon ieu wungkul sarta ngirimkeunana ka %1$s wungkul.</string>
+    <string name="brink_feed_password_username">Ngaran pamaké</string>
+    <string name="brink_feed_password_password">Kecap sandi</string>
+    <string name="brink_feed_password_rejected">Ngaran pamaké jeung kecap sandi éta teu mempan. Pariksa terus cobaan deui.</string>
+    <string name="brink_feed_password_not_saved">Brink teu bisa nyimpen kecap sandi. Cobaan deui.</string>
+    <string name="brink_youtube_load_failed">Tumbu YouTube ieu teu bisa dimuat</string>
+    <string name="brink_youtube_add_failed">Acara YouTube ieu teu bisa ditambahkeun</string>
+    <string name="brink_youtube_daily_limit_title">Nambahkeun YouTube samentara teu sayogi</string>
+    <string name="brink_youtube_daily_limit">Punten cobaan deui engké.</string>
+    <string name="brink_youtube_rate_limited">Teuing loba pamilarian YouTube dina waktu singget. Antosan sababaraha menit terus cobaan deui.</string>
+    <string name="brink_youtube_in_progress">Brink masih néangan acara ieu. Cobaan deui sakedap deui.</string>
+    <string name="brink_youtube_not_found">Pariksa tumbuna atawa témpélkeun tumbu saluran YouTube séjén.</string>
+    <string name="brink_youtube_unavailable_now">YouTube samentara teu sayogi. Cobaan deui sakedap deui.</string>
+    <string name="brink_youtube_offline">Sambungkeun deui, terus cobaan tumbu YouTube ieu deui.</string>
+    <string name="brink_youtube_up_next_unsupported">Pidéo YouTube muter dina kacana sorangan, ku kituna teu bisa asup kana Salajengna.</string>
+    <string name="brink_youtube_player_close">Tutup pidéo</string>
+    <string name="brink_youtube_player_error">Pidéo ieu teu bisa diputer dina Brink.</string>
+    <string name="brink_youtube_player_open_app">Buka dina YouTube</string>
+    <string name="brink_search_top_result">Hasil pangluhurna</string>
+    <string name="brink_search_showing_for">Nuduhkeun hasil pikeun “%1$s”</string>
+    <string name="brink_search_use_spelling">Paké ieu</string>
+    <string name="brink_design_search_more_shows">Acara séjénna</string>
+</resources>

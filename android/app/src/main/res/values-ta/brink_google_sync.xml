@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive இணைக்கப்பட்டது</string>
+    <string name="brink_drive_disconnect_detail">சேமித்த பதிப்புகள் Google Drive இல் அப்படியே இருக்கும்.</string>
+    <string name="brink_drive_manual_detail">நீங்கள் விரும்பும்போது நகலைச் சேமிக்கவும், அல்லது மீட்டெடுக்க சேமித்த பதிப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_drive_not_connected">Drive இணைப்பு துண்டிக்கப்பட்டது</string>
+    <string name="brink_drive_saved_versions">சேமித்த பதிப்புகள்</string>
+    <string name="brink_drive_source_drive">Google Drive காப்புப் பிரதி</string>
+    <string name="brink_drive_source_manual">கைமுறை காப்புப் பிரதி</string>
+    <string name="brink_drive_source_scheduled">திட்டமிட்ட காப்புப் பிரதி</string>
+    <string name="brink_drive_source_sync">முந்தைய Google நூலக ஒத்திசைவு</string>
+</resources>

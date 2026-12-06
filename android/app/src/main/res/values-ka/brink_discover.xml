@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">რჩეული</string>
+    <string name="brink_discover_trending">პოპულარული</string>
+    <string name="brink_discover_most_popular">ყველაზე პოპულარული: %1$s</string>
+    <string name="brink_discover_select_region">აირჩიე კონტენტის რეგიონი</string>
+    <string name="brink_discover_clear_category">კატეგორიის გასუფთავება</string>
+    <string name="brink_discover_show_all">ყველას ჩვენება</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Enviar un avís per corrièl</string>
+    <string name="brink_feedback_email_summary">Escriure a %1$s amb ton aparelh, la version e los diagnostics aponduts</string>
+    <string name="brink_feedback_no_mail_app">Cap d’aplicacion de messatjariá pas trobada. Escriu a %1$s</string>
+    <string name="brink_feedback_send">Enviar un avís</string>
+    <string name="brink_feedback_shake_body">Escriu a l’equipa de Brink per dire çò que fasiás. Ton aparelh, la version de l’aplicacion e un fichièr de diagnostic son aponduts automaticament. Pòts desactivar la secosida dins Paramètres → Ajuda e comentaris.</string>
+    <string name="brink_feedback_shake_setting">Sacsejar per enviar un avís</string>
+    <string name="brink_feedback_shake_setting_summary">Sacseja ton telefòn pendent que Brink es dobèrt per escriure a l’equipa</string>
+    <string name="brink_feedback_shake_title">Enviar un avís ?</string>
+</resources>

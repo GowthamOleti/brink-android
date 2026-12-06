@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Ընտրյալ</string>
+    <string name="brink_discover_trending">Թրենդային</string>
+    <string name="brink_discover_most_popular">Ամենահայտնին՝ %1$s</string>
+    <string name="brink_discover_select_region">Ընտրիր բովանդակության տարածաշրջանը</string>
+    <string name="brink_discover_clear_category">Մաքրել կատեգորիան</string>
+    <string name="brink_discover_show_all">Ցույց տալ բոլորը</string>
+</resources>

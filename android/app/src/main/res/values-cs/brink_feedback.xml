@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Poslat zpětnou vazbu e-mailem</string>
+    <string name="brink_feedback_email_summary">Napiš na %1$s, přidáme údaje o zařízení, sestavení a diagnostiku</string>
+    <string name="brink_feedback_no_mail_app">Nenalezena žádná e-mailová aplikace. Napiš na %1$s</string>
+    <string name="brink_feedback_send">Poslat zpětnou vazbu</string>
+    <string name="brink_feedback_shake_body">Napiš týmu Brink, co se stalo. Údaje o zařízení, sestavení aplikace a diagnostický soubor přidáme za tebe. Třesení můžeš vypnout v Nastavení → Nápověda a zpětná vazba.</string>
+    <string name="brink_feedback_shake_setting">Zatřes pro odeslání zpětné vazby</string>
+    <string name="brink_feedback_shake_setting_summary">Zatřes telefonem, když je Brink otevřený, a napiš týmu e-mail</string>
+    <string name="brink_feedback_shake_title">Poslat zpětnou vazbu?</string>
+</resources>

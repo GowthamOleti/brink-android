@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Εκπομπές που άκουσες</string>
+    <string name="brink_stats_daily_average">Ημερήσιος μέσος όρος</string>
+    <string name="brink_stats_top_shows">Κορυφαίες εκπομπές</string>
+    <string name="brink_stats_top_shows_kept">Μέσα σε αυτήν τη χρονιά και την προηγούμενη</string>
+    <string name="brink_stats_activity">Δραστηριότητα ακρόασης</string>
+    <string name="brink_stats_current_streak">Τρέχουσα σειρά</string>
+    <string name="brink_stats_best_streak">Καλύτερη σειρά</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ημέρα</item>
+        <item quantity="other">%d ημέρες</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Ημερήσια ακρόαση το %1$d</string>
+    <string name="brink_stats_heatmap_less">Λιγότερο</string>
+    <string name="brink_stats_heatmap_more">Περισσότερο</string>
+    <string name="brink_stats_rhythm">Ρυθμός ακρόασης</string>
+    <string name="brink_stats_rhythm_months">Μήνες</string>
+    <string name="brink_stats_rhythm_weekdays">Ημέρες της εβδομάδας</string>
+    <string name="brink_stats_by_month">Ακρόαση ανά μήνα</string>
+    <string name="brink_stats_busiest_month">Πιο πολυάσχολος μήνας: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Τελευταίοι 12 μήνες</string>
+    <string name="brink_stats_rhythm_top_month">Πιο πολυάσχολος μήνας</string>
+    <string name="brink_stats_rhythm_top_day">Πιο πολυάσχολη ημέρα</string>
+    <string name="brink_stats_by_weekday">Ακρόαση ανά ημέρα της εβδομάδας</string>
+    <string name="brink_stats_top_weekday">Περισσότερη ακρόαση: %1$s</string>
+    <string name="brink_stats_genres">Τι ακούς</string>
+    <string name="brink_stats_genres_description">Ακρόαση ανά είδος</string>
+    <string name="brink_stats_genre_other">Άλλο</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Μοτίβο ακρόασης</string>
+    <string name="brink_stats_pattern_familiar">Μια γνώριμη φωνή</string>
+    <string name="brink_stats_pattern_familiar_detail">Το %1$d%% της ακρόασής σου πήγε στο %2$s.</string>
+    <string name="brink_stats_pattern_wide">Μεγάλη εναλλαγή</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Πέρασες από %d εκπομπή χωρίς να καταλήξεις σε αγαπημένη.</item>
+        <item quantity="other">Πέρασες από %d εκπομπές χωρίς να καταλήξεις σε αγαπημένη.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Σταθερή συνήθεια</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Στην καλύτερη στιγμή σου, άκουσες %d ημέρα στη σειρά.</item>
+        <item quantity="other">Στην καλύτερη στιγμή σου, άκουσες %d ημέρες στη σειρά.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ρυθμός Σαββατοκύριακου</string>
+    <string name="brink_stats_pattern_weekend_detail">Το %1$d%% της ακρόασής σου έπεσε Σάββατο ή Κυριακή.</string>
+    <string name="brink_stats_pattern_week">Σε όλη την εβδομάδα</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Άκουσες %d ημέρα της εβδομάδας.</item>
+        <item quantity="other">Άκουσες %d διαφορετικές ημέρες της εβδομάδας.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Έμφαση στο είδος %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">Το %1$d%% της ακρόασής σου ήταν %2$s.</string>
+    <string name="brink_stats_pattern_long">Μια σεζόν μεγάλης διάρκειας</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ακρόασης και συνεχίζεται.</string>
+    <string name="brink_stats_pattern_shape">Ακόμη παίρνει μορφή</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s μέχρι στιγμής, σε %1$d εκπομπή.</item>
+        <item quantity="other">%2$s μέχρι στιγμής, σε %1$d εκπομπές.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Cadwch gopi pryd bynnag y dymunwch, neu dewiswch fersiwn sydd wedi\'i gadw i\'w adfer.</string>
+    <string name="brink_drive_connected">Drive wedi\'i gysylltu</string>
+    <string name="brink_drive_not_connected">Drive wedi\'i ddatgysylltu</string>
+    <string name="brink_drive_saved_versions">Fersiynau wedi\'u cadw</string>
+    <string name="brink_drive_source_drive">Copi wrth gefn Google Drive</string>
+    <string name="brink_drive_source_manual">Copi wrth gefn â llaw</string>
+    <string name="brink_drive_source_scheduled">Copi wrth gefn wedi\'i drefnu</string>
+    <string name="brink_drive_source_sync">Cysoni llyfrgell Google blaenorol</string>
+    <string name="brink_drive_disconnect_detail">Bydd y fersiynau sydd wedi\'u cadw yn aros yn Google Drive.</string>
+</resources>

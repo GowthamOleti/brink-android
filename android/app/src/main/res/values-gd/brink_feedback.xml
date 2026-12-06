@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">A bheil thu airson fios-air-ais a chur?</string>
+    <string name="brink_feedback_shake_body">Cuir post-d gu sgioba Brink mu na bha thu a’ dèanamh. Thèid an t-uidheam, togail na h-app agus faidhle diagnosachd a chur ris dhut. Faodaidh tu crathadh a chur dheth ann an Suidheachaidhean → Cuideachadh ⁊ fios-air-ais.</string>
+    <string name="brink_feedback_send">Cuir fios-air-ais</string>
+    <string name="brink_feedback_email">Cuir post-d le fios-air-ais</string>
+    <string name="brink_feedback_email_summary">Sgrìobh gu %1$s le d’ uidheam, togail agus diagnosachd air an cur ris</string>
+    <string name="brink_feedback_shake_setting">Crath gus fios-air-ais a chur</string>
+    <string name="brink_feedback_shake_setting_summary">Crath d’ fhòn fhad ’s a tha Brink fosgailte gus post-d a chur chun na sgioba</string>
+    <string name="brink_feedback_no_mail_app">Cha deach app puist-d a lorg. Sgrìobh gu %1$s</string>
+</resources>

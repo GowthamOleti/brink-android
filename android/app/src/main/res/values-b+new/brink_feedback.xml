@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">फिडब्याक छ्वयेगु?</string>
+    <string name="brink_feedback_shake_body">छि छु यानाच्वनागु खः उकिया बारे Brink टीमय् इमेल यादिसं। छिगु डिभाइस, एप बिल्ड व डायग्नोस्टिक्स फाइल छिनिंतिं ल्वःमंकि। छिं सेटिङ्ग → मदत व फिडब्याकय् हुयेगु बन्द यायेफु।</string>
+    <string name="brink_feedback_send">फिडब्याक छ्वय्</string>
+    <string name="brink_feedback_email">फिडब्याक इमेल या</string>
+    <string name="brink_feedback_email_summary">छिगु डिभाइस, बिल्ड व डायग्नोस्टिक्स नाप %1$s यात च्वयादिसं</string>
+    <string name="brink_feedback_shake_setting">फिडब्याक छ्वयेत हुयादिसं</string>
+    <string name="brink_feedback_shake_setting_summary">Brink चायेका च्वनाबलय् फोन हुयाबिउसा टीमयात इमेल जुइ</string>
+    <string name="brink_feedback_no_mail_app">इमेल एप लुइके मफुत। %1$s यात च्वयादिसं</string>
+</resources>

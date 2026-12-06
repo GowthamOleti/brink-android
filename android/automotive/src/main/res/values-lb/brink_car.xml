@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">D\'Google-Bibliothéik-Synchronisatioun ass an dësem Build net verfügbar.</string>
+    <string name="brink_car_sync_description">Benotzt datselwecht Google-Konto wéi op Ärem Telefon, fir Är Podcasten, Playlisten an Äre Lauschterfortschrëtt ze synchroniséieren.</string>
+    <string name="brink_car_opml_link">HTTPS-Link zu enger OPML-Datei</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">மேலும் நிகழ்ச்சிகள்</string>
+    <string name="brink_feed_password_body">Brink இவற்றை இந்த ஃபோனில் மட்டுமே வைத்திருக்கும்; %1$s க்கு மட்டுமே அனுப்பும்.</string>
+    <string name="brink_feed_password_not_saved">Brink கடவுச்சொல்லைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="brink_feed_password_password">கடவுச்சொல்</string>
+    <string name="brink_feed_password_rejected">அந்தப் பயனர்பெயரும் கடவுச்சொல்லும் செயல்படவில்லை. அவற்றைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="brink_feed_password_required">கடவுச்சொல் தேவை</string>
+    <string name="brink_feed_password_required_body">இந்த ஃபீட் கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது. வெளியீட்டாளர் உங்களுக்கு வழங்கிய பயனர்பெயர், கடவுச்சொல்லுடன் உள்நுழையவும்.</string>
+    <string name="brink_feed_password_sign_in">உள்நுழை</string>
+    <string name="brink_feed_password_title">இந்த ஃபீடில் உள்நுழையவும்</string>
+    <string name="brink_feed_password_username">பயனர்பெயர்</string>
+    <string name="brink_link_add">சேர்</string>
+    <string name="brink_link_add_failed">இந்த இணைப்பைச் சேர்க்க முடியவில்லை</string>
+    <string name="brink_link_adding">சேர்க்கிறது…</string>
+    <string name="brink_link_finding_show">நிகழ்ச்சியைத் தேடுகிறது…</string>
+    <string name="brink_link_finding_youtube">YouTube நிகழ்ச்சியைத் தேடுகிறது…</string>
+    <string name="brink_link_not_followable">Brink பின்தொடரக்கூடிய இணைப்பாகத் தெரியவில்லை.</string>
+    <string name="brink_link_offline">மீண்டும் இணைந்து, இந்த இணைப்பை மீண்டும் முயலவும்.</string>
+    <string name="brink_link_open">திற</string>
+    <string name="brink_link_save_failed">Brink இந்தப் பின்தொடர்தலைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="brink_link_unreachable">அந்த இணைப்பில் படிக்கக்கூடியது எதுவும் இல்லை. அதைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” க்கான முடிவுகள் காட்டப்படுகின்றன</string>
+    <string name="brink_search_ticker_rss">RSS இணைப்பைச் சேர்</string>
+    <string name="brink_search_ticker_shows">நிகழ்ச்சிகளைத் தேடு</string>
+    <string name="brink_search_ticker_spoken">நிகழ்ச்சிகளைத் தேடு, RSS இணைப்பைச் சேர் அல்லது YouTube இணைப்பைச் சேர்</string>
+    <string name="brink_search_ticker_youtube">YouTube இணைப்பைச் சேர்</string>
+    <string name="brink_search_top_result">முதன்மை முடிவு</string>
+    <string name="brink_search_use_spelling">இதைப் பயன்படுத்து</string>
+    <string name="brink_youtube_add_failed">இந்த YouTube நிகழ்ச்சியைச் சேர்க்க முடியவில்லை</string>
+    <string name="brink_youtube_daily_limit">பின்னர் மீண்டும் முயலவும்.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube சேர்த்தல்கள் தற்காலிகமாகக் கிடைக்கவில்லை</string>
+    <string name="brink_youtube_in_progress">இந்த நிகழ்ச்சியை Brink இன்னும் தேடிக்கொண்டிருக்கிறது. சிறிது நேரத்தில் மீண்டும் முயலவும்.</string>
+    <string name="brink_youtube_load_failed">இந்த YouTube இணைப்பை ஏற்ற முடியவில்லை</string>
+    <string name="brink_youtube_not_found">இணைப்பைச் சரிபார்க்கவும் அல்லது வேறொரு YouTube சேனல் இணைப்பை ஒட்டவும்.</string>
+    <string name="brink_youtube_offline">மீண்டும் இணைந்து, இந்த YouTube இணைப்பை மீண்டும் முயலவும்.</string>
+    <string name="brink_youtube_player_close">வீடியோவை மூடு</string>
+    <string name="brink_youtube_player_error">இந்த வீடியோவை Brink இல் இயக்க முடியாது.</string>
+    <string name="brink_youtube_player_open_app">YouTube இல் திற</string>
+    <string name="brink_youtube_rate_limited">குறுகிய நேரத்தில் YouTube தேடல்கள் மிக அதிகம். சில நிமிடங்கள் காத்திருந்து மீண்டும் முயலவும்.</string>
+    <string name="brink_youtube_unavailable_now">YouTube தற்காலிகமாகக் கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube வீடியோக்கள் அவற்றின் சொந்தப் பக்கத்தில் இயங்கும், எனவே அவை அடுத்தது இல் சேர முடியாது.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Pikir iberýärsiňmi?</string>
+    <string name="brink_feedback_shake_body">Brink toparyna näme edýändigiň barada e-poçta iber. Enjamyň, programma gurnamasy we diagnostika faýly seniň üçin goşular. Silkmegi Sazlamalar → Kömek we pikir ýerinde öçürip bilersiň.</string>
+    <string name="brink_feedback_send">Pikir iber</string>
+    <string name="brink_feedback_email">Pikiri e-poçta bilen iber</string>
+    <string name="brink_feedback_email_summary">Enjamyň, gurnamaň we diagnostika goşulyp %1$s salgysyna ýaz</string>
+    <string name="brink_feedback_shake_setting">Pikir ibermek üçin silkäp bil</string>
+    <string name="brink_feedback_shake_setting_summary">Brink açykka telefonyňy silk, topara e-poçta iberiler</string>
+    <string name="brink_feedback_no_mail_app">E-poçta programmasy tapylmady. %1$s salgysyna ýaz</string>
+</resources>

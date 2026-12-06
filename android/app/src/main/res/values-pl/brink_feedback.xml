@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Wyślij opinię e-mailem</string>
+    <string name="brink_feedback_email_summary">Napisz na adres %1$s – dodamy dane urządzenia, wersji i diagnostyki</string>
+    <string name="brink_feedback_no_mail_app">Nie znaleziono aplikacji poczty. Napisz na adres %1$s</string>
+    <string name="brink_feedback_send">Wyślij opinię</string>
+    <string name="brink_feedback_shake_body">Napisz do zespołu Brink, co się stało. Dodamy dane urządzenia, wersję aplikacji i plik diagnostyczny. Potrząsanie możesz wyłączyć w Ustawienia → Pomoc i opinie.</string>
+    <string name="brink_feedback_shake_setting">Potrząśnij, aby wysłać opinię</string>
+    <string name="brink_feedback_shake_setting_summary">Potrząśnij telefonem, gdy Brink jest otwarty, aby napisać do zespołu</string>
+    <string name="brink_feedback_shake_title">Wysłać opinię?</string>
+</resources>

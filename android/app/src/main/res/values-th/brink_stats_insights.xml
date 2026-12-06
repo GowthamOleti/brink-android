@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">กิจกรรมการฟัง</string>
+    <string name="brink_stats_best_streak">สถิติต่อเนื่องที่ดีที่สุด</string>
+    <string name="brink_stats_busiest_month">เดือนที่ฟังมากที่สุด: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">การฟังรายเดือน</string>
+    <string name="brink_stats_by_weekday">การฟังตามวันในสัปดาห์</string>
+    <string name="brink_stats_current_streak">สถิติต่อเนื่องปัจจุบัน</string>
+    <string name="brink_stats_daily_average">ค่าเฉลี่ยรายวัน</string>
+    <string name="brink_stats_genre_other">อื่น ๆ</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">สิ่งที่คุณฟัง</string>
+    <string name="brink_stats_genres_description">การฟังตามประเภท</string>
+    <string name="brink_stats_heatmap_description">การฟังรายวันในปี %1$d</string>
+    <string name="brink_stats_heatmap_less">น้อยกว่า</string>
+    <string name="brink_stats_heatmap_more">มากกว่า</string>
+    <string name="brink_stats_last_12_months">12 เดือนที่ผ่านมา</string>
+    <string name="brink_stats_pattern">รูปแบบการฟัง</string>
+    <string name="brink_stats_pattern_familiar">เสียงที่คุ้นเคย</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% ของการฟังของคุณเป็นของ %2$s</string>
+    <string name="brink_stats_pattern_genre">โฟกัสที่ %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% ของการฟังของคุณเป็น%2$s</string>
+    <string name="brink_stats_pattern_long">ฤดูกาลแห่งการฟังยาว ๆ</string>
+    <string name="brink_stats_pattern_long_detail">ฟังไปแล้ว %1$s และยังคงฟังต่อไป</string>
+    <string name="brink_stats_pattern_shape">กำลังก่อรูปแบบ</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s จนถึงตอนนี้ จาก %1$d รายการ</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">นิสัยที่สม่ำเสมอ</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">ช่วงที่ดีที่สุด คุณฟังติดต่อกัน %d วัน</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">ตลอดสัปดาห์</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">คุณฟังใน %d วันของสัปดาห์</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">จังหวะวันหยุดสุดสัปดาห์</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% ของการฟังของคุณตกอยู่ในวันเสาร์หรืออาทิตย์</string>
+    <string name="brink_stats_pattern_wide">หลากหลายรายการ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">คุณฟังสลับระหว่าง %d รายการโดยไม่ได้ปักหลักที่รายการโปรด</item>
+    </plurals>
+    <string name="brink_stats_rhythm">จังหวะการฟัง</string>
+    <string name="brink_stats_rhythm_months">เดือน</string>
+    <string name="brink_stats_rhythm_top_day">วันที่ฟังมากที่สุด</string>
+    <string name="brink_stats_rhythm_top_month">เดือนที่ฟังมากที่สุด</string>
+    <string name="brink_stats_rhythm_weekdays">วันธรรมดา</string>
+    <string name="brink_stats_shows_listened">รายการที่ฟัง</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d วัน</item>
+    </plurals>
+    <string name="brink_stats_top_shows">รายการยอดนิยม</string>
+    <string name="brink_stats_top_shows_kept">ในปีนี้และปีที่แล้ว</string>
+    <string name="brink_stats_top_weekday">ฟังมากที่สุดในวัน%1$s</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">들은 프로그램</string>
+    <string name="brink_stats_daily_average">일일 평균</string>
+    <string name="brink_stats_top_shows">많이 들은 프로그램</string>
+    <string name="brink_stats_top_shows_kept">올해와 작년 합산</string>
+    <string name="brink_stats_activity">청취 활동</string>
+    <string name="brink_stats_current_streak">현재 연속 기록</string>
+    <string name="brink_stats_best_streak">최고 연속 기록</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d일</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">%1$d년의 일별 청취</string>
+    <string name="brink_stats_heatmap_less">적게</string>
+    <string name="brink_stats_heatmap_more">많이</string>
+    <string name="brink_stats_rhythm">청취 리듬</string>
+    <string name="brink_stats_rhythm_months">월</string>
+    <string name="brink_stats_rhythm_weekdays">요일</string>
+    <string name="brink_stats_by_month">월별 청취</string>
+    <string name="brink_stats_busiest_month">가장 많이 들은 달: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">최근 12개월</string>
+    <string name="brink_stats_rhythm_top_month">가장 많이 들은 달</string>
+    <string name="brink_stats_rhythm_top_day">가장 많이 들은 날</string>
+    <string name="brink_stats_by_weekday">요일별 청취</string>
+    <string name="brink_stats_top_weekday">%1$s에 가장 많이 들음</string>
+    <string name="brink_stats_genres">내가 듣는 장르</string>
+    <string name="brink_stats_genres_description">장르별 청취</string>
+    <string name="brink_stats_genre_other">기타</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">청취 패턴</string>
+    <string name="brink_stats_pattern_familiar">익숙한 목소리</string>
+    <string name="brink_stats_pattern_familiar_detail">청취의 %1$d%%를 %2$s에 썼습니다.</string>
+    <string name="brink_stats_pattern_wide">폭넓은 로테이션</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">한 가지를 고르지 않고 프로그램 %d개를 넘나들었습니다.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">꾸준한 습관</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">최고 기록은 %d일 연속 청취입니다.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">주말의 리듬</string>
+    <string name="brink_stats_pattern_weekend_detail">청취의 %1$d%%가 토요일 또는 일요일이었습니다.</string>
+    <string name="brink_stats_pattern_week">한 주 내내</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">한 주 중 %d일 들었습니다.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">%1$s 집중</string>
+    <string name="brink_stats_pattern_genre_detail">청취의 %1$d%%가 %2$s였습니다.</string>
+    <string name="brink_stats_pattern_long">긴 호흡의 시즌</string>
+    <string name="brink_stats_pattern_long_detail">%1$s 동안 들었고, 계속 늘어나고 있습니다.</string>
+    <string name="brink_stats_pattern_shape">아직 만들어지는 중</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">지금까지 %2$s, 프로그램 %1$d개.</item>
+    </plurals>
+</resources>

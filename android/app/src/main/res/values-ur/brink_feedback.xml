@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ای میل سے رائے بھیجیں</string>
+    <string name="brink_feedback_email_summary">%1$s کو لکھیں، آپ کا ڈیوائس، بلڈ اور تشخیصی معلومات شامل ہو جائیں گی</string>
+    <string name="brink_feedback_no_mail_app">کوئی ای میل ایپ نہیں ملی۔ %1$s کو لکھیں</string>
+    <string name="brink_feedback_send">رائے بھیجیں</string>
+    <string name="brink_feedback_shake_body">Brink ٹیم کو ای میل کریں کہ آپ کیا کر رہے تھے۔ آپ کا ڈیوائس، ایپ بلڈ اور تشخیصی فائل خود بخود شامل ہو جاتی ہے۔ آپ ترتیبات ← مدد اور رائے میں شیک کرنا بند کر سکتے ہیں۔</string>
+    <string name="brink_feedback_shake_setting">رائے بھیجنے کے لیے ہلائیں</string>
+    <string name="brink_feedback_shake_setting_summary">Brink کھلا ہو تو فون کو ہلا کر ٹیم کو ای میل کریں</string>
+    <string name="brink_feedback_shake_title">رائے بھیجیں؟</string>
+</resources>

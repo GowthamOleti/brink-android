@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Ibgħat feedback bl-email</string>
+    <string name="brink_feedback_email_summary">Ikteb lil %1$s bl-apparat, il-bini u d-dijanjostika miżjuda</string>
+    <string name="brink_feedback_no_mail_app">Ma nstabet l-ebda app tal-email. Ikteb lil %1$s</string>
+    <string name="brink_feedback_send">Ibgħat feedback</string>
+    <string name="brink_feedback_shake_body">Ibgħat email lit-tim ta\' Brink dwar dak li kont qed tagħmel. L-apparat tiegħek, il-bini tal-app u fajl ta\' dijanjostika jiżdiedu għalik. Tista\' titfi l-ħeġġeġ f\'Settings → Għajnuna u feedback.</string>
+    <string name="brink_feedback_shake_setting">Ħeġġeġ biex tibgħat feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Ħeġġeġ it-telefon waqt li Brink ikun miftuħ biex tibgħat email lit-tim</string>
+    <string name="brink_feedback_shake_title">Tibgħat feedback?</string>
+</resources>

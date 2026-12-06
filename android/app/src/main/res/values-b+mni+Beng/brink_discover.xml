@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">ফীরবা</string>
+    <string name="brink_discover_trending">ত্রেন্ডিং</string>
+    <string name="brink_discover_most_popular">%1$s দা হেন্না পামবা</string>
+    <string name="brink_discover_select_region">কনতেন্ত রিজিয়ন ফীয়ু</string>
+    <string name="brink_discover_clear_category">ক্যাতেগরি মায়ৈ তৌরো</string>
+    <string name="brink_discover_show_all">পুম্নমক উরো</string>
+</resources>

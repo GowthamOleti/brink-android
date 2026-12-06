@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Saglobuoj kopeju kod gribi voi izavālej saglobuotū versiju atjaunuošonai.</string>
+    <string name="brink_drive_connected">Drive savīnuots</string>
+    <string name="brink_drive_not_connected">Drive atvīnuots</string>
+    <string name="brink_drive_saved_versions">Saglobuotuos versijis</string>
+    <string name="brink_drive_source_drive">Google Drive dublējums</string>
+    <string name="brink_drive_source_manual">Rūkys dublējums</string>
+    <string name="brink_drive_source_scheduled">Plonuots dublējums</string>
+    <string name="brink_drive_source_sync">Google bibliotekys īprīkšejuo sinhronizaceja</string>
+    <string name="brink_drive_disconnect_detail">Saglobuotuos versijis paliks Google Drive.</string>
+</resources>

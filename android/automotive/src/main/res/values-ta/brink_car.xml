@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">இந்தப் பதிப்பில் Google நூலக ஒத்திசைவு கிடைக்கவில்லை.</string>
+    <string name="brink_car_sync_description">உங்கள் பாட்காஸ்ட்கள், பிளேலிஸ்ட்கள் மற்றும் கேட்கும் முன்னேற்றத்தை ஒத்திசைக்க, உங்கள் தொலைபேசியில் உள்ள அதே Google கணக்கைப் பயன்படுத்தவும்.</string>
+    <string name="brink_car_opml_link">OPML கோப்பிற்கான HTTPS இணைப்பு</string>
+</resources>

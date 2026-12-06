@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">עוד תוכניות</string>
+    <string name="brink_feed_password_body">Brink שומרת את אלה בטלפון זה בלבד ושולחת אותם רק אל %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink לא הצליחה לשמור את הסיסמה. נסו שוב.</string>
+    <string name="brink_feed_password_password">סיסמה</string>
+    <string name="brink_feed_password_rejected">שם המשתמש והסיסמה לא עבדו. בדקו אותם ונסו שוב.</string>
+    <string name="brink_feed_password_required">נדרשת סיסמה</string>
+    <string name="brink_feed_password_required_body">הפיד הזה מוגן בסיסמה. היכנסו עם שם המשתמש והסיסמה שקיבלתם מהמפרסם.</string>
+    <string name="brink_feed_password_sign_in">כניסה</string>
+    <string name="brink_feed_password_title">כניסה לפיד הזה</string>
+    <string name="brink_feed_password_username">שם משתמש</string>
+    <string name="brink_link_add">הוספה</string>
+    <string name="brink_link_add_failed">לא ניתן היה להוסיף את הקישור</string>
+    <string name="brink_link_adding">מוסיף…</string>
+    <string name="brink_link_finding_show">מחפש תוכנית…</string>
+    <string name="brink_link_finding_youtube">מחפש תוכנית ב-YouTube…</string>
+    <string name="brink_link_not_followable">זה לא נראה כמו קישור ש-Brink יכולה לעקוב אחריו.</string>
+    <string name="brink_link_offline">התחברו מחדש ונסו את הקישור שוב.</string>
+    <string name="brink_link_open">פתיחה</string>
+    <string name="brink_link_save_failed">Brink לא הצליחה לשמור את המעקב. נסו שוב.</string>
+    <string name="brink_link_unreachable">אין בקישור הזה תוכן שאפשר לקרוא. בדקו אותו ונסו שוב.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">מוצגות תוצאות עבור “%1$s”</string>
+    <string name="brink_search_ticker_rss">הוספת קישור RSS</string>
+    <string name="brink_search_ticker_shows">חיפוש תוכניות</string>
+    <string name="brink_search_ticker_spoken">חיפוש תוכניות, הוספת קישור RSS או הוספת קישור YouTube</string>
+    <string name="brink_search_ticker_youtube">הוספת קישור YouTube</string>
+    <string name="brink_search_top_result">התוצאה המובילה</string>
+    <string name="brink_search_use_spelling">השתמשו בזה</string>
+    <string name="brink_youtube_add_failed">לא ניתן היה להוסיף את תוכנית ה-YouTube הזו</string>
+    <string name="brink_youtube_daily_limit">נסו שוב מאוחר יותר.</string>
+    <string name="brink_youtube_daily_limit_title">הוספות מ-YouTube אינן זמינות זמנית</string>
+    <string name="brink_youtube_in_progress">Brink עדיין מחפשת את התוכנית הזו. נסו שוב בעוד רגע.</string>
+    <string name="brink_youtube_load_failed">לא ניתן היה לטעון את קישור ה-YouTube הזה</string>
+    <string name="brink_youtube_not_found">בדקו את הקישור או הדביקו קישור אחר לערוץ YouTube.</string>
+    <string name="brink_youtube_offline">התחברו מחדש ונסו שוב את קישור ה-YouTube.</string>
+    <string name="brink_youtube_player_close">סגירת הווידאו</string>
+    <string name="brink_youtube_player_error">הווידאו הזה לא יכול להתנגן ב-Brink.</string>
+    <string name="brink_youtube_player_open_app">פתיחה ב-YouTube</string>
+    <string name="brink_youtube_rate_limited">יותר מדי חיפושי YouTube בזמן קצר. המתינו כמה דקות ונסו שוב.</string>
+    <string name="brink_youtube_unavailable_now">YouTube אינו זמין זמנית. נסו שוב בעוד רגע.</string>
+    <string name="brink_youtube_up_next_unsupported">סרטוני YouTube מתנגנים בעמוד משלהם, ולכן אי אפשר להוסיף אותם לתור ההשמעה.</string>
+</resources>

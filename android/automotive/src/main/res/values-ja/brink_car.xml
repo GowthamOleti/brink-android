@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">このビルドでは Google でのライブラリ同期は利用できません。</string>
+    <string name="brink_car_sync_description">スマートフォンと同じ Google アカウントを使うと、ポッドキャスト、プレイリスト、再生の進行状況を同期できます。</string>
+    <string name="brink_car_opml_link">OPML ファイルの HTTPS リンク</string>
+</resources>

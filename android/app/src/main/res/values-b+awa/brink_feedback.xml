@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">फीडबैक भेजी?</string>
+    <string name="brink_feedback_shake_body">आप का करत रहौ, ओकै बारे मा Brink टीम का ईमेल करा। आपकै डिवाइस, ऐप बिल्ड अउर डायग्नोस्टिक्स फाइल आपके बरे जोड़ दीन जाई। आप सेटिंग्स → मदद अउर फीडबैक मा हिलावै कै सुविधा बंद कइ सकत अहौ।</string>
+    <string name="brink_feedback_send">फीडबैक भेजा</string>
+    <string name="brink_feedback_email">फीडबैक ईमेल करा</string>
+    <string name="brink_feedback_email_summary">आपकै डिवाइस, बिल्ड अउर डायग्नोस्टिक्स जोड़िकै %1$s का लिखा</string>
+    <string name="brink_feedback_shake_setting">फीडबैक भेजै बरे हिलावा</string>
+    <string name="brink_feedback_shake_setting_summary">Brink खुला होए पर फोन हिलावा तो टीम का ईमेल होइ जाई</string>
+    <string name="brink_feedback_no_mail_app">कौनौ ईमेल ऐप नाहीं मिला। %1$s का लिखा</string>
+</resources>

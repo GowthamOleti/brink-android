@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Posłać opinijõ?</string>
+    <string name="brink_feedback_shake_body">Wyślij e-mail do ekipy Brink ô tym, co robiōł. Twoje urzōndzynie, wersyjo aplikacyje i plik diagnostyczny ôstanōm dodane za ciebie. Potrzōsanie możesz wyłōnczyć w Ustawiyniach → Pōmoc i opinije.</string>
+    <string name="brink_feedback_send">Wyślij opinijõ</string>
+    <string name="brink_feedback_email">Wyślij opinijõ e-mailym</string>
+    <string name="brink_feedback_email_summary">Napisz na %1$s ze dodanym urzōndzyniym, wersyjōm i diagnostykōm</string>
+    <string name="brink_feedback_shake_setting">Potrzōs, coby posłać opinijõ</string>
+    <string name="brink_feedback_shake_setting_summary">Potrzōs telefōnym, jak Brink je ôtwarty, coby napisać e-mail do ekipy</string>
+    <string name="brink_feedback_no_mail_app">Niy znaleziōno aplikacyje e-mail. Napisz na %1$s</string>
+</resources>

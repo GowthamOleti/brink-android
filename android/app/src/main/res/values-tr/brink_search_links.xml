@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Daha fazla program</string>
+    <string name="brink_feed_password_body">Brink bunları yalnızca bu telefonda tutar ve yalnızca %1$s adresine gönderir.</string>
+    <string name="brink_feed_password_not_saved">Brink parolayı kaydedemedi. Tekrar dene.</string>
+    <string name="brink_feed_password_password">Parola</string>
+    <string name="brink_feed_password_rejected">Kullanıcı adı veya parola işe yaramadı. Kontrol edip tekrar dene.</string>
+    <string name="brink_feed_password_required">Parola gerekli</string>
+    <string name="brink_feed_password_required_body">Bu akış parolayla korunuyor. Yayıncının verdiği kullanıcı adı ve parolayla giriş yap.</string>
+    <string name="brink_feed_password_sign_in">Giriş yap</string>
+    <string name="brink_feed_password_title">Bu akışa giriş yap</string>
+    <string name="brink_feed_password_username">Kullanıcı adı</string>
+    <string name="brink_link_add">Ekle</string>
+    <string name="brink_link_add_failed">Bu bağlantı eklenemedi</string>
+    <string name="brink_link_adding">Ekleniyor…</string>
+    <string name="brink_link_finding_show">Program bulunuyor…</string>
+    <string name="brink_link_finding_youtube">YouTube programı bulunuyor…</string>
+    <string name="brink_link_not_followable">Bu, Brink\'in takip edebileceği bir bağlantıya benzemiyor.</string>
+    <string name="brink_link_offline">Yeniden bağlan, sonra bu bağlantıyı tekrar dene.</string>
+    <string name="brink_link_open">Aç</string>
+    <string name="brink_link_save_failed">Brink bu takibi kaydedemedi. Tekrar dene.</string>
+    <string name="brink_link_unreachable">Bu bağlantıda okunabilir bir şey yok. Kontrol edip tekrar dene.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” için sonuçlar gösteriliyor</string>
+    <string name="brink_search_ticker_rss">RSS bağlantısı ekle</string>
+    <string name="brink_search_ticker_shows">Program ara</string>
+    <string name="brink_search_ticker_spoken">Program ara, RSS bağlantısı ekle ya da YouTube bağlantısı ekle</string>
+    <string name="brink_search_ticker_youtube">YouTube bağlantısı ekle</string>
+    <string name="brink_search_top_result">En iyi sonuç</string>
+    <string name="brink_search_use_spelling">Bunu kullan</string>
+    <string name="brink_youtube_add_failed">Bu YouTube programı eklenemedi</string>
+    <string name="brink_youtube_daily_limit">Lütfen daha sonra tekrar dene.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube eklemeleri geçici olarak kullanılamıyor</string>
+    <string name="brink_youtube_in_progress">Brink bu programı hâlâ arıyor. Birazdan tekrar dene.</string>
+    <string name="brink_youtube_load_failed">Bu YouTube bağlantısı yüklenemedi</string>
+    <string name="brink_youtube_not_found">Bağlantıyı kontrol et ya da farklı bir YouTube kanal bağlantısı yapıştır.</string>
+    <string name="brink_youtube_offline">Yeniden bağlan, sonra bu YouTube bağlantısını tekrar dene.</string>
+    <string name="brink_youtube_player_close">Videoyu kapat</string>
+    <string name="brink_youtube_player_error">Bu video Brink\'te oynatılamıyor.</string>
+    <string name="brink_youtube_player_open_app">YouTube\'da aç</string>
+    <string name="brink_youtube_rate_limited">Kısa sürede çok fazla YouTube araması yapıldı. Birkaç dakika bekleyip tekrar dene.</string>
+    <string name="brink_youtube_unavailable_now">YouTube geçici olarak kullanılamıyor. Birazdan tekrar dene.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube videoları kendi sayfalarında oynatılır, bu yüzden Sırada\'ya eklenemez.</string>
+</resources>

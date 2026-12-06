@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google\'i raamatukogu sünkroonimine pole selles järgus saadaval.</string>
+    <string name="brink_car_sync_description">Kasutage sama Google\'i kontot nagu telefonis, et sünkroonida oma podcastid, esitusloendid ja kuulamisedenemine.</string>
+    <string name="brink_car_opml_link">HTTPS-link OPML-failile</string>
+</resources>

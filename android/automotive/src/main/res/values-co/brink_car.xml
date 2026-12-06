@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">A sincrunizazione di a biblioteca Google ùn hè micca dispunibile in sta versione.</string>
+    <string name="brink_car_sync_description">Aduprate u listessu contu Google di u vostru telefuninu per sincrunizà i vostri podcasts, e vostre playlist è u prugressu d\'ascolta.</string>
+    <string name="brink_car_opml_link">Ligame HTTPS à un schedariu OPML</string>
+</resources>

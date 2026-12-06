@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google-girjerádjosa synkroniseren ii leat olámuttos dán veršuvnnas.</string>
+    <string name="brink_car_sync_description">Anne seamma Google-konttu go telefovnnas vai synkronisere podcasttaid, speallanlisttuid ja gullama ovdáneami.</string>
+    <string name="brink_car_opml_link">HTTPS-liŋka OPML-fiillas</string>
+</resources>

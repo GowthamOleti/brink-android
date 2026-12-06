@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Apple로 로그인함</string>
     <string name="brink_link_checking_apple">Apple 로그인 확인 중…</string>
     <string name="brink_link_verify_apple">Apple 로그인 확인</string>
+    <string name="brink_drive_manual_detail">원하는 때에 사본을 저장하거나, 저장된 버전을 골라 복원하세요.</string>
+    <string name="brink_drive_connected">Drive 연결됨</string>
+    <string name="brink_drive_not_connected">Drive 연결 해제됨</string>
+    <string name="brink_drive_saved_versions">저장된 버전</string>
+    <string name="brink_drive_source_drive">Google Drive 백업</string>
+    <string name="brink_drive_source_manual">수동 백업</string>
+    <string name="brink_drive_source_scheduled">예약 백업</string>
+    <string name="brink_drive_source_sync">이전 Google 라이브러리 동기화</string>
+    <string name="brink_drive_disconnect_detail">저장된 버전은 Google Drive에 그대로 남습니다.</string>
 </resources>

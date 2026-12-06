@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Ingelogd met Apple</string>
     <string name="brink_link_checking_apple">Aanmelding met Apple controleren…</string>
     <string name="brink_link_verify_apple">Aanmelding met Apple controleren</string>
+    <string name="brink_drive_connected">Drive gekoppeld</string>
+    <string name="brink_drive_disconnect_detail">Opgeslagen versies blijven in Google Drive staan.</string>
+    <string name="brink_drive_manual_detail">Sla wanneer u wilt een kopie op, of kies een opgeslagen versie om te herstellen.</string>
+    <string name="brink_drive_not_connected">Drive losgekoppeld</string>
+    <string name="brink_drive_saved_versions">Opgeslagen versies</string>
+    <string name="brink_drive_source_drive">Google Drive-back-up</string>
+    <string name="brink_drive_source_manual">Handmatige back-up</string>
+    <string name="brink_drive_source_scheduled">Geplande back-up</string>
+    <string name="brink_drive_source_sync">Vorige Google-bibliotheeksynchronisatie</string>
 </resources>

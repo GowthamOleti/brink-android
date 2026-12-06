@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Ihe ahọpụtara</string>
+    <string name="brink_discover_trending">Ihe na-ewu ewu</string>
+    <string name="brink_discover_most_popular">Nke kacha ewu ewu na %1$s</string>
+    <string name="brink_discover_select_region">Họrọ mpaghara ọdịnaya</string>
+    <string name="brink_discover_clear_category">Hichapụ ụdị</string>
+    <string name="brink_discover_show_all">Gosi ha niile</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Išvalyti kategoriją</string>
+    <string name="brink_discover_featured">Rekomenduojama</string>
+    <string name="brink_discover_most_popular">Populiariausia: %1$s</string>
+    <string name="brink_discover_select_region">Pasirink turinio regioną</string>
+    <string name="brink_discover_show_all">Rodyti viską</string>
+    <string name="brink_discover_trending">Populiaru dabar</string>
+</resources>

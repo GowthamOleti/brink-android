@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Сінхранізацыя бібліятэкі з Google недаступная ў гэтай зборцы.</string>
+    <string name="brink_car_sync_description">Выкарыстоўвайце той жа ўліковы запіс Google, што і на тэлефоне, каб сінхранізаваць падкасты, плэйлісты і прагрэс праслухоўвання.</string>
+    <string name="brink_car_opml_link">HTTPS-спасылка на файл OPML</string>
+</resources>

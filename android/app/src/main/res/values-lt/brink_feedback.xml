@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Atsiliepimas el. paštu</string>
+    <string name="brink_feedback_email_summary">Parašyk adresu %1$s; bus pridėti tavo įrenginio, versijos ir diagnostikos duomenys</string>
+    <string name="brink_feedback_no_mail_app">Nerasta el. pašto programos. Parašyk adresu %1$s</string>
+    <string name="brink_feedback_send">Siųsti atsiliepimą</string>
+    <string name="brink_feedback_shake_body">Parašyk „Brink“ komandai el. paštu, ką darei. Tavo įrenginio, programos versijos ir diagnostikos failo duomenys pridedami automatiškai. Papurtymą gali išjungti skiltyje Nustatymai → Pagalba ir atsiliepimai.</string>
+    <string name="brink_feedback_shake_setting">Papurtyk, kad išsiųstum atsiliepimą</string>
+    <string name="brink_feedback_shake_setting_summary">Papurtyk telefoną, kol „Brink“ atidaryta, ir parašyk komandai el. paštu</string>
+    <string name="brink_feedback_shake_title">Siųsti atsiliepimą?</string>
+</resources>

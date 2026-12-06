@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Истакнати</string>
+    <string name="brink_discover_trending">Во тренд</string>
+    <string name="brink_discover_most_popular">Најпопуларни во %1$s</string>
+    <string name="brink_discover_select_region">Изберете регион на содржината</string>
+    <string name="brink_discover_clear_category">Исчистете ја категоријата</string>
+    <string name="brink_discover_show_all">Прикажи ги сите</string>
+</resources>

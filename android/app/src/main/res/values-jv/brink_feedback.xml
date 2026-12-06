@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Kirim umpan balik liwat email</string>
+    <string name="brink_feedback_email_summary">Tulis menyang %1$s kanthi piranti, build, lan diagnostik sampeyan ditambahake</string>
+    <string name="brink_feedback_no_mail_app">Aplikasi email ora ditemokake. Tulis menyang %1$s</string>
+    <string name="brink_feedback_send">Kirim umpan balik</string>
+    <string name="brink_feedback_shake_body">Kirimi email tim Brink babagan apa sing lagi sampeyan lakoni. Piranti, build aplikasi, lan berkas diagnostik ditambahake otomatis. Sampeyan bisa mateni goyang ing Setelan → Pitulung &amp; umpan balik.</string>
+    <string name="brink_feedback_shake_setting">Goyang kanggo ngirim umpan balik</string>
+    <string name="brink_feedback_shake_setting_summary">Goyang ponselmu nalika Brink mbukak kanggo ngirim email menyang tim</string>
+    <string name="brink_feedback_shake_title">Kirim umpan balik?</string>
+</resources>

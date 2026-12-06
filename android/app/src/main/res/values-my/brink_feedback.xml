@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">အကြံပြုချက် ပို့မလား။</string>
+    <string name="brink_feedback_shake_body">သင်ပြုလုပ်နေသည်များအကြောင်း Brink အဖွဲ့ကို အီးမေးလ်ပို့ပါ။ သင့်စက်၊ အက်ပ်ဘီးလ်နှင့် စစ်ဆေးမှုဖိုင်ကို သင့်အတွက် ထည့်ပေးသည်။ ဆက်တင်များ → အကူအညီနှင့် အကြံပြုချက်တွင် လှုပ်ခါခြင်းကို ပိတ်နိုင်သည်။</string>
+    <string name="brink_feedback_send">အကြံပြုချက် ပို့ရန်</string>
+    <string name="brink_feedback_email">အီးမေးလ်ဖြင့် အကြံပြုရန်</string>
+    <string name="brink_feedback_email_summary">သင့်စက်၊ ဘီးလ်နှင့် စစ်ဆေးမှုအချက်အလက်ပါ %1$s သို့ ရေးပါ</string>
+    <string name="brink_feedback_shake_setting">အကြံပြုချက်ပို့ရန် လှုပ်ပါ</string>
+    <string name="brink_feedback_shake_setting_summary">Brink ဖွင့်ထားစဉ် ဖုန်းကို လှုပ်၍ အဖွဲ့ကို အီးမေးလ်ပို့ပါ</string>
+    <string name="brink_feedback_no_mail_app">အီးမေးလ်အက်ပ် မတွေ့ပါ။ %1$s သို့ ရေးပါ</string>
+</resources>

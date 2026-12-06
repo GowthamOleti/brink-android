@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- English copy for user-visible text moved out of Kotlin. Translations live in values-*/ folders. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="brink_ui2_podcasts">Podcasts</string>
     <string name="brink_ui2_auto_more_podcasts">More podcasts</string>
     <string name="brink_ui2_auto_more_playlists">More playlists</string>
@@ -183,11 +183,11 @@
     </plurals>
     <string name="brink_ui2_stats_unfollowed_podcast">A podcast you no longer follow</string>
     <string name="brink_ui2_stats_a_podcast">A podcast</string>
-    <plurals name="brink_ui2_stats_days_label">
+    <plurals name="brink_ui2_stats_days_label" tools:ignore="ImpliedQuantity">
         <item quantity="one">day</item>
         <item quantity="other">days</item>
     </plurals>
-    <plurals name="brink_ui2_stats_episodes_label">
+    <plurals name="brink_ui2_stats_episodes_label" tools:ignore="ImpliedQuantity">
         <item quantity="one">episode</item>
         <item quantity="other">episodes</item>
     </plurals>

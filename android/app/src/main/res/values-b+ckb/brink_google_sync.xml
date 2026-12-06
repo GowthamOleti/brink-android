@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">هەر کاتێک ویستت لەبەرگرتنەوەیەک پاشەکەوت بکە، یان وەشانێکی پاشەکەوتکراو هەڵبژێرە بۆ گەڕاندنەوە.</string>
+    <string name="brink_drive_connected">Drive بەستراوەتەوە</string>
+    <string name="brink_drive_not_connected">Drive پچڕاوە</string>
+    <string name="brink_drive_saved_versions">وەشانە پاشەکەوتکراوەکان</string>
+    <string name="brink_drive_source_drive">پاشەکەوتی Google Drive</string>
+    <string name="brink_drive_source_manual">پاشەکەوتی دەستی</string>
+    <string name="brink_drive_source_scheduled">پاشەکەوتی خشتەکراو</string>
+    <string name="brink_drive_source_sync">هاوکاتکردنی پێشووی کتێبخانەی Google</string>
+    <string name="brink_drive_disconnect_detail">وەشانە پاشەکەوتکراوەکان لە Google Drive دەمێننەوە.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Sinhronizacija Google biblioteke nije dostupna u ovoj verziji.</string>
+    <string name="brink_car_sync_description">Koristite isti Google račun kao na telefonu za sinhronizaciju podcasta, plejlisti i napretka slušanja.</string>
+    <string name="brink_car_opml_link">HTTPS link do OPML datoteke</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">透過電子郵件回饋</string>
+    <string name="brink_feedback_email_summary">寄信給 %1$s，並附上你的裝置、版本和診斷資訊</string>
+    <string name="brink_feedback_no_mail_app">找不到電子郵件 App。請寫信給 %1$s</string>
+    <string name="brink_feedback_send">傳送回饋</string>
+    <string name="brink_feedback_shake_body">以電子郵件告訴 Brink 團隊你當時在做什麼。你的裝置、App 版本和診斷檔案會自動附上。你可以在「設定」→「說明與回饋」中關閉搖晃功能。</string>
+    <string name="brink_feedback_shake_setting">搖一搖傳送回饋</string>
+    <string name="brink_feedback_shake_setting_summary">Brink 開啟時搖動手機，即可寄信給團隊</string>
+    <string name="brink_feedback_shake_title">要傳送回饋嗎？</string>
+</resources>

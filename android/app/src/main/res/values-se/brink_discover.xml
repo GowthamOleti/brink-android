@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Alcces čujuhuvvon</string>
+    <string name="brink_discover_trending">Dál lunddolaš</string>
+    <string name="brink_discover_most_popular">Eanemus populeara %1$s</string>
+    <string name="brink_discover_select_region">Vállje sisdoalloguovllu</string>
+    <string name="brink_discover_clear_category">Sihko kategoriija</string>
+    <string name="brink_discover_show_all">Čájet buot</string>
+</resources>

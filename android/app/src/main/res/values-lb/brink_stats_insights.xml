@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Podcasten nogelauschtert</string>
+    <string name="brink_stats_daily_average">Duerchschnëtt pro Dag</string>
+    <string name="brink_stats_top_shows">Top-Podcasten</string>
+    <string name="brink_stats_top_shows_kept">Iwwer dëst a leschent Joer</string>
+    <string name="brink_stats_activity">Lauschteraktivitéit</string>
+    <string name="brink_stats_current_streak">Aktuell Serie</string>
+    <string name="brink_stats_best_streak">Beschten Serie</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d Dag</item>
+        <item quantity="other">%d Deeg</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Deeglecht Lauschtere %1$d</string>
+    <string name="brink_stats_heatmap_less">Manner</string>
+    <string name="brink_stats_heatmap_more">Méi</string>
+    <string name="brink_stats_rhythm">Lauschterrhythmus</string>
+    <string name="brink_stats_rhythm_months">Méint</string>
+    <string name="brink_stats_rhythm_weekdays">Wochendeeg</string>
+    <string name="brink_stats_by_month">Lauschtere pro Mount</string>
+    <string name="brink_stats_busiest_month">Mount mat der meeschter Aktivitéit: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Lescht 12 Méint</string>
+    <string name="brink_stats_rhythm_top_month">Mount mat der meeschter Aktivitéit</string>
+    <string name="brink_stats_rhythm_top_day">Dag mat der meeschter Aktivitéit</string>
+    <string name="brink_stats_by_weekday">Lauschtere pro Wochendag</string>
+    <string name="brink_stats_top_weekday">Am meeschte gelauschtert um %1$s</string>
+    <string name="brink_stats_genres">Dat, wat s du lauschters</string>
+    <string name="brink_stats_genres_description">Lauschtere pro Genre</string>
+    <string name="brink_stats_genre_other">Anerer</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Lauschtermuster</string>
+    <string name="brink_stats_pattern_familiar">Eng vertraut Stëmm</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% vun denger Lauschterzäit si bei %2$s gaangen.</string>
+    <string name="brink_stats_pattern_wide">Eng breet Rotatioun</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Du bass tëscht %d Podcast higinn an hier gewiesselt, ouni e Favorit ze wielen.</item>
+        <item quantity="other">Du bass tëscht %d Podcasten higinn an hier gewiesselt, ouni e Favorit ze wielen.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Eng stänneg Gewunnecht</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Am beschte Fall hues du %d Dag hannereneen gelauschtert.</item>
+        <item quantity="other">Am beschte Fall hues du %d Deeg hannereneen gelauschtert.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">E Weekend-Rhythmus</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% vun denger Lauschterzäit waren e Samschdeg oder e Sonndeg.</string>
+    <string name="brink_stats_pattern_week">Iwwer d\'Woch</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Du hues un %d Dag vun der Woch gelauschtert.</item>
+        <item quantity="other">Du hues un %d verschiddenen Deeg vun der Woch gelauschtert.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">E Fokus op %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% vun denger Lauschterzäit waren %2$s.</string>
+    <string name="brink_stats_pattern_long">Eng laang Saison</string>
+    <string name="brink_stats_pattern_long_detail">%1$s Lauschterzäit, an et gëtt méi.</string>
+    <string name="brink_stats_pattern_shape">Nach am Entstoen</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s bis elo, iwwer %1$d Podcast.</item>
+        <item quantity="other">%2$s bis elo, iwwer %1$d Podcasten.</item>
+    </plurals>
+</resources>

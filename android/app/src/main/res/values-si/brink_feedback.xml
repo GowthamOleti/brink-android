@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">ප්‍රතිචාර ඊමේල් කරන්න</string>
+    <string name="brink_feedback_email_summary">ඔබේ උපාංගය, බිල්ඩ් එක සහ රෝග විනිශ්චය එක් කර %1$s වෙත ලියන්න</string>
+    <string name="brink_feedback_no_mail_app">ඊමේල් යෙදුමක් හමු නොවීය. %1$s වෙත ලියන්න</string>
+    <string name="brink_feedback_send">ප්‍රතිචාර යවන්න</string>
+    <string name="brink_feedback_shake_body">ඔබ කරමින් සිටි දේ ගැන Brink කණ්ඩායමට ඊමේල් කරන්න. ඔබේ උපාංගය, යෙදුම් බිල්ඩ් එක සහ රෝග විනිශ්චය ගොනුවක් ඔබ වෙනුවෙන් එක් කෙරේ. සැකසීම් → උදව් සහ ප්‍රතිචාර තුළ සොලවීම අක්‍රිය කළ හැක.</string>
+    <string name="brink_feedback_shake_setting">ප්‍රතිචාර යැවීමට සොලවන්න</string>
+    <string name="brink_feedback_shake_setting_summary">Brink විවෘතව ඇති විට කණ්ඩායමට ඊමේල් කිරීමට ඔබේ දුරකථනය සොලවන්න</string>
+    <string name="brink_feedback_shake_title">ප්‍රතිචාර යවන්නද?</string>
+</resources>

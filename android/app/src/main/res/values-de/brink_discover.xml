@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Kategorie zurücksetzen</string>
+    <string name="brink_discover_featured">Empfohlen</string>
+    <string name="brink_discover_most_popular">Am beliebtesten in %1$s</string>
+    <string name="brink_discover_select_region">Inhaltsregion auswählen</string>
+    <string name="brink_discover_show_all">Alle anzeigen</string>
+    <string name="brink_discover_trending">Trends</string>
+</resources>

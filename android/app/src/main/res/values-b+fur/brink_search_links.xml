@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Cîr podcast</string>
+    <string name="brink_search_ticker_rss">Zonte un colegament RSS</string>
+    <string name="brink_search_ticker_youtube">Zonte un colegament YouTube</string>
+    <string name="brink_search_ticker_spoken">Cîr podcast, zonte un colegament RSS o zonte un colegament YouTube</string>
+    <string name="brink_link_finding_show">Ricercje dal podcast…</string>
+    <string name="brink_link_finding_youtube">Ricercje dal podcast YouTube…</string>
+    <string name="brink_link_add">Zonte</string>
+    <string name="brink_link_open">Vierç</string>
+    <string name="brink_link_adding">Daûr a zontâ…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Nol è stât pussibil zontâ chest colegament</string>
+    <string name="brink_link_not_followable">Chel nol samee un colegament che Brink al pues seguî.</string>
+    <string name="brink_link_unreachable">Nuie di leibil a chel colegament. Controlilu e prove di gnûf.</string>
+    <string name="brink_link_offline">Torne a conetiti, daspò prove di gnûf chest colegament.</string>
+    <string name="brink_link_save_failed">Brink nol è rivât a salvâ chest seguiment. Prove di gnûf.</string>
+    <string name="brink_feed_password_required">Password necessarie</string>
+    <string name="brink_feed_password_required_body">Chest flus al è protet di password. Jentre cul non utent e la password che ti à dât l\'editôr.</string>
+    <string name="brink_feed_password_sign_in">Jentre</string>
+    <string name="brink_feed_password_title">Jentre in chest flus</string>
+    <string name="brink_feed_password_body">Brink al ten chescj dâts dome su chest telefon e ju mande dome a %1$s.</string>
+    <string name="brink_feed_password_username">Non utent</string>
+    <string name="brink_feed_password_password">Password</string>
+    <string name="brink_feed_password_rejected">Chel non utent e password no àn funzionât. Controlilis e prove di gnûf.</string>
+    <string name="brink_feed_password_not_saved">Brink nol è rivât a salvâ la password. Prove di gnûf.</string>
+    <string name="brink_youtube_load_failed">Nol è stât pussibil cjamâ chest colegament YouTube</string>
+    <string name="brink_youtube_add_failed">Nol è stât pussibil zontâ chest podcast YouTube</string>
+    <string name="brink_youtube_daily_limit_title">Lis zontis di YouTube no son disponibilis par ore</string>
+    <string name="brink_youtube_daily_limit">Prove di gnûf plui indevant.</string>
+    <string name="brink_youtube_rate_limited">Masse ricercjis YouTube intun timp curt. Spiete cualchi minût e prove di gnûf.</string>
+    <string name="brink_youtube_in_progress">Brink al sta ancjemò cirint chest podcast. Prove di gnûf tra un moment.</string>
+    <string name="brink_youtube_not_found">Controle il colegament o incole un altri colegament di canâl YouTube.</string>
+    <string name="brink_youtube_unavailable_now">YouTube nol è disponibil par ore. Prove di gnûf tra un moment.</string>
+    <string name="brink_youtube_offline">Torne a conetiti, daspò prove di gnûf chest colegament YouTube.</string>
+    <string name="brink_youtube_up_next_unsupported">I videos di YouTube a vegnin riprodusûts te lôr pagjine, duncje no puedin jentrâ in In code.</string>
+    <string name="brink_youtube_player_close">Siere il video</string>
+    <string name="brink_youtube_player_error">Chest video nol pues jessi riprodusût in Brink.</string>
+    <string name="brink_youtube_player_open_app">Vierç in YouTube</string>
+    <string name="brink_search_top_result">Miôr risultât</string>
+    <string name="brink_search_showing_for">Risultâts par “%1$s”</string>
+    <string name="brink_search_use_spelling">Dopre chest</string>
+    <string name="brink_design_search_more_shows">Altris podcast</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Більше подкастів</string>
+    <string name="brink_feed_password_body">Brink зберігає ці дані лише на цьому телефоні й надсилає їх лише на %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink не вдалося зберегти пароль. Спробуйте ще раз.</string>
+    <string name="brink_feed_password_password">Пароль</string>
+    <string name="brink_feed_password_rejected">Ім’я користувача або пароль не підійшли. Перевірте їх і спробуйте ще раз.</string>
+    <string name="brink_feed_password_required">Потрібен пароль</string>
+    <string name="brink_feed_password_required_body">Цю стрічку захищено паролем. Увійдіть, використавши ім’я користувача й пароль, які вам дав видавець.</string>
+    <string name="brink_feed_password_sign_in">Увійти</string>
+    <string name="brink_feed_password_title">Вхід до цієї стрічки</string>
+    <string name="brink_feed_password_username">Ім’я користувача</string>
+    <string name="brink_link_add">Додати</string>
+    <string name="brink_link_add_failed">Не вдалося додати це посилання</string>
+    <string name="brink_link_adding">Додаємо…</string>
+    <string name="brink_link_finding_show">Шукаємо подкаст…</string>
+    <string name="brink_link_finding_youtube">Шукаємо подкаст на YouTube…</string>
+    <string name="brink_link_not_followable">Це не схоже на посилання, на яке Brink може підписатися.</string>
+    <string name="brink_link_offline">Підключіться до мережі й відкрийте це посилання ще раз.</string>
+    <string name="brink_link_open">Відкрити</string>
+    <string name="brink_link_save_failed">Brink не вдалося зберегти цю підписку. Спробуйте ще раз.</string>
+    <string name="brink_link_unreachable">За цим посиланням немає нічого, що можна прочитати. Перевірте його й спробуйте ще раз.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Результати за запитом «%1$s»</string>
+    <string name="brink_search_ticker_rss">Додати посилання RSS</string>
+    <string name="brink_search_ticker_shows">Пошук подкастів</string>
+    <string name="brink_search_ticker_spoken">Знайдіть подкасти, додайте посилання RSS або посилання YouTube</string>
+    <string name="brink_search_ticker_youtube">Додати посилання YouTube</string>
+    <string name="brink_search_top_result">Найкращий результат</string>
+    <string name="brink_search_use_spelling">Вибрати</string>
+    <string name="brink_youtube_add_failed">Не вдалося додати цей подкаст із YouTube</string>
+    <string name="brink_youtube_daily_limit">Спробуйте пізніше.</string>
+    <string name="brink_youtube_daily_limit_title">Додавання з YouTube тимчасово недоступне</string>
+    <string name="brink_youtube_in_progress">Brink ще шукає цей подкаст. Спробуйте ще раз за хвилину.</string>
+    <string name="brink_youtube_load_failed">Не вдалося завантажити це посилання YouTube</string>
+    <string name="brink_youtube_not_found">Перевірте посилання або вставте інше посилання на канал YouTube.</string>
+    <string name="brink_youtube_offline">Підключіться до мережі й спробуйте це посилання YouTube ще раз.</string>
+    <string name="brink_youtube_player_close">Закрити відео</string>
+    <string name="brink_youtube_player_error">Це відео не можна відтворити в Brink.</string>
+    <string name="brink_youtube_player_open_app">Відкрити в YouTube</string>
+    <string name="brink_youtube_rate_limited">Забагато звернень до YouTube за короткий час. Зачекайте кілька хвилин і спробуйте ще раз.</string>
+    <string name="brink_youtube_unavailable_now">YouTube тимчасово недоступний. Спробуйте ще раз за хвилину.</string>
+    <string name="brink_youtube_up_next_unsupported">Відео YouTube відтворюються на власній сторінці, тому їх не можна додати до черги.</string>
+</resources>

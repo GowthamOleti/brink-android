@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">رائے بھیجُن؟</string>
+    <string name="brink_feedback_shake_body">توہہِ کیاہ چھوو کران، یمہ بارہٕ Brink ٹیمس ای میل کرو۔ توہند ڈیوائس، ایپ بلڈ تہٕ تشخیصی فائل چھِ توہہِ خاطرہٕ شامل گژھان۔ توہہِ ہیکو ترتیبات ← مدد تہٕ رائے منز ہلاونہٕ بند کرتھ۔</string>
+    <string name="brink_feedback_send">رائے بھیجو</string>
+    <string name="brink_feedback_email">رائے ای میل کرو</string>
+    <string name="brink_feedback_email_summary">توہند ڈیوائس، بلڈ تہٕ تشخیص سان %1$sس لیکھو</string>
+    <string name="brink_feedback_shake_setting">رائے بھیجنہٕ خاطرہٕ ہلاو</string>
+    <string name="brink_feedback_shake_setting_summary">Brink کھلہٕ آسنہٕ وقتہٕ پنُن فون ہلاو تہٕ ٹیمس ای میل کرو</string>
+    <string name="brink_feedback_no_mail_app">کانہہ ای میل ایپ گیہ نہٕ میلتھ۔ %1$sس لیکھو</string>
+</resources>

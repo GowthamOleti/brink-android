@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">再生アクティビティ</string>
+    <string name="brink_stats_best_streak">最長の連続記録</string>
+    <string name="brink_stats_busiest_month">最も多く聴いた月：%1$s、%2$s</string>
+    <string name="brink_stats_by_month">月別の再生</string>
+    <string name="brink_stats_by_weekday">曜日別の再生</string>
+    <string name="brink_stats_current_streak">現在の連続記録</string>
+    <string name="brink_stats_daily_average">1日あたりの平均</string>
+    <string name="brink_stats_genre_other">その他</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">聴いているもの</string>
+    <string name="brink_stats_genres_description">ジャンル別の再生</string>
+    <string name="brink_stats_heatmap_description">%1$d年の日別の再生</string>
+    <string name="brink_stats_heatmap_less">少ない</string>
+    <string name="brink_stats_heatmap_more">多い</string>
+    <string name="brink_stats_last_12_months">過去12か月</string>
+    <string name="brink_stats_pattern">再生パターン</string>
+    <string name="brink_stats_pattern_familiar">おなじみの声</string>
+    <string name="brink_stats_pattern_familiar_detail">再生時間の%1$d%%が%2$sでした。</string>
+    <string name="brink_stats_pattern_genre">%1$sに夢中</string>
+    <string name="brink_stats_pattern_genre_detail">再生の%1$d%%が%2$sでした。</string>
+    <string name="brink_stats_pattern_long">じっくり聴くシーズン</string>
+    <string name="brink_stats_pattern_long_detail">再生時間は%1$s、まだまだ続きます。</string>
+    <string name="brink_stats_pattern_shape">形になりつつあります</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">これまでに%1$d件の番組で合計%2$s聴きました。</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">安定した習慣</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">最高で%d日連続で聴きました。</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">1週間を通して</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">1週間のうち%d日、聴きました。</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">週末のリズム</string>
+    <string name="brink_stats_pattern_weekend_detail">再生の%1$d%%が土曜日か日曜日でした。</string>
+    <string name="brink_stats_pattern_wide">幅広いローテーション</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">お気に入りを決めず、%d件の番組を行き来しました。</item>
+    </plurals>
+    <string name="brink_stats_rhythm">再生のリズム</string>
+    <string name="brink_stats_rhythm_months">月</string>
+    <string name="brink_stats_rhythm_top_day">最も多く聴いた日</string>
+    <string name="brink_stats_rhythm_top_month">最も多く聴いた月</string>
+    <string name="brink_stats_rhythm_weekdays">平日</string>
+    <string name="brink_stats_shows_listened">聴いた番組</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d日</item>
+    </plurals>
+    <string name="brink_stats_top_shows">人気の番組</string>
+    <string name="brink_stats_top_shows_kept">今年と昨年</string>
+    <string name="brink_stats_top_weekday">%1$sに最も多く再生</string>
+</resources>

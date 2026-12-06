@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Envoyer un avis par e-mail</string>
+    <string name="brink_feedback_email_summary">Écrire à %1$s avec votre appareil, la version et les diagnostics joints</string>
+    <string name="brink_feedback_no_mail_app">Aucune application de messagerie trouvée. Écrivez à %1$s</string>
+    <string name="brink_feedback_send">Envoyer un avis</string>
+    <string name="brink_feedback_shake_body">Écrivez à l’équipe Brink pour lui dire ce que vous faisiez. Votre appareil, la version de l’app et un fichier de diagnostic sont joints automatiquement. Vous pouvez désactiver la secousse dans Réglages → Aide et commentaires.</string>
+    <string name="brink_feedback_shake_setting">Secouer pour envoyer un avis</string>
+    <string name="brink_feedback_shake_setting_summary">Secouez votre téléphone pendant que Brink est ouvert pour écrire à l’équipe</string>
+    <string name="brink_feedback_shake_title">Envoyer un avis ?</string>
+</resources>

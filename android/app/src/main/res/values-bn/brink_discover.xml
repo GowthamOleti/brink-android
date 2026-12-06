@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">বিভাগ মুছে দিন</string>
+    <string name="brink_discover_featured">বৈশিষ্ট্যযুক্ত</string>
+    <string name="brink_discover_most_popular">%1$s-এ সবচেয়ে জনপ্রিয়</string>
+    <string name="brink_discover_select_region">কনটেন্টের অঞ্চল বেছে নিন</string>
+    <string name="brink_discover_show_all">সব দেখান</string>
+    <string name="brink_discover_trending">ট্রেন্ডিং</string>
+</resources>

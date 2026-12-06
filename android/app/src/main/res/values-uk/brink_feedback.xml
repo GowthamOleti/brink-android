@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Надіслати відгук е-поштою</string>
+    <string name="brink_feedback_email_summary">Напишіть на %1$s: дані про пристрій, збірку й діагностику буде додано автоматично</string>
+    <string name="brink_feedback_no_mail_app">Не знайдено поштового застосунку. Напишіть на %1$s</string>
+    <string name="brink_feedback_send">Надіслати відгук</string>
+    <string name="brink_feedback_shake_body">Напишіть команді Brink про те, що ви робили. Дані про пристрій, збірку застосунку й файл діагностики буде додано автоматично. Струшування можна вимкнути в розділі «Налаштування» → «Довідка та відгуки».</string>
+    <string name="brink_feedback_shake_setting">Струсніть, щоб надіслати відгук</string>
+    <string name="brink_feedback_shake_setting_summary">Струсніть телефон, коли відкрито Brink, щоб написати команді</string>
+    <string name="brink_feedback_shake_title">Надіслати відгук?</string>
+</resources>

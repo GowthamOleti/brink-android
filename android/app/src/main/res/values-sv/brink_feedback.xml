@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Skicka feedback med e-post</string>
+    <string name="brink_feedback_email_summary">Skriv till %1$s, med din enhet, version och diagnostik bifogade</string>
+    <string name="brink_feedback_no_mail_app">Ingen e-postapp hittades. Skriv till %1$s</string>
+    <string name="brink_feedback_send">Skicka feedback</string>
+    <string name="brink_feedback_shake_body">Mejla Brink-teamet och berätta vad du höll på med. Din enhet, appversion och en diagnostikfil bifogas åt dig. Du kan stänga av skakfunktionen i Inställningar → Hjälp &amp; feedback.</string>
+    <string name="brink_feedback_shake_setting">Skaka för att skicka feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Skaka telefonen medan Brink är öppet för att mejla teamet</string>
+    <string name="brink_feedback_shake_title">Skicka feedback?</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Podcastan bigere</string>
+    <string name="brink_search_ticker_rss">Girêdana RSS lê zêde bike</string>
+    <string name="brink_search_ticker_youtube">Girêdana YouTube lê zêde bike</string>
+    <string name="brink_search_ticker_spoken">Podcastan bigere, girêdana RSS an girêdana YouTube lê zêde bike</string>
+    <string name="brink_link_finding_show">Podcast tê lêgerandin…</string>
+    <string name="brink_link_finding_youtube">Podcasta YouTube tê lêgerandin…</string>
+    <string name="brink_link_add">Lê zêde bike</string>
+    <string name="brink_link_open">Veke</string>
+    <string name="brink_link_adding">Tê zêdekirin…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Ev girêdan nehat zêdekirin</string>
+    <string name="brink_link_not_followable">Ev ne mîna girêdanekê ye ku Brink bikaribe bişopîne.</string>
+    <string name="brink_link_unreachable">Di vê girêdanê de tiştekî xwendbar tune. Wê kontrol bike û dîsa biceribîne.</string>
+    <string name="brink_link_offline">Dîsa girêbide, paşê vê girêdanê dîsa biceribîne.</string>
+    <string name="brink_link_save_failed">Brink nikaribû vê şopandinê tomar bike. Dîsa biceribîne.</string>
+    <string name="brink_feed_password_required">Şîfre pêdivî ye</string>
+    <string name="brink_feed_password_required_body">Ev herikîn bi şîfreyê hatiye parastin. Bi navê bikarhêner û şîfreya ku weşanger daye te têkeve.</string>
+    <string name="brink_feed_password_sign_in">Têkeve</string>
+    <string name="brink_feed_password_title">Têkeve vê herikînê</string>
+    <string name="brink_feed_password_body">Brink van tenê li ser vê têlefonê digire û tenê ji %1$s re dişîne.</string>
+    <string name="brink_feed_password_username">Navê bikarhêner</string>
+    <string name="brink_feed_password_password">Şîfre</string>
+    <string name="brink_feed_password_rejected">Navê bikarhêner û şîfre nexebitîn. Wan kontrol bike û dîsa biceribîne.</string>
+    <string name="brink_feed_password_not_saved">Brink nikaribû şîfreyê tomar bike. Dîsa biceribîne.</string>
+    <string name="brink_youtube_load_failed">Ev girêdana YouTube nehat barkirin</string>
+    <string name="brink_youtube_add_failed">Ev podcasta YouTube nehat zêdekirin</string>
+    <string name="brink_youtube_daily_limit_title">Zêdekirina YouTube demkî ne berdest e</string>
+    <string name="brink_youtube_daily_limit">Ji kerema xwe paşê dîsa biceribîne.</string>
+    <string name="brink_youtube_rate_limited">Di demeke kurt de lêgerînên YouTube pir zêde bûn. Çend deqeyan li bendê be û dîsa biceribîne.</string>
+    <string name="brink_youtube_in_progress">Brink hê jî vê podcastê dibîne. Piştî demeke kurt dîsa biceribîne.</string>
+    <string name="brink_youtube_not_found">Girêdanê kontrol bike an girêdaneke din a kanala YouTube bipêçe.</string>
+    <string name="brink_youtube_unavailable_now">YouTube demkî ne berdest e. Piştî demeke kurt dîsa biceribîne.</string>
+    <string name="brink_youtube_offline">Dîsa girêbide, paşê vê girêdana YouTube dîsa biceribîne.</string>
+    <string name="brink_youtube_up_next_unsupported">Vîdyoyên YouTube li ser rûpela xwe têne lêdan, ji ber vê nikarin tevlî Rêza Lêdanê bibin.</string>
+    <string name="brink_youtube_player_close">Vîdyoyê bigire</string>
+    <string name="brink_youtube_player_error">Ev vîdyo di Brink de nayê lêdan.</string>
+    <string name="brink_youtube_player_open_app">Di YouTube de veke</string>
+    <string name="brink_search_top_result">Encama herî jor</string>
+    <string name="brink_search_showing_for">Encamên ji bo “%1$s” têne nîşandan</string>
+    <string name="brink_search_use_spelling">Vê bikar bîne</string>
+    <string name="brink_design_search_more_shows">Podcastên din</string>
+</resources>

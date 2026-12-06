@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Ҷустуҷӯи подкастҳо</string>
+    <string name="brink_search_ticker_rss">Илова кардани истиноди RSS</string>
+    <string name="brink_search_ticker_youtube">Илова кардани истиноди YouTube</string>
+    <string name="brink_search_ticker_spoken">Подкастҳоро ҷустуҷӯ кунед, истиноди RSS ё YouTube илова намоед</string>
+    <string name="brink_link_finding_show">Подкаст ҷустуҷӯ мешавад…</string>
+    <string name="brink_link_finding_youtube">Подкасти YouTube ҷустуҷӯ мешавад…</string>
+    <string name="brink_link_add">Илова кардан</string>
+    <string name="brink_link_open">Кушодан</string>
+    <string name="brink_link_adding">Илова мешавад…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Ин истинод илова нашуд</string>
+    <string name="brink_link_not_followable">Ин ба истиноде, ки Brink метавонад пайгирӣ кунад, монанд нест.</string>
+    <string name="brink_link_unreachable">Дар он истинод чизи хондашаванда нест. Онро санҷед ва боз кӯшиш кунед.</string>
+    <string name="brink_link_offline">Аз нав пайваст шавед, баъд ин истинодро боз санҷед.</string>
+    <string name="brink_link_save_failed">Brink ин пайгириро захира карда натавонист. Боз кӯшиш кунед.</string>
+    <string name="brink_feed_password_required">Рамз лозим аст</string>
+    <string name="brink_feed_password_required_body">Ин ҷараён бо рамз муҳофизат шудааст. Бо номи корбар ва рамзе, ки нашриёт додааст, ворид шавед.</string>
+    <string name="brink_feed_password_sign_in">Ворид шудан</string>
+    <string name="brink_feed_password_title">Ворид шудан ба ин ҷараён</string>
+    <string name="brink_feed_password_body">Brink инҳоро танҳо дар ин телефон нигоҳ медорад ва танҳо ба %1$s мефиристад.</string>
+    <string name="brink_feed_password_username">Номи корбар</string>
+    <string name="brink_feed_password_password">Рамз</string>
+    <string name="brink_feed_password_rejected">Он номи корбар ва рамз кор накард. Онҳоро санҷед ва боз кӯшиш кунед.</string>
+    <string name="brink_feed_password_not_saved">Brink рамзро захира карда натавонист. Боз кӯшиш кунед.</string>
+    <string name="brink_youtube_load_failed">Ин истиноди YouTube боргирӣ нашуд</string>
+    <string name="brink_youtube_add_failed">Ин подкасти YouTube илова нашуд</string>
+    <string name="brink_youtube_daily_limit_title">Иловаҳои YouTube муваққатан дастнорасанд</string>
+    <string name="brink_youtube_daily_limit">Баъдтар боз кӯшиш кунед.</string>
+    <string name="brink_youtube_rate_limited">Дар муддати кӯтоҳ ҷустуҷӯҳои YouTube аз ҳад зиёд шуд. Чанд дақиқа интизор шавед ва боз кӯшиш кунед.</string>
+    <string name="brink_youtube_in_progress">Brink ҳанӯз ин подкастро ҷустуҷӯ мекунад. Баъди чанде боз кӯшиш кунед.</string>
+    <string name="brink_youtube_not_found">Истинодро санҷед ё истиноди канали дигари YouTube-ро гузоред.</string>
+    <string name="brink_youtube_unavailable_now">YouTube муваққатан дастнорас аст. Баъди чанде боз кӯшиш кунед.</string>
+    <string name="brink_youtube_offline">Аз нав пайваст шавед, баъд ин истиноди YouTube-ро боз санҷед.</string>
+    <string name="brink_youtube_up_next_unsupported">Видеоҳои YouTube дар саҳифаи худ пахш мешаванд, бинобар ин ба Навбатӣ илова шуда наметавонанд.</string>
+    <string name="brink_youtube_player_close">Пӯшидани видео</string>
+    <string name="brink_youtube_player_error">Ин видеоро дар Brink пахш кардан мумкин нест.</string>
+    <string name="brink_youtube_player_open_app">Кушодан дар YouTube</string>
+    <string name="brink_search_top_result">Натиҷаи беҳтарин</string>
+    <string name="brink_search_showing_for">Натиҷаҳо барои «%1$s» нишон дода мешаванд</string>
+    <string name="brink_search_use_spelling">Инро истифода баред</string>
+    <string name="brink_design_search_more_shows">Подкастҳои бештар</string>
+</resources>

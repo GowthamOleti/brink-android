@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_connected">Drive yhdistetty</string>
+    <string name="brink_drive_disconnect_detail">Tallennetut versiot säilyvät Google Drivessa.</string>
+    <string name="brink_drive_manual_detail">Tallenna kopio milloin haluat tai valitse palautettava tallennettu versio.</string>
+    <string name="brink_drive_not_connected">Drive-yhteys katkaistu</string>
+    <string name="brink_drive_saved_versions">Tallennetut versiot</string>
+    <string name="brink_drive_source_drive">Google Drive -varmuuskopio</string>
+    <string name="brink_drive_source_manual">Manuaalinen varmuuskopio</string>
+    <string name="brink_drive_source_scheduled">Ajastettu varmuuskopio</string>
+    <string name="brink_drive_source_sync">Aiempi Google-kirjastosynkronointi</string>
+</resources>

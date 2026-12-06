@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Подкастҳои шунидашуда</string>
+    <string name="brink_stats_daily_average">Миёнаи рӯзона</string>
+    <string name="brink_stats_top_shows">Подкастҳои беҳтарин</string>
+    <string name="brink_stats_top_shows_kept">Дар ин сол ва соли гузашта</string>
+    <string name="brink_stats_activity">Фаъолияти шунавоӣ</string>
+    <string name="brink_stats_current_streak">Силсилаи ҷорӣ</string>
+    <string name="brink_stats_best_streak">Беҳтарин силсила</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d рӯз</item>
+        <item quantity="other">%d рӯз</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Шунавоии рӯзона дар соли %1$d</string>
+    <string name="brink_stats_heatmap_less">Камтар</string>
+    <string name="brink_stats_heatmap_more">Бештар</string>
+    <string name="brink_stats_rhythm">Ритми шунавоӣ</string>
+    <string name="brink_stats_rhythm_months">Моҳҳо</string>
+    <string name="brink_stats_rhythm_weekdays">Рӯзҳои ҳафта</string>
+    <string name="brink_stats_by_month">Шунавоӣ аз рӯи моҳ</string>
+    <string name="brink_stats_busiest_month">Серкортарин моҳ: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 моҳи охир</string>
+    <string name="brink_stats_rhythm_top_month">Серкортарин моҳ</string>
+    <string name="brink_stats_rhythm_top_day">Серкортарин рӯз</string>
+    <string name="brink_stats_by_weekday">Шунавоӣ аз рӯи рӯзи ҳафта</string>
+    <string name="brink_stats_top_weekday">Бештарин шунавоӣ дар %1$s</string>
+    <string name="brink_stats_genres">Шумо чӣ мешунавед</string>
+    <string name="brink_stats_genres_description">Шунавоӣ аз рӯи жанр</string>
+    <string name="brink_stats_genre_other">Дигар</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Намунаи шунавоӣ</string>
+    <string name="brink_stats_pattern_familiar">Овози шиносо</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% шунавоии шумо ба %2$s рафт.</string>
+    <string name="brink_stats_pattern_wide">Гардиши васеъ</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Шумо байни %d подкаст гузашта, дӯстдоштае интихоб накардед.</item>
+        <item quantity="other">Шумо байни %d подкаст гузашта, дӯстдоштае интихоб накардед.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Одати устувор</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Дар беҳтарин ҳолат шумо пай дар пай %d рӯз шунидед.</item>
+        <item quantity="other">Дар беҳтарин ҳолат шумо пай дар пай %d рӯз шунидед.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Ритми рӯзҳои истироҳат</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% шунавоии шумо ба шанбе ё якшанбе афтод.</string>
+    <string name="brink_stats_pattern_week">Дар тӯли ҳафта</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Шумо дар %d рӯзи ҳафта шунидед.</item>
+        <item quantity="other">Шумо дар %d рӯзи гуногуни ҳафта шунидед.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Тамаркуз ба %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% шунавоии шумо %2$s буд.</string>
+    <string name="brink_stats_pattern_long">Мавсими шакли дароз</string>
+    <string name="brink_stats_pattern_long_detail">%1$s шунавоӣ, ва идома дорад.</string>
+    <string name="brink_stats_pattern_shape">Ҳанӯз шакл мегирад</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">То ҳол %2$s, дар %1$d подкаст.</item>
+        <item quantity="other">То ҳол %2$s, дар %1$d подкаст.</item>
+    </plurals>
+</resources>

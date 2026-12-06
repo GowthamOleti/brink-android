@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">छिं सःवलय् छता कपि सेभ यायेफु, अथवा पुनर्स्थापना यायेत सेभ जूगु संस्करण ल्ययादिसं।</string>
+    <string name="brink_drive_connected">Drive ज्वलंगु दु</string>
+    <string name="brink_drive_not_connected">Drive ज्वलंगु मदु</string>
+    <string name="brink_drive_saved_versions">सेभ जूगु संस्करण</string>
+    <string name="brink_drive_source_drive">Google Drive ब्याकअप</string>
+    <string name="brink_drive_source_manual">ल्हातं ब्याकअप</string>
+    <string name="brink_drive_source_scheduled">तःगु ईया ब्याकअप</string>
+    <string name="brink_drive_source_sync">न्हापाया Google सफूधुकू सिङ्क</string>
+    <string name="brink_drive_disconnect_detail">सेभ जूगु संस्करण Google Drive य् हे च्वनी।</string>
+</resources>

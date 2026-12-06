@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">خالىغان ۋاقىتتا نۇسخا ساقلاڭ ياكى ئەسلىگە كەلتۈرۈش ئۈچۈن ساقلانغان نەشرىنى تاللاڭ.</string>
+    <string name="brink_drive_connected">Drive ئۇلاندى</string>
+    <string name="brink_drive_not_connected">Drive ئۇلىنىشى ئۈزۈلدى</string>
+    <string name="brink_drive_saved_versions">ساقلانغان نەشرىلەر</string>
+    <string name="brink_drive_source_drive">Google Drive زاپاس نۇسخىسى</string>
+    <string name="brink_drive_source_manual">قولدا زاپاسلاش</string>
+    <string name="brink_drive_source_scheduled">پىلانلانغان زاپاسلاش</string>
+    <string name="brink_drive_source_sync">ئىلگىرىكى Google كۈتۈپخانا ماسقەدەملىشى</string>
+    <string name="brink_drive_disconnect_detail">ساقلانغان نەشرىلەر Google Drive دا قالىدۇ.</string>
+</resources>

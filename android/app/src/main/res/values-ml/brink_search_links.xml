@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ഷോകൾ തിരയുക</string>
+    <string name="brink_search_ticker_rss">RSS ലിങ്ക് ചേർക്കുക</string>
+    <string name="brink_search_ticker_youtube">YouTube ലിങ്ക് ചേർക്കുക</string>
+    <string name="brink_search_ticker_spoken">ഷോകൾ തിരയുക, ഒരു RSS ലിങ്ക് ചേർക്കുക, അല്ലെങ്കിൽ ഒരു YouTube ലിങ്ക് ചേർക്കുക</string>
+    <string name="brink_link_finding_show">ഷോ കണ്ടെത്തുന്നു…</string>
+    <string name="brink_link_finding_youtube">YouTube ഷോ കണ്ടെത്തുന്നു…</string>
+    <string name="brink_link_add">ചേർക്കുക</string>
+    <string name="brink_link_open">തുറക്കുക</string>
+    <string name="brink_link_adding">ചേർക്കുന്നു…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ഈ ലിങ്ക് ചേർക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="brink_link_not_followable">ഇത് Brink-ന് പിന്തുടരാൻ കഴിയുന്ന ഒരു ലിങ്ക് പോലെ തോന്നുന്നില്ല.</string>
+    <string name="brink_link_unreachable">ആ ലിങ്കിൽ വായിക്കാൻ കഴിയുന്നതൊന്നുമില്ല. അത് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_link_offline">വീണ്ടും കണക്റ്റ് ചെയ്യുക, തുടർന്ന് ഈ ലിങ്ക് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_link_save_failed">Brink-ന് ഈ ഫോളോ സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_feed_password_required">പാസ്‌വേഡ് ആവശ്യമാണ്</string>
+    <string name="brink_feed_password_required_body">ഈ ഫീഡ് പാസ്‌വേഡ് ഉപയോഗിച്ച് പരിരക്ഷിച്ചിരിക്കുന്നു. പ്രസാധകൻ നിങ്ങൾക്ക് നൽകിയ ഉപയോക്തൃനാമവും പാസ്‌വേഡും ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
+    <string name="brink_feed_password_sign_in">സൈൻ ഇൻ</string>
+    <string name="brink_feed_password_title">ഈ ഫീഡിലേക്ക് സൈൻ ഇൻ ചെയ്യുക</string>
+    <string name="brink_feed_password_body">Brink ഇവ ഈ ഫോണിൽ മാത്രം സൂക്ഷിക്കുകയും %1$s-ലേക്ക് മാത്രം അയയ്ക്കുകയും ചെയ്യുന്നു.</string>
+    <string name="brink_feed_password_username">ഉപയോക്തൃനാമം</string>
+    <string name="brink_feed_password_password">പാസ്‌വേഡ്</string>
+    <string name="brink_feed_password_rejected">ആ ഉപയോക്തൃനാമവും പാസ്‌വേഡും പ്രവർത്തിച്ചില്ല. അവ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_feed_password_not_saved">Brink-ന് പാസ്‌വേഡ് സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_youtube_load_failed">ഈ YouTube ലിങ്ക് ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
+    <string name="brink_youtube_add_failed">ഈ YouTube ഷോ ചേർക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="brink_youtube_daily_limit_title">YouTube ചേർക്കൽ താൽക്കാലികമായി ലഭ്യമല്ല</string>
+    <string name="brink_youtube_daily_limit">ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_youtube_rate_limited">ചുരുങ്ങിയ സമയത്തിനുള്ളിൽ വളരെയധികം YouTube തിരയലുകൾ. കുറച്ച് മിനിറ്റ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_youtube_in_progress">Brink ഇപ്പോഴും ഈ ഷോ തിരയുകയാണ്. അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_youtube_not_found">ലിങ്ക് പരിശോധിക്കുക അല്ലെങ്കിൽ മറ്റൊരു YouTube ചാനൽ ലിങ്ക് പേസ്റ്റ് ചെയ്യുക.</string>
+    <string name="brink_youtube_unavailable_now">YouTube താൽക്കാലികമായി ലഭ്യമല്ല. അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_youtube_offline">വീണ്ടും കണക്റ്റ് ചെയ്യുക, തുടർന്ന് ഈ YouTube ലിങ്ക് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube വീഡിയോകൾ അവയുടെ സ്വന്തം പേജിലാണ് പ്ലേ ആകുന്നത്, അതിനാൽ അവയ്ക്ക് അടുത്തതിൽ ചേരാൻ കഴിയില്ല.</string>
+    <string name="brink_youtube_player_close">വീഡിയോ അടയ്ക്കുക</string>
+    <string name="brink_youtube_player_error">ഈ വീഡിയോ Brink-ൽ പ്ലേ ചെയ്യാൻ കഴിയില്ല.</string>
+    <string name="brink_youtube_player_open_app">YouTube-ൽ തുറക്കുക</string>
+    <string name="brink_search_top_result">മികച്ച ഫലം</string>
+    <string name="brink_search_showing_for">“%1$s” എന്നതിനുള്ള ഫലങ്ങൾ കാണിക്കുന്നു</string>
+    <string name="brink_search_use_spelling">ഇത് ഉപയോഗിക്കുക</string>
+    <string name="brink_design_search_more_shows">കൂടുതൽ ഷോകൾ</string>
+</resources>

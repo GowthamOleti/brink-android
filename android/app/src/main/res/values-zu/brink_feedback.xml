@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Thumela impendulo?</string>
+    <string name="brink_feedback_shake_body">Thumela i-imeyili eqenjini le-Brink mayelana nalokho obukwenza. Idivayisi yakho, ukwakhiwa kohlelo lokusebenza nefayela lokuxilonga kuyengezwa ngawe. Ungavala ukunyakaza ku-Izilungiselelo → Usizo nempendulo.</string>
+    <string name="brink_feedback_send">Thumela impendulo</string>
+    <string name="brink_feedback_email">Thumela impendulo nge-imeyili</string>
+    <string name="brink_feedback_email_summary">Bhalela i-%1$s kanye nedivayisi yakho, ukwakhiwa nokuxilonga okungeziwe</string>
+    <string name="brink_feedback_shake_setting">Nyakazisa ukuze uthumele impendulo</string>
+    <string name="brink_feedback_shake_setting_summary">Nyakazisa ifoni yakho ngenkathi i-Brink ivuliwe ukuze uthumele i-imeyili eqenjini</string>
+    <string name="brink_feedback_no_mail_app">Ayikho i-app ye-imeyili etholakele. Bhalela i-%1$s</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">La sincronització de la biblioteca amb Google no està disponible en aquesta versió.</string>
+    <string name="brink_car_sync_description">Utilitza el mateix compte de Google que al telèfon per sincronitzar els teus pòdcasts, llistes de reproducció i progrés d’escolta.</string>
+    <string name="brink_car_opml_link">Enllaç HTTPS a un fitxer OPML</string>
+</resources>

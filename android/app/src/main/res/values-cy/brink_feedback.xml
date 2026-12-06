@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Anfon adborth?</string>
+    <string name="brink_feedback_shake_body">E-bostiwch dîm Brink am yr hyn roeddech chi\'n ei wneud. Ychwanegir eich dyfais, adeiladwaith yr ap a ffeil diagnosteg yn awtomatig. Gallwch ddiffodd ysgwyd yn Gosodiadau → Help ac adborth.</string>
+    <string name="brink_feedback_send">Anfon adborth</string>
+    <string name="brink_feedback_email">E-bostio adborth</string>
+    <string name="brink_feedback_email_summary">Ysgrifennu at %1$s gyda\'ch dyfais, adeiladwaith a diagnosteg wedi\'u hychwanegu</string>
+    <string name="brink_feedback_shake_setting">Ysgwyd i anfon adborth</string>
+    <string name="brink_feedback_shake_setting_summary">Ysgwydwch eich ffôn tra bo Brink ar agor i e-bostio\'r tîm</string>
+    <string name="brink_feedback_no_mail_app">Heb ddod o hyd i ap e-bost. Ysgrifennwch at %1$s</string>
+</resources>

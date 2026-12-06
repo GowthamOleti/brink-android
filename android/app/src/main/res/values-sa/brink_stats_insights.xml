@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">श्रवणक्रियाकलापः</string>
+    <string name="brink_stats_best_streak">उत्तमा अविच्छिन्ना श्रेणी</string>
+    <string name="brink_stats_busiest_month">अतिव्यस्तः मासः: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">मासानुसारं श्रवणम्</string>
+    <string name="brink_stats_by_weekday">वासरानुसारं श्रवणम्</string>
+    <string name="brink_stats_current_streak">वर्तमाना अविच्छिन्ना श्रेणी</string>
+    <string name="brink_stats_daily_average">दैनिकं माध्यम्</string>
+    <string name="brink_stats_genre_other">अन्यत्</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">भवान् किं शृणोति</string>
+    <string name="brink_stats_genres_description">वर्गानुसारं श्रवणम्</string>
+    <string name="brink_stats_heatmap_description">%1$d मध्ये दैनिकं श्रवणम्</string>
+    <string name="brink_stats_heatmap_less">न्यूनम्</string>
+    <string name="brink_stats_heatmap_more">अधिकम्</string>
+    <string name="brink_stats_last_12_months">गताः १२ मासाः</string>
+    <string name="brink_stats_pattern">श्रवणप्रतिरूपम्</string>
+    <string name="brink_stats_pattern_familiar">परिचितः स्वरः</string>
+    <string name="brink_stats_pattern_familiar_detail">भवतः श्रवणस्य %1$d%% भागः %2$s प्रति अगच्छत्।</string>
+    <string name="brink_stats_pattern_genre">%1$s केन्द्रितम्</string>
+    <string name="brink_stats_pattern_genre_detail">भवतः श्रवणस्य %1$d%% भागः %2$s आसीत्।</string>
+    <string name="brink_stats_pattern_long">दीर्घरूपः ऋतुः</string>
+    <string name="brink_stats_pattern_long_detail">%1$s श्रवणम्, अग्रे अपि प्रवर्तते।</string>
+    <string name="brink_stats_pattern_shape">अद्यापि रूपं गृह्णाति</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%1$d कार्यक्रमेषु इदानीं यावत् %2$s।</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">स्थिरः अभ्यासः</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">भवतः उत्तमे काले भवान् %d दिनानि अविरतं अशृणोत्।</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">सप्ताहे सर्वत्र</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">भवान् सप्ताहस्य %d भिन्नेषु दिनेषु अशृणोत्।</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">सप्ताहान्तस्य लयः</string>
+    <string name="brink_stats_pattern_weekend_detail">भवतः श्रवणस्य %1$d%% भागः शनिवासरे रविवासरे वा आसीत्।</string>
+    <string name="brink_stats_pattern_wide">विस्तृतं परिवर्तनम्</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">प्रियं किमपि अचिनुत्वा भवान् %d कार्यक्रमेषु सञ्चरितवान्।</item>
+    </plurals>
+    <string name="brink_stats_rhythm">श्रवणलयः</string>
+    <string name="brink_stats_rhythm_months">मासाः</string>
+    <string name="brink_stats_rhythm_top_day">अतिव्यस्तं दिनम्</string>
+    <string name="brink_stats_rhythm_top_month">अतिव्यस्तः मासः</string>
+    <string name="brink_stats_rhythm_weekdays">सप्ताहदिनानि</string>
+    <string name="brink_stats_shows_listened">श्रुतानि कार्यक्रमाणि</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d दिनानि</item>
+    </plurals>
+    <string name="brink_stats_top_shows">उत्तमानि कार्यक्रमाणि</string>
+    <string name="brink_stats_top_shows_kept">अस्मिन् वर्षे गतवर्षे च</string>
+    <string name="brink_stats_top_weekday">%1$s दिने अधिकतमं श्रवणम्</string>
+</resources>

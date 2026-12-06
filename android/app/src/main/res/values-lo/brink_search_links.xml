@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">ລາຍການເພີ່ມເຕີມ</string>
+    <string name="brink_feed_password_body">Brink ເກັບຂໍ້ມູນນີ້ໄວ້ໃນໂທລະສັບເຄື່ອງນີ້ເທົ່ານັ້ນ ແລະ ສົ່ງໄປຫາ %1$s ເທົ່ານັ້ນ.</string>
+    <string name="brink_feed_password_not_saved">Brink ບໍ່ສາມາດບັນທຶກລະຫັດຜ່ານໄດ້. ລອງໃໝ່.</string>
+    <string name="brink_feed_password_password">ລະຫັດຜ່ານ</string>
+    <string name="brink_feed_password_rejected">ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານນັ້ນໃຊ້ບໍ່ໄດ້. ກວດເບິ່ງແລ້ວລອງໃໝ່.</string>
+    <string name="brink_feed_password_required">ຕ້ອງການລະຫັດຜ່ານ</string>
+    <string name="brink_feed_password_required_body">ຟີດນີ້ມີລະຫັດຜ່ານປ້ອງກັນ. ເຂົ້າສູ່ລະບົບດ້ວຍຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານທີ່ຜູ້ເຜີຍແຜ່ໃຫ້ທ່ານ.</string>
+    <string name="brink_feed_password_sign_in">ເຂົ້າສູ່ລະບົບ</string>
+    <string name="brink_feed_password_title">ເຂົ້າສູ່ລະບົບຟີດນີ້</string>
+    <string name="brink_feed_password_username">ຊື່ຜູ້ໃຊ້</string>
+    <string name="brink_link_add">ເພີ່ມ</string>
+    <string name="brink_link_add_failed">ບໍ່ສາມາດເພີ່ມລິ້ງນີ້ໄດ້</string>
+    <string name="brink_link_adding">ກຳລັງເພີ່ມ…</string>
+    <string name="brink_link_finding_show">ກຳລັງຊອກຫາລາຍການ…</string>
+    <string name="brink_link_finding_youtube">ກຳລັງຊອກຫາລາຍການ YouTube…</string>
+    <string name="brink_link_not_followable">ລິ້ງນັ້ນເບິ່ງຄືບໍ່ແມ່ນລິ້ງທີ່ Brink ຕິດຕາມໄດ້.</string>
+    <string name="brink_link_offline">ເຊື່ອມຕໍ່ໃໝ່ ແລ້ວລອງລິ້ງນີ້ອີກຄັ້ງ.</string>
+    <string name="brink_link_open">ເປີດ</string>
+    <string name="brink_link_save_failed">Brink ບໍ່ສາມາດບັນທຶກການຕິດຕາມນີ້ໄດ້. ລອງໃໝ່.</string>
+    <string name="brink_link_unreachable">ບໍ່ພົບເນື້ອຫາທີ່ອ່ານໄດ້ຢູ່ລິ້ງນັ້ນ. ກວດເບິ່ງແລ້ວລອງໃໝ່.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">ກຳລັງສະແດງຜົນການຊອກຫາ “%1$s”</string>
+    <string name="brink_search_ticker_rss">ເພີ່ມລິ້ງ RSS</string>
+    <string name="brink_search_ticker_shows">ຊອກຫາລາຍການ</string>
+    <string name="brink_search_ticker_spoken">ຊອກຫາລາຍການ, ເພີ່ມລິ້ງ RSS ຫຼື ເພີ່ມລິ້ງ YouTube</string>
+    <string name="brink_search_ticker_youtube">ເພີ່ມລິ້ງ YouTube</string>
+    <string name="brink_search_top_result">ຜົນລັບອັນດັບຕົ້ນ</string>
+    <string name="brink_search_use_spelling">ໃຊ້ຄຳນີ້</string>
+    <string name="brink_youtube_add_failed">ບໍ່ສາມາດເພີ່ມລາຍການ YouTube ນີ້ໄດ້</string>
+    <string name="brink_youtube_daily_limit">ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="brink_youtube_daily_limit_title">ການເພີ່ມ YouTube ບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ</string>
+    <string name="brink_youtube_in_progress">Brink ຍັງຊອກຫາລາຍການນີ້ຢູ່. ລອງໃໝ່ໃນອີກບໍ່ຊ້າ.</string>
+    <string name="brink_youtube_load_failed">ບໍ່ສາມາດໂຫຼດລິ້ງ YouTube ນີ້ໄດ້</string>
+    <string name="brink_youtube_not_found">ກວດເບິ່ງລິ້ງ ຫຼື ວາງລິ້ງຊ່ອງ YouTube ອື່ນ.</string>
+    <string name="brink_youtube_offline">ເຊື່ອມຕໍ່ໃໝ່ ແລ້ວລອງລິ້ງ YouTube ນີ້ອີກຄັ້ງ.</string>
+    <string name="brink_youtube_player_close">ປິດວິດີໂອ</string>
+    <string name="brink_youtube_player_error">ວິດີໂອນີ້ຫຼິ້ນໃນ Brink ບໍ່ໄດ້.</string>
+    <string name="brink_youtube_player_open_app">ເປີດໃນ YouTube</string>
+    <string name="brink_youtube_rate_limited">ຊອກຫາ YouTube ຫຼາຍເກີນໄປໃນເວລາສັ້ນໆ. ລໍຖ້າສອງສາມນາທີແລ້ວລອງໃໝ່.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ. ລອງໃໝ່ໃນອີກບໍ່ຊ້າ.</string>
+    <string name="brink_youtube_up_next_unsupported">ວິດີໂອ YouTube ຫຼິ້ນໃນໜ້າຂອງມັນເອງ ຈຶ່ງເຂົ້າຕໍ່ໄປບໍ່ໄດ້.</string>
+</resources>

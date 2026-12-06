@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">මෙම ගොඩනැංවීමේ Google පුස්තකාල සමමුහුර්තකරණය ලබා ගත නොහැක.</string>
+    <string name="brink_car_sync_description">ඔබේ පොඩ්කාස්ට්, ප්ලේලිස්ට් සහ සවන්දීමේ ප්‍රගතිය සමමුහුර්ත කිරීමට ඔබේ දුරකථනයේ භාවිත කරන Google ගිණුමම භාවිත කරන්න.</string>
+    <string name="brink_car_opml_link">OPML ගොනුවකට HTTPS සබැඳියක්</string>
+</resources>

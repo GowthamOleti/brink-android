@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Acara nu didengekeun</string>
+    <string name="brink_stats_daily_average">Rata-rata poéan</string>
+    <string name="brink_stats_top_shows">Acara pangluhurna</string>
+    <string name="brink_stats_top_shows_kept">Sapanjang taun ieu jeung taun kaliwat</string>
+    <string name="brink_stats_activity">Aktivitas ngadengekeun</string>
+    <string name="brink_stats_current_streak">Runtuyan ayeuna</string>
+    <string name="brink_stats_best_streak">Runtuyan pang hadéna</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="other">%d poé</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Ngadengekeun poéan dina %1$d</string>
+    <string name="brink_stats_heatmap_less">Kirang</string>
+    <string name="brink_stats_heatmap_more">Langkung</string>
+    <string name="brink_stats_rhythm">Wirahma ngadengekeun</string>
+    <string name="brink_stats_rhythm_months">Bulan</string>
+    <string name="brink_stats_rhythm_weekdays">Poé-poé saminggu</string>
+    <string name="brink_stats_by_month">Ngadengekeun per bulan</string>
+    <string name="brink_stats_busiest_month">Bulan pang sibukna: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">12 bulan ka tukang</string>
+    <string name="brink_stats_rhythm_top_month">Bulan pang sibukna</string>
+    <string name="brink_stats_rhythm_top_day">Poé pang sibukna</string>
+    <string name="brink_stats_by_weekday">Ngadengekeun per poé saminggu</string>
+    <string name="brink_stats_top_weekday">Pang seueur ngadengekeun dina %1$s</string>
+    <string name="brink_stats_genres">Naon nu anjeun dengekeun</string>
+    <string name="brink_stats_genres_description">Ngadengekeun dumasar genre</string>
+    <string name="brink_stats_genre_other">Séjén</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Pola ngadengekeun</string>
+    <string name="brink_stats_pattern_familiar">Sora nu geus wawuh</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% tina ngadengekeun anjeun nuju ka %2$s.</string>
+    <string name="brink_stats_pattern_wide">Rotasi lega</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="other">Anjeun pindah-pindah antara %d acara tanpa mastikeun hiji karesep.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Kabiasaan nu stabil</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="other">Dina pangsaéna, anjeun ngadengekeun %d poé nuturkeun.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Wirahma tungtung minggu</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% tina ngadengekeun anjeun murag dina Saptu atawa Minggu.</string>
+    <string name="brink_stats_pattern_week">Sapanjang minggu</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="other">Anjeun ngadengekeun dina %d poé béda saminggu.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Fokus %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% tina ngadengekeun anjeun nyaéta %2$s.</string>
+    <string name="brink_stats_pattern_long">Mangsa wanda panjang</string>
+    <string name="brink_stats_pattern_long_detail">%1$s ngadengekeun, sarta masih nuluykeun.</string>
+    <string name="brink_stats_pattern_shape">Masih ngawangun</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="other">%2$s nepi ka ayeuna, dina %1$d acara.</item>
+    </plurals>
+</resources>

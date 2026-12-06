@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Скинути категорію</string>
+    <string name="brink_discover_featured">Рекомендовані</string>
+    <string name="brink_discover_most_popular">Найпопулярніше: %1$s</string>
+    <string name="brink_discover_select_region">Виберіть регіон контенту</string>
+    <string name="brink_discover_show_all">Показати все</string>
+    <string name="brink_discover_trending">У тренді</string>
+</resources>

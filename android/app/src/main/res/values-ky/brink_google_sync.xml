@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Каалаган убакта көчүрмө сактаңыз же калыбына келтирүү үчүн сакталган версияны тандаңыз.</string>
+    <string name="brink_drive_connected">Drive туташты</string>
+    <string name="brink_drive_not_connected">Drive ажыратылды</string>
+    <string name="brink_drive_saved_versions">Сакталган версиялар</string>
+    <string name="brink_drive_source_drive">Google Drive камдык көчүрмөсү</string>
+    <string name="brink_drive_source_manual">Кол менен жасалган камдык көчүрмө</string>
+    <string name="brink_drive_source_scheduled">Пландалган камдык көчүрмө</string>
+    <string name="brink_drive_source_sync">Google китепканасынын мурунку синхрондоосу</string>
+    <string name="brink_drive_disconnect_detail">Сакталган версиялар Google Drive\'да калат.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Späicher eng Kopie, wann et der passt, oder wiel eng gespäichert Versioun zum Restauréieren.</string>
+    <string name="brink_drive_connected">Drive ass verbonnen</string>
+    <string name="brink_drive_not_connected">Drive ass net verbonnen</string>
+    <string name="brink_drive_saved_versions">Gespäichert Versiounen</string>
+    <string name="brink_drive_source_drive">Google-Drive-Backup</string>
+    <string name="brink_drive_source_manual">Manuelle Backup</string>
+    <string name="brink_drive_source_scheduled">Geplangte Backup</string>
+    <string name="brink_drive_source_sync">Fréier Google-Bibliothéik-Synchronisatioun</string>
+    <string name="brink_drive_disconnect_detail">Gespäichert Versiounen bleiwen am Google Drive.</string>
+</resources>

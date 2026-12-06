@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Vistaðu afrit hvenær sem þú vilt eða veldu vistaða útgáfu til að endurheimta.</string>
+    <string name="brink_drive_connected">Drive er tengt</string>
+    <string name="brink_drive_not_connected">Drive er aftengt</string>
+    <string name="brink_drive_saved_versions">Vistaðar útgáfur</string>
+    <string name="brink_drive_source_drive">Google Drive-afrit</string>
+    <string name="brink_drive_source_manual">Handvirkt afrit</string>
+    <string name="brink_drive_source_scheduled">Tímasett afrit</string>
+    <string name="brink_drive_source_sync">Fyrri samstilling Google-safns</string>
+    <string name="brink_drive_disconnect_detail">Vistaðar útgáfur verða áfram í Google Drive.</string>
+</resources>

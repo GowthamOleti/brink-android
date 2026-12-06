@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Պահիր պատճենը, երբ ուզես, կամ ընտրիր պահված տարբերակ՝ վերականգնելու համար։</string>
+    <string name="brink_drive_connected">Drive-ը միացված է</string>
+    <string name="brink_drive_not_connected">Drive-ը անջատված է</string>
+    <string name="brink_drive_saved_versions">Պահված տարբերակներ</string>
+    <string name="brink_drive_source_drive">Google Drive-ի պահուստային պատճեն</string>
+    <string name="brink_drive_source_manual">Ձեռքով պահուստավորում</string>
+    <string name="brink_drive_source_scheduled">Պլանավորված պահուստավորում</string>
+    <string name="brink_drive_source_sync">Google-ի գրադարանի նախորդ համաժամեցումը</string>
+    <string name="brink_drive_disconnect_detail">Պահված տարբերակները կմնան Google Drive-ում։</string>
+</resources>

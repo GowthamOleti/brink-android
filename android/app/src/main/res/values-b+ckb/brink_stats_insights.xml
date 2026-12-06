@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">پۆدکاستە گوێلێگیراوەکان</string>
+    <string name="brink_stats_daily_average">تێکڕای ڕۆژانە</string>
+    <string name="brink_stats_top_shows">زۆرترین پۆدکاستی گوێلێگیراو</string>
+    <string name="brink_stats_top_shows_kept">لەم ساڵ و ساڵی ڕابردوودا</string>
+    <string name="brink_stats_activity">چالاکی گوێگرتن</string>
+    <string name="brink_stats_current_streak">زنجیرەی ئێستا</string>
+    <string name="brink_stats_best_streak">باشترین زنجیرە</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d ڕۆژ</item>
+        <item quantity="other">%d ڕۆژ</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">گوێگرتنی ڕۆژانە لە %1$d</string>
+    <string name="brink_stats_heatmap_less">کەمتر</string>
+    <string name="brink_stats_heatmap_more">زیاتر</string>
+    <string name="brink_stats_rhythm">ڕیتمی گوێگرتن</string>
+    <string name="brink_stats_rhythm_months">مانگەکان</string>
+    <string name="brink_stats_rhythm_weekdays">ڕۆژەکانی هەفتە</string>
+    <string name="brink_stats_by_month">گوێگرتن بەپێی مانگ</string>
+    <string name="brink_stats_busiest_month">قەرەباڵغترین مانگ: %1$s، %2$s</string>
+    <string name="brink_stats_last_12_months">12 مانگی ڕابردوو</string>
+    <string name="brink_stats_rhythm_top_month">قەرەباڵغترین مانگ</string>
+    <string name="brink_stats_rhythm_top_day">قەرەباڵغترین ڕۆژ</string>
+    <string name="brink_stats_by_weekday">گوێگرتن بەپێی ڕۆژی هەفتە</string>
+    <string name="brink_stats_top_weekday">زۆرترین گوێگرتن لە %1$s</string>
+    <string name="brink_stats_genres">چی گوێ لێدەگریت</string>
+    <string name="brink_stats_genres_description">گوێگرتن بەپێی جۆر</string>
+    <string name="brink_stats_genre_other">هی تر</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">شێوازی گوێگرتن</string>
+    <string name="brink_stats_pattern_familiar">دەنگێکی ئاشنا</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% ی گوێگرتنەکەت چووە بۆ %2$s.</string>
+    <string name="brink_stats_pattern_wide">خولانەوەیەکی بەرفرەوان</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">لە نێوان %d پۆدکاست گەڕایت بەبێ ئەوەی دڵخوازێک هەڵبژێریت.</item>
+        <item quantity="other">لە نێوان %d پۆدکاست گەڕایت بەبێ ئەوەی دڵخوازێک هەڵبژێریت.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">ئاسایی پایەدار</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">لە باشترین دۆختدا %d ڕۆژ لەسەر یەک گوێت گرت.</item>
+        <item quantity="other">لە باشترین دۆختدا %d ڕۆژ لەسەر یەک گوێت گرت.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">ڕیتمی کۆتایی هەفتە</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% ی گوێگرتنەکەت کەوتە شەممە یان یەکشەممە.</string>
+    <string name="brink_stats_pattern_week">بە درێژایی هەفتە</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">لە %d ڕۆژی هەفتە گوێت گرت.</item>
+        <item quantity="other">لە %d ڕۆژی جیاوازی هەفتە گوێت گرت.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">جەختکردنەوەی %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% ی گوێگرتنەکەت %2$s بوو.</string>
+    <string name="brink_stats_pattern_long">وەرزێکی درێژخایەن</string>
+    <string name="brink_stats_pattern_long_detail">%1$s گوێگرتن، و بەردەوامە.</string>
+    <string name="brink_stats_pattern_shape">هێشتا شێوە دەگرێت</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">تا ئێستا %2$s، لە %1$d پۆدکاست.</item>
+        <item quantity="other">تا ئێستا %2$s، لە %1$d پۆدکاست.</item>
+    </plurals>
+</resources>

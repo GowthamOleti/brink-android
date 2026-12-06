@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Ayyukan sauraro</string>
+    <string name="brink_stats_best_streak">Mafi tsawon jere</string>
+    <string name="brink_stats_busiest_month">Wata mafi yawan aiki: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Sauraro ta wata</string>
+    <string name="brink_stats_by_weekday">Sauraro ta ranar mako</string>
+    <string name="brink_stats_current_streak">Jere na yanzu</string>
+    <string name="brink_stats_daily_average">Matsakaicin yau da kullum</string>
+    <string name="brink_stats_genre_other">Sauran</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Abin da kake saurara</string>
+    <string name="brink_stats_genres_description">Sauraro ta nau\'i</string>
+    <string name="brink_stats_heatmap_description">Sauraron yau da kullum a %1$d</string>
+    <string name="brink_stats_heatmap_less">Ƙasa</string>
+    <string name="brink_stats_heatmap_more">Ƙari</string>
+    <string name="brink_stats_last_12_months">Watanni 12 da suka gabata</string>
+    <string name="brink_stats_pattern">Tsarin sauraro</string>
+    <string name="brink_stats_pattern_familiar">Muryar da ka saba da ita</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% na sauraronka ya tafi zuwa %2$s.</string>
+    <string name="brink_stats_pattern_genre">Mai da hankali kan %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% na sauraronka %2$s ne.</string>
+    <string name="brink_stats_pattern_long">Lokacin dogon abun ciki</string>
+    <string name="brink_stats_pattern_long_detail">%1$s na sauraro, kuma ana ci gaba.</string>
+    <string name="brink_stats_pattern_shape">Har yanzu yana ɗaukar siffa</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s zuwa yanzu, a cikin shiri %1$d.</item>
+        <item quantity="other">%2$s zuwa yanzu, a cikin shirye-shirye %1$d.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Al\'ada mai ɗorewa</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">A mafi kyawunka, ka saurara kwana %d a jere.</item>
+        <item quantity="other">A mafi kyawunka, ka saurara kwanaki %d a jere.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">A cikin mako</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Ka saurara a rana %d ta mako.</item>
+        <item quantity="other">Ka saurara a kwanaki %d daban-daban na mako.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Salon ƙarshen mako</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% na sauraronka ya faɗi a ranar Asabar ko Lahadi.</string>
+    <string name="brink_stats_pattern_wide">Zaɓi mai faɗi</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Ka ratsa tsakanin shiri %d ba tare da zaɓar wanda ka fi so ba.</item>
+        <item quantity="other">Ka ratsa tsakanin shirye-shirye %d ba tare da zaɓar wanda ka fi so ba.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Salon sauraro</string>
+    <string name="brink_stats_rhythm_months">Watanni</string>
+    <string name="brink_stats_rhythm_top_day">Rana mafi yawan aiki</string>
+    <string name="brink_stats_rhythm_top_month">Wata mafi yawan aiki</string>
+    <string name="brink_stats_rhythm_weekdays">Ranakun aiki</string>
+    <string name="brink_stats_shows_listened">Shirye-shiryen da aka saurara</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">Kwana %d</item>
+        <item quantity="other">Kwanaki %d</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Manyan shirye-shirye</string>
+    <string name="brink_stats_top_shows_kept">A cikin wannan shekara da ta bara</string>
+    <string name="brink_stats_top_weekday">Mafi yawan sauraro a ranar %1$s</string>
+</resources>

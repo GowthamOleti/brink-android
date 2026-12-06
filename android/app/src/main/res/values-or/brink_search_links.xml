@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ଶୋ ସନ୍ଧାନ କରନ୍ତୁ</string>
+    <string name="brink_search_ticker_rss">RSS ଲିଙ୍କ୍ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="brink_search_ticker_youtube">YouTube ଲିଙ୍କ୍ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="brink_search_ticker_spoken">ଶୋ ସନ୍ଧାନ କରନ୍ତୁ, ଏକ RSS ଲିଙ୍କ୍ ଯୋଡ଼ନ୍ତୁ କିମ୍ବା ଏକ YouTube ଲିଙ୍କ୍ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="brink_link_finding_show">ଶୋ ଖୋଜୁଛି…</string>
+    <string name="brink_link_finding_youtube">YouTube ଶୋ ଖୋଜୁଛି…</string>
+    <string name="brink_link_add">ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="brink_link_open">ଖୋଲନ୍ତୁ</string>
+    <string name="brink_link_adding">ଯୋଡ଼ୁଛି…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ଏହି ଲିଙ୍କ୍ ଯୋଡ଼ିହେଲା ନାହିଁ</string>
+    <string name="brink_link_not_followable">ଏହା Brink ଅନୁସରଣ କରିପାରିବା ଭଳି ଲିଙ୍କ୍ ପରି ଦେଖାଯାଉନାହିଁ।</string>
+    <string name="brink_link_unreachable">ସେହି ଲିଙ୍କ୍‌ରେ ପଢ଼ିବା ଯୋଗ୍ୟ କିଛି ନାହିଁ। ଏହାକୁ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_link_offline">ପୁଣି ସଂଯୁକ୍ତ ହୁଅନ୍ତୁ, ତା\'ପରେ ଏହି ଲିଙ୍କ୍ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_link_save_failed">Brink ଏହି ଅନୁସରଣ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_feed_password_required">ପାସୱାର୍ଡ ଆବଶ୍ୟକ</string>
+    <string name="brink_feed_password_required_body">ଏହି ଫିଡ୍ ପାସୱାର୍ଡ ଦ୍ୱାରା ସୁରକ୍ଷିତ। ପ୍ରକାଶକ ଆପଣଙ୍କୁ ଦେଇଥିବା ୟୁଜରନେମ୍ ଓ ପାସୱାର୍ଡ ସହ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।</string>
+    <string name="brink_feed_password_sign_in">ସାଇନ୍ ଇନ୍</string>
+    <string name="brink_feed_password_title">ଏହି ଫିଡ୍‌ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ</string>
+    <string name="brink_feed_password_body">Brink ଏଗୁଡ଼ିକୁ କେବଳ ଏହି ଫୋନ୍‌ରେ ରଖେ ଏବଂ କେବଳ %1$s କୁ ପଠାଏ।</string>
+    <string name="brink_feed_password_username">ୟୁଜରନେମ୍</string>
+    <string name="brink_feed_password_password">ପାସୱାର୍ଡ</string>
+    <string name="brink_feed_password_rejected">ସେହି ୟୁଜରନେମ୍ ଓ ପାସୱାର୍ଡ କାମ କଲା ନାହିଁ। ସେଗୁଡ଼ିକ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_feed_password_not_saved">Brink ପାସୱାର୍ଡ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_youtube_load_failed">ଏହି YouTube ଲିଙ୍କ୍ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ</string>
+    <string name="brink_youtube_add_failed">ଏହି YouTube ଶୋ ଯୋଡ଼ିହେଲା ନାହିଁ</string>
+    <string name="brink_youtube_daily_limit_title">YouTube ଯୋଡ଼ିବା ଅସ୍ଥାୟୀ ଭାବେ ଉପଲବ୍ଧ ନାହିଁ</string>
+    <string name="brink_youtube_daily_limit">ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_youtube_rate_limited">ଅଳ୍ପ ସମୟରେ YouTube ଲୁକଅପ୍ ଅତ୍ୟଧିକ ହୋଇଗଲା। କିଛି ମିନିଟ୍ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_youtube_in_progress">Brink ଏବେ ବି ଏହି ଶୋ ଖୋଜୁଛି। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_youtube_not_found">ଲିଙ୍କ୍ ଯାଞ୍ଚ କରନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ଏକ YouTube ଚ୍ୟାନେଲ୍ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ।</string>
+    <string name="brink_youtube_unavailable_now">YouTube ଅସ୍ଥାୟୀ ଭାବେ ଉପଲବ୍ଧ ନାହିଁ। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_youtube_offline">ପୁଣି ସଂଯୁକ୍ତ ହୁଅନ୍ତୁ, ତା\'ପରେ ଏହି YouTube ଲିଙ୍କ୍ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ଭିଡିଓ ସେମାନଙ୍କ ନିଜ ପୃଷ୍ଠାରେ ଚାଲେ, ତେଣୁ ସେଗୁଡ଼ିକ ଆଗାମୀ ତାଲିକାରେ ଯୋଗ ଦେଇପାରିବେ ନାହିଁ।</string>
+    <string name="brink_youtube_player_close">ଭିଡିଓ ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="brink_youtube_player_error">ଏହି ଭିଡିଓ Brink ରେ ଚାଲିପାରିବ ନାହିଁ।</string>
+    <string name="brink_youtube_player_open_app">YouTube ରେ ଖୋଲନ୍ତୁ</string>
+    <string name="brink_search_top_result">ଶୀର୍ଷ ଫଳାଫଳ</string>
+    <string name="brink_search_showing_for">“%1$s” ପାଇଁ ଫଳାଫଳ ଦେଖାଉଛି</string>
+    <string name="brink_search_use_spelling">ଏହା ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="brink_design_search_more_shows">ଅଧିକ ଶୋ</string>
+</resources>

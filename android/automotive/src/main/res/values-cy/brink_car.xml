@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Nid yw cysoni llyfrgell Google ar gael yn y fersiwn hon.</string>
+    <string name="brink_car_sync_description">Defnyddiwch yr un cyfrif Google ag ar eich ffôn i gysoni eich podlediadau, rhestrau chwarae a chynnydd gwrando.</string>
+    <string name="brink_car_opml_link">Dolen HTTPS i ffeil OPML</string>
+</resources>

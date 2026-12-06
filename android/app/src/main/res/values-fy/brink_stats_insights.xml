@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Harkaktiviteit</string>
+    <string name="brink_stats_best_streak">Bêste rige</string>
+    <string name="brink_stats_busiest_month">Drokste moanne: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Harkje per moanne</string>
+    <string name="brink_stats_by_weekday">Harkje per wekkedei</string>
+    <string name="brink_stats_current_streak">Aktuele rige</string>
+    <string name="brink_stats_daily_average">Deigemiddelde</string>
+    <string name="brink_stats_genre_other">Oar</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Wêr\'t jo nei harkje</string>
+    <string name="brink_stats_genres_description">Harkje per sjenre</string>
+    <string name="brink_stats_heatmap_description">Deistich harkje yn %1$d</string>
+    <string name="brink_stats_heatmap_less">Minder</string>
+    <string name="brink_stats_heatmap_more">Mear</string>
+    <string name="brink_stats_last_12_months">Lêste 12 moannen</string>
+    <string name="brink_stats_pattern">Harkpatroan</string>
+    <string name="brink_stats_pattern_familiar">In fertroude stim</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% fan jo harktiid gie nei %2$s.</string>
+    <string name="brink_stats_pattern_genre">In fokus op %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% fan jo harktiid wie %2$s.</string>
+    <string name="brink_stats_pattern_long">In seizoen fan lange harksesjes</string>
+    <string name="brink_stats_pattern_long_detail">%1$s harktiid, en it wurdt mear.</string>
+    <string name="brink_stats_pattern_shape">Noch yn wurden</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">Oant no ta %2$s, ferspraat oer %1$d show.</item>
+        <item quantity="other">Oant no ta %2$s, ferspraat oer %1$d shows.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">In fêste gewoante</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Op jo bêst harken jo %d dei efterinoar.</item>
+        <item quantity="other">Op jo bêst harken jo %d dagen efterinoar.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">De hiele wike troch</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Jo harken op %d dei fan de wike.</item>
+        <item quantity="other">Jo harken op %d ferskillende dagen fan de wike.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">In wykein-ritme</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% fan jo harktiid foel op in sneon of snein.</string>
+    <string name="brink_stats_pattern_wide">In brede rotaasje</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Jo wikselen tusken %d show sûnder in favoryt te kiezen.</item>
+        <item quantity="other">Jo wikselen tusken %d shows sûnder in favoryt te kiezen.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Harkritme</string>
+    <string name="brink_stats_rhythm_months">Moannen</string>
+    <string name="brink_stats_rhythm_top_day">Drokste dei</string>
+    <string name="brink_stats_rhythm_top_month">Drokste moanne</string>
+    <string name="brink_stats_rhythm_weekdays">Wekkedagen</string>
+    <string name="brink_stats_shows_listened">Harke shows</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d dei</item>
+        <item quantity="other">%d dagen</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Topshows</string>
+    <string name="brink_stats_top_shows_kept">Dit jier en ferline jier</string>
+    <string name="brink_stats_top_weekday">Meast harke op %1$s</string>
+</resources>

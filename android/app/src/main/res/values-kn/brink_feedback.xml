@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಬೇಕೇ?</string>
+    <string name="brink_feedback_shake_body">ನೀವು ಏನು ಮಾಡುತ್ತಿದ್ದಿರಿ ಎಂಬುದರ ಬಗ್ಗೆ Brink ತಂಡಕ್ಕೆ ಇಮೇಲ್ ಮಾಡಿ. ನಿಮ್ಮ ಸಾಧನ, ಆ್ಯಪ್ ಬಿಲ್ಡ್ ಮತ್ತು ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್ ಫೈಲ್ ಅನ್ನು ನಿಮಗಾಗಿ ಸೇರಿಸಲಾಗುತ್ತದೆ. ನೀವು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಹಾಯ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಶೇಕ್ ಅನ್ನು ಆಫ್ ಮಾಡಬಹುದು.</string>
+    <string name="brink_feedback_send">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
+    <string name="brink_feedback_email">ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಇಮೇಲ್ ಮಾಡಿ</string>
+    <string name="brink_feedback_email_summary">ನಿಮ್ಮ ಸಾಧನ, ಬಿಲ್ಡ್ ಮತ್ತು ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್ ಸೇರಿಸಿ %1$s ಗೆ ಬರೆಯಿರಿ</string>
+    <string name="brink_feedback_shake_setting">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಲು ಶೇಕ್ ಮಾಡಿ</string>
+    <string name="brink_feedback_shake_setting_summary">ತಂಡಕ್ಕೆ ಇಮೇಲ್ ಮಾಡಲು Brink ತೆರೆದಿರುವಾಗ ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಶೇಕ್ ಮಾಡಿ</string>
+    <string name="brink_feedback_no_mail_app">ಇಮೇಲ್ ಆ್ಯಪ್ ಕಂಡುಬಂದಿಲ್ಲ. %1$s ಗೆ ಬರೆಯಿರಿ</string>
+</resources>

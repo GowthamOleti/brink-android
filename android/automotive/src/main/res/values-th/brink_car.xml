@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ไม่มีการซิงค์คลังเสียงกับ Google ในบิลด์นี้</string>
+    <string name="brink_car_sync_description">ใช้บัญชี Google เดียวกับในโทรศัพท์ของคุณ เพื่อซิงค์พอดแคสต์ เพลย์ลิสต์ และความคืบหน้าในการฟัง</string>
+    <string name="brink_car_opml_link">ลิงก์ HTTPS ไปยังไฟล์ OPML</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Синхронизатсияи китобхонаи Google дар ин нусха дастрас нест.</string>
+    <string name="brink_car_sync_description">Барои синхронизатсияи подкастҳо, рӯйхатҳои навозиш ва пешрафти шунавоӣ ҳамон ҳисоби Google-ро, ки дар телефони шумост, истифода баред.</string>
+    <string name="brink_car_opml_link">Пайванди HTTPS ба файли OPML</string>
+</resources>

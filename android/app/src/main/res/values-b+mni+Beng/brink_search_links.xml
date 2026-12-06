@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">শোশিং থিবিয়ু</string>
+    <string name="brink_search_ticker_rss">RSS লিংক য়াওরো</string>
+    <string name="brink_search_ticker_youtube">YouTube লিংক য়াওরো</string>
+    <string name="brink_search_ticker_spoken">শোশিং থিবিয়ু, RSS লিংক অমা নত্রগা YouTube লিংক অমা য়াওরো</string>
+    <string name="brink_link_finding_show">শো ফংখিবা…</string>
+    <string name="brink_link_finding_youtube">YouTube শো ফংখিবা…</string>
+    <string name="brink_link_add">য়াওরো</string>
+    <string name="brink_link_open">ফোংদোকরো</string>
+    <string name="brink_link_adding">য়াওরি…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">লিংক অসি য়াওবা ঙমদ্রে</string>
+    <string name="brink_link_not_followable">মসি Brink না ফোলো তৌবা ঙমবা লিংক অমা ওইদ্রে।</string>
+    <string name="brink_link_unreachable">লিংক অদুদা পাংবা অমত্তা লৈদ্রে। মসি ফংনা অমসুং তৌরো।</string>
+    <string name="brink_link_offline">অমুক্তা কনেক্ত তৌনা, লিংক অসি অমসুং তৌরো।</string>
+    <string name="brink_link_save_failed">Brink না ফোলো অসি সেভ তৌবা ঙমদ্রে। অমসুং তৌরো।</string>
+    <string name="brink_feed_password_required">পাসওয়র্দ ফংবদা</string>
+    <string name="brink_feed_password_required_body">ফীদ অসি পাসওয়র্দনা রক্ষা তৌরি। পাব্লিশরনা নহাক্কী পীরবা য়ুজরনেম অমসুং পাসওয়র্দগা সাইন ইন তৌরো।</string>
+    <string name="brink_feed_password_sign_in">সাইন ইন</string>
+    <string name="brink_feed_password_title">ফীদ অসিদা সাইন ইন তৌরো</string>
+    <string name="brink_feed_password_body">Brink না মসি ফোন অসিদা অমদগী থম্লি অমসুং %1$s দা অমদগী ফাওহন্লি।</string>
+    <string name="brink_feed_password_username">য়ুজরনেম</string>
+    <string name="brink_feed_password_password">পাসওয়র্দ</string>
+    <string name="brink_feed_password_rejected">য়ুজরনেম অমসুং পাসওয়র্দ অদু চৎখ্রে। মসি ফংনা অমসুং তৌরো।</string>
+    <string name="brink_feed_password_not_saved">Brink না পাসওয়র্দ সেভ তৌবা ঙমদ্রে। অমসুং তৌরো।</string>
+    <string name="brink_youtube_load_failed">YouTube লিংক অসি লোদ তৌবা ঙমদ্রে</string>
+    <string name="brink_youtube_add_failed">YouTube শো অসি য়াওবা ঙমদ্রে</string>
+    <string name="brink_youtube_daily_limit_title">YouTube য়াওবা মতম অমগা লৈদ্রে</string>
+    <string name="brink_youtube_daily_limit">মতুংদা অমসুং তৌরো।</string>
+    <string name="brink_youtube_rate_limited">মতম খুত্তদা YouTube লুকঅপ য়াম্না তৌরে। মিনিত অমা ঙাক্লো, অমসুং তৌরো।</string>
+    <string name="brink_youtube_in_progress">Brink না হৌজিকতা শো অসি থিবী। মতুংদা অমসুং তৌরো।</string>
+    <string name="brink_youtube_not_found">লিংক ফংনা, নত্রগা YouTube চ্যানেল লিংক অমা পেস্ত তৌরো।</string>
+    <string name="brink_youtube_unavailable_now">YouTube মতম অমগা লৈদ্রে। অহানবদা অমসুং তৌরো।</string>
+    <string name="brink_youtube_offline">অমুক্তা কনেক্ত তৌনা, YouTube লিংক অসি অমসুং তৌরো।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ভিদিও অসি মসিগী পেজদা প্লে ওই, মরমদা অপ নেক্সতদা য়াওবা য়াদে।</string>
+    <string name="brink_youtube_player_close">ভিদিও ককলো</string>
+    <string name="brink_youtube_player_error">ভিদিও অসি Brink দা প্লে ওইদে।</string>
+    <string name="brink_youtube_player_open_app">YouTube দা ফোংদোকরো</string>
+    <string name="brink_search_top_result">টপ রিজাল্ত</string>
+    <string name="brink_search_showing_for">“%1$s” গী রিজাল্ত উরি</string>
+    <string name="brink_search_use_spelling">মসি শরুক্লো</string>
+    <string name="brink_design_search_more_shows">শো অহানবা</string>
+</resources>

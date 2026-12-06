@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">ଆପଣ ଚାହିଁଲେ ଯେକୌଣସି ସମୟରେ ଏକ କପି ସେଭ୍ କରନ୍ତୁ, କିମ୍ବା ପୁନରୁଦ୍ଧାର ପାଇଁ ସେଭ୍ ହୋଇଥିବା ଏକ ସଂସ୍କରଣ ବାଛନ୍ତୁ।</string>
+    <string name="brink_drive_connected">ଡ୍ରାଇଭ୍ ସଂଯୁକ୍ତ ହୋଇଛି</string>
+    <string name="brink_drive_not_connected">ଡ୍ରାଇଭ୍ ବିଚ୍ଛିନ୍ନ ହୋଇଛି</string>
+    <string name="brink_drive_saved_versions">ସେଭ୍ ହୋଇଥିବା ସଂସ୍କରଣ</string>
+    <string name="brink_drive_source_drive">Google Drive ବ୍ୟାକଅପ୍</string>
+    <string name="brink_drive_source_manual">ମାନୁଆଲ୍ ବ୍ୟାକଅପ୍</string>
+    <string name="brink_drive_source_scheduled">ନିର୍ଦ୍ଧାରିତ ବ୍ୟାକଅପ୍</string>
+    <string name="brink_drive_source_sync">ପୂର୍ବ Google ଲାଇବ୍ରେରୀ ସିଙ୍କ୍</string>
+    <string name="brink_drive_disconnect_detail">ସେଭ୍ ହୋଇଥିବା ସଂସ୍କରଣ Google Drive ରେ ରହିବ।</string>
+</resources>

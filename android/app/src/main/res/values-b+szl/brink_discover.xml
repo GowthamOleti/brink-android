@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Polecane</string>
+    <string name="brink_discover_trending">Popularne</string>
+    <string name="brink_discover_most_popular">Nojbarzij popularne w %1$s</string>
+    <string name="brink_discover_select_region">Wybier region treści</string>
+    <string name="brink_discover_clear_category">Wyczyść kategoryjõ</string>
+    <string name="brink_discover_show_all">Pokoż wszyjske</string>
+</resources>

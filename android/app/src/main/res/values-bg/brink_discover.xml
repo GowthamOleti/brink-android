@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Препоръчани</string>
+    <string name="brink_discover_trending">Актуални</string>
+    <string name="brink_discover_most_popular">Най-популярни в %1$s</string>
+    <string name="brink_discover_select_region">Избери регион на съдържанието</string>
+    <string name="brink_discover_clear_category">Изчисти категорията</string>
+    <string name="brink_discover_show_all">Покажи всички</string>
+</resources>

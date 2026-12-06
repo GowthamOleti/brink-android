@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Futa kategoria</string>
+    <string name="brink_discover_featured">Yaliyoangaziwa</string>
+    <string name="brink_discover_most_popular">Maarufu zaidi katika %1$s</string>
+    <string name="brink_discover_select_region">Chagua eneo la maudhui</string>
+    <string name="brink_discover_show_all">Onyesha yote</string>
+    <string name="brink_discover_trending">Yanayovuma</string>
+</resources>

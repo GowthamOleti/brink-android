@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_shows_listened">Imibukiso elalelwe</string>
+    <string name="brink_stats_daily_average">Isilinganiso sansuku zonke</string>
+    <string name="brink_stats_top_shows">Imibukiso ephezulu</string>
+    <string name="brink_stats_top_shows_kept">Kulo nyaka nonyaka odlule</string>
+    <string name="brink_stats_activity">Umsebenzi wokulalela</string>
+    <string name="brink_stats_current_streak">Uchungechunge lwamanje</string>
+    <string name="brink_stats_best_streak">Uchungechunge oluhle kakhulu</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">usuku olungu-%d</item>
+        <item quantity="other">izinsuku ezingu-%d</item>
+    </plurals>
+    <string name="brink_stats_heatmap_description">Ukulalela kwansuku zonke ngo-%1$d</string>
+    <string name="brink_stats_heatmap_less">Okuncane</string>
+    <string name="brink_stats_heatmap_more">Okuningi</string>
+    <string name="brink_stats_rhythm">Isigqi sokulalela</string>
+    <string name="brink_stats_rhythm_months">Izinyanga</string>
+    <string name="brink_stats_rhythm_weekdays">Izinsuku zeviki</string>
+    <string name="brink_stats_by_month">Ukulalela ngenyanga</string>
+    <string name="brink_stats_busiest_month">Inyanga enomsebenzi kakhulu: %1$s, %2$s</string>
+    <string name="brink_stats_last_12_months">Izinyanga eziyi-12 zokugcina</string>
+    <string name="brink_stats_rhythm_top_month">Inyanga enomsebenzi kakhulu</string>
+    <string name="brink_stats_rhythm_top_day">Usuku olunomsebenzi kakhulu</string>
+    <string name="brink_stats_by_weekday">Ukulalela ngosuku lweviki</string>
+    <string name="brink_stats_top_weekday">Ukulalela okuningi ngo-%1$s</string>
+    <string name="brink_stats_genres">Okulalelayo</string>
+    <string name="brink_stats_genres_description">Ukulalela ngohlobo</string>
+    <string name="brink_stats_genre_other">Okunye</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_pattern">Iphethini yokulalela</string>
+    <string name="brink_stats_pattern_familiar">Izwi eliyisijayele</string>
+    <string name="brink_stats_pattern_familiar_detail">I-%1$d%% yokulalela kwakho iye ku-%2$s.</string>
+    <string name="brink_stats_pattern_wide">Ukuzungeza okubanzi</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Uzulazule phakathi kombukiso oyi-%d ungakhethi othandayo.</item>
+        <item quantity="other">Uzulazule phakathi kwemibukiso eyi-%d ungakhethi othandayo.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Umkhuba onokuqina</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">Ngesikhathi esihle kakhulu, ulalele usuku olungu-%d ulandelanisa.</item>
+        <item quantity="other">Ngesikhathi esihle kakhulu, ulalele izinsuku ezingu-%d ulandelanisa.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Isigqi sempelasonto</string>
+    <string name="brink_stats_pattern_weekend_detail">I-%1$d%% yokulalela kwakho yehlele ngoMgqibelo noma ngeSonto.</string>
+    <string name="brink_stats_pattern_week">Evikini lonke</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Ulalele ngosuku olu-%d lweviki.</item>
+        <item quantity="other">Ulalele ezinsukwini ezehlukene ezingu-%d zeviki.</item>
+    </plurals>
+    <string name="brink_stats_pattern_genre">Ukugxila ku-%1$s</string>
+    <string name="brink_stats_pattern_genre_detail">I-%1$d%% yokulalela kwakho bekuyi-%2$s.</string>
+    <string name="brink_stats_pattern_long">Isizini ende</string>
+    <string name="brink_stats_pattern_long_detail">I-%1$s yokulalela, futhi iyaqhubeka.</string>
+    <string name="brink_stats_pattern_shape">Isathatha isimo</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">I-%2$s kuze kube manje, kumbukiso oyi-%1$d.</item>
+        <item quantity="other">I-%2$s kuze kube manje, kuyo yonke imibukiso eyi-%1$d.</item>
+    </plurals>
+</resources>

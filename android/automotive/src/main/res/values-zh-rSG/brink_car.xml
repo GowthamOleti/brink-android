@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">此版本不支持 Google 资料库同步。</string>
+    <string name="brink_car_sync_description">请使用与手机相同的 Google 账号，同步你的播客、播放列表和收听进度。</string>
+    <string name="brink_car_opml_link">指向 OPML 文件的 HTTPS 链接</string>
+</resources>

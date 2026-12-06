@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Адправіць водгук па пошце</string>
+    <string name="brink_feedback_email_summary">Напішыце на %1$s: даныя пра прыладу, зборку і дыягностыка будуць дададзены аўтаматычна</string>
+    <string name="brink_feedback_no_mail_app">Паштовую праграму не знойдзена. Напішыце на %1$s</string>
+    <string name="brink_feedback_send">Адправіць водгук</string>
+    <string name="brink_feedback_shake_body">Напішыце камандзе Brink пра тое, што вы рабілі. Даныя пра прыладу, зборку праграмы і файл дыягностыкі будуць дададзены аўтаматычна. Страсанне можна выключыць у раздзеле «Налады» → «Даведка і водгукі».</string>
+    <string name="brink_feedback_shake_setting">Страсніце, каб адправіць водгук</string>
+    <string name="brink_feedback_shake_setting_summary">Страсніце тэлефон пры адкрытым Brink, каб напісаць камандзе</string>
+    <string name="brink_feedback_shake_title">Адправіць водгук?</string>
+</resources>

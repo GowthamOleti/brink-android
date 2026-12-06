@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Usawazishaji wa maktaba ya Google haupatikani katika toleo hili.</string>
+    <string name="brink_car_sync_description">Tumia akaunti ile ile ya Google kama kwenye simu yako kusawazisha podikasti, orodha za kucheza na maendeleo ya usikilizaji wako.</string>
+    <string name="brink_car_opml_link">Kiungo cha HTTPS cha faili ya OPML</string>
+</resources>

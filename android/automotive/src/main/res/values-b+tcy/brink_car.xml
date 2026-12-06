@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ಈ ಬಿಲ್ಡ್‌ಡ್ Google ಲೈಬ್ರರಿ ಸಿಂಕ್ ಲಭ್ಯ ಇಜ್ಜಿ.</string>
+    <string name="brink_car_sync_description">ಈರೆನ ಪೋನ್‌ಡ್ ಇತ್ತಿನ ಅತ್ತೆ Google ಖಾತೆನ್ ಉಪಯೋಗ ಮಲ್ಪುಲೆ, ಈರೆನ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಲು, ಪ್ಲೇಲಿಸ್ಟ್‌ಲು ಬೊಕ್ಕ ಆಲಿಸುನ ಪ್ರಗತಿನ್ ಸಿಂಕ್ ಮಲ್ಪೆರೆ.</string>
+    <string name="brink_car_opml_link">OPML ಫೈಲ್‌ದ HTTPS ಲಿಂಕ್</string>
+</resources>

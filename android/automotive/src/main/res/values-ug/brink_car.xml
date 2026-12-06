@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">بۇ نەشرىدە Google كۈتۈپخانىسىنى ماسقەدەملەش ئىشلەتكىلى بولمايدۇ.</string>
+    <string name="brink_car_sync_description">podcast، قويۇش تىزىملىكى ۋە ئاڭلاش ئىلگىرىلەشلىرىنى ماسقەدەملەش ئۈچۈن تېلېفونىڭىزدىكى Google ھېساباتىنى ئىشلىتىڭ.</string>
+    <string name="brink_car_opml_link">OPML ھۆججىتىنىڭ HTTPS ئۇلانمىسى</string>
+</resources>

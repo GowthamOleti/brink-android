@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">ရှိုးများ ရှာရန်</string>
+    <string name="brink_search_ticker_rss">RSS လင့်ခ် ထည့်ရန်</string>
+    <string name="brink_search_ticker_youtube">YouTube လင့်ခ် ထည့်ရန်</string>
+    <string name="brink_search_ticker_spoken">ရှိုးများ ရှာပါ၊ RSS လင့်ခ် ထည့်ပါ သို့မဟုတ် YouTube လင့်ခ် ထည့်ပါ</string>
+    <string name="brink_link_finding_show">ရှိုး ရှာနေသည်…</string>
+    <string name="brink_link_finding_youtube">YouTube ရှိုး ရှာနေသည်…</string>
+    <string name="brink_link_add">ထည့်ရန်</string>
+    <string name="brink_link_open">ဖွင့်ရန်</string>
+    <string name="brink_link_adding">ထည့်နေသည်…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">ဤလင့်ခ်ကို ထည့်၍ မရပါ</string>
+    <string name="brink_link_not_followable">၎င်းသည် Brink လိုက်ကြည့်နိုင်သော လင့်ခ်နှင့် မတူပါ။</string>
+    <string name="brink_link_unreachable">ထိုလင့်ခ်တွင် ဖတ်၍ရသည့် အရာ မရှိပါ။ စစ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_link_offline">ပြန်ချိတ်ပြီး ဤလင့်ခ်ကို ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_link_save_failed">Brink က ဤလိုက်ကြည့်မှုကို သိမ်း၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_feed_password_required">စကားဝှက် လိုအပ်သည်</string>
+    <string name="brink_feed_password_required_body">ဤဖိဒ်ကို စကားဝှက်ဖြင့် ကာကွယ်ထားသည်။ ထုတ်ဝေသူပေးထားသော အသုံးပြုသူအမည်နှင့် စကားဝှက်ဖြင့် ဝင်ရောက်ပါ။</string>
+    <string name="brink_feed_password_sign_in">ဝင်ရောက်ရန်</string>
+    <string name="brink_feed_password_title">ဤဖိဒ်သို့ ဝင်ရောက်ရန်</string>
+    <string name="brink_feed_password_body">Brink သည် ဤအချက်အလက်များကို ဤဖုန်းတွင်သာ သိမ်းပြီး %1$s သို့သာ ပို့သည်။</string>
+    <string name="brink_feed_password_username">အသုံးပြုသူအမည်</string>
+    <string name="brink_feed_password_password">စကားဝှက်</string>
+    <string name="brink_feed_password_rejected">ထိုအသုံးပြုသူအမည်နှင့် စကားဝှက် မအောင်မြင်ပါ။ စစ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_feed_password_not_saved">Brink က စကားဝှက်ကို သိမ်း၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_youtube_load_failed">ဤ YouTube လင့်ခ်ကို ဖွင့်၍ မရပါ</string>
+    <string name="brink_youtube_add_failed">ဤ YouTube ရှိုးကို ထည့်၍ မရပါ</string>
+    <string name="brink_youtube_daily_limit_title">YouTube ထည့်ခြင်း ယာယီ မရနိုင်ပါ</string>
+    <string name="brink_youtube_daily_limit">နောက်မှ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_youtube_rate_limited">အချိန်တိုအတွင်း YouTube ရှာဖွေမှု များလွန်းသည်။ မိနစ်အနည်းငယ်စောင့်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_youtube_in_progress">Brink က ဤရှိုးကို ရှာနေဆဲဖြစ်သည်။ ခဏနေ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_youtube_not_found">လင့်ခ်ကို စစ်ပါ သို့မဟုတ် အခြား YouTube ချန်နယ်လင့်ခ်ကို ကူးထည့်ပါ။</string>
+    <string name="brink_youtube_unavailable_now">YouTube ယာယီ မရနိုင်ပါ။ ခဏနေ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_youtube_offline">ပြန်ချိတ်ပြီး ဤ YouTube လင့်ခ်ကို ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube ဗီဒီယိုများသည် ၎င်းတို့၏ကိုယ်ပိုင်စာမျက်နှာတွင် ဖွင့်သဖြင့် နောက်ဖွင့်ရန်သို့ မထည့်နိုင်ပါ။</string>
+    <string name="brink_youtube_player_close">ဗီဒီယိုကို ပိတ်ရန်</string>
+    <string name="brink_youtube_player_error">ဤဗီဒီယိုကို Brink တွင် ဖွင့်၍ မရပါ။</string>
+    <string name="brink_youtube_player_open_app">YouTube တွင် ဖွင့်ရန်</string>
+    <string name="brink_search_top_result">ထိပ်တန်းရလဒ်</string>
+    <string name="brink_search_showing_for">“%1$s” အတွက် ရလဒ်များ ပြနေသည်</string>
+    <string name="brink_search_use_spelling">ဤစာလုံးပေါင်းကို သုံးရန်</string>
+    <string name="brink_design_search_more_shows">ရှိုး ပိုမို</string>
+</resources>

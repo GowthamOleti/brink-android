@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Больш падкастаў</string>
+    <string name="brink_feed_password_body">Brink захоўвае гэтыя даныя толькі на гэтым тэлефоне і адпраўляе іх толькі на %1$s.</string>
+    <string name="brink_feed_password_not_saved">Brink не ўдалося захаваць пароль. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_feed_password_password">Пароль</string>
+    <string name="brink_feed_password_rejected">Імя карыстальніка або пароль не падышлі. Праверце іх і паспрабуйце яшчэ раз.</string>
+    <string name="brink_feed_password_required">Патрэбны пароль</string>
+    <string name="brink_feed_password_required_body">Гэта стужка абаронена паролем. Увайдзіце, выкарыстаўшы імя карыстальніка і пароль, якія вам даў выдавец.</string>
+    <string name="brink_feed_password_sign_in">Увайсці</string>
+    <string name="brink_feed_password_title">Уваход у гэту стужку</string>
+    <string name="brink_feed_password_username">Імя карыстальніка</string>
+    <string name="brink_link_add">Дадаць</string>
+    <string name="brink_link_add_failed">Не ўдалося дадаць гэту спасылку</string>
+    <string name="brink_link_adding">Дадаём…</string>
+    <string name="brink_link_finding_show">Шукаем падкаст…</string>
+    <string name="brink_link_finding_youtube">Шукаем падкаст на YouTube…</string>
+    <string name="brink_link_not_followable">Гэта не падобна на спасылку, на якую Brink можа падпісацца.</string>
+    <string name="brink_link_offline">Падключыцеся да сеткі і яшчэ раз адкрыйце гэту спасылку.</string>
+    <string name="brink_link_open">Адкрыць</string>
+    <string name="brink_link_save_failed">Brink не ўдалося захаваць гэту падпіску. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_link_unreachable">Па гэтай спасылцы няма нічога, што можна прачытаць. Праверце яе і паспрабуйце яшчэ раз.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Вынікі па запыце «%1$s»</string>
+    <string name="brink_search_ticker_rss">Дадаць спасылку RSS</string>
+    <string name="brink_search_ticker_shows">Пошук падкастаў</string>
+    <string name="brink_search_ticker_spoken">Знайдзіце падкасты, дадайце спасылку RSS або спасылку YouTube</string>
+    <string name="brink_search_ticker_youtube">Дадаць спасылку YouTube</string>
+    <string name="brink_search_top_result">Лепшы вынік</string>
+    <string name="brink_search_use_spelling">Выбраць</string>
+    <string name="brink_youtube_add_failed">Не ўдалося дадаць гэты падкаст з YouTube</string>
+    <string name="brink_youtube_daily_limit">Паспрабуйце пазней.</string>
+    <string name="brink_youtube_daily_limit_title">Даданне з YouTube часова недаступнае</string>
+    <string name="brink_youtube_in_progress">Brink яшчэ шукае гэты падкаст. Паспрабуйце яшчэ раз праз хвіліну.</string>
+    <string name="brink_youtube_load_failed">Не ўдалося загрузіць гэту спасылку YouTube</string>
+    <string name="brink_youtube_not_found">Праверце спасылку або ўстаўце іншую спасылку на канал YouTube.</string>
+    <string name="brink_youtube_offline">Падключыцеся да сеткі і зноў паспрабуйце гэту спасылку YouTube.</string>
+    <string name="brink_youtube_player_close">Закрыць відэа</string>
+    <string name="brink_youtube_player_error">Гэта відэа нельга прайграць у Brink.</string>
+    <string name="brink_youtube_player_open_app">Адкрыць у YouTube</string>
+    <string name="brink_youtube_rate_limited">Занадта шмат зваротаў да YouTube за кароткі час. Пачакайце некалькі хвілін і паспрабуйце яшчэ раз.</string>
+    <string name="brink_youtube_unavailable_now">YouTube часова недаступны. Паспрабуйце яшчэ раз праз хвіліну.</string>
+    <string name="brink_youtube_up_next_unsupported">Відэа YouTube прайграюцца на сваёй старонцы, таму іх нельга дадаць у раздзел «Далей».</string>
+</resources>

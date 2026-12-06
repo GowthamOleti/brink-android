@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Синхронизация медиатеки с Google недоступна в этой сборке.</string>
+    <string name="brink_car_sync_description">Используйте тот же аккаунт Google, что и на телефоне, чтобы синхронизировать подкасты, плейлисты и прогресс прослушивания.</string>
+    <string name="brink_car_opml_link">HTTPS-ссылка на файл OPML</string>
+</resources>

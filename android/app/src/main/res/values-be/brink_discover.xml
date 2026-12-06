@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Скінуць катэгорыю</string>
+    <string name="brink_discover_featured">Рэкамендуем</string>
+    <string name="brink_discover_most_popular">Самае папулярнае: %1$s</string>
+    <string name="brink_discover_select_region">Выберыце рэгіён кантэнту</string>
+    <string name="brink_discover_show_all">Паказаць усе</string>
+    <string name="brink_discover_trending">У трэндзе</string>
+</resources>

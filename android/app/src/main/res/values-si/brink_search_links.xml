@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">තවත් සංදර්ශන</string>
+    <string name="brink_feed_password_body">Brink මේවා තබාගන්නේ මෙම දුරකථනයේ පමණි, %1$s වෙත පමණක් යවයි.</string>
+    <string name="brink_feed_password_not_saved">Brink හට මුරපදය සුරැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_feed_password_password">මුරපදය</string>
+    <string name="brink_feed_password_rejected">එම පරිශීලක නාමය සහ මුරපදය ක්‍රියා නොකළේය. ඒවා පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_feed_password_required">මුරපදය අවශ්‍යයි</string>
+    <string name="brink_feed_password_required_body">මෙම ෆීඩ් එක මුරපදයකින් ආරක්ෂිතයි. ප්‍රකාශකයා ඔබට දුන් පරිශීලක නාමය සහ මුරපදය සමඟ පුරන්න.</string>
+    <string name="brink_feed_password_sign_in">පුරන්න</string>
+    <string name="brink_feed_password_title">මෙම ෆීඩ් එකට පුරන්න</string>
+    <string name="brink_feed_password_username">පරිශීලක නාමය</string>
+    <string name="brink_link_add">එක් කරන්න</string>
+    <string name="brink_link_add_failed">මෙම සබැඳිය එක් කිරීමට නොහැකි විය</string>
+    <string name="brink_link_adding">එක් කරමින්…</string>
+    <string name="brink_link_finding_show">සංදර්ශනය සොයමින්…</string>
+    <string name="brink_link_finding_youtube">YouTube සංදර්ශනය සොයමින්…</string>
+    <string name="brink_link_not_followable">එය Brink හට අනුගමනය කළ හැකි සබැඳියක් නොවේ.</string>
+    <string name="brink_link_offline">නැවත සම්බන්ධ වී, මෙම සබැඳිය නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_link_open">විවෘත කරන්න</string>
+    <string name="brink_link_save_failed">Brink හට මෙම අනුගමනය සුරැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_link_unreachable">එම සබැඳියේ කියවිය හැකි කිසිවක් නැත. එය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">“%1$s” සඳහා ප්‍රතිඵල පෙන්වමින්</string>
+    <string name="brink_search_ticker_rss">RSS සබැඳියක් එක් කරන්න</string>
+    <string name="brink_search_ticker_shows">සංදර්ශන සොයන්න</string>
+    <string name="brink_search_ticker_spoken">සංදර්ශන සොයන්න, RSS සබැඳියක් හෝ YouTube සබැඳියක් එක් කරන්න</string>
+    <string name="brink_search_ticker_youtube">YouTube සබැඳියක් එක් කරන්න</string>
+    <string name="brink_search_top_result">ඉහළම ප්‍රතිඵලය</string>
+    <string name="brink_search_use_spelling">මෙය භාවිත කරන්න</string>
+    <string name="brink_youtube_add_failed">මෙම YouTube සංදර්ශනය එක් කිරීමට නොහැකි විය</string>
+    <string name="brink_youtube_daily_limit">කරුණාකර පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_youtube_daily_limit_title">YouTube එක් කිරීම් තාවකාලිකව ලබා ගත නොහැක</string>
+    <string name="brink_youtube_in_progress">Brink තවමත් මෙම සංදර්ශනය සොයමින් සිටී. මද වේලාවකින් නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_youtube_load_failed">මෙම YouTube සබැඳිය පූරණය කළ නොහැකි විය</string>
+    <string name="brink_youtube_not_found">සබැඳිය පරීක්ෂා කරන්න, නැතහොත් වෙනත් YouTube නාලිකා සබැඳියක් අලවන්න.</string>
+    <string name="brink_youtube_offline">නැවත සම්බන්ධ වී, මෙම YouTube සබැඳිය නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_youtube_player_close">වීඩියෝව වසන්න</string>
+    <string name="brink_youtube_player_error">මෙම වීඩියෝව Brink හි වාදනය කළ නොහැක.</string>
+    <string name="brink_youtube_player_open_app">YouTube හි විවෘත කරන්න</string>
+    <string name="brink_youtube_rate_limited">කෙටි කාලයක් තුළ YouTube සෙවීම් ඉතා වැඩියි. මිනිත්තු කිහිපයක් රැඳී නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_youtube_unavailable_now">YouTube තාවකාලිකව ලබා ගත නොහැක. මද වේලාවකින් නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube වීඩියෝ වාදනය වන්නේ ඒවායේම පිටුවේ නිසා ඒවා ඊළඟට වෙත එක් කළ නොහැක.</string>
+</resources>

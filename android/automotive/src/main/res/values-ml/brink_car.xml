@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ഈ ബിൽഡിൽ Google ലൈബ്രറി സമന്വയം ലഭ്യമല്ല.</string>
+    <string name="brink_car_sync_description">നിങ്ങളുടെ പോഡ്‌കാസ്റ്റുകളും പ്ലേലിസ്റ്റുകളും കേൾക്കൽ പുരോഗതിയും സമന്വയിപ്പിക്കാൻ ഫോണിലെ അതേ Google അക്കൗണ്ട് ഉപയോഗിക്കുക.</string>
+    <string name="brink_car_opml_link">OPML ഫയലിലേക്കുള്ള HTTPS ലിങ്ക്</string>
+</resources>

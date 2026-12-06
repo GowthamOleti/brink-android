@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Chwilio am sioeau</string>
+    <string name="brink_search_ticker_rss">Ychwanegu dolen RSS</string>
+    <string name="brink_search_ticker_youtube">Ychwanegu dolen YouTube</string>
+    <string name="brink_search_ticker_spoken">Chwilio am sioeau, ychwanegu dolen RSS neu ychwanegu dolen YouTube</string>
+    <string name="brink_link_finding_show">Yn dod o hyd i\'r sioe…</string>
+    <string name="brink_link_finding_youtube">Yn dod o hyd i\'r sioe YouTube…</string>
+    <string name="brink_link_add">Ychwanegu</string>
+    <string name="brink_link_open">Agor</string>
+    <string name="brink_link_adding">Yn ychwanegu…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Methwyd ag ychwanegu\'r ddolen hon</string>
+    <string name="brink_link_not_followable">Nid yw hynny\'n edrych fel dolen y gall Brink ei dilyn.</string>
+    <string name="brink_link_unreachable">Dim byd darllenadwy yn y ddolen honno. Gwiriwch hi a cheisiwch eto.</string>
+    <string name="brink_link_offline">Ailgysylltwch, yna rhowch gynnig ar y ddolen hon eto.</string>
+    <string name="brink_link_save_failed">Methodd Brink â chadw\'r dilyniad hwn. Ceisiwch eto.</string>
+    <string name="brink_feed_password_required">Mae angen cyfrinair</string>
+    <string name="brink_feed_password_required_body">Mae\'r porthiant hwn wedi\'i ddiogelu â chyfrinair. Mewngofnodwch gyda\'r enw defnyddiwr a\'r cyfrinair a roddodd y cyhoeddwr i chi.</string>
+    <string name="brink_feed_password_sign_in">Mewngofnodi</string>
+    <string name="brink_feed_password_title">Mewngofnodi i\'r porthiant hwn</string>
+    <string name="brink_feed_password_body">Mae Brink yn cadw\'r rhain ar y ffôn hwn yn unig ac yn eu hanfon i %1$s yn unig.</string>
+    <string name="brink_feed_password_username">Enw defnyddiwr</string>
+    <string name="brink_feed_password_password">Cyfrinair</string>
+    <string name="brink_feed_password_rejected">Ni weithiodd yr enw defnyddiwr a\'r cyfrinair hwnnw. Gwiriwch nhw a cheisiwch eto.</string>
+    <string name="brink_feed_password_not_saved">Methodd Brink â chadw\'r cyfrinair. Ceisiwch eto.</string>
+    <string name="brink_youtube_load_failed">Methwyd â llwytho\'r ddolen YouTube hon</string>
+    <string name="brink_youtube_add_failed">Methwyd ag ychwanegu\'r sioe YouTube hon</string>
+    <string name="brink_youtube_daily_limit_title">Nid yw ychwanegu o YouTube ar gael am y tro</string>
+    <string name="brink_youtube_daily_limit">Ceisiwch eto yn nes ymlaen.</string>
+    <string name="brink_youtube_rate_limited">Gormod o chwiliadau YouTube mewn amser byr. Arhoswch ychydig funudau a cheisiwch eto.</string>
+    <string name="brink_youtube_in_progress">Mae Brink yn dal i chwilio am y sioe hon. Ceisiwch eto mewn eiliad.</string>
+    <string name="brink_youtube_not_found">Gwiriwch y ddolen neu gludwch ddolen sianel YouTube wahanol.</string>
+    <string name="brink_youtube_unavailable_now">Nid yw YouTube ar gael am y tro. Ceisiwch eto mewn eiliad.</string>
+    <string name="brink_youtube_offline">Ailgysylltwch, yna rhowch gynnig ar y ddolen YouTube hon eto.</string>
+    <string name="brink_youtube_up_next_unsupported">Mae fideos YouTube yn chwarae ar eu tudalen eu hunain, felly ni allant ymuno â Nesaf.</string>
+    <string name="brink_youtube_player_close">Cau\'r fideo</string>
+    <string name="brink_youtube_player_error">Ni all y fideo hwn chwarae yn Brink.</string>
+    <string name="brink_youtube_player_open_app">Agor yn YouTube</string>
+    <string name="brink_search_top_result">Prif ganlyniad</string>
+    <string name="brink_search_showing_for">Yn dangos canlyniadau ar gyfer “%1$s”</string>
+    <string name="brink_search_use_spelling">Defnyddio hwn</string>
+    <string name="brink_design_search_more_shows">Mwy o sioeau</string>
+</resources>

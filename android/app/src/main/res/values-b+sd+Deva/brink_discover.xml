@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">खास</string>
+    <string name="brink_discover_trending">ट्रेंडिंग</string>
+    <string name="brink_discover_most_popular">%1$s में सभ खां मशहूर</string>
+    <string name="brink_discover_select_region">मवाद जो इलाको चूंडियो</string>
+    <string name="brink_discover_clear_category">श्रेणी साफ़ कयो</string>
+    <string name="brink_discover_show_all">सभ ॾेखारियो</string>
+</resources>

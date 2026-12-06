@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">थ्व बिल्डय् गुगल लाइब्रेरि सिङ्क दयेमखु।</string>
+    <string name="brink_car_sync_description">छिगु फोनय् छ्वया च्वंगु गुगल एकाउन्ट हे छ्वयाः छिगु पोडकास्ट, प्लेलिस्ट व न्यनीगु प्रगति सिङ्क या।</string>
+    <string name="brink_car_opml_link">OPML फाइलया HTTPS लिङ्क</string>
+</resources>

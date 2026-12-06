@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Të dërgohet koment?</string>
+    <string name="brink_feedback_shake_body">Dërgojini email ekipit të Brink për atë që po bënit. Pajisja, versioni i aplikacionit dhe një skedar diagnostikimi shtohen për ju. Mund ta çaktivizoni tundjen te Cilësimet → Ndihma dhe komentet.</string>
+    <string name="brink_feedback_send">Dërgo koment</string>
+    <string name="brink_feedback_email">Koment me email</string>
+    <string name="brink_feedback_email_summary">Shkruani te %1$s me pajisjen, versionin dhe diagnostikimet të shtuara</string>
+    <string name="brink_feedback_shake_setting">Tundeni për të dërguar koment</string>
+    <string name="brink_feedback_shake_setting_summary">Tundeni telefonin ndërsa Brink është i hapur për t’i dërguar email ekipit</string>
+    <string name="brink_feedback_no_mail_app">Nuk u gjet asnjë aplikacion email. Shkruani te %1$s</string>
+</resources>

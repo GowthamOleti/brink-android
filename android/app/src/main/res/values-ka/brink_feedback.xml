@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">გაგზავნო უკუკავშირი?</string>
+    <string name="brink_feedback_shake_body">მისწერე Brink-ის გუნდს ელფოსტით, რას აკეთებდი. შენი მოწყობილობა, აპის ვერსია და დიაგნოსტიკის ფაილი ავტომატურად დაემატება. შეგიძლია გამორთო ქნევა პარამეტრები → დახმარება და უკუკავშირი.</string>
+    <string name="brink_feedback_send">უკუკავშირის გაგზავნა</string>
+    <string name="brink_feedback_email">უკუკავშირი ელფოსტით</string>
+    <string name="brink_feedback_email_summary">მისწერე %1$s-ს მოწყობილობის, ვერსიისა და დიაგნოსტიკის დამატებით</string>
+    <string name="brink_feedback_shake_setting">ქნევით უკუკავშირის გაგზავნა</string>
+    <string name="brink_feedback_shake_setting_summary">Brink-ის გახსნილ მდგომარეობაში გააქნიე ტელეფონი, რომ გუნდს ელფოსტით მისწერო</string>
+    <string name="brink_feedback_no_mail_app">ელფოსტის აპი ვერ მოიძებნა. მისწერე %1$s-ს</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Rəyi e-poçtla göndər</string>
+    <string name="brink_feedback_email_summary">Cihazınız, quruluşunuz və diaqnostika məlumatları əlavə edilərək %1$s ünvanına yazın</string>
+    <string name="brink_feedback_no_mail_app">E-poçt tətbiqi tapılmadı. %1$s ünvanına yazın</string>
+    <string name="brink_feedback_send">Rəy göndər</string>
+    <string name="brink_feedback_shake_body">Nə etdiyinizi Brink komandasına e-poçtla yazın. Cihazınız, tətbiq quruluşunuz və diaqnostika faylı sizin üçün əlavə olunur. Silkələməni Parametrlər → Kömək və rəy bölməsində söndürə bilərsiniz.</string>
+    <string name="brink_feedback_shake_setting">Rəy göndərmək üçün silkələyin</string>
+    <string name="brink_feedback_shake_setting_summary">Brink açıq olarkən telefonu silkələyib komandaya e-poçt yazın</string>
+    <string name="brink_feedback_shake_title">Rəy göndərilsin?</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Istalgan vaqtda nusxa saqlang yoki tiklash uchun saqlangan versiyani tanlang.</string>
+    <string name="brink_drive_connected">Drive ulandi</string>
+    <string name="brink_drive_not_connected">Drive uzildi</string>
+    <string name="brink_drive_saved_versions">Saqlangan versiyalar</string>
+    <string name="brink_drive_source_drive">Google Drive zaxira nusxasi</string>
+    <string name="brink_drive_source_manual">Qo‘lda zaxiralash</string>
+    <string name="brink_drive_source_scheduled">Rejalashtirilgan zaxiralash</string>
+    <string name="brink_drive_source_sync">Avvalgi Google kutubxona sinxronlashi</string>
+    <string name="brink_drive_disconnect_detail">Saqlangan versiyalar Google Drive’da qoladi.</string>
+</resources>

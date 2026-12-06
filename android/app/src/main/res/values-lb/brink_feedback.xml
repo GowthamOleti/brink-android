@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Feedback schécken?</string>
+    <string name="brink_feedback_shake_body">Schéck dem Brink-Team eng E-Mail doriwwer, wat s du gemaach hues. Däin Apparat, d\'App-Build an eng Diagnostikdatei ginn automatesch derbäigesat. Du kanns d\'Rëselen an Astellungen → Hëllef a Feedback ausschalten.</string>
+    <string name="brink_feedback_send">Feedback schécken</string>
+    <string name="brink_feedback_email">Feedback per E-Mail schécken</string>
+    <string name="brink_feedback_email_summary">Schreif u(n) %1$s mat dengem Apparat, der Build an der Diagnostik derbäi</string>
+    <string name="brink_feedback_shake_setting">Rësele fir Feedback ze schécken</string>
+    <string name="brink_feedback_shake_setting_summary">Rësel däi Handy, während Brink op ass, fir dem Team eng E-Mail ze schécken</string>
+    <string name="brink_feedback_no_mail_app">Keng E-Mail-App fonnt. Schreif u(n) %1$s</string>
+</resources>

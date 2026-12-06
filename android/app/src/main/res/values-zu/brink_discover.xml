@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Okukhethiwe</string>
+    <string name="brink_discover_trending">Okuthandwayo manje</string>
+    <string name="brink_discover_most_popular">Okuthandwa kakhulu e-%1$s</string>
+    <string name="brink_discover_select_region">Khetha isifunda sokuqukethwe</string>
+    <string name="brink_discover_clear_category">Susa isigaba</string>
+    <string name="brink_discover_show_all">Bonisa konke</string>
+</resources>

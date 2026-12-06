@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_stats_activity">Activitate de ascultare</string>
+    <string name="brink_stats_best_streak">Cea mai bună serie</string>
+    <string name="brink_stats_busiest_month">Cea mai aglomerată lună: %1$s, %2$s</string>
+    <string name="brink_stats_by_month">Ascultare pe luni</string>
+    <string name="brink_stats_by_weekday">Ascultare pe zilele săptămânii</string>
+    <string name="brink_stats_current_streak">Seria curentă</string>
+    <string name="brink_stats_daily_average">Media zilnică</string>
+    <string name="brink_stats_genre_other">Altele</string>
+    <string name="brink_stats_genre_percent">%1$d%%</string>
+    <string name="brink_stats_genres">Ce asculți</string>
+    <string name="brink_stats_genres_description">Ascultare pe genuri</string>
+    <string name="brink_stats_heatmap_description">Ascultare zilnică în %1$d</string>
+    <string name="brink_stats_heatmap_less">Mai puțin</string>
+    <string name="brink_stats_heatmap_more">Mai mult</string>
+    <string name="brink_stats_last_12_months">Ultimele 12 luni</string>
+    <string name="brink_stats_pattern">Tipar de ascultare</string>
+    <string name="brink_stats_pattern_familiar">O voce familiară</string>
+    <string name="brink_stats_pattern_familiar_detail">%1$d%% din ascultarea ta a mers către %2$s.</string>
+    <string name="brink_stats_pattern_genre">Accent pe %1$s</string>
+    <string name="brink_stats_pattern_genre_detail">%1$d%% din ascultarea ta a fost %2$s.</string>
+    <string name="brink_stats_pattern_long">Un sezon de formate lungi</string>
+    <string name="brink_stats_pattern_long_detail">%1$s de ascultare, și încă se adună.</string>
+    <string name="brink_stats_pattern_shape">Încă se conturează</string>
+    <plurals name="brink_stats_pattern_shape_detail">
+        <item quantity="one">%2$s până acum, la %1$d emisiune.</item>
+        <item quantity="few">%2$s până acum, la %1$d emisiuni.</item>
+        <item quantity="other">%2$s până acum, la %1$d de emisiuni.</item>
+    </plurals>
+    <string name="brink_stats_pattern_steady">Un obicei constant</string>
+    <plurals name="brink_stats_pattern_steady_detail">
+        <item quantity="one">La cel mai bun nivel, ai ascultat %d zi la rând.</item>
+        <item quantity="few">La cel mai bun nivel, ai ascultat %d zile la rând.</item>
+        <item quantity="other">La cel mai bun nivel, ai ascultat %d de zile la rând.</item>
+    </plurals>
+    <string name="brink_stats_pattern_week">Pe parcursul săptămânii</string>
+    <plurals name="brink_stats_pattern_week_detail">
+        <item quantity="one">Ai ascultat într-o zi din săptămână.</item>
+        <item quantity="few">Ai ascultat în %d zile diferite din săptămână.</item>
+        <item quantity="other">Ai ascultat în %d de zile diferite din săptămână.</item>
+    </plurals>
+    <string name="brink_stats_pattern_weekend">Un ritm de weekend</string>
+    <string name="brink_stats_pattern_weekend_detail">%1$d%% din ascultarea ta a căzut sâmbăta sau duminica.</string>
+    <string name="brink_stats_pattern_wide">O rotație largă</string>
+    <plurals name="brink_stats_pattern_wide_detail">
+        <item quantity="one">Ai trecut printre %d emisiune fără să te oprești la o favorită.</item>
+        <item quantity="few">Ai trecut printre %d emisiuni fără să te oprești la o favorită.</item>
+        <item quantity="other">Ai trecut printre %d de emisiuni fără să te oprești la o favorită.</item>
+    </plurals>
+    <string name="brink_stats_rhythm">Ritm de ascultare</string>
+    <string name="brink_stats_rhythm_months">Luni</string>
+    <string name="brink_stats_rhythm_top_day">Cea mai aglomerată zi</string>
+    <string name="brink_stats_rhythm_top_month">Cea mai aglomerată lună</string>
+    <string name="brink_stats_rhythm_weekdays">Zilele săptămânii</string>
+    <string name="brink_stats_shows_listened">Emisiuni ascultate</string>
+    <plurals name="brink_stats_streak_days">
+        <item quantity="one">%d zi</item>
+        <item quantity="few">%d zile</item>
+        <item quantity="other">%d de zile</item>
+    </plurals>
+    <string name="brink_stats_top_shows">Cele mai ascultate emisiuni</string>
+    <string name="brink_stats_top_shows_kept">În acest an și în cel trecut</string>
+    <string name="brink_stats_top_weekday">Cea mai multă ascultare: %1$s</string>
+</resources>

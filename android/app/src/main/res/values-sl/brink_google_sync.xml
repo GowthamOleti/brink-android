@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Shranite kopijo, kadar koli želite, ali izberite shranjeno različico za obnovitev.</string>
+    <string name="brink_drive_connected">Drive je povezan</string>
+    <string name="brink_drive_not_connected">Drive je odklopljen</string>
+    <string name="brink_drive_saved_versions">Shranjene različice</string>
+    <string name="brink_drive_source_drive">Varnostna kopija v Google Drivu</string>
+    <string name="brink_drive_source_manual">Ročna varnostna kopija</string>
+    <string name="brink_drive_source_scheduled">Načrtovana varnostna kopija</string>
+    <string name="brink_drive_source_sync">Prejšnja sinhronizacija knjižnice z Googlom</string>
+    <string name="brink_drive_disconnect_detail">Shranjene različice ostanejo v Google Drivu.</string>
+</resources>

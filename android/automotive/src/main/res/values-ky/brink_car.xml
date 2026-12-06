@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google китепканасын шайкештирүү бул нускамада жеткиликсиз.</string>
+    <string name="brink_car_sync_description">Подкасттарыңызды, ойнотуу тизмелериңизди жана угуу прогрессиңизди шайкештирүү үчүн телефонуңуздагы Google аккаунтун колдонуңуз.</string>
+    <string name="brink_car_opml_link">OPML файлына HTTPS шилтеме</string>
+</resources>

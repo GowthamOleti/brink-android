@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">שיקן באַמערקונגען דורך אימעיל</string>
+    <string name="brink_feedback_email_summary">שרײַבט צו %1$s מיט אײַער מכשיר, בילד און דיאַגנאָסטיק צוגעגעבן</string>
+    <string name="brink_feedback_no_mail_app">קיין אימעיל־אַפּ נישט געפֿונען. שרײַבט צו %1$s</string>
+    <string name="brink_feedback_send">שיקן באַמערקונגען</string>
+    <string name="brink_feedback_shake_body">שרײַבט דעם Brink־טים וואָס איר האָט געטאָן. אײַער מכשיר, אַפּ־ווערסיע און אַ דיאַגנאָסטיק־טעקע ווערן צוגעגעבן פֿאַר אײַך. איר קענט אויסמאַכן דאָס שאָקלען אין סעטטינגס ← הילף און באַמערקונגען.</string>
+    <string name="brink_feedback_shake_setting">שאָקלט צו שיקן באַמערקונגען</string>
+    <string name="brink_feedback_shake_setting_summary">שאָקלט אײַער טעלעפֿאָן בעת Brink איז אָפֿן כּדי צו שיקן אימעיל צום טים</string>
+    <string name="brink_feedback_shake_title">שיקן באַמערקונגען?</string>
+</resources>

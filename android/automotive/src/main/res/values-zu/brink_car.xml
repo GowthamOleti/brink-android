@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Ukuvumelanisa umtapo wezincwadi we-Google akutholakali kule nguqulo.</string>
+    <string name="brink_car_sync_description">Sebenzisa i-akhawunti ye-Google efanayo naleyo esefonini lakho ukuvumelanisa ama-podcast, izinhlu zokudlala nenqubekelaphambili yokulalela kwakho.</string>
+    <string name="brink_car_opml_link">Isixhumanisi se-HTTPS sefayela le-OPML</string>
+</resources>

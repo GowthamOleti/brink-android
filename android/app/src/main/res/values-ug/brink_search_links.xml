@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">پودكاستلارنى ئىزدەش</string>
+    <string name="brink_search_ticker_rss">RSS ئۇلانمىسى قوشۇش</string>
+    <string name="brink_search_ticker_youtube">YouTube ئۇلانمىسى قوشۇش</string>
+    <string name="brink_search_ticker_spoken">پودكاستلارنى ئىزدەڭ، RSS ئۇلانمىسى ياكى YouTube ئۇلانمىسى قوشۇڭ</string>
+    <string name="brink_link_finding_show">پودكاست ئىزدەۋاتىدۇ…</string>
+    <string name="brink_link_finding_youtube">YouTube پودكاستى ئىزدەۋاتىدۇ…</string>
+    <string name="brink_link_add">قوشۇش</string>
+    <string name="brink_link_open">ئېچىش</string>
+    <string name="brink_link_adding">قوشۇلۇۋاتىدۇ…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">بۇ ئۇلانمىنى قوشقىلى بولمىدى</string>
+    <string name="brink_link_not_followable">بۇ Brink ئەگىشەلەيدىغان ئۇلانمىغا ئوخشىمايدۇ.</string>
+    <string name="brink_link_unreachable">بۇ ئۇلانمىدا ئوقۇغىلى بولىدىغان نەرسە يوق. ئۇنى تەكشۈرۈپ، قايتا سىناڭ.</string>
+    <string name="brink_link_offline">قايتا ئۇلىنىپ، بۇ ئۇلانمىنى يەنە سىناڭ.</string>
+    <string name="brink_link_save_failed">Brink بۇ ئەگىشىشنى ساقلىيالمىدى. قايتا سىناڭ.</string>
+    <string name="brink_feed_password_required">مەخپىي نومۇر تەلەپ قىلىنىدۇ</string>
+    <string name="brink_feed_password_required_body">بۇ لېنتا مەخپىي نومۇر بىلەن قوغدالغان. نەشرىيات بەرگەن ئىشلەتكۈچى نامى ۋە مەخپىي نومۇر بىلەن كىرىڭ.</string>
+    <string name="brink_feed_password_sign_in">كىرىش</string>
+    <string name="brink_feed_password_title">بۇ لېنتىغا كىرىڭ</string>
+    <string name="brink_feed_password_body">Brink بۇلارنى پەقەت بۇ تېلېفوندىلا ساقلايدۇ ۋە پەقەت %1$s غا ئەۋەتىدۇ.</string>
+    <string name="brink_feed_password_username">ئىشلەتكۈچى نامى</string>
+    <string name="brink_feed_password_password">مەخپىي نومۇر</string>
+    <string name="brink_feed_password_rejected">بۇ ئىشلەتكۈچى نامى ۋە مەخپىي نومۇر ئىشلىمىدى. ئۇلارنى تەكشۈرۈپ، قايتا سىناڭ.</string>
+    <string name="brink_feed_password_not_saved">Brink مەخپىي نومۇرنى ساقلىيالمىدى. قايتا سىناڭ.</string>
+    <string name="brink_youtube_load_failed">بۇ YouTube ئۇلانمىسىنى يۈكلىگىلى بولمىدى</string>
+    <string name="brink_youtube_add_failed">بۇ YouTube پودكاستىنى قوشقىلى بولمىدى</string>
+    <string name="brink_youtube_daily_limit_title">YouTube قوشۇش ۋاقىتلىق ئىشلەتكىلى بولمايدۇ</string>
+    <string name="brink_youtube_daily_limit">سەل تۇرۇپ قايتا سىناڭ.</string>
+    <string name="brink_youtube_rate_limited">قىسقا ۋاقىت ئىچىدە YouTube ئىزدەش بەك كۆپ بولدى. بىر نەچچە مىنۇت كۈتۈپ، قايتا سىناڭ.</string>
+    <string name="brink_youtube_in_progress">Brink بۇ پودكاستنى يەنىلا ئىزدەۋاتىدۇ. سەل تۇرۇپ قايتا سىناڭ.</string>
+    <string name="brink_youtube_not_found">ئۇلانمىنى تەكشۈرۈڭ ياكى باشقا YouTube قانال ئۇلانمىسىنى چاپلاڭ.</string>
+    <string name="brink_youtube_unavailable_now">YouTube ۋاقىتلىق ئىشلەتكىلى بولمايدۇ. سەل تۇرۇپ قايتا سىناڭ.</string>
+    <string name="brink_youtube_offline">قايتا ئۇلىنىپ، بۇ YouTube ئۇلانمىسىنى يەنە سىناڭ.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube سىنلىرى ئۆز بېتىدە قويۇلىدۇ، شۇڭا كېيىنكىگە قوشقىلى بولمايدۇ.</string>
+    <string name="brink_youtube_player_close">سىننى تاقاش</string>
+    <string name="brink_youtube_player_error">بۇ سىن Brink تا قويۇلمايدۇ.</string>
+    <string name="brink_youtube_player_open_app">YouTube تا ئېچىش</string>
+    <string name="brink_search_top_result">ئەڭ ئالدىنقى نەتىجە</string>
+    <string name="brink_search_showing_for">“%1$s” نىڭ نەتىجىلىرى كۆرسىتىلىۋاتىدۇ</string>
+    <string name="brink_search_use_spelling">بۇنى ئىشلىتىش</string>
+    <string name="brink_design_search_more_shows">تېخىمۇ كۆپ پودكاست</string>
+</resources>

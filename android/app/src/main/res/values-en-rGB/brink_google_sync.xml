@@ -32,4 +32,13 @@
     <string name="brink_link_apple_signed_in">Signed in with Apple</string>
     <string name="brink_link_checking_apple">Checking Apple sign-in…</string>
     <string name="brink_link_verify_apple">Check Apple sign-in</string>
+    <string name="brink_drive_manual_detail">Save a copy whenever you choose, or pick a saved version to restore.</string>
+    <string name="brink_drive_connected">Drive connected</string>
+    <string name="brink_drive_not_connected">Drive disconnected</string>
+    <string name="brink_drive_saved_versions">Saved versions</string>
+    <string name="brink_drive_source_drive">Google Drive backup</string>
+    <string name="brink_drive_source_manual">Manual backup</string>
+    <string name="brink_drive_source_scheduled">Scheduled backup</string>
+    <string name="brink_drive_source_sync">Previous Google library sync</string>
+    <string name="brink_drive_disconnect_detail">Saved versions will stay in Google Drive.</string>
 </resources>

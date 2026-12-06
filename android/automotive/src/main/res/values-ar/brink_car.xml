@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">مزامنة المكتبة مع Google غير متاحة في هذا الإصدار.</string>
+    <string name="brink_car_sync_description">استخدم حساب Google نفسه الموجود على هاتفك لمزامنة البودكاست وقوائم التشغيل وتقدم الاستماع.</string>
+    <string name="brink_car_opml_link">رابط HTTPS لملف OPML</string>
+</resources>

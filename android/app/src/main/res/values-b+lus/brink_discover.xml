@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Lantir bik</string>
+    <string name="brink_discover_trending">Trending</string>
+    <string name="brink_discover_most_popular">%1$s-a hmangchhuak ber</string>
+    <string name="brink_discover_select_region">Content region thlang rawh</string>
+    <string name="brink_discover_clear_category">Category tihthianghlim</string>
+    <string name="brink_discover_show_all">Zawng zawng lantir</string>
+</resources>

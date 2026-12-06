@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">Soek vertonings</string>
+    <string name="brink_search_ticker_rss">Voeg RSS-skakel by</string>
+    <string name="brink_search_ticker_youtube">Voeg YouTube-skakel by</string>
+    <string name="brink_search_ticker_spoken">Soek vertonings, voeg \'n RSS-skakel by of voeg \'n YouTube-skakel by</string>
+    <string name="brink_link_finding_show">Soek vertoning…</string>
+    <string name="brink_link_finding_youtube">Soek YouTube-vertoning…</string>
+    <string name="brink_link_add">Voeg by</string>
+    <string name="brink_link_open">Maak oop</string>
+    <string name="brink_link_adding">Voeg tans by…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">Kon nie hierdie skakel byvoeg nie</string>
+    <string name="brink_link_not_followable">Dit lyk nie soos \'n skakel wat Brink kan volg nie.</string>
+    <string name="brink_link_unreachable">Niks leesbaar by daardie skakel nie. Kontroleer dit en probeer weer.</string>
+    <string name="brink_link_offline">Koppel weer, en probeer dan hierdie skakel weer.</string>
+    <string name="brink_link_save_failed">Brink kon nie hierdie volg stoor nie. Probeer weer.</string>
+    <string name="brink_feed_password_required">Wagwoord vereis</string>
+    <string name="brink_feed_password_required_body">Hierdie voer is met \'n wagwoord beskerm. Meld aan met die gebruikersnaam en wagwoord wat die uitgewer vir jou gegee het.</string>
+    <string name="brink_feed_password_sign_in">Meld aan</string>
+    <string name="brink_feed_password_title">Meld by hierdie voer aan</string>
+    <string name="brink_feed_password_body">Brink hou dit net op hierdie foon en stuur dit net na %1$s.</string>
+    <string name="brink_feed_password_username">Gebruikersnaam</string>
+    <string name="brink_feed_password_password">Wagwoord</string>
+    <string name="brink_feed_password_rejected">Daardie gebruikersnaam en wagwoord het nie gewerk nie. Kontroleer dit en probeer weer.</string>
+    <string name="brink_feed_password_not_saved">Brink kon nie die wagwoord stoor nie. Probeer weer.</string>
+    <string name="brink_youtube_load_failed">Kon nie hierdie YouTube-skakel laai nie</string>
+    <string name="brink_youtube_add_failed">Kon nie hierdie YouTube-vertoning byvoeg nie</string>
+    <string name="brink_youtube_daily_limit_title">YouTube-byvoegings is tydelik nie beskikbaar nie</string>
+    <string name="brink_youtube_daily_limit">Probeer asseblief later weer.</string>
+    <string name="brink_youtube_rate_limited">Te veel YouTube-opsoeke in \'n kort tyd. Wag \'n paar minute en probeer weer.</string>
+    <string name="brink_youtube_in_progress">Brink soek nog na hierdie vertoning. Probeer oor \'n oomblik weer.</string>
+    <string name="brink_youtube_not_found">Kontroleer die skakel of plak \'n ander YouTube-kanaalskakel.</string>
+    <string name="brink_youtube_unavailable_now">YouTube is tydelik nie beskikbaar nie. Probeer oor \'n oomblik weer.</string>
+    <string name="brink_youtube_offline">Koppel weer, en probeer dan hierdie YouTube-skakel weer.</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube-video\'s speel op hul eie bladsy, so hulle kan nie by Volgende aansluit nie.</string>
+    <string name="brink_youtube_player_close">Maak video toe</string>
+    <string name="brink_youtube_player_error">Hierdie video kan nie in Brink speel nie.</string>
+    <string name="brink_youtube_player_open_app">Maak oop in YouTube</string>
+    <string name="brink_search_top_result">Topresultaat</string>
+    <string name="brink_search_showing_for">Wys resultate vir “%1$s”</string>
+    <string name="brink_search_use_spelling">Gebruik hierdie</string>
+    <string name="brink_design_search_more_shows">Meer vertonings</string>
+</resources>

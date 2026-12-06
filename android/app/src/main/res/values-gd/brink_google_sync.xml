@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">Sàbhail lethbhreac uair sam bith a thogras tu, no tagh dreach a shàbhail thu airson a thoirt air ais.</string>
+    <string name="brink_drive_connected">Drive ceangailte</string>
+    <string name="brink_drive_not_connected">Drive air a dhì-cheangal</string>
+    <string name="brink_drive_saved_versions">Dreachan air an sàbhaladh</string>
+    <string name="brink_drive_source_drive">Cùl-taic Google Drive</string>
+    <string name="brink_drive_source_manual">Cùl-taic làimhe</string>
+    <string name="brink_drive_source_scheduled">Cùl-taic clàraichte</string>
+    <string name="brink_drive_source_sync">Sioncronachadh leabharlainn Google roimhe</string>
+    <string name="brink_drive_disconnect_detail">Fuiricheadh na dreachan a shàbhail thu ann an Google Drive.</string>
+</resources>

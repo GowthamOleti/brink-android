@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">प्रतिक्रियां ईमेल-द्वारा प्रेषयतु</string>
+    <string name="brink_feedback_email_summary">भवतः उपकरणं, बिल्ड्, निदानं च योजयित्वा %1$s प्रति लिखन्तु</string>
+    <string name="brink_feedback_no_mail_app">ईमेल-अनुप्रयोगः न प्राप्तः। %1$s प्रति लिखन्तु</string>
+    <string name="brink_feedback_send">प्रतिक्रियां प्रेषयतु</string>
+    <string name="brink_feedback_shake_body">भवान् किं कुर्वन् आसीत् इति Brink-दलाय ईमेल कुर्वन्तु। भवतः उपकरणं, अनुप्रयोग-बिल्ड्, निदान-सञ्चिका च भवतः कृते योज्यन्ते। सेटिंग्स् → साहाय्यं प्रतिक्रिया च इत्यत्र कम्पनं निरोद्धुं शक्यते।</string>
+    <string name="brink_feedback_shake_setting">प्रतिक्रियां प्रेषयितुं कम्पयतु</string>
+    <string name="brink_feedback_shake_setting_summary">Brink उद्घाटितं सति दलाय ईमेल कर्तुं भवतः दूरभाषं कम्पयतु</string>
+    <string name="brink_feedback_shake_title">प्रतिक्रियां प्रेषयतु वा?</string>
+</resources>

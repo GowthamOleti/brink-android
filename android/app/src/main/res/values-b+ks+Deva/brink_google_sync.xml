@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">यिमि वख़्तु चाहव कॉपी सेव करव, या बहाली ख़ातिर सेव करनि आमुत वर्ज़न छ़ारव।</string>
+    <string name="brink_drive_connected">ड्राइव छु जुड़नि आमुत</string>
+    <string name="brink_drive_not_connected">ड्राइव छु न जुड़नि आमुत</string>
+    <string name="brink_drive_saved_versions">सेव करनि आमुत वर्ज़न</string>
+    <string name="brink_drive_source_drive">Google Drive बैकअप</string>
+    <string name="brink_drive_source_manual">हथ बैकअप</string>
+    <string name="brink_drive_source_scheduled">मुक़र्रर करनि आमुत बैकअप</string>
+    <string name="brink_drive_source_sync">पतिम Google लाइब्रेरी सिंक</string>
+    <string name="brink_drive_disconnect_detail">सेव करनि आमुत वर्ज़न रोज़न Google Drive मंज़।</string>
+</resources>

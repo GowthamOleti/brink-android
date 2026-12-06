@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Is-sinkronizzazzjoni tal-librerija ta\' Google mhijiex disponibbli f\'din il-verżjoni.</string>
+    <string name="brink_car_sync_description">Uża l-istess kont ta\' Google bħal fuq it-telefon tiegħek biex tissinkronizza l-podcasts, il-playlists u l-progress tas-smigħ tiegħek.</string>
+    <string name="brink_car_opml_link">Link HTTPS għal fajl OPML</string>
+</resources>

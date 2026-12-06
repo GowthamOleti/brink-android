@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_email">Tuma maoni kwa barua pepe</string>
+    <string name="brink_feedback_email_summary">Andikia %1$s pamoja na kifaa chako, toleo la programu na uchunguzi vilivyoongezwa</string>
+    <string name="brink_feedback_no_mail_app">Hakuna programu ya barua pepe. Andikia %1$s</string>
+    <string name="brink_feedback_send">Tuma maoni</string>
+    <string name="brink_feedback_shake_body">Tuma barua pepe kwa timu ya Brink kuhusu ulichokuwa ukifanya. Kifaa chako, toleo la programu na faili ya uchunguzi huongezwa kwa ajili yako. Unaweza kuzima kutikisa katika Mipangilio → Usaidizi na maoni.</string>
+    <string name="brink_feedback_shake_setting">Tikisa kutuma maoni</string>
+    <string name="brink_feedback_shake_setting_summary">Tikisa simu yako wakati Brink imefunguliwa ili kuandikia timu barua pepe</string>
+    <string name="brink_feedback_shake_title">Tuma maoni?</string>
+</resources>

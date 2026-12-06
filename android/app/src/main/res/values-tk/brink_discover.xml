@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_featured">Saýlanylanlar</string>
+    <string name="brink_discover_trending">Meşhurlar</string>
+    <string name="brink_discover_most_popular">%1$s-da iň meşhurlar</string>
+    <string name="brink_discover_select_region">Mazmun sebitini saýla</string>
+    <string name="brink_discover_clear_category">Kategoriýany arassala</string>
+    <string name="brink_discover_show_all">Hemmesini görkez</string>
+</resources>

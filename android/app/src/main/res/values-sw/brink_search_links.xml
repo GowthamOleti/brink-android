@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">Maonyesho zaidi</string>
+    <string name="brink_feed_password_body">Brink huzihifadhi hizi kwenye simu hii pekee na huzituma kwa %1$s pekee.</string>
+    <string name="brink_feed_password_not_saved">Brink imeshindwa kuhifadhi nenosiri. Jaribu tena.</string>
+    <string name="brink_feed_password_password">Nenosiri</string>
+    <string name="brink_feed_password_rejected">Jina la mtumiaji na nenosiri hilo havikufanya kazi. Viangalie kisha ujaribu tena.</string>
+    <string name="brink_feed_password_required">Nenosiri linahitajika</string>
+    <string name="brink_feed_password_required_body">Mlisho huu umelindwa kwa nenosiri. Ingia kwa jina la mtumiaji na nenosiri ulilopewa na mchapishaji.</string>
+    <string name="brink_feed_password_sign_in">Ingia</string>
+    <string name="brink_feed_password_title">Ingia kwenye mlisho huu</string>
+    <string name="brink_feed_password_username">Jina la mtumiaji</string>
+    <string name="brink_link_add">Ongeza</string>
+    <string name="brink_link_add_failed">Imeshindwa kuongeza kiungo hiki</string>
+    <string name="brink_link_adding">Inaongeza…</string>
+    <string name="brink_link_finding_show">Inatafuta onyesho…</string>
+    <string name="brink_link_finding_youtube">Inatafuta onyesho la YouTube…</string>
+    <string name="brink_link_not_followable">Hicho hakionekani kuwa kiungo ambacho Brink inaweza kufuata.</string>
+    <string name="brink_link_offline">Unganisha tena, kisha ujaribu kiungo hiki tena.</string>
+    <string name="brink_link_open">Fungua</string>
+    <string name="brink_link_save_failed">Brink imeshindwa kuhifadhi ufuataji huu. Jaribu tena.</string>
+    <string name="brink_link_unreachable">Hakuna kinachosomeka kwenye kiungo hicho. Kiangalie kisha ujaribu tena.</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">Matokeo ya “%1$s”</string>
+    <string name="brink_search_ticker_rss">Ongeza kiungo cha RSS</string>
+    <string name="brink_search_ticker_shows">Tafuta maonyesho</string>
+    <string name="brink_search_ticker_spoken">Tafuta maonyesho, ongeza kiungo cha RSS au ongeza kiungo cha YouTube</string>
+    <string name="brink_search_ticker_youtube">Ongeza kiungo cha YouTube</string>
+    <string name="brink_search_top_result">Matokeo ya juu</string>
+    <string name="brink_search_use_spelling">Tumia hii</string>
+    <string name="brink_youtube_add_failed">Imeshindwa kuongeza onyesho hili la YouTube</string>
+    <string name="brink_youtube_daily_limit">Tafadhali jaribu tena baadaye.</string>
+    <string name="brink_youtube_daily_limit_title">Uongezaji wa YouTube haupatikani kwa muda</string>
+    <string name="brink_youtube_in_progress">Brink bado inatafuta onyesho hili. Jaribu tena baada ya muda mfupi.</string>
+    <string name="brink_youtube_load_failed">Imeshindwa kupakia kiungo hiki cha YouTube</string>
+    <string name="brink_youtube_not_found">Angalia kiungo au bandika kiungo tofauti cha chaneli ya YouTube.</string>
+    <string name="brink_youtube_offline">Unganisha tena, kisha ujaribu kiungo hiki cha YouTube tena.</string>
+    <string name="brink_youtube_player_close">Funga video</string>
+    <string name="brink_youtube_player_error">Video hii haiwezi kuchezwa katika Brink.</string>
+    <string name="brink_youtube_player_open_app">Fungua katika YouTube</string>
+    <string name="brink_youtube_rate_limited">Utafutaji mwingi mno wa YouTube kwa muda mfupi. Subiri dakika chache kisha ujaribu tena.</string>
+    <string name="brink_youtube_unavailable_now">YouTube haipatikani kwa muda. Jaribu tena baada ya muda mfupi.</string>
+    <string name="brink_youtube_up_next_unsupported">Video za YouTube huchezwa kwenye ukurasa wake, kwa hivyo haziwezi kujiunga na Foleni ya Kucheza.</string>
+</resources>

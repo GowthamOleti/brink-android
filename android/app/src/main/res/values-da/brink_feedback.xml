@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">Send feedback?</string>
+    <string name="brink_feedback_shake_body">Send en e-mail til Brink-teamet om, hvad du lavede. Din enhed, appbuild og en diagnosefil tilføjes automatisk. Du kan slå rystning fra i Indstillinger → Hjælp og feedback.</string>
+    <string name="brink_feedback_send">Send feedback</string>
+    <string name="brink_feedback_email">Send feedback på e-mail</string>
+    <string name="brink_feedback_email_summary">Skriv til %1$s med din enhed, dit build og diagnostik tilføjet</string>
+    <string name="brink_feedback_shake_setting">Ryst for at sende feedback</string>
+    <string name="brink_feedback_shake_setting_summary">Ryst din telefon, mens Brink er åben, for at sende e-mail til teamet</string>
+    <string name="brink_feedback_no_mail_app">Ingen e-mailapp fundet. Skriv til %1$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_discover_clear_category">Hapus kategori</string>
+    <string name="brink_discover_featured">Pilihan</string>
+    <string name="brink_discover_most_popular">Terpopuler di %1$s</string>
+    <string name="brink_discover_select_region">Pilih wilayah konten</string>
+    <string name="brink_discover_show_all">Tampilkan semua</string>
+    <string name="brink_discover_trending">Sedang tren</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_drive_manual_detail">စိတ်ကြိုက်အချိန်တွင် မိတ္တူတစ်စောင် သိမ်းပါ၊ သို့မဟုတ် သိမ်းထားသော ဗားရှင်းတစ်ခုကို ရွေးပြီး ပြန်ယူပါ။</string>
+    <string name="brink_drive_connected">Drive ချိတ်ဆက်ပြီး</string>
+    <string name="brink_drive_not_connected">Drive ချိတ်ဆက်မှု ဖြတ်ထားသည်</string>
+    <string name="brink_drive_saved_versions">သိမ်းထားသော ဗားရှင်းများ</string>
+    <string name="brink_drive_source_drive">Google Drive အရန်သိမ်းဆည်းမှု</string>
+    <string name="brink_drive_source_manual">လက်ဖြင့် အရန်သိမ်းမှု</string>
+    <string name="brink_drive_source_scheduled">အချိန်ဇယားဖြင့် အရန်သိမ်းမှု</string>
+    <string name="brink_drive_source_sync">အရင် Google စာကြည့်တိုက် ထပ်တူပြုမှု</string>
+    <string name="brink_drive_disconnect_detail">သိမ်းထားသော ဗားရှင်းများသည် Google Drive တွင် ဆက်ရှိနေမည်။</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_search_ticker_shows">शो तलाश करव</string>
+    <string name="brink_search_ticker_rss">RSS लिंक शामिल करव</string>
+    <string name="brink_search_ticker_youtube">YouTube लिंक शामिल करव</string>
+    <string name="brink_search_ticker_spoken">शो तलाश करव, RSS लिंक शामिल करव या YouTube लिंक शामिल करव</string>
+    <string name="brink_link_finding_show">शो छु तलाश गछान…</string>
+    <string name="brink_link_finding_youtube">YouTube शो छु तलाश गछान…</string>
+    <string name="brink_link_add">शामिल करव</string>
+    <string name="brink_link_open">खोलव</string>
+    <string name="brink_link_adding">शामिल गछान…</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_link_add_failed">यि लिंक गव न शामिल</string>
+    <string name="brink_link_not_followable">यि छु न तिथ लिंक यस Brink फ़ॉलो करिथ हेकि।</string>
+    <string name="brink_link_unreachable">तमि लिंकस पेठ छु न कीन्ह पढ़नि लायक़। तम छांडव तह दुबारा कोशिश करव।</string>
+    <string name="brink_link_offline">दुबारा जुड़व, पतह यि लिंक दुबारा कोशिश करव।</string>
+    <string name="brink_link_save_failed">Brink हेकि न यि फ़ॉलो सेव करिथ। दुबारा कोशिश करव।</string>
+    <string name="brink_feed_password_required">पासवर्ड ज़रूरी</string>
+    <string name="brink_feed_password_required_body">यि फ़ीड छिह पासवर्ड सान महफ़ूज़। पब्लिशरन दितिमच यूज़रनेम तह पासवर्ड सान साइन इन करव।</string>
+    <string name="brink_feed_password_sign_in">साइन इन करव</string>
+    <string name="brink_feed_password_title">यिमि फ़ीडस मंज़ साइन इन करव</string>
+    <string name="brink_feed_password_body">Brink छु यिम सिर्फ़ यथ फोनस पेठ रावान तह सिर्फ़ %1$sस छु पकनावान।</string>
+    <string name="brink_feed_password_username">यूज़रनेम</string>
+    <string name="brink_feed_password_password">पासवर्ड</string>
+    <string name="brink_feed_password_rejected">यस यूज़रनेम तह पासवर्ड गव न काम। यिमन छांडव तह दुबारा कोशिश करव।</string>
+    <string name="brink_feed_password_not_saved">Brink हेकि न पासवर्ड सेव करिथ। दुबारा कोशिश करव।</string>
+    <string name="brink_youtube_load_failed">यि YouTube लिंक गव न लोड</string>
+    <string name="brink_youtube_add_failed">यि YouTube शो गव न शामिल</string>
+    <string name="brink_youtube_daily_limit_title">YouTube शामिल करुन छु वक़्ती तौर न उपलब्ध</string>
+    <string name="brink_youtube_daily_limit">मेहरबानी करिथ पतह दुबारा कोशिश करव।</string>
+    <string name="brink_youtube_rate_limited">थोद वख़्तस मंज़ गइ YouTubeच बहुत ज़्यादह तलाश। कीन्ह मिनट इंतज़ार करव तह दुबारा कोशिश करव।</string>
+    <string name="brink_youtube_in_progress">Brink छु हुर तम यि शो तलाश करान। थोद वख़्त पतह दुबारा कोशिश करव।</string>
+    <string name="brink_youtube_not_found">लिंक छांडव या बियि YouTube चैनल लिंक पेस्ट करव।</string>
+    <string name="brink_youtube_unavailable_now">YouTube छु वक़्ती तौर न उपलब्ध। थोद वख़्त पतह दुबारा कोशिश करव।</string>
+    <string name="brink_youtube_offline">दुबारा जुड़व, पतह यि YouTube लिंक दुबारा कोशिश करव।</string>
+    <string name="brink_youtube_up_next_unsupported">YouTube वीडियो छिह पननिस सफ़स पेठ चलान, लिहाज़ा छिह न अप नेक्स्ट मंज़ शामिल गछिथ।</string>
+    <string name="brink_youtube_player_close">वीडियो बंद करव</string>
+    <string name="brink_youtube_player_error">यि वीडियो छु न Brink मंज़ चलनि हेकान।</string>
+    <string name="brink_youtube_player_open_app">YouTube मंज़ खोलव</string>
+    <string name="brink_search_top_result">सारनिय ठोस नतीजि</string>
+    <string name="brink_search_showing_for">“%1$s” ख़ातिर नतीजि छि हावनि यिवान</string>
+    <string name="brink_search_use_spelling">यि इस्तेमाल करव</string>
+    <string name="brink_design_search_more_shows">मज़ीद शो</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ Google ಲೈಬ್ರರಿ ಸಿಂಕ್ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="brink_car_sync_description">ನಿಮ್ಮ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು, ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು ಮತ್ತು ಆಲಿಸುವ ಪ್ರಗತಿಯನ್ನು ಸಿಂಕ್ ಮಾಡಲು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿರುವ ಅದೇ Google ಖಾತೆಯನ್ನು ಬಳಸಿ.</string>
+    <string name="brink_car_opml_link">OPML ಫೈಲ್‌ಗೆ HTTPS ಲಿಂಕ್</string>
+</resources>

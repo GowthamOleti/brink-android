@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_feedback_shake_title">फिडब्याक हो?</string>
+    <string name="brink_feedback_shake_body">नों माब्लाबो खालामगासिनो दं बेनि बारे Brink टिमखौ इमेल खालाम। नोंथांनि डिभाइस, एप बिल्ड आरो डायग्नोस्टिक्स फाइल नोंथांनि थाखाय बायनाय जायो। नों सेटिंस → मदद आरो फिडब्याकआव दिङनायखौ बन्द खालामनो हागोन।</string>
+    <string name="brink_feedback_send">फिडब्याक हो</string>
+    <string name="brink_feedback_email">फिडब्याक इमेल खालाम</string>
+    <string name="brink_feedback_email_summary">नोंथांनि डिभाइस, बिल्ड आरो डायग्नोस्टिक्सजों %1$s खौ लिर</string>
+    <string name="brink_feedback_shake_setting">फिडब्याक होनो थाखाय दिङ</string>
+    <string name="brink_feedback_shake_setting_summary">Brink खेवगासिनो समाव फोन दिङाब्ला टिमखौ इमेल जायो</string>
+    <string name="brink_feedback_no_mail_app">इमेल एप मोनाखै। %1$s खौ लिर</string>
+</resources>

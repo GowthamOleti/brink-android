@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_design_search_more_shows">รายการเพิ่มเติม</string>
+    <string name="brink_feed_password_body">Brink เก็บข้อมูลนี้ไว้ในโทรศัพท์เครื่องนี้เท่านั้น และส่งไปยัง %1$s เท่านั้น</string>
+    <string name="brink_feed_password_not_saved">Brink บันทึกรหัสผ่านไม่ได้ ลองอีกครั้ง</string>
+    <string name="brink_feed_password_password">รหัสผ่าน</string>
+    <string name="brink_feed_password_rejected">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง ตรวจสอบแล้วลองอีกครั้ง</string>
+    <string name="brink_feed_password_required">ต้องใช้รหัสผ่าน</string>
+    <string name="brink_feed_password_required_body">ฟีดนี้มีการป้องกันด้วยรหัสผ่าน ลงชื่อเข้าใช้ด้วยชื่อผู้ใช้และรหัสผ่านที่ผู้เผยแพร่ให้คุณ</string>
+    <string name="brink_feed_password_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="brink_feed_password_title">ลงชื่อเข้าใช้ฟีดนี้</string>
+    <string name="brink_feed_password_username">ชื่อผู้ใช้</string>
+    <string name="brink_link_add">เพิ่ม</string>
+    <string name="brink_link_add_failed">เพิ่มลิงก์นี้ไม่ได้</string>
+    <string name="brink_link_adding">กำลังเพิ่ม…</string>
+    <string name="brink_link_finding_show">กำลังค้นหารายการ…</string>
+    <string name="brink_link_finding_youtube">กำลังค้นหารายการ YouTube…</string>
+    <string name="brink_link_not_followable">ลิงก์นี้ดูเหมือนจะไม่ใช่ลิงก์ที่ Brink ติดตามได้</string>
+    <string name="brink_link_offline">เชื่อมต่ออีกครั้ง แล้วลองลิงก์นี้ใหม่</string>
+    <string name="brink_link_open">เปิด</string>
+    <string name="brink_link_save_failed">Brink บันทึกการติดตามนี้ไม่ได้ ลองอีกครั้ง</string>
+    <string name="brink_link_unreachable">ไม่พบเนื้อหาที่อ่านได้ที่ลิงก์นั้น ตรวจสอบแล้วลองอีกครั้ง</string>
+    <string name="brink_link_youtube_badge">YouTube</string>
+    <string name="brink_search_showing_for">แสดงผลลัพธ์สำหรับ “%1$s”</string>
+    <string name="brink_search_ticker_rss">เพิ่มลิงก์ RSS</string>
+    <string name="brink_search_ticker_shows">ค้นหารายการ</string>
+    <string name="brink_search_ticker_spoken">ค้นหารายการ เพิ่มลิงก์ RSS หรือเพิ่มลิงก์ YouTube</string>
+    <string name="brink_search_ticker_youtube">เพิ่มลิงก์ YouTube</string>
+    <string name="brink_search_top_result">ผลลัพธ์อันดับต้น</string>
+    <string name="brink_search_use_spelling">ใช้คำนี้</string>
+    <string name="brink_youtube_add_failed">เพิ่มรายการ YouTube นี้ไม่ได้</string>
+    <string name="brink_youtube_daily_limit">โปรดลองอีกครั้งภายหลัง</string>
+    <string name="brink_youtube_daily_limit_title">การเพิ่ม YouTube ไม่พร้อมใช้งานชั่วคราว</string>
+    <string name="brink_youtube_in_progress">Brink ยังค้นหารายการนี้อยู่ ลองอีกครั้งในอีกสักครู่</string>
+    <string name="brink_youtube_load_failed">โหลดลิงก์ YouTube นี้ไม่ได้</string>
+    <string name="brink_youtube_not_found">ตรวจสอบลิงก์ หรือวางลิงก์ช่อง YouTube อื่น</string>
+    <string name="brink_youtube_offline">เชื่อมต่ออีกครั้ง แล้วลองลิงก์ YouTube นี้ใหม่</string>
+    <string name="brink_youtube_player_close">ปิดวิดีโอ</string>
+    <string name="brink_youtube_player_error">วิดีโอนี้เล่นใน Brink ไม่ได้</string>
+    <string name="brink_youtube_player_open_app">เปิดใน YouTube</string>
+    <string name="brink_youtube_rate_limited">ค้นหา YouTube หลายครั้งเกินไปในเวลาสั้น ๆ รอสักสองสามนาทีแล้วลองอีกครั้ง</string>
+    <string name="brink_youtube_unavailable_now">YouTube ไม่พร้อมใช้งานชั่วคราว ลองอีกครั้งในอีกสักครู่</string>
+    <string name="brink_youtube_up_next_unsupported">วิดีโอ YouTube เล่นในหน้าของตัวเอง จึงเข้าคิวถัดไปไม่ได้</string>
+</resources>
