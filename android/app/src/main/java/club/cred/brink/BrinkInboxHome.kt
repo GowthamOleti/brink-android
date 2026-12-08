@@ -3,6 +3,9 @@ package club.cred.brink
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.graphics.shapes.Morph
 import androidx.compose.ui.res.stringResource
 
 import android.app.DownloadManager
@@ -721,25 +724,40 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
         if (hero.size > 1) {
             val motion = MaterialTheme.motionScheme
             val dotColors = MaterialTheme.colorScheme
-            Surface(
-                modifier = Modifier.padding(top = BrinkSpacing.space150),
-                shape = RoundedCornerShape(100.dp),
-                color = dotColors.surfaceContainerHigh,
+            val activeDot = Math.floorMod(carouselState.currentPage, hero.size)
+            val activeEpisode = hero[activeDot]
+            val activeShowUrl = remember(state.shows, activeEpisode.showId) {
+                state.shows.firstOrNull { it.id == activeEpisode.showId }?.artworkUrl.orEmpty()
+            }
+            val activeUrl = activeEpisode.artworkUrl.ifBlank { activeShowUrl }
+            val activeFallbackUrl = activeShowUrl.takeUnless { it == activeUrl }.orEmpty()
+            val activeEdgeTheme = rememberEdgeArtworkTheme(activeEpisode.artwork, activeUrl, activeFallbackUrl, holdKey = activeEpisode.id)
+            val activeTint = rememberEpisodePlayTint(activeEpisode.artwork, activeUrl, dotColors.background) ?: activeEdgeTheme.playColor
+            val indicatorShapes = remember { BrinkShapes.HeroIndicators }
+            Row(
+                Modifier.padding(top = BrinkSpacing.space150),
+                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space75),
-                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val activeDot = Math.floorMod(carouselState.currentPage, hero.size)
-                    repeat(hero.size) { dot ->
-                        val selected = dot == activeDot
-                        val width by animateDpAsState(if (selected) 18.dp else 6.dp, motion.fastSpatialSpec(), label = "Hero dot width")
-                        val fill by animateColorAsState(
-                            if (selected) dotColors.onSurface else dotColors.onSurfaceVariant.copy(alpha = .38f),
-                            motion.fastEffectsSpec(), label = "Hero dot color",
+                repeat(hero.size) { dot ->
+                    val selected = dot == activeDot
+                    val targetPolygon = indicatorShapes[dot % indicatorShapes.size]
+                    val dotSize by animateDpAsState(if (selected) 14.dp else 7.dp, motion.fastSpatialSpec(), label = "Hero dot size")
+                    val morphProgress by animateFloatAsState(if (selected) 1f else 0f, motion.fastSpatialSpec(), label = "Hero dot morph")
+                    val fill by animateColorAsState(
+                        if (selected) activeTint else dotColors.onSurfaceVariant.copy(alpha = .38f),
+                        motion.fastEffectsSpec(), label = "Hero dot color",
+                    )
+                    if (decorative) {
+                        val morph = remember(targetPolygon) { Morph(MaterialShapes.Circle, targetPolygon) }
+                        Box(
+                            Modifier.size(dotSize).graphicsLayer {
+                                this.shape = BrinkMorphShape(morph, morphProgress)
+                                clip = true
+                            }.background(fill),
                         )
-                        Box(Modifier.size(width = width, height = 6.dp).clip(RoundedCornerShape(3.dp)).background(fill))
+                    } else {
+                        Box(Modifier.size(dotSize).clip(if (selected) targetPolygon.toShape() else CircleShape).background(fill))
                     }
                 }
             }
@@ -853,24 +871,30 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                     Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
                         modifier = Modifier.fillMaxSize().graphicsLayer {
                             if (!decorative) return@graphicsLayer
-                            // Stronger iOS-style artwork parallax (both horizontal swipe and vertical Inbox scroll)
-                            // plus directional horizontal motion blur while swiping between slides.
+                            // Keep 100% of the square artwork uncropped at rest (no static zoom cropping the top),
+                            // and scale only as needed while swiping horizontally or scrolling vertically so parallax
+                            // never reveals empty edges.
                             val offset = pageOffset()
                             val absOffset = kotlin.math.abs(offset)
-                            val headroom = 0.18f
-                            scaleX = 1f + headroom
-                            scaleY = 1f + headroom
-                            val maxShiftX = size.width * (headroom * 0.5f)
-                            translationX = (offset * size.width * 0.24f).coerceIn(-maxShiftX, maxShiftX)
-                            val scrollY = if (listState != null && listState.firstVisibleItemIndex == 0) {
-                                listState.firstVisibleItemScrollOffset.toFloat()
-                            } else 0f
-                            val maxShiftY = size.height * (headroom * 0.5f)
-                            translationY = (scrollY * 0.42f).coerceIn(0f, maxShiftY)
+                            val scrollY = when {
+                                listState == null -> 0f
+                                listState.firstVisibleItemIndex == 0 -> listState.firstVisibleItemScrollOffset.toFloat()
+                                else -> size.height
+                            }
+                            val shiftX = offset * size.width * 0.14f
+                            val shiftY = (scrollY * 0.35f).coerceIn(0f, size.height * 0.22f)
+                            val scaleForX = if (size.width > 0f) (kotlin.math.abs(shiftX) * 2f) / size.width else 0f
+                            val scaleForY = if (size.height > 0f) (shiftY * 2f) / size.height else 0f
+                            val extraScale = maxOf(scaleForX, scaleForY)
+                            scaleX = 1f + extraScale
+                            scaleY = 1f + extraScale
+                            translationX = shiftX
+                            translationY = shiftY
                             if (android.os.Build.VERSION.SDK_INT >= 31) {
-                                // Soft normal blur while swiping between slides, razor sharp at rest.
+                                // Soft normal isotropic blur while swiping horizontally or scrolling vertically, razor sharp at rest.
                                 val swipeMotion = (1f - kotlin.math.abs(absOffset * 2f - 1f)).coerceIn(0f, 1f)
-                                val blurPx = swipeMotion * 6f * density
+                                val scrollMotion = if (size.height > 0f) (scrollY / (size.height * 0.55f)).coerceIn(0f, 1f) else 0f
+                                val blurPx = maxOf(swipeMotion * 6f * density, scrollMotion * 10f * density)
                                 renderEffect = if (blurPx > 0.5f) {
                                     android.graphics.RenderEffect.createBlurEffect(
                                         blurPx, blurPx, android.graphics.Shader.TileMode.CLAMP,

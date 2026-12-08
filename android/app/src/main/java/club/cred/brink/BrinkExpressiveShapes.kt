@@ -58,6 +58,11 @@ internal object BrinkShapes {
     /** Cover cut-outs on the Continue listening rail, cycled by position. */
     val ContinueCovers: List<RoundedPolygon> get() = listOf(MaterialShapes.Cookie9Sided, MaterialShapes.Clover4Leaf,
         MaterialShapes.Cookie4Sided, MaterialShapes.Sunny, MaterialShapes.Cookie6Sided)
+    /** Page indicators under the Inbox hero carousel; bold silhouettes that read clearly at small sizes. */
+    val HeroIndicators: List<RoundedPolygon> get() = listOf(
+        MaterialShapes.Cookie4Sided, MaterialShapes.Sunny, MaterialShapes.Clover4Leaf, MaterialShapes.Gem,
+        MaterialShapes.Cookie6Sided, MaterialShapes.SoftBurst, MaterialShapes.Flower, MaterialShapes.PuffyDiamond,
+    )
     /** Ranks one to five in a top-shows list. */
     val Ranks: List<RoundedPolygon> get() = listOf(MaterialShapes.Sunny, MaterialShapes.Cookie9Sided,
         MaterialShapes.Clover8Leaf, MaterialShapes.Flower, MaterialShapes.Puffy)
