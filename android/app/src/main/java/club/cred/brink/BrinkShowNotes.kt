@@ -2,7 +2,11 @@
 
 package club.cred.brink
 
+import android.text.SpannableString
+import android.text.style.URLSpan
+import android.text.util.Linkify
 import androidx.compose.ui.res.stringResource
+import androidx.core.text.util.LinkifyCompat
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -79,13 +83,31 @@ private fun EpisodeNotes(episode: Episode, onSeek: (Long) -> Unit) {
         } }
         val notes by produceState<AnnotatedString?>(null, html) {
             value = withContext(Dispatchers.Default) {
-                val annotated = AnnotatedString.fromHtml(PocketCastsShowNotes.convertTimesToLinks(html),
-                    linkStyles = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline)), linkInteractionListener = listener)
-                val first = annotated.text.indexOfFirst { !it.isWhitespace() }
-                if (first < 0) AnnotatedString("") else annotated.subSequence(first, annotated.text.indexOfLast { !it.isWhitespace() } + 1)
+                brinkShowNotesText(html, listener)
             }
         }
         if (notes == null) BrinkTextSkeleton(paragraphs = 2)
         else Text(notes!!, style = MaterialTheme.typography.bodyLarge)
     }
+}
+
+private val showNotesLinkStyle = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))
+
+internal fun brinkShowNotesText(html: String, onLink: LinkInteractionListener): AnnotatedString {
+    val parsed = AnnotatedString.fromHtml(PocketCastsShowNotes.convertTimesToLinks(html),
+        linkStyles = showNotesLinkStyle, linkInteractionListener = onLink)
+    val first = parsed.text.indexOfFirst { !it.isWhitespace() }
+    if (first < 0) return AnnotatedString("")
+    val notes = parsed.subSequence(first, parsed.text.indexOfLast { !it.isWhitespace() } + 1)
+    val plain = SpannableString(notes.text)
+    if (!LinkifyCompat.addLinks(plain, Linkify.WEB_URLS)) return notes
+    val builder = AnnotatedString.Builder(notes)
+    plain.getSpans(0, plain.length, URLSpan::class.java).forEach { webLink ->
+        val start = plain.getSpanStart(webLink)
+        val end = plain.getSpanEnd(webLink)
+        if (notes.getLinkAnnotations(start, end).isEmpty()) {
+            builder.addLink(LinkAnnotation.Url(webLink.url, showNotesLinkStyle, onLink), start, end)
+        }
+    }
+    return builder.toAnnotatedString()
 }

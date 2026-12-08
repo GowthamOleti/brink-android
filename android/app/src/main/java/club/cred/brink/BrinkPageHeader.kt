@@ -180,7 +180,7 @@ internal fun BrinkPushedPage(
     val background = MaterialTheme.colorScheme.background
     Column(modifier.fillMaxSize()) {
         MediumFlexibleTopAppBar(
-            // Keep the History controls out of the system bar independently of the collapsing layout.
+            // Keep the page controls out of the system bar independently of the collapsing layout.
             modifier = if (pinTopInset) Modifier.padding(top = topInset) else Modifier,
             title = { Text(title, Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis) },
             navigationIcon = { onBack?.let { Row(Modifier.padding(start = BrinkSpacing.space50)) { BrinkPageBack(it) } } },

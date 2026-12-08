@@ -1,7 +1,17 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -46,20 +56,13 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
         }
         BrinkSettingsAction(stringResource(R.string.brink_ui_refresh_all_artwork_d6b982), stringResource(R.string.brink_ui_download_podcast_and_episode_artwork_again_329756), BrinkSymbols.Refresh, enabled) { model.refreshArtwork() }
         val context = androidx.compose.ui.platform.LocalContext.current
-        var icon by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppIcons.current(context)) }
         if (android.os.Build.VERSION.SDK_INT >= 31) {
             var widgetColors by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkWidgetColors.enabled(context)) }
             BrinkSettingsSwitch(stringResource(R.string.brink_ui_wallpaper_colours_for_widgets_585c30), stringResource(R.string.brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97), widgetColors, enabled) { value ->
                 widgetColors = value; BrinkWidgetColors.set(context, value); BrinkPlayerWidgets.refresh(context)
             }
         }
-        val plusPaywall = LocalBrinkPlusPaywall.current
-        BrinkSettingsChoice(stringResource(R.string.brink_ui_app_icon_56244b), icon, BrinkAppIcon.entries, { it.label }, enabled) { value ->
-            // Alternate icons are Brink+; going back to the standard icon always works.
-            if (value != BrinkAppIcon.Default && !brinkPlusAllows(plusPaywall, BrinkPlusFeature.AppIcons)) return@BrinkSettingsChoice
-            BrinkAppIcons.apply(context, value); icon = value
-            model.message(R.string.brink_msg_your_launcher_may_take_a_moment_to_show_52eec9)
-        }
+        BrinkAppIconSetting(enabled, model)
     }
     if ("library" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_library_dc20b3)) {
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_show_archived_episodes_3ddea7), stringResource(R.string.brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b), settings.showArchived, enabled) { value ->
@@ -122,10 +125,64 @@ private fun BrinkBottomPlayerPreview(style: BrinkBottomPlayerStyle) {
     }
 }
 
+@Composable
+private fun BrinkAppIconSetting(enabled: Boolean, model: BrinkViewModel) {
+    val context = LocalContext.current
+    val paywall = LocalBrinkPlusPaywall.current
+    var current by remember { mutableStateOf(BrinkAppIcons.current(context)) }
+    var open by rememberSaveable { mutableStateOf(false) }
+    val title = stringResource(R.string.brink_ui_app_icon_56244b)
+    BrinkSettingsAction(title, brinkUiLabel(current.label), BrinkSymbols.Palette, enabled) { open = true }
+    if (open) BrinkAppIconPicker(title, current, { open = false }) { chosen ->
+        if (chosen != BrinkAppIcon.Default && !brinkPlusAllows(paywall, BrinkPlusFeature.AppIcons)) {
+            open = false
+            return@BrinkAppIconPicker
+        }
+        BrinkAppIcons.apply(context, chosen)
+        current = chosen
+        model.message(R.string.brink_msg_your_launcher_may_take_a_moment_to_show_52eec9)
+    }
+}
+
+@Composable
+private fun BrinkAppIconPicker(title: String, current: BrinkAppIcon, onDismiss: () -> Unit,
+    onChoose: (BrinkAppIcon) -> Unit) {
+    val context = LocalContext.current
+    val size = 48.dp
+    val pixels = with(LocalDensity.current) { size.roundToPx() }
+    val feedback = LocalBrinkFeedback.current
+    BrinkBottomSheet(title, onDismiss) { dismiss ->
+        Column(Modifier.fillMaxWidth().selectableGroup()) {
+            BrinkAppIcon.entries.forEach { option ->
+                val selected = option == current
+                val artwork = remember(context, option, pixels) {
+                    requireNotNull(context.getDrawable(option.artwork)).toBitmap(pixels, pixels).asImageBitmap()
+                }
+                ListItem(
+                    selected = selected,
+                    onClick = {
+                        if (!selected) {
+                            feedback(BrinkHaptic.Selection)
+                            onChoose(option)
+                        }
+                        dismiss()
+                    },
+                    leadingContent = { Image(artwork, contentDescription = null, Modifier.size(size)) },
+                    trailingContent = { RadioButton(selected = selected, onClick = null) },
+                    modifier = Modifier.heightIn(min = 64.dp).semantics { role = Role.RadioButton },
+                    content = { Text(brinkUiLabel(option.label)) },
+                )
+            }
+        }
+    }
+}
+
 /** Pocket Casts app icons: one launcher alias enabled at a time; the activity itself never changes. */
-enum class BrinkAppIcon(val label: String, val alias: String) {
-    Default("Brink orange", "club.cred.brink.LauncherDefault"), Black("Black", "club.cred.brink.LauncherBlack"),
-    White("White", "club.cred.brink.LauncherWhite"), Graphite("Graphite", "club.cred.brink.LauncherGraphite");
+enum class BrinkAppIcon(val label: String, val alias: String, @DrawableRes val artwork: Int) {
+    Default("Brink orange", "club.cred.brink.LauncherDefault", R.mipmap.ic_launcher),
+    Black("Black", "club.cred.brink.LauncherBlack", R.mipmap.ic_launcher_black),
+    White("White", "club.cred.brink.LauncherWhite", R.mipmap.ic_launcher_white),
+    Graphite("Graphite", "club.cred.brink.LauncherGraphite", R.mipmap.ic_launcher_graphite),
 }
 
 internal object BrinkAppIcons {

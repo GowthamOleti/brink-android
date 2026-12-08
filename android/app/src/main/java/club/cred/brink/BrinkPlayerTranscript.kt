@@ -4,8 +4,6 @@ package club.cred.brink
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -37,21 +35,19 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import android.app.DownloadManager
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
@@ -145,21 +141,12 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     val matchesByParagraph = remember(found) { found?.matches.orEmpty().groupBy { it.paragraph } }
     var searchBounds by remember(selectedMatch) { mutableStateOf<TranscriptSearchBounds?>(null) }
     val livePosition = LocalBrinkPlaybackPosition.current
-    // Word sweeps are decorative: constrained phones and Remove animations light each word as it starts instead.
-    val decorative = rememberBrinkDeviceProfile().decorativeEffects
-    val motion by produceState(true) {
-        val scale = coroutineContext[MotionDurationScale] ?: return@produceState
-        snapshotFlow { scale.scaleFactor > 0f }.collect { value = it }
-    }
-    val sweep = decorative && motion && (ready?.lines?.size ?: 0) > 0
-    // The playhead is written often but read only by derived highlight state and the active paragraph's draw pass.
+    // The playhead is read only by the highlight state and the active paragraph's draw pass.
     val playhead = remember(episode.id) { mutableLongStateOf(-1L) }
-    LaunchedEffect(ready, episode.id, state.playing, state.speed, sweep) {
+    LaunchedEffect(ready, episode.id, state.playing, state.speed) {
         val timed = ready?.takeIf { it.timed }
         if (timed == null) { playhead.longValue = -1L; return@LaunchedEffect }
         fun sample() = model.transcriptPlaybackPosition(episode.id).also { playhead.longValue = it }
-        // A sweep samples every frame, so a seek or a trimmed silence shows on the next frame, not the next tick.
-        if (state.playing && sweep) while (true) { sample(); withFrameMillis { } }
         val speed = state.speed.coerceIn(.5f, 5f)
         // Clock updates and seeks restart the cue timer, including after buffering.
         snapshotFlow { livePosition.value }.collectLatest {
@@ -359,7 +346,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                         TranscriptParagraph(ready, paragraph,
                             activeCue = if (activeCue >= 0 && paragraph.phrases.any { it.cueIndex == activeCue }) activeCue else -1,
                             activeLine = if (activeLine >= 0 && ready.lines.paragraph(activeLine) == paragraph.index) activeLine else -1,
-                            playhead = playhead, sweep = sweep,
+                            playhead = playhead,
                             onFocusBounds = { bounds -> if (bounds.paragraph == activeParagraph) focusBounds = bounds },
                             searchMatches = matchesByParagraph[paragraph.index].orEmpty(), selectedMatch = selectedMatch,
                             onSearchBounds = { searchBounds = it }, seek = { start -> feedback(BrinkHaptic.Selection); model.seek(start) })
@@ -414,60 +401,48 @@ private fun DeviceTranscriptProgress(phase: BrinkDeviceTranscriptPhase, label: S
     }
 }
 
-/**
- * One paragraph, laid out once in the reading tone. Playback only redraws the spoken overlay: a whole publisher cue,
- * or the active line's spoken words with a soft front sweeping through the word being said. The paragraph is never
- * rebuilt or re-laid out per word, and only the paragraph holding the active line redraws while it plays.
- */
+private val transcriptSeekStyle = TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.None))
+
+/** Link annotations keep accessibility and tap-to-seek while the glyphs use the reading foreground. */
+internal fun brinkTranscriptText(paragraph: BrinkTranscriptParagraph, searchMatches: List<BrinkTranscriptMatch>,
+    matchBackground: Color, seek: (Long) -> Unit): AnnotatedString = buildAnnotatedString {
+    paragraph.phrases.forEachIndexed { index, phrase ->
+        if (index > 0) append(' ')
+        val start = phrase.startMs
+        if (start == null) append(phrase.text)
+        else withLink(LinkAnnotation.Clickable("transcript:${phrase.cueIndex}", styles = transcriptSeekStyle,
+            linkInteractionListener = LinkInteractionListener { seek(start) })) { append(phrase.text) }
+    }
+    searchMatches.forEach { match ->
+        addStyle(SpanStyle(background = matchBackground), match.start, match.endExclusive)
+    }
+}
+
+internal fun brinkTranscriptForegrounds(background: Color): Pair<Color, Color> {
+    val current = if (BrinkArtworkTones.contrast(background, Color.White) >=
+        BrinkArtworkTones.contrast(background, Color.Black)) Color.White else Color.Black
+    val muted = BrinkArtworkTones.actionFill(background, lerp(background, current, .22f), 4.5f)
+    return muted to current
+}
+
 @Composable
 private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: BrinkTranscriptParagraph, activeCue: Int, activeLine: Int,
-    playhead: LongState, sweep: Boolean, onFocusBounds: (TranscriptFocusBounds) -> Unit,
+    playhead: LongState, onFocusBounds: (TranscriptFocusBounds) -> Unit,
     searchMatches: List<BrinkTranscriptMatch>, selectedMatch: BrinkTranscriptMatch?,
     onSearchBounds: (TranscriptSearchBounds) -> Unit, seek: (Long) -> Unit) {
     val seekNow by rememberUpdatedState(seek)
     val focusNow by rememberUpdatedState(onFocusBounds)
     val searchNow by rememberUpdatedState(onSearchBounds)
-    val colors = MaterialTheme.colorScheme
-    // Phrases away from playback stay dimmed but readable on any artwork: at least 3:1 against the panel (a fixed
-    // 22% ink was about 1.7:1). Full 4.5:1 would make them match the active phrase on mid-tone covers, where ink
-    // itself is barely above that. Colour alone marks spoken text; a bolder weight reflowed the paragraph.
-    val inactive = remember(colors) {
-        BrinkArtworkTones.actionFill(colors.background, lerp(colors.background, colors.onSurface, .22f), 3f)
-    }
-    val ink = colors.onSurface
-    // No colour spans: the overlay repaints this same layout in ink, and a span colour would override it.
-    val text = remember(paragraph, searchMatches) {
-        buildAnnotatedString {
-            paragraph.phrases.forEachIndexed { index, phrase ->
-                if (index > 0) append(' ')
-                val start = phrase.startMs
-                if (start != null) {
-                    withLink(LinkAnnotation.Clickable("transcript:${phrase.cueIndex}",
-                        linkInteractionListener = LinkInteractionListener { seekNow(start) })) { append(phrase.text) }
-                } else append(phrase.text)
-            }
-            // Underlines keep the spoken-text colour readable and avoid boxed highlights.
-            searchMatches.forEach { match ->
-                addStyle(SpanStyle(textDecoration = TextDecoration.Underline), match.start, match.endExclusive)
-            }
-        }
+    val background = MaterialTheme.colorScheme.background
+    val (inactive, current) = remember(background) { brinkTranscriptForegrounds(background) }
+    val text = remember(paragraph, searchMatches, current) {
+        brinkTranscriptText(paragraph, searchMatches, current.copy(alpha = .16f)) { seekNow(it) }
     }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val cueRange = remember(paragraph, activeCue) { paragraph.phraseRange(activeCue) }
     val lines = document.lines
-    // A line heard to its end fades back to the reading tone rather than switching off.
-    val fade = remember { Animatable(0f) }
-    // Line numbers belong to one document; a replaced cue list starts over rather than fading a stale index.
-    var fadingLine by remember(document) { mutableIntStateOf(-1) }
-    val shownLine = remember(document) { intArrayOf(activeLine) }
-    LaunchedEffect(activeLine) {
-        val previous = shownLine[0]
-        shownLine[0] = activeLine
-        if (!sweep || previous < 0 || previous == activeLine) return@LaunchedEffect
-        // A seek back switches the line off at once; only a finished line fades.
-        if (transcriptTime(playhead.longValue) < lines.endMs(previous)) return@LaunchedEffect
-        fadingLine = previous
-        try { fade.snapTo(1f); fade.animateTo(0f, tween(220)) } finally { if (fadingLine == previous) fadingLine = -1 }
+    val spokenRange by remember(lines, activeLine, playhead) {
+        derivedStateOf { if (activeLine < 0) null else lines.spokenRange(activeLine, transcriptTime(playhead.longValue)) }
     }
     LaunchedEffect(layout, activeLine, activeCue) {
         val measured = layout ?: return@LaunchedEffect
@@ -482,81 +457,18 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
         searchNow(TranscriptSearchBounds(match, measured.getLineTop(measured.getLineForOffset(match.start)),
             measured.getLineBottom(measured.getLineForOffset(match.endExclusive - 1))))
     }
-    val feather = with(LocalDensity.current) { 20.dp.toPx() }
     SelectionContainer {
         Text(text, color = inactive, style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.fillMaxWidth().drawWithCache {
                 val measured = layout
-                val length = measured?.layoutInput?.text?.length ?: 0
-                fun path(range: IntRange): Path? = measured?.takeIf { range.first >= 0 && range.last < length && !range.isEmpty() }
-                    ?.getPathForRange(range.first, range.last + 1)
-                val cuePath = cueRange?.let(::path)
-                var fadePathLine = -1; var fadePath: Path? = null
-                val front = TranscriptWordFront()
+                val range = spokenRange ?: cueRange
+                val path = if (measured != null && range != null && range.last < text.length)
+                    measured.getPathForRange(range.first, range.last + 1) else null
                 onDrawWithContent {
                     drawContent()
-                    if (measured == null) return@onDrawWithContent
-                    cuePath?.let { clipPath(it) { drawText(measured, color = ink) } }
-                    val fading = fadingLine
-                    if (fading >= 0 && lines.paragraph(fading) == paragraph.index) {
-                        if (fading != fadePathLine) { fadePathLine = fading; fadePath = path(lines.range(fading)) }
-                        val alpha = fade.value
-                        if (alpha > 0f) fadePath?.let { clipPath(it) { drawText(measured, color = ink, alpha = alpha) } }
-                    }
-                    if (activeLine < 0) return@onDrawWithContent
-                    // The only per-frame read: the active paragraph alone redraws while a line plays.
-                    val time = transcriptTime(playhead.longValue)
-                    val word = lines.spokenWord(activeLine, time)
-                    if (word < 0) return@onDrawWithContent
-                    front.locate(measured, lines, activeLine, word, ::path)
-                    front.spoken?.let { clipPath(it) { drawText(measured, color = ink) } }
-                    val progress = if (sweep) lines.wordProgress(word, time) else 1f
-                    val wrapped = front.wrapped
-                    when {
-                        progress <= 0f -> Unit
-                        wrapped != null -> clipPath(wrapped) { drawText(measured, color = ink) }
-                        progress >= 1f -> clipRect(front.left, front.top, front.right, front.bottom) { drawText(measured, color = ink) }
-                        else -> {
-                            // The front travels its own width past the word, so the last glyph lands fully lit.
-                            val travel = progress * (front.right - front.left + feather)
-                            val clear = ink.copy(alpha = 0f)
-                            val brush = if (front.rtl) Brush.horizontalGradient(listOf(ink, clear), front.right - travel + feather, front.right - travel)
-                                else Brush.horizontalGradient(listOf(ink, clear), front.left + travel - feather, front.left + travel)
-                            clipRect(front.left, front.top, front.right, front.bottom) { drawText(measured, brush = brush) }
-                        }
-                    }
+                    if (measured != null && path != null) clipPath(path) { drawText(measured, color = current) }
                 }
             },
             onTextLayout = { layout = it })
-    }
-}
-
-/** Geometry of the word being spoken and the line's words before it, rebuilt only when the word changes. */
-private class TranscriptWordFront {
-    private var line = -1
-    private var word = -1
-    var spoken: Path? = null; private set
-    var wrapped: Path? = null; private set
-    var left = 0f; private set
-    var right = 0f; private set
-    var top = 0f; private set
-    var bottom = 0f; private set
-    var rtl = false; private set
-
-    fun locate(layout: TextLayoutResult, lines: BrinkTranscriptLines, line: Int, word: Int, path: (IntRange) -> Path?) {
-        if (line == this.line && word == this.word) return
-        this.line = line; this.word = word
-        val lineStart = lines.range(line).first
-        val start = lines.wordOffset(word)
-        val end = start + lines.wordLength(word)
-        spoken = if (start > lineStart) path(lineStart until start) else null
-        wrapped = null
-        if (end > layout.layoutInput.text.length || end <= start) { left = 0f; right = 0f; return }
-        val first = layout.getLineForOffset(start)
-        if (first != layout.getLineForOffset(end - 1)) { wrapped = path(start until end); return }
-        val a = layout.getBoundingBox(start); val b = layout.getBoundingBox(end - 1)
-        left = minOf(a.left, b.left); right = maxOf(a.right, b.right)
-        top = layout.getLineTop(first); bottom = layout.getLineBottom(first)
-        rtl = layout.getBidiRunDirection(start) == ResolvedTextDirection.Rtl
     }
 }
