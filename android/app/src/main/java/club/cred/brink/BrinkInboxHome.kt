@@ -862,7 +862,7 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                             style = MaterialTheme.typography.labelLarge,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, color = secondaryInk,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        Text(episode.title, style = MaterialTheme.typography.titleLargeEmphasized,
+                        Text(episode.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                             maxLines = 2, overflow = TextOverflow.Ellipsis, color = primaryInk,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }
