@@ -27,6 +27,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -169,7 +170,10 @@ private fun BrinkAppIconPicker(title: String, current: BrinkAppIcon, onDismiss: 
                     },
                     leadingContent = { Image(artwork, contentDescription = null, Modifier.size(size)) },
                     trailingContent = { RadioButton(selected = selected, onClick = null) },
-                    modifier = Modifier.heightIn(min = 64.dp).semantics { role = Role.RadioButton },
+                    modifier = Modifier.heightIn(min = 64.dp).semantics {
+                        role = Role.RadioButton
+                        this.selected = selected
+                    },
                     content = { Text(brinkUiLabel(option.label)) },
                 )
             }
