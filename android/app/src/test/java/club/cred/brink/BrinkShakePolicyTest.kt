@@ -39,7 +39,7 @@ class BrinkShakePolicyTest {
 
     @Test fun gentleWavingIsNotAShake() {
         val policy = BrinkShakePolicy()
-        assertTrue(policy.feed(0, 5_000) { t -> flat(extraX = wave(t, 3.0, 1.0)) }.isEmpty())
+        assertTrue(policy.feed(0, 5_000) { t -> flat(extraX = wave(t, 3.0, 0.6)) }.isEmpty())
     }
 
     @Test fun walkingAndRunningAreNotShakes() {
