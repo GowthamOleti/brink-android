@@ -58,31 +58,44 @@ internal object BrinkFeedbackMail {
     }
 
     /**
-     * The mail app with the message drafted. With [attachment] (the diagnostics file) it is a send to email apps only,
-     * carrying the file; without one, a plain mailto.
+     * The mail app with the message drafted. With [attachment] (the diagnostics file), targets the user's email
+     * app directly with ACTION_SEND so Gmail and other mail clients always attach EXTRA_STREAM reliably.
      */
     fun intent(context: Context, attachment: File? = null): Intent {
         val device = deviceName()
         val subject = subject(device)
         val body = body(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toLong(), BuildConfig.BUILD_TYPE, device,
             Build.VERSION.RELEASE.orEmpty(), Build.VERSION.SDK_INT, Locale.getDefault().toLanguageTag())
-        // Some mail apps read the mailto query, others only the extras; both carry the same text.
         val mailto = Uri.parse("mailto:$ADDRESS?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}")
-        val intent = if (attachment == null) Intent(Intent.ACTION_SENDTO, mailto) else {
-            val uri = FileProvider.getUriForFile(context, context.packageName + ".shares", attachment)
-            Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                clipData = ClipData.newRawUri(attachment.name, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                // Only email apps, not every app that takes a text file.
-                selector = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+        if (attachment == null) {
+            return Intent(Intent.ACTION_SENDTO, mailto)
+                .putExtra(Intent.EXTRA_EMAIL, arrayOf(ADDRESS))
+                .putExtra(Intent.EXTRA_SUBJECT, subject)
+                .putExtra(Intent.EXTRA_TEXT, body)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        val uri = FileProvider.getUriForFile(context, context.packageName + ".shares", attachment)
+        val mailApps = context.packageManager.queryIntentActivities(
+            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), 0
+        ).mapNotNull { it.activityInfo?.packageName }.distinct()
+        val preferredMail = context.packageManager.resolveActivity(
+            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY
+        )?.activityInfo?.packageName?.takeIf { it in mailApps } ?: mailApps.firstOrNull()
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_EMAIL, arrayOf(ADDRESS))
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            putExtra(Intent.EXTRA_TEXT, body)
+            putExtra(Intent.EXTRA_STREAM, uri)
+            clipData = ClipData.newRawUri(attachment.name, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (preferredMail != null) {
+                setPackage(preferredMail)
+                runCatching { context.grantUriPermission(preferredMail, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             }
         }
-        return intent.putExtra(Intent.EXTRA_EMAIL, arrayOf(ADDRESS))
-            .putExtra(Intent.EXTRA_SUBJECT, subject)
-            .putExtra(Intent.EXTRA_TEXT, body)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return if (preferredMail != null) send
+        else Intent.createChooser(send, context.getString(R.string.brink_feedback_email)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
     /**
