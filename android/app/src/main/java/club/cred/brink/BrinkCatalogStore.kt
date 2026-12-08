@@ -360,11 +360,14 @@ internal object BrinkCatalogStore {
     fun containsEpisode(context: Context, id: String, excludeLocalFiles: Boolean = true): Boolean =
         reference(context, id)?.let { !excludeLocalFiles || it.getString("showId") != "local-files" } ?: false
 
-    /** Resolve one owner per requested episode without decoding previews or episode bodies. */
+    /** Resolve owners without decoding previews or episode bodies. */
+    fun episodeShowId(context: Context, id: String): String? =
+        reference(context, id)?.getString("showId")
+
     fun episodeShowIds(context: Context, ids: Set<String>, checkCurrent: () -> Unit): Sequence<String> =
         ids.asSequence().mapNotNull { id ->
             checkCurrent()
-            reference(context, id)?.getString("showId")
+            episodeShowId(context, id)
         }
 
     fun preview(context: Context, id: String): Episode? = BrinkStorage.transaction(context) {

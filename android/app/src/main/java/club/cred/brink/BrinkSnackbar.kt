@@ -1,13 +1,44 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import android.content.Context
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+
+internal fun BrinkNotice.downloadAdded(): Boolean = (parts.singleOrNull() as? BrinkNotice.Text)?.text in setOf(
+    R.string.brink_msg_download_added_cb2f53, R.string.brink_msg_download_added_using_mobile_data_if_need_2da577,
+)
+
+private data class BrinkDownloadSnackbarVisuals(override val message: String) : SnackbarVisuals {
+    override val actionLabel: String? = null
+    override val withDismissAction: Boolean = false
+    override val duration: SnackbarDuration = SnackbarDuration.Short
+}
+
+internal suspend fun SnackbarHostState.showNotice(notice: BrinkNotice, context: Context) {
+    val message = notice.resolve(context)
+    if (notice.downloadAdded()) showSnackbar(BrinkDownloadSnackbarVisuals(message))
+    else showSnackbar(message)
+}
+
+internal data class BrinkDownloadSnackbarColors(val container: Color, val ink: Color, val outline: Color)
+
+internal fun brinkDownloadSnackbarColors(inverseSurface: Color): BrinkDownloadSnackbarColors {
+    val dark = inverseSurface.luminance() < .5f
+    return BrinkDownloadSnackbarColors(
+        container = if (dark) Color(0xFF303030) else Color(0xFFF2F2F2),
+        ink = if (dark) Color.White else Color.Black,
+        outline = Color(0xFF8A8A8A),
+    )
+}
 
 @Composable
 internal fun BrinkSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
@@ -16,11 +47,14 @@ internal fun BrinkSnackbarHost(state: SnackbarHostState, modifier: Modifier = Mo
 
     SnackbarHost(state, modifier) { data ->
         val label = data.visuals.actionLabel
+        val shape = MaterialTheme.shapes.extraLarge
+        val download = if (data.visuals is BrinkDownloadSnackbarVisuals) brinkDownloadSnackbarColors(colors.inverseSurface) else null
         Snackbar(
-            modifier = Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100),
-            shape = MaterialTheme.shapes.extraLarge,
-            containerColor = colors.inverseSurface,
-            contentColor = colors.inverseOnSurface,
+            modifier = Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100)
+                .then(if (download == null) Modifier else Modifier.border(1.dp, download.outline, shape)),
+            shape = shape,
+            containerColor = download?.container ?: colors.inverseSurface,
+            contentColor = download?.ink ?: colors.inverseOnSurface,
             actionOnNewLine = largeText,
             action = label?.let {
                 {

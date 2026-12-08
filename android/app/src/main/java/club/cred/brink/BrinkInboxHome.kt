@@ -66,6 +66,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -159,15 +160,42 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         catch (_: Exception) { /* Keep the last snapshot while a new catalog version is published. */ }
     }
     val releases = releaseSnapshot.orEmpty()
+    val listState = rememberLazyListState()
+    var rankedHero by remember { mutableStateOf(BrinkInboxMemory.hero) }
+    val heroIds = remember(rankedHero) { rankedHero.map(Episode::id) }
+    val carouselState = rememberCarouselState { heroIds.size }
+    suspend fun awaitHeroIdle() {
+        snapshotFlow { !listState.isScrollInProgress && !carouselState.isScrollInProgress }.first { it }
+    }
+
+    // Sample listening on Inbox entry and refresh, rather than reranking as playback writes checkpoints.
+    val carouselHistory = remember(model, state.loaded, state.restoring, state.lastRefreshAt) { state.history }
+    val affinity by produceState<Map<String, Int>?>(null, model, state.loaded, state.restoring, state.catalogVersion,
+        state.followed, settings.hiddenShows, carouselHistory, state.liked, today) {
+        if (!state.loaded || state.restoring) return@produceState
+        try {
+            value = if (carouselHistory.isEmpty() || state.followed.isEmpty()) emptyMap() else model.readCatalog { app, check ->
+                BrinkInboxPolicy.carouselAffinity(carouselHistory, state.liked, state.followed, settings.hiddenShows, now) { id ->
+                    check()
+                    BrinkCatalogStore.episodeShowId(app, id)
+                }
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { if (value == null) value = emptyMap() }
+    }
+
     // True once the carousel has been ranked from real releases. Until then the rail holds its place with a
     // skeleton: Continue listening used to load first and the carousel then pushed it down when ranking finished.
     var heroRanked by remember { mutableStateOf(BrinkInboxMemory.hero.isNotEmpty()) }
-    val rankedHero by produceState(BrinkInboxMemory.hero, releases, state.followed, state.catalogVersion,
-        state.completed, state.archived, now, settings.hiddenShows, priorities, settings.showFeaturedEpisodes) {
-        if (!settings.showFeaturedEpisodes) return@produceState
+    LaunchedEffect(releaseSnapshot, state.followed, state.catalogVersion, state.restoring,
+        state.completed, state.archived, now, settings.hiddenShows, priorities, affinity, settings.showFeaturedEpisodes) {
+        if (!settings.showFeaturedEpisodes) return@LaunchedEffect
+        val showAffinity = affinity ?: return@LaunchedEffect
+        if (releaseSnapshot == null || state.restoring) return@LaunchedEffect
         try {
-            value = if (releases.isEmpty()) emptyList() else model.readCatalog { app, check ->
+            val ranked = if (releases.isEmpty()) emptyList() else model.readCatalog { app, check ->
                 BrinkInboxPolicy.carousel(releases, state.completed, now, state.archived, settings.hiddenShows, priorities,
+                    affinity = showAffinity,
                     olderAlternatives = { represented ->
                         state.shows.asSequence().map(Show::id).filter {
                             it in state.followed && it != "local-files" && it !in represented && it !in settings.hiddenShows
@@ -179,6 +207,10 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                             }
                     }, checkActive = check)
             }
+            if (ranked != rankedHero) {
+                awaitHeroIdle()
+                rankedHero = ranked
+            }
             if (releases.isNotEmpty()) heroRanked = true
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* A new catalog snapshot restarts the ranking. */ }
@@ -187,10 +219,10 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     // Releases not read yet, or read but not yet ranked. An empty release window settles to no carousel.
     val heroLoading = settings.showFeaturedEpisodes && hero.isEmpty() && !heroRanked &&
         state.followed.isNotEmpty() && releaseSnapshot?.isEmpty() != true
-    val heroIds = remember(hero) { hero.map(Episode::id) }
-    val carouselState = rememberCarouselState { heroIds.size }
     var centeredHeroId by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(heroIds, carouselState, playerEpisodeId) {
+        if (heroIds.isEmpty()) return@LaunchedEffect
+        awaitHeroIdle()
         val index = BrinkInboxPolicy.carouselSelectionIndex(heroIds, playerEpisodeId, centeredHeroId, carouselState.currentItem)
             ?: return@LaunchedEffect
         // Set the anchor before scrolling. If the rail is offscreen, scrolling can wait for its first layout.
@@ -289,7 +321,6 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     // Not keyed on the followed set: following a show elsewhere cut a long Home list back to 80 rows, and the
     // saved scroll position past them was lost.
     var visibleCount by rememberSaveable(scope, facet, refinement, settings.grouping, settings.sort) { mutableIntStateOf(80) }
-    val listState = rememberLazyListState()
     val backdrop = LocalBrinkHomeBackdrop.current
     DisposableEffect(backdrop, listState) {
         backdrop?.attach(listState)
@@ -674,8 +705,8 @@ private fun Modifier.heroSideCardTap(active: Boolean, onTap: () -> Unit): Modifi
     }
 
 internal object BrinkHeroReveal {
-    /** The first few pixels absorb mask jitter; text then appears with the widening card. */
-    fun alpha(expansion: Float): Float = ((expansion - .06f) / .54f).coerceIn(0f, 1f)
+    /** Side-peek cards stay cleanly artwork-only at rest; text fades in once the card expands toward the centre. */
+    fun alpha(expansion: Float): Float = ((expansion - .35f) / .45f).coerceIn(0f, 1f)
 }
 
 @Composable

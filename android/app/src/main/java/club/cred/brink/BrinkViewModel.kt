@@ -1109,10 +1109,13 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     private var clipPreview: BrinkClipPreview? = null
     /** Plays the selected range once in its own player; the main player is paused and its episode, queue and resume point stay as they were. */
-    fun previewClip(episode: Episode, startMs: Long, endMs: Long) {
-        if (startMs < 0 || endMs <= startMs) return
+    internal fun previewClip(episode: Episode, startMs: Long, endMs: Long, onState: (BrinkClipPreviewState) -> Unit = {}) {
+        if (startMs < 0 || endMs <= startMs) {
+            onState(BrinkClipPreviewState.Failed)
+            return
+        }
         controller?.takeIf { it.playWhenReady }?.pause()
-        (clipPreview ?: BrinkClipPreview(getApplication()).also { clipPreview = it }).play(episode, startMs, endMs)
+        (clipPreview ?: BrinkClipPreview(getApplication()).also { clipPreview = it }).play(episode, startMs, endMs, onState)
     }
     fun stopClipPreview() { clipPreview?.stop() }
     /** Loaded on demand when the stats sheet opens; never polled or kept in BrinkState. */

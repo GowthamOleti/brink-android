@@ -150,12 +150,12 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         } else AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
             enter = when {
                 openingBounds != null -> EnterTransition.None
-                zoomFrom != null -> slideInVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeIn(motion.fastEffectsSpec())
+                zoomFrom != null -> slideInVertically(motion.defaultSpatialSpec()) { playerLiftPx } + fadeIn(motion.defaultEffectsSpec())
                 else -> slideInHorizontally(enterSlide) { pageOffset } + fadeIn(enterFade)
             },
             exit = when {
                 openingBounds != null -> ExitTransition.None
-                zoomFrom != null -> slideOutVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeOut(motion.fastEffectsSpec())
+                zoomFrom != null -> slideOutVertically(motion.defaultSpatialSpec()) { playerLiftPx } + fadeOut(motion.defaultEffectsSpec())
                 else -> slideOutHorizontally(exitSlide) { pageOffset } + fadeOut(exitFade)
             }) {
             val page: @Composable (Modifier) -> Unit = { modifier ->
@@ -179,7 +179,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
             if (openingBounds == null) page(Modifier.fillMaxSize())
             else {
                 val progress by transition.animateFloat(
-                    transitionSpec = { motion.defaultSpatialSpec() }, label = "Player zoom"
+                    transitionSpec = { motion.slowSpatialSpec() }, label = "Player zoom"
                 ) { if (it == EnterExitState.Visible) 1f else 0f }
                 var origin by remember { mutableStateOf(Offset.Unspecified) }
                 Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.localToScreen(Offset.Zero) }) {

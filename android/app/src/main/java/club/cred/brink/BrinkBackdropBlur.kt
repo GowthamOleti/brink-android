@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -52,6 +53,10 @@ internal object BrinkBackdropBlurPolicy {
 
     fun canSample(enabled: Boolean, ownerWindow: Any?, currentWindow: Any?): Boolean =
         enabled && ownerWindow != null && ownerWindow === currentWindow
+
+    /** Only critical foreground pressure turns off blur; routine background or moderate trims keep it on. */
+    fun disablesOnTrimMemory(level: Int): Boolean =
+        level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL
 }
 
 @Stable
@@ -104,7 +109,7 @@ internal fun rememberBrinkBackdropBlurState(): BrinkBackdropBlurState {
             override fun onConfigurationChanged(newConfig: Configuration) = Unit
             override fun onLowMemory() { state.memoryPressure = true }
             override fun onTrimMemory(level: Int) {
-                if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN && level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+                if (BrinkBackdropBlurPolicy.disablesOnTrimMemory(level)) {
                     state.memoryPressure = true
                 }
             }
@@ -158,9 +163,16 @@ internal fun Modifier.brinkFrostedSurface(shape: Shape, tint: Color): Modifier {
     val clipped = clip(shape)
     if (!backdropAvailable(state)) return clipped.background(tint.copy(alpha = 1f))
     val input = remember(state) { HazeInput.Sources(state.haze, retention = HazeSourceRetention.ClearWhenUnavailable) }
-    val style = remember { HazeBlurStyle { blurRadius(12.dp); noiseFactor(0f) } }
+    val backdropBase = MaterialTheme.colorScheme.background.copy(alpha = 1f)
+    val style = remember(backdropBase) {
+        HazeBlurStyle {
+            blurRadius(20.dp)
+            noiseFactor(0f)
+            backgroundColor(backdropBase)
+        }
+    }
     return clipped.hazeBlur(input, style, HazePerformanceMode.Performance)
-        .background(tint.copy(alpha = .64f))
+        .background(tint.copy(alpha = .74f))
 }
 
 /** Dialogs and popup windows require their own host/source; otherwise retain an opaque container. */

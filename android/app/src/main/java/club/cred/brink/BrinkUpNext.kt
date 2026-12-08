@@ -21,6 +21,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -275,8 +278,10 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300)
         else brinkPageContentPadding(horizontal = listGutter, top = if (isRoot) BrinkSpacing.space100 else 0.dp)
     // Pushed from Library, Back floats over the queue, which scrolls the full height beneath a progressive blur.
+    var menuTitleBottom by remember { mutableIntStateOf(0) }
     BrinkFloatingTopBarPage(rememberBrinkScrollEdge(list), Modifier.weight(1f), bar = {
-        if (onBack != null && !selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
+        if (onBack != null && !selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)
+            .onGloballyPositioned { menuTitleBottom = it.boundsInWindow().bottom.roundToInt() }) {
             BrinkDetailTopBar(brinkUiLabel("Up Next"), onBack, floating = true)
         }
     }) { scroll, barHeight ->
@@ -287,8 +292,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         if (isRoot && !selection.active) item(key = "queue-page-header", contentType = "queue-page-header") {
             val actions = buildList {
-                    if (order.isNotEmpty() && !search.isActive) add(BrinkIconAction(BrinkSymbols.Sort, "Sort Up Next",
-                        readable && !state.bulkWorking && order.size > 1) { sortVisible = true })
+                    if (order.isNotEmpty()) add(BrinkIconAction(BrinkSymbols.Sort, "Sort Up Next",
+                        readable && !state.bulkWorking && search.canSort(order.size)) { sortVisible = true })
                     add(BrinkIconAction(BrinkSymbols.History, "Queue history", readable) { historyVisible = true })
                     if (order.isNotEmpty()) add(BrinkIconAction(BrinkSymbols.MoreHoriz, "Queue actions",
                         readable && !state.bulkWorking) { actionsOpen = true })
@@ -336,9 +341,11 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 val time by remember(livePosition, duration, speed, settings) { derivedStateOf {
                     brinkDuration(BrinkPlaybackTimeDisplay.remaining(livePosition.value, duration, speed, settings))
                 } }
-                EpisodeRow(current, state, { play(current) }, { show(current.showId) }, {},
-                    { model.like(current.id) }, { model.requestPlaylist(current.id) }, model,
-                    durationLabel = if (duration > 0) stringResource(R.string.brink_queue_row_time_left, time) else null)
+                CompositionLocalProvider(LocalBrinkGroupedMenuTitleBottom provides menuTitleBottom.takeIf { it > 0 }) {
+                    EpisodeRow(current, state, { play(current) }, { show(current.showId) }, {},
+                        { model.like(current.id) }, { model.requestPlaylist(current.id) }, model,
+                        durationLabel = if (duration > 0) stringResource(R.string.brink_queue_row_time_left, time) else null)
+                }
             }
         }
         if (isRoot && order.isNotEmpty()) item(key = "queue-summary", contentType = "queue-summary") {
@@ -488,9 +495,11 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     val menuContent: @Composable () -> Unit = {
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_episode_b717b4)) },
+                                leadingIcon = { Icon(BrinkSymbols.PlayArrow, null) },
                                 enabled = readable && state.connected && !state.bulkWorking,
                                 onClick = { menu = false; feedback(BrinkHaptic.Press); play(episode) })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) }, enabled = readable,
+                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
+                                leadingIcon = { Icon(BrinkSymbols.Info, null) }, enabled = readable,
                                 onClick = { menu = false; feedback(BrinkHaptic.Press); openEpisode(episode.id) })
                             if (!search.isActive && (positions[episode.id] ?: -1) > 0) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_move_to_top)) },

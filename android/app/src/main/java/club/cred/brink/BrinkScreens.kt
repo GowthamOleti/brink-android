@@ -439,10 +439,13 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         snapshotFlow { searchList.isScrollInProgress || expandedResultsList.isScrollInProgress }
             .collect { scrolling -> if (scrolling) showsHold.update(scrolling = true, holdSpec) }
     }
+    val searchInputFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val searchInputKeyboard = LocalSoftwareKeyboardController.current
     val searchInput: @Composable () -> Unit = {
         val inputKeyboard = LocalSoftwareKeyboardController.current
         SearchBarDefaults.InputField(textFieldState = input, searchBarState = searchBar,
-            onSearch = { submitSearch(); inputKeyboard?.hide() }, modifier = Modifier.fillMaxWidth(),
+            onSearch = { submitSearch(); inputKeyboard?.hide() },
+            modifier = Modifier.fillMaxWidth().focusRequester(searchInputFocus),
             placeholder = { BrinkSearchTicker() },
             leadingIcon = {
                 if (searchExpanded) IconButton(onClick = { searchScope.launch { searchBar.animateToCollapsed() } }, shapes = IconButtonDefaults.shapes()) {
@@ -455,6 +458,8 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         if (desktopSearchRequest != null) {
             searchList.scrollToItem(0)
             searchBar.animateToExpanded()
+            runCatching { searchInputFocus.requestFocus() }
+            searchInputKeyboard?.show()
             onDesktopSearchFocused(desktopSearchRequest)
         }
     }

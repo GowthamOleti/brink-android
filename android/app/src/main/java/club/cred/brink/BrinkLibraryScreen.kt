@@ -260,7 +260,8 @@ internal fun LibraryScreen(
                         }
                     }
                     presentation == BrinkLibraryPresentation.Folders && folderResults.isNotEmpty() ->
-                        libraryFolderRows(folderResults, folderColumns, constrained, state.sharing, viewFolder, editFolder, shareFolder)
+                        libraryFolderRows(folderResults, folderColumns, constrained, state.sharing, viewFolder, editFolder, shareFolder,
+                            requestDelete = if (searching) null else { folder -> deleting = folder.key })
                     matchingShows.isNotEmpty() || matchingFolders.isNotEmpty() -> {
                         if (matchingFolders.isNotEmpty()) {
                             fullLineItem("folder-results-title") { LibrarySectionHeading(stringResource(R.string.brink_ui_folders_c4d6bb)) }

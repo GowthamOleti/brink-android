@@ -8,6 +8,8 @@ internal class BrinkQueueSearch(query: String) {
     private val terms = whitespace.split(fold(query)).filter(String::isNotEmpty).distinct()
     val isActive: Boolean get() = terms.isNotEmpty()
 
+    fun canSort(queueSize: Int): Boolean = queueSize > 1 && !isActive
+
     /** Each result for this query must also satisfy the previous query's literal terms. */
     fun refines(previous: BrinkQueueSearch): Boolean = previous.terms.all { prior -> terms.any { prior in it } }
 

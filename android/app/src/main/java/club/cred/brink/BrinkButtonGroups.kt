@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 
 /** [checked] makes the action an on/off toggle: an M3E icon toggle button that fills and changes shape while on. */
 internal data class BrinkIconAction(val icon: ImageVector, val label: String, val enabled: Boolean = true,
-    val checked: Boolean? = null, val onClick: () -> Unit)
+    val checked: Boolean? = null, val iconContent: (@Composable () -> Unit)? = null, val onClick: () -> Unit)
 
 /** A shared native group for adjacent icon actions; chips deliberately keep their own layout. */
 @Composable
@@ -82,7 +82,13 @@ internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modi
                                 containerColor = if (frosted) brinkFloatingContainerColor(container) else container,
                                 contentColor = ink),
                             shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape),
-                            interactionSource = source, modifier = button) { Icon(action.icon, label) }
+                            interactionSource = source, modifier = button) {
+                            val iconContent = action.iconContent
+                            if (iconContent == null) Icon(action.icon, label)
+                            else Box(Modifier.semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
+                                iconContent()
+                            }
+                        }
                     }
                     if (index == menuAnchor) lastMenu()
                 }

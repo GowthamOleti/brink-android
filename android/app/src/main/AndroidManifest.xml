@@ -16,6 +16,8 @@
 
     <queries>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <package android:name="com.android.systemui" />
+        <package android:name="com.android.bluetooth" />
         <package android:name="com.google.android.projection.gearhead" />
         <package android:name="com.google.android.googlequicksearchbox" />
         <package android:name="com.google.android.carassistant" />
@@ -183,8 +185,11 @@
                 <data android:scheme="brink" android:host="apple-sign-in" />
             </intent-filter>
         </activity>
-        <!-- Launcher icons (Pocket Casts app icons). Exactly one alias is enabled; the activity itself has no launcher entry. -->
-        <activity-alias android:name=".LauncherDefault" android:targetActivity=".MainActivity" android:exported="true"
+        <!-- Hand the launcher task to MainActivity so disabling its old icon cannot close the app. -->
+        <activity android:name=".BrinkLauncherActivity" android:exported="false"
+            android:relinquishTaskIdentity="true" android:theme="@android:style/Theme.NoDisplay" />
+        <!-- Launcher icons (Pocket Casts app icons). Exactly one alias is enabled. -->
+        <activity-alias android:name=".LauncherDefault" android:targetActivity=".BrinkLauncherActivity" android:exported="true"
             android:enabled="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher">
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
             <intent-filter>
@@ -192,7 +197,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".LauncherBlack" android:targetActivity=".MainActivity" android:exported="true"
+        <activity-alias android:name=".LauncherBlack" android:targetActivity=".BrinkLauncherActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_black" android:roundIcon="@mipmap/ic_launcher_black">
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
             <intent-filter>
@@ -200,7 +205,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".LauncherWhite" android:targetActivity=".MainActivity" android:exported="true"
+        <activity-alias android:name=".LauncherWhite" android:targetActivity=".BrinkLauncherActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_white" android:roundIcon="@mipmap/ic_launcher_white">
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
             <intent-filter>
@@ -208,7 +213,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".LauncherGraphite" android:targetActivity=".MainActivity" android:exported="true"
+        <activity-alias android:name=".LauncherGraphite" android:targetActivity=".BrinkLauncherActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_graphite" android:roundIcon="@mipmap/ic_launcher_graphite">
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
             <intent-filter>

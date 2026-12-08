@@ -54,6 +54,7 @@ internal data class BrinkLibraryFolder(
     val color: Int? = null,
 ) {
     val canEdit: Boolean get() = saved != null || key.startsWith("genre:")
+    val canDelete: Boolean get() = saved != null
 }
 
 private val LibrarySearchMarks = Regex("\\p{M}+")
@@ -79,6 +80,7 @@ internal fun LazyGridScope.libraryFolderRows(
     open: (BrinkLibraryFolder) -> Unit,
     edit: (BrinkLibraryFolder) -> Unit,
     share: (BrinkLibraryFolder) -> Unit,
+    requestDelete: ((BrinkLibraryFolder) -> Unit)? = null,
 ) {
     items((folders.size + columns - 1) / columns, key = { "folders:${folders[it * columns].key}" },
         span = { GridItemSpan(maxLineSpan) }, contentType = { "folder-row" }) { row ->
@@ -88,7 +90,7 @@ internal fun LazyGridScope.libraryFolderRows(
                 if (folder == null) Spacer(Modifier.weight(1f))
                 else key(folder.key) {
                     BrinkFolderTile(folder, constrained, sharing, { open(folder) }, { edit(folder) }, { share(folder) },
-                        Modifier.weight(1f))
+                        Modifier.weight(1f), requestDelete = requestDelete?.let { request -> { request(folder) } })
                 }
             }
         }
@@ -106,6 +108,7 @@ private fun BrinkFolderTile(
     edit: () -> Unit,
     share: () -> Unit,
     modifier: Modifier = Modifier,
+    requestDelete: (() -> Unit)? = null,
 ) {
     val previews = remember(folder.shows, constrained) {
         folder.shows.asSequence().filter { it.artworkUrl.isNotBlank() }.distinctBy { it.artworkUrl }
@@ -125,6 +128,11 @@ private fun BrinkFolderTile(
                 leadingIcon = { Icon(BrinkSymbols.Edit, null) }, onClick = { dismiss(); edit() })
             if (canShare) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
                 enabled = !sharing, leadingIcon = { Icon(BrinkSymbols.Share, null) }, onClick = { dismiss(); share() })
+            if (folder.canDelete && requestDelete != null) DropdownMenuItem(
+                text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
+                leadingIcon = { Icon(BrinkSymbols.Delete, null) },
+                onClick = { dismiss(); requestDelete() },
+            )
         }),
     )
 }

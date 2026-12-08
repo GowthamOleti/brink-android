@@ -289,7 +289,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         val noticeContext = androidx.compose.ui.platform.LocalContext.current
         LaunchedEffect(state.notice) {
-            state.notice?.let { notice -> snackbar.showSnackbar(notice.resolve(noticeContext)); model.dismissNotice() }
+            state.notice?.let { notice -> snackbar.showNotice(notice, noticeContext); model.dismissNotice() }
         }
         LaunchedEffect(state.error) {
             state.error?.let { snackbar.showSnackbar(it); model.dismissError() }
@@ -358,6 +358,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val onSelectTab: (Int) -> Unit = { index ->
             model.cancelEpisodeResolution()
             haptic(false)
+            val alreadyOnSearch = index == 3 && route == "tab:3"
             settings = false; backup = false
             if (index == BRINK_PROFILE_TAB) {
                 if (collectionFromProfile) { showId = null; collection = null; collectionFromProfile = false }
@@ -365,6 +366,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             } else {
                 if (index == 3 && tab != 3) searchReturnTab = tab
                 tab = index; showId = null; collection = null; profile = false; collectionFromProfile = false
+                if (alreadyOnSearch) desktopSearchRequest = Any()
             }
         }
         val shortcutRouter = LocalBrinkDesktopShortcuts.current

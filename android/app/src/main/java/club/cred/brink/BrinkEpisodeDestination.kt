@@ -316,8 +316,10 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
             if (playing) model.togglePlayback() else { dismiss(); play(episode) }
         })
         if (episode.audio.startsWith("https://") && BrinkPublisherVideo.canDownload(episode)) {
-            val status = state.downloads[episode.id]?.status
+            val download = state.downloads[episode.id]
+            val status = download?.status
             val downloaded = status == DownloadManager.STATUS_SUCCESSFUL
+            val transferring = status == DownloadManager.STATUS_RUNNING
             val canDownload = status == null || status == DownloadManager.STATUS_FAILED
             // Playback keeps the copy of the playing or a waiting episode, so Remove was refused there.
             val keptForPlayback = downloaded && (state.current?.id == episode.id || episode.id in state.queueSet)
@@ -325,14 +327,20 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
                 keptForPlayback -> stringResource(R.string.brink_ui2_downloaded_kept_in_queue)
                 downloaded -> "Remove download"
                 canDownload -> stringResource(R.string.brink_ui_download_d6eafe)
-                else -> "Cancel download"
+                transferring -> stringResource(R.string.brink_ui_downloading_cancel_download_452d6d)
+                else -> stringResource(R.string.brink_ui_cancel_download_67bb11)
             }
             val icon = when {
                 downloaded -> BrinkSymbols.Check
                 canDownload -> BrinkSymbols.Download
                 else -> BrinkSymbols.Close
             }
-            add(BrinkIconAction(icon, label, !keptForPlayback) {
+            add(BrinkIconAction(icon, label, !keptForPlayback, iconContent = if (transferring) ({
+                Box(contentAlignment = Alignment.Center) {
+                    BrinkDownloadRing(model, episode.id, download?.progress ?: 0f, size = 30.dp, color = LocalContentColor.current)
+                    Icon(BrinkSymbols.Close, contentDescription = null, modifier = Modifier.size(16.dp))
+                }
+            }) else null) {
                 feedback(BrinkHaptic.Confirm)
                 if (canDownload) model.download(episode) else model.removeDownload(episode.id)
             })

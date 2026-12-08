@@ -29,6 +29,98 @@ class BrinkInboxPolicyTest {
         assertEquals(listOf("new", "started", "backlog", "other", "older"), result.map { it.id })
     }
 
+
+    @Test fun recentRepeatListeningAndLikesBringPreferredShowsForward() {
+        val now = 1_800_000_000_000L
+        val hour = 3_600_000L
+        val history = listOf(
+            ListeningEntry("repeat-a", 0, 60_000, now - hour),
+            ListeningEntry("repeat-b", 200_000, 120_000, now - 3 * hour),
+            ListeningEntry("liked", 30_000, 60_000, now - hour),
+            ListeningEntry("sampled", 30_000, 31_000, now - hour),
+        )
+        val owners = mapOf("repeat-a" to "favorite", "repeat-b" to "favorite", "liked" to "liked-show", "sampled" to "one-play")
+        val affinity = BrinkInboxPolicy.carouselAffinity(history, setOf("liked"), owners.values.toSet(), emptySet(), now, owners::get)
+        assertEquals(mapOf("favorite" to 4, "liked-show" to 3, "one-play" to 2), affinity)
+        val releases = listOf(
+            episode("latest", "other", now - hour),
+            episode("one-play-release", "one-play", now - 4 * hour),
+            episode("liked-release", "liked-show", now - 4 * hour),
+            episode("favorite-release", "favorite", now - 5 * hour),
+        )
+
+        assertEquals(listOf("latest", "liked-release", "one-play-release", "favorite-release"),
+            BrinkInboxPolicy.carousel(releases, emptySet(), now).map { it.id })
+        assertEquals(listOf("favorite-release", "latest", "liked-release", "one-play-release"),
+            BrinkInboxPolicy.carousel(releases, emptySet(), now, affinity = affinity).map { it.id })
+    }
+
+    @Test fun listeningAffinityIgnoresStatusEditsAndStaleMissingOrExcludedHistory() {
+        val now = 1_800_000_000_000L
+        val day = 86_400_000L
+        val owners = mapOf("status" to "show", "preview" to "show", "future" to "show", "stale" to "show",
+            "recent" to "show", "less-recent" to "show", "hidden" to "hidden", "local" to "local-files", "unfollowed" to "other")
+        val history = listOf(
+            ListeningEntry("status", 600_000, 0, now),
+            ListeningEntry("preview", 5_000, 5_000, now),
+            ListeningEntry("recent", 0, 30_000, now),
+            ListeningEntry("recent", 120_000, 120_000, now - 1),
+            ListeningEntry("less-recent", 0, 300_000, now - 20 * day),
+            ListeningEntry("stale", 0, 300_000, now - 31 * day),
+            ListeningEntry("future", 0, 300_000, now + 1),
+        ) + listOf("missing", "hidden", "local", "unfollowed").map { ListeningEntry(it, 0, 120_000, now) }
+        assertEquals(mapOf("show" to 3), BrinkInboxPolicy.carouselAffinity(history, setOf("status"),
+            setOf("show", "hidden", "local-files"), setOf("hidden"), now, owners::get))
+    }
+
+    @Test fun listeningAffinityCapsBothLookupsAndAProlificShowBoost() {
+        val now = 1_800_000_000_000L
+        val history = (1..100).map { ListeningEntry(it.toString(), 0, 100_000, now - it) }.reversed()
+        val lookedUp = mutableListOf<String>()
+        val affinity = BrinkInboxPolicy.carouselAffinity(history, emptySet(), setOf("show"), emptySet(), now) {
+            lookedUp.add(it)
+            "show"
+        }
+        assertEquals((1..48).map(Int::toString), lookedUp)
+        assertEquals(mapOf("show" to 6), affinity)
+    }
+
+    @Test fun personalizationPreservesFreshnessManualPriorityAndExclusions() {
+        val now = 1_800_000_000_000L
+        val hour = 3_600_000L
+        val releases = listOf(
+            episode("current", "regular", now),
+            episode("priority", "starred", now - 3 * hour),
+            episode("favorite", "favorite", now - 3 * 24 * hour),
+            episode("played", "favorite", now),
+            episode("archived", "favorite", now),
+            episode("hidden", "hidden", now),
+            episode("future", "favorite", now + 1),
+            episode("undated", "favorite", 0),
+            episode("stale", "favorite", now - BrinkInboxPolicy.NEW_RELEASE_WINDOW_MS - 1),
+        )
+        val affinity = mapOf("favorite" to 6, "hidden" to 6)
+        val result = BrinkInboxPolicy.carousel(releases, setOf("played"), now, archived = setOf("archived"),
+            hiddenShows = setOf("hidden"), priorities = setOf("starred"), affinity = affinity)
+        assertEquals(listOf("priority", "current", "favorite"), result.map { it.id })
+        assertEquals("Even the maximum boost cannot put a three-day-old release before today's release", "current",
+            BrinkInboxPolicy.carousel(releases, setOf("played"), now, archived = setOf("archived"),
+                hiddenShows = setOf("hidden"), affinity = affinity).first().id)
+    }
+
+    @Test fun personalizedCarouselReservesTheNewestReleaseAndVariesASingleShowHeavyFront() {
+        val now = 1_800_000_000_000L
+        val favorites = (1..16).map { episode("favorite-$it", "favorite", now - it) }
+        val releases = favorites + episode("new", "new", now) +
+            episode("weekly", "weekly", now - BrinkInboxPolicy.NEW_RELEASE_WINDOW_MS + 1)
+        val ranked = BrinkInboxPolicy.carousel(releases, emptySet(), now, affinity = mapOf("favorite" to 6),
+            olderAlternatives = { represented ->
+                assertEquals(setOf("new", "favorite", "weekly"), represented)
+                sequenceOf(episode("monthly", "monthly", now - BrinkInboxPolicy.NEW_RELEASE_WINDOW_MS - 1))
+            })
+        assertEquals(listOf("favorite-1", "new", "weekly", "monthly") + (2..9).map { "favorite-$it" }, ranked.map { it.id })
+    }
+
     @Test fun carouselKeepsThePlayerEpisodeCenteredAfterTheRailReorders() {
         val ids = listOf("new", "earlier", "playing")
         assertEquals(2, BrinkInboxPolicy.carouselSelectionIndex(ids, "playing", "earlier", 1))

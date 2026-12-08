@@ -183,13 +183,15 @@ internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, 
 
 /** Determinate ring fed by live byte progress; indeterminate only while bytes flow with an unknown size. */
 @Composable
-private fun BrinkDownloadRing(model: BrinkViewModel, episodeId: String, initial: Float) {
+internal fun BrinkDownloadRing(model: BrinkViewModel, episodeId: String, initial: Float,
+    size: Dp = 24.dp, color: Color = MaterialTheme.colorScheme.primary) {
     val live by remember(model, episodeId) {
         model.downloadProgress.map { downloads -> downloads[episodeId]?.takeIf { it.totalBytes > 0 }?.progress ?: -1f }
             .distinctUntilChanged()
     }.collectAsStateWithLifecycle(initialValue = if (initial > 0f) initial else -1f)
-    if (live >= 0f) CircularProgressIndicator(progress = { live.coerceIn(0f, 1f) }, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
-    else CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+    if (live >= 0f) CircularProgressIndicator(progress = { live.coerceIn(0f, 1f) }, modifier = Modifier.size(size),
+        color = color, strokeWidth = 2.dp)
+    else CircularProgressIndicator(Modifier.size(size), color = color, strokeWidth = 2.dp)
 }
 
 /**

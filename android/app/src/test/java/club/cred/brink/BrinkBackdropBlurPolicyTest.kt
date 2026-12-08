@@ -1,5 +1,6 @@
 package club.cred.brink
 
+import android.content.ComponentCallbacks2
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -21,5 +22,13 @@ class BrinkBackdropBlurPolicyTest {
         assertFalse(BrinkBackdropBlurPolicy.canSample(true, null, root))
         assertFalse(BrinkBackdropBlurPolicy.canSample(true, null, null))
         assertFalse(BrinkBackdropBlurPolicy.canSample(false, root, root))
+    }
+
+    @Test fun onlyCriticalForegroundMemoryTrimDisablesBlur() {
+        assertTrue(BrinkBackdropBlurPolicy.disablesOnTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL))
+        assertFalse(BrinkBackdropBlurPolicy.disablesOnTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW))
+        assertFalse(BrinkBackdropBlurPolicy.disablesOnTrimMemory(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN))
+        assertFalse(BrinkBackdropBlurPolicy.disablesOnTrimMemory(ComponentCallbacks2.TRIM_MEMORY_BACKGROUND))
+        assertFalse(BrinkBackdropBlurPolicy.disablesOnTrimMemory(ComponentCallbacks2.TRIM_MEMORY_MODERATE))
     }
 }

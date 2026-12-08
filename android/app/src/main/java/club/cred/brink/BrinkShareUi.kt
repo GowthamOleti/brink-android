@@ -13,6 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -131,25 +134,61 @@ private fun BrinkClipEditor(episode: Episode, state: BrinkState, model: BrinkVie
     val initial = remember(episode.id) { BrinkClipPolicy.initial(if (state.current?.id == episode.id) live.value else 0, duration) }
     var start by rememberSaveable(episode.id) { mutableLongStateOf(initial.first) }
     var end by rememberSaveable(episode.id) { mutableLongStateOf(initial.second) }
-    fun set(newStart: Long, newEnd: Long) { BrinkClipPolicy.normalize(newStart, newEnd, duration).let { start = it.first; end = it.second } }
+    var preview by remember(episode.id) { mutableStateOf(BrinkClipPreviewState.Idle) }
+    fun set(newStart: Long, newEnd: Long) {
+        if (preview.active) model.stopClipPreview()
+        preview = BrinkClipPreviewState.Idle
+        val range = BrinkClipPolicy.normalize(newStart, newEnd, duration)
+        start = range.first
+        end = range.second
+    }
     var format by rememberSaveable(episode.id) { mutableStateOf(BrinkCardFormat.Square) }
     DisposableEffect(episode.id) { onDispose { model.stopClipPreview() } }
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
-        Text(stringResource(R.string.brink_label_seconds, BrinkShareLinks.clock(start), BrinkShareLinks.clock(end), (end - start) / 1000), style = MaterialTheme.typography.titleMedium)
-        @Composable fun Adjust(label: String, onChange: (Long) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, Modifier.weight(1f))
-            listOf(-10_000L, -1_000L, 1_000L, 10_000L).forEach { delta ->
-                TextButton(onClick = { onChange(delta) }) {
-                    Text(stringResource(if (delta > 0) R.string.brink_ui2_seconds_later else R.string.brink_ui2_seconds_earlier, kotlin.math.abs(delta) / 1000))
+        Text(stringResource(R.string.brink_clip_duration, BrinkShareLinks.clock(end - start)),
+            style = MaterialTheme.typography.titleMedium)
+        @Composable fun Adjust(label: String, time: Long, onChange: (Long) -> Unit) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.Center) {
+                Column(Modifier.align(Alignment.CenterVertically)) {
+                    Text(label)
+                    Text(BrinkShareLinks.clock(time), style = MaterialTheme.typography.titleMedium)
+                }
+                Row(Modifier.align(Alignment.CenterVertically)) {
+                    listOf(-10_000L, -1_000L, 1_000L, 10_000L).forEach { delta ->
+                        TextButton(onClick = { onChange(delta) }) {
+                            Text(stringResource(if (delta > 0) R.string.brink_ui2_seconds_later else R.string.brink_ui2_seconds_earlier, kotlin.math.abs(delta) / 1000))
+                        }
+                    }
                 }
             }
         }
-        Adjust(stringResource(R.string.brink_ui2_clip_start)) { set(start + it, end) }
-        Adjust(stringResource(R.string.brink_ui2_clip_end)) { set(start, end + it) }
+        Adjust(stringResource(R.string.brink_ui2_clip_start), start) { set(start + it, end) }
+        Adjust(stringResource(R.string.brink_ui2_clip_end), end) { set(start, end + it) }
         if (state.current?.id == episode.id) TextButton(onClick = { val now = live.value; set(now, now + (end - start)) }) { Text(stringResource(R.string.brink_ui_start_at_current_position_58cf3d)) }
-        Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-            OutlinedButton(onClick = { model.previewClip(episode, start, end) }) { Icon(BrinkSymbols.PlayArrow, null); Text(stringResource(R.string.brink_ui_preview_324b13)) }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+            val previewLabel = when (preview) {
+                BrinkClipPreviewState.Preparing -> R.string.brink_clip_cancel_preview
+                BrinkClipPreviewState.Playing -> R.string.brink_clip_stop_preview
+                else -> R.string.brink_ui_preview_324b13
+            }
+            OutlinedButton(onClick = {
+                if (preview.active) model.stopClipPreview()
+                else model.previewClip(episode, start, end) { preview = it }
+            }) {
+                when (preview) {
+                    BrinkClipPreviewState.Preparing -> CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp)
+                    BrinkClipPreviewState.Playing -> Icon(BrinkSymbols.Stop, contentDescription = null)
+                    else -> Icon(BrinkSymbols.PlayArrow, contentDescription = null)
+                }
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(stringResource(previewLabel))
+            }
             FilledTonalButton(onClick = { model.exportClip(episode, start, end); dismiss() }, enabled = !state.sharing, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_share_audio_f3a243)) }
+        }
+        if (preview == BrinkClipPreviewState.Preparing || preview == BrinkClipPreviewState.Failed) {
+            Text(stringResource(if (preview == BrinkClipPreviewState.Failed) R.string.brink_clip_preview_failed else R.string.brink_card_preparing),
+                Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
         }
         Text(stringResource(R.string.brink_ui_card_and_video_format_a46170), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {

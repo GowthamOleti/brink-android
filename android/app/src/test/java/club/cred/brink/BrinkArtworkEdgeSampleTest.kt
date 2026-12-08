@@ -69,9 +69,9 @@ class BrinkArtworkEdgeSampleTest {
 class BrinkHeroRevealTest {
     @Test fun artworkOnlyAtRestAndTextFadesInDuringExpansion() {
         assertEquals(0f, BrinkHeroReveal.alpha(0f), 0f)
-        assertEquals(0f, BrinkHeroReveal.alpha(.05f), 0f)
-        assertTrue(BrinkHeroReveal.alpha(.10f) in 0.01f..0.20f)
-        assertTrue(BrinkHeroReveal.alpha(.40f) > BrinkHeroReveal.alpha(.10f))
+        assertEquals(0f, BrinkHeroReveal.alpha(.30f), 0f)
+        assertTrue(BrinkHeroReveal.alpha(.45f) in 0.15f..0.35f)
+        assertTrue(BrinkHeroReveal.alpha(.65f) > BrinkHeroReveal.alpha(.45f))
         assertEquals(1f, BrinkHeroReveal.alpha(1f), 0f)
     }
 }

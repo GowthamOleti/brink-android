@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_clip_duration">Duration %1$s</string>
+    <string name="brink_clip_cancel_preview">Cancel preview</string>
+    <string name="brink_clip_stop_preview">Stop preview</string>
+    <string name="brink_clip_preview_failed">Couldn’t play the preview.</string>
+</resources>
