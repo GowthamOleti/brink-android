@@ -1047,12 +1047,12 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 }
             }
             BrinkSettingsCategory.Appearance -> {
+                item { BrinkAppearanceSettingsSection(state, model, enabled) }
                 item(key = "bottom-navigation-style") {
                     BrinkBottomPlayerStyleSettings(state.librarySettings.bottomPlayerStyle, enabled) { style ->
                         model.updateLibrarySettings { it.copy(bottomPlayerStyle = style) }
                     }
                 }
-                item { BrinkAppearanceSettingsSection(state, model, enabled) }
                 item { BrinkSettingsSection(stringResource(R.string.brink_ui_app_0d04bf)) {
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_haptic_feedback_153d8b), stringResource(R.string.brink_ui_feel_selections_playback_and_saved_moments_d63f74), state.haptics, enabled, model::haptics)
                 } }
