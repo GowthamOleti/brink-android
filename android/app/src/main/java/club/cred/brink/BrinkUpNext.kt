@@ -534,6 +534,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     BrinkFeedEpisodeCard(episode, state, surface = BrinkArtworkSurface.UpNext,
                         onOpen = if (selecting) ({ selection.toggle(episode.id) }) else open,
                         compact = !isRoot,
+                        showDescription = true,
                         onShow = if (selecting) null else ({ show(episode.showId) }),
                         onContextMenu = if (selecting) null else ({ menu = true }),
                         modifier = if (selecting || search.isActive) Modifier else moveModifier, enabled = selecting || enabled,

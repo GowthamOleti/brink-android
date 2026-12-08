@@ -17,15 +17,15 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.PageSize
-import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.carousel.CarouselState
+import androidx.compose.material3.carousel.HorizontalCenteredHeroCarousel
+import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
@@ -166,7 +166,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val listState = rememberLazyListState()
     var rankedHero by remember { mutableStateOf(BrinkInboxMemory.hero) }
     val heroIds = remember(rankedHero) { rankedHero.map(Episode::id) }
-    val carouselState = rememberPagerState { heroIds.size }
+    val carouselState = rememberCarouselState { heroIds.size }
     suspend fun awaitHeroIdle() {
         snapshotFlow { !listState.isScrollInProgress && !carouselState.isScrollInProgress }.first { it }
     }
@@ -226,13 +226,13 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     LaunchedEffect(heroIds, carouselState, playerEpisodeId) {
         if (heroIds.isEmpty()) return@LaunchedEffect
         awaitHeroIdle()
-        val index = BrinkInboxPolicy.carouselSelectionIndex(heroIds, playerEpisodeId, centeredHeroId, carouselState.currentPage)
+        val index = BrinkInboxPolicy.carouselSelectionIndex(heroIds, playerEpisodeId, centeredHeroId, carouselState.currentItem)
             ?: return@LaunchedEffect
         // Set the anchor before scrolling. If the rail is offscreen, scrolling can wait for its first layout.
         centeredHeroId = heroIds[index]
         if (heroIds.size == 1) return@LaunchedEffect
-        if (index != carouselState.currentPage) carouselState.scrollToPage(index)
-        snapshotFlow { carouselState.currentPage }.collect { item ->
+        if (index != carouselState.currentItem) carouselState.scrollToItem(index)
+        snapshotFlow { carouselState.currentItem }.collect { item ->
             heroIds.getOrNull(item)?.let { centeredHeroId = it }
         }
     }
@@ -398,46 +398,63 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val fullBleedHero = hero.isNotEmpty() || heroLoading
     val basePadding = brinkPageContentPadding()
     val listPadding = if (fullBleedHero) PaddingValues(top = 0.dp, bottom = basePadding.calculateBottomPadding()) else basePadding
-    val headerContent: @Composable (Boolean) -> Unit = { overlaid ->
+    val topOverlayActions: @Composable () -> Unit = {
         var inboxMenu by remember { mutableStateOf(false) }
-        val ink = if (overlaid) Color.White
-            else if (smallLibrary || backdrop == null) MaterialTheme.colorScheme.onBackground
-            else if (backdrop.darkStatusIcons) Color.Black else Color.White
-        CompositionLocalProvider(LocalContentColor provides ink) {
-            BrinkPageHeader(stringResource(R.string.brink_nav_inbox),
-                Modifier.padding(
-                    start = BrinkSpacing.space200, end = BrinkSpacing.space200,
-                    top = if (overlaid) LocalBrinkPageTopInset.current else 0.dp,
-                    bottom = BrinkSpacing.space100,
-                ),
-                onProfile = openProfile,
-                groupActions = listOf(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_inbox_options_2cfaa5)) { haptic(false); inboxMenu = true }),
-                groupMenu = {
-                    DropdownMenu(inboxMenu, onDismissRequest = { inboxMenu = false }) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_customize_inbox)) }, leadingIcon = { Icon(Icons.Default.Tune, null) },
-                            onClick = { inboxMenu = false; customize = true })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_inbox_expected_releases)) },
-                            leadingIcon = { Icon(Icons.Default.Event, null) }, onClick = { inboxMenu = false; openSchedule() })
-                    }
-                })
+        Row(
+            Modifier.fillMaxWidth().padding(
+                top = LocalBrinkPageTopInset.current + BrinkSpacing.space100,
+                start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space100,
+            ),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box {
+                val actions = buildList {
+                    add(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_inbox_options_2cfaa5)) { haptic(false); inboxMenu = true })
+                    if (openProfile != null) add(BrinkIconAction(BrinkSymbols.Person, brinkUiLabel("Profile")) { haptic(false); openProfile() })
+                }
+                BrinkIconActionGroup(actions)
+                DropdownMenu(inboxMenu, onDismissRequest = { inboxMenu = false }) {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_customize_inbox)) }, leadingIcon = { Icon(Icons.Default.Tune, null) },
+                        onClick = { inboxMenu = false; customize = true })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_inbox_expected_releases)) },
+                        leadingIcon = { Icon(Icons.Default.Event, null) }, onClick = { inboxMenu = false; openSchedule() })
+                }
+            }
         }
     }
     LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = listPadding) {
         if (!fullBleedHero) item(key = "home-header", contentType = "home-header") {
-            headerContent(false)
+            var inboxMenu by remember { mutableStateOf(false) }
+            val ink = if (smallLibrary || backdrop == null) MaterialTheme.colorScheme.onBackground
+                else if (backdrop.darkStatusIcons) Color.Black else Color.White
+            CompositionLocalProvider(LocalContentColor provides ink) {
+                BrinkPageHeader(stringResource(R.string.brink_nav_inbox),
+                    Modifier.padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space100),
+                    onProfile = openProfile,
+                    groupActions = listOf(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_inbox_options_2cfaa5)) { haptic(false); inboxMenu = true }),
+                    groupMenu = {
+                        DropdownMenu(inboxMenu, onDismissRequest = { inboxMenu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_customize_inbox)) }, leadingIcon = { Icon(Icons.Default.Tune, null) },
+                                onClick = { inboxMenu = false; customize = true })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_inbox_expected_releases)) },
+                                leadingIcon = { Icon(Icons.Default.Event, null) }, onClick = { inboxMenu = false; openSchedule() })
+                        }
+                    })
+            }
         }
         if (hero.isNotEmpty()) item(key = "hero", contentType = "hero") {
             Box(Modifier.fillMaxWidth()) {
                 InboxHeroRail(hero, state, model, listState, carouselState, openEpisode, show, play)
                 Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)
-                    .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .48f), Color.Black.copy(alpha = .18f), Color.Transparent)))) {
-                    headerContent(true)
+                    .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .42f), Color.Black.copy(alpha = .14f), Color.Transparent)))) {
+                    topOverlayActions()
                 }
             }
         } else if (heroLoading) item(key = "hero-loading", contentType = "hero") {
             Box(Modifier.fillMaxWidth()) {
                 InboxHeroSkeleton()
-                Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) { headerContent(false) }
+                Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) { topOverlayActions() }
             }
         }
         if (unfinished.isNotEmpty()) {
@@ -545,18 +562,20 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
 
 @Composable
 private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkViewModel, listState: LazyListState,
-    carouselState: PagerState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
+    carouselState: CarouselState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
     val detailsHeight = rememberInboxHeroDetailsHeight()
+    val topExtension = LocalBrinkPageTopInset.current
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val heroWidth = maxWidth.coerceAtLeast(1.dp)
+        val heroWidth = maxWidth.coerceAtMost(460.dp).coerceAtLeast(1.dp)
+        val artworkHeight = (heroWidth * 0.72f).coerceIn(210.dp, 296.dp) + topExtension
         if (hero.size == 1) {
             val episode = hero.single()
             val backdrop = LocalBrinkHomeBackdrop.current
             LaunchedEffect(backdrop, episode.id) { backdrop?.selectHero(episode.id) }
-            InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, detailsHeight,
+            InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, artworkHeight, detailsHeight,
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
                 pageCount = 1, activePage = 0)
-        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, detailsHeight, openEpisode, show, play)
+        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, artworkHeight, detailsHeight, openEpisode, show, play)
     }
 }
 
@@ -564,22 +583,26 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
 @Composable
 private fun InboxHeroSkeleton() {
     val detailsHeight = rememberInboxHeroDetailsHeight()
+    val topExtension = LocalBrinkPageTopInset.current
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
-    Surface(Modifier.fillMaxWidth().brinkLoadingSemantics(), shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerLow) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            BrinkSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(1f), RoundedCornerShape(0.dp), artwork = true)
-            Column(Modifier.fillMaxWidth().height(detailsHeight)
-                .padding(horizontal = BrinkSpacing.space250, vertical = BrinkSpacing.space200),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                BrinkSkeletonLine(.34f, 10.dp)
-                BrinkSkeletonLine(.78f, 20.dp)
-                BrinkSkeletonLine(.86f, 12.dp)
-                Spacer(Modifier.weight(1f))
-                Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                    BrinkSkeletonBlock(Modifier.width(136.dp).height(44.dp), RoundedCornerShape(22.dp))
-                    BrinkSkeletonBlock(Modifier.size(44.dp), RoundedCornerShape(22.dp))
+    BoxWithConstraints(Modifier.fillMaxWidth().brinkLoadingSemantics()) {
+        val heroWidth = maxWidth.coerceAtMost(460.dp).coerceAtLeast(1.dp)
+        val artworkHeight = (heroWidth * 0.72f).coerceIn(210.dp, 296.dp) + topExtension
+        Surface(Modifier.fillMaxWidth(), shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                BrinkSkeletonBlock(Modifier.fillMaxWidth().height(artworkHeight), RoundedCornerShape(0.dp), artwork = true)
+                Column(Modifier.fillMaxWidth().height(detailsHeight)
+                    .padding(horizontal = BrinkSpacing.space250, vertical = BrinkSpacing.space200),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                    BrinkSkeletonLine(.34f, 10.dp)
+                    BrinkSkeletonLine(.78f, 20.dp)
+                    BrinkSkeletonLine(.86f, 12.dp)
+                    Spacer(Modifier.weight(1f))
+                    Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
+                        BrinkSkeletonBlock(Modifier.width(148.dp).height(48.dp), ButtonGroupDefaults.connectedLeadingButtonShape)
+                        BrinkSkeletonBlock(Modifier.size(48.dp), ButtonGroupDefaults.connectedTrailingButtonShape)
+                    }
                 }
             }
         }
@@ -603,9 +626,9 @@ private fun rememberInboxHeroDetailsHeight(): Dp {
         val summaryHeight = maxOf(textHeight(title, 1) + textHeight(body, 3), textHeight(title, 2) + textHeight(body, 2))
         with(density) {
             val showHeight = textHeight(show, 1)
-            val buttonRow = 44.dp.roundToPx()
-            val dots = 18.dp.roundToPx()
-            val gaps = BrinkSpacing.space100.roundToPx() * 2 + BrinkSpacing.space200.roundToPx() * 2 + BrinkSpacing.space300.roundToPx()
+            val buttonRow = 48.dp.roundToPx()
+            val dots = 16.dp.roundToPx()
+            val gaps = BrinkSpacing.space100.roundToPx() * 2 + BrinkSpacing.space200.roundToPx() * 2 + BrinkSpacing.space250.roundToPx()
             (showHeight + summaryHeight + buttonRow + dots + gaps).toDp()
         }
     }
@@ -613,7 +636,7 @@ private fun rememberInboxHeroDetailsHeight(): Dp {
 
 @Composable
 private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: BrinkViewModel, listState: LazyListState,
-    carouselState: PagerState, heroWidth: Dp, detailsHeight: Dp, openEpisode: (String) -> Unit,
+    carouselState: CarouselState, heroWidth: Dp, artworkHeight: Dp, detailsHeight: Dp, openEpisode: (String) -> Unit,
     show: (String) -> Unit, play: (Episode) -> Unit) {
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     if (decorative) {
@@ -621,7 +644,7 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
         val episodeArtwork = LocalBrinkEpisodeArtwork.current
         LaunchedEffect(hero, state.shows, episodeArtwork, carouselState, listState) {
             snapshotFlow {
-                carouselState.currentPage.takeUnless { listState.isScrollInProgress || carouselState.isScrollInProgress }
+                carouselState.currentItem.takeUnless { listState.isScrollInProgress || carouselState.isScrollInProgress }
             }.collectLatest { index ->
                 if (index == null) return@collectLatest
                 delay(600)
@@ -637,35 +660,47 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
     val feedback = LocalBrinkFeedback.current
     val scope = rememberCoroutineScope()
     LaunchedEffect(carouselState, hero) {
-        var centred = carouselState.currentPage
-        snapshotFlow { carouselState.currentPage }.distinctUntilChanged().collect { index ->
+        var centred = carouselState.currentItem
+        snapshotFlow { carouselState.currentItem }.distinctUntilChanged().collect { index ->
             if (index != centred && carouselState.isScrollInProgress) feedback(BrinkHaptic.Selection)
             centred = index
         }
     }
     LaunchedEffect(backdrop, carouselState, hero) {
         if (backdrop == null) return@LaunchedEffect
-        snapshotFlow { carouselState.currentPage.takeUnless { carouselState.isScrollInProgress } }.collect { index ->
+        snapshotFlow { carouselState.currentItem.takeUnless { carouselState.isScrollInProgress } }.collect { index ->
             index?.let { hero.getOrNull(it) }?.let { backdrop.selectHero(it.id) }
         }
     }
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
-    HorizontalPager(
-        state = carouselState,
-        pageSize = PageSize.Fill,
-        pageSpacing = 0.dp,
-        contentPadding = PaddingValues(0.dp),
-        beyondViewportPageCount = 1,
-        modifier = Modifier.fillMaxWidth().clip(shape),
-    ) { index ->
+    val item: @Composable androidx.compose.material3.carousel.CarouselItemScope.(Int) -> Unit = { index ->
         val episode = hero[index]
+        val drawInfo = carouselItemDrawInfo
         key(episode.id) {
-            InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, detailsHeight,
+            val weight = remember(drawInfo) { { BrinkHomeBackdropPolicy.expansion(drawInfo.size, drawInfo.minSize, drawInfo.maxSize) } }
+            InboxHero(episode, state, model, Modifier.fillMaxWidth().maskClip(shape), heroWidth, artworkHeight, detailsHeight,
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
-                front = carouselState.currentPage == index,
-                bringToFront = { scope.launch { carouselState.animateScrollToPage(index) } },
-                pageCount = hero.size, activePage = carouselState.currentPage)
+                front = carouselState.currentItem == index, expansion = weight,
+                bringToFront = { scope.launch { carouselState.animateScrollToItem(index) } },
+                pageCount = hero.size, activePage = carouselState.currentItem)
         }
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth > heroWidth + 160.dp) HorizontalMultiBrowseCarousel(
+            state = carouselState,
+            preferredItemWidth = heroWidth,
+            modifier = Modifier.fillMaxWidth(),
+            itemSpacing = BrinkSpacing.space100,
+            contentPadding = PaddingValues(0.dp),
+            content = item,
+        ) else HorizontalCenteredHeroCarousel(
+            state = carouselState,
+            modifier = Modifier.fillMaxWidth(),
+            preferredItemWidth = maxWidth,
+            itemSpacing = BrinkSpacing.space100,
+            contentPadding = PaddingValues(0.dp),
+            content = item,
+        )
     }
 }
 
@@ -690,9 +725,9 @@ internal object BrinkHeroReveal {
 }
 
 @Composable
-private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, detailsHeight: Dp,
+private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, artworkHeight: Dp, detailsHeight: Dp,
     openEpisode: () -> Unit, openShow: () -> Unit, play: () -> Unit,
-    front: Boolean = true,
+    front: Boolean = true, expansion: () -> Float = { 1f },
     bringToFront: () -> Unit = {},
     pageCount: Int = 1, activePage: Int = 0) {
     val showArtworkUrl = remember(state.shows, episode.showId) {
@@ -711,6 +746,8 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     }
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
+    val latestBringToFront by rememberUpdatedState(bringToFront)
+    val tapToFront = remember { { latestBringToFront() } }
     val openShowLabel = stringResource(R.string.brink_ui_open_416b51, episode.showTitle)
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
     var menu by remember(episode.id) { mutableStateOf(false) }
@@ -739,18 +776,23 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val blendBrush = remember(palette.background) {
         Brush.verticalGradient(
             0f to Color.Transparent,
-            0.55f to Color.Transparent,
-            0.82f to palette.background.copy(alpha = .78f),
+            0.52f to Color.Transparent,
+            0.80f to palette.background.copy(alpha = .78f),
             1f to palette.background,
         )
     }
+    val actionHeight = 48.dp
+    val sources = remember { List(2) { MutableInteractionSource() } }
+    val playPressed by sources[0].collectIsPressedAsState()
+    val playShape = rememberBrinkConnectedPlayPauseShape(active, playPressed, actionHeight)
+    val playAction = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() }
     MaterialTheme(colorScheme = palette) {
         Surface(
             modifier = modifier.fillMaxWidth()
-                .clip(shape)
                 .semantics {
                     customActions = listOf(CustomAccessibilityAction(openShowLabel) { openShow(); true })
                 }
+                .heroSideCardTap(!front, tapToFront)
                 .combinedClickable(
                     role = Role.Button,
                     onClick = { haptic(false); openEpisode() },
@@ -760,7 +802,7 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
             color = palette.background,
         ) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
+                Box(Modifier.fillMaxWidth().height(artworkHeight)) {
                     Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
                         modifier = Modifier.fillMaxSize(),
                         cornerRadius = 0.dp, contentScale = ContentScale.Crop,
@@ -768,8 +810,9 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                     Box(Modifier.fillMaxSize().background(blendBrush))
                 }
                 Column(Modifier.fillMaxWidth().height(detailsHeight)
+                    .graphicsLayer { alpha = if (front) 1f else BrinkHeroReveal.alpha(expansion()) }
                     .padding(start = BrinkSpacing.space250, end = BrinkSpacing.space250,
-                        top = BrinkSpacing.space100, bottom = BrinkSpacing.space250),
+                        top = BrinkSpacing.space100, bottom = BrinkSpacing.space200),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     Text(episode.showTitle,
@@ -789,55 +832,70 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                             maxLines = descriptionMaxLines, overflow = TextOverflow.Ellipsis, color = descriptionInk,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Button(
-                            onClick = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() },
-                            enabled = state.connected,
-                            shape = RoundedCornerShape(22.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = playInk),
-                            contentPadding = PaddingValues(horizontal = BrinkSpacing.space250),
-                            modifier = Modifier.height(44.dp),
-                        ) {
-                            BrinkPlaybackGlyph(active)
-                            Spacer(Modifier.width(BrinkSpacing.space100))
-                            Text(playLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        Box {
-                            FilledTonalIconButton(
-                                onClick = { feedback(BrinkHaptic.Press); menu = true },
-                                modifier = Modifier.size(44.dp),
-                                colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = overflowFill, contentColor = primaryInk),
-                                shapes = IconButtonDefaults.shapes(),
+                    ButtonGroup(
+                        modifier = Modifier.widthIn(max = 260.dp),
+                        overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        customItem(buttonGroupContent = {
+                            Button(
+                                onClick = playAction,
+                                enabled = state.connected,
+                                shape = playShape,
+                                interactionSource = sources[0],
+                                colors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = playInk),
+                                contentPadding = PaddingValues(horizontal = BrinkSpacing.space250),
+                                modifier = Modifier.weight(1f).height(actionHeight).animateWidth(sources[0], 4.dp),
                             ) {
-                                Icon(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title))
+                                BrinkPlaybackGlyph(active)
+                                Spacer(Modifier.width(BrinkSpacing.space100))
+                                Text(playLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
-                            DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                                DropdownMenuItem(
-                                    text = { Text(if (queued) stringResource(R.string.brink_ui_remove_from_up_next_357fcf)
-                                        else stringResource(R.string.brink_ui_add_to_queue_34b25c)) },
-                                    enabled = state.connected,
-                                    leadingIcon = { Icon(Icons.Default.PlaylistAdd, null) },
-                                    onClick = { menu = false; if (queued) model.removeQueued(episode.id) else model.enqueue(episode) },
-                                )
-                                if (episode.audio.startsWith("https://") && BrinkPublisherVideo.canDownload(episode)) {
+                        }, menuContent = { overflow -> DropdownMenuItem(text = { Text(playLabel) }, enabled = state.connected,
+                            onClick = { overflow.dismiss(); playAction() }) })
+                        customItem(buttonGroupContent = {
+                            Box(Modifier.size(actionHeight).animateWidth(sources[1], 4.dp)) {
+                                FilledTonalIconButton(
+                                    onClick = { feedback(BrinkHaptic.Press); menu = true },
+                                    interactionSource = sources[1],
+                                    modifier = Modifier.fillMaxSize(),
+                                    colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = overflowFill, contentColor = primaryInk),
+                                    shapes = IconButtonDefaults.shapes(
+                                        shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape,
+                                    ),
+                                ) {
+                                    Icon(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title))
+                                }
+                                DropdownMenu(menu, onDismissRequest = { menu = false }) {
                                     DropdownMenuItem(
-                                        text = { Text(when {
-                                            local -> stringResource(R.string.brink_ui_remove_download_147742)
-                                            canDownload -> stringResource(R.string.brink_ui_download_d6eafe)
-                                            else -> stringResource(R.string.brink_ui_cancel_download_67bb11)
-                                        }) },
-                                        leadingIcon = { Icon(Icons.Default.Download, null) },
-                                        onClick = { menu = false; if (canDownload) model.download(episode) else model.removeDownload(episode.id) },
+                                        text = { Text(if (queued) stringResource(R.string.brink_ui_remove_from_up_next_357fcf)
+                                            else stringResource(R.string.brink_ui_add_to_queue_34b25c)) },
+                                        enabled = state.connected,
+                                        leadingIcon = { Icon(Icons.Default.PlaylistAdd, null) },
+                                        onClick = { menu = false; if (queued) model.removeQueued(episode.id) else model.enqueue(episode) },
+                                    )
+                                    if (episode.audio.startsWith("https://") && BrinkPublisherVideo.canDownload(episode)) {
+                                        DropdownMenuItem(
+                                            text = { Text(when {
+                                                local -> stringResource(R.string.brink_ui_remove_download_147742)
+                                                canDownload -> stringResource(R.string.brink_ui_download_d6eafe)
+                                                else -> stringResource(R.string.brink_ui_cancel_download_67bb11)
+                                            }) },
+                                            leadingIcon = { Icon(Icons.Default.Download, null) },
+                                            onClick = { menu = false; if (canDownload) model.download(episode) else model.removeDownload(episode.id) },
+                                        )
+                                    }
+                                    DropdownMenuItem(
+                                        text = { Text(openShowLabel) },
+                                        leadingIcon = { Icon(Icons.Default.Podcasts, null) },
+                                        onClick = { menu = false; openShow() },
                                     )
                                 }
-                                DropdownMenuItem(
-                                    text = { Text(openShowLabel) },
-                                    leadingIcon = { Icon(Icons.Default.Podcasts, null) },
-                                    onClick = { menu = false; openShow() },
-                                )
                             }
-                        }
+                        }, menuContent = { overflow -> DropdownMenuItem(text = { Text(openShowLabel) },
+                            onClick = { overflow.dismiss(); openShow() }) })
                     }
                     if (pageCount > 1) {
                         Row(Modifier.padding(top = BrinkSpacing.space50),
@@ -960,6 +1018,7 @@ internal fun BrinkFeedEpisodeCard(
     onShow: (() -> Unit)?,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
+    showDescription: Boolean = !compact,
     metadata: String? = null,
     isNew: Boolean = false,
     enabled: Boolean = true,
@@ -977,7 +1036,7 @@ internal fun BrinkFeedEpisodeCard(
     val palette = if (pastelArtwork) rememberArtworkCardColors(episode.artwork, url, fallback)
         else artworkColors?.takeUnless { LocalBrinkDarkTheme.current }
     BrinkFeedEpisodeCard(episode.title, episode.showTitle, episode.artwork, url, onOpen, onShow,
-        modifier, episode.description, compact, metadata, isNew, enabled, palette,
+        modifier, episode.description, compact, showDescription, metadata, isNew, enabled, palette,
         fallbackArtworkUrl = fallback, onContextMenu = onContextMenu, trailing = trailing,
         progress = { EpisodeListeningProgress(episode, state) }, footer = footer)
 }
@@ -994,6 +1053,7 @@ internal fun BrinkFeedEpisodeCard(
     modifier: Modifier = Modifier,
     description: String = "",
     compact: Boolean = false,
+    showDescription: Boolean = !compact,
     metadata: String? = null,
     isNew: Boolean = false,
     enabled: Boolean = true,
@@ -1047,8 +1107,8 @@ internal fun BrinkFeedEpisodeCard(
                 // Menus and the trailing control keep the app's own scheme.
                 MaterialTheme(colorScheme = outer) { trailing() }
             }
-            if (!compact && description.isNotBlank()) Text(description, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            if (showDescription && description.isNotBlank()) Text(description, style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis)
             progress()
             footer()
         }

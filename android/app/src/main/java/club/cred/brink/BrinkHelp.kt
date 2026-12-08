@@ -74,11 +74,10 @@ internal fun BrinkHelpContent(state: BrinkState, model: BrinkViewModel) {
         if (state.playbackError != null) BrinkSettingsAction(stringResource(R.string.brink_ui_retry_playback_090c88), "", BrinkSymbols.Refresh, state.connected) { model.retryPlayback() }
     }
     BrinkSettingsSection(stringResource(R.string.brink_ui_feedback_aac77d)) {
-        BrinkSettingsAction(stringResource(R.string.brink_ui_share_diagnostics_f6f1db), stringResource(R.string.brink_ui_app_version_device_settings_and_recent_app_log_no__9be322),
-            BrinkSymbols.BugReport, !state.sharing) { model.shareDiagnostics() }
         val context = androidx.compose.ui.platform.LocalContext.current
-        BrinkSettingsAction(stringResource(R.string.brink_feedback_email), stringResource(R.string.brink_feedback_email_summary, BrinkFeedbackMail.ADDRESS),
-            BrinkSymbols.HelpOutline) { model.sendFeedback() }
+        BrinkSettingsAction(stringResource(R.string.brink_feedback_email),
+            stringResource(R.string.brink_ui_app_version_device_settings_and_recent_app_log_no__9be322),
+            BrinkSymbols.BugReport, !state.sharing) { model.sendFeedback() }
         val shake by remember(context) { BrinkShakeFeedback.enabled(context) }.collectAsState()
         BrinkSettingsSwitch(stringResource(R.string.brink_feedback_shake_setting), stringResource(R.string.brink_feedback_shake_setting_summary),
             shake, true) { BrinkShakeFeedback.setEnabled(context, it) }
