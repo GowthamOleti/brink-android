@@ -564,7 +564,7 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
     carouselState: PagerState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
     val detailsHeight = rememberInboxHeroDetailsHeight()
     // Reserve the status bar + top action row above the artwork so the cover is never covered.
-    val topExtension = LocalBrinkPageTopInset.current + 56.dp
+    val topExtension = LocalBrinkPageTopInset.current + 64.dp
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val heroWidth = maxWidth.coerceAtLeast(1.dp)
         val artworkHeight = (heroWidth * 0.78f).coerceIn(220.dp, 300.dp)
@@ -583,7 +583,7 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
 @Composable
 private fun InboxHeroSkeleton() {
     val detailsHeight = rememberInboxHeroDetailsHeight()
-    val topExtension = LocalBrinkPageTopInset.current + 56.dp
+    val topExtension = LocalBrinkPageTopInset.current + 64.dp
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
     BoxWithConstraints(Modifier.fillMaxWidth().brinkLoadingSemantics()) {
         val heroWidth = maxWidth.coerceAtLeast(1.dp)
@@ -771,13 +771,6 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val playFill = if (lightInk) Color.White else Color.Black.copy(alpha = .88f)
     val playInk = if (lightInk) Color.Black else Color.White
     val overflowFill = primaryInk.copy(alpha = .14f)
-    val topBlendBrush = remember(palette.background) {
-        Brush.verticalGradient(
-            0f to Color.Transparent,
-            0.84f to Color.Transparent,
-            1f to palette.background,
-        )
-    }
     val actionHeight = 48.dp
     val sources = remember { List(2) { MutableInteractionSource() } }
     val playPressed by sources[0].collectIsPressedAsState()
@@ -801,13 +794,10 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 // Top extension fills behind the status bar and top-right buttons so the artwork starts cleanly below them.
                 Spacer(Modifier.fillMaxWidth().height(topExtension))
-                Box(Modifier.fillMaxWidth().height(artworkHeight)) {
-                    Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
-                        modifier = Modifier.fillMaxSize(),
-                        cornerRadius = 0.dp, contentScale = ContentScale.Crop,
-                        decodeSizePx = decodeSizePx, imageAlignment = Alignment.Center, sampleColorsFromImage = true)
-                    Box(Modifier.fillMaxSize().background(topBlendBrush))
-                }
+                Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
+                    modifier = Modifier.fillMaxWidth().height(artworkHeight),
+                    cornerRadius = 0.dp, contentScale = ContentScale.Crop,
+                    decodeSizePx = decodeSizePx, imageAlignment = Alignment.Center, sampleColorsFromImage = true)
                 Column(Modifier.fillMaxWidth().height(detailsHeight)
                     .graphicsLayer { alpha = if (front) 1f else BrinkHeroReveal.alpha(expansion()) }
                     .padding(start = BrinkSpacing.space250, end = BrinkSpacing.space250,
