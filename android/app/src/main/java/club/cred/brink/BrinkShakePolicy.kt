@@ -18,7 +18,7 @@ import kotlin.math.sqrt
  * [minGapMs], so its ringing counts as one peak.
  */
 internal class BrinkShakePolicy(
-    private val thresholdG: Float = 1.5f, private val peaks: Int = 4,
+    private val thresholdG: Float = 1.25f, private val peaks: Int = 3,
     private val minGapMs: Long = 60, private val maxGapMs: Long = 400,
     private val gravityTauMs: Float = 400f, private val cooldownMs: Long = 3_000,
 ) {
@@ -84,8 +84,8 @@ internal class BrinkShakePolicy(
 
     internal companion object {
         const val GRAVITY = 9.80665f
-        /** Opposite within 60 degrees counts as a reversal. */
-        private const val REVERSAL_COSINE = 0.5f
+        /** Opposite within ~70 degrees counts as a reversal so wrist rotation during a shake still registers. */
+        private const val REVERSAL_COSINE = 0.35f
         /** Longer than any sensor batch at the game rate: readings after it start over. */
         private const val RESTART_GAP_MS = 500L
     }
