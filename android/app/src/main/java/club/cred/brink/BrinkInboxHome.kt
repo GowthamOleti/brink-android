@@ -170,7 +170,10 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val listState = rememberLazyListState()
     var rankedHero by remember { mutableStateOf(BrinkInboxMemory.hero) }
     val heroIds = remember(rankedHero) { rankedHero.map(Episode::id) }
-    val carouselState = rememberPagerState { heroIds.size }
+    val infiniteHero = heroIds.size > 1
+    val heroPageCount = if (infiniteHero) heroIds.size * HERO_LOOP_CYCLES else heroIds.size
+    val heroCenterBase = if (infiniteHero) (HERO_LOOP_CYCLES / 2) * heroIds.size else 0
+    val carouselState = rememberPagerState(initialPage = heroCenterBase) { heroPageCount }
     suspend fun awaitHeroIdle() {
         snapshotFlow { !listState.isScrollInProgress && !carouselState.isScrollInProgress }.first { it }
     }
@@ -230,13 +233,17 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     LaunchedEffect(heroIds, carouselState, playerEpisodeId) {
         if (heroIds.isEmpty()) return@LaunchedEffect
         awaitHeroIdle()
-        val index = BrinkInboxPolicy.carouselSelectionIndex(heroIds, playerEpisodeId, centeredHeroId, carouselState.currentPage)
+        val currentReal = if (heroIds.size > 1) Math.floorMod(carouselState.currentPage, heroIds.size) else 0
+        val index = BrinkInboxPolicy.carouselSelectionIndex(heroIds, playerEpisodeId, centeredHeroId, currentReal)
             ?: return@LaunchedEffect
         // Set the anchor before scrolling. If the rail is offscreen, scrolling can wait for its first layout.
         centeredHeroId = heroIds[index]
         if (heroIds.size == 1) return@LaunchedEffect
-        if (index != carouselState.currentPage) carouselState.scrollToPage(index)
-        snapshotFlow { carouselState.currentPage }.collect { item ->
+        val targetPage = heroCenterBase + index
+        if (Math.floorMod(carouselState.currentPage, heroIds.size) != index || carouselState.currentPage < heroIds.size) {
+            carouselState.scrollToPage(targetPage)
+        }
+        snapshotFlow { Math.floorMod(carouselState.currentPage, heroIds.size) }.collect { item ->
             heroIds.getOrNull(item)?.let { centeredHeroId = it }
         }
     }
@@ -615,6 +622,7 @@ private fun InboxHeroSkeleton() {
 }
 
 private val InboxHeroCorner = 28.dp
+private const val HERO_LOOP_CYCLES = 400
 
 @Composable
 private fun rememberInboxHeroDetailsHeight(): Dp {
@@ -648,10 +656,14 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
         LaunchedEffect(hero, state.shows, episodeArtwork, carouselState, listState) {
             snapshotFlow {
                 carouselState.currentPage.takeUnless { listState.isScrollInProgress || carouselState.isScrollInProgress }
-            }.collectLatest { index ->
-                if (index == null) return@collectLatest
+            }.collectLatest { page ->
+                if (page == null || hero.isEmpty()) return@collectLatest
                 delay(600)
-                val neighbors = listOfNotNull(hero.getOrNull(index + 1), hero.getOrNull(index - 1))
+                val index = Math.floorMod(page, hero.size)
+                val neighbors = listOfNotNull(
+                    hero.getOrNull((index + 1) % hero.size),
+                    hero.getOrNull(Math.floorMod(index - 1, hero.size)),
+                ).distinctBy(Episode::id)
                 warmBrinkCarouselSwatches(context, neighbors.map { episode ->
                     val showUrl = state.shows.firstOrNull { it.id == episode.showId }?.artworkUrl.orEmpty()
                     BrinkCarouselArtwork(episode.artwork, episodeArtwork(episode, BrinkArtworkSurface.Home).ifBlank { showUrl }, showUrl)
@@ -670,9 +682,9 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
         }
     }
     LaunchedEffect(backdrop, carouselState, hero) {
-        if (backdrop == null) return@LaunchedEffect
-        snapshotFlow { carouselState.currentPage.takeUnless { carouselState.isScrollInProgress } }.collect { index ->
-            index?.let { hero.getOrNull(it) }?.let { backdrop.selectHero(it.id) }
+        if (backdrop == null || hero.isEmpty()) return@LaunchedEffect
+        snapshotFlow { carouselState.currentPage.takeUnless { carouselState.isScrollInProgress } }.collect { page ->
+            page?.let { hero.getOrNull(Math.floorMod(it, hero.size)) }?.let { backdrop.selectHero(it.id) }
         }
     }
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
@@ -684,10 +696,11 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
             contentPadding = PaddingValues(0.dp),
             beyondViewportPageCount = 1,
             modifier = Modifier.fillMaxWidth(),
-        ) { index ->
-            val episode = hero[index]
-            key(episode.id) {
-                val offset = { ((carouselState.currentPage - index) + carouselState.currentPageOffsetFraction).coerceIn(-1f, 1f) }
+        ) { page ->
+            val realIndex = Math.floorMod(page, hero.size)
+            val episode = hero[realIndex]
+            key(episode.id, page) {
+                val offset = { ((carouselState.currentPage - page) + carouselState.currentPageOffsetFraction).coerceIn(-1f, 1f) }
                 val focus = { 1f - kotlin.math.abs(offset()) }
                 val carouselEffect = Modifier.graphicsLayer {
                     if (!decorative) return@graphicsLayer
@@ -700,9 +713,9 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
                 }
                 InboxHero(episode, state, model, Modifier.fillMaxWidth().then(carouselEffect), heroWidth, topExtension, detailsHeight,
                     openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
-                    front = carouselState.currentPage == index, expansion = focus, pageOffset = offset,
-                    bringToFront = { scope.launch { carouselState.animateScrollToPage(index) } },
-                    pageCount = hero.size, activePage = carouselState.currentPage, listState = listState)
+                    front = carouselState.currentPage == page, expansion = focus, pageOffset = offset,
+                    bringToFront = { scope.launch { carouselState.animateScrollToPage(page) } },
+                    pageCount = hero.size, activePage = Math.floorMod(carouselState.currentPage, hero.size), listState = listState)
             }
         }
         if (hero.size > 1) {
@@ -718,7 +731,7 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
                     horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val activeDot = carouselState.currentPage.coerceIn(0, hero.lastIndex)
+                    val activeDot = Math.floorMod(carouselState.currentPage, hero.size)
                     repeat(hero.size) { dot ->
                         val selected = dot == activeDot
                         val width by animateDpAsState(if (selected) 18.dp else 6.dp, motion.fastSpatialSpec(), label = "Hero dot width")
