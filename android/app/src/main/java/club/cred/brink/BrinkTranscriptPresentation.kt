@@ -25,7 +25,7 @@ internal data class BrinkTranscriptParagraph(val index: Int, val phrases: List<B
 
 /**
  * Word-timed publisher cues grouped into sentence-sized lines. The reading view follows a line and lights its
- * words as they are spoken, rather than hopping a single highlighted word through the paragraph. A line only
+ * current word as it is spoken. A line only
  * groups cues that already carry their own publisher clock; nothing here invents a word time.
  */
 internal class BrinkTranscriptLines(
@@ -68,6 +68,11 @@ internal class BrinkTranscriptLines(
         }
         return if (low > first) low - 1 else -1
     }
+    fun spokenRange(line: Int, positionMs: Long): IntRange? =
+        spokenWord(line, positionMs).takeIf { it >= 0 }?.let { word ->
+            wordOffsets[word] until wordOffsets[word] + wordLengths[word]
+        }
+
     fun wordOffset(word: Int): Int = wordOffsets[word]
     fun wordLength(word: Int): Int = wordLengths[word]
 

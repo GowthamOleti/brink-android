@@ -114,13 +114,13 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     val likedChartGenres = rememberBrinkLikedChartGenres(state, model, showCharts && searchable)
     val chartCategories = remember(interests, likedChartGenres) { BrinkPodcastCharts.categories(interests, likedChartGenres) }
     var chartRefresh by remember(storefront) { mutableIntStateOf(0) }
-    var discoverGenre by rememberSaveable { mutableStateOf<Int?>(null) }
+    var discoverGenres by rememberSaveable { mutableStateOf(arrayListOf<Int>()) }
     var choosingCategory by rememberSaveable { mutableStateOf(false) }
-    val selectedCategory = remember(discoverGenre) { discoverGenre?.let(BrinkPodcastCharts::category) }
+    val selectedCategories = remember(discoverGenres) { discoverGenres.mapNotNull(BrinkPodcastCharts::category) }
     val shelfCategories = remember(chartCategories) { BrinkPodcastCharts.shelves(chartCategories) }
     val categoryPills = remember(chartCategories) { BrinkPodcastCharts.pills(chartCategories) }
-    val loadedCategories = remember(shelfCategories, selectedCategory) {
-        (shelfCategories + listOfNotNull(selectedCategory)).distinctBy(BrinkChartCategory::genre)
+    val loadedCategories = remember(shelfCategories, selectedCategories) {
+        (shelfCategories + selectedCategories).distinctBy(BrinkChartCategory::genre)
     }
     val charts = rememberBrinkSearchCharts(model, storefront, loadedCategories, showCharts && searchable, offline, chartRefresh)
     val followedFeeds = remember(state.shows, state.followed) {
@@ -427,6 +427,10 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         }
     }
     val searchList = rememberLazyListState()
+    val toggleDiscoverCategory: (BrinkChartCategory?) -> Unit = { chosen ->
+        discoverGenres = brinkToggleDiscoverGenre(discoverGenres, chosen?.genre)
+        searchScope.launch { searchList.scrollToItem(0) }
+    }
     val expandedResultsList = rememberLazyListState()
     val holdSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     LaunchedEffect(showsHold, searchList, expandedResultsList, showsPending) {
@@ -469,21 +473,15 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         }
         if (showCharts) {
             if (searchable) brinkSearchCharts(storefront, state.librarySettings.region, categoryPills, shelfCategories,
-                selectedCategory, charts, offline, discoverActions,
-                onCategory = { category ->
-                    discoverGenre = category?.genre
-                    searchScope.launch { searchList.scrollToItem(0) }
-                },
+                selectedCategories, charts, offline, discoverActions,
+                onCategory = toggleDiscoverCategory,
                 onAllCategories = { choosingCategory = true },
                 onRegion = { region -> model.updateLibrarySettings { it.copy(region = region) } },
                 retry = { chartRefresh++ })
         } else if (!searchExpanded) results()
     }
-    androidx.activity.compose.BackHandler(showCharts && selectedCategory != null && !searchExpanded) { discoverGenre = null }
-    if (choosingCategory) BrinkDiscoverCategoriesSheet(onPick = { category ->
-        discoverGenre = category.genre
-        searchScope.launch { searchList.scrollToItem(0) }
-    }, onDismiss = { choosingCategory = false })
+    androidx.activity.compose.BackHandler(showCharts && discoverGenres.isNotEmpty() && !searchExpanded) { toggleDiscoverCategory(null) }
+    if (choosingCategory) BrinkDiscoverCategoriesSheet(discoverGenres, toggleDiscoverCategory, onDismiss = { choosingCategory = false })
     val docked = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
     val expandedResults: @Composable ColumnScope.() -> Unit = {
         val sizing = if (docked) Modifier.heightIn(max = 420.dp) else Modifier.weight(1f)
@@ -1094,7 +1092,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
     }
     CompositionLocalProvider(LocalBrinkSettingsAccents provides true) {
         val settingsTitle = stringResource(R.string.brink_ui_settings_74a883)
-        if (twoPane) BrinkPushedPage(settingsTitle, onBack, Modifier.imePadding()) { panes ->
+        if (twoPane) BrinkPushedPage(settingsTitle, onBack, Modifier.imePadding(), pinTopInset = true) { panes ->
             val pads = brinkPageContentPadding(horizontal = BrinkSpacing.space200, top = 0.dp)
             Row(panes.fillMaxSize()) {
                 LazyColumn(Modifier.width(308.dp).fillMaxHeight(), state = rootList, contentPadding = pads, content = categories)
@@ -1103,7 +1101,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
             }
         } else BrinkSubpageTransition(current, depth = { if (it == null) 0 else 1 }, label = "Settings category") { shown ->
             BrinkPushedPage(shown?.let { stringResource(it.title) } ?: settingsTitle,
-                if (shown == null) onBack else backFromCategory, Modifier.imePadding()) { list ->
+                if (shown == null) onBack else backFromCategory, Modifier.imePadding(), pinTopInset = true) { list ->
                 val pads = brinkPageContentPadding(horizontal = BrinkSpacing.space200, top = 0.dp)
                 if (shown == null) LazyColumn(list.fillMaxSize(), state = rootList, contentPadding = pads, content = categories)
                 else LazyColumn(list.fillMaxSize(), state = rememberLazyListState(), contentPadding = pads) { details(shown) }

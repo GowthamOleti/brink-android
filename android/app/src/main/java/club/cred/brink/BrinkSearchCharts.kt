@@ -20,6 +20,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -38,16 +40,42 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import java.text.Collator
 import java.text.NumberFormat
 
 internal data class BrinkChartShelf(val rows: List<BrinkRankedShow>, val failed: Boolean = false)
+
+internal fun brinkToggleDiscoverGenre(selected: List<Int>, genre: Int?): ArrayList<Int> = when {
+    genre == null -> arrayListOf()
+    genre in selected -> ArrayList(selected.filterNot { it == genre })
+    else -> ArrayList(selected + genre)
+}
+
+/** In a filtered view, a show is shown under its first selected category, in that chart's original order. */
+internal fun brinkDistinctDiscoverShelves(categories: List<BrinkChartCategory>, shelves: Map<Int?, BrinkChartShelf>): Map<Int, BrinkChartShelf> {
+    val ids = HashSet<String>()
+    val feeds = HashSet<String>()
+    return buildMap {
+        for (category in categories) {
+            val shelf = shelves[category.genre] ?: continue
+            val rows = shelf.rows.filter { row ->
+                val show = row.show
+                val feed = show.feedUrl.trim()
+                if (show.id in ids || (feed.isNotEmpty() && feed in feeds)) false
+                else {
+                    ids.add(show.id)
+                    if (feed.isNotEmpty()) feeds.add(feed)
+                    true
+                }
+            }
+            put(category.genre, shelf.copy(rows = rows))
+        }
+    }
+}
 
 @Composable
 internal fun rememberBrinkLikedChartGenres(state: BrinkState, model: BrinkViewModel, active: Boolean): Map<Int, Int> {
@@ -108,20 +136,16 @@ internal fun rememberBrinkSearchCharts(
         shelves[genre] = shelf
     }
 
-    LaunchedEffect(shelves, region, active, offline, refresh) {
-        if (active) load(null)
-    }
-    LaunchedEffect(shelves, region, categories, active, offline, refresh) {
-        if (!active) return@LaunchedEffect
-        val genres = categories.map(BrinkChartCategory::genre)
-        shelves.keys.retainAll(genres.toSet() + null)
-        if (offline) {
-            genres.forEach { load(it) }
-            return@LaunchedEffect
-        }
-        // Keep country loading independent of changes to the listener's categories.
-        genres.chunked(2).forEach { window ->
-            coroutineScope { window.forEach { genre -> launch { load(genre) } } }
+    // A selection change starts and cancels only that genre's job. Keep results for deselected genres so
+    // tapping them again can use the same region and refresh without restarting any network requests.
+    val loaded = remember(shelves, active, offline, refresh) { mutableSetOf<Int?>() }
+    val genres = listOf<Int?>(null) + categories.map(BrinkChartCategory::genre)
+    for (genre in genres) key(genre) {
+        LaunchedEffect(shelves, active, offline, refresh) {
+            if (active && genre !in loaded) {
+                load(genre)
+                loaded.add(genre)
+            }
         }
     }
     return shelves
@@ -150,7 +174,7 @@ internal fun LazyListScope.brinkSearchCharts(
     selectedRegion: String,
     pills: List<BrinkChartCategory>,
     shelfCategories: List<BrinkChartCategory>,
-    selected: BrinkChartCategory?,
+    selected: List<BrinkChartCategory>,
     shelves: Map<Int?, BrinkChartShelf>,
     offline: Boolean,
     actions: BrinkDiscoverActions,
@@ -160,13 +184,19 @@ internal fun LazyListScope.brinkSearchCharts(
     retry: () -> Unit,
 ) {
     item(key = "discover-pills", contentType = "pills") { BrinkDiscoverPills(pills, selected, onCategory, onAllCategories) }
-    val hasCharts = shelves.values.any { it.rows.isNotEmpty() }
+    val visibleGenres = if (selected.isEmpty()) listOf<Int?>(null) + shelfCategories.map { it.genre } else selected.map { it.genre }
+    val hasCharts = visibleGenres.any { shelves[it]?.rows?.isNotEmpty() == true }
     if (offline) item(key = "chart-offline") {
         BrinkOfflineState(stringResource(if (hasCharts) R.string.brink_empty_offline_saved_results
             else R.string.brink_empty_offline_search), hasContent = hasCharts)
     }
-    if (selected != null) {
-        brinkDiscoverCategoryPage(region, selected, shelves[selected.genre], offline, actions, retry)
+    if (selected.isNotEmpty()) {
+        val distinct = brinkDistinctDiscoverShelves(selected, shelves)
+        for (category in selected) {
+            val shelf = distinct[category.genre]
+            if (shelf?.rows?.isEmpty() == true && shelves[category.genre]?.rows?.isNotEmpty() == true && !shelf.failed) continue
+            brinkDiscoverCategoryPage(region, category, shelf, offline, actions, retry)
+        }
         return
     }
     val trending = shelves[null]
@@ -225,7 +255,7 @@ private fun LazyListScope.brinkDiscoverCategoryPage(
             }
         }
     }
-    if (shelf == null && !offline) item(key = "remaining-loading") { BrinkDiscoverRowSkeletons(6) }
+    if (shelf == null && !offline) item(key = "remaining-loading:${category.genre}") { BrinkDiscoverRowSkeletons(6) }
     val remaining = rows.drop(MostPopularCount)
     itemsIndexed(remaining, key = { _, row -> "remaining:${category.genre}:${row.show.id}" }, contentType = { _, _ -> "ranked-row" }) { index, row ->
         val format = rememberRankFormat()
@@ -233,41 +263,36 @@ private fun LazyListScope.brinkDiscoverCategoryPage(
             .padding(horizontal = BrinkSpacing.space200).padding(top = if (index == 0) BrinkSpacing.space0 else BrinkSpacing.space25)
             .clip(brinkSegmentShape(index, remaining.size)).background(MaterialTheme.colorScheme.surfaceContainer))
     }
-    if (!offline && shelf != null && (shelf.failed || rows.isEmpty())) item(key = "category-unavailable") {
+    if (!offline && shelf != null && (shelf.failed || rows.isEmpty())) item(key = "category-unavailable:${category.genre}") {
         BrinkChartStatus(if (shelf.failed) R.string.brink_ui_online_results_unavailable_d85aa9 else R.string.brink_empty_discover, retry)
     }
 }
 
-/** Pocket Casts' pill row: "All categories" then featured categories; a chosen category collapses it to clear + that pill. */
 @Composable
 private fun BrinkDiscoverPills(
-    pills: List<BrinkChartCategory>, selected: BrinkChartCategory?,
+    pills: List<BrinkChartCategory>, selected: List<BrinkChartCategory>,
     onCategory: (BrinkChartCategory?) -> Unit, onAllCategories: () -> Unit,
 ) {
+    val visible = remember(pills, selected) { (selected + pills).distinctBy(BrinkChartCategory::genre) }
     LazyRow(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space200),
         contentPadding = PaddingValues(horizontal = BrinkSpacing.space200),
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
         verticalAlignment = Alignment.CenterVertically) {
-        if (selected != null) {
-            item(key = "clear") {
-                val label = stringResource(R.string.brink_discover_clear_category)
-                FilledTonalIconButton(onClick = { onCategory(null) }, shapes = IconButtonDefaults.shapes(),
-                    modifier = Modifier.size(40.dp).semantics { contentDescription = label }) {
-                    Icon(BrinkSymbols.Close, null, Modifier.size(20.dp))
-                }
+        if (selected.isNotEmpty()) item(key = "clear") {
+            val label = stringResource(R.string.brink_discover_clear_category)
+            FilledTonalIconButton(onClick = { onCategory(null) }, shapes = IconButtonDefaults.shapes(),
+                modifier = Modifier.size(40.dp).semantics { contentDescription = label }) {
+                Icon(BrinkSymbols.Close, null, Modifier.size(20.dp))
             }
-            item(key = "pill:${selected.genre}") {
-                BrinkFilterPill(selected = true, onClick = { onCategory(null) }, label = { Text(brinkUiLabel(selected.name)) })
-            }
-        } else {
-            item(key = "all") {
-                BrinkActionPill(onClick = onAllCategories, label = { Text(stringResource(R.string.brink_design_all_categories)) },
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    trailingIcon = { Icon(BrinkSymbols.KeyboardArrowDown, null, Modifier.size(18.dp)) })
-            }
-            items(pills, key = { "pill:${it.genre}" }) { category ->
-                BrinkFilterPill(selected = false, onClick = { onCategory(category) }, label = { Text(brinkUiLabel(category.name)) })
-            }
+        }
+        item(key = "all") {
+            BrinkActionPill(onClick = onAllCategories, label = { Text(stringResource(R.string.brink_design_all_categories)) },
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                trailingIcon = { Icon(BrinkSymbols.KeyboardArrowDown, null, Modifier.size(18.dp)) })
+        }
+        items(visible, key = { "pill:${it.genre}" }) { category ->
+            BrinkFilterPill(selected = category in selected, onClick = { onCategory(category) },
+                label = { Text(brinkUiLabel(category.name)) })
         }
     }
 }
@@ -529,17 +554,24 @@ private fun BrinkDiscoverRegion(region: String, selectedRegion: String, onRegion
 
 /** Pocket Casts' categories sheet: every main category, alphabetised for the current locale. */
 @Composable
-internal fun BrinkDiscoverCategoriesSheet(onPick: (BrinkChartCategory) -> Unit, onDismiss: () -> Unit) {
+internal fun BrinkDiscoverCategoriesSheet(selected: List<Int>, onPick: (BrinkChartCategory) -> Unit, onDismiss: () -> Unit) {
     val labelled = BrinkPodcastCharts.mainCategories().map { it to brinkUiLabel(it.name) }
     val categories = remember(labelled) {
         val collator = Collator.getInstance()
         labelled.sortedWith { a, b -> collator.compare(a.second, b.second) }
     }
-    BrinkBottomSheet(stringResource(R.string.brink_design_all_categories), onDismiss) { dismiss ->
+    BrinkBottomSheet(stringResource(R.string.brink_design_all_categories), onDismiss) {
         BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
             categories.forEach { (category, label) ->
-                ListItem(onClick = { onPick(category); dismiss() }, content = { Text(label) },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent))
+                val checked = category.genre in selected
+                ListItem(
+                    modifier = Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = { onPick(category) }),
+                    trailingContent = {
+                        Checkbox(checked, onCheckedChange = null, modifier = Modifier.clearAndSetSemantics { })
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    content = { Text(label) },
+                )
             }
         }
     }
