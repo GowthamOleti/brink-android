@@ -52,6 +52,8 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -399,7 +401,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val fullBleedHero = hero.isNotEmpty() || heroLoading
     val basePadding = brinkPageContentPadding()
     val listPadding = if (fullBleedHero) PaddingValues(top = 0.dp, bottom = basePadding.calculateBottomPadding()) else basePadding
-    val topOverlayActions: @Composable () -> Unit = {
+    val topOverlayActions: @Composable (HazeState?) -> Unit = { heroHaze ->
         var inboxMenu by remember { mutableStateOf(false) }
         Row(
             Modifier.fillMaxWidth().padding(
@@ -414,7 +416,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                     add(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_inbox_options_2cfaa5)) { haptic(false); inboxMenu = true })
                     if (openProfile != null) add(BrinkIconAction(BrinkSymbols.Person, brinkUiLabel("Profile")) { haptic(false); openProfile() })
                 }
-                BrinkIconActionGroup(actions, frosted = true)
+                BrinkIconActionGroup(actions, frosted = true, blurSource = heroHaze)
                 DropdownMenu(inboxMenu, onDismissRequest = { inboxMenu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_customize_inbox)) }, leadingIcon = { Icon(Icons.Default.Tune, null) },
                         onClick = { inboxMenu = false; customize = true })
@@ -445,16 +447,20 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             }
         }
         if (hero.isNotEmpty()) item(key = "hero", contentType = "hero") {
+            val heroHaze = remember { HazeState() }
+            val blurEnabled = LocalBrinkBackdropBlur.current.enabled
             Box(Modifier.fillMaxWidth()) {
-                InboxHeroRail(hero, state, model, listState, carouselState, openEpisode, show, play)
+                Box(Modifier.fillMaxWidth().then(if (blurEnabled) Modifier.hazeSource(heroHaze) else Modifier)) {
+                    InboxHeroRail(hero, state, model, listState, carouselState, openEpisode, show, play)
+                }
                 Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) {
-                    topOverlayActions()
+                    topOverlayActions(heroHaze.takeIf { blurEnabled })
                 }
             }
         } else if (heroLoading) item(key = "hero-loading", contentType = "hero") {
             Box(Modifier.fillMaxWidth()) {
                 InboxHeroSkeleton()
-                Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) { topOverlayActions() }
+                Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) { topOverlayActions(null) }
             }
         }
         if (unfinished.isNotEmpty()) {
@@ -755,7 +761,7 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val showArtworkUrl = remember(state.shows, episode.showId) {
         state.shows.firstOrNull { it.id == episode.showId }?.artworkUrl.orEmpty()
     }
-    val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home).ifBlank { showArtworkUrl }
+    val url = episode.artworkUrl.ifBlank { showArtworkUrl }
     val fallbackUrl = showArtworkUrl.takeUnless { it == url }.orEmpty()
     // Follow the episode page's exact edge-sampled colour theme: top extension uses top edge, card surface uses bottom edge.
     val edgeTheme = rememberEdgeArtworkTheme(episode.artwork, url, fallbackUrl, holdKey = episode.id)
@@ -795,8 +801,8 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val lightInk = BrinkArtworkTones.ink(pageColor) == Color.White
     val primaryInk = if (lightInk) Color.White else Color.Black.copy(alpha = .88f)
     val secondaryInk = primaryInk.copy(alpha = .80f)
-    val playFill = if (lightInk) Color.White else Color.Black.copy(alpha = .88f)
-    val playInk = if (lightInk) Color.Black else Color.White
+    val playFill = edgeTheme.playColor
+    val playInk = BrinkArtworkTones.ink(playFill)
     val overflowFill = primaryInk.copy(alpha = .14f)
     val edgeFade = remember(topColor, pageColor) {
         Brush.verticalGradient(

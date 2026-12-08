@@ -175,6 +175,18 @@ internal fun Modifier.brinkFrostedSurface(shape: Shape, tint: Color): Modifier {
         .background(tint.copy(alpha = .74f))
 }
 
+/** Local-source blur for controls floating directly over a sibling surface (such as hero artwork). */
+@Composable
+internal fun Modifier.brinkFrostedSurface(shape: Shape, tint: Color, source: HazeState): Modifier {
+    val state = LocalBrinkBackdropBlur.current
+    val clipped = clip(shape)
+    if (!state.enabled) return clipped.background(tint.copy(alpha = .92f))
+    val input = remember(source) { HazeInput.Sources(source, retention = HazeSourceRetention.ClearWhenUnavailable) }
+    val style = remember { HazeBlurStyle { blurRadius(18.dp); noiseFactor(0f) } }
+    return clipped.hazeBlur(input, style, HazePerformanceMode.Performance)
+        .background(tint.copy(alpha = .56f))
+}
+
 /** Dialogs and popup windows require their own host/source; otherwise retain an opaque container. */
 @Composable
 internal fun brinkFloatingContainerColor(fallback: Color): Color =

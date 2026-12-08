@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
 
 /** [checked] makes the action an on/off toggle: an M3E icon toggle button that fills and changes shape while on. */
 internal data class BrinkIconAction(val icon: ImageVector, val label: String, val enabled: Boolean = true,
@@ -23,6 +24,7 @@ internal data class BrinkIconAction(val icon: ImageVector, val label: String, va
 /** A shared native group for adjacent icon actions; chips deliberately keep their own layout. */
 @Composable
 internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modifier = Modifier, frosted: Boolean = false,
+    blurSource: HazeState? = null,
     menuAnchor: Int = actions.lastIndex, primaryColor: Color? = null, primaryText: String? = null,
     primaryPlaying: Boolean? = null, height: Dp = 48.dp, containerColor: Color? = null, lastMenu: @Composable () -> Unit = {}) {
     val sources = remember(actions.size) { List(actions.size) { MutableInteractionSource() } }
@@ -52,7 +54,11 @@ internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modi
                     val ink = if (accent != null || playback != null) BrinkArtworkTones.ink(container)
                         else MaterialTheme.colorScheme.onSecondaryContainer
                     val button = Modifier.fillMaxWidth().height(height)
-                        .then(if (frosted) Modifier.brinkFrostedSurface(shape, container) else Modifier)
+                        .then(when {
+                            frosted && blurSource != null -> Modifier.brinkFrostedSurface(shape, container, blurSource)
+                            frosted -> Modifier.brinkFrostedSurface(shape, container)
+                            else -> Modifier
+                        })
                     val label = brinkUiLabel(labelContext, action.label)
                     if (text != null) {
                         Button(onClick = action.onClick, enabled = action.enabled,

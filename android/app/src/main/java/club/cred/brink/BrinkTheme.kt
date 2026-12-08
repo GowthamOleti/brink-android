@@ -149,8 +149,8 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
         val next = state.shows.associate { it.id to it.artworkUrl }
         (lastShowArtwork[0]?.takeIf { it == next } ?: next).also { lastShowArtwork[0] = it }
     }
-    val artwork = remember(surfaces, showArtwork) { { episode: Episode, surface: BrinkArtworkSurface ->
-        if (surface in surfaces) episode.artworkUrl else showArtwork[episode.showId]?.takeIf { it.isNotBlank() } ?: episode.artworkUrl } }
+    val artwork = remember(showArtwork) { { episode: Episode, _: BrinkArtworkSurface ->
+        episode.artworkUrl.ifBlank { showArtwork[episode.showId].orEmpty() } } }
     // Keep the haptics callbacks stable and read the latest toggle at call time.
     val hapticsEnabled by rememberUpdatedState(state.haptics)
     val platformFeedback = LocalHapticFeedback.current
