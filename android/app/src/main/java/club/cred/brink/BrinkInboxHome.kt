@@ -804,9 +804,9 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val playFill = edgeTheme.playColor
     val playInk = BrinkArtworkTones.ink(playFill)
     val overflowFill = primaryInk.copy(alpha = .14f)
-    val edgeFade = remember(topColor, pageColor) {
+    val edgeFade = remember(pageColor) {
         Brush.verticalGradient(
-            0f to topColor, .025f to topColor.copy(alpha = .35f), .05f to topColor.copy(alpha = 0f),
+            0f to Color.Transparent,
             .95f to pageColor.copy(alpha = 0f), .975f to pageColor.copy(alpha = .35f), 1f to pageColor,
         )
     }

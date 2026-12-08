@@ -411,14 +411,15 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             else -> null
         }, darkNavigationIcons = if (stripCoversNavigation) false else null, suspended = playerCovering)
         Box(Modifier.fillMaxSize()) {
-        if (activeHomeBackdrop != null) {
+        val showHomeBackdrop = activeHomeBackdrop != null && !state.librarySettings.inbox.showFeaturedEpisodes
+        if (showHomeBackdrop) {
             BrinkHomeBackdrop(activeHomeBackdrop, LocalBrinkDarkTheme.current, MaterialTheme.colorScheme.background, Modifier.fillMaxSize())
         }
         Scaffold(modifier = Modifier.fillMaxSize()
             .then(if (playerCovering) Modifier.clearAndSetSemantics { } else Modifier)
             .focusProperties { onEnter = { if (playerCovering) cancelFocusChange() } }.focusGroup()
             .nestedScroll(bottomChrome.nestedScrollConnection),
-            containerColor = if (activeHomeBackdrop != null) Color.Transparent else MaterialTheme.colorScheme.background,
+            containerColor = if (showHomeBackdrop) Color.Transparent else MaterialTheme.colorScheme.background,
             contentColor = MaterialTheme.colorScheme.onBackground,
             topBar = {
                 if (!state.loaded) {
@@ -552,9 +553,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     destination.startsWith("show:") -> BrinkLayout.LIBRARY_MAX
                     else -> BrinkLayout.READABLE_MAX
                 }
-                val topFade = if (state.loaded && !destination.startsWith("show:"))
-                    Modifier.brinkPageTopFade(topInset, edgeToEdge = destination == "tab:0") {
-                        activeHomeBackdrop?.statusColor ?: pageColor } else Modifier
+                val topFade = if (state.loaded && !destination.startsWith("show:") && destination != "tab:0")
+                    Modifier.brinkPageTopFade(topInset) { pageColor } else Modifier
                 // Tab pages scroll under the status bar with no floating bar of their own, so they blur there.
                 val statusBlur = if (state.loaded && destination.startsWith("tab:")) Modifier.brinkStatusBarBlur(topInset) else Modifier
                 Box(Modifier.fillMaxSize().brinkBackPreview(backPreview, destination).then(topFade).then(statusBlur),
