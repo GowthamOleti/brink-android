@@ -151,8 +151,10 @@ internal fun BrinkBottomChrome(
             }
         }
         if (transition.currentState || transition.targetState) {
-            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = BrinkSpacing.space200,
-                vertical = if (dockedToPlayerStrip) BrinkSpacing.space50 else BrinkSpacing.space100)
+            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(
+                start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                top = if (dockedToPlayerStrip) BrinkSpacing.space50 else BrinkSpacing.space100,
+                bottom = if (dockedToPlayerStrip) BrinkSpacing.space150 else BrinkSpacing.space100)
                 .graphicsLayer { alpha = ((fade - .3f) / .7f).coerceIn(0f, 1f); translationY = (1f - movement) * travel }
                 .then(if (!compact) Modifier.clearAndSetSemantics { }.blockChromeInput() else Modifier),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {

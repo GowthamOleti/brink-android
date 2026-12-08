@@ -114,8 +114,9 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
             .coerceAtMost(buttonSpace / destinations.size)
         val extraWidth = buttonSpace - buttonSize * destinations.size
         val buttonHeight = if (dockedToPlayerStrip) 48.dp else buttonSize.coerceAtLeast(48.dp)
-        // Use the same frosted treatment in both modes; only the dock spacing is tighter.
-        val surface = (if (dockedToPlayerStrip) Modifier else Modifier.padding(vertical = BrinkSpacing.space100))
+        // Keep a clear gap above the docked Player Strip while preserving the frosted pill treatment.
+        val surface = (if (dockedToPlayerStrip) Modifier.padding(top = BrinkSpacing.space50, bottom = BrinkSpacing.space150)
+            else Modifier.padding(vertical = BrinkSpacing.space100))
             .shadow(BrinkElevation.level3, CircleShape, clip = false)
             .brinkFrostedSurface(CircleShape, colors.surfaceContainerLow)
         Surface(

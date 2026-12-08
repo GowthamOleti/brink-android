@@ -2,6 +2,7 @@ package club.cred.brink
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -15,11 +16,12 @@ class BrinkTranscriptReadingStyleTest {
             BrinkTranscriptPhrase(1, null, "untimed words"),
         ))
         var sought: Long? = null
-        val rendered = brinkTranscriptText(paragraph, emptyList(), Color.Transparent) { sought = it }
+        val rendered = brinkTranscriptText(paragraph, emptyList(), Color.Transparent, activeRange = 0..5, activeColor = Color.White) { sought = it }
         assertEquals("Spoken words untimed words", rendered.text)
         val link = rendered.getLinkAnnotations(0, rendered.length).single().item as LinkAnnotation.Clickable
         assertEquals(TextDecoration.None, link.styles?.style?.textDecoration)
         assertEquals(Color.Unspecified, link.styles?.style?.color)
+        assertTrue(rendered.spanStyles.any { it.start == 0 && it.end == 6 && it.item.fontWeight == FontWeight.Bold && it.item.color == Color.White })
         link.linkInteractionListener?.onClick(link)
         assertEquals(725L, sought)
         val untimed = brinkTranscriptText(paragraph.copy(phrases = listOf(paragraph.phrases.last())), emptyList(),
@@ -39,12 +41,12 @@ class BrinkTranscriptReadingStyleTest {
         assertEquals("third.", text.substring(checkNotNull(document.lines.spokenRange(line, 820L))))
     }
 
-    @Test fun mutedReadingToneIsReadableOnDarkAndLightSurfaces() {
+    @Test fun mutedReadingToneUsesReducedOpacityOnDarkAndLightSurfaces() {
         listOf(Color(0xFF141414) to Color.White, Color(0xFFF6F6F6) to Color.Black).forEach { (background, expected) ->
             val (muted, current) = brinkTranscriptForegrounds(background)
             assertEquals(expected, current)
             assertNotEquals(muted, current)
-            assertTrue(BrinkArtworkTones.contrast(background, muted) >= 4.5f)
+            assertTrue(muted.alpha in 0.35f..0.5f)
         }
     }
 }

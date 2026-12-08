@@ -439,6 +439,34 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         snapshotFlow { searchList.isScrollInProgress || expandedResultsList.isScrollInProgress }
             .collect { scrolling -> if (scrolling) showsHold.update(scrolling = true, holdSpec) }
     }
+    val dark = LocalBrinkDarkTheme.current
+    val searchScheme = MaterialTheme.colorScheme
+    val searchFieldColors = SearchBarDefaults.inputFieldColors(
+        focusedTextColor = searchScheme.onSurface,
+        unfocusedTextColor = searchScheme.onSurface,
+        cursorColor = searchScheme.primary,
+        focusedLeadingIconColor = searchScheme.onSurface,
+        unfocusedLeadingIconColor = searchScheme.onSurfaceVariant,
+        focusedTrailingIconColor = searchScheme.onSurfaceVariant,
+        unfocusedTrailingIconColor = searchScheme.onSurfaceVariant,
+        focusedPlaceholderColor = searchScheme.onSurfaceVariant,
+        unfocusedPlaceholderColor = searchScheme.onSurfaceVariant,
+    )
+    val collapsedSearchColors = SearchBarDefaults.colors(
+        containerColor = if (dark) searchScheme.surfaceContainerHigh else searchScheme.surfaceContainerLow,
+        dividerColor = searchScheme.outlineVariant.copy(alpha = if (dark) .28f else .4f),
+        inputFieldColors = searchFieldColors,
+    )
+    val expandedSearchColors = SearchBarDefaults.colors(
+        containerColor = searchScheme.background,
+        dividerColor = searchScheme.outlineVariant.copy(alpha = if (dark) .28f else .4f),
+        inputFieldColors = searchFieldColors,
+    )
+    val dockedSearchColors = SearchBarDefaults.colors(
+        containerColor = searchScheme.surfaceContainerLow,
+        dividerColor = searchScheme.outlineVariant.copy(alpha = if (dark) .28f else .4f),
+        inputFieldColors = searchFieldColors,
+    )
     val searchInputFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val searchInputKeyboard = LocalSoftwareKeyboardController.current
     val searchInput: @Composable () -> Unit = {
@@ -446,6 +474,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         SearchBarDefaults.InputField(textFieldState = input, searchBarState = searchBar,
             onSearch = { submitSearch(); inputKeyboard?.hide() },
             modifier = Modifier.fillMaxWidth().focusRequester(searchInputFocus),
+            colors = searchFieldColors,
             placeholder = { BrinkSearchTicker() },
             leadingIcon = {
                 if (searchExpanded) IconButton(onClick = { searchScope.launch { searchBar.animateToCollapsed() } }, shapes = IconButtonDefaults.shapes()) {
@@ -473,7 +502,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
                     titleStyle = if (showCharts) MaterialTheme.typography.displaySmallEmphasized.brinkDiscoverDisplay()
                         else MaterialTheme.typography.headlineLargeEmphasized,
                 )
-                SearchBar(state = searchBar, inputField = searchInput, modifier = Modifier.fillMaxWidth())
+                SearchBar(state = searchBar, inputField = searchInput, colors = collapsedSearchColors, modifier = Modifier.fillMaxWidth())
             }
         }
         if (showCharts) {
@@ -490,11 +519,12 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     val docked = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
     val expandedResults: @Composable ColumnScope.() -> Unit = {
         val sizing = if (docked) Modifier.heightIn(max = 420.dp) else Modifier.weight(1f)
-        LazyColumn(sizing.fillMaxWidth(), state = expandedResultsList, contentPadding = PaddingValues(bottom = BrinkSpacing.space200),
+        LazyColumn(sizing.fillMaxWidth().imePadding().navigationBarsPadding(), state = expandedResultsList,
+            contentPadding = PaddingValues(top = BrinkSpacing.space100, bottom = BrinkSpacing.space200),
             content = results)
     }
-    if (docked) ExpandedDockedSearchBar(searchBar, searchInput, content = expandedResults)
-    else ExpandedFullScreenSearchBar(searchBar, searchInput, content = expandedResults)
+    if (docked) ExpandedDockedSearchBar(searchBar, searchInput, colors = dockedSearchColors, content = expandedResults)
+    else ExpandedFullScreenSearchBar(searchBar, searchInput, colors = expandedSearchColors, content = expandedResults)
     if (clearingHistory) BrinkAlertDialog(onDismissRequest = { clearingHistory = false }, title = { Text(stringResource(R.string.brink_ui_clear_recent_searches_7c4fe3)) },
         text = { Text(stringResource(R.string.brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a)) },
         confirmButton = { TextButton(onClick = { clearingHistory = false; model.clearSearchHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },

@@ -16,7 +16,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -439,6 +441,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 // Side-by-side panes: leave room for the show label and a two-line title under the artwork.
                 else if (readingPane) minOf(paneArtworkLimit, maxHeight - (96f * LocalDensity.current.fontScale + 56f).dp).coerceAtLeast(100.dp)
                 else paneArtworkLimit
+                val dismissThresholdPx = with(LocalDensity.current) { 72.dp.toPx() }
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = insets.calculateTopPadding() + BrinkPlayerButtonLayout.extraArtworkTopSpacing(compact, showVideo).dp,
                 bottom = insets.calculateBottomPadding() + BrinkSpacing.space200),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -446,9 +449,27 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 verticalArrangement = Arrangement.spacedBy(if (hasChapters) BrinkSpacing.space50 else spacing.titleGapDp.dp,
                     if (youTubeEmbed != null) Alignment.CenterVertically else Alignment.Top)) {
                 item(key = "artwork") {
-                    if (youTubeEmbed != null) youTubeEmbed(if (compact) Modifier.widthIn(max = 320.dp) else Modifier)
-                    else if (showVideo) BrinkVideoSurface(state, model, compact)
-                    else PlayerArtwork(displayedArtwork, artworkLimit, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player), edgeToEdge = stacked) { onShow(episode.showId) }
+                    Box(Modifier.pointerInput(onClose, dismissThresholdPx) {
+                        var dragged = 0f
+                        detectVerticalDragGestures(
+                            onDragStart = { dragged = 0f },
+                            onVerticalDrag = { _, amount ->
+                                dragged = if (amount > 0f) dragged + amount else (dragged + amount).coerceAtLeast(0f)
+                            },
+                            onDragEnd = {
+                                if (dragged >= dismissThresholdPx) {
+                                    feedback(BrinkHaptic.Selection)
+                                    onClose()
+                                }
+                                dragged = 0f
+                            },
+                            onDragCancel = { dragged = 0f },
+                        )
+                    }) {
+                        if (youTubeEmbed != null) youTubeEmbed(if (compact) Modifier.widthIn(max = 320.dp) else Modifier)
+                        else if (showVideo) BrinkVideoSurface(state, model, compact)
+                        else PlayerArtwork(displayedArtwork, artworkLimit, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player), edgeToEdge = stacked) { onShow(episode.showId) }
+                    }
                 }
                 if (!chapterInControls) item(key = "title") {
                     Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200), horizontalAlignment = Alignment.CenterHorizontally,

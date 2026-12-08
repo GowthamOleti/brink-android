@@ -46,6 +46,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.style.TextDecoration
@@ -405,13 +406,17 @@ private val transcriptSeekStyle = TextLinkStyles(style = SpanStyle(textDecoratio
 
 /** Link annotations keep accessibility and tap-to-seek while the glyphs use the reading foreground. */
 internal fun brinkTranscriptText(paragraph: BrinkTranscriptParagraph, searchMatches: List<BrinkTranscriptMatch>,
-    matchBackground: Color, seek: (Long) -> Unit): AnnotatedString = buildAnnotatedString {
+    matchBackground: Color, activeRange: IntRange? = null, activeColor: Color = Color.Unspecified,
+    seek: (Long) -> Unit): AnnotatedString = buildAnnotatedString {
     paragraph.phrases.forEachIndexed { index, phrase ->
         if (index > 0) append(' ')
         val start = phrase.startMs
         if (start == null) append(phrase.text)
         else withLink(LinkAnnotation.Clickable("transcript:${phrase.cueIndex}", styles = transcriptSeekStyle,
             linkInteractionListener = LinkInteractionListener { seek(start) })) { append(phrase.text) }
+    }
+    if (activeRange != null && activeRange.first >= 0 && activeRange.last < length) {
+        addStyle(SpanStyle(color = activeColor, fontWeight = FontWeight.Bold), activeRange.first, activeRange.last + 1)
     }
     searchMatches.forEach { match ->
         addStyle(SpanStyle(background = matchBackground), match.start, match.endExclusive)
@@ -421,7 +426,7 @@ internal fun brinkTranscriptText(paragraph: BrinkTranscriptParagraph, searchMatc
 internal fun brinkTranscriptForegrounds(background: Color): Pair<Color, Color> {
     val current = if (BrinkArtworkTones.contrast(background, Color.White) >=
         BrinkArtworkTones.contrast(background, Color.Black)) Color.White else Color.Black
-    val muted = BrinkArtworkTones.actionFill(background, lerp(background, current, .22f), 4.5f)
+    val muted = current.copy(alpha = .42f)
     return muted to current
 }
 
@@ -435,14 +440,15 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
     val searchNow by rememberUpdatedState(onSearchBounds)
     val background = MaterialTheme.colorScheme.background
     val (inactive, current) = remember(background) { brinkTranscriptForegrounds(background) }
-    val text = remember(paragraph, searchMatches, current) {
-        brinkTranscriptText(paragraph, searchMatches, current.copy(alpha = .16f)) { seekNow(it) }
-    }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val cueRange = remember(paragraph, activeCue) { paragraph.phraseRange(activeCue) }
     val lines = document.lines
     val spokenRange by remember(lines, activeLine, playhead) {
         derivedStateOf { if (activeLine < 0) null else lines.spokenRange(activeLine, transcriptTime(playhead.longValue)) }
+    }
+    val activeRange = spokenRange ?: cueRange
+    val text = remember(paragraph, searchMatches, activeRange, current) {
+        brinkTranscriptText(paragraph, searchMatches, current.copy(alpha = .16f), activeRange, current) { seekNow(it) }
     }
     LaunchedEffect(layout, activeLine, activeCue) {
         val measured = layout ?: return@LaunchedEffect
@@ -459,16 +465,7 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
     }
     SelectionContainer {
         Text(text, color = inactive, style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.fillMaxWidth().drawWithCache {
-                val measured = layout
-                val range = spokenRange ?: cueRange
-                val path = if (measured != null && range != null && range.last < text.length)
-                    measured.getPathForRange(range.first, range.last + 1) else null
-                onDrawWithContent {
-                    drawContent()
-                    if (measured != null && path != null) clipPath(path) { drawText(measured, color = current) }
-                }
-            },
+            modifier = Modifier.fillMaxWidth(),
             onTextLayout = { layout = it })
     }
 }
