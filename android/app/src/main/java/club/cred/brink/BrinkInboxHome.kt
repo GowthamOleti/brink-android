@@ -881,13 +881,12 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                                 listState.firstVisibleItemIndex == 0 -> listState.firstVisibleItemScrollOffset.toFloat()
                                 else -> size.height
                             }
-                            val shiftX = offset * size.width * 0.14f
-                            val shiftY = (scrollY * 0.35f).coerceIn(0f, size.height * 0.22f)
+                            val topPx = topExtension.toPx()
+                            val shiftX = offset * size.width * 0.08f
+                            val shiftY = ((scrollY - topPx).coerceAtLeast(0f) * 0.42f).coerceAtMost(size.height * 0.35f)
                             val scaleForX = if (size.width > 0f) (kotlin.math.abs(shiftX) * 2f) / size.width else 0f
-                            val scaleForY = if (size.height > 0f) (shiftY * 2f) / size.height else 0f
-                            val extraScale = maxOf(scaleForX, scaleForY)
-                            scaleX = 1f + extraScale
-                            scaleY = 1f + extraScale
+                            scaleX = 1f + scaleForX
+                            scaleY = 1f + scaleForX
                             translationX = shiftX
                             translationY = shiftY
                             if (android.os.Build.VERSION.SDK_INT >= 31) {
