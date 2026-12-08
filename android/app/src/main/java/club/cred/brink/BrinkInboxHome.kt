@@ -574,7 +574,7 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
             LaunchedEffect(backdrop, episode.id) { backdrop?.selectHero(episode.id) }
             InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, topExtension, detailsHeight,
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
-                pageCount = 1, activePage = 0)
+                pageCount = 1, activePage = 0, listState = listState)
         } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, topExtension, detailsHeight, openEpisode, show, play)
     }
 }
@@ -693,9 +693,9 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
                 }
                 InboxHero(episode, state, model, Modifier.fillMaxWidth().then(carouselEffect), heroWidth, topExtension, detailsHeight,
                     openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
-                    front = carouselState.currentPage == index, expansion = focus,
+                    front = carouselState.currentPage == index, expansion = focus, pageOffset = offset,
                     bringToFront = { scope.launch { carouselState.animateScrollToPage(index) } },
-                    pageCount = hero.size, activePage = carouselState.currentPage)
+                    pageCount = hero.size, activePage = carouselState.currentPage, listState = listState)
             }
         }
         if (hero.size > 1) {
@@ -749,9 +749,9 @@ internal object BrinkHeroReveal {
 @Composable
 private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, topExtension: Dp, detailsHeight: Dp,
     openEpisode: () -> Unit, openShow: () -> Unit, play: () -> Unit,
-    front: Boolean = true, expansion: () -> Float = { 1f },
+    front: Boolean = true, expansion: () -> Float = { 1f }, pageOffset: () -> Float = { 0f },
     bringToFront: () -> Unit = {},
-    pageCount: Int = 1, activePage: Int = 0) {
+    pageCount: Int = 1, activePage: Int = 0, listState: LazyListState? = null) {
     val showArtworkUrl = remember(state.shows, episode.showId) {
         state.shows.firstOrNull { it.id == episode.showId }?.artworkUrl.orEmpty()
     }
@@ -827,9 +827,23 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 // Top extension matches the artwork's sampled top edge, keeping the full square cover below the top bar.
                 Spacer(Modifier.fillMaxWidth().height(topExtension).background(topColor))
-                Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
+                val decorative = rememberBrinkDeviceProfile().decorativeEffects
+                Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(androidx.compose.ui.graphics.RectangleShape)) {
                     Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillMaxSize().graphicsLayer {
+                            if (!decorative) return@graphicsLayer
+                            // Match iOS HomeCarouselArtworkParallax: 1.08x headroom + horizontal swipe & vertical scroll parallax.
+                            val headroom = 0.08f
+                            scaleX = 1f + headroom
+                            scaleY = 1f + headroom
+                            val maxShiftX = size.width * (headroom * 0.5f)
+                            translationX = (pageOffset() * size.width * 0.14f).coerceIn(-maxShiftX, maxShiftX)
+                            val scrollY = if (listState != null && listState.firstVisibleItemIndex == 0) {
+                                listState.firstVisibleItemScrollOffset.toFloat()
+                            } else 0f
+                            val maxShiftY = size.height * (headroom * 0.5f)
+                            translationY = (scrollY * 0.22f).coerceIn(0f, maxShiftY)
+                        },
                         cornerRadius = 0.dp, contentScale = ContentScale.Crop,
                         decodeSizePx = decodeSizePx, imageAlignment = Alignment.Center, sampleColorsFromImage = true)
                     Spacer(Modifier.matchParentSize().background(edgeFade))
