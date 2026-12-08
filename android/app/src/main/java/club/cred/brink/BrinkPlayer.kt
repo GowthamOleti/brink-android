@@ -8,7 +8,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,7 +20,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.Velocity
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -441,7 +449,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 // Side-by-side panes: leave room for the show label and a two-line title under the artwork.
                 else if (readingPane) minOf(paneArtworkLimit, maxHeight - (96f * LocalDensity.current.fontScale + 56f).dp).coerceAtLeast(100.dp)
                 else paneArtworkLimit
-                val dismissThresholdPx = with(LocalDensity.current) { 72.dp.toPx() }
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = insets.calculateTopPadding() + BrinkPlayerButtonLayout.extraArtworkTopSpacing(compact, showVideo).dp,
                 bottom = insets.calculateBottomPadding() + BrinkSpacing.space200),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -449,27 +456,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 verticalArrangement = Arrangement.spacedBy(if (hasChapters) BrinkSpacing.space50 else spacing.titleGapDp.dp,
                     if (youTubeEmbed != null) Alignment.CenterVertically else Alignment.Top)) {
                 item(key = "artwork") {
-                    Box(Modifier.pointerInput(onClose, dismissThresholdPx) {
-                        var dragged = 0f
-                        detectVerticalDragGestures(
-                            onDragStart = { dragged = 0f },
-                            onVerticalDrag = { _, amount ->
-                                dragged = if (amount > 0f) dragged + amount else (dragged + amount).coerceAtLeast(0f)
-                            },
-                            onDragEnd = {
-                                if (dragged >= dismissThresholdPx) {
-                                    feedback(BrinkHaptic.Selection)
-                                    onClose()
-                                }
-                                dragged = 0f
-                            },
-                            onDragCancel = { dragged = 0f },
-                        )
-                    }) {
-                        if (youTubeEmbed != null) youTubeEmbed(if (compact) Modifier.widthIn(max = 320.dp) else Modifier)
-                        else if (showVideo) BrinkVideoSurface(state, model, compact)
-                        else PlayerArtwork(displayedArtwork, artworkLimit, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player), edgeToEdge = stacked) { onShow(episode.showId) }
-                    }
+                    if (youTubeEmbed != null) youTubeEmbed(if (compact) Modifier.widthIn(max = 320.dp) else Modifier)
+                    else if (showVideo) BrinkVideoSurface(state, model, compact)
+                    else PlayerArtwork(displayedArtwork, artworkLimit, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player), edgeToEdge = stacked) { onShow(episode.showId) }
                 }
                 if (!chapterInControls) item(key = "title") {
                     Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200), horizontalAlignment = Alignment.CenterHorizontally,
@@ -525,7 +514,78 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val controlsScroll = rememberScrollState()
         val controlsBottomClearance = (if (compact) BrinkSpacing.space300 else BrinkSpacing.space400 + BrinkSpacing.space100) -
             transportOffset + chapterControlsLift - scrubberOffset
-        Scaffold(containerColor = playerBackground, contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        val dismissScope = rememberCoroutineScope()
+        val dismissDragOffset = remember { Animatable(0f) }
+        val dismissThresholdPx = with(LocalDensity.current) { 80.dp.toPx() }
+        val dismissFlingPx = with(LocalDensity.current) { 900.dp.toPx() }
+        var swipeDismissed by remember { mutableStateOf(false) }
+        val latestOnClose by rememberUpdatedState(onClose)
+        val triggerSwipeClose: () -> Unit = {
+            if (!swipeDismissed) {
+                swipeDismissed = true
+                feedback(BrinkHaptic.Selection)
+                latestOnClose()
+            }
+        }
+        val dismissNestedScroll = remember(dismissThresholdPx, dismissFlingPx) {
+            object : NestedScrollConnection {
+                override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                    if (source != NestedScrollSource.UserInput) return Offset.Zero
+                    val current = dismissDragOffset.value
+                    if (current > 0f && available.y < 0f) {
+                        val next = (current + available.y).coerceAtLeast(0f)
+                        val consumedY = next - current
+                        dismissScope.launch { dismissDragOffset.snapTo(next) }
+                        return Offset(0f, consumedY)
+                    }
+                    return Offset.Zero
+                }
+                override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                    if (source != NestedScrollSource.UserInput || available.y <= 0f) return Offset.Zero
+                    val next = (dismissDragOffset.value + available.y).coerceAtLeast(0f)
+                    dismissScope.launch { dismissDragOffset.snapTo(next) }
+                    return Offset(0f, available.y)
+                }
+                override suspend fun onPreFling(available: Velocity): Velocity {
+                    val current = dismissDragOffset.value
+                    if (current <= 0f) return Velocity.Zero
+                    if (current >= dismissThresholdPx || available.y >= dismissFlingPx) {
+                        triggerSwipeClose()
+                    } else {
+                        dismissDragOffset.animateTo(0f, spring())
+                    }
+                    return available
+                }
+            }
+        }
+        Scaffold(
+            modifier = Modifier
+                .graphicsLayer { translationY = dismissDragOffset.value }
+                .nestedScroll(dismissNestedScroll)
+                .pointerInput(dismissThresholdPx) {
+                    detectVerticalDragGestures(
+                        onVerticalDrag = { _, dragAmount ->
+                            val current = dismissDragOffset.value
+                            if (dragAmount > 0f || current > 0f) {
+                                val next = (current + dragAmount).coerceAtLeast(0f)
+                                dismissScope.launch { dismissDragOffset.snapTo(next) }
+                            }
+                        },
+                        onDragEnd = {
+                            if (dismissDragOffset.value >= dismissThresholdPx) {
+                                triggerSwipeClose()
+                            } else if (dismissDragOffset.value > 0f) {
+                                dismissScope.launch { dismissDragOffset.animateTo(0f, spring()) }
+                            }
+                        },
+                        onDragCancel = {
+                            if (dismissDragOffset.value > 0f) {
+                                dismissScope.launch { dismissDragOffset.animateTo(0f, spring()) }
+                            }
+                        },
+                    )
+                },
+            containerColor = playerBackground, contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 val chrome = lerp(artworkChrome, playerBackground, notesProgress.coerceIn(0f, 1f))
                 val topPalette = remember(chrome) { brinkPlayerButtonPalette(chrome) }
