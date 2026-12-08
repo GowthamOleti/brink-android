@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.util.lerp as lerpFloat
@@ -839,17 +840,30 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                     Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
                         modifier = Modifier.fillMaxSize().graphicsLayer {
                             if (!decorative) return@graphicsLayer
-                            // Match iOS HomeCarouselArtworkParallax: 1.08x headroom + horizontal swipe & vertical scroll parallax.
-                            val headroom = 0.08f
+                            // Stronger iOS-style artwork parallax (both horizontal swipe and vertical Inbox scroll)
+                            // plus directional horizontal motion blur while swiping between slides.
+                            val offset = pageOffset()
+                            val absOffset = kotlin.math.abs(offset)
+                            val headroom = 0.18f
                             scaleX = 1f + headroom
                             scaleY = 1f + headroom
                             val maxShiftX = size.width * (headroom * 0.5f)
-                            translationX = (pageOffset() * size.width * 0.14f).coerceIn(-maxShiftX, maxShiftX)
+                            translationX = (offset * size.width * 0.24f).coerceIn(-maxShiftX, maxShiftX)
                             val scrollY = if (listState != null && listState.firstVisibleItemIndex == 0) {
                                 listState.firstVisibleItemScrollOffset.toFloat()
                             } else 0f
                             val maxShiftY = size.height * (headroom * 0.5f)
-                            translationY = (scrollY * 0.22f).coerceIn(0f, maxShiftY)
+                            translationY = (scrollY * 0.42f).coerceIn(0f, maxShiftY)
+                            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                                // Peak horizontal blur mid-swipe (absOffset ~ 0.5), razor sharp at rest (0 or 1).
+                                val swipeMotion = (1f - kotlin.math.abs(absOffset * 2f - 1f)).coerceIn(0f, 1f)
+                                val blurPx = swipeMotion * 14f * density
+                                renderEffect = if (blurPx > 0.5f) {
+                                    android.graphics.RenderEffect.createBlurEffect(
+                                        blurPx, 0f, android.graphics.Shader.TileMode.CLAMP,
+                                    ).asComposeRenderEffect()
+                                } else null
+                            }
                         },
                         cornerRadius = 0.dp, contentScale = ContentScale.Crop,
                         decodeSizePx = decodeSizePx, imageAlignment = Alignment.Center, sampleColorsFromImage = true)
