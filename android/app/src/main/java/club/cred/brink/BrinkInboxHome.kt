@@ -735,29 +735,38 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
             val activeTint = rememberEpisodePlayTint(activeEpisode.artwork, activeUrl, dotColors.background) ?: activeEdgeTheme.playColor
             val indicatorShapes = remember { BrinkShapes.HeroIndicators }
             Row(
-                Modifier.padding(top = BrinkSpacing.space150),
-                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+                Modifier.padding(top = BrinkSpacing.space150).height(18.dp),
+                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 repeat(hero.size) { dot ->
                     val selected = dot == activeDot
                     val targetPolygon = indicatorShapes[dot % indicatorShapes.size]
-                    val dotSize by animateDpAsState(if (selected) 14.dp else 7.dp, motion.fastSpatialSpec(), label = "Hero dot size")
+                    val dotScale by animateFloatAsState(if (selected) 1f else 0.5f, motion.fastSpatialSpec(), label = "Hero dot scale")
                     val morphProgress by animateFloatAsState(if (selected) 1f else 0f, motion.fastSpatialSpec(), label = "Hero dot morph")
                     val fill by animateColorAsState(
                         if (selected) activeTint else dotColors.onSurfaceVariant.copy(alpha = .38f),
                         motion.fastEffectsSpec(), label = "Hero dot color",
                     )
-                    if (decorative) {
-                        val morph = remember(targetPolygon) { Morph(MaterialShapes.Circle, targetPolygon) }
-                        Box(
-                            Modifier.size(dotSize).graphicsLayer {
-                                this.shape = BrinkMorphShape(morph, morphProgress)
-                                clip = true
-                            }.background(fill),
-                        )
-                    } else {
-                        Box(Modifier.size(dotSize).clip(if (selected) targetPolygon.toShape() else CircleShape).background(fill))
+                    // Fixed 14.dp slot + graphicsLayer scale so spring animations never shift layout height or width.
+                    Box(Modifier.size(14.dp), contentAlignment = Alignment.Center) {
+                        if (decorative) {
+                            val morph = remember(targetPolygon) { Morph(MaterialShapes.Circle, targetPolygon) }
+                            Box(
+                                Modifier.size(14.dp).graphicsLayer {
+                                    scaleX = dotScale
+                                    scaleY = dotScale
+                                    this.shape = BrinkMorphShape(morph, morphProgress)
+                                    clip = true
+                                }.background(fill),
+                            )
+                        } else {
+                            Box(
+                                Modifier.size(if (selected) 14.dp else 7.dp)
+                                    .clip(if (selected) targetPolygon.toShape() else CircleShape)
+                                    .background(fill),
+                            )
+                        }
                     }
                 }
             }
