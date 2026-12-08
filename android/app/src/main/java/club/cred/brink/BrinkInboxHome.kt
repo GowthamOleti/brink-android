@@ -17,15 +17,15 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PageSize
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.material3.carousel.CarouselState
-import androidx.compose.material3.carousel.HorizontalCenteredHeroCarousel
-import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
-import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
@@ -166,7 +166,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val listState = rememberLazyListState()
     var rankedHero by remember { mutableStateOf(BrinkInboxMemory.hero) }
     val heroIds = remember(rankedHero) { rankedHero.map(Episode::id) }
-    val carouselState = rememberCarouselState { heroIds.size }
+    val carouselState = rememberPagerState { heroIds.size }
     suspend fun awaitHeroIdle() {
         snapshotFlow { !listState.isScrollInProgress && !carouselState.isScrollInProgress }.first { it }
     }
@@ -226,13 +226,13 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     LaunchedEffect(heroIds, carouselState, playerEpisodeId) {
         if (heroIds.isEmpty()) return@LaunchedEffect
         awaitHeroIdle()
-        val index = BrinkInboxPolicy.carouselSelectionIndex(heroIds, playerEpisodeId, centeredHeroId, carouselState.currentItem)
+        val index = BrinkInboxPolicy.carouselSelectionIndex(heroIds, playerEpisodeId, centeredHeroId, carouselState.currentPage)
             ?: return@LaunchedEffect
         // Set the anchor before scrolling. If the rail is offscreen, scrolling can wait for its first layout.
         centeredHeroId = heroIds[index]
         if (heroIds.size == 1) return@LaunchedEffect
-        if (index != carouselState.currentItem) carouselState.scrollToItem(index)
-        snapshotFlow { carouselState.currentItem }.collect { item ->
+        if (index != carouselState.currentPage) carouselState.scrollToPage(index)
+        snapshotFlow { carouselState.currentPage }.collect { item ->
             heroIds.getOrNull(item)?.let { centeredHeroId = it }
         }
     }
@@ -446,8 +446,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         if (hero.isNotEmpty()) item(key = "hero", contentType = "hero") {
             Box(Modifier.fillMaxWidth()) {
                 InboxHeroRail(hero, state, model, listState, carouselState, openEpisode, show, play)
-                Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)
-                    .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .42f), Color.Black.copy(alpha = .14f), Color.Transparent)))) {
+                Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) {
                     topOverlayActions()
                 }
             }
@@ -562,20 +561,21 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
 
 @Composable
 private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkViewModel, listState: LazyListState,
-    carouselState: CarouselState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
+    carouselState: PagerState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
     val detailsHeight = rememberInboxHeroDetailsHeight()
-    val topExtension = LocalBrinkPageTopInset.current
+    // Reserve the status bar + top action row above the artwork so the cover is never covered.
+    val topExtension = LocalBrinkPageTopInset.current + 56.dp
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val heroWidth = maxWidth.coerceAtMost(460.dp).coerceAtLeast(1.dp)
-        val artworkHeight = (heroWidth * 0.72f).coerceIn(210.dp, 296.dp) + topExtension
+        val heroWidth = maxWidth.coerceAtLeast(1.dp)
+        val artworkHeight = (heroWidth * 0.68f).coerceIn(200.dp, 276.dp)
         if (hero.size == 1) {
             val episode = hero.single()
             val backdrop = LocalBrinkHomeBackdrop.current
             LaunchedEffect(backdrop, episode.id) { backdrop?.selectHero(episode.id) }
-            InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, artworkHeight, detailsHeight,
+            InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, topExtension, artworkHeight, detailsHeight,
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
                 pageCount = 1, activePage = 0)
-        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, artworkHeight, detailsHeight, openEpisode, show, play)
+        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, topExtension, artworkHeight, detailsHeight, openEpisode, show, play)
     }
 }
 
@@ -583,13 +583,14 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
 @Composable
 private fun InboxHeroSkeleton() {
     val detailsHeight = rememberInboxHeroDetailsHeight()
-    val topExtension = LocalBrinkPageTopInset.current
+    val topExtension = LocalBrinkPageTopInset.current + 56.dp
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
     BoxWithConstraints(Modifier.fillMaxWidth().brinkLoadingSemantics()) {
-        val heroWidth = maxWidth.coerceAtMost(460.dp).coerceAtLeast(1.dp)
-        val artworkHeight = (heroWidth * 0.72f).coerceIn(210.dp, 296.dp) + topExtension
+        val heroWidth = maxWidth.coerceAtLeast(1.dp)
+        val artworkHeight = (heroWidth * 0.68f).coerceIn(200.dp, 276.dp)
         Surface(Modifier.fillMaxWidth(), shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Spacer(Modifier.fillMaxWidth().height(topExtension))
                 BrinkSkeletonBlock(Modifier.fillMaxWidth().height(artworkHeight), RoundedCornerShape(0.dp), artwork = true)
                 Column(Modifier.fillMaxWidth().height(detailsHeight)
                     .padding(horizontal = BrinkSpacing.space250, vertical = BrinkSpacing.space200),
@@ -636,7 +637,7 @@ private fun rememberInboxHeroDetailsHeight(): Dp {
 
 @Composable
 private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: BrinkViewModel, listState: LazyListState,
-    carouselState: CarouselState, heroWidth: Dp, artworkHeight: Dp, detailsHeight: Dp, openEpisode: (String) -> Unit,
+    carouselState: PagerState, heroWidth: Dp, topExtension: Dp, artworkHeight: Dp, detailsHeight: Dp, openEpisode: (String) -> Unit,
     show: (String) -> Unit, play: (Episode) -> Unit) {
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     if (decorative) {
@@ -644,7 +645,7 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
         val episodeArtwork = LocalBrinkEpisodeArtwork.current
         LaunchedEffect(hero, state.shows, episodeArtwork, carouselState, listState) {
             snapshotFlow {
-                carouselState.currentItem.takeUnless { listState.isScrollInProgress || carouselState.isScrollInProgress }
+                carouselState.currentPage.takeUnless { listState.isScrollInProgress || carouselState.isScrollInProgress }
             }.collectLatest { index ->
                 if (index == null) return@collectLatest
                 delay(600)
@@ -660,47 +661,46 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
     val feedback = LocalBrinkFeedback.current
     val scope = rememberCoroutineScope()
     LaunchedEffect(carouselState, hero) {
-        var centred = carouselState.currentItem
-        snapshotFlow { carouselState.currentItem }.distinctUntilChanged().collect { index ->
+        var centred = carouselState.currentPage
+        snapshotFlow { carouselState.currentPage }.distinctUntilChanged().collect { index ->
             if (index != centred && carouselState.isScrollInProgress) feedback(BrinkHaptic.Selection)
             centred = index
         }
     }
     LaunchedEffect(backdrop, carouselState, hero) {
         if (backdrop == null) return@LaunchedEffect
-        snapshotFlow { carouselState.currentItem.takeUnless { carouselState.isScrollInProgress } }.collect { index ->
+        snapshotFlow { carouselState.currentPage.takeUnless { carouselState.isScrollInProgress } }.collect { index ->
             index?.let { hero.getOrNull(it) }?.let { backdrop.selectHero(it.id) }
         }
     }
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
-    val item: @Composable androidx.compose.material3.carousel.CarouselItemScope.(Int) -> Unit = { index ->
+    HorizontalPager(
+        state = carouselState,
+        pageSize = PageSize.Fill,
+        pageSpacing = BrinkSpacing.space100,
+        contentPadding = PaddingValues(0.dp),
+        beyondViewportPageCount = 1,
+        modifier = Modifier.fillMaxWidth(),
+    ) { index ->
         val episode = hero[index]
-        val drawInfo = carouselItemDrawInfo
         key(episode.id) {
-            val weight = remember(drawInfo) { { BrinkHomeBackdropPolicy.expansion(drawInfo.size, drawInfo.minSize, drawInfo.maxSize) } }
-            InboxHero(episode, state, model, Modifier.fillMaxWidth().maskClip(shape), heroWidth, artworkHeight, detailsHeight,
+            val offset = { ((carouselState.currentPage - index) + carouselState.currentPageOffsetFraction).coerceIn(-1f, 1f) }
+            val focus = { 1f - kotlin.math.abs(offset()) }
+            val carouselEffect = Modifier.graphicsLayer {
+                if (!decorative) return@graphicsLayer
+                val absOffset = kotlin.math.abs(offset())
+                val scale = lerpFloat(1f, 0.96f, absOffset)
+                scaleX = scale
+                scaleY = scale
+                this.shape = shape
+                clip = true
+            }
+            InboxHero(episode, state, model, Modifier.fillMaxWidth().then(carouselEffect), heroWidth, topExtension, artworkHeight, detailsHeight,
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
-                front = carouselState.currentItem == index, expansion = weight,
-                bringToFront = { scope.launch { carouselState.animateScrollToItem(index) } },
-                pageCount = hero.size, activePage = carouselState.currentItem)
+                front = carouselState.currentPage == index, expansion = focus,
+                bringToFront = { scope.launch { carouselState.animateScrollToPage(index) } },
+                pageCount = hero.size, activePage = carouselState.currentPage)
         }
-    }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        if (maxWidth > heroWidth + 160.dp) HorizontalMultiBrowseCarousel(
-            state = carouselState,
-            preferredItemWidth = heroWidth,
-            modifier = Modifier.fillMaxWidth(),
-            itemSpacing = BrinkSpacing.space100,
-            contentPadding = PaddingValues(0.dp),
-            content = item,
-        ) else HorizontalCenteredHeroCarousel(
-            state = carouselState,
-            modifier = Modifier.fillMaxWidth(),
-            preferredItemWidth = maxWidth,
-            itemSpacing = BrinkSpacing.space100,
-            contentPadding = PaddingValues(0.dp),
-            content = item,
-        )
     }
 }
 
@@ -725,7 +725,7 @@ internal object BrinkHeroReveal {
 }
 
 @Composable
-private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, artworkHeight: Dp, detailsHeight: Dp,
+private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, topExtension: Dp, artworkHeight: Dp, detailsHeight: Dp,
     openEpisode: () -> Unit, openShow: () -> Unit, play: () -> Unit,
     front: Boolean = true, expansion: () -> Float = { 1f },
     bringToFront: () -> Unit = {},
@@ -773,11 +773,12 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val playFill = if (lightInk) Color.White else Color.Black.copy(alpha = .88f)
     val playInk = if (lightInk) Color.Black else Color.White
     val overflowFill = primaryInk.copy(alpha = .14f)
-    val blendBrush = remember(palette.background) {
+    val topBlendBrush = remember(palette.background) {
         Brush.verticalGradient(
-            0f to Color.Transparent,
-            0.52f to Color.Transparent,
-            0.80f to palette.background.copy(alpha = .78f),
+            0f to palette.background,
+            0.22f to Color.Transparent,
+            0.55f to Color.Transparent,
+            0.82f to palette.background.copy(alpha = .78f),
             1f to palette.background,
         )
     }
@@ -802,12 +803,14 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
             color = palette.background,
         ) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // Top extension fills behind the status bar and top-right buttons so the artwork starts cleanly below them.
+                Spacer(Modifier.fillMaxWidth().height(topExtension))
                 Box(Modifier.fillMaxWidth().height(artworkHeight)) {
                     Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
                         modifier = Modifier.fillMaxSize(),
                         cornerRadius = 0.dp, contentScale = ContentScale.Crop,
                         decodeSizePx = decodeSizePx, imageAlignment = Alignment.Center, sampleColorsFromImage = true)
-                    Box(Modifier.fillMaxSize().background(blendBrush))
+                    Box(Modifier.fillMaxSize().background(topBlendBrush))
                 }
                 Column(Modifier.fillMaxWidth().height(detailsHeight)
                     .graphicsLayer { alpha = if (front) 1f else BrinkHeroReveal.alpha(expansion()) }
