@@ -125,6 +125,23 @@ class BrinkProgressTableTest {
         assertEquals(BrinkProgressPolicy.HISTORY_LIMIT + 20, BrinkProgress(context).snapshot().resumes.size)
     }
 
+    @Test fun removingOneListenKeepsResumeCompletionAndTotalsAcrossRestart() {
+        val progress = BrinkProgress(context)
+        progress.record("accidental", 300, 300, completed = true)
+        progress.record("keep", 1_000, 1_000)
+        val before = progress.snapshot()
+        progress.removeFromHistory("accidental")
+        val revision = progress.revision()
+        progress.removeFromHistory("not-there")
+        assertEquals(revision, progress.revision())
+        assertFalse(doc.getString("history", "").orEmpty().contains("accidental"))
+        reopen()
+        val updated = BrinkProgress(context)
+        assertEquals(before.copy(history = before.history.filterNot { it.episodeId == "accidental" }), updated.snapshot())
+        updated.record("accidental", 100, 100)
+        assertEquals(listOf("accidental", "keep"), updated.snapshot().history.map { it.episodeId })
+    }
+
     @Test fun rollbackLeavesRowsAndCacheUnchanged() {
         val progress = BrinkProgress(context)
         progress.record("a", 1_000, 1_000)

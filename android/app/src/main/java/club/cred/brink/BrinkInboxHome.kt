@@ -163,7 +163,8 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     // skeleton: Continue listening used to load first and the carousel then pushed it down when ranking finished.
     var heroRanked by remember { mutableStateOf(BrinkInboxMemory.hero.isNotEmpty()) }
     val rankedHero by produceState(BrinkInboxMemory.hero, releases, state.followed, state.catalogVersion,
-        state.completed, state.archived, now, settings.hiddenShows, priorities) {
+        state.completed, state.archived, now, settings.hiddenShows, priorities, settings.showFeaturedEpisodes) {
+        if (!settings.showFeaturedEpisodes) return@produceState
         try {
             value = if (releases.isEmpty()) emptyList() else model.readCatalog { app, check ->
                 BrinkInboxPolicy.carousel(releases, state.completed, now, state.archived, settings.hiddenShows, priorities,
@@ -182,9 +183,10 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* A new catalog snapshot restarts the ranking. */ }
     }
-    val hero = if (releases.isEmpty()) emptyList() else rankedHero
+    val hero = if (!settings.showFeaturedEpisodes || releases.isEmpty()) emptyList() else rankedHero
     // Releases not read yet, or read but not yet ranked. An empty release window settles to no carousel.
-    val heroLoading = hero.isEmpty() && !heroRanked && state.followed.isNotEmpty() && releaseSnapshot?.isEmpty() != true
+    val heroLoading = settings.showFeaturedEpisodes && hero.isEmpty() && !heroRanked &&
+        state.followed.isNotEmpty() && releaseSnapshot?.isEmpty() != true
     val heroIds = remember(hero) { hero.map(Episode::id) }
     val carouselState = rememberCarouselState { heroIds.size }
     var centeredHeroId by rememberSaveable { mutableStateOf<String?>(null) }

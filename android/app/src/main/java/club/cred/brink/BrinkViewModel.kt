@@ -2417,6 +2417,20 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             finally { if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(bulkWorking = false) } }
         }
     }
+    fun removeFromHistory(id: String) {
+        val state = mutableState.value
+        if (state.restoring || state.loadFailed || state.history.none { it.episodeId == id }) return
+        mutableState.update { it.copy(history = it.history.filterNot { entry -> entry.episodeId == id }) }
+        val epoch = BrinkStorage.restoreEpoch()
+        val write = enqueueProgress { progressStore.removeFromHistory(id) }
+        viewModelScope.launch {
+            try {
+                if (write.awaitDurably() != null && epoch == BrinkStorage.restoreEpoch())
+                    message(R.string.brink_removed_from_listening_history)
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* Ordered progress writer reports and reloads after failure. */ }
+        }
+    }
     fun clearHistory() {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
         mutableState.update { it.copy(history = emptyList()) }

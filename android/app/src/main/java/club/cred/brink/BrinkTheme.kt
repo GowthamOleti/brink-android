@@ -105,14 +105,21 @@ internal fun buildMonochromeColors(dark: Boolean, contrast: BrinkContrastLevel =
         tertiaryFixed = fixed, tertiaryFixedDim = fixedDim, onTertiaryFixed = onFixed, onTertiaryFixedVariant = onFixedVariant)
 }
 
-/** Dark mode is not ready yet: the app stays light and Settings hides Theme and Dark Up Next until it is. */
-internal const val BRINK_DARK_MODE_AVAILABLE = false
+/** Shared by appearance settings, auxiliary pages and the monochrome app theme. */
+internal const val BRINK_DARK_MODE_AVAILABLE = true
+
+internal fun brinkResolveDarkTheme(mode: BrinkThemeMode, systemDark: Boolean): Boolean =
+    BRINK_DARK_MODE_AVAILABLE && when (mode) {
+        BrinkThemeMode.System -> systemDark
+        BrinkThemeMode.Light -> false
+        BrinkThemeMode.Dark -> true
+    }
 
 @Composable
 internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, content: @Composable () -> Unit) {
     val view = LocalView.current
     val systemDark = isSystemInDarkTheme()
-    val dark = BRINK_DARK_MODE_AVAILABLE && when (state.librarySettings.theme) { BrinkThemeMode.System -> systemDark; BrinkThemeMode.Light -> false; BrinkThemeMode.Dark -> true }
+    val dark = brinkResolveDarkTheme(state.librarySettings.theme, systemDark)
     val contrast = BrinkContrast.level
     val colors = remember(dark, contrast) { monochromeColors(dark) }
     // M3's standard scheme eases into its final values with minimal bounce. Expressive overshoots every button, toolbar,

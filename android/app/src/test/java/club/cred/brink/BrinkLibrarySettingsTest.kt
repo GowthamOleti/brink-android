@@ -98,6 +98,14 @@ class BrinkLibrarySettingsTest {
         }
     }
 
+    @Test fun hidingFeaturedEpisodesIsIndependentOfInboxRowsAndContinueListening() {
+        val hidden = BrinkInboxSettings(showFeaturedEpisodes = false, compact = false, showContinueListening = true)
+        val encoded = BrinkInboxSettingsCodec.encode(hidden)
+        assertEquals(hidden, BrinkInboxSettingsCodec.decode(encoded))
+        encoded.remove("showFeaturedEpisodes")
+        assertEquals(hidden.copy(showFeaturedEpisodes = true), BrinkInboxSettingsCodec.decode(encoded))
+    }
+
     @Test fun showBookmarkSortIsIndependentPortableAndAdditiveForExistingBackups() {
         val settings = BrinkLibrarySettings(bookmarkSortLibrary = BrinkBookmarkSort.Oldest,
             bookmarkSortEpisode = BrinkBookmarkSort.Timestamp, bookmarkSortShow = BrinkBookmarkSort.Newest)

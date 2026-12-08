@@ -5,6 +5,8 @@ import android.app.DownloadManager
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -19,6 +21,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -109,7 +113,35 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
     CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme?.top) {
         MaterialTheme(colorScheme = colors) {
             BrinkFullScreen(onDismiss = onClose, statusBarColor = statusColor, showTopFade = false, detailPane = true) { dismiss ->
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                val latestDismiss by rememberUpdatedState(dismiss)
+                val canSwipeDown = episode != null || pending != null
+                Box(Modifier.fillMaxSize().pointerInput(id, listState, canSwipeDown, barBottomPx) {
+                    if (!canSwipeDown) return@pointerInput
+                    val threshold = 72.dp.toPx()
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        if (
+                            listState.canScrollBackward || listState.isScrollInProgress ||
+                            down.position.y < barBottomPx
+                        ) return@awaitEachGesture
+
+                        // Observe without consuming so links, nested horizontal actions, show notes
+                        // and the system Back gesture keep their original interaction.
+                        var declined = false
+                        do {
+                            val event = awaitPointerEvent(PointerEventPass.Final)
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                            val delta = change.position - down.position
+                            if (event.changes.any { it.id != down.id && it.pressed } ||
+                                listState.canScrollBackward ||
+                                BrinkEpisodeSwipeDismiss.conflicts(delta.x, delta.y, viewConfiguration.touchSlop)
+                            ) declined = true
+                            if (!change.pressed && !declined &&
+                                BrinkEpisodeSwipeDismiss.reached(delta.x, delta.y, threshold)
+                            ) latestDismiss()
+                        } while (change.pressed)
+                    }
+                }, contentAlignment = Alignment.TopCenter) {
                     when (destination) {
                         is EpisodeDestinationState.Ready -> key(id) {
                             BrinkEpisodePage(destination.episode, artworkUrl, listState, scrolled, state, model, dismiss, onShow, play, playAt, handoffPosition)

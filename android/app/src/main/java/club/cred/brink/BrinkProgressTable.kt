@@ -82,6 +82,9 @@ internal object BrinkProgressTable {
         }
     }
 
+    fun removeHistory(db: SQLiteDatabase, id: String): Boolean =
+        db.delete(HISTORY, "id = ?", arrayOf(id)) != 0
+
     /** Replace both tables with [snapshot]; for restores, legacy migration and unusual edits. */
     fun replace(db: SQLiteDatabase, snapshot: ListeningSnapshot) {
         db.delete(RESUMES, null, null)

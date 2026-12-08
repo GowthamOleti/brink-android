@@ -120,6 +120,22 @@ class BrinkProgress(context: Context) {
     /** Clearing the recent-history display must not erase independent saved positions, or the listening total. */
     fun clearHistory() { update { it.copy(history = emptyList()) } }
 
+    /** Changes History only, not playback position, played status, totals or downloads. */
+    internal fun removeFromHistory(id: String) = BrinkStorage.transaction(app) {
+        val meta = currentMeta()
+        val nextRevision = meta.revision + 1
+        BrinkStorage.progressTables(app, write = true) { db ->
+            if (BrinkProgressTable.removeHistory(db, id)) {
+                BrinkProgressTable.setMeta(db, meta.copy(revision = nextRevision))
+                // Keep the bounded downgrade mirror consistent without reading/serializing resume rows.
+                val history = BrinkProgressPolicy.entries(BrinkProgressTable.history(db)).toString()
+                check(prefs.edit().putString("history", history).putLong("revision", nextRevision)
+                    .putLong("tables", nextRevision).commit()) { "Listening history could not be saved" }
+                cached = null
+            }
+        }
+    }
+
     fun export(): JSONObject = BrinkProgressPolicy.encode(snapshot())
 
     /** IDs with a saved position, optionally limited to [among]; no JSON is built or parsed. */

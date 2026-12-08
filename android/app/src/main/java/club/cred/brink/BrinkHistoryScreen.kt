@@ -66,7 +66,11 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
         }
     }
     val ready = page?.takeIf { it.query == query && readable }
-    val episodes = ready?.episodes.orEmpty()
+    val episodes = remember(ready, ids) {
+        // The last cached page may still be on-screen while the new page loads.
+        val currentIds = ids.toHashSet()
+        ready?.episodes.orEmpty().filter { it.id in currentIds }
+    }
     val shownIds = remember(episodes) { episodes.map { it.id } }
     val selection = rememberBrinkEpisodeSelection("saved:History:$query")
     LaunchedEffect(ready, selection) { if (ready != null) selection.prune(shownIds.toSet()) }
@@ -95,7 +99,8 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
         text = { Text(stringResource(R.string.brink_ui_removes_the_list_of_episodes_you_ve_play_ce59e9)) },
         confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
         dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
-    BrinkPushedPage(brinkUiLabel("Listening history"), onBack, Modifier.imePadding(), actions = actions) { listModifier ->
+    BrinkPushedPage(stringResource(R.string.brink_ui_listening_history_bd9991), onBack, Modifier.imePadding(),
+        actions = actions, pinTopInset = true) { listModifier ->
     Box(listModifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.space200,
             additionalBottom = selectionPadding)) {
@@ -134,7 +139,15 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                 items(rows, key = { "episode:${it.id}" }, contentType = { "history-episode" }) { episode ->
                     EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                         { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection,
-                        modifier = brinkAnimateItem().padding(vertical = BrinkSpacing.space50))
+                        modifier = brinkAnimateItem().padding(vertical = BrinkSpacing.space50),
+                        extraMenu = { dismiss ->
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.brink_remove_from_listening_history)) },
+                                leadingIcon = { Icon(BrinkSymbols.RemoveCircleOutline, contentDescription = null) },
+                                enabled = !state.restoring && !state.loadFailed,
+                                onClick = { dismiss(); model.removeFromHistory(episode.id) },
+                            )
+                        })
                 }
             }
             if (failed) item(key = "history-error") {

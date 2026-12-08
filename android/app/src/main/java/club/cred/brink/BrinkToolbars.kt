@@ -96,7 +96,8 @@ internal fun BrinkSideNavigation(navigation: BrinkNavigation, selected: Int, onS
 }
 
 @Composable
-internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enabled: Boolean = true) {
+internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enabled: Boolean = true,
+    dockedToPlayerStrip: Boolean = false) {
     val colors = monochromeColors(LocalBrinkDarkTheme.current)
     val motion = MaterialTheme.motionScheme
     val animateColor = rememberBrinkDeviceProfile().decorativeEffects
@@ -104,20 +105,23 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val margin = if (maxWidth < 320.dp) BrinkSpacing.space100 else BrinkSpacing.space200
         val barWidth = (maxWidth - margin * 2).coerceIn(0.dp, 320.dp)
-        val padding = BrinkSpacing.space100
-        val gap = if (barWidth < 256.dp) BrinkSpacing.space50 else BrinkSpacing.space100
+        val padding = if (dockedToPlayerStrip) BrinkSpacing.space50 else BrinkSpacing.space100
+        val gap = if (dockedToPlayerStrip || barWidth < 256.dp) BrinkSpacing.space50 else BrinkSpacing.space100
         val buttonSpace = barWidth - padding * 2 - gap * (destinations.size - 1)
         if (buttonSpace <= 0.dp) return@BoxWithConstraints
         // Give the selected tab about two slots. Use some of that width for 48dp targets on narrow screens.
         val buttonSize = (buttonSpace / (destinations.size + 1)).coerceAtLeast(48.dp)
             .coerceAtMost(buttonSpace / destinations.size)
         val extraWidth = buttonSpace - buttonSize * destinations.size
-        val buttonHeight = buttonSize.coerceAtLeast(48.dp)
+        val buttonHeight = if (dockedToPlayerStrip) 48.dp else buttonSize.coerceAtLeast(48.dp)
+        // Use the same frosted treatment in both modes; only the dock spacing is tighter.
+        val surface = (if (dockedToPlayerStrip) Modifier else Modifier.padding(vertical = BrinkSpacing.space100))
+            .shadow(BrinkElevation.level3, CircleShape, clip = false)
+            .brinkFrostedSurface(CircleShape, colors.surfaceContainerLow)
         Surface(
-            modifier = Modifier.width(barWidth).padding(vertical = BrinkSpacing.space100)
-                .shadow(BrinkElevation.level3, CircleShape, clip = false)
-                .brinkFrostedSurface(CircleShape, colors.surfaceContainerLow),
-            shape = CircleShape, color = Color.Transparent, contentColor = colors.onSurface,
+            modifier = Modifier.width(barWidth).then(surface),
+            shape = CircleShape, color = Color.Transparent,
+            contentColor = colors.onSurface,
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().selectableGroup().padding(padding),
@@ -161,10 +165,12 @@ internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, 
     val selectedDescription = stringResource(R.string.brink_ui_selected_show_all_navigation_destination_92fe23,
         brinkNavigationLabel(destination.first))
     val openLabels = destinations.map { stringResource(R.string.brink_ui_open_416b51, brinkNavigationLabel(it.first)) }
-    HorizontalFloatingToolbar(expanded = true, modifier = Modifier.size(48.dp)
+    val container = MaterialTheme.colorScheme.surfaceContainer
+    val surface = Modifier
         .shadow(BrinkElevation.level3, FloatingToolbarDefaults.ContainerShape, clip = false)
-        .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, MaterialTheme.colorScheme.surfaceContainer),
-        colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(MaterialTheme.colorScheme.surfaceContainer)),
+        .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, container)
+    val colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(container))
+    HorizontalFloatingToolbar(expanded = true, modifier = Modifier.size(48.dp).then(surface), colors = colors,
         expandedShadowElevation = 0.dp, contentPadding = PaddingValues(0.dp)) {
         IconButton(onClick = { feedback(BrinkHaptic.Selection); onExpand() }, enabled = enabled, modifier = Modifier.size(48.dp).semantics {
             contentDescription = selectedDescription

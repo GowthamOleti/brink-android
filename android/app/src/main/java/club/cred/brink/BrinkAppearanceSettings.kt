@@ -31,8 +31,6 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
     parts: Set<String> = setOf("appearance", "library")) {
     val settings = state.librarySettings
     if ("appearance" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_appearance_3907fa), stringResource(R.string.brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f)) {
-        // Dark mode is not ready, so Theme and Dark Up Next are hidden rather than shown as disabled "Coming soon"
-        // placeholders. The saved choices are kept and the rows come back once dark mode ships.
         val darkReady = BRINK_DARK_MODE_AVAILABLE
         if (darkReady) BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries,
             { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }

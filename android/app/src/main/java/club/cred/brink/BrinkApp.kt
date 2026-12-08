@@ -504,7 +504,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             onSelectTab = onSelectTab, episode = state.current.takeIf { stripEpisode == null }, playing = state.playing,
                             buffering = state.buffering, queueCount = state.queue.size, skipForwardSeconds = state.skipForwardSeconds,
                             playerColors = playerColors, playerZoomAnchor = playerZoomAnchor, artwork = artwork, onOpen = open,
-                            onPlayPause = playPause, onSkipForward = skip, onQueue = queue, onMore = more, showNavigation = showNavigation)
+                            onPlayPause = playPause, onSkipForward = skip, onQueue = queue, onMore = more,
+                            showNavigation = showNavigation, dockedToPlayerStrip = strip != null)
                     }
                 } else state.current?.let { episode ->
                     val miniPlayer: @Composable () -> Unit = {

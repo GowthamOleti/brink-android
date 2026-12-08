@@ -168,6 +168,7 @@ internal fun BrinkPushedPage(
     modifier: Modifier = Modifier,
     showBar: Boolean = true,
     actions: (@Composable () -> Unit)? = null,
+    pinTopInset: Boolean = false,
     content: @Composable (Modifier) -> Unit,
 ) {
     if (!showBar) {
@@ -179,6 +180,8 @@ internal fun BrinkPushedPage(
     val background = MaterialTheme.colorScheme.background
     Column(modifier.fillMaxSize()) {
         MediumFlexibleTopAppBar(
+            // Keep the History controls out of the system bar independently of the collapsing layout.
+            modifier = if (pinTopInset) Modifier.padding(top = topInset) else Modifier,
             title = { Text(title, Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis) },
             navigationIcon = { onBack?.let { Row(Modifier.padding(start = BrinkSpacing.space50)) { BrinkPageBack(it) } } },
             actions = {
@@ -186,7 +189,7 @@ internal fun BrinkPushedPage(
                     horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
                     verticalAlignment = Alignment.CenterVertically) { actions() }
             },
-            windowInsets = WindowInsets(top = topInset),
+            windowInsets = WindowInsets(top = if (pinTopInset) 0.dp else topInset),
             // Monochrome chrome: the bar stays the page colour when collapsed, so the status-bar fade still matches it.
             colors = TopAppBarDefaults.topAppBarColors(containerColor = background, scrolledContainerColor = background),
             scrollBehavior = scroll,

@@ -25,6 +25,7 @@ data class BrinkInboxSettings(
     val hiddenShows: Set<String> = emptySet(),
     val sort: BrinkInboxSort = BrinkInboxSort.Newest,
     val showContinueListening: Boolean = true,
+    val showFeaturedEpisodes: Boolean = true,
 ) {
     fun validated() = apply {
         require(windowDays in windows && BrinkInboxScope.All !in hiddenScopes) { "Invalid Inbox filters" }
@@ -43,6 +44,7 @@ internal object BrinkInboxSettingsCodec {
         .put("windowDays", settings.windowDays).put("hidePlayed", settings.hidePlayed)
         .put("contentFilters", settings.contentFilters).put("sort", settings.sort.name)
         .put("showContinueListening", settings.showContinueListening)
+        .put("showFeaturedEpisodes", settings.showFeaturedEpisodes)
         .put("hiddenScopes", JSONArray(settings.hiddenScopes.map { it.name }.sorted()))
         .put("hiddenShows", JSONArray(settings.hiddenShows.sorted()))
 
@@ -65,6 +67,7 @@ internal object BrinkInboxSettingsCodec {
             hiddenShows = strings("hiddenShows", 150)?.toSet().orEmpty(),
             sort = BrinkInboxSort.valueOf(json.optString("sort", defaults.sort.name)),
             showContinueListening = json.optBoolean("showContinueListening", defaults.showContinueListening),
+            showFeaturedEpisodes = json.optBoolean("showFeaturedEpisodes", defaults.showFeaturedEpisodes),
         ).validated()
     }
 }

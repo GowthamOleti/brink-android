@@ -8,7 +8,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -34,23 +33,24 @@ import kotlin.math.abs
 internal enum class BrinkPlayerButton {
     Close, Notes, Queue, Output, More,
     Back, Play, Forward,
-    Like, Speed, Bookmark, Sleep, Share, Transcript,
+    Like, Speed, Bookmark, Sleep, Share, Transcript, Chapters, Download, Show,
 }
 
 internal object BrinkPlayerButtonLayout {
     private val topRow = listOf(BrinkPlayerButton.Close, BrinkPlayerButton.Notes, BrinkPlayerButton.Queue, BrinkPlayerButton.Output, BrinkPlayerButton.More)
     /** Output is the Cast control, so it only appears where Cast is available. */
-    fun top(castAvailable: Boolean) = if (castAvailable) topRow else topRow - BrinkPlayerButton.Output
+    fun top(castAvailable: Boolean, moveActionsDown: Boolean = false) =
+        topRow.filter { (castAvailable || it != BrinkPlayerButton.Output) && (!moveActionsDown || it !in reachableActions) }
+    val reachableActions = listOf(BrinkPlayerButton.Notes, BrinkPlayerButton.Queue, BrinkPlayerButton.More)
     val transport = listOf(BrinkPlayerButton.Back, BrinkPlayerButton.Play, BrinkPlayerButton.Forward)
-    private val shortcuts = listOf(BrinkPlayerButton.Like, BrinkPlayerButton.Speed, BrinkPlayerButton.Bookmark, BrinkPlayerButton.Sleep, BrinkPlayerButton.Share, BrinkPlayerButton.Transcript)
-
-    fun availableShortcuts(transcript: Boolean, share: Boolean = true) = shortcuts.filter {
-        when (it) {
-            BrinkPlayerButton.Transcript -> transcript
-            BrinkPlayerButton.Share -> share
-            else -> true
+    fun availableShortcuts(transcript: Boolean, share: Boolean = true) =
+        BrinkPlayerShortcutOrder.visible(BrinkPlayerShortcutOrder.defaults) { button ->
+            when (button) {
+                BrinkPlayerButton.Transcript -> transcript
+                BrinkPlayerButton.Share -> share
+                else -> true
+            }
         }
-    }
 
     fun extraArtworkTopSpacing(compact: Boolean, video: Boolean) = if (compact || video) 8 else 0
 }
@@ -198,14 +198,11 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     transportOffset: Dp,
     openEpisodeActions: Boolean, onEpisodeActionsRequestConsumed: () -> Unit,
     scrubber: @Composable () -> Unit,
-    shortcuts: @Composable (openSpeed: () -> Unit, openSleep: () -> Unit) -> Unit) {
+    shortcuts: @Composable () -> Unit,
+    reachableActions: @Composable () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     val playInteraction = remember { MutableInteractionSource() }
     val animateWidths = rememberBrinkDeviceProfile().decorativeEffects
-    var speedMenu by rememberSaveable { mutableStateOf(false) }
-    var sleepMenu by rememberSaveable { mutableStateOf(false) }
-    var effectsShowId by rememberSaveable { mutableStateOf<String?>(null) }
-    var effectsShowTitle by rememberSaveable { mutableStateOf<String?>(null) }
     val secondaryColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tones.fill, contentColor = tones.ink)
     val playFill = playColor
     val playInk = brinkPlayerPlayInk(playFill)
@@ -229,10 +226,7 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
         }
     }
     val sources = remember { List(2) { MutableInteractionSource() } }
-    shortcuts(
-        { effectsShowId = state.current?.showId; effectsShowTitle = state.current?.showTitle; speedMenu = true },
-        { sleepMenu = true },
-    )
+    shortcuts()
     // Playback controls and the progress bar follow the timeline, so they stay left-to-right in Arabic and Hebrew
     // (Material and Apple bidirectionality guidance); the shortcuts row above still mirrors.
     val pageDirection = LocalLayoutDirection.current
@@ -283,14 +277,7 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
         }
     }
     }
-    if (speedMenu) CompositionLocalProvider(LocalBrinkPlayerSelectedTones provides BrinkPlayerButtonPalette(playFill, playInk)) {
-        BrinkPlaybackSettingsSheet(global = state.playbackSettings,
-            showId = effectsShowId, showTitle = effectsShowTitle,
-            showPreferences = effectsShowId?.let { state.showPreferences[it] ?: BrinkShowPreferences() },
-            enabled = state.loaded && !state.restoring && !state.loadFailed,
-            onApply = model::applyPlaybackSettings, onDismiss = { speedMenu = false })
-    }
-    if (sleepMenu) BrinkPlayerBedtimeSheet(state, model) { sleepMenu = false }
+    reachableActions()
 }
 
 @Composable

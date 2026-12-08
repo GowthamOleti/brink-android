@@ -106,6 +106,10 @@ internal fun LazyListScope.brinkInboxSettings(settings: BrinkInboxSettings, hidd
                 days -> update { it.copy(windowDays = days) }
             }
             BrinkSettingsSwitch(stringResource(R.string.brink_label_hide_played), "", settings.hidePlayed, true) { checked -> update { it.copy(hidePlayed = checked) } }
+            BrinkSettingsSwitch(stringResource(R.string.brink_inbox_featured_episodes),
+                stringResource(R.string.brink_inbox_featured_episodes_summary), settings.showFeaturedEpisodes, true) { checked ->
+                update { it.copy(showFeaturedEpisodes = checked) }
+            }
             BrinkSettingsSwitch(stringResource(R.string.brink_ui_continue_listening_7d9d58), "", settings.showContinueListening, true) { checked ->
                 update { it.copy(showContinueListening = checked) }
             }

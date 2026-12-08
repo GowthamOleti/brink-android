@@ -95,7 +95,7 @@ internal object BrinkProgressPolicy {
             resumes.associateBy { it.episodeId })
     }
 
-    private fun entries(items: List<ListeningEntry>) = JSONArray().apply {
+    internal fun entries(items: List<ListeningEntry>) = JSONArray().apply {
         items.forEach { put(JSONObject().put("id", it.episodeId).put("position", it.positionMs)
             .put("listened", it.listenedMs).put("at", it.lastPlayedAt)) }
     }

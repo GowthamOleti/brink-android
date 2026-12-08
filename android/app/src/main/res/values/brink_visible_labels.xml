@@ -66,4 +66,6 @@
     <string name="brink_player_position">Playback position</string>
     <string name="brink_player_speed_description">Playback speed, %1$s times</string>
     <string name="brink_player_episode_video">Episode video</string>
+    <string name="brink_inbox_featured_episodes">Recent releases carousel</string>
+    <string name="brink_inbox_featured_episodes_summary">Show large cards above the episode list</string>
 </resources>

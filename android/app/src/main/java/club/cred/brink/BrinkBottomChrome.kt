@@ -100,6 +100,7 @@ internal fun BrinkBottomChrome(
     modifier: Modifier = Modifier,
     onMore: (() -> Unit)? = null,
     showNavigation: Boolean = true,
+    dockedToPlayerStrip: Boolean = false,
 ) {
     val compact = showNavigation && state.compact
     val transition = updateTransition(compact, label = "Bottom chrome mode")
@@ -114,14 +115,15 @@ internal fun BrinkBottomChrome(
     var tabsPixels by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val travel = with(density) { 12.dp.toPx() }
-    var expandedPixels by remember(episode != null) { mutableIntStateOf(-1) }
-    val expandedHeight = if (expandedPixels >= 0) with(density) { expandedPixels.toDp() } else if (episode != null) 168.dp else 88.dp
+    var expandedPixels by remember(episode != null, dockedToPlayerStrip) { mutableIntStateOf(-1) }
+    val expandedHeight = if (expandedPixels >= 0) with(density) { expandedPixels.toDp() }
+        else if (episode != null) 168.dp else if (dockedToPlayerStrip) 56.dp else 88.dp
     // Expanded space is reserved immediately on expansion and retained until collapse settles.
     // Unlike animateContentSize, this does not invalidate every page's bottom padding per frame.
     // Stagger opacity within the same native transition: the outgoing player leads,
     // so two complete transport rows never sit at half opacity over one another.
     val reserveExpanded = !compact || transition.currentState != transition.targetState
-    val compactHeight = if (episode != null) 80.dp else 64.dp
+    val compactHeight = if (episode != null) 80.dp else if (dockedToPlayerStrip) 56.dp else 64.dp
     val height = if (reserveExpanded) expandedHeight else compactHeight
     val expandedTravel = with(density) { brinkBottomChromeTravel(expandedHeight.toPx(), compactHeight.toPx()) }
     val select: (Int) -> Unit = { index -> state.expand(); onSelectTab(index) }
@@ -143,12 +145,14 @@ internal fun BrinkBottomChrome(
                 if (reserveTabs) Box(Modifier.fillMaxWidth().onSizeChanged { tabsPixels = it.height }
                     .graphicsLayer { translationY = tabsPlacement * tabsPixels; alpha = tabsOpacity.coerceIn(0f, 1f) }
                     .then(if (!showNavigation) Modifier.clearAndSetSemantics { }.blockChromeInput() else Modifier)) {
-                    BrinkNavigationToolbar(selected = selectedTab, onSelect = select, enabled = showNavigation && !compact)
+                    BrinkNavigationToolbar(selected = selectedTab, onSelect = select, enabled = showNavigation && !compact,
+                        dockedToPlayerStrip = dockedToPlayerStrip)
                 }
             }
         }
         if (transition.currentState || transition.targetState) {
-            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)
+            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = BrinkSpacing.space200,
+                vertical = if (dockedToPlayerStrip) BrinkSpacing.space50 else BrinkSpacing.space100)
                 .graphicsLayer { alpha = ((fade - .3f) / .7f).coerceIn(0f, 1f); translationY = (1f - movement) * travel }
                 .then(if (!compact) Modifier.clearAndSetSemantics { }.blockChromeInput() else Modifier),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
