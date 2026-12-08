@@ -717,14 +717,15 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
                     horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    repeat(hero.size.coerceAtMost(8)) { dot ->
-                        val selected = dot == carouselState.currentPage
-                        val width by animateDpAsState(if (selected) 20.dp else 8.dp, motion.fastSpatialSpec(), label = "Hero dot width")
+                    val activeDot = carouselState.currentPage.coerceIn(0, hero.lastIndex)
+                    repeat(hero.size) { dot ->
+                        val selected = dot == activeDot
+                        val width by animateDpAsState(if (selected) 18.dp else 6.dp, motion.fastSpatialSpec(), label = "Hero dot width")
                         val fill by animateColorAsState(
                             if (selected) dotColors.onSurface else dotColors.onSurfaceVariant.copy(alpha = .38f),
                             motion.fastEffectsSpec(), label = "Hero dot color",
                         )
-                        Box(Modifier.size(width = width, height = 8.dp).clip(RoundedCornerShape(4.dp)).background(fill))
+                        Box(Modifier.size(width = width, height = 6.dp).clip(RoundedCornerShape(3.dp)).background(fill))
                     }
                 }
             }
