@@ -18,7 +18,7 @@ import kotlin.math.sqrt
  * [minGapMs], so its ringing counts as one peak.
  */
 internal class BrinkShakePolicy(
-    private val thresholdG: Float = 0.85f, private val peaks: Int = 3,
+    private val thresholdG: Float = 1.2f, private val peaks: Int = 3,
     private val minGapMs: Long = 50, private val maxGapMs: Long = 450,
     private val gravityTauMs: Float = 400f, private val cooldownMs: Long = 3_000,
 ) {

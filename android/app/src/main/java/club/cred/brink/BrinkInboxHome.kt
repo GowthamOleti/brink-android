@@ -2,6 +2,7 @@
 package club.cred.brink
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.ui.res.stringResource
 
 import android.app.DownloadManager
@@ -413,7 +414,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                     add(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_inbox_options_2cfaa5)) { haptic(false); inboxMenu = true })
                     if (openProfile != null) add(BrinkIconAction(BrinkSymbols.Person, brinkUiLabel("Profile")) { haptic(false); openProfile() })
                 }
-                BrinkIconActionGroup(actions)
+                BrinkIconActionGroup(actions, frosted = true)
                 DropdownMenu(inboxMenu, onDismissRequest = { inboxMenu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_customize_inbox)) }, leadingIcon = { Icon(Icons.Default.Tune, null) },
                         onClick = { inboxMenu = false; customize = true })
@@ -564,18 +565,17 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
     carouselState: PagerState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
     val detailsHeight = rememberInboxHeroDetailsHeight()
     // Reserve the status bar + top action row above the artwork so the cover is never covered.
-    val topExtension = LocalBrinkPageTopInset.current + 64.dp
+    val topExtension = LocalBrinkPageTopInset.current
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val heroWidth = maxWidth.coerceAtLeast(1.dp)
-        val artworkHeight = (heroWidth * 0.78f).coerceIn(220.dp, 300.dp)
         if (hero.size == 1) {
             val episode = hero.single()
             val backdrop = LocalBrinkHomeBackdrop.current
             LaunchedEffect(backdrop, episode.id) { backdrop?.selectHero(episode.id) }
-            InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, topExtension, artworkHeight, detailsHeight,
+            InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, topExtension, detailsHeight,
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
                 pageCount = 1, activePage = 0)
-        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, topExtension, artworkHeight, detailsHeight, openEpisode, show, play)
+        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, topExtension, detailsHeight, openEpisode, show, play)
     }
 }
 
@@ -583,15 +583,13 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
 @Composable
 private fun InboxHeroSkeleton() {
     val detailsHeight = rememberInboxHeroDetailsHeight()
-    val topExtension = LocalBrinkPageTopInset.current + 64.dp
+    val topExtension = LocalBrinkPageTopInset.current
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
     BoxWithConstraints(Modifier.fillMaxWidth().brinkLoadingSemantics()) {
-        val heroWidth = maxWidth.coerceAtLeast(1.dp)
-        val artworkHeight = (heroWidth * 0.78f).coerceIn(220.dp, 300.dp)
         Surface(Modifier.fillMaxWidth(), shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Spacer(Modifier.fillMaxWidth().height(topExtension))
-                BrinkSkeletonBlock(Modifier.fillMaxWidth().height(artworkHeight), RoundedCornerShape(0.dp), artwork = true)
+                BrinkSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(1f), RoundedCornerShape(0.dp), artwork = true)
                 Column(Modifier.fillMaxWidth().height(detailsHeight)
                     .padding(horizontal = BrinkSpacing.space250, vertical = BrinkSpacing.space200),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -626,16 +624,15 @@ private fun rememberInboxHeroDetailsHeight(): Dp {
             val showHeight = textHeight(show, 1)
             val titleHeight = textHeight(title, 2)
             val buttonRow = 48.dp.roundToPx()
-            val dots = 16.dp.roundToPx()
-            val gaps = BrinkSpacing.space100.roundToPx() * 2 + BrinkSpacing.space150.roundToPx() + BrinkSpacing.space200.roundToPx() * 2
-            (showHeight + titleHeight + buttonRow + dots + gaps).toDp()
+            val gaps = BrinkSpacing.space25.roundToPx() + BrinkSpacing.space150.roundToPx() + BrinkSpacing.space150.roundToPx() + BrinkSpacing.space200.roundToPx()
+            (showHeight + titleHeight + buttonRow + gaps).toDp()
         }
     }
 }
 
 @Composable
 private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: BrinkViewModel, listState: LazyListState,
-    carouselState: PagerState, heroWidth: Dp, topExtension: Dp, artworkHeight: Dp, detailsHeight: Dp, openEpisode: (String) -> Unit,
+    carouselState: PagerState, heroWidth: Dp, topExtension: Dp, detailsHeight: Dp, openEpisode: (String) -> Unit,
     show: (String) -> Unit, play: (Episode) -> Unit) {
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     if (decorative) {
@@ -672,32 +669,59 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
         }
     }
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
-    HorizontalPager(
-        state = carouselState,
-        pageSize = PageSize.Fill,
-        pageSpacing = BrinkSpacing.space100,
-        contentPadding = PaddingValues(0.dp),
-        beyondViewportPageCount = 1,
-        modifier = Modifier.fillMaxWidth(),
-    ) { index ->
-        val episode = hero[index]
-        key(episode.id) {
-            val offset = { ((carouselState.currentPage - index) + carouselState.currentPageOffsetFraction).coerceIn(-1f, 1f) }
-            val focus = { 1f - kotlin.math.abs(offset()) }
-            val carouselEffect = Modifier.graphicsLayer {
-                if (!decorative) return@graphicsLayer
-                val absOffset = kotlin.math.abs(offset())
-                val scale = lerpFloat(1f, 0.96f, absOffset)
-                scaleX = scale
-                scaleY = scale
-                this.shape = shape
-                clip = true
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        HorizontalPager(
+            state = carouselState,
+            pageSize = PageSize.Fill,
+            pageSpacing = BrinkSpacing.space100,
+            contentPadding = PaddingValues(0.dp),
+            beyondViewportPageCount = 1,
+            modifier = Modifier.fillMaxWidth(),
+        ) { index ->
+            val episode = hero[index]
+            key(episode.id) {
+                val offset = { ((carouselState.currentPage - index) + carouselState.currentPageOffsetFraction).coerceIn(-1f, 1f) }
+                val focus = { 1f - kotlin.math.abs(offset()) }
+                val carouselEffect = Modifier.graphicsLayer {
+                    if (!decorative) return@graphicsLayer
+                    val absOffset = kotlin.math.abs(offset())
+                    val scale = lerpFloat(1f, 0.96f, absOffset)
+                    scaleX = scale
+                    scaleY = scale
+                    this.shape = shape
+                    clip = true
+                }
+                InboxHero(episode, state, model, Modifier.fillMaxWidth().then(carouselEffect), heroWidth, topExtension, detailsHeight,
+                    openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
+                    front = carouselState.currentPage == index, expansion = focus,
+                    bringToFront = { scope.launch { carouselState.animateScrollToPage(index) } },
+                    pageCount = hero.size, activePage = carouselState.currentPage)
             }
-            InboxHero(episode, state, model, Modifier.fillMaxWidth().then(carouselEffect), heroWidth, topExtension, artworkHeight, detailsHeight,
-                openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
-                front = carouselState.currentPage == index, expansion = focus,
-                bringToFront = { scope.launch { carouselState.animateScrollToPage(index) } },
-                pageCount = hero.size, activePage = carouselState.currentPage)
+        }
+        if (hero.size > 1) {
+            val motion = MaterialTheme.motionScheme
+            val dotColors = MaterialTheme.colorScheme
+            Surface(
+                modifier = Modifier.padding(top = BrinkSpacing.space150),
+                shape = RoundedCornerShape(100.dp),
+                color = dotColors.surfaceContainerHigh,
+            ) {
+                Row(
+                    Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space75),
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    repeat(hero.size.coerceAtMost(8)) { dot ->
+                        val selected = dot == carouselState.currentPage
+                        val width by animateDpAsState(if (selected) 20.dp else 8.dp, motion.fastSpatialSpec(), label = "Hero dot width")
+                        val fill by animateColorAsState(
+                            if (selected) dotColors.onSurface else dotColors.onSurfaceVariant.copy(alpha = .38f),
+                            motion.fastEffectsSpec(), label = "Hero dot color",
+                        )
+                        Box(Modifier.size(width = width, height = 8.dp).clip(RoundedCornerShape(4.dp)).background(fill))
+                    }
+                }
+            }
         }
     }
 }
@@ -723,7 +747,7 @@ internal object BrinkHeroReveal {
 }
 
 @Composable
-private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, topExtension: Dp, artworkHeight: Dp, detailsHeight: Dp,
+private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, topExtension: Dp, detailsHeight: Dp,
     openEpisode: () -> Unit, openShow: () -> Unit, play: () -> Unit,
     front: Boolean = true, expansion: () -> Float = { 1f },
     bringToFront: () -> Unit = {},
@@ -733,14 +757,18 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     }
     val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home).ifBlank { showArtworkUrl }
     val fallbackUrl = showArtworkUrl.takeUnless { it == url }.orEmpty()
-    val palette = rememberArtworkCardColors(episode.artwork, url, fallbackUrl, useCoverColor = true)
+    // Follow the episode page's exact edge-sampled colour theme: top extension uses top edge, card surface uses bottom edge.
+    val edgeTheme = rememberEdgeArtworkTheme(episode.artwork, url, fallbackUrl, holdKey = episode.id)
+    val palette = edgeTheme.colors
+    val topColor = edgeTheme.top
+    val pageColor = palette.background
     val decodeSizePx = if (rememberBrinkDeviceProfile().constrained) {
         with(LocalDensity.current) { heroWidth.roundToPx().coerceIn(1, 640) }
     } else null
     val backdrop = LocalBrinkHomeBackdrop.current
     if (backdrop != null) SideEffect {
         val sampled = cachedBrinkArtworkSwatch(episode.artwork, url)
-        backdrop.publishHeroColor(episode.id, sampled?.let(BrinkArtworkTones::carouselBackground) ?: palette.background, ownCover = sampled != null)
+        backdrop.publishHeroColor(episode.id, sampled?.let(BrinkArtworkTones::carouselBackground) ?: pageColor, ownCover = sampled != null)
     }
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
@@ -764,13 +792,18 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
         remaining != null && remaining > 0 -> stringResource(R.string.brink_queue_play_time, brinkDuration(remaining))
         else -> brinkUiLabel("Play")
     }
-    val lightInk = BrinkArtworkTones.ink(palette.background) == Color.White
+    val lightInk = BrinkArtworkTones.ink(pageColor) == Color.White
     val primaryInk = if (lightInk) Color.White else Color.Black.copy(alpha = .88f)
     val secondaryInk = primaryInk.copy(alpha = .80f)
-    val descriptionInk = primaryInk.copy(alpha = .74f)
     val playFill = if (lightInk) Color.White else Color.Black.copy(alpha = .88f)
     val playInk = if (lightInk) Color.Black else Color.White
     val overflowFill = primaryInk.copy(alpha = .14f)
+    val edgeFade = remember(topColor, pageColor) {
+        Brush.verticalGradient(
+            0f to topColor, .025f to topColor.copy(alpha = .35f), .05f to topColor.copy(alpha = 0f),
+            .95f to pageColor.copy(alpha = 0f), .975f to pageColor.copy(alpha = .35f), 1f to pageColor,
+        )
+    }
     val actionHeight = 48.dp
     val sources = remember { List(2) { MutableInteractionSource() } }
     val playPressed by sources[0].collectIsPressedAsState()
@@ -789,27 +822,32 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                     onLongClick = { if (front) { haptic(true); menu = true } },
                 ),
             shape = shape,
-            color = palette.background,
+            color = pageColor,
         ) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                // Top extension fills behind the status bar and top-right buttons so the artwork starts cleanly below them.
-                Spacer(Modifier.fillMaxWidth().height(topExtension))
-                Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
-                    modifier = Modifier.fillMaxWidth().height(artworkHeight),
-                    cornerRadius = 0.dp, contentScale = ContentScale.Crop,
-                    decodeSizePx = decodeSizePx, imageAlignment = Alignment.Center, sampleColorsFromImage = true)
+                // Top extension matches the artwork's sampled top edge, keeping the full square cover below the top bar.
+                Spacer(Modifier.fillMaxWidth().height(topExtension).background(topColor))
+                Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
+                    Cover(episode.artwork, artworkUrl = url, fallbackArtworkUrl = fallbackUrl, size = heroWidth,
+                        modifier = Modifier.fillMaxSize(),
+                        cornerRadius = 0.dp, contentScale = ContentScale.Crop,
+                        decodeSizePx = decodeSizePx, imageAlignment = Alignment.Center, sampleColorsFromImage = true)
+                    Spacer(Modifier.matchParentSize().background(edgeFade))
+                }
                 Column(Modifier.fillMaxWidth().height(detailsHeight)
                     .graphicsLayer { alpha = if (front) 1f else BrinkHeroReveal.alpha(expansion()) }
                     .padding(start = BrinkSpacing.space250, end = BrinkSpacing.space250,
-                        top = BrinkSpacing.space100, bottom = BrinkSpacing.space200),
+                        top = BrinkSpacing.space150, bottom = BrinkSpacing.space200),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                    Text(episode.showTitle,
-                        Modifier.clickable(role = Role.Button) { haptic(false); openShow() },
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis, color = secondaryInk,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                    Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+                    Column(Modifier.fillMaxWidth().weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25, Alignment.CenterVertically)) {
+                        Text(episode.showTitle,
+                            Modifier.clickable(role = Role.Button) { haptic(false); openShow() },
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, color = secondaryInk,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                         Text(episode.title, style = MaterialTheme.typography.titleLargeEmphasized,
                             maxLines = 2, overflow = TextOverflow.Ellipsis, color = primaryInk,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -878,18 +916,6 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                             }
                         }, menuContent = { overflow -> DropdownMenuItem(text = { Text(openShowLabel) },
                             onClick = { overflow.dismiss(); openShow() }) })
-                    }
-                    if (pageCount > 1) {
-                        Row(Modifier.padding(top = BrinkSpacing.space50),
-                            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            repeat(pageCount.coerceAtMost(8)) { dot ->
-                                val selected = dot == activePage
-                                Box(Modifier.size(width = if (selected) 16.dp else 6.dp, height = 6.dp)
-                                    .clip(RoundedCornerShape(3.dp))
-                                    .background(primaryInk.copy(alpha = if (selected) .92f else .30f)))
-                            }
-                        }
                     }
                 }
             }
