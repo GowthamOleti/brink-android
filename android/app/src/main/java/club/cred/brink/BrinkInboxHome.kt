@@ -868,12 +868,12 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                             val maxShiftY = size.height * (headroom * 0.5f)
                             translationY = (scrollY * 0.42f).coerceIn(0f, maxShiftY)
                             if (android.os.Build.VERSION.SDK_INT >= 31) {
-                                // Peak horizontal blur mid-swipe (absOffset ~ 0.5), razor sharp at rest (0 or 1).
+                                // Soft normal blur while swiping between slides, razor sharp at rest.
                                 val swipeMotion = (1f - kotlin.math.abs(absOffset * 2f - 1f)).coerceIn(0f, 1f)
-                                val blurPx = swipeMotion * 14f * density
+                                val blurPx = swipeMotion * 6f * density
                                 renderEffect = if (blurPx > 0.5f) {
                                     android.graphics.RenderEffect.createBlurEffect(
-                                        blurPx, 0f, android.graphics.Shader.TileMode.CLAMP,
+                                        blurPx, blurPx, android.graphics.Shader.TileMode.CLAMP,
                                     ).asComposeRenderEffect()
                                 } else null
                             }
