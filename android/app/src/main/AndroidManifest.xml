@@ -128,7 +128,7 @@
             android:exported="true"
             android:resizeableActivity="true"
             android:supportsPictureInPicture="true"
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Brink">
             <!-- First launch in a desktop or freeform window opens at a size that gets the sidebar and episode side

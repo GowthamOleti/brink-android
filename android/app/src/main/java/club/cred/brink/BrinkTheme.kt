@@ -1,11 +1,14 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedback
@@ -121,7 +124,20 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val systemDark = isSystemInDarkTheme()
     val dark = brinkResolveDarkTheme(state.librarySettings.theme, systemDark)
     val contrast = BrinkContrast.level
-    val colors = remember(dark, contrast) { monochromeColors(dark) }
+    val animateTheme = rememberBrinkDeviceProfile().decorativeEffects
+    val darkFraction by animateFloatAsState(
+        targetValue = if (dark) 1f else 0f,
+        animationSpec = tween(durationMillis = if (animateTheme) 320 else 0),
+        label = "Theme fade",
+    )
+    // Once settled at 0f or 1f, return the shared singleton scheme so idle recompositions stay zero-cost.
+    val colors = remember(dark, contrast, darkFraction) {
+        when {
+            darkFraction <= 0.001f -> monochromeColors(false)
+            darkFraction >= 0.999f -> monochromeColors(true)
+            else -> lerpMonochromeColors(monochromeColors(false), monochromeColors(true), darkFraction)
+        }
+    }
     // M3's standard scheme eases into its final values with minimal bounce. Expressive overshoots every button, toolbar,
     // sheet and list move, which read as fast and jumpy across the whole app (m3.material.io/styles/motion/overview).
     val motion = BrinkStandardMotion
@@ -155,6 +171,39 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
             shapes = BrinkAppShapes, content = content)
     }
 }
+
+private fun lerpMonochromeColors(light: ColorScheme, dark: ColorScheme, fraction: Float): ColorScheme = light.copy(
+    primary = lerp(light.primary, dark.primary, fraction),
+    onPrimary = lerp(light.onPrimary, dark.onPrimary, fraction),
+    primaryContainer = lerp(light.primaryContainer, dark.primaryContainer, fraction),
+    onPrimaryContainer = lerp(light.onPrimaryContainer, dark.onPrimaryContainer, fraction),
+    secondary = lerp(light.secondary, dark.secondary, fraction),
+    onSecondary = lerp(light.onSecondary, dark.onSecondary, fraction),
+    secondaryContainer = lerp(light.secondaryContainer, dark.secondaryContainer, fraction),
+    onSecondaryContainer = lerp(light.onSecondaryContainer, dark.onSecondaryContainer, fraction),
+    tertiary = lerp(light.tertiary, dark.tertiary, fraction),
+    onTertiary = lerp(light.onTertiary, dark.onTertiary, fraction),
+    tertiaryContainer = lerp(light.tertiaryContainer, dark.tertiaryContainer, fraction),
+    onTertiaryContainer = lerp(light.onTertiaryContainer, dark.onTertiaryContainer, fraction),
+    background = lerp(light.background, dark.background, fraction),
+    onBackground = lerp(light.onBackground, dark.onBackground, fraction),
+    surface = lerp(light.surface, dark.surface, fraction),
+    onSurface = lerp(light.onSurface, dark.onSurface, fraction),
+    surfaceVariant = lerp(light.surfaceVariant, dark.surfaceVariant, fraction),
+    onSurfaceVariant = lerp(light.onSurfaceVariant, dark.onSurfaceVariant, fraction),
+    inverseSurface = lerp(light.inverseSurface, dark.inverseSurface, fraction),
+    inverseOnSurface = lerp(light.inverseOnSurface, dark.inverseOnSurface, fraction),
+    inversePrimary = lerp(light.inversePrimary, dark.inversePrimary, fraction),
+    outline = lerp(light.outline, dark.outline, fraction),
+    outlineVariant = lerp(light.outlineVariant, dark.outlineVariant, fraction),
+    surfaceDim = lerp(light.surfaceDim, dark.surfaceDim, fraction),
+    surfaceBright = lerp(light.surfaceBright, dark.surfaceBright, fraction),
+    surfaceContainerLowest = lerp(light.surfaceContainerLowest, dark.surfaceContainerLowest, fraction),
+    surfaceContainerLow = lerp(light.surfaceContainerLow, dark.surfaceContainerLow, fraction),
+    surfaceContainer = lerp(light.surfaceContainer, dark.surfaceContainer, fraction),
+    surfaceContainerHigh = lerp(light.surfaceContainerHigh, dark.surfaceContainerHigh, fraction),
+    surfaceContainerHighest = lerp(light.surfaceContainerHighest, dark.surfaceContainerHighest, fraction),
+)
 
 private val BrinkAppTypography = brinkTypography()
 private val BrinkAppShapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp))
