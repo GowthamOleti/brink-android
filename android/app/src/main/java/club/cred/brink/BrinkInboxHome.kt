@@ -567,7 +567,7 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
     val topExtension = LocalBrinkPageTopInset.current + 56.dp
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val heroWidth = maxWidth.coerceAtLeast(1.dp)
-        val artworkHeight = (heroWidth * 0.68f).coerceIn(200.dp, 276.dp)
+        val artworkHeight = (heroWidth * 0.78f).coerceIn(220.dp, 300.dp)
         if (hero.size == 1) {
             val episode = hero.single()
             val backdrop = LocalBrinkHomeBackdrop.current
@@ -587,7 +587,7 @@ private fun InboxHeroSkeleton() {
     val shape = RoundedCornerShape(bottomStart = InboxHeroCorner, bottomEnd = InboxHeroCorner)
     BoxWithConstraints(Modifier.fillMaxWidth().brinkLoadingSemantics()) {
         val heroWidth = maxWidth.coerceAtLeast(1.dp)
-        val artworkHeight = (heroWidth * 0.68f).coerceIn(200.dp, 276.dp)
+        val artworkHeight = (heroWidth * 0.78f).coerceIn(220.dp, 300.dp)
         Surface(Modifier.fillMaxWidth(), shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Spacer(Modifier.fillMaxWidth().height(topExtension))
@@ -598,7 +598,6 @@ private fun InboxHeroSkeleton() {
                     verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     BrinkSkeletonLine(.34f, 10.dp)
                     BrinkSkeletonLine(.78f, 20.dp)
-                    BrinkSkeletonLine(.86f, 12.dp)
                     Spacer(Modifier.weight(1f))
                     Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                         BrinkSkeletonBlock(Modifier.width(148.dp).height(48.dp), ButtonGroupDefaults.connectedLeadingButtonShape)
@@ -623,14 +622,13 @@ private fun rememberInboxHeroDetailsHeight(): Dp {
 
         val show = typography.labelLarge
         val title = typography.titleLargeEmphasized
-        val body = typography.bodyMedium
-        val summaryHeight = maxOf(textHeight(title, 1) + textHeight(body, 3), textHeight(title, 2) + textHeight(body, 2))
         with(density) {
             val showHeight = textHeight(show, 1)
+            val titleHeight = textHeight(title, 2)
             val buttonRow = 48.dp.roundToPx()
             val dots = 16.dp.roundToPx()
-            val gaps = BrinkSpacing.space100.roundToPx() * 2 + BrinkSpacing.space200.roundToPx() * 2 + BrinkSpacing.space250.roundToPx()
-            (showHeight + summaryHeight + buttonRow + dots + gaps).toDp()
+            val gaps = BrinkSpacing.space100.roundToPx() * 2 + BrinkSpacing.space150.roundToPx() + BrinkSpacing.space200.roundToPx() * 2
+            (showHeight + titleHeight + buttonRow + dots + gaps).toDp()
         }
     }
 }
@@ -775,10 +773,8 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val overflowFill = primaryInk.copy(alpha = .14f)
     val topBlendBrush = remember(palette.background) {
         Brush.verticalGradient(
-            0f to palette.background,
-            0.22f to Color.Transparent,
-            0.55f to Color.Transparent,
-            0.82f to palette.background.copy(alpha = .78f),
+            0f to Color.Transparent,
+            0.84f to Color.Transparent,
             1f to palette.background,
         )
     }
@@ -823,16 +819,9 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                         style = MaterialTheme.typography.labelLarge,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, color = secondaryInk,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                    Column(Modifier.fillMaxWidth().weight(1f),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
-                        var descriptionMaxLines by remember(episode.title) { mutableIntStateOf(3) }
+                    Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                         Text(episode.title, style = MaterialTheme.typography.titleLargeEmphasized,
                             maxLines = 2, overflow = TextOverflow.Ellipsis, color = primaryInk,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            onTextLayout = { title -> descriptionMaxLines = if (title.lineCount == 1) 3 else 2 })
-                        if (episode.description.isNotBlank()) Text(episode.description, style = MaterialTheme.typography.bodyMedium,
-                            maxLines = descriptionMaxLines, overflow = TextOverflow.Ellipsis, color = descriptionInk,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }
                     ButtonGroup(
