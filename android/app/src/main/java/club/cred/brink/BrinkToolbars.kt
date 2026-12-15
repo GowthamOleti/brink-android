@@ -50,25 +50,20 @@ internal fun brinkNavigationLabel(label: String): String =
 
 @Composable
 internal fun BrinkSideNavigation(navigation: BrinkNavigation, selected: Int, onSelect: (Int) -> Unit, width: Dp,
-    modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier, windowInsets: WindowInsets = WindowInsets.safeDrawing) {
     val expanded = navigation == BrinkNavigation.Sidebar
     val colors = MaterialTheme.colorScheme
-    // The M3E wide rail: collapsed (icon over label) beside a medium window, expanded (icon beside label) on a wide
-    // one. Its own window insets keep the full width clear of a landscape display cutout, which used to take about half
-    // of the 88 dp rail and break labels mid-word ("Libra/ry", "Searc/h").
+    // A collapsed rail needs its full content width beside a landscape cutout or system navigation bar.
+    // Keep the expanded sidebar's width owned by the adaptive shell, including its fold pane.
+    val railModifier = if (expanded) modifier else modifier.background(colors.surfaceContainerLow)
+        .windowInsetsPadding(windowInsets.only(WindowInsetsSides.Start))
+    val railInsets = windowInsets.only(
+        if (expanded) WindowInsetsSides.Start + WindowInsetsSides.Vertical else WindowInsetsSides.Vertical
+    )
     val railState = rememberWideNavigationRailState(
         if (expanded) WideNavigationRailValue.Expanded else WideNavigationRailValue.Collapsed)
     LaunchedEffect(expanded) { if (expanded) railState.expand() else railState.collapse() }
-    WideNavigationRail(
-        modifier = modifier.width(width),
-        state = railState,
-        colors = WideNavigationRailDefaults.colors(containerColor = colors.surfaceContainerLow),
-        windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical),
-        header = if (expanded) ({
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLargeEmphasized,
-                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 8.dp, bottom = 8.dp))
-        }) else null,
-    ) {
+    val items: @Composable () -> Unit = {
         brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
             val title = brinkNavigationLabel(label)
             // The selected tab takes the same pastel as in the floating bottom bar, with black ink; the baseline
@@ -81,6 +76,7 @@ internal fun BrinkSideNavigation(navigation: BrinkNavigation, selected: Int, onS
                 icon = { Icon(icon, null) },
                 label = { Text(title, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                 railExpanded = expanded,
+                modifier = if (expanded) Modifier else Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 colors = WideNavigationRailItemDefaults.colors(
                     selectedIconColor = ink,
                     // Under the icon the label sits on the canvas; beside it, inside the pastel indicator.
@@ -91,6 +87,24 @@ internal fun BrinkSideNavigation(navigation: BrinkNavigation, selected: Int, onS
                     unselectedTextColor = colors.onSurfaceVariant,
                 ),
             )
+        }
+    }
+    WideNavigationRail(
+        modifier = railModifier.width(width),
+        state = railState,
+        colors = WideNavigationRailDefaults.colors(containerColor = colors.surfaceContainerLow),
+        windowInsets = railInsets,
+        header = if (expanded) ({
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLargeEmphasized,
+                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 8.dp, bottom = 8.dp))
+        }) else null,
+    ) {
+        if (expanded) items()
+        else {
+            // WideNavigationRail places items at fixed intervals. Give its collapsed items a bounded scroll
+            // viewport so the last destination stays reachable on short landscape windows.
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) { items() }
         }
     }
 }
