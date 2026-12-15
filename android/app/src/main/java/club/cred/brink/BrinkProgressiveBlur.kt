@@ -147,10 +147,9 @@ internal fun BrinkFloatingTopBarPage(
 @Composable
 internal fun Modifier.brinkStatusBarBlur(inset: Dp): Modifier {
     if (inset <= 0.dp || !brinkProgressiveBlurAvailable()) return this
-    val band = inset + BrinkSpacing.space300
     return blur {
-        if (size.height <= band) return@blur
-        val end = band / size.height
+        if (size.height <= inset) return@blur
+        val end = inset / size.height
         blurRadiusSpec = BlurRadiusSpec.verticalGradient(listOf(
             BlurStop(0f, BrinkStatusBarBlurRadius), BlurStop(end * .6f, BrinkStatusBarBlurRadius * .5f), BlurStop(end, 0.dp)))
     }

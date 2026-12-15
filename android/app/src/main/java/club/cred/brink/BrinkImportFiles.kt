@@ -37,8 +37,7 @@ internal object BrinkImportFiles {
                     val tag = localName?.takeIf { it.isNotBlank() } ?: qName.orEmpty()
                     if (!root) { brinkRequire(tag.equals("opml", true), R.string.brink_ui2_opml_invalid_file); root = true }
                     if (!tag.equals("outline", true)) return
-                    val url = attributes.getValue("xmlUrl") ?: return
-                    if (!url.startsWith("https://") && !url.startsWith("http://")) return
+                    val url = attributes.getValue("xmlUrl")?.let(BrinkFeedParser::opmlFeedUrl) ?: return
                     require(url.length <= 20_000) { "An OPML feed URL is too long" }
                     val added = urls.add(url)
                     if (added) characters += url.length

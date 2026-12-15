@@ -216,6 +216,16 @@ internal object BrinkPlayerWidgets {
         context.getString(R.string.brink_queue_row_time_left, brinkDuration((durationMs - positionMs).coerceAtLeast(0),
             context.resources.configuration.locales[0]))
 
+    private fun RemoteViews.setTransportEnabled(view: Int, enabled: Boolean) {
+        setBoolean(view, "setEnabled", enabled)
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            setFloat(view, "setAlpha", if (enabled) 1f else .4f)
+        } else {
+            // Older hosts only allow setting the image alpha through RemoteViews.
+            setInt(view, "setImageAlpha", if (enabled) 255 else 102)
+        }
+    }
+
     internal fun views(context: Context, id: Int, state: BrinkWidgetState, bitmap: android.graphics.Bitmap?, compact: Boolean, tall: Boolean,
         palette: BrinkWidgetPalette? = null): RemoteViews {
         val layout = if (compact) R.layout.brink_widget_compact else if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
@@ -241,8 +251,7 @@ internal object BrinkPlayerWidgets {
                 state.phase == BrinkWidgetPhase.Error -> R.string.brink_ui_retry_playback_090c88
                 else -> R.string.brink_ui_play_podcast_94aeb8
             }))
-            setBoolean(R.id.widget_play, "setEnabled", state.phase != BrinkWidgetPhase.Restoring)
-            setFloat(R.id.widget_play, "setAlpha", if (state.phase == BrinkWidgetPhase.Restoring) .4f else 1f)
+            setTransportEnabled(R.id.widget_play, state.phase != BrinkWidgetPhase.Restoring)
             setOnClickPendingIntent(R.id.widget_play, if (state.episodeId == null) open else BrinkWidgetIntents.action(context, id, BrinkWidgetAction.PlayPause))
             if (!compact) {
                 setTextViewText(R.id.widget_title, state.title(context))
@@ -260,8 +269,7 @@ internal object BrinkPlayerWidgets {
                     if (android.os.Build.VERSION.SDK_INT < 31) setViewVisibility(R.id.widget_deco, View.GONE)
                 }
                 listOf(R.id.widget_back to BrinkWidgetAction.Back, R.id.widget_forward to BrinkWidgetAction.Forward).forEach { (view, action) ->
-                    setBoolean(view, "setEnabled", state.enabled)
-                    setFloat(view, "setAlpha", if (state.enabled) 1f else .4f)
+                    setTransportEnabled(view, state.enabled)
                     setOnClickPendingIntent(view, BrinkWidgetIntents.action(context, id, action))
                 }
             }

@@ -31,6 +31,16 @@ class BrinkWidgetsTest {
     @After fun close() { BrinkStorage.closeForTests(); BrinkSurfaceArtwork.clear() }
     private fun episode(id: String = "episode") = Episode(id, "show", "Episode title", "Show title", "rich notes", "https://example.invalid/audio", 120, "", 0)
     private fun catalog() = BrinkCatalogStore.save(context, listOf(Show("show", "Show title", "", "", "", 0, listOf(episode()))))
+    @Test
+    @Config(sdk = [28, 36])
+    fun tallWideWidgetInflatesInRemoteViewsHost() {
+        val state = BrinkWidgetState(phase = BrinkWidgetPhase.Restoring)
+        val remoteViews = BrinkPlayerWidgets.views(context, 1, state, bitmap = null, compact = false, tall = true)
+        val widget = remoteViews.apply(context, android.widget.FrameLayout(context))
+        assertNotNull(widget.findViewById<android.view.View>(R.id.widget_title))
+        assertFalse(widget.findViewById<android.view.View>(R.id.widget_play).isEnabled)
+    }
+
     @Test fun coldWidgetReadsSavedPreviewAsPausedWithoutStartingPlayback() {
         catalog()
         BrinkStorage.write(context, "playback", PlaybackSnapshot("episode", positionMs = 30_000).json().toString())

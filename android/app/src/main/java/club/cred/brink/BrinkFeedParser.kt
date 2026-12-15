@@ -402,6 +402,10 @@ object BrinkFeedParser {
                 publisherFeeds = BrinkShowLinksPolicy.podroll(publisherFeeds).ifEmpty { original.publisherFeeds }, episodes = emptyList())
         }
     }
+    internal fun opmlFeedUrl(value: String): String? = value.trim().takeIf {
+        it.startsWith("https://", ignoreCase = true) || it.startsWith("http://", ignoreCase = true)
+    }
+
     fun parseOpml(xml: String): List<String> = parseOpml(StringReader(xml))
     fun parseOpml(reader: Reader): List<String> {
         val urls = linkedSetOf<String>()
@@ -411,7 +415,7 @@ object BrinkFeedParser {
                 depth++
                 val tag = name(localName, qName)
                 if (depth == 1) brinkRequire(tag == "opml", R.string.brink_ui2_opml_invalid_file)
-                if (tag == "outline") attributes.attr("xmlUrl").takeIf { it.startsWith("https://") || it.startsWith("http://") }?.let(urls::add)
+                if (tag == "outline") opmlFeedUrl(attributes.attr("xmlUrl"))?.let(urls::add)
             }
             override fun endElement(uri: String?, localName: String?, qName: String?) { depth-- }
         })

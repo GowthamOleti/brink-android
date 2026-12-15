@@ -549,11 +549,12 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     destination.startsWith("show:") -> BrinkLayout.LIBRARY_MAX
                     else -> BrinkLayout.READABLE_MAX
                 }
+                val tabPage = destination.startsWith("tab:")
                 val topFade = if (state.loaded && !destination.startsWith("show:"))
-                    Modifier.brinkPageTopFade(topInset, edgeToEdge = destination == "tab:0") {
+                    Modifier.brinkPageTopFade(topInset, edgeToEdge = tabPage) {
                         activeHomeBackdrop?.statusColor ?: pageColor } else Modifier
-                // Tab pages scroll under the status bar with no floating bar of their own, so they blur there.
-                val statusBlur = if (state.loaded && destination.startsWith("tab:")) Modifier.brinkStatusBarBlur(topInset) else Modifier
+                // Keep both status-bar effects above the tab title and its controls.
+                val statusBlur = if (state.loaded && tabPage) Modifier.brinkStatusBarBlur(topInset) else Modifier
                 Box(Modifier.fillMaxSize().brinkBackPreview(backPreview, destination).then(topFade).then(statusBlur),
                     contentAlignment = Alignment.TopCenter) { Box(Modifier.brinkReadableWidth(maxWidth)) {
                 val openProfile: (() -> Unit)? = if (layout.navigation == BrinkNavigation.Bottom) {
