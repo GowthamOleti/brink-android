@@ -471,7 +471,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                         }
                     }) shortcuts@{ openSpeed, openSleep ->
                     if (readingTranscript && !showReadingShortcuts) return@shortcuts
-                    BrinkPlayerShortcutGroup(shortcuts, Modifier.padding(bottom = shortcutBottomGap)) { index, button, source, slot ->
+                    BrinkConnectedRow(shortcuts.size, Modifier.padding(bottom = shortcutBottomGap, start = BrinkSpacing.space200,
+                        end = BrinkSpacing.space200), scrollable = true) { index, segment ->
+                        val button = shortcuts[index]
                         val label = when (button) {
                             BrinkPlayerButton.Like -> shelfLabel(BrinkShelfItem.Like)
                             BrinkPlayerButton.Speed -> brinkPlaybackSpeedLabel(state.speed)
@@ -499,7 +501,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                             else -> null
                         }
                         BrinkPlayerShortcut(
-                            index = index, count = shortcuts.size, interaction = source,
+                            segment = segment,
                             label = brinkUiLabel(label),
                             icon = icon,
                             tones = controlColors.secondary,
@@ -521,9 +523,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 feedback(BrinkHaptic.Press); bookmarksVisible = true
                             }) else null,
                             longClickLabel = bookmarkNoteLabel,
-                            modifier = if (speedDescription != null) slot.semantics {
+                            modifier = if (speedDescription != null) segment.modifier.semantics {
                                 contentDescription = speedDescription
-                            } else slot,
+                            } else segment.modifier,
                         )
                     }
                 }
@@ -948,34 +950,8 @@ private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Flo
     }
 }
 
-/** A bounded set of four to six actions. Measure labels at their natural width, including at large font scales. */
 @Composable
-private fun BrinkPlayerShortcutGroup(
-    buttons: List<BrinkPlayerButton>,
-    modifier: Modifier,
-    content: @Composable (Int, BrinkPlayerButton, MutableInteractionSource, Modifier) -> Unit,
-) {
-    val sources = remember(buttons) { List(buttons.size) { MutableInteractionSource() } }
-    val animate = rememberBrinkDeviceProfile().decorativeEffects
-    Box(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = BrinkSpacing.space200)) {
-        ButtonGroup(
-            horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-            verticalAlignment = Alignment.CenterVertically,
-            overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-        ) {
-            buttons.forEachIndexed { index, button ->
-                customItem(buttonGroupContent = {
-                    val source = sources[index]
-                    val motion = if (animate) Modifier.animateWidth(source, compressionLimit = 4.dp) else Modifier
-                    content(index, button, source, motion)
-                }, menuContent = { /* The scrolling parent gives every shortcut its full width. */ })
-            }
-        }
-    }
-}
-
-@Composable
-private fun BrinkPlayerShortcut(index: Int, count: Int, interaction: MutableInteractionSource,
+private fun BrinkPlayerShortcut(segment: BrinkSegment,
     label: String, icon: androidx.compose.ui.graphics.vector.ImageVector?,
     tones: BrinkPlayerButtonPalette, selectedTones: BrinkPlayerButtonPalette, checked: Boolean?, onClick: () -> Unit, modifier: Modifier = Modifier,
     toggleHaptics: Boolean = true, onLongClick: (() -> Unit)? = null, longClickLabel: String? = null) {
@@ -1009,13 +985,8 @@ private fun BrinkPlayerShortcut(index: Int, count: Int, interaction: MutableInte
         Text(label, Modifier.wrapContentWidth(unbounded = true), style = ButtonDefaults.textStyleFor(height), maxLines = 1)
     }
     val sized = modifier.heightIn(min = height)
-    val shapes = when (index) {
-        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-        count - 1 -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-    }
     if (checked == null) FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); onClick() }, modifier = sized,
-        interactionSource = interaction, shapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape),
+        interactionSource = segment.source, shapes = segment.buttonShapes,
         colors = ButtonDefaults.filledTonalButtonColors(containerColor = tones.fill, contentColor = tones.ink),
         contentPadding = padding, content = content)
     else FilledTonalToggleButton(checked = checked,
@@ -1027,7 +998,7 @@ private fun BrinkPlayerShortcut(index: Int, count: Int, interaction: MutableInte
             })
             onClick()
         },
-        modifier = sized, interactionSource = interaction, shapes = shapes,
+        modifier = sized, interactionSource = segment.source, shapes = segment.shapes,
         colors = FilledTonalToggleButtonDefaults.colors(containerColor = tones.fill, contentColor = tones.ink,
             checkedContainerColor = selectedTones.fill, checkedContentColor = selectedTones.ink),
         contentPadding = padding, content = content)

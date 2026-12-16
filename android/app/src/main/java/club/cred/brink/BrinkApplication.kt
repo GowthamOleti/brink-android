@@ -45,7 +45,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
-        BrinkWake.install(this, BrinkPlaybackService::class.java, BrinkGoogleSync::listen, ::brinkWakeToken)
+        BrinkWake.install(this, BrinkPlaybackService::class.java, BrinkGoogleSync::listen, BrinkGoogleSync::liveToken, ::brinkWakeToken)
         // Before storage opens, so the first committed change can schedule a Drive backup.
         BrinkDriveBackupTrigger.install(this)
         BrinkConnectivity.observe(this)

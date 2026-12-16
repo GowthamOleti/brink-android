@@ -144,10 +144,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     val selectedCategories = remember(discoverGenres) { discoverGenres.mapNotNull(BrinkPodcastCharts::category) }
     val categoryPills = remember(chartCategories) { BrinkPodcastCharts.pills(chartCategories) }
     var previewGenre by rememberSaveable { mutableStateOf<Int?>(null) }
-    val topics = remember(chartCategories) {
-        (chartCategories + listOf(1533, 1303, 1487, 1310, 1402).mapNotNull(BrinkPodcastCharts::category))
-            .distinctBy { it.genre }.take(5)
-    }
+    val topics = remember(chartCategories) { BrinkPodcastCharts.discoveryTopics(chartCategories) }
     val preview = topics.firstOrNull { it.genre == previewGenre } ?: topics.first()
     val loadedCategories = selectedCategories.ifEmpty { listOf(preview) }
     val charts = rememberBrinkSearchCharts(model, storefront, loadedCategories, showCharts && searchable, offline, chartRefresh)

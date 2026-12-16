@@ -18,7 +18,7 @@ class BrinkWatchApplication : Application() {
     } }
     override fun onCreate() {
         super.onCreate()
-        BrinkWake.install(this, BrinkWatchPlaybackService::class.java, BrinkWatchCloud::listen, ::brinkWakeToken)
+        BrinkWake.install(this, BrinkWatchPlaybackService::class.java, BrinkWatchCloud::listen, BrinkWatchCloud::liveToken, ::brinkWakeToken)
         BrinkWatchSync.install(this)
         BrinkWatchCloud.install(this)
     }

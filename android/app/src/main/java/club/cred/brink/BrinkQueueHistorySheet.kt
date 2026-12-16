@@ -96,15 +96,12 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
                         val canReplace = enabled && !busy && (ready.pendingIds.isNotEmpty() || ready.header.count == 0)
                         val add = { feedback(BrinkHaptic.Confirm); onRestore(ready, BrinkQueueHistoryAction.AddMissing); dismiss() }
                         val replace = { confirmReplace = ready }
-                        if (canAdd) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
-                            Button(onClick = add, enabled = enabled && !busy, modifier = Modifier.weight(1f),
-                                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
+                        if (canAdd) BrinkConnectedRow(2) { index, segment ->
+                            if (index == 0) Button(onClick = add, enabled = enabled && !busy, modifier = segment.modifier,
+                                interactionSource = segment.source, shapes = segment.buttonShapes) {
                                 Text(stringResource(R.string.brink_queue_history_add_missing))
-                            }
-                            FilledTonalButton(onClick = replace, enabled = canReplace, modifier = Modifier.weight(1f),
-                                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
+                            } else FilledTonalButton(onClick = replace, enabled = canReplace, modifier = segment.modifier,
+                                interactionSource = segment.source, shapes = segment.buttonShapes) {
                                 Text(stringResource(R.string.brink_queue_history_replace))
                             }
                         } else FilledTonalButton(onClick = replace, shapes = ButtonDefaults.shapes(), enabled = canReplace,

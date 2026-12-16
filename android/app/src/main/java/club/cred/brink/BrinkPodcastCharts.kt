@@ -69,6 +69,11 @@ internal object BrinkPodcastCharts {
     fun pills(shelves: List<BrinkChartCategory>, limit: Int = 10): List<BrinkChartCategory> =
         (shelves + popularPills.map { BrinkChartCategory(it, mainCategories.getValue(it)) }).distinctBy { it.genre }.take(limit)
 
+    /** Keep the first five interests and fill any gaps with a mix of broad and narrower topics. */
+    fun discoveryTopics(interests: List<BrinkChartCategory>): List<BrinkChartCategory> =
+        (interests + listOf(1533, 1303, 1487, 1310, 1402).mapNotNull(::category))
+            .distinctBy { it.genre }.take(5)
+
     /** Large-list shelves: the listener's categories, or three popular ones so a fresh install still browses. */
     fun shelves(interestCategories: List<BrinkChartCategory>): List<BrinkChartCategory> =
         interestCategories.ifEmpty { popularPills.take(3).map { BrinkChartCategory(it, mainCategories.getValue(it)) } }

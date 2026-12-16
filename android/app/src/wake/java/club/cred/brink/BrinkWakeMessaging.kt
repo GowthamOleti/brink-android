@@ -13,7 +13,9 @@ internal suspend fun brinkWakeToken(context: Context): String? {
 }
 
 open class BrinkWakeMessaging : FirebaseMessagingService() {
-    override fun onNewToken(token: String) { BrinkDevices.refreshRegistration() }
+    override fun onNewToken(token: String) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { BrinkDevices.refreshRegistration() }
+    }
 
     override fun onMessageReceived(message: RemoteMessage) {
         if (message.data["kind"] != "brink-wake-v1") return

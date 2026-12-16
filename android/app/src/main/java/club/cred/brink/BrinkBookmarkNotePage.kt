@@ -440,23 +440,22 @@ private fun BrinkBookmarkNotePlayback(episode: Episode, available: Boolean, onPl
     val surface = MaterialTheme.colorScheme.surfaceContainerLow
     val artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists)
     val fill = rememberEpisodePlayTint(episode.artwork, artworkUrl, surface) ?: MaterialTheme.colorScheme.primary
-    Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space150).height(IntrinsicSize.Min),
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
-        if (onPlayClip != null) FilledTonalButton(onClick = onPlayClip, enabled = available,
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).fillMaxHeight(),
-            shapes = ButtonDefaults.shapes(ButtonGroupDefaults.connectedLeadingButtonShape,
-                ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
+    val queueIndex = if (onPlayClip == null) 0 else 1
+    val playIndex = queueIndex + if (onQueue == null) 0 else 1
+    BrinkConnectedRow(playIndex + 1, Modifier.padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space150),
+        weight = { when (it) { playIndex -> 1.2f; queueIndex -> 0f; else -> 1f } }) { index, segment ->
+        if (index == 0 && onPlayClip != null) FilledTonalButton(onClick = onPlayClip, enabled = available,
+            modifier = segment.modifier.heightIn(min = 48.dp),
+            interactionSource = segment.source, shapes = segment.buttonShapes) {
             Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.brink_bookmark_note_play_clip), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        if (onQueue != null) {
+        } else if (index == queueIndex && onQueue != null) {
             var queueMenu by remember { mutableStateOf(false) }
-            Box(Modifier.fillMaxHeight()) {
-                FilledTonalButton(onClick = { queueMenu = true },
-                    modifier = Modifier.heightIn(min = 48.dp).fillMaxHeight(),
-                    shapes = ButtonDefaults.shapes(if (onPlayClip == null) ButtonGroupDefaults.connectedLeadingButtonShape else ShapeDefaults.Small,
-                        if (onPlayClip == null) ButtonGroupDefaults.connectedLeadingButtonPressShape else ShapeDefaults.ExtraSmall)) {
+            Box(segment.modifier.width(56.dp)) {
+                FilledTonalIconButton(onClick = { queueMenu = true },
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    interactionSource = segment.source, shapes = segment.iconShapes) {
                     Icon(BrinkSymbols.UpNext, stringResource(R.string.brink_p15_bm_up_next_options), Modifier.size(ButtonDefaults.IconSize))
                 }
                 DropdownMenu(queueMenu, { queueMenu = false }) {
@@ -468,13 +467,10 @@ private fun BrinkBookmarkNotePlayback(episode: Episode, available: Boolean, onPl
                         onClick = { queueMenu = false; onQueue(false) })
                 }
             }
-        }
-        val alone = onPlayClip == null && onQueue == null
-        Button(onClick = onPlayInEpisode, enabled = available,
-            modifier = Modifier.weight(1.2f).heightIn(min = 48.dp).fillMaxHeight(),
+        } else Button(onClick = onPlayInEpisode, enabled = available,
+            modifier = segment.modifier.heightIn(min = 48.dp),
             colors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = BrinkArtworkTones.ink(fill)),
-            shapes = if (alone) ButtonDefaults.shapes() else ButtonDefaults.shapes(ButtonGroupDefaults.connectedTrailingButtonShape,
-                ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
+            interactionSource = segment.source, shapes = segment.buttonShapes) {
             Icon(BrinkSymbols.OpenInNew, null, Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.brink_bookmark_note_play_in_episode), maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -507,18 +503,21 @@ private fun BrinkBookmarkClipPlayer(clip: BrinkBookmarkClipControls, available: 
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 Text(stringResource(R.string.brink_bookmark_note_play_clip), Modifier.weight(1f), style = MaterialTheme.typography.titleSmallEmphasized)
-                IconButton(onClick = { feedback(BrinkHaptic.Press); clip.seek(-10_000) }, enabled = active, shapes = IconButtonDefaults.shapes()) {
-                    Icon(Icons.Default.Replay10, stringResource(R.string.brink_p15_bm_clip_back))
-                }
-                FilledIconButton(onClick = {
-                    feedback(BrinkHaptic.Press)
-                    if (active) { clip.toggle(); playing = !playing } else clip.start { state = it }
-                }, enabled = available, shapes = IconButtonDefaults.shapes()) {
-                    Icon(if (active && playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow,
-                        stringResource(if (active && playing) R.string.brink_p15_bm_clip_pause else R.string.brink_bookmark_note_play_clip))
-                }
-                IconButton(onClick = { feedback(BrinkHaptic.Press); clip.seek(10_000) }, enabled = active, shapes = IconButtonDefaults.shapes()) {
-                    Icon(Icons.Default.Forward10, stringResource(R.string.brink_p15_bm_clip_forward))
+                BrinkConnectedRow(3, Modifier.width(168.dp)) { index, segment ->
+                    val button = segment.modifier.height(48.dp)
+                    if (index == 1) FilledIconButton(onClick = {
+                        feedback(BrinkHaptic.Press)
+                        if (active) { clip.toggle(); playing = !playing } else clip.start { state = it }
+                    }, enabled = available, modifier = button, interactionSource = segment.source, shapes = segment.iconShapes) {
+                        Icon(if (active && playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow,
+                            stringResource(if (active && playing) R.string.brink_p15_bm_clip_pause else R.string.brink_bookmark_note_play_clip))
+                    } else FilledTonalIconButton(onClick = {
+                        feedback(BrinkHaptic.Press)
+                        clip.seek(if (index == 0) -10_000 else 10_000)
+                    }, enabled = active, modifier = button, interactionSource = segment.source, shapes = segment.iconShapes) {
+                        Icon(if (index == 0) Icons.Default.Replay10 else Icons.Default.Forward10,
+                            stringResource(if (index == 0) R.string.brink_p15_bm_clip_back else R.string.brink_p15_bm_clip_forward))
+                    }
                 }
             }
             if (state == BrinkClipPreviewState.Preparing) LinearWavyProgressIndicator(Modifier.fillMaxWidth())

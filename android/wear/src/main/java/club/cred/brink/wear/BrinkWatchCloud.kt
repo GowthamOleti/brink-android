@@ -97,11 +97,11 @@ internal object BrinkWatchCloud {
 
     var checkpoint: (() -> Unit)? = null
 
+    internal fun liveToken(context: Context) = load(context)?.takeIf { it.expiresAt > Instant.now() }?.token
+
     suspend fun listen(context: Context) {
         val app = context.applicationContext
-        BrinkLiveChannel.hold(app, token = {
-            load(app)?.takeIf { it.expiresAt > Instant.now() }?.token
-        }) { joined ->
+        BrinkLiveChannel.hold(app, token = { liveToken(app) }) { joined ->
             if (joined) {
                 checkpoint?.invoke()
                 (app as BrinkWatchApplication).checkpoints.launch {}.join()

@@ -85,16 +85,15 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
     LazyRow(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = BrinkSpacing.space200),
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalAlignment = Alignment.CenterVertically) {
         item(key = "search") {
-            FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); searching = true }, shapes = IconButtonDefaults.shapes()) {
-                Icon(BrinkSymbols.Search, stringResource(R.string.brink_p15_inbox_search))
-            }
-        }
-        item(key = "filter-menu") {
             var menu by remember { mutableStateOf(false) }
-            Box {
-                FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); menu = true }, shapes = IconButtonDefaults.shapes()) {
-                    Icon(BrinkSymbols.FilterList, stringResource(R.string.brink_ui_sort_and_refine_inbox_8f51f5))
-                }
+            BrinkIconActionGroup(listOf(
+                BrinkIconAction(BrinkSymbols.Search, stringResource(R.string.brink_p15_inbox_search)) {
+                    feedback(BrinkHaptic.Press); searching = true
+                },
+                BrinkIconAction(BrinkSymbols.FilterList, stringResource(R.string.brink_ui_sort_and_refine_inbox_8f51f5)) {
+                    feedback(BrinkHaptic.Press); menu = true
+                },
+            )) {
                 DropdownMenu(menu, onDismissRequest = { menu = false }) {
                     Text(stringResource(R.string.brink_label_sort), Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50), style = MaterialTheme.typography.labelLarge)
                     for (option in BrinkInboxSort.entries) {

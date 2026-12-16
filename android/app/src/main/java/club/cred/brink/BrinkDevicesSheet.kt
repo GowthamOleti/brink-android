@@ -32,7 +32,7 @@ internal fun BrinkDevicesSheet(close: () -> Unit) {
                             interactionSource = segment.source, shapes = segment.buttonShapes) { Text(action.label) }
                     }
                     actions.filter { it !in transport }.forEach { action ->
-                        Button({ BrinkDevices.control(action) }, Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) { Text(action.label) }
+                        Button({ BrinkDevices.control(action) }, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) { Text(action.label) }
                     }
                 }
             }

@@ -36,6 +36,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
+import kotlinx.coroutines.launch
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -254,7 +256,7 @@ internal fun LazyListScope.brinkSearchCharts(
     item(key = "networks:$region", contentType = "networks") { BrinkDiscoverNetworks(region, offline, actions) }
 }
 
-private fun LazyListScope.brinkDiscoverCategoryPageprivate fun LazyListScope.brinkDiscoverCategoryPage(
+private fun LazyListScope.brinkDiscoverCategoryPage(
     region: String, category: BrinkChartCategory, shelf: BrinkChartShelf?, offline: Boolean,
     actions: BrinkDiscoverActions, retry: () -> Unit, onCategory: (BrinkChartCategory?) -> Unit, single: Boolean,
 ) {
@@ -337,7 +339,7 @@ private fun BrinkDiscoverHeading(title: String, subtitle: String? = null, large:
         verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             Text(title, Modifier.semantics { heading() },
-                style = (if (large) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge).brinkDiscoverDisplay(),
+                style = (if (large) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge).brinkDiscoverDisplay(FontWeight.Bold),
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -413,13 +415,13 @@ private fun BrinkDiscoverFeatured(rows: List<BrinkRankedShow>, actions: BrinkDis
             pageSpacing = BrinkSpacing.space200, key = { rows[it].show.id }) { page ->
             val row = rows[page]
             Box(Modifier.fillMaxWidth()) {
-                val rank = brinkChartNumeral(row.rank)
+                val rank = BrinkChartNumeralSpec(32, 88)
                 val rankText = format.format(row.rank)
                 BrinkChartNumeral(rankText, rank)
                 BrinkDiscoverCard(row.show, null, actions,
                     Modifier.padding(start = rank.leading.dp).semantics {
                         stateDescription = "#$rankText"
-                    })
+                    }, compact = true)
             }
         }
         if (rows.size > 1) BrinkPagerDots(pager)
@@ -437,19 +439,19 @@ private fun BrinkRankChip(label: String, container: Color, ink: Color) {
 
 /** Ranked show card for a category's "Most popular" row: artwork, a rank chip over the title, follow at the trailing edge. */
 @Composable
-private fun BrinkDiscoverCard(show: Show, rankLabel: String?, actions: BrinkDiscoverActions, modifier: Modifier = Modifier) {
+private fun BrinkDiscoverCard(show: Show, rankLabel: String?, actions: BrinkDiscoverActions, modifier: Modifier = Modifier,
+    compact: Boolean = false) {
     val (container, ink) = brinkDiscoverCardColors(show)
-    val feedback = LocalBrinkFeedback.current
     val control = rememberDiscoverControl(container, ink)
     var preview by remember { mutableStateOf(false) }
     val shape = MaterialTheme.shapes.extraLarge
-    Surface(modifier = modifier.fillMaxWidth().height(RankedCardHeight).clip(shape)
+    Surface(modifier = modifier.fillMaxWidth().heightIn(min = if (compact) 88.dp else RankedCardHeight).clip(shape)
         .brinkDiscoverPress(show, actions) { preview = true },
         shape = shape, color = container, contentColor = ink) {
         BrinkDiscoverPreviewMenu(show, actions, preview) { preview = false }
-        Row(Modifier.fillMaxSize().padding(start = BrinkSpacing.space150, end = BrinkSpacing.space150), verticalAlignment = Alignment.CenterVertically,
+        Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space150), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
-            Cover(show.artwork, size = RankedCardArtwork, artworkUrl = show.artworkUrl, cornerRadius = 16.dp)
+            Cover(show.artwork, size = if (compact) 64.dp else RankedCardArtwork, artworkUrl = show.artworkUrl, cornerRadius = 16.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 if (rankLabel != null) BrinkRankChip(rankLabel, control, ink)
                 Text(show.title, style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -692,10 +694,19 @@ private fun BrinkDiscoverTrendingEpisodes(region: String, genre: Int?, chart: Li
     }
     val rows = rail?.rows.orEmpty()
     // The chart's own skeleton covers its loading; with no chart there are no seeds, so nothing to wait for.
-    if (rows.isEmpty() && chart.isEmpty()) return
+    if (rows.isEmpty() && chart.isEmpty()) {
+        if (!offline && genre == null) BrinkEpisodePairs(title, emptyList(), actions, mix = false)
+        return
+    }
     val waiting = rows.isEmpty() && !offline && (rail == null || rail.loading)
-    if (rows.isEmpty() && !waiting && rail?.failed != true) return
-    Column(Modifier.fillMaxWidth().padding(top = if (genre == null) BrinkSpacing.space300 else BrinkSpacing.space0)) {
+    if (rows.isEmpty() && !waiting && rail?.failed != true) {
+        if (mix && chart.isNotEmpty()) {
+            BrinkDiscoverHeading(title)
+            BrinkDiscoverLargeList(chart, actions)
+        }
+        return
+    }
+    Column(Modifier.fillMaxWidth().padding(top = if (genre == null) BrinkSpacing.space150 else BrinkSpacing.space0)) {
         if ((genre == null || mix) && (rows.isNotEmpty() || waiting)) {
             BrinkEpisodePairs(title, rows, actions, mix)
             return@Column
@@ -759,12 +770,20 @@ private fun BrinkDiscoverTopicRails(region: String, offline: Boolean, actions: B
     LaunchedEffect(region, offline) { if (!offline) BrinkDiscoverData.loadTopics(region) }
     val topics = rail?.rows.orEmpty()
     if (topics.isEmpty()) return
-    Column(Modifier.fillMaxWidth()) {
-        topics.forEach { topic ->
-            Column(Modifier.padding(top = BrinkSpacing.space400)) {
-                BrinkDiscoverHeading(topic.title, topic.subtitle)
-                BrinkDiscoverLargeList(topic.shows.mapIndexed { index, show -> BrinkRankedShow(index + 1, show) }, actions)
+    var picked by rememberSaveable(region) { mutableStateOf<String?>(null) }
+    val active = topics.firstOrNull { it.id == picked } ?: topics.first()
+    Column(Modifier.fillMaxWidth().padding(top = BrinkSpacing.space400)) {
+        if (topics.size > 1) LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space200),
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+            items(topics) { topic ->
+                BrinkFilterPill(selected = topic.id == active.id, onClick = { picked = topic.id },
+                    label = { Text(topic.title) })
             }
+        }
+        key(active.id) {
+            Spacer(Modifier.height(BrinkSpacing.space100))
+            BrinkDiscoverHeading(active.title, active.subtitle)
+            BrinkDiscoverLargeList(active.shows.mapIndexed { index, show -> BrinkRankedShow(index + 1, show) }, actions)
         }
     }
 }
@@ -829,6 +848,131 @@ private fun BrinkDiscoverNarrowerTopics(topics: List<BrinkChartCategory>, choose
             topics.forEach { topic ->
                 BrinkActionPill(onClick = { feedback(BrinkHaptic.Selection); choose(topic) }, label = { Text(brinkUiLabel(topic.name)) },
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkDiscoverTopics(topics: List<BrinkChartCategory>, preview: BrinkChartCategory,
+    choose: (BrinkChartCategory) -> Unit, all: () -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    val scheme = MaterialTheme.colorScheme
+    Text(stringResource(R.string.brink_discover_curious),
+        Modifier.padding(horizontal = BrinkSpacing.space200).semantics { heading() },
+        style = MaterialTheme.typography.headlineSmall.brinkDiscoverDisplay(FontWeight.Bold))
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
+        val width = maxWidth / LocalDensity.current.fontScale
+        val columns = when {
+            width >= 480.dp -> 3
+            width >= 288.dp -> 2
+            else -> 1
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+            (topics + listOf(null)).chunked(columns).forEachIndexed { line, cells ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                    cells.forEachIndexed { column, topic ->
+                        val chosen = topic == preview
+                        val shape = when {
+                            chosen -> RoundedCornerShape(32.dp, 16.dp, 32.dp, 16.dp)
+                            (line + column) % 2 == 0 -> RoundedCornerShape(20.dp)
+                            else -> CircleShape
+                        }
+                        val label = topic?.let { brinkUiLabel(it.name) } ?: stringResource(R.string.brink_discover_all_topics)
+                        Surface(onClick = {
+                            feedback(BrinkHaptic.Selection)
+                            if (topic == null) all() else choose(topic)
+                        }, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 68.dp)
+                            .semantics { if (topic != null) this.selected = chosen },
+                            shape = shape, color = if (chosen) scheme.onSurface else scheme.surfaceContainerHigh,
+                            contentColor = if (chosen) scheme.surface else scheme.onSurface) {
+                            Row(Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100, Alignment.CenterHorizontally)) {
+                                if (topic != null) {
+                                    val icon = brinkGenreIcon(topic.name)
+                                    if (chosen) BrinkMorphingBadge(BrinkShapes.Avatar, BrinkShapes.StatsHero,
+                                        scheme.surface, size = 36.dp) { Icon(icon, null, Modifier.size(22.dp), tint = scheme.onSurface) }
+                                    else Icon(icon, null, Modifier.size(28.dp))
+                                }
+                                Text(label, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMediumEmphasized)
+                                if (chosen || topic == null) Icon(if (chosen) BrinkSymbols.Check else BrinkSymbols.ArrowForward,
+                                    null, Modifier.size(18.dp))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkEpisodePairs(title: String, rows: List<BrinkRemoteEpisode>, actions: BrinkDiscoverActions, mix: Boolean) {
+    val feedback = LocalBrinkFeedback.current
+    val pages = remember(rows) { rows.chunked(2) }
+    val pager = rememberPagerState { pages.size }
+    val scope = rememberCoroutineScope()
+    val animate = rememberBrinkDeviceProfile().decorativeEffects
+    Row(Modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space100)
+        .heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, Modifier.weight(1f).semantics { heading() },
+            style = MaterialTheme.typography.titleLarge.brinkDiscoverDisplay(FontWeight.Bold))
+        if (mix && pages.size > 1) TextButton(onClick = {
+            feedback(BrinkHaptic.Selection)
+            val next = (pager.currentPage + 1) % pages.size
+            scope.launch {
+                if (animate && next > 0) pager.animateScrollToPage(next) else pager.scrollToPage(next)
+            }
+        }) {
+            Icon(BrinkSymbols.Shuffle, null, Modifier.size(20.dp))
+            Spacer(Modifier.width(BrinkSpacing.space100))
+            Text(stringResource(R.string.brink_discover_mix))
+        }
+    }
+    if (pages.isEmpty()) {
+        BrinkDiscoverRowSkeletons(2)
+        return
+    }
+    HorizontalPager(pager, Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = BrinkSpacing.space200),
+        pageSpacing = BrinkSpacing.space200, verticalAlignment = Alignment.Top) { page ->
+        BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerLow, Modifier.fillMaxWidth()) {
+            pages[page].forEach { row -> key(row.feedUrl, row.guid, row.audio) { BrinkCompactEpisode(row, actions) } }
+        }
+    }
+    if (pages.size > 1) Box(Modifier.fillMaxWidth().padding(top = BrinkSpacing.space100), contentAlignment = Alignment.Center) {
+        BrinkPagerDots(pager)
+    }
+}
+
+@Composable
+private fun BrinkCompactEpisode(row: BrinkRemoteEpisode, actions: BrinkDiscoverActions) {
+    val feedback = LocalBrinkFeedback.current
+    val cover = R.drawable.brink_podcast_placeholder
+    val color = rememberCoverSwatch(cover, row.artworkUrl)?.let(BrinkArtworkTones::dominantBackground)
+        ?: MaterialTheme.colorScheme.surfaceContainerHighest
+    Row(Modifier.fillMaxWidth().clickable(role = Role.Button) {
+        feedback(BrinkHaptic.Selection)
+        actions.openEpisode?.invoke(row)
+    }.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+        Cover(cover, size = 56.dp, artworkUrl = row.artworkUrl, cornerRadius = 12.dp, sampleColorsFromImage = true)
+        Column(Modifier.weight(1f)) {
+            Text(row.title, style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(row.showTitle, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (row.durationMs > 0) Text(" · " + brinkDuration(row.durationMs), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        actions.playEpisode?.let { play ->
+            val playing = actions.isEpisodePlaying(row)
+            val label = stringResource(if (playing) R.string.brink_ui_pause_48f9cd else R.string.brink_ui_play_9507b9, row.title)
+            FilledIconButton(onClick = { play(row) }, shapes = IconButtonDefaults.shapes(),
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = color, contentColor = BrinkArtworkTones.ink(color))) {
+                Icon(if (playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow, label)
             }
         }
     }

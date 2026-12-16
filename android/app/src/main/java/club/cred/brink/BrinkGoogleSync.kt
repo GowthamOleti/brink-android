@@ -153,19 +153,22 @@ internal object BrinkGoogleSync {
         BrinkLiveChannel.edited()
     }
 
+    internal fun liveToken(app: Context): String? {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !BrinkGoogleSyncClient.available) return null
+        val email = BrinkGoogleAccounts.email(app)
+        return BrinkGoogleSyncSessionStore.read(app)?.takeIf {
+            email != null && it.email.equals(email, true) && it.expiresAt > Instant.now()
+        }?.also {
+            checkOwner(app, it.email, it.userId)
+            val owner = BrinkStorage.preferences(app, "brink-linked-sync-owner").getString("account", null)
+            check(owner == null || owner == it.userId)
+        }?.token
+    }
+
     suspend fun listen(context: Context) {
         if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !BrinkGoogleSyncClient.available) return
         val app = context.applicationContext
-        BrinkLiveChannel.hold(app, token = {
-            val email = BrinkGoogleAccounts.email(app)
-            BrinkGoogleSyncSessionStore.read(app)?.takeIf {
-                email != null && it.email.equals(email, true) && it.expiresAt > Instant.now()
-            }?.also {
-                checkOwner(app, it.email, it.userId)
-                val owner = BrinkStorage.preferences(app, "brink-linked-sync-owner").getString("account", null)
-                check(owner == null || owner == it.userId)
-            }?.token
-        }) { joined ->
+        BrinkLiveChannel.hold(app, token = { liveToken(app) }) { joined ->
             val service = BrinkLinkedLibrary.service.get()
             val publish = progressChanged.getAndSet(false) || joined
             val current = if (publish) service?.flushLivePosition() else null

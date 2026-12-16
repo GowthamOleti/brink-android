@@ -5,6 +5,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BrinkDiscoverSelectionTest {
+    @Test fun curiosityTopicsPrioritizeInterestsAndFillFiveDistinctSlots() {
+        val defaults = BrinkPodcastCharts.discoveryTopics(emptyList())
+        assertEquals(listOf("Science", "Comedy", "History", "Music", "Design"), defaults.map { it.name })
+        val picked = listOf(1489, 1533, 1489).mapNotNull(BrinkPodcastCharts::category)
+        assertEquals(listOf(1489, 1533, 1303, 1487, 1310), BrinkPodcastCharts.discoveryTopics(picked).map { it.genre })
+        val all = BrinkPodcastCharts.mainCategories()
+        assertEquals(all.take(5), BrinkPodcastCharts.discoveryTopics(all))
+    }
+
     @Test fun emptySingleAndMultipleSelectionsToggleIndependently() {
         val initial = emptyList<Int>()
         val single = brinkToggleDiscoverGenre(initial, 1303)

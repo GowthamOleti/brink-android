@@ -179,31 +179,28 @@ internal fun BrinkBookmarkCard(
                         style = MaterialTheme.typography.bodyMedium, maxLines = 4, overflow = TextOverflow.Ellipsis)
                 }
             }
-            if (!showEpisode) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
-                if (episode != null) {
+            if (!showEpisode) BrinkConnectedRow(2, weight = { if (it == 0) 1f else 0f }) { index, segment ->
+                if (index == 0 && episode != null) {
                     FilledTonalButton(
                         onClick = { feedback(BrinkHaptic.Press); onPlay(position) },
                         enabled = playbackAvailable,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                        shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                            pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
+                        modifier = segment.modifier.heightIn(min = 48.dp),
+                        interactionSource = segment.source, shapes = segment.buttonShapes,
                     ) {
                         Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                         Text(stringResource(R.string.brink_episode_play_from, time))
                     }
-                } else {
+                } else if (index == 0) {
                     Text(stringResource(R.string.brink_label_saved_at, time),
-                        Modifier.weight(1f).padding(horizontal = BrinkSpacing.space50), style = MaterialTheme.typography.labelLarge)
-                }
-                Box {
+                        segment.modifier.padding(horizontal = BrinkSpacing.space50), style = MaterialTheme.typography.labelLarge)
+                } else Box(segment.modifier.width(56.dp)) {
                     FilledTonalIconButton(
                         onClick = { feedback(BrinkHaptic.Press); menu = true },
                         enabled = optionsEnabled,
-                        modifier = Modifier.size(48.dp),
-                        shapes = if (episode == null) IconButtonDefaults.shapes() else IconButtonDefaults.shapes(
-                            shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                            pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
+                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        interactionSource = segment.source,
+                        shapes = if (episode == null) IconButtonDefaults.shapes() else segment.iconShapes,
                     ) {
                         Icon(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_ui_more_actions_f8d46c))
                     }
