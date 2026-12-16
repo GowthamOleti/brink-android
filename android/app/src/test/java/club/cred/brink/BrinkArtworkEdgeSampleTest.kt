@@ -27,6 +27,20 @@ class BrinkArtworkEdgeSampleTest {
         assertEquals(green, swatch.playerAmbient?.toArgb())
     }
 
+    @Test fun inboxExtensionEndsAtTheSampledTopEdgeInBothThemes() {
+        val pixels = IntArray(100 * 10) { index -> if (index / 10 < 5) red else blue }
+        val top = requireNotNull(BrinkArtworkEdgeSample.sample(pixels, 10, 100, 5).top)
+
+        val light = brinkInboxHeroExtensionColors(top, Color.White)
+        val dark = brinkInboxHeroExtensionColors(top, Color.Black)
+        assertEquals(Color(red), light.last())
+        assertEquals(light.last(), dark.last())
+        assertTrue(light.first().red > dark.first().red)
+        assertTrue(light.first().green > top.green)
+        assertTrue(dark.first().red < top.red)
+        assertTrue((light + dark).all { it.alpha == 1f })
+    }
+
     @Test fun playerKeepsLongerLowerBandAndIgnoresBlankMarginsForAmbient() {
         val width = 40
         val height = 100

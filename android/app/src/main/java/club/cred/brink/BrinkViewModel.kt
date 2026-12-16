@@ -2957,9 +2957,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 var alreadyLoading = 0
                 var withoutFeed = 0
                 val progress = BrinkRefreshNotifications.begin(getApplication(), shows.size, mutableState.value.librarySettings.notifyRefresh)
-                // Several feeds at a time: each is a network round trip, so one at a time left a large library
-                // refreshing for minutes. State updates still run on this dispatcher, one at a time.
-                try { forEachBounded(shows, brinkFeedParallelism(getApplication())) { saved ->
+                val refillingBackup = preferences.getBoolean(REFILL_FEEDS_KEY, false)
+                val parallelism = brinkFeedParallelism(getApplication(), restoringBackup = refillingBackup)
+                try { forEachBounded(shows, parallelism) { saved ->
                     currentCoroutineContext().ensureActive()
                     val show = mutableState.value.shows.find { it.id == saved.id } ?: saved
                     if (show.id in mutableState.value.loadingShows) { alreadyLoading++; progress?.advance(); return@forEachBounded }

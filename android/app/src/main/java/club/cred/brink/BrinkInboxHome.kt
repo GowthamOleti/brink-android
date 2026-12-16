@@ -171,6 +171,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     LaunchedEffect(context) { BrinkInboxMemory.install(context) }
     var releaseSnapshot by remember(state.followed) { mutableStateOf(BrinkInboxMemory.releasesNear(state.followed)) }
     LaunchedEffect(state.shows, state.catalogVersion, state.restoring, state.followed, today, zone) {
+        if (state.restoring) return@LaunchedEffect
         try {
             val start = today.minusDays(13).atStartOfDay(zone).toInstant().toEpochMilli()
             val recent = model.recentShowPreviews(state.shows, state.followed, start, includeUndated = true)
@@ -939,6 +940,9 @@ internal object BrinkHeroReveal {
     fun alpha(expansion: Float): Float = ((expansion - .35f) / .45f).coerceIn(0f, 1f)
 }
 
+internal fun brinkInboxHeroExtensionColors(artworkTop: Color, backdrop: Color): List<Color> =
+    listOf(lerp(artworkTop, backdrop, .20f), artworkTop)
+
 @Composable
 private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, heroWidth: Dp, topExtension: Dp, detailsHeight: Dp,
     showArtworkUrl: String = "",
@@ -953,6 +957,10 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     val palette = edgeTheme.colors
     val topColor = edgeTheme.top
     val pageColor = palette.background
+    val extensionBackdrop = MaterialTheme.colorScheme.background
+    val topBlend = remember(topColor, extensionBackdrop) {
+        Brush.verticalGradient(brinkInboxHeroExtensionColors(topColor, extensionBackdrop))
+    }
     val decodeSizePx = if (rememberBrinkDeviceProfile().constrained) {
         with(LocalDensity.current) { heroWidth.roundToPx().coerceIn(1, 640) }
     } else null
@@ -1016,8 +1024,8 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
             color = pageColor,
         ) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                // Top extension matches the artwork's sampled top edge, keeping the full square cover below the top bar.
-                Spacer(Modifier.fillMaxWidth().height(topExtension).background(topColor))
+                // The blend reaches the sampled top edge before the first row of artwork.
+                Spacer(Modifier.fillMaxWidth().height(topExtension).background(topBlend))
                 val decorative = rememberBrinkDeviceProfile().decorativeEffects
                 val densityValue = LocalDensity.current.density
                 val blurStepCache = remember(densityValue) {

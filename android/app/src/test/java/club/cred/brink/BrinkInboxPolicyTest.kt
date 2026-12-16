@@ -22,6 +22,20 @@ class BrinkInboxPolicyTest {
         assertEquals(settings.hiddenScopes, hidden.withScopeVisible(pinned, true).hiddenScopes)
         assertEquals(pinned, settings.withScopeVisible(BrinkInboxScope.Today, false).defaultScope)
     }
+    @Test fun continueListeningCardBodyOpensDetailsAndOnlyResumePlays() {
+        val episode = episode("partly-played")
+        val opened = mutableListOf<String>()
+        val played = mutableListOf<Episode>()
+        val actions = BrinkContinueCardActions(episode, { opened += it }, { played += it })
+
+        actions.openDetails()
+        assertEquals(listOf(episode.id), opened)
+        assertTrue(played.isEmpty())
+
+        actions.resumePlayback()
+        assertEquals(listOf(episode.id), opened)
+        assertEquals(listOf(episode), played)
+    }
 
     @Test fun inboxUsesFollowedShowsOnlyAndDeduplicatesStableEpisodeIds() {
         val a = episode("A", date = 10)

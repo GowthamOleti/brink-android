@@ -52,6 +52,35 @@ class BrinkParallelRefreshTest {
         assertTrue(BrinkCatalogStore.containsEpisode(context, "o2"))
     }
 
+    @Test fun restoredDescriptionsAppearInInboxAndDetailsAsEachFeedRefills() = runBlocking {
+        val ids = listOf("first", "second")
+        BrinkCatalogStore.save(context, ids.map { show(it, "$it-episode") })
+        val repository = BrinkRepository(context)
+        val device = BrinkDeviceProfile(constrained = false, imageCacheBytes = 0)
+
+        for (id in ids) {
+            val preview = BrinkCatalogStore.recentPreviews(context, id, since = 0, includeUndated = true) {}
+            assertTrue(preview.single().description.isBlank())
+            assertTrue(requireNotNull(BrinkCatalogStore.episode(context, "$id-episode")).description.isBlank())
+        }
+
+        forEachBounded(ids, brinkFeedParallelism(device, restoringBackup = true)) { id ->
+            val xml = """<rss><channel><title>Show $id</title>
+                <item><title>Episode $id</title><guid>guid-$id-episode</guid>
+                <enclosure url="https://example.org/$id-episode.mp3"/>
+                <description>Publisher notes for $id</description></item></channel></rss>"""
+            assertNotNull(repository.refreshCatalogShow(id) { url -> Connection(url, xml) {} })
+        }
+
+        for (id in ids) {
+            val preview = BrinkCatalogStore.recentPreviews(context, id, since = 0, includeUndated = true) {}.single()
+            val details = requireNotNull(BrinkCatalogStore.episode(context, "$id-episode"))
+            assertEquals(details.id, preview.id)
+            assertEquals("Publisher notes for $id", details.description)
+            assertEquals(details.description, preview.description)
+        }
+    }
+
     @Test fun thisShowChangingWhileItsFeedIsReadStillStopsTheRefresh() {
         BrinkCatalogStore.save(context, listOf(show("show", "saved"), show("other", "o1")))
         assertThrows(IllegalStateException::class.java) {

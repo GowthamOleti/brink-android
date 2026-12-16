@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -48,6 +49,15 @@ internal fun BrinkContinueListeningHeading(onOpen: () -> Unit, afterCarousel: Bo
     }
 }
 
+internal class BrinkContinueCardActions(
+    private val episode: Episode,
+    private val open: (String) -> Unit,
+    private val play: (Episode) -> Unit,
+) {
+    fun openDetails() = open(episode.id)
+    fun resumePlayback() = play(episode)
+}
+
 @Composable
 internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkState, model: BrinkViewModel,
     open: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
@@ -57,8 +67,12 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
         LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.space200), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             itemsIndexed(episodes, key = { _, episode -> episode.id }) { index, episode ->
                 var menu by remember { mutableStateOf(false) }
-                val canResume = state.connected && !state.restoring && episode.id != state.current?.id
-                val resume = { feedback(BrinkHaptic.Press); play(episode) }
+                val canOpen = !state.restoring
+                val canResume = state.connected && canOpen && episode.id != state.current?.id
+                val actions = BrinkContinueCardActions(episode, open) { selected ->
+                    feedback(BrinkHaptic.Press)
+                    play(selected)
+                }
                 val position = state.resumes[episode.id]?.positionMs ?: 0
                 val duration = BrinkQueueListeningTime.duration(episode.durationSeconds)
                 val progress = if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
@@ -71,7 +85,8 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
                         BrinkQueueDuration(episode.id, episode.showId, duration), state.resumes, emptySet(),
                         state.playbackSettings.speed, state.showPreferences, state.playbackSettings.adjustRemainingTime,
                     )?.let(::brinkDuration) else null,
-                    canResume = canResume, resume = resume, showMenu = { menu = true }, show = { show(episode.showId) },
+                    canOpen = canOpen, open = actions::openDetails, canResume = canResume,
+                    resume = actions::resumePlayback, showMenu = { menu = true },
                     modifier = Modifier.width(width)) {
                     BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)
                 }
@@ -86,7 +101,7 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
  */
 @Composable
 private fun BrinkContinueCard(episode: Episode, showArtwork: String, cover: androidx.graphics.shapes.RoundedPolygon, progress: Float, timeLeft: String?,
-    canResume: Boolean, resume: () -> Unit, showMenu: () -> Unit, show: () -> Unit, modifier: Modifier = Modifier,
+    canOpen: Boolean, open: () -> Unit, canResume: Boolean, resume: () -> Unit, showMenu: () -> Unit, modifier: Modifier = Modifier,
     menu: @Composable () -> Unit) {
     val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home).ifBlank { showArtwork }
     val fallback = showArtwork.takeUnless { it == url }.orEmpty()
@@ -94,14 +109,15 @@ private fun BrinkContinueCard(episode: Episode, showArtwork: String, cover: andr
     val wavy = rememberBrinkDeviceProfile().decorativeEffects
     MaterialTheme(colorScheme = palette) {
         Surface(modifier, shape = RoundedCornerShape(28.dp), color = palette.background, contentColor = palette.onSurface) {
-            Row(Modifier.fillMaxWidth().brinkContextClick(onContextClick = showMenu).combinedClickable(enabled = canResume, onClickLabel = stringResource(R.string.brink_ui_resume_b3bd0b),
-                onLongClickLabel = stringResource(R.string.brink_ui_episode_actions_5fdaa4), onClick = resume, onLongClick = showMenu)
+            Row(Modifier.fillMaxWidth().brinkContextClick(onContextClick = showMenu).combinedClickable(
+                enabled = canOpen, role = Role.Button, onClickLabel = stringResource(R.string.brink_ui_episode_details_8476bd),
+                onLongClickLabel = stringResource(R.string.brink_ui_episode_actions_5fdaa4), onClick = open, onLongClick = showMenu)
                 .padding(start = BrinkSpacing.space100 + BrinkSpacing.space50, top = BrinkSpacing.space100 + BrinkSpacing.space50,
                     bottom = BrinkSpacing.space100 + BrinkSpacing.space50, end = BrinkSpacing.space100),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100 + BrinkSpacing.space50), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(68.dp).clip(cover.toShape())) {
                     Cover(episode.artwork, size = 68.dp, artworkUrl = url, fallbackArtworkUrl = fallback,
-                        cornerRadius = 0.dp, onClick = show, sampleColorsFromImage = true)
+                        cornerRadius = 0.dp, sampleColorsFromImage = true)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
                     Text(episode.showTitle.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),

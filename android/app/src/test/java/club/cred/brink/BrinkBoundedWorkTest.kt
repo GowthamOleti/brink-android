@@ -8,6 +8,15 @@ import org.junit.Assert.fail
 import org.junit.Test
 
 class BrinkBoundedWorkTest {
+    @Test fun restoredFeedRefillUsesLowerConcurrencyWithoutChangingOrdinaryRefresh() {
+        val standard = BrinkDeviceProfile(constrained = false, imageCacheBytes = 0)
+        val constrained = BrinkDeviceProfile(constrained = true, imageCacheBytes = 0)
+        assertEquals(6, brinkFeedParallelism(standard, restoringBackup = false))
+        assertEquals(3, brinkFeedParallelism(constrained, restoringBackup = false))
+        assertEquals(2, brinkFeedParallelism(standard, restoringBackup = true))
+        assertEquals(1, brinkFeedParallelism(constrained, restoringBackup = true))
+    }
+
     @Test fun neverRunsMoreThanTheLimitAndRunsEveryItem() = runBlocking {
         var running = 0; var peak = 0; val done = mutableListOf<Int>()
         forEachBounded((1..20).toList(), 3) { item ->

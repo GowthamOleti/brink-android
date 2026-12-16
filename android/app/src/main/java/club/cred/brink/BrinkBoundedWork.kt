@@ -13,7 +13,16 @@ import kotlinx.coroutines.sync.withPermit
  * round trip, and tracking redirects add more), not CPU: one at a time, 500 followed shows took many minutes to
  * refresh. Low-RAM phones keep fewer feeds parsing at the same time.
  */
-internal fun brinkFeedParallelism(context: Context): Int = if (BrinkDeviceProfile.from(context).constrained) 3 else 6
+internal fun brinkFeedParallelism(context: Context, restoringBackup: Boolean = false): Int =
+    brinkFeedParallelism(BrinkDeviceProfile.from(context), restoringBackup)
+
+internal fun brinkFeedParallelism(device: BrinkDeviceProfile, restoringBackup: Boolean): Int = when {
+    // A trimmed backup forces full feed reads, including parsing and storing back-catalogues.
+    restoringBackup && device.constrained -> 1
+    restoringBackup -> 2
+    device.constrained -> 3
+    else -> 6
+}
 
 /** Runs [block] for every item, at most [parallel] at a time, in the caller's dispatcher. */
 internal suspend fun <T> forEachBounded(items: Iterable<T>, parallel: Int, block: suspend (T) -> Unit) = coroutineScope {
